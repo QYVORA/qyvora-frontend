@@ -6,8 +6,21 @@ import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
 import Button from '@/shared/components/ui/Button';
 import { SOCIAL_LINKS } from './socialLinks';
 import { PUBLIC_FOOTER_COLUMNS } from './publicNav';
+import ComplianceIsoIcon from '@/shared/components/icons/ComplianceIsoIcon';
+import ComplianceSoc2Icon from '@/shared/components/icons/ComplianceSoc2Icon';
+import ComplianceGdprIcon from '@/shared/components/icons/ComplianceGdprIcon';
+import ComplianceGhanaIcon from '@/shared/components/icons/ComplianceGhanaIcon';
+import heroDesktopBg from '@/assets/backgrounds/hero-desktop.webp';
+import heroMobileBg from '@/assets/backgrounds/hero-mobile.webp';
 
 const CURRENT_YEAR = new Date().getFullYear();
+
+const COMPLIANCE_LOGOS = [
+  { key: 'iso', Icon: ComplianceIsoIcon, label: 'ISO/IEC 27001:2022', status: 'Under consideration' },
+  { key: 'soc2', Icon: ComplianceSoc2Icon, label: 'SOC 2 Type II', status: 'Under consideration' },
+  { key: 'gdpr', Icon: ComplianceGdprIcon, label: 'GDPR', status: 'Applicable where relevant' },
+  { key: 'ghana', Icon: ComplianceGhanaIcon, label: 'Ghana Data Protection Act 843', status: 'Applicable law' },
+] as const;
 
 /**
  * PublicFooter — inverted brand footer. Links and actions lead on the left,
@@ -16,8 +29,20 @@ const CURRENT_YEAR = new Date().getFullYear();
  */
 const PublicFooter: React.FC = React.memo(() => {
   return (
-    <footer className="border-t border-border-subtle bg-canvas" data-theme-persist="dark">
-      <div className="px-3 py-10 md:px-4 lg:px-6">
+    <footer className="relative border-t border-border-subtle bg-canvas overflow-hidden" data-theme-persist="dark">
+      <img
+        src={heroDesktopBg}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover opacity-10 lg:block"
+      />
+      <img
+        src={heroMobileBg}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 block h-full w-full select-none object-cover object-bottom opacity-10 lg:hidden"
+      />
+      <div className="relative px-3 py-10 md:px-4 lg:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)] lg:items-start">
           <div className="order-2 min-w-0 lg:order-1">
             <nav aria-label="Footer" className="grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
@@ -70,7 +95,30 @@ const PublicFooter: React.FC = React.memo(() => {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-border-subtle pt-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            to="/security#compliance"
+            className="type-label text-text-tertiary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {"Compliance frameworks"}
+          </Link>
+          <ul className="flex flex-wrap items-center gap-1" aria-label="Compliance frameworks">
+            {COMPLIANCE_LOGOS.map(({ key, Icon, label, status }) => (
+              <li key={key}>
+                <Link
+                  to="/security#compliance"
+                  aria-label={`${label} - ${status}`}
+                  title={`${label} - ${status}`}
+                  className="group inline-flex h-11 w-11 items-center justify-center rounded-md text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <Icon className="h-5 w-5 transition-transform duration-200 ease-out group-hover:scale-125 motion-reduce:transition-none" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-5 flex flex-col gap-5 border-t border-border-subtle pt-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-1" aria-label="QYVORA on social media">
             {SOCIAL_LINKS.map(({ key, label, href, Icon }) => (
               <a
