@@ -187,6 +187,16 @@ h2 compact bento sections: **title only, no description**.
 - **i18n**: All user-facing strings through `useTranslation()` — no hardcoded English
 - **Z-index**: `z-[100]` topbar, `z-[90]` secondary navigation, `z-[200]` dialog overlays
 
+## API Data Safety
+
+- **One request client**: all API reads go through `request` from `@/core/services/request`. Never import the default axios instance from `@/core/services/api` for data calls. Named helpers (`getAccessToken`, `hasAuthSessionHint`, `API_BASE_URL`) are fine.
+- **Every endpoint needs a schema**: add a zod schema to `src/core/services/responseSchemas.ts`. `request` validates the response with `safeParse` and returns the schema's safe fallback when data is malformed.
+- **Add an empty-data test**: for each new endpoint, mock `api` to return `{}`/`null` and assert the fallback shape reaches the component.
+- **Never trust response shapes**: default every list to `[]` and every object to a safe shape. Derive render data through builders that guard missing fields; never hand raw/unknown data to a component.
+- **No `any` / `as never` in production code**. `strict` is on. `@typescript-eslint/no-unnecessary-condition` and `no-non-null-assertion` are warnings — do not add new violations.
+- **Dev empty mode**: append `?empty` to a GET URL to exercise fallbacks without the network (`import.meta.env.DEV` only).
+- **Enforced**: `src/core/services/__tests__/apiDataSafety.test.ts` fails if a service or hook bypasses the validating client.
+
 ## Validation
 
 After changes, run: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. App-UI changes must also pass `qyvora-local/no-legacy-app-style` (lint) and, when a new file joins the v2 system, be added to that rule's target list.

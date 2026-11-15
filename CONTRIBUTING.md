@@ -45,6 +45,16 @@ All four must pass before submitting a PR.
 - **Naming** — PascalCase for components, camelCase for functions/variables
 - **Files** — one component per file; match filename to export name
 
+### API Data Safety
+
+API responses are untrusted input. Follow these rules for every service or hook:
+
+- Import `request` from `@/core/services/request` — never the default axios instance from `@/core/services/api` — so every response is validated.
+- Add a zod schema for the endpoint in `src/core/services/responseSchemas.ts`. `safeParse` logs invalid payloads and returns the schema's safe fallback.
+- Default lists to `[]` and objects to safe shapes before rendering. Components must never receive `undefined` lists.
+- Add an empty-data test (`{}` / `null` response) alongside the endpoint's tests.
+- Run `npm test` to confirm `src/core/services/__tests__/apiDataSafety.test.ts` still passes — it fails when a service or hook bypasses the validating client.
+
 ### File Structure Rules
 
 ```
