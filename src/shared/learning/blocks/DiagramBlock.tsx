@@ -20,7 +20,6 @@ function DiagramSkeleton() {
   return (
     <div
       className="diagram-canvas animate-pulse rounded-2xl border border-border bg-bg-card"
-      style={{ height: 'clamp(260px, 360px, 70dvh)' }}
       role="status"
       aria-label="Loading diagram"
     />
