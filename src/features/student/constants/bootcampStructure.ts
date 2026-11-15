@@ -1,3 +1,4 @@
+// Content-only file: no API calls; safeParse is not needed.
 /**
  * HACKER PROTOCOL BOOTCAMP — STATIC CONFIG
  * =========================================

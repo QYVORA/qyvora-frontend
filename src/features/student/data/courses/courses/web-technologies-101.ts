@@ -1,3 +1,4 @@
+// Content-only file: no API calls; safeParse is not needed.
 import type { Lesson, Course } from '../types';
 
 const l = (id: string, title: string, instruction: string, extras?: Partial<Lesson>): Lesson => ({
