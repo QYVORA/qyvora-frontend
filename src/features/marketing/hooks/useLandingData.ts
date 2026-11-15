@@ -111,9 +111,9 @@ export const useLandingData = () => {
     // error and returns null so a single failing endpoint does not prevent
     // the others from populating the UI.
     Promise.all([
-      request.get('/public/landing-stats').catch(() => null),
-      request.get('/public/bootcamps').catch(() => null),
-      request.get('/public/cp-products').catch(() => null),
+      request.get<{ stats?: unknown }>('/public/landing-stats').catch(() => null),
+      request.get<{ items?: unknown }>('/public/bootcamps').catch(() => null),
+      request.get<{ items?: unknown }>('/public/cp-products').catch(() => null),
     ]).then(([statsRes, bootcampsRes, marketRes]) => {
       if (!mounted) return;
 

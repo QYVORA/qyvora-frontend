@@ -41,7 +41,7 @@ const ChangePasswordPage: React.FC = () => {
       }
       addToast('Password changed. Session established.', 'success');
       
-      const meRes = await request.get('/auth/me').catch(() => null);
+      const meRes = await request.get<{ role?: string }>('/auth/me').catch(() => null);
       if (String(meRes?.data?.role || '').toLowerCase() === 'admin') {
         navigate(`${ADMIN_PATH}/dashboard`);
       } else {

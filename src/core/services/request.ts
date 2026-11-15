@@ -30,13 +30,42 @@ function validateResponse<T>(
   return { ...response, data: data as T };
 }
 
+/**
+ * Dev-only empty-data mode: append `?empty` to the URL to make every GET
+ * resolve to the schema's safe defaults without touching the network. The
+ * `import.meta.env.DEV` guard means this branch is stripped from production.
+ */
+const isEmptyDataMode = (): boolean => {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).has('empty');
+  } catch {
+    return false;
+  }
+};
+
+function emptyResponse<T>(method: string, url: string): AxiosResponse<T> {
+  const schema = getResponseSchema(method, url);
+  const data = fallbackFor(schema) as T;
+
+  return {
+    data,
+    status: 200,
+    statusText: 'OK',
+    headers: {},
+    config: {} as AxiosResponse<T>['config'],
+  };
+}
+
 const request = {
   get: async <T = unknown>(url: string, config?: AxiosRequestConfig) =>
-    validateResponse(
-      await (config ? api.get<T>(url, config) : api.get<T>(url)),
-      'GET',
-      url,
-    ),
+    isEmptyDataMode()
+      ? emptyResponse<T>('GET', url)
+      : validateResponse(
+          await (config ? api.get<T>(url, config) : api.get<T>(url)),
+          'GET',
+          url,
+        ),
   post: async <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
     validateResponse(
       await (config

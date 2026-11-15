@@ -110,12 +110,13 @@ const BootcampCourse: React.FC = () => {
   const taskItems = useMemo<LearningAccordionItem[]>(() => {
     if (!course?.modules) return [];
 
+    const courseModules = course.modules ?? [];
     const modules = activePhase === 'all'
-      ? course.modules
-      : course.modules.filter((mod) => String(mod.moduleId) === activePhase);
+      ? courseModules
+      : courseModules.filter((mod) => String(mod.moduleId) === activePhase);
 
     return modules.flatMap((mod, modIdx) => {
-      const originalIdx = course.modules.indexOf(mod);
+      const originalIdx = courseModules.indexOf(mod);
       const configPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
         (phase) => phase.title.toLowerCase() === String(mod.title || '').toLowerCase(),
       ) || BOOTCAMP_CONFIG.phases[originalIdx] || BOOTCAMP_CONFIG.phases[modIdx];

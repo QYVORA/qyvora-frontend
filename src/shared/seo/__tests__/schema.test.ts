@@ -153,7 +153,7 @@ describe('buildCourse', () => {
     expect(schema.url).toBe(`${SITE_URL}/courses/linux-terminal-101`);
     expect(schema.name).toBe('Linux Terminal 101');
     expect(schema.description).toBe('Learn to navigate, control, and exploit the Linux command line.');
-    expect(schema.provider['@type']).toBe('Organization');
+    expect((schema.provider as { '@type': string })['@type']).toBe('Organization');
     expect(schema.isAccessibleForFree).toBe(true);
   });
 

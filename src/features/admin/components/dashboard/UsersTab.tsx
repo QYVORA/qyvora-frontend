@@ -3,7 +3,8 @@ import { Copy, Ban, Unlock, Trash2, Globe } from 'lucide-react';
 import { IconShield } from '@/shared/components/icons';
 import type { AdminUser } from '../../types/admin.types';
 import { isUserBlocked } from '../../types/admin.types';
-import type { SectionStatus } from '../../pages/AdminDashboardPage';
+import type { SectionStatus, OverviewData } from '../../pages/AdminDashboardPage';
+import type { ToastType } from '@/core/contexts/ToastContext';
 import CpLogo from '@/shared/components/CpLogo';
 import { Tooltip } from '@/shared/components/ui/Tooltip';
 import { StatCard, DataTable } from '@/shared/components/dashboard';
@@ -12,10 +13,10 @@ import { ErrorState } from '@/shared/components/ui';
 
 interface UsersTabProps {
   users: AdminUser[];
-  overview?: { users?: { total?: number; active24h?: number } };
+  overview?: OverviewData | null;
   status?: SectionStatus;
   onRetry?: () => void;
-  addToast: (msg: string, type: string) => void;
+  addToast: (msg: string, type: ToastType) => void;
   patchUser: (id: string, payload: Record<string, unknown>, msg: string) => Promise<void>;
   handleUserBlockToggle: (target: AdminUser) => Promise<void>;
   handleDeleteUser: (target: AdminUser) => Promise<void>;

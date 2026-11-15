@@ -8,10 +8,11 @@ import BarChart from './BarChart';
 import PointsControl from './PointsControl';
 import TransactionLedger from './TransactionLedger';
 import { asArray } from '@/shared/utils/safeData';
+import type { ToastType } from '@/core/contexts/ToastContext';
 
 interface CpAnalyticsProps {
   users: Array<{ id: string; hackerHandle?: string; name?: string; email?: string }>;
-  addToast: (msg: string, type: string) => void;
+  addToast: (msg: string, type: ToastType) => void;
 }
 
 const fmtShort = (n: number) => {

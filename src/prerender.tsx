@@ -1624,8 +1624,8 @@ export async function prerender(data: PrerenderArguments): Promise<PrerenderResu
   // never drift apart.
   const toolSeo = await loadToolSeoByPath(url);
 
-  const title = toolSeo?.fullTitle ?? content.title;
-  const description = toolSeo?.description ?? content.description;
+  const title = toolSeo?.fullTitle ?? content.title ?? '';
+  const description = toolSeo?.description ?? content.description ?? '';
   const canonical = canonicalUrl(content.canonical || url);
   const ogImage = toolSeo?.image
     ? `${SITE_URL}${toolSeo.image}`
@@ -1676,7 +1676,7 @@ export async function prerender(data: PrerenderArguments): Promise<PrerenderResu
     head: {
       lang: 'en',
       title,
-      elements: new Set([
+      elements: new Set<{ type: string; props: Record<string, string>; children?: string }>([
         { type: 'meta', props: { name: 'description', content: description } },
         { type: 'meta', props: { name: 'robots', content: 'index, follow, max-image-preview:large' } },
         { type: 'link', props: { rel: 'canonical', href: canonical } },

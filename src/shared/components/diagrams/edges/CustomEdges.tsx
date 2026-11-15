@@ -88,6 +88,7 @@ export const WirelessEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
       {...props}
       data={{
         ...props.data,
+        id: props.data?.id ?? props.id,
         dashed: true,
         style: {
           ...props.data?.style,
@@ -108,6 +109,7 @@ export const EncryptedEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
       {...props}
       data={{
         ...props.data,
+        id: props.data?.id ?? props.id,
         style: {
           ...props.data?.style,
           color: props.data?.style?.color || DiagramColors.success,
@@ -128,6 +130,7 @@ export const AttackPathEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
       {...props}
       data={{
         ...props.data,
+        id: props.data?.id ?? props.id,
         animated: true,
         style: {
           ...props.data?.style,
@@ -149,6 +152,7 @@ export const DataFlowEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
       {...props}
       data={{
         ...props.data,
+        id: props.data?.id ?? props.id,
         animated: true,
         style: {
           ...props.data?.style,
@@ -169,6 +173,7 @@ export const BlockedEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
       {...props}
       data={{
         ...props.data,
+        id: props.data?.id ?? props.id,
         dashed: true,
         style: {
           ...props.data?.style,
@@ -190,6 +195,7 @@ export const DependencyEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
       {...props}
       data={{
         ...props.data,
+        id: props.data?.id ?? props.id,
         dashed: true,
         style: {
           ...props.data?.style,

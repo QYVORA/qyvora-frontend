@@ -28,6 +28,7 @@ import { diagramEdgesToReactFlowEdges } from '../utils/edgeUtils';
 import { responsiveLayout } from '../utils/responsiveLayout';
 import { getNodeColor } from '../theme/tokens';
 import { useDiagramActivation } from '../hooks/useDiagramActivation';
+import type { BaseEdgeData } from '../edges/BaseEdge';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import type { BaseNodeData } from '../nodes/BaseNode';
 
@@ -121,8 +122,8 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
   // Re-fit the viewport whenever the layout mode changes.
-  const rfInstance = useRef<ReactFlowInstance | null>(null);
-  const handleInit = useCallback((instance: ReactFlowInstance) => {
+  const rfInstance = useRef<ReactFlowInstance<Node<BaseNodeData>, Edge<BaseEdgeData>> | null>(null);
+  const handleInit = useCallback((instance: ReactFlowInstance<Node<BaseNodeData>, Edge<BaseEdgeData>>) => {
     rfInstance.current = instance;
   }, []);
 

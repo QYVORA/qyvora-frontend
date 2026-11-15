@@ -5,9 +5,10 @@ import { StatCard } from '@/shared/components/dashboard';
 import { ErrorState } from '@/shared/components/ui';
 import request from '@/core/services/request';
 import { HACKER_PROTOCOL_ID, BOOTCAMP_MODULES } from '@/features/admin/constants/bootcampModules';
+import type { ToastType } from '@/core/contexts/ToastContext';
 
 interface Props {
-  addToast: (msg: string, type: string) => void;
+  addToast: (msg: string, type: ToastType) => void;
 }
 
 const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {

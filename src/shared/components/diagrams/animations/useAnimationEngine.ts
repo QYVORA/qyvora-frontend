@@ -126,14 +126,14 @@ export function useAnimationEngine(
         if (action.highlight) {
           setNodes((prevNodes) =>
             prevNodes.map((node) =>
-              action.nodeIds.includes(node.id)
+              (action.nodeIds ?? []).includes(node.id)
                 ? { ...node, state: 'highlighted' }
                 : node
             )
           );
           setEdges((prevEdges) =>
             prevEdges.map((edge) =>
-              action.edgeIds.includes(edge.id)
+              (action.edgeIds ?? []).includes(edge.id)
                 ? { ...edge, state: 'highlighted' }
                 : edge
             )
@@ -141,14 +141,14 @@ export function useAnimationEngine(
         } else {
           setNodes((prevNodes) =>
             prevNodes.map((node) =>
-              action.nodeIds.includes(node.id)
+              (action.nodeIds ?? []).includes(node.id)
                 ? { ...node, state: 'normal' }
                 : node
             )
           );
           setEdges((prevEdges) =>
             prevEdges.map((edge) =>
-              action.edgeIds.includes(edge.id)
+              (action.edgeIds ?? []).includes(edge.id)
                 ? { ...edge, state: 'normal' }
                 : edge
             )

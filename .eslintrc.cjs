@@ -70,5 +70,18 @@ module.exports = {
     ],
     'qyvora-local/no-status-palette': ['error', { allow: QYVORA_COLOR_EXCEPTIONS }],
     'qyvora-local/no-legacy-app-style': 'error',
+    '@typescript-eslint/no-non-null-assertion': 'warn',
   },
+  overrides: [
+    {
+      files: ['src/**/*.ts', 'src/**/*.tsx'],
+      parserOptions: {
+        project: './tsconfig.json',
+        tsconfigRootDir: __dirname,
+      },
+      rules: {
+        '@typescript-eslint/no-unnecessary-condition': 'warn',
+      },
+    },
+  ],
 };

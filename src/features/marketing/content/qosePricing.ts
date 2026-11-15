@@ -88,7 +88,7 @@ export const buildQosePricing = (info: QoseInfo | null | undefined): QosePricing
     .filter((stage): stage is QoseInstalment => Boolean(stage));
 
   const planOptions = info.plans.map((plan) => {
-    const firstStage = plan.stages[0];
+    const firstStage = plan.stages?.[0];
     const amount = plan.id === 'full'
       ? amountLabel(plan.amountMinor, plan.currency || currency)
       : firstStage

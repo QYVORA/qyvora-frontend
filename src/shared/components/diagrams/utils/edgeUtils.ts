@@ -14,7 +14,7 @@ import type { BaseEdgeData } from '../edges/BaseEdge';
  * Convert a DiagramEdge to a React Flow Edge
  */
 export function diagramEdgeToReactFlowEdge(edge: DiagramEdge): Edge<BaseEdgeData> {
-  const edgeStyle = getEdgeStyle(edge.type, edge.state);
+  const edgeStyle = getEdgeStyle(edge.type ?? 'relationship', edge.state);
   
   return {
     id: edge.id,
@@ -183,9 +183,11 @@ export function getEdgeStats(edges: DiagramEdge[]) {
   const stateCount: Record<string, number> = {};
   
   for (const edge of edges) {
-    typeCount[edge.type] = (typeCount[edge.type] || 0) + 1;
+    const edgeType = edge.type ?? 'relationship';
+    typeCount[edgeType] = (typeCount[edgeType] || 0) + 1;
     if (edge.state) {
-      stateCount[edge.state] = (stateCount[edge.state] || 0) + 1;
+      const edgeState = edge.state;
+      stateCount[edgeState] = (stateCount[edgeState] || 0) + 1;
     }
   }
   

@@ -52,7 +52,7 @@ export function buildCourseBreadcrumbs(
 ): BreadcrumbItem[] {
   const { courseId, currentLessonIdx = 0 } = context;
   
-  const course = getCourseById(courseId);
+  const course = courseId ? getCourseById(courseId) : undefined;
   
   if (!course) {
     return [{ label: 'Lab' }];

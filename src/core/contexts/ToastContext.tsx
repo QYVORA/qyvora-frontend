@@ -27,7 +27,7 @@ import { IconShield, IconCheck, IconX } from '@/shared/components/icons';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type ToastType = 'success' | 'error' | 'info' | 'warning';
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
 
 const TOAST_DURATION_MS = 5000;
 

@@ -261,7 +261,7 @@ const BootcampRoomPage: React.FC = () => {
   const isRoomComplete = completedRooms.has(`${phaseId}:${roomId}`);
   const quizModuleId = apiModule ? String(apiModule.moduleId) : '';
   const quizCourseId = apiCourse?.id || bootcampId || '';
-  const quizRoomId = room ? String(phase?.rooms.findIndex((r) => r.id === roomId) + 1) : '';
+  const quizRoomId = room ? String((phase?.rooms ?? []).findIndex((r) => r.id === roomId) + 1) : '';
 
   const goToStep = (idx: number) => {
     const isCheckpoint = Boolean(room && idx >= roomSteps.length);

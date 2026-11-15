@@ -49,7 +49,7 @@ const CommunityCard = () => {
       const response = await request.get<CommunityPayload>('/student/community');
       const payload = response.data;
       setData({
-        feed: asArray<CommunityPayload['feed'][number]>(payload?.feed),
+        feed: asArray<NonNullable<CommunityPayload['feed']>[number]>(payload?.feed),
         suggestions: asArray<CommunityStudent>(payload?.suggestions),
         followingCount: Number(payload?.followingCount ?? 0),
         followerCount: Number(payload?.followerCount ?? 0),

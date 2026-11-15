@@ -12,7 +12,7 @@ vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
   ),
 }));
 
-function renderStep(overrides: Parameters<typeof WalkthroughStep>[0] = {} as never) {
+function renderStep(overrides: Partial<Parameters<typeof WalkthroughStep>[0]> = {}) {
   return render(
     <WalkthroughStep
       stepIndex={0}

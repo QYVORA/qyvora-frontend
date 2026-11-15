@@ -36,7 +36,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
     setLoading(true);
     try {
       const key = `${moduleId}:${roomId}`;
-      const bankQuestions = ROOM_QUIZ_BANK[key];
+      const bankQuestions = (ROOM_QUIZ_BANK as Record<string, QuizQuestion[]>)[key];
       const questions: QuizQuestion[] = bankQuestions || FALLBACK_QUESTIONS.map((q) => ({
         ...q,
         correctIndex: q.correctIndex ?? 0,
@@ -107,7 +107,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                 <div className={`text-sm font-bold uppercase tracking-widest mb-2 ${result.passed ? 'text-accent' : 'text-danger'}`}>
                   {result.passed ? 'Passed' : 'Try Again'}
                 </div>
-                {result.passed && result.reward > 0 && (
+                {result.passed && (result.reward ?? 0) > 0 && (
                   <div className="text-xs text-text-muted">+{result.reward} CP earned</div>
                 )}
                 {!result.passed && (

@@ -554,6 +554,9 @@ export const ln: CommandHandler = (args, state) => {
     const finalRoot = addChildToPath(state.root, parentPath, symlinkNode, state.home);
     return { output: '', exitCode: 0, stateOverride: { root: finalRoot } };
   }
+  if (!srcNode) {
+    return { output: '', error: `ln: failed to create hard link '${dest}': No such file or directory`, exitCode: 1 };
+  }
   const { parentPath, name } = getParentPath(state, dest);
   const linkNode: VFSNode = {
     name, type: srcNode.type, content: srcNode.content,
@@ -751,7 +754,7 @@ export const unzip: CommandHandler = (args, state) => {
       };
       currentRoot = addChildToPath(currentRoot, parentPath, newFile, state.home);
     }
-    const inflating = (entries ?? []).map(f => `  inflating: ${f}`).join('\n');
+    const inflating = (entries ?? []).map((f: string) => `  inflating: ${f}`).join('\n');
     return { output: inflating, exitCode: 0, stateOverride: { root: currentRoot } };
   } catch {
     return { output: '', error: `unzip:  ${archive} is not a valid zip file`, exitCode: 1 };

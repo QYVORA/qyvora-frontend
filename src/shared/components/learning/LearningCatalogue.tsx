@@ -127,7 +127,10 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
             renderItem ? (
               <div key={item.key}>{renderItem(item)}</div>
             ) : (
-              <LearningCard key={item.key} {...item} />
+              (() => {
+                const { key, ...cardProps } = item;
+                return <LearningCard key={key} {...cardProps} />;
+              })()
             ),
           )}
         </div>
