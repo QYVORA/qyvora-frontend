@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { DiagramNode } from '../types';
 import {
+  DIAGRAM_CANVAS_MIN_HEIGHT,
   RESPONSIVE_BREAKPOINT,
   resolvePositions,
   layoutBounds,
@@ -70,6 +71,14 @@ describe('stackNodes', () => {
       'bottom-right',
     ]);
   });
+
+  it('spaces each node using its own height', () => {
+    const stacked = stackNodes([
+      { id: 'a', type: 'client', label: 'A', style: { height: 120 } },
+      { id: 'b', type: 'server', label: 'B' },
+    ]);
+    expect(stacked[1].position!.y).toBe(120 + 48);
+  });
 });
 
 describe('shouldStack', () => {
@@ -116,5 +125,25 @@ describe('responsiveLayout', () => {
     const result = responsiveLayout(small, 1024);
     expect(result.stacked).toBe(false);
     expect(result.fits).toBe(true);
+  });
+
+  it('never drops below the declared minimum canvas height', () => {
+    const small: DiagramNode[] = [
+      { id: 'a', type: 'client', label: 'A', position: { x: 0, y: 0 } },
+    ];
+    const result = responsiveLayout(small, 1024);
+    expect(result.canvasHeight).toBe(DIAGRAM_CANVAS_MIN_HEIGHT);
+  });
+
+  it('grows the canvas with the content instead of clamping tall stacks', () => {
+    const tall: DiagramNode[] = Array.from({ length: 12 }, (_, index) => ({
+      id: `n${index}`,
+      type: 'server' as const,
+      label: `Node ${index}`,
+      position: { x: 0, y: index * 200 },
+    }));
+    const result = responsiveLayout(tall, 360);
+    expect(result.stacked).toBe(true);
+    expect(result.canvasHeight).toBeGreaterThan(12 * 88);
   });
 });

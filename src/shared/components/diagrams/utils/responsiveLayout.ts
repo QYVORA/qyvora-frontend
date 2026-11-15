@@ -15,6 +15,7 @@
 import type { DiagramNode } from '../types';
 
 export const RESPONSIVE_BREAKPOINT = 640;
+export const DIAGRAM_CANVAS_MIN_HEIGHT = 260;
 
 const NODE_WIDTH = 180;
 const NODE_HEIGHT = 88;
@@ -38,7 +39,7 @@ export interface ResponsiveLayoutResult {
   stacked: boolean;
   /** Bounding box of the laid-out nodes. */
   bounds: LayoutBounds;
-  /** Suggested canvas height in px (before CSS clamping). */
+  /** Declared canvas height in px, including breathing room. */
   canvasHeight: number;
   /** True when the laid-out content fits the container without panning. */
   fits: boolean;
@@ -100,10 +101,12 @@ export function stackNodes(nodes: DiagramNode[]): DiagramNode[] {
     return a.position!.y - b.position!.y;
   });
 
-  return ordered.map((node, index) => ({
-    ...node,
-    position: { x: 0, y: index * (NODE_HEIGHT + GAP_Y) },
-  }));
+  let y = 0;
+  return ordered.map((node) => {
+    const positioned = { ...node, position: { x: 0, y } };
+    y += (node.style?.height ?? NODE_HEIGHT) + GAP_Y;
+    return positioned;
+  });
 }
 
 export function shouldStack(
@@ -135,7 +138,7 @@ export function responsiveLayout(
       nodes: resolved,
       stacked: false,
       bounds,
-      canvasHeight: bounds.height + PADDING * 2,
+      canvasHeight: Math.max(DIAGRAM_CANVAS_MIN_HEIGHT, bounds.height + PADDING * 2),
       fits: true,
     };
   }
@@ -143,9 +146,10 @@ export function responsiveLayout(
   const stacked = shouldStack(nodes, containerWidth);
   const laidOut = stacked ? stackNodes(nodes) : resolvePositions(nodes);
   const bounds = layoutBounds(laidOut);
-  const canvasHeight = stacked
-    ? laidOut.length * NODE_HEIGHT + Math.max(0, laidOut.length - 1) * GAP_Y + PADDING * 2
-    : bounds.height + PADDING * 2;
+  const canvasHeight = Math.max(
+    DIAGRAM_CANVAS_MIN_HEIGHT,
+    bounds.height + PADDING * 2
+  );
 
   return {
     nodes: laidOut,

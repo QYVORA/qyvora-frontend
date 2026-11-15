@@ -83,7 +83,10 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const update = () => setContainerWidth(el.clientWidth);
+    const update = () => {
+      const next = el.clientWidth;
+      setContainerWidth((prev) => (prev === next ? prev : next));
+    };
     update();
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(update);
@@ -126,15 +129,15 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
   useEffect(() => {
     const instance = rfInstance.current;
     if (!instance) return;
-    const frame = requestAnimationFrame(() => {
+    const timeout = window.setTimeout(() => {
       instance.fitView({
         padding: 0.2,
         maxZoom: 1,
         duration: prefersReducedMotion ? 0 : 200,
       });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [layout.stacked, containerWidth, prefersReducedMotion]);
+    }, prefersReducedMotion ? 0 : 120);
+    return () => window.clearTimeout(timeout);
+  }, [diagram.id, layout.stacked, containerWidth, prefersReducedMotion]);
   
   // Handle new connections (if interaction allows)
   const onConnect = useCallback<OnConnect>(
@@ -187,7 +190,7 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
       style={
         isFullscreen
           ? undefined
-          : { height: `clamp(260px, ${Math.round(layout.canvasHeight)}px, 70dvh)` }
+          : { height: `${Math.round(layout.canvasHeight)}px` }
       }
       {...containerProps}
     >
