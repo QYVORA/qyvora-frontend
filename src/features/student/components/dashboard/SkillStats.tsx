@@ -33,7 +33,7 @@ interface SkillStatsResult {
   average: number;
 }
 
-export const computeSkillStats = (modules: OverviewModule[]): SkillStatsResult => {
+export const computeSkillStats = (modules: OverviewModule[] = []): SkillStatsResult => {
   const bootcampCompleted = extractBootcampCompletedIds(modules);
   const allSkills = computeAllSkills(bootcampCompleted);
 
@@ -53,7 +53,7 @@ export const computeSkillStats = (modules: OverviewModule[]): SkillStatsResult =
   return { skills, average };
 };
 
-const SkillStats = ({ modules }: SkillStatsProps) => {
+const SkillStats = ({ modules = [] }: SkillStatsProps) => {
   const { skills, average } = computeSkillStats(modules);
   const prefersReduced = useReducedMotion();
 

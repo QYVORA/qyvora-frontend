@@ -9,7 +9,7 @@ interface WeeklyOperationCardProps {
 }
 
 const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) => {
-  const { weeklyOperation: operation, weeklyStatus: status, weeklyDaysRemaining: daysRemaining, weeklyProgress: progress, weeklyCpAwarded: cpAwarded } = engagement;
+  const { weeklyOperation: operation, weeklyStatus: status, weeklyDaysRemaining: daysRemaining, weeklyProgress: progress, weeklyCpAwarded: cpAwarded } = engagement ?? ({} as EngagementResponse);
   const steps = operation?.steps ?? [];
 
   if (loading) {

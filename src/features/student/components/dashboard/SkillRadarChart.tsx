@@ -20,7 +20,7 @@ const polygonPerimeter = (points: string): number => {
   return len;
 };
 
-const SkillRadarChart = ({ data }: SkillRadarChartProps) => {
+const SkillRadarChart = ({ data = [] }: SkillRadarChartProps) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();

@@ -21,6 +21,9 @@ interface LeagueCardProps {
  * action links to the existing competitive leaderboard.
  */
 const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) => {
+  const safeCp = Number(cp ?? 0);
+  const safeRankName = rankName || 'Unranked';
+  const safeStreakDays = Number(streakDays ?? 0);
   const progress = Math.max(0, Math.min(100, Math.round(Number(progression?.progress ?? 0))));
   const nextName = progression?.next?.name;
   const pointsToNext = Number(progression?.pointsToNext ?? 0);
@@ -42,17 +45,17 @@ const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) 
 
       <div className="grid grid-cols-3 gap-2 rounded-xl border border-border-subtle bg-surface-raised/40 p-3 text-center">
         <div>
-          <p className="font-mono text-lg font-black text-text-primary">{cp.toLocaleString()}</p>
+          <p className="font-mono text-lg font-black text-text-primary">{safeCp.toLocaleString()}</p>
           <p className="type-meta mt-0.5">CP</p>
         </div>
         <div className="border-x border-border-subtle">
-          <p className="font-mono text-lg font-black text-accent">{rankName}</p>
+          <p className="font-mono text-lg font-black text-accent">{safeRankName}</p>
           <p className="type-meta mt-0.5">Rank</p>
         </div>
         <div>
           <p className="flex items-center justify-center gap-1 font-mono text-lg font-black text-text-primary">
             <Flame className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            {streakDays}d
+            {safeStreakDays}d
           </p>
           <p className="type-meta mt-0.5">Streak</p>
         </div>

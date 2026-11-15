@@ -8,7 +8,7 @@ interface DailyMissionCardProps {
 }
 
 const DailyMissionCard = ({ engagement, loading }: DailyMissionCardProps) => {
-  const { mission, status, cpAwarded } = engagement;
+  const { mission, status, cpAwarded } = engagement ?? ({} as EngagementResponse);
 
   const difficultyVariant = {
     beginner: 'accent' as const,

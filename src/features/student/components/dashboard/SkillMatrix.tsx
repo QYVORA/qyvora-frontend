@@ -20,7 +20,7 @@ interface SkillMatrixProps {
   modules: OverviewModule[];
 }
 
-const SkillMatrix = ({ modules }: SkillMatrixProps) => {
+const SkillMatrix = ({ modules = [] }: SkillMatrixProps) => {
 
   const radarData = useMemo(() => {
     const bootcampCompleted = extractBootcampCompletedIds(modules);
