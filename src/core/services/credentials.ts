@@ -24,7 +24,7 @@
  * an error state rather than an invented list.
  */
 
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -101,7 +101,7 @@ function toLearnerCredential(raw: unknown): LearnerCredential | null {
  * load".
  */
 export async function getUserCredentials(userId: string): Promise<LearnerCredential[]> {
-  const { data } = await api.get(`/credentials/user/${encodeURIComponent(userId)}`);
+  const { data } = await request.get(`/credentials/user/${encodeURIComponent(userId)}`);
   const payload = data as { credentials?: unknown };
   if (!Array.isArray(payload?.credentials)) return [];
   return payload.credentials
@@ -123,7 +123,7 @@ export async function getUserCredentials(userId: string): Promise<LearnerCredent
 export async function claimCredentials(
   program?: CredentialProgram,
 ): Promise<LearnerCredential[]> {
-  const { data } = await api.post('/credentials/claim', program ? { program } : {});
+  const { data } = await request.post('/credentials/claim', program ? { program } : {});
   const payload = data as { credentials?: unknown; credential?: unknown };
 
   const rawList = Array.isArray(payload?.credentials)

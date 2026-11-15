@@ -12,7 +12,7 @@
  * See `docs/PWA.md` for the caching model and `public/sw.js` for the worker.
  */
 
-import api from './api';
+import request from './request';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -290,7 +290,7 @@ export async function tryAutoSubscribePush(): Promise<void> {
   if (permission !== 'granted') return;
 
   try {
-    const { data } = await api.get<{ publicKey: string }>('/push/vapid-public-key');
+    const { data } = await request.get<{ publicKey: string }>('/push/vapid-public-key');
     if (!data?.publicKey) return;
 
     const registration = await navigator.serviceWorker.ready;
@@ -305,7 +305,7 @@ export async function tryAutoSubscribePush(): Promise<void> {
       applicationServerKey: urlBase64ToUint8Array(data.publicKey),
     });
 
-    await api.post('/push/subscribe', subscription.toJSON());
+    await request.post('/push/subscribe', subscription.toJSON());
   } catch {
     /* silent fail — push is best-effort */
   }

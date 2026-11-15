@@ -18,7 +18,7 @@
  */
 
 import axios, { AxiosError } from 'axios';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -174,7 +174,7 @@ export async function verifyCredential(raw: string): Promise<VerificationResult>
   }
 
   try {
-    const { data } = await api.get(`/credentials/verify/${encodeURIComponent(credentialId)}`);
+    const { data } = await request.get(`/credentials/verify/${encodeURIComponent(credentialId)}`);
     const mapped = mapApiResponse(credentialId, data);
     // Endpoint answered but with no usable credential — treat as not found.
     if (!mapped) return { state: 'not-found', credentialId, source: 'api' };

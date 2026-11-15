@@ -22,7 +22,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import api, {
+import request, {
   clearAuthStorage,   // Wipes all locally stored auth data on logout / auth failure
   setAccessToken,     // Stores a short-lived access token returned after login
   setAuthSessionHint, // Marks that a session likely exists, avoids 401 noise for guests
@@ -187,7 +187,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
    * Throws on network error or 401 — callers are responsible for catching.
    */
   const refreshMe = async () => {
-    const meRes = await api.get('/auth/me');
+    const meRes = await request.get('/auth/me');
     // /auth/me succeeding confirms a valid session exists — record the hint
     // so future page loads know to attempt silent restoration.
     setAuthSessionHint(true);
@@ -239,7 +239,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const password = String(credentials?.password || '');
     const isAdminRoute = !!credentials?.isAdminRoute;
 
-    const res = await api.post('/auth/login', { email, password, isAdminRoute });
+    const res = await request.post('/auth/login', { email, password, isAdminRoute });
 
     // The backend signals a forced password change by returning this flag.
     // We throw a typed error rather than returning a special value so the
@@ -277,7 +277,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
    */
   const logout = async () => {
     try {
-      await api.post('/auth/logout', {});
+      await request.post('/auth/logout', {});
     } catch {
       // Network errors during logout are non-fatal — we always clear local
       // state in the finally block below, so the user will be logged out
