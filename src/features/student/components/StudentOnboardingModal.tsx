@@ -1,10 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/core/contexts/AuthContext';
-import request from '@/core/services/api';
+import { useToast } from '@/core/contexts/ToastContext';
+import request from '@/core/services/request';
 import { usePopupManager } from '@/core/hooks/usePopupManager';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import { IconShield, IconTarget, IconLeaderboard, IconArrowRight } from '@/shared/components/icons';
+import {
+  getLocalOnboardingState,
+  setLocalOnboardingState,
+  type OnboardingLocalState,
+} from '@/features/student/utils/onboarding';
 
 /**
  * Multi-step onboarding modal that appears when a student has not completed
@@ -12,69 +18,130 @@ import { IconShield, IconTarget, IconLeaderboard, IconArrowRight } from '@/share
  * Hacker Protocol Bootcamp.
  *
  * Server state (onboardingCompletedAt / onboardingSkippedAt) is authoritative.
- * localStorage is used only to avoid re-showing after dismiss within the same
- * session — it does NOT override a server-side skip/complete.
+ * A device-scoped fallback is also stored after a choice so a failed write
+ * (for example a proxy returning 400) cannot make the modal reappear on every
+ * dashboard visit.
  *
  * Uses usePopupManager('onboarding', 0) — absolute highest priority popup slot.
- * After onboarding completes, the guided tutorial (priority 2) can auto-show.
+ * The slot is only claimed while onboarding is actually needed; otherwise the
+ * guided tour (priority 2) would be starved by an invisible modal.
  */
 const StudentOnboardingModal: React.FC = () => {
   const { user, refreshMe } = useAuth();
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   const completedOnServer = Boolean(user?.onboardingCompletedAt);
   const skippedOnServer = Boolean(user?.onboardingSkippedAt);
+  const [localState, setLocalState] = useState<OnboardingLocalState>(getLocalOnboardingState);
 
   const needsOnboarding = useMemo(() => {
+    // Do not show anything until the auth session has resolved. A null user is
+    // either a guest or a session that is still restoring; neither should see
+    // the student welcome modal.
+    if (!user) return false;
     if (completedOnServer || skippedOnServer) return false;
-    return true;
-  }, [completedOnServer, skippedOnServer]);
+    return localState === null;
+  }, [user, completedOnServer, skippedOnServer, localState]);
 
-  const { isVisible, onDismiss } = usePopupManager('onboarding', 0);
-  const onDismissRef = useRef(onDismiss);
-  onDismissRef.current = onDismiss;
-
-  useEffect(() => () => { onDismissRef.current(); }, []);
-
-  // Release the priority-0 slot whenever onboarding isn't needed. The slot can
-  // be claimed LATER than mount — e.g. held by the consent banner first, then
-  // handed to this modal once the banner is dismissed. Re-evaluating on every
-  // visibility change (not just mount) prevents a stuck, invisible popup from
-  // blocking the guided tour (priority 2).
-  useEffect(() => {
-    if (!needsOnboarding && isVisible) onDismiss();
-  }, [needsOnboarding, isVisible, onDismiss]);
+  const { isVisible, onDismiss } = usePopupManager(
+    'onboarding',
+    0,
+    needsOnboarding,
+    { escapeToDismiss: false },
+  );
 
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  // Guards against Radix emitting a final onOpenChange(false) while the dialog
+  // unmounts after a choice was already persisted (which would overwrite a
+  // completed onboarding with a skip).
+  const choiceMadeRef = useRef(false);
 
   const isEnrolled = user?.bootcampStatus !== 'not_enrolled';
   const totalSteps = 4;
 
-  const ONBOARDING_STEPS = [["Welcome to QYVORA", "Your cybersecurity training platform. Learn offensive and defensive security through hands-on bootcamps, labs, and simulations."], ["Your First Mission", "Start with the Hacker Protocol Bootcamp. This is the foundational path that teaches you the fundamentals before you tackle advanced labs and simulations."], ["Why Start Here", "The bootcamp covers the core skills you need. Once you complete the fundamentals, you'll unlock attack labs, security simulations, and advanced tooling."], ["Register for Bootcamp", "Ready to begin? Register for the Hacker Protocol Bootcamp and start earning CyberPoints."]];
+  const ONBOARDING_STEPS = [
+    [
+      'Welcome to QYVORA',
+      'Your cybersecurity training platform. Learn offensive and defensive security through hands-on bootcamps, labs, and simulations.',
+    ],
+    [
+      'Your first mission',
+      'Start with the Hacker Protocol Bootcamp. It is the foundational path that teaches the fundamentals before advanced labs and simulations.',
+    ],
+    [
+      'Why start here',
+      'The bootcamp covers the core skills you need. Once you complete the fundamentals, you unlock attack labs, security simulations, and advanced tooling.',
+    ],
+    [
+      'Register for bootcamp',
+      'Ready to begin? Register for the Hacker Protocol Bootcamp and start earning CyberPoints.',
+    ],
+  ];
 
-  const handleSkip = useCallback(async () => {
-    setSubmitting(true);
-    try {
-      await request.post('/profile/onboarding/skip');
-      await refreshMe();
-    } catch { /* best-effort */ }
-    onDismiss();
-  }, [refreshMe, onDismiss]);
+  /**
+   * Persists the user's choice. The server write is best-effort: if it fails
+   * (network, proxy, stale session) the choice is still stored on this device
+   * so the modal cannot trap the user in a loop. A successful write refreshes
+   * the auth user so every other surface sees the new state immediately.
+   */
+  const persistChoice = useCallback(
+    async (choice: Exclude<OnboardingLocalState, null>) => {
+      choiceMadeRef.current = true;
+      setSubmitting(true);
+      const path =
+        choice === 'complete' ? '/profile/onboarding/complete' : '/profile/onboarding/skip';
+      let synced = false;
+
+      try {
+        // Send an explicit empty object. Some proxies/WAFs reject a JSON POST
+        // with no body at all; `{}` is the safest cross-environment shape.
+        await request.post(path, {});
+        synced = true;
+      } catch (error) {
+        console.warn(`[onboarding] ${path} failed`, error);
+      }
+
+      if (synced) {
+        try {
+          await refreshMe();
+        } catch {
+          /* non-fatal — local state already reflects the choice */
+        }
+        addToast(
+          choice === 'complete'
+            ? 'Onboarding complete. Welcome to QYVORA.'
+            : 'Onboarding skipped. You can replay the tour from the dashboard.',
+          'success',
+        );
+      } else {
+        addToast(
+          'Saved on this device. We could not reach the server, so your choice will sync later.',
+          'warning',
+        );
+      }
+
+      setLocalState(choice);
+      setLocalOnboardingState(choice);
+      setSubmitting(false);
+      onDismiss();
+    },
+    [addToast, onDismiss, refreshMe],
+  );
+
+  const handleSkip = useCallback(() => {
+    void persistChoice('skip');
+  }, [persistChoice]);
 
   const handleComplete = useCallback(async () => {
-    setSubmitting(true);
-    try {
-      await request.post('/profile/onboarding/complete');
-      await refreshMe();
-    } catch { /* best-effort */ }
-    onDismiss();
+    await persistChoice('complete');
     navigate('/dashboard/bootcamps/bc_1775270338500');
-  }, [refreshMe, onDismiss, navigate]);
+  }, [persistChoice, navigate]);
 
   const handleNext = useCallback(() => {
     if (step < totalSteps - 1) setStep(step + 1);
-    else handleComplete();
+    else void handleComplete();
   }, [step, handleComplete]);
 
   if (!needsOnboarding || !isVisible) return null;
@@ -96,7 +163,7 @@ const StudentOnboardingModal: React.FC = () => {
           </div>
 
           {/* Step body */}
-          <p className="text-sm text-text-muted font-mono leading-relaxed max-w-sm">
+          <p className="max-w-sm font-mono text-sm leading-relaxed text-text-muted">
             {ONBOARDING_STEPS[step][1]}
           </p>
 
@@ -113,24 +180,24 @@ const StudentOnboardingModal: React.FC = () => {
           </div>
 
           {/* CTA */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full pt-2">
+          <div className="flex w-full flex-col items-center gap-3 pt-2 sm:flex-row">
             {step < totalSteps - 1 && (
               <button
                 onClick={handleSkip}
                 disabled={submitting}
-                className="btn-secondary !py-2.5 !rounded-xl text-xs w-full sm:w-auto"
+                className="btn-secondary !rounded-xl !py-2.5 text-xs w-full sm:w-auto"
               >
-                {"Skip"}
+                Skip
               </button>
             )}
             <button
               onClick={handleNext}
               disabled={submitting}
-              className="btn-primary !py-2.5 !rounded-xl text-xs w-full sm:w-auto flex items-center justify-center gap-1.5"
+              className="btn-primary !rounded-xl !py-2.5 text-xs w-full sm:w-auto flex items-center justify-center gap-1.5"
             >
               {step === totalSteps - 1
-                ? (isEnrolled ? "Continue Bootcamp" : "Register for Hacker Protocol Bootcamp")
-                : "Next"}
+                ? (isEnrolled ? 'Continue bootcamp' : 'Register for Hacker Protocol Bootcamp')
+                : 'Next'}
               <IconArrowRight size={14} />
             </button>
           </div>

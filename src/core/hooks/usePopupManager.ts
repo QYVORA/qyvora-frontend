@@ -72,10 +72,26 @@ function dismissCurrentPopup() {
  * - While a popup is active, pressing Escape dismisses it (the same single
  *   active slot guard means at most one popup reacts to a keypress).
  */
-export function usePopupManager(id: string, priority: number, enabled = true) {
+export interface PopupManagerOptions {
+  /**
+   * When false, Escape does not dismiss this popup through the queue. The
+   * component owns the key (e.g. a Radix Dialog that also needs to persist a
+   * "skipped" choice before closing).
+   */
+  escapeToDismiss?: boolean;
+}
+
+export function usePopupManager(
+  id: string,
+  priority: number,
+  enabled = true,
+  options: PopupManagerOptions = {},
+) {
   const [isVisible, setIsVisible] = useState(false);
   const priorityRef = useRef(priority);
   priorityRef.current = priority;
+  const escapeToDismissRef = useRef(options.escapeToDismiss ?? true);
+  escapeToDismissRef.current = options.escapeToDismiss ?? true;
   const onDismissRef = useRef<() => void>(() => {});
   onDismissRef.current = () => {
     if (activePopupId === id) {
@@ -97,7 +113,7 @@ export function usePopupManager(id: string, priority: number, enabled = true) {
       if (activePopupId !== id) setIsVisible(false);
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && activePopupId === id) {
+      if (e.key === 'Escape' && activePopupId === id && escapeToDismissRef.current) {
         e.preventDefault();
         onDismissRef.current();
       }
