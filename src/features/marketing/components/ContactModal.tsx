@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Mail, Send, MessageSquare, AlertCircle, User } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import api from '../../../core/services/api';
+import request from '../../../core/services/api';
 import { Dialog, DialogContent } from '../../../shared/components/ui/Dialog';
 import Button from '../../../shared/components/ui/Button';
 import { cn } from '../../../shared/utils/cn';
@@ -89,7 +89,7 @@ const ContactModalHost: React.FC = () => {
 
     try {
       const formData = new FormData(event.currentTarget);
-      await api.post('/public/contact', {
+      await request.post('/public/contact', {
         name: formData.get('name'),
         email: formData.get('email'),
         subject: `[${contactType === 'student' ? 'Student' : 'Business'}] Contact Form Inquiry`,

@@ -6,7 +6,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 
 type StatusLevel = 'operational' | 'degraded' | 'outage' | 'unknown';
@@ -86,7 +86,7 @@ const StatusPage: React.FC = () => {
     else setLoading(true);
     setError('');
     try {
-      const response = await api.get<StatusResponse>('/public/status');
+      const response = await request.get<StatusResponse>('/public/status');
       const payload = asRecord(response.data);
       setData({
         status: toStatusLevel(payload.status),

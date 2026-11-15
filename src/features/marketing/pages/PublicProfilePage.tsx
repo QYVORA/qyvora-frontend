@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { IconArrowLeft } from '@/shared/components/icons';
 import { User, TrendingUp, Calendar } from 'lucide-react';
 import NotFoundPage from '@/shared/pages/NotFoundPage';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import PageLoader from '@/shared/components/PageLoader';
 import SEO from '@/shared/components/SEO';
 import { buildPersonProfile, toAbsoluteUrl } from '@/shared/seo/schema';
@@ -36,7 +36,7 @@ const PublicProfile: React.FC = () => {
   useEffect(() => {
     if (!handle) { setNotFound(true); setLoading(false); return; }
     let mounted = true;
-    api.get(`/public/users/${encodeURIComponent(handle)}`)
+    request.get(`/public/users/${encodeURIComponent(handle)}`)
       .then((res) => { if (mounted) setProfileApi(res.data || null); })
       .catch(() => { if (mounted) setNotFound(true); })
       .finally(() => { if (mounted) setLoading(false); });
@@ -46,7 +46,7 @@ const PublicProfile: React.FC = () => {
   useEffect(() => {
     if (!handle) return;
     let mounted = true;
-    api.get(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
+    request.get(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
       .then((res) => {
         if (!mounted) return;
         const dates = asRecord(res.data?.activityDates);

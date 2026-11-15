@@ -21,7 +21,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import api from '../../../core/services/api';
+import request from '../../../core/services/api';
 import { asArray } from '../../../shared/utils/safeData';
 import type {
   BackendStats,
@@ -111,9 +111,9 @@ export const useLandingData = () => {
     // error and returns null so a single failing endpoint does not prevent
     // the others from populating the UI.
     Promise.all([
-      api.get('/public/landing-stats').catch(() => null),
-      api.get('/public/bootcamps').catch(() => null),
-      api.get('/public/cp-products').catch(() => null),
+      request.get('/public/landing-stats').catch(() => null),
+      request.get('/public/bootcamps').catch(() => null),
+      request.get('/public/cp-products').catch(() => null),
     ]).then(([statsRes, bootcampsRes, marketRes]) => {
       if (!mounted) return;
 

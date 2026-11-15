@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 type CallStatus = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -51,7 +51,7 @@ const CallRequestForm: React.FC = () => {
     ].join('\n');
 
     try {
-      await api.post('/public/contact', {
+      await request.post('/public/contact', {
         name: formData.get('name'),
         email: formData.get('email'),
         subject: `[Website] Call request — ${topic}`,

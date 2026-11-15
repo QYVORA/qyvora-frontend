@@ -9,7 +9,7 @@ import Input from '@/shared/components/ui/Input';
 import { Card } from '@/shared/components/ui/Card';
 import CallRequestForm from '@/features/marketing/components/CallRequestForm';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 type ContactStatus = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -55,7 +55,7 @@ const ContactPage: React.FC = () => {
 
     try {
       const formData = new FormData(event.currentTarget);
-      await api.post('/public/contact', {
+      await request.post('/public/contact', {
         name: formData.get('name'),
         email: formData.get('email'),
         subject: '[Website] Contact Form Inquiry',

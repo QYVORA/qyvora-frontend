@@ -9,7 +9,7 @@ import { Card } from '@/shared/components/ui/Card';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 type VerifyState = 'idle' | 'loading' | 'processing' | 'success' | 'failed' | 'timeout' | 'error';
 
@@ -106,7 +106,7 @@ const QosePaymentResultPage = () => {
       if (cancelled) return;
 
       try {
-        const { data } = await api.get<VerifyResponse>(
+        const { data } = await request.get<VerifyResponse>(
           `/qose/verify/${encodeURIComponent(reference)}`
         );
         if (cancelled) return;
@@ -171,7 +171,7 @@ const QosePaymentResultPage = () => {
     setLinking(true);
     setLinkError('');
     try {
-      await api.post('/qose/claim', { reference });
+      await request.post('/qose/claim', { reference });
       addToast('Payment linked to your account.', 'success');
       navigate('/dashboard/qose');
     } catch (err) {
@@ -189,7 +189,7 @@ const QosePaymentResultPage = () => {
     setContinuing(true);
     setContinueError('');
     try {
-      const { data } = await api.post('/qose/continue', { registrationId: registration.id });
+      const { data } = await request.post('/qose/continue', { registrationId: registration.id });
       const authorizationUrl = String(data?.authorizationUrl || '');
       if (!/^https:\/\//i.test(authorizationUrl)) {
         throw new Error('The payment provider did not return a valid checkout URL.');

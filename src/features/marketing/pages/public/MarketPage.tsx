@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ArrowRight, ShoppingBag } from 'lucide-react';
 import { IconLock, IconMarketplace } from '@/shared/components/icons';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { Skeleton, ErrorState, BatchPagination } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
@@ -24,7 +24,7 @@ const MarketPage = () => {
     let mounted = true;
     setLoading(true);
     setError('');
-    api.get('/public/cp-products').then((r) => {
+    request.get('/public/cp-products').then((r) => {
       if (!mounted) return;
       const items = Array.isArray(r.data?.items) ? r.data.items : [];
       setProducts(items);
