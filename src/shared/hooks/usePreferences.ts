@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import api from '../../core/services/api';
+import { asRecord } from '../utils/safeData';
 
 export interface UserPreferences {
   notifications: {
@@ -42,6 +43,19 @@ const DEFAULT_PREFS: UserPreferences = {
   display: { theme: 'dark', language: 'en', compactMode: false, showAnimations: true, fontSize: 'medium', codeFontSize: 14, codeFontFamily: 'Fira Code', codeLineNumbers: true, codeMinimap: false },
 };
 
+function mergeSection<T extends object>(defaults: T, value: unknown): T {
+  return { ...defaults, ...asRecord(value) } as T;
+}
+
+function mergePreferences(value: unknown): UserPreferences {
+  const raw = asRecord(value);
+  return {
+    notifications: mergeSection(DEFAULT_PREFS.notifications, raw.notifications),
+    learning: mergeSection(DEFAULT_PREFS.learning, raw.learning),
+    display: mergeSection(DEFAULT_PREFS.display, raw.display),
+  };
+}
+
 export function usePreferences() {
   const [preferences, setPreferences] = useState<UserPreferences>(DEFAULT_PREFS);
   const [loading, setLoading] = useState(true);
@@ -52,7 +66,7 @@ export function usePreferences() {
     api.get('/profile/preferences')
       .then((res) => {
         if (mounted && res.data?.preferences) {
-          setPreferences(res.data.preferences);
+          setPreferences(mergePreferences(res.data.preferences));
         }
       })
       .catch(() => {})
@@ -65,7 +79,7 @@ export function usePreferences() {
     try {
       const res = await api.put('/profile/preferences', updates);
       if (res.data?.preferences) {
-        setPreferences(res.data.preferences);
+        setPreferences(mergePreferences(res.data.preferences));
       }
       return true;
     } catch {

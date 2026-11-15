@@ -10,7 +10,7 @@ export const fmtShort = (n: number) => {
 
 export function buildKpis(txs: CpTx[], days: number): KpiData {
   const cutoff = Date.now() - days * 86_400_000;
-  const recent = txs.filter(t => new Date(t.createdAt).getTime() >= cutoff);
+  const recent = txs.filter(t => (t.createdAt ? new Date(t.createdAt).getTime() : 0) >= cutoff);
   let totalIssued = 0, totalBurned = 0;
   const userEarnings = new Map<string, number>();
   for (const tx of recent) {
@@ -40,7 +40,7 @@ export function buildCandles(txs: CpTx[], days: number): Candle[] {
   keys.forEach(k => buckets.set(k, { issued: 0, burned: 0, txCount: 0 }));
   const cutoff = now - days * 86_400_000;
   for (const tx of txs) {
-    const ts = new Date(tx.createdAt).getTime();
+    const ts = tx.createdAt ? new Date(tx.createdAt).getTime() : 0;
     if (ts < cutoff) continue;
     const key = new Date(ts).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
     const b = buckets.get(key);

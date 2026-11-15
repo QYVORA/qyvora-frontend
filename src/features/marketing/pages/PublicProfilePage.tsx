@@ -7,6 +7,7 @@ import api from '@/core/services/api';
 import PageLoader from '@/shared/components/PageLoader';
 import SEO from '@/shared/components/SEO';
 import { buildPersonProfile, toAbsoluteUrl } from '@/shared/seo/schema';
+import { asRecord } from '@/shared/utils/safeData';
 import ProfileIdentityBlock from '@/shared/components/profile/ProfileIdentityBlock';
 import ProfileLayout from '@/shared/components/profile/ProfileLayout';
 import RankLevelCard from '@/shared/components/profile/RankLevelCard';
@@ -46,7 +47,15 @@ const PublicProfile: React.FC = () => {
     if (!handle) return;
     let mounted = true;
     api.get(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
-      .then((res) => { if (mounted && res.data?.activityDates) setActivityDates(res.data.activityDates); })
+      .then((res) => {
+        if (!mounted) return;
+        const dates = asRecord(res.data?.activityDates);
+        const normalized: Record<string, number> = {};
+        for (const [key, value] of Object.entries(dates)) {
+          if (typeof value === 'number' && Number.isFinite(value)) normalized[key] = value;
+        }
+        setActivityDates(normalized);
+      })
       .catch(() => { /* ignore */ });
     return () => { mounted = false; };
   }, [handle]);

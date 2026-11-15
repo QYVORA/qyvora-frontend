@@ -20,7 +20,8 @@ import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { scrollToStepId } from '@/shared/utils/scrollToStep';
 import { useRoomSession } from '@/features/student/hooks/useRoomSession';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
-import type { ApiCourse } from '@/features/student/components/bootcamp-room/types';
+import type { ApiCourse, ApiModule, ApiRoom } from '@/features/student/components/bootcamp-room/types';
+import { asArray } from '@/shared/utils/safeData';
 import SEO from '@/shared/components/SEO';
 import { BootcampRoomSkeleton } from '@/features/student/components/StudentSkeletons';
 
@@ -102,7 +103,15 @@ const BootcampRoomPage: React.FC = () => {
       const query = bootcampId ? `?bootcampId=${encodeURIComponent(bootcampId)}` : '';
       const courseRes = await api.get(`/student/course${query}`);
       if (!mountedRef.current) return;
-      setApiCourse(courseRes.data as ApiCourse);
+      const payload = courseRes.data as ApiCourse | null;
+      setApiCourse(payload && typeof payload === 'object' ? {
+        id: String(payload.id || ''),
+        title: String(payload.title || ''),
+        modules: asArray<ApiModule>(payload.modules).map((mod) => ({
+          ...mod,
+          rooms: asArray<ApiRoom>(mod?.rooms),
+        })),
+      } : null);
     } catch {
       if (!mountedRef.current) return;
       setApiCourse(null);
@@ -241,6 +250,7 @@ const BootcampRoomPage: React.FC = () => {
 
   const phase = BOOTCAMP_CONFIG.phases.find((p) => p.id === phaseId);
   const room = phase?.rooms.find((r) => r.id === roomId);
+  const roomSteps = room?.steps ?? [];
   const moduleNumber = phaseId ? Number.parseInt(phaseId.replace('phase', ''), 10) : Number.NaN;
   const apiModule = apiCourse?.modules.find((mod) => mod.moduleId === moduleNumber);
   const apiRoom = apiModule?.rooms.find(
@@ -254,7 +264,7 @@ const BootcampRoomPage: React.FC = () => {
   const quizRoomId = room ? String(phase?.rooms.findIndex((r) => r.id === roomId) + 1) : '';
 
   const goToStep = (idx: number) => {
-    const isCheckpoint = Boolean(room && idx >= room.steps.length);
+    const isCheckpoint = Boolean(room && idx >= roomSteps.length);
     setCurrentStepIdx(idx);
     setSearchParams((prev) => {
       prev.set('step', String(idx));
@@ -333,10 +343,10 @@ const BootcampRoomPage: React.FC = () => {
     );
   }
 
-  const tasks: LearningTask[] = room.steps.map((step, index) => ({
+  const tasks: LearningTask[] = roomSteps.map((step, index) => ({
     id: `${phaseId}-${roomId}-step-${index + 1}`,
     title: step.title,
-    description: viewedSteps.has(index) ? 'Viewed' : index === currentStepIdx ? 'Current task' : `${index + 1} of ${room.steps.length}`,
+    description: viewedSteps.has(index) ? 'Viewed' : index === currentStepIdx ? 'Current task' : `${index + 1} of ${roomSteps.length}`,
     completed: viewedSteps.has(index),
     content: (
       <StepCard
@@ -366,7 +376,7 @@ const BootcampRoomPage: React.FC = () => {
           onClose={() => {}}
           onPassed={() => {
             setQuizPassed(true);
-            const allStepsViewed = room.steps.every((_, index) => viewedSteps.has(index));
+            const allStepsViewed = roomSteps.every((_, index) => viewedSteps.has(index));
             if (allStepsViewed && phaseId && roomId) markRoomComplete(phaseId, roomId);
           }}
         />
@@ -374,14 +384,14 @@ const BootcampRoomPage: React.FC = () => {
     });
   }
 
-  const activeTaskId = currentStepIdx < room.steps.length
+  const activeTaskId = currentStepIdx < roomSteps.length
     ? tasks[currentStepIdx]?.id
     : tasks.find((task) => task.id === 'room-final-quiz')?.id;
-  const nextIncompleteIdx = room.steps.findIndex((_, index) => !viewedSteps.has(index));
+  const nextIncompleteIdx = roomSteps.findIndex((_, index) => !viewedSteps.has(index));
   const continueIndex = nextIncompleteIdx >= 0
     ? nextIncompleteIdx
     : quizModuleId && !quizPassed
-      ? room.steps.length
+      ? roomSteps.length
       : 0;
 
   return (
@@ -411,15 +421,15 @@ const BootcampRoomPage: React.FC = () => {
         heroArtSrc={hpbLogo}
         stats={[
           { label: "min", value: room.estimatedMinutes },
-          { label: "steps", value: room.steps.length },
+          { label: "steps", value: roomSteps.length },
           { label: "in session", value: formatTime(timeSpent) },
           ...(isRoomComplete
             ? [{ label: "complete", value: '\u2713', accent: true }]
             : []),
         ]}
         progress={{
-          value: room.steps.length > 0 ? (viewedSteps.size / room.steps.length) * 100 : 0,
-          label: `${viewedSteps.size} / ${room.steps.length} steps`,
+          value: roomSteps.length > 0 ? (viewedSteps.size / roomSteps.length) * 100 : 0,
+          label: `${viewedSteps.size} / ${roomSteps.length} steps`,
         }}
         actions={
           <Button variant="secondary" onClick={() => goToStep(continueIndex)}>
@@ -427,7 +437,7 @@ const BootcampRoomPage: React.FC = () => {
           </Button>
         }
       >
-          {room.steps.length === 0 ? (
+          {roomSteps.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center">
               <BookOpen className="h-12 w-12 text-text-muted opacity-20 mb-4" />
               <p className="text-base font-bold text-text-muted">{"No steps available yet"}</p>
@@ -447,11 +457,11 @@ const BootcampRoomPage: React.FC = () => {
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border-subtle bg-surface px-6 py-5">
                 <p className="text-sm text-text-secondary">
                   <span className="font-medium tabular-nums text-text-primary">{viewedSteps.size}</span>
-                  {` of ${room.steps.length} tasks viewed`}
+                  {` of ${roomSteps.length} tasks viewed`}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {quizModuleId && !quizPassed && (
-                    <Button variant="secondary" onClick={() => goToStep(room.steps.length)}>
+                    <Button variant="secondary" onClick={() => goToStep(roomSteps.length)}>
                       {"Go to checkpoint"}
                     </Button>
                   )}

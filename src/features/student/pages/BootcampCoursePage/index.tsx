@@ -15,7 +15,8 @@ import { LearningAccordion, LearningFilterStrip } from '@/shared/components/lear
 import type { LearningAccordionItem } from '@/shared/components/learning/LearningAccordion';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
-import type { Course } from '@/features/student/components/bootcamp-course/types';
+import type { Course, Module, Room } from '@/features/student/components/bootcamp-course/types';
+import { asArray } from '@/shared/utils/safeData';
 
 /**
  * BootcampCourse — the single bootcamp overview/task page.
@@ -59,7 +60,15 @@ const BootcampCourse: React.FC = () => {
       const query = bootcampId ? `?bootcampId=${encodeURIComponent(bootcampId)}` : '';
       const courseRes = await api.get(`/student/course${query}`).catch(() => null);
       if (!mountedRef.current) return;
-      setCourse(courseRes?.data ? (courseRes.data as Course) : null);
+      const payload = courseRes?.data as Course | null;
+      setCourse(payload && typeof payload === 'object' ? {
+        id: String(payload.id || ''),
+        title: String(payload.title || ''),
+        modules: asArray<Module>(payload.modules).map((mod) => ({
+          ...mod,
+          rooms: asArray<Room>(mod?.rooms),
+        })),
+      } : null);
       setLastSyncNow('bootcamp-course');
       setSyncError('');
     } catch {

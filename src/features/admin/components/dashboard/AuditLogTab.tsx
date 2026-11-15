@@ -5,6 +5,7 @@ import { IconChevronRight, IconClock } from '@/shared/components/icons';
 import api from '@/core/services/api';
 import { Skeleton, ErrorState } from '@/shared/components/ui';
 import type { AuditLogEntry } from '@/features/admin/types/admin.types';
+import { asArray } from '@/shared/utils/safeData';
 
 const AuditLogTab = () => {
   const navigate = useNavigate();
@@ -31,11 +32,11 @@ const AuditLogTab = () => {
       if (dateTo) params.set('dateTo', dateTo);
       if (correlationFilter.trim()) params.set('correlationId', correlationFilter.trim());
       const res = await api.get(`/admin/audit-log?${params}`);
-      setEntries(res.data?.items || []);
+      setEntries(asArray<AuditLogEntry>(res.data?.items));
       setTotal(Number(res.data?.total || 0));
       setTotalPages(Math.max(1, Number(res.data?.pages || 1)));
       setPage(Math.max(1, Number(res.data?.page || p)));
-      if (res.data?.availableActions) setAvailableActions(res.data.availableActions);
+      if (res.data?.availableActions) setAvailableActions(asArray<string>(res.data.availableActions));
     } catch {
       setError("Audit log could not be loaded.");
     } finally {

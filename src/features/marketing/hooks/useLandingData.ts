@@ -22,6 +22,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import api from '../../../core/services/api';
+import { asArray } from '../../../shared/utils/safeData';
 import type {
   BackendStats,
   Bootcamp,
@@ -120,10 +121,14 @@ export const useLandingData = () => {
       // response is preferred; the cached value is the fallback; empty/null
       // is the last resort. This ensures a partial API failure degrades
       // gracefully using whatever cached data is available.
+      const freshBootcamps = asArray<Bootcamp>(bootcampsRes?.data?.items);
+      const freshMarketItems = asArray<MarketplaceItem>(marketRes?.data?.items);
       const nextSnapshot: LandingSnapshot = {
-        stats:       statsRes?.data                                               ?? null,
-        bootcamps:   bootcampsRes?.data?.items               ?? cached?.bootcamps    ?? [],
-        marketItems: marketRes?.data?.items                  ?? cached?.marketItems  ?? [],
+        stats:       statsRes?.data && typeof statsRes.data === 'object' && !Array.isArray(statsRes.data)
+          ? (statsRes.data as BackendStats)
+          : null,
+        bootcamps:   Array.isArray(bootcampsRes?.data?.items) ? freshBootcamps : cached?.bootcamps ?? [],
+        marketItems: Array.isArray(marketRes?.data?.items) ? freshMarketItems : cached?.marketItems ?? [],
       };
 
       // Update the UI with fresh data

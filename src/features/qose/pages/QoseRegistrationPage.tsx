@@ -23,6 +23,7 @@ import {
   Skeleton,
 } from '@/shared/components/ui';
 import { useToast } from '@/core/contexts/ToastContext';
+import { asArray } from '@/shared/utils/safeData';
 import useQoseRegistration from '../hooks/useQoseRegistration';
 import {
   clearCheckoutReferenceFromUrl,
@@ -31,10 +32,13 @@ import {
   initializeQosePayment,
   selectQosePlan,
   verifyQosePayment,
+  type QosePayment,
   type QosePlan,
   type QosePlanId,
+  type QosePlanStage,
   type QoseRegistrationState,
   type QoseStageId,
+  type QoseStageLedgerEntry,
 } from '../services/qose.service';
 
 const VERIFY_POLL_INTERVAL_MS = 3_000;
@@ -83,7 +87,7 @@ const formatDateTime = (value: string | null | undefined): string => {
 
 const planAmountLabel = (plan: QosePlan): string => {
   if (plan.id === 'full') return formatGhs(plan.amountMinor, plan.currency);
-  const first = plan.stages[0]?.amountMinor ?? 0;
+  const first = asArray<QosePlanStage>(plan.stages)[0]?.amountMinor ?? 0;
   return `${formatGhs(first, plan.currency)} now`;
 };
 
@@ -110,7 +114,7 @@ const PlanCard = ({
     </div>
     <p className="type-body-sm text-text-secondary">{plan.description}</p>
     <ul className="flex flex-col gap-2 border-t border-border-subtle pt-4">
-      {plan.stages.map((stage) => (
+      {asArray<QosePlanStage>(plan.stages).map((stage) => (
         <li key={stage.stage} className="flex items-center justify-between gap-3">
           <span className="type-body-sm text-text-secondary">{stage.label}</span>
           <span className="font-mono text-sm font-bold text-text-primary">
@@ -132,8 +136,9 @@ const PlanCard = ({
 );
 
 const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
-  const overdue = state.stages.some((stage) => stage.status === 'overdue');
-  const locked = state.stages.some((stage) => stage.status === 'locked');
+  const stages = asArray<QoseStageLedgerEntry>(state?.stages);
+  const overdue = stages.some((stage) => stage.status === 'overdue');
+  const locked = stages.some((stage) => stage.status === 'locked');
 
   return (
     <Card className="p-5 md:p-6">
@@ -154,7 +159,7 @@ const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
         </div>
       )}
       <ol className="mt-4 flex flex-col gap-2">
-        {state.stages.map((stage, index) => {
+        {stages.map((stage, index) => {
           const paid = stage.status === 'paid';
           const due = stage.status === 'due';
           const isOverdue = stage.status === 'overdue';
@@ -218,13 +223,14 @@ const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
 };
 
 const PaymentHistory = ({ state }: { state: QoseRegistrationState }) => {
-  if (state.payments.length === 0) return null;
+  const payments = asArray<QosePayment>(state?.payments);
+  if (payments.length === 0) return null;
 
   return (
     <Card className="p-5 md:p-6">
       <SectionHeader title="Payment history" />
       <ul className="mt-4 flex flex-col gap-2">
-        {state.payments.map((payment) => (
+        {payments.map((payment) => (
           <li
             key={payment.id || payment.reference}
             className="flex flex-col gap-2 rounded-xl border border-border-subtle bg-surface-raised px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
@@ -471,7 +477,7 @@ const QoseRegistrationPage = () => {
                 description={`The total tuition is ${formatGhs(info.bootcamp.totalTuitionMinor, info.bootcamp.currency)} either way. Your plan is locked once a payment is recorded.`}
               />
               <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-5">
-                {info.plans.map((plan) => (
+                {asArray<QosePlan>(info.plans).map((plan) => (
                   <PlanCard
                     key={plan.id}
                     plan={plan}

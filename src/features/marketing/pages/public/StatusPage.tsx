@@ -7,6 +7,7 @@ import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import api from '@/core/services/api';
+import { asArray, asRecord } from '@/shared/utils/safeData';
 
 type StatusLevel = 'operational' | 'degraded' | 'outage' | 'unknown';
 type IncidentStatus = 'open' | 'monitoring' | 'resolved';
@@ -63,6 +64,9 @@ const INCIDENT_VARIANT: Record<IncidentStatus, 'danger' | 'warning' | 'success'>
   resolved: 'success',
 };
 
+const toStatusLevel = (value: unknown): StatusLevel =>
+  value === 'operational' || value === 'degraded' || value === 'outage' ? value : 'unknown';
+
 const formatDateTime = (value: string | null) => {
   if (!value) return '—';
   return new Date(value).toLocaleString('en-GB', {
@@ -83,7 +87,13 @@ const StatusPage: React.FC = () => {
     setError('');
     try {
       const response = await api.get<StatusResponse>('/public/status');
-      setData(response.data);
+      const payload = asRecord(response.data);
+      setData({
+        status: toStatusLevel(payload.status),
+        checkedAt: typeof payload.checkedAt === 'string' ? payload.checkedAt : '',
+        components: asArray<StatusComponent>(payload.components),
+        incidents: asArray<StatusIncident>(payload.incidents),
+      });
     } catch {
       setError('Status data is unavailable right now. The API may be unreachable.');
     } finally {

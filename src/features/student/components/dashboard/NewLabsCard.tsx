@@ -24,6 +24,7 @@ type TabKey = 'recommended' | 'new';
 const NewLabsCard = ({ labs, excludeLabIds = [] }: NewLabsCardProps) => {
   const [tab, setTab] = useState<TabKey>('recommended');
   const [recentIds, setRecentIds] = useState<string[]>(() => getRecentLabIds());
+  const labList = labs ?? [];
 
   useEffect(() => {
     const syncRecent = () => setRecentIds(getRecentLabIds());
@@ -36,15 +37,15 @@ const NewLabsCard = ({ labs, excludeLabIds = [] }: NewLabsCardProps) => {
     [excludeLabIds, recentIds],
   );
   const recommended = useMemo(
-    () => labs
+    () => labList
       .filter((lab) => lab.format !== 'hands-on' && !excludedIds.has(lab.id))
       .slice(0, 3),
-    [labs, excludedIds],
+    [labList, excludedIds],
   );
-  const hasContentLabs = labs.some((lab) => lab.format !== 'hands-on');
+  const hasContentLabs = labList.some((lab) => lab.format !== 'hands-on');
   const fresh = useMemo(
-    () => labs.filter((lab) => lab.isNew && !excludedIds.has(lab.id)).slice(0, 3),
-    [labs, excludedIds],
+    () => labList.filter((lab) => lab.isNew && !excludedIds.has(lab.id)).slice(0, 3),
+    [labList, excludedIds],
   );
 
   const visible = tab === 'recommended' ? recommended : fresh;

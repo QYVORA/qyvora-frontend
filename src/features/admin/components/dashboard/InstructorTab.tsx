@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock, GraduationCap, Users } from 'lucide-react';
 import api from '@/core/services/api';
+import { asArray } from '@/shared/utils/safeData';
 import { useToast } from '@/core/contexts/ToastContext';
 import { Skeleton, ErrorState, EmptyState } from '@/shared/components/ui';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
@@ -68,7 +69,7 @@ const InstructorTab = () => {
     setError(false);
     try {
       const response = await api.get('/admin/instructor/cohorts');
-      const next = (response.data?.cohorts || []) as InstructorCohortSummary[];
+      const next = asArray<InstructorCohortSummary>(response.data?.cohorts);
       setCohorts(next);
       setSelectedId((current) => {
         if (current && next.some((cohort) => cohort.id === current)) return current;
@@ -312,8 +313,8 @@ const InstructorTab = () => {
                                 ) : (
                                   <AlertTriangle className="h-3.5 w-3.5 text-danger" />
                                 )}
-                                <span className="font-black uppercase tracking-widest text-text-muted">{escalation.status}</span>
-                                <span className="text-text-secondary">{REASON_LABELS[escalation.reason]}</span>
+                                <span className="font-black uppercase tracking-widest text-text-muted">{escalation.status ?? ''}</span>
+                                <span className="text-text-secondary">{REASON_LABELS[escalation.reason] ?? escalation.reason ?? ''}</span>
                                 {escalation.note && (
                                   <span className="min-w-0 flex-1 truncate text-text-muted">{escalation.note}</span>
                                 )}

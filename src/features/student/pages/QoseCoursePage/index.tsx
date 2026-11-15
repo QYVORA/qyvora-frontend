@@ -12,7 +12,8 @@ import {
   LAB_MODULE_MATRIX,
   getUnifiedLabById,
 } from '@/features/student/data/labs';
-import type { Course } from '@/features/student/components/bootcamp-course/types';
+import type { Course, Module, Room } from '@/features/student/components/bootcamp-course/types';
+import { asArray } from '@/shared/utils/safeData';
 import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
 
 const QOSE_BOOTCAMP_ID = 'qose';
@@ -35,7 +36,16 @@ const QoseCoursePage = () => {
     api
       .get(`/student/course?bootcampId=${encodeURIComponent(QOSE_BOOTCAMP_ID)}`)
       .then((response) => {
-        if (!cancelled) setCourse(response.data as Course);
+        if (cancelled) return;
+        const payload = response.data as Course | null;
+        setCourse(payload && typeof payload === 'object' ? {
+          id: String(payload.id || ''),
+          title: String(payload.title || ''),
+          modules: asArray<Module>(payload.modules).map((mod) => ({
+            ...mod,
+            rooms: asArray<Room>(mod?.rooms),
+          })),
+        } : null);
       })
       .catch(() => {
         if (!cancelled) setCourse(null);

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import api from '@/core/services/api';
 import { isAdvancedLab, getLabCpCost } from '@/features/student/data/simulations/labAccess';
+import { asArray, asRecord } from '@/shared/utils/safeData';
 
 interface LabAccessState {
   purchased: Set<string>;
@@ -13,11 +14,12 @@ const useLabAccess = () => {
   const fetchPurchases = useCallback(async () => {
     try {
       const res = await api.get('/cp/transactions?limit=200');
-      const items = res.data?.items || [];
+      const items = asArray<Record<string, unknown>>(res.data?.items);
       const purchased = new Set<string>();
       for (const item of items) {
-        if (item.type === 'purchase' && item.metadata?.slug) {
-          purchased.add(item.metadata.slug);
+        const metadata = asRecord(asRecord(item).metadata);
+        if (asRecord(item).type === 'purchase' && typeof metadata.slug === 'string') {
+          purchased.add(metadata.slug);
         }
       }
       setState({ purchased, loading: false });

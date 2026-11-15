@@ -7,6 +7,7 @@ import { buildKpis } from './utils';
 import BarChart from './BarChart';
 import PointsControl from './PointsControl';
 import TransactionLedger from './TransactionLedger';
+import { asArray } from '@/shared/utils/safeData';
 
 interface CpAnalyticsProps {
   users: Array<{ id: string; hackerHandle?: string; name?: string; email?: string }>;
@@ -46,7 +47,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
       if (txFilter !== 'all') params.set('type', txFilter);
       if (txSearch.trim()) params.set('search', txSearch.trim());
       const res = await api.get(`/admin/cp/transactions?${params}`);
-      setTxs(res.data?.items ?? []);
+      setTxs(asArray<CpTx>(res.data?.items));
       setTxTotal(Number(res.data?.total ?? 0));
       setTxPage(page);
     } catch {
@@ -61,7 +62,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
   const [allTxs, setAllTxs] = useState<CpTx[]>([]);
   useEffect(() => {
     api.get('/admin/cp/transactions?limit=500&page=1')
-      .then(res => setAllTxs(res.data?.items ?? []))
+      .then(res => setAllTxs(asArray<CpTx>(res.data?.items)))
       .catch(() => {});
   }, []);
 
@@ -71,7 +72,8 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
     const cutoff = Date.now() - rangeDays * 86_400_000;
     const counts = new Map<string, number>();
     for (const tx of allTxs) {
-      if (new Date(tx.createdAt).getTime() < cutoff) continue;
+      const ts = tx.createdAt ? new Date(tx.createdAt).getTime() : 0;
+      if (ts < cutoff) continue;
       const t = tx.type || 'unknown';
       counts.set(t, (counts.get(t) ?? 0) + Math.abs(Number(tx.points || 0)));
     }

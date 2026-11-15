@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import api from '../../core/services/api';
+import { asRecord } from '../utils/safeData';
 import type { ProfileApiResponse, ProfileData, CompletedRoom, ProgressionStats } from '../types/profile';
 
 interface UseProfileOptions {
@@ -62,9 +63,12 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
       try {
         const res = await api.get('/profile/activity-calendar?days=365');
         if (!mounted) return;
-        if (res.data?.activityDates) {
-          setActivityDates(res.data.activityDates);
+        const dates = asRecord(res.data?.activityDates);
+        const normalized: Record<string, number> = {};
+        for (const [key, value] of Object.entries(dates)) {
+          if (typeof value === 'number' && Number.isFinite(value)) normalized[key] = value;
         }
+        setActivityDates(normalized);
       } catch { /* ignore */ }
     })();
     return () => { mounted = false; };

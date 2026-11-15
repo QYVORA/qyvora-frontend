@@ -6,6 +6,7 @@ import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import { BrandWhatsAppIcon } from '@/shared/components/icons';
 import { SOCIAL_LINKS } from '@/shared/components/layout/socialLinks';
+import { asArray } from '@/shared/utils/safeData';
 
 interface CommunityStudent {
   id: string;
@@ -44,7 +45,13 @@ const CommunityCard = () => {
     setLoading(true);
     try {
       const response = await api.get<CommunityPayload>('/student/community');
-      setData(response.data);
+      const payload = response.data;
+      setData({
+        feed: asArray<CommunityPayload['feed'][number]>(payload?.feed),
+        suggestions: asArray<CommunityStudent>(payload?.suggestions),
+        followingCount: Number(payload?.followingCount ?? 0),
+        followerCount: Number(payload?.followerCount ?? 0),
+      });
       setError('');
     } catch {
       setError('Community activity is unavailable right now.');
@@ -66,7 +73,7 @@ const CommunityCard = () => {
       // instead of refetching (which made the whole list disappear).
       setFollowedIds((ids) => new Set(ids).add(student.id));
       setData((current) =>
-        current ? { ...current, followingCount: current.followingCount + 1 } : current,
+        current ? { ...current, followingCount: Number(current.followingCount || 0) + 1 } : current,
       );
       setRelationshipItems((items) =>
         relationship === 'following'
@@ -88,7 +95,7 @@ const CommunityCard = () => {
     }
     try {
       const response = await api.get<{ items: CommunityStudent[] }>(`/student/community/${next}`);
-      setRelationshipItems(response.data.items || []);
+      setRelationshipItems(asArray<CommunityStudent>(response.data?.items));
       setRelationship(next);
     } catch {
       addToast(`Could not load ${next}.`, 'error');
@@ -106,7 +113,7 @@ const CommunityCard = () => {
       });
       setData((current) =>
         current
-          ? { ...current, followingCount: Math.max(0, current.followingCount - 1) }
+          ? { ...current, followingCount: Math.max(0, Number(current.followingCount || 0) - 1) }
           : current,
       );
       addToast(`Unfollowed ${student.handle ? `@${student.handle}` : student.name}.`, 'success');
@@ -188,11 +195,11 @@ const CommunityCard = () => {
             </p>
           )}
           <div className="space-y-3" aria-live="polite">
-            {(data?.feed ?? []).slice(0, 3).map((activity) => (
+            {data.feed.slice(0, 3).map((activity) => (
               <div key={activity.id} className="border-t border-border-subtle pt-3">
                 <p className="type-body-sm text-text-secondary">
                   <span className="font-bold text-text-primary">
-                    {activity.user.handle ? `@${activity.user.handle}` : activity.user.name}
+                    {activity.user?.handle ? `@${activity.user.handle}` : activity.user?.name || 'Operator'}
                   </span>{' '}
                   {activity.message}
                 </p>
@@ -201,20 +208,20 @@ const CommunityCard = () => {
                 </p>
               </div>
             ))}
-            {data && data.feed.length === 0 && (
+            {data.feed.length === 0 && (
               <p className="type-body-sm border-t border-border-subtle pt-3 text-text-muted">
                 New learning activity will appear here.
               </p>
             )}
           </div>
 
-          {!!data?.suggestions.length && (
+          {!!data.suggestions.length && (
             <div className="mt-4 border-t border-border-subtle pt-4">
               <h3 className="type-label mb-3 text-text-muted">
                 Suggested operators
               </h3>
               <div className="space-y-2">
-                {(data?.suggestions ?? []).slice(0, 3).map((student) => {
+                {data.suggestions.slice(0, 3).map((student) => {
                   const followed = followedIds.has(student.id);
                   return (
                     <div key={student.id} className="flex items-center justify-between gap-3">
@@ -222,7 +229,7 @@ const CommunityCard = () => {
                         <p className="truncate type-body-sm font-bold text-text-primary">
                           {student.handle ? `@${student.handle}` : student.name}
                         </p>
-                        <p className="type-meta">{student.cpPoints.toLocaleString()} CP</p>
+                        <p className="type-meta">{Number(student.cpPoints || 0).toLocaleString()} CP</p>
                       </div>
                       <Button
                         size="sm"

@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import api from '@/core/services/api';
 import type { LeaderboardEntry, Period } from './types';
+import { asArray, asRecord } from '@/shared/utils/safeData';
 
 interface UseLeaderboardOptions {
   limit?: number;
@@ -41,14 +42,15 @@ export function useLeaderboard(options: UseLeaderboardOptions = {}) {
         url += `&cohortId=${cohortIdRef.current}`;
       }
       const res = await api.get(url);
-      const data = res.data;
+      const data = asRecord(res.data);
       if (data.success) {
-        const batch = data.entries || [];
+        const batch = asArray<LeaderboardEntry>(data.entries);
+        const total = Number(data.total ?? 0);
         setEntries((prev) => (mode === 'reset' ? batch : [...prev, ...batch]));
-        setTotal(data.total || 0);
+        setTotal(total);
         const nextOffset = offsetRef.current + batch.length;
         offsetRef.current = nextOffset;
-        setHasMore(batch.length >= limit && nextOffset < (data.total || 0));
+        setHasMore(batch.length >= limit && nextOffset < total);
       } else {
         setError(errorMessages?.loadFailed || 'Failed to load leaderboard.');
       }

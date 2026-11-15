@@ -139,7 +139,7 @@ const SqlInjectionLab = () => {
             scenarioId={activeTarget.id}
             onBack={exitScenario}
             completedCount={completedSteps.size + 1 + (allDone ? 1 : 0)}
-            totalSteps={activeTarget.steps.length + 2}
+            totalSteps={(activeTarget.steps ?? []).length + 2}
             stepList={stepItems}
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
@@ -171,7 +171,7 @@ const SqlInjectionLab = () => {
               </p>
             </div>
 
-            {activeTarget.steps.map((step, index) => {
+            {(activeTarget.steps ?? []).map((step, index) => {
               const { isLocked, isCompleted, isActive } = getStepState(index);
               const stepId = `${activeTarget.id}-step-${index}`;
 

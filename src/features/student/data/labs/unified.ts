@@ -112,10 +112,12 @@ export const buildBootcampRoomLabs = (
   course?: BootcampCatalogueCourse,
 ): UnifiedLab[] =>
   config.phases.flatMap((phase, phaseIndex) => {
-    const module = course?.modules?.find((item) => item.moduleId === phaseIndex + 1);
+    const modules = Array.isArray(course?.modules) ? course.modules : [];
+    const module = modules.find((item) => item.moduleId === phaseIndex + 1);
 
     return phase.rooms.map((room) => {
-      const apiRoom = module?.rooms?.find(
+      const rooms = Array.isArray(module?.rooms) ? module.rooms : [];
+      const apiRoom = rooms.find(
         (item) => item.title.trim().toLowerCase() === room.title.trim().toLowerCase(),
       );
 

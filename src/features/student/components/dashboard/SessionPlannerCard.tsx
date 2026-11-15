@@ -5,6 +5,7 @@ import api from '@/core/services/api';
 import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
+import { asArray } from '@/shared/utils/safeData';
 
 interface SessionPlan {
   _id: string;
@@ -35,7 +36,7 @@ const SessionPlannerCard = () => {
     setPlansLoading(true);
     try {
       const response = await api.get<{ items: SessionPlan[] }>('/student/session-plans');
-      setPlans(response.data.items || []);
+      setPlans(asArray<SessionPlan>(response.data?.items));
       setError('');
     } catch {
       setError('Could not load your planned sessions.');

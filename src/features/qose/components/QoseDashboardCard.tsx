@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
 import { Button, Card } from '@/shared/components/ui';
+import { asArray } from '@/shared/utils/safeData';
 import {
   formatGhs,
   getQoseRegistration,
   type QoseRegistrationState,
+  type QoseStageLedgerEntry,
 } from '../services/qose.service';
 
 /**
@@ -37,14 +39,15 @@ const QoseDashboardCard = () => {
 
   if (!visible || !state) return null;
 
+  const stages = asArray<QoseStageLedgerEntry>(state?.stages);
   const registered = state.registered;
   const fullyPaid = registered && state.remainingMinor <= 0;
   const partial = registered && state.amountPaidMinor > 0 && state.remainingMinor > 0;
   const failed = registered && state.paymentStatus === 'failed';
-  const locked = registered && state.stages.some((stage) => stage.status === 'locked');
-  const overdue = registered && !locked && state.stages.some((stage) => stage.status === 'overdue');
+  const locked = registered && stages.some((stage) => stage.status === 'locked');
+  const overdue = registered && !locked && stages.some((stage) => stage.status === 'overdue');
   const dueStage = registered
-    ? state.stages.find((stage) => stage.status === 'due' || stage.status === 'overdue')
+    ? stages.find((stage) => stage.status === 'due' || stage.status === 'overdue')
     : undefined;
   const dueDate = dueStage?.dueDate
     ? new Date(dueStage.dueDate).toLocaleDateString('en-GH', {

@@ -151,7 +151,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
             scenarioId={activeScenario.id}
             onBack={exitScenario}
             completedCount={completedSteps.size + 1 + (allDone ? 1 : 0)}
-            totalSteps={activeScenario.steps.length + 2}
+            totalSteps={(activeScenario.steps ?? []).length + 2}
             stepList={stepItems}
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
@@ -179,7 +179,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
               </p>
             </div>
 
-            {activeScenario.steps.map((step, index) => {
+            {(activeScenario.steps ?? []).map((step, index) => {
               const { isLocked: stepLocked, isCompleted, isActive } = getStepState(index);
               const stepId = `${activeScenario.id}-step-${index}`;
 
@@ -216,7 +216,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
             })}
 
             <WalkthroughStep
-              stepIndex={activeScenario.steps.length + 1}
+              stepIndex={(activeScenario.steps ?? []).length + 1}
               title="Mission Debrief"
               narrative={`## ${activeScenario.technique} Complete\n\nYou successfully executed the **${activeScenario.technique}** technique against ${activeScenario.name}.\n\n### Key Takeaways\n\n${activeScenario.objectives.map((o) => `- ${o}`).join('\n')}\n\n### What to Remember\n\nEvery finding follows the same discipline: understand, discover, validate, exploit in the lab, collect evidence, and report. The flag you captured proves the exploit worked — now write it up as you would in a real assessment.`}
               reflection={`What did you learn about ${activeScenario.technique}? How would you defend against it?`}

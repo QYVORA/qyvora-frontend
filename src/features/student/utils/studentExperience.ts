@@ -75,26 +75,26 @@ export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string
   
   // Build completed rooms set from API course data if provided
   const done = new Set<string>();
-  if (apiCourse?.modules) {
-    apiCourse.modules.forEach((mod: any) => {
-      // Find matching phase by title
-      const matchPhase = BOOTCAMP_CONFIG.phases.find(
-        (p) => p.title.toLowerCase() === (mod.title || '').toLowerCase()
-      );
-      if (matchPhase) {
-        (mod.rooms || []).forEach((apiRoom: any) => {
-          if (apiRoom.completed) {
-            const matchRoom = matchPhase.rooms.find(
-              (r) => r.title.toLowerCase() === (apiRoom.title || '').toLowerCase()
-            );
-            if (matchRoom) {
-              done.add(`${matchPhase.id}:${matchRoom.id}`);
-            }
+  const modules = Array.isArray(apiCourse?.modules) ? apiCourse.modules : [];
+  modules.forEach((mod: any) => {
+    // Find matching phase by title
+    const matchPhase = BOOTCAMP_CONFIG.phases.find(
+      (p) => p.title.toLowerCase() === String(mod?.title || '').toLowerCase()
+    );
+    if (matchPhase) {
+      const rooms = Array.isArray(mod?.rooms) ? mod.rooms : [];
+      rooms.forEach((apiRoom: any) => {
+        if (apiRoom?.completed) {
+          const matchRoom = matchPhase.rooms.find(
+            (r) => r.title.toLowerCase() === String(apiRoom?.title || '').toLowerCase()
+          );
+          if (matchRoom) {
+            done.add(`${matchPhase.id}:${matchRoom.id}`);
           }
-        });
-      }
-    });
-  }
+        }
+      });
+    }
+  });
 
   // Find first incomplete room
   for (const phase of BOOTCAMP_CONFIG.phases) {

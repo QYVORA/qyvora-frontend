@@ -194,7 +194,7 @@ const PasswordLab = () => {
             scenarioId={activeScenario.id}
             onBack={exitScenario}
             completedCount={completedSteps.size + 1 + (allDone ? 1 : 0)}
-            totalSteps={activeScenario.steps.length + 2}
+            totalSteps={(activeScenario.steps ?? []).length + 2}
             stepList={stepItems}
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
@@ -221,7 +221,7 @@ const PasswordLab = () => {
               skipFlag
             />
 
-            {activeScenario.steps.map((step, index) => {
+            {(activeScenario.steps ?? []).map((step, index) => {
               const { isLocked, isCompleted, isActive } = getStepState(index);
 
               const narratives = [
@@ -279,7 +279,7 @@ Execute the final command to complete the exercise.`,
             })}
 
             <WalkthroughStep
-              stepIndex={activeScenario.steps.length + 1}
+              stepIndex={(activeScenario.steps ?? []).length + 1}
               title="Mission Debrief"
               narrative={`## Exercise Complete\n\nYou successfully cracked the **${activeScenario.hashType}** hash and recovered the plaintext password.\n\n### Key Takeaways\n\n- **${activeScenario.hashType}** hashes are vulnerable to dictionary and rule-based attacks\n- Weak passwords fall quickly to modern cracking tools\n- Password complexity and length are critical for defense\n- Organizations should enforce strong password policies\n\n### What to Remember\n\nPassword cracking is a fundamental skill for penetration testers and security auditors. Understanding the attack helps build better defenses.`}
               reflection={`What did you learn about ${activeScenario.hashType} hash cracking? How would you improve password security in an organization?`}

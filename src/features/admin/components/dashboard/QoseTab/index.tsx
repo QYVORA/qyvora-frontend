@@ -3,7 +3,8 @@ import { CreditCard, RefreshCw, Users, Wallet } from 'lucide-react';
 import { Badge, Button, Card, ErrorState, Select } from '@/shared/components/ui';
 import { StatCard } from '@/shared/components/dashboard';
 import api from '@/core/services/api';
-import type { QoseAdminRegistration } from '../../../types/admin.types';
+import { asArray } from '@/shared/utils/safeData';
+import type { QoseAdminPayment, QoseAdminRegistration } from '../../../types/admin.types';
 
 const formatGhs = (amountMinor: number): string =>
   new Intl.NumberFormat('en-GH', {
@@ -216,11 +217,11 @@ const QoseTab = () => {
                         <span>Last payment {formatDate(item.lastPaymentAt)}</span>
                         <span>Bootcamp status {item.user.bootcampStatus || 'not_enrolled'}</span>
                       </div>
-                      {item.payments.length === 0 ? (
+                      {asArray<QoseAdminPayment>(item.payments).length === 0 ? (
                         <p className="text-sm text-text-muted">No payment attempts yet.</p>
                       ) : (
                         <ul className="space-y-2">
-                          {item.payments.map((payment) => (
+                          {asArray<QoseAdminPayment>(item.payments).map((payment) => (
                             <li
                               key={payment.id || payment.reference}
                               className="flex flex-col gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between"

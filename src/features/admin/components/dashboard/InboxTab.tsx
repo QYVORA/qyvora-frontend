@@ -4,6 +4,7 @@ import { IconShield, IconSearch } from '@/shared/components/icons';
 import api from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import type { ContactMessage, ServiceRequestItem } from '../../types/admin.types';
+import { asArray, asRecord } from '@/shared/utils/safeData';
 import { Skeleton, ErrorState, EmptyState } from '@/shared/components/ui';
 import { Dialog, DialogContent, ConfirmDialog } from '@/shared/components/ui/Dialog';
 
@@ -35,8 +36,14 @@ const InboxTab = () => {
         api.get(`/admin/service-requests?limit=${limit}&page=${p}`),
       ]);
 
-      const contacts = (contactsRes.data?.items || []).map((d: any) => ({ type: 'contact' as const, data: d }));
-      const services = (servicesRes.data?.items || []).map((d: any) => ({ type: 'service' as const, data: d }));
+      const contacts = asArray<ContactMessage>(contactsRes.data?.items).map((d) => ({
+        type: 'contact' as const,
+        data: d,
+      }));
+      const services = asArray<ServiceRequestItem>(servicesRes.data?.items).map((d) => ({
+        type: 'service' as const,
+        data: d,
+      }));
 
       let merged = [...contacts, ...services].sort(
         (a, b) => new Date(b.data.createdAt || 0).getTime() - new Date(a.data.createdAt || 0).getTime()
@@ -212,26 +219,26 @@ const InboxTab = () => {
                     <>
                       <div>
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Business"}</span>
-                        <span className="text-text-primary">{(d as any).businessName || '-'}</span>
+                        <span className="text-text-primary">{String(asRecord(d).businessName || '-') || '-'}</span>
                       </div>
                       <div>
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Phone"}</span>
-                        <span className="text-text-primary">{(d as any).phone || '-'}</span>
+                        <span className="text-text-primary">{String(asRecord(d).phone || '-') || '-'}</span>
                       </div>
                       <div className="col-span-2">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Website"}</span>
-                        <span className="text-text-primary font-mono text-xs">{(d as any).websiteUrl || '-'}</span>
+                        <span className="text-text-primary font-mono text-xs">{String(asRecord(d).websiteUrl || '-') || '-'}</span>
                       </div>
                       <div className="col-span-2">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Package / Service Type"}</span>
-                        <span className="text-text-primary">{(d as any).packageTier || (d as any).serviceType || '-'}</span>
+                        <span className="text-text-primary">{String(asRecord(d).packageTier || asRecord(d).serviceType || '-') || '-'}</span>
                       </div>
                     </>
                   )}
                   {isContact && (
                     <div className="col-span-2">
                       <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Subject"}</span>
-                      <span className="text-text-primary">{(d as any).subject || '-'}</span>
+                      <span className="text-text-primary">{String(asRecord(d).subject || '-') || '-'}</span>
                     </div>
                   )}
                 </div>

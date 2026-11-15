@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import api from '../../../core/services/api';
 import type { LabConnectionState } from '../data/simulations';
+import { asArray, asRecord } from '@/shared/utils/safeData';
 
 interface UseLabConnectionReturn {
   connection: LabConnectionState | null;
@@ -28,15 +29,15 @@ export function useLabConnection(): UseLabConnectionReturn {
       try {
         const { data } = await api.get('/student/labs/connections');
         if (cancelled) return;
-        if (data.connections && data.connections.length > 0) {
-          const active = data.connections[0];
+        const active = asArray<Record<string, unknown>>(asRecord(data).connections)[0];
+        if (active) {
           setConnection({
-            connectionId: active.connectionId,
-            targetIp: active.targetIp,
-            expiresAt: active.expiresAt,
-            commandsRun: active.commandsRun || [],
-            chaptersCompleted: active.chaptersCompleted || [],
-            currentChapterId: active.currentChapterId || '',
+            connectionId: String(active.connectionId || ''),
+            targetIp: String(active.targetIp || ''),
+            expiresAt: String(active.expiresAt || ''),
+            commandsRun: asArray<string>(active.commandsRun),
+            chaptersCompleted: asArray<string>(active.chaptersCompleted),
+            currentChapterId: String(active.currentChapterId || ''),
           });
         }
       } catch {
@@ -52,16 +53,17 @@ export function useLabConnection(): UseLabConnectionReturn {
     setError(null);
     try {
       const { data } = await api.post('/student/labs/connect', { labId, scenarioId });
+      const payload = asRecord(data);
       setConnection({
-        connectionId: data.connectionId,
-        targetIp: data.targetIp,
-        expiresAt: data.expiresAt,
+        connectionId: String(payload.connectionId || ''),
+        targetIp: String(payload.targetIp || ''),
+        expiresAt: String(payload.expiresAt || ''),
         commandsRun: [],
         chaptersCompleted: [],
         currentChapterId: '',
       });
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to connect');
+      setError(err?.response?.data?.error || 'Failed to connect');
     } finally {
       setIsLoading(false);
     }
@@ -77,7 +79,7 @@ export function useLabConnection(): UseLabConnectionReturn {
       });
       setConnection(null);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to disconnect');
+      setError(err?.response?.data?.error || 'Failed to disconnect');
     } finally {
       setIsLoading(false);
     }
@@ -93,13 +95,14 @@ export function useLabConnection(): UseLabConnectionReturn {
           command,
           chapterId,
         });
+        const payload = asRecord(data);
         setConnection((prev) =>
           prev
             ? {
                 ...prev,
-                commandsRun: data.commandsRun,
-                chaptersCompleted: data.chaptersCompleted,
-                currentChapterId: data.currentChapterId,
+                commandsRun: asArray<string>(payload.commandsRun),
+                chaptersCompleted: asArray<string>(payload.chaptersCompleted),
+                currentChapterId: String(payload.currentChapterId || ''),
               }
             : prev
         );
