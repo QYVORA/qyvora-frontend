@@ -15,7 +15,7 @@ import {
 } from '@xyflow/react';
 import type { Edge } from '@xyflow/react';
 import type { DiagramEdge, EdgeState } from '../types';
-import { getEdgeStyle } from '../theme/tokens';
+import { DiagramColors, getEdgeStyle } from '../theme/tokens';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-empty-object-type
 export type BaseEdgeData = Omit<DiagramEdge, 'source' | 'target'>;
@@ -45,7 +45,7 @@ export const BaseEdge = memo<BaseEdgeProps>(({
   
   // Get edge styling from theme
   const edgeStyleConfig = type ? getEdgeStyle(type, state) : {
-    color: '#71717a',
+    color: DiagramColors.neutral,
     width: 2,
     dashed: false,
     animated: false,

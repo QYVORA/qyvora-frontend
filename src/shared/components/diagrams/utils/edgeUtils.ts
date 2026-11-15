@@ -39,16 +39,16 @@ export function diagramEdgeToReactFlowEdge(edge: DiagramEdge): Edge<BaseEdgeData
     },
     markerEnd: {
       type: 'arrowclosed' as MarkerType,
-      width: 20,
-      height: 20,
+      width: 16,
+      height: 16,
       color: edge.style?.color || edgeStyle.color,
     },
     // Add bidirectional marker if needed
     ...(edge.bidirectional && {
       markerStart: {
         type: 'arrowclosed' as MarkerType,
-        width: 20,
-        height: 20,
+        width: 16,
+        height: 16,
         color: edge.style?.color || edgeStyle.color,
       },
     }),

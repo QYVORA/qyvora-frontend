@@ -48,6 +48,11 @@ export const BaseNode = memo<BaseNodeProps>(({
   if (state === 'highlighted') stateClasses.push('diagram-node-highlighted');
   if (state === 'compromised') stateClasses.push('diagram-node-compromised');
   if (state === 'disabled') stateClasses.push('diagram-node-disabled');
+  if (state === 'blocked') stateClasses.push('diagram-node-blocked');
+  if (state === 'warning') stateClasses.push('diagram-node-warning');
+  if (state === 'error') stateClasses.push('diagram-node-error');
+  if (state === 'success') stateClasses.push('diagram-node-success');
+  if (state === 'transmitting') stateClasses.push('diagram-node-transmitting');
   
   return (
     <div
@@ -55,10 +60,10 @@ export const BaseNode = memo<BaseNodeProps>(({
       data-node-shape={shape}
       style={{
         '--node-color': nodeColor,
-        backgroundColor: bgColor,
+        '--node-bg': bgColor,
+        '--node-border-color': style?.borderColor || nodeColor,
         width: style?.width || DiagramSizing.node.width,
         minHeight: style?.height || DiagramSizing.node.height,
-        borderColor: style?.borderColor || nodeColor,
         opacity: style?.opacity,
       } as React.CSSProperties}
     >

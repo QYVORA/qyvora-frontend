@@ -237,7 +237,7 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
           variant={BackgroundVariant.Dots}
           gap={24}
           size={1}
-          color="rgba(6, 182, 111, 0.1)"
+          color="var(--dot-color)"
         />
         
         {/* Controls */}
@@ -254,9 +254,9 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
         {diagram.interaction?.showMiniMap && (
           <MiniMap
             nodeColor={miniMapNodeColor}
-            nodeStrokeWidth={3}
-            nodeBorderRadius={8}
-            maskColor="rgba(0, 0, 0, 0.6)"
+            nodeStrokeWidth={1.5}
+            nodeBorderRadius={6}
+            maskColor="color-mix(in srgb, var(--color-bg) 70%, transparent)"
             position="bottom-right"
             style={{
               backgroundColor: 'var(--color-bg-card)',

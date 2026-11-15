@@ -15,6 +15,7 @@ import {
   type EdgeProps,
 } from '@xyflow/react';
 import { BaseEdge, type BaseEdgeData, type BaseEdgeType } from './BaseEdge';
+import { DiagramColors } from '../theme/tokens';
 
 /**
  * Straight Edge — Direct linear connection
@@ -24,7 +25,7 @@ export const StraightEdge = memo<EdgeProps<any>>((props) => {
   const { sourceX, sourceY, targetX, targetY, data, style } = props;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const edgeData = data as any;
-  const edgeColor = edgeData?.style?.color || '#71717a';
+  const edgeColor = edgeData?.style?.color || DiagramColors.neutral;
   const edgeWidth = edgeData?.style?.width || 2;
   
   const [edgePath] = getStraightPath({
@@ -56,7 +57,7 @@ export const StepEdge = memo<EdgeProps<any>>((props) => {
   const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, style } = props;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const edgeData = data as any;
-  const edgeColor = edgeData?.style?.color || '#71717a';
+  const edgeColor = edgeData?.style?.color || DiagramColors.neutral;
   const edgeWidth = edgeData?.style?.width || 2;
   
   const [edgePath] = getSmoothStepPath({
@@ -94,7 +95,7 @@ export const WirelessEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
         dashed: true,
         style: {
           ...props.data?.style,
-          color: props.data?.style?.color || '#3b82f6',
+          color: props.data?.style?.color || DiagramColors.network,
         },
       }}
     />
@@ -113,7 +114,7 @@ export const EncryptedEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
         ...props.data,
         style: {
           ...props.data?.style,
-          color: props.data?.style?.color || '#06B66F',
+          color: props.data?.style?.color || DiagramColors.success,
           width: props.data?.style?.width || 2.5,
         },
       }}
@@ -134,7 +135,7 @@ export const AttackPathEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
         animated: true,
         style: {
           ...props.data?.style,
-          color: props.data?.style?.color || '#ef4444',
+          color: props.data?.style?.color || DiagramColors.threat,
           width: props.data?.style?.width || 2.5,
         },
       }}
@@ -155,7 +156,7 @@ export const DataFlowEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
         animated: true,
         style: {
           ...props.data?.style,
-          color: props.data?.style?.color || '#06b6d4',
+          color: props.data?.style?.color || DiagramColors.data,
         },
       }}
     />
@@ -175,7 +176,7 @@ export const BlockedEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
         dashed: true,
         style: {
           ...props.data?.style,
-          color: props.data?.style?.color || '#94a3b8',
+          color: props.data?.style?.color || DiagramColors.blocked,
           opacity: props.data?.style?.opacity !== undefined ? props.data.style.opacity : 0.6,
         },
       }}
@@ -196,7 +197,7 @@ export const DependencyEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
         dashed: true,
         style: {
           ...props.data?.style,
-          color: props.data?.style?.color || '#71717a',
+          color: props.data?.style?.color || DiagramColors.neutral,
           width: props.data?.style?.width || 1.5,
         },
       }}

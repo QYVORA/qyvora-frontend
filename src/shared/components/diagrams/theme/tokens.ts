@@ -16,54 +16,54 @@ import type { NodeType, EdgeType, NodeState, EdgeState } from '../types';
 
 export const DiagramColors = {
   // Core QYVORA accent
-  accent: '#06B66F',
-  accentDim: 'rgba(6, 182, 111, 0.1)',
-  accentGlow: 'rgba(6, 182, 111, 0.2)',
-  
-  // Semantic domain colors
-  network: '#3b82f6',        // blue-500: network infrastructure
-  networkDim: 'rgba(59, 130, 246, 0.1)',
-  
-  server: '#a855f7',         // purple-500: servers, applications, services
-  serverDim: 'rgba(168, 85, 247, 0.1)',
-  
-  threat: '#ef4444',         // red-500: threats, attacks, security incidents
-  threatDim: 'rgba(239, 68, 68, 0.1)',
-  
-  data: '#06b6d4',           // cyan-500: data, storage, information flow
-  dataDim: 'rgba(6, 182, 212, 0.1)',
-  
-  success: '#06B66F',        // accent: successful operations, permitted activity
-  successDim: 'rgba(6, 182, 111, 0.1)',
-  
-  warning: '#f59e0b',        // amber-500: warnings, suspicious events, attention
-  warningDim: 'rgba(245, 158, 11, 0.1)',
-  
-  user: '#ec4899',           // pink-500: users, identities, endpoints
-  userDim: 'rgba(236, 72, 153, 0.1)',
-  
+  accent: 'var(--color-accent)',
+  accentDim: 'var(--color-accent-dim)',
+  accentGlow: 'var(--color-accent-glow)',
+
+  // Semantic domain colors resolve to theme tokens so diagrams follow light/dark
+  network: 'var(--color-info)',
+  networkDim: 'color-mix(in srgb, var(--color-info) 12%, transparent)',
+
+  server: 'var(--color-accent)',
+  serverDim: 'var(--color-accent-dim)',
+
+  threat: 'var(--color-danger)',
+  threatDim: 'color-mix(in srgb, var(--color-danger) 12%, transparent)',
+
+  data: 'var(--color-info)',
+  dataDim: 'color-mix(in srgb, var(--color-info) 12%, transparent)',
+
+  success: 'var(--color-success)',
+  successDim: 'var(--color-accent-dim)',
+
+  warning: 'var(--color-warning)',
+  warningDim: 'color-mix(in srgb, var(--color-warning) 12%, transparent)',
+
+  user: 'var(--color-text-secondary)',
+  userDim: 'color-mix(in srgb, var(--color-text-secondary) 12%, transparent)',
+
   // State colors
-  active: '#06B66F',
-  highlighted: '#fbbf24',    // amber-400
-  compromised: '#ef4444',    // red-500
-  blocked: '#94a3b8',        // slate-400
-  disabled: '#64748b',       // slate-500
-  
+  active: 'var(--color-accent)',
+  highlighted: 'var(--color-warning)',
+  compromised: 'var(--color-danger)',
+  blocked: 'var(--color-text-muted)',
+  disabled: 'var(--color-text-muted)',
+
   // Neutral colors
-  neutral: '#71717a',        // zinc-500
-  neutralDim: 'rgba(113, 113, 122, 0.1)',
-  border: 'rgba(171, 181, 192, 0.18)',
-  borderStrong: 'rgba(6, 182, 111, 0.26)',
-  
+  neutral: 'var(--color-text-muted)',
+  neutralDim: 'color-mix(in srgb, var(--color-text-muted) 12%, transparent)',
+  border: 'var(--color-border)',
+  borderStrong: 'var(--color-accent)',
+
   // Background
-  canvas: '#000000',
-  surface: '#050505',
-  surfaceElevated: '#0b0b0b',
-  
+  canvas: 'var(--color-bg)',
+  surface: 'var(--color-bg-card)',
+  surfaceElevated: 'var(--color-bg-elevated)',
+
   // Text
-  textPrimary: '#EEF0EE',
-  textSecondary: 'rgba(238, 240, 238, 0.70)',
-  textMuted: 'rgba(238, 240, 238, 0.40)',
+  textPrimary: 'var(--color-text-primary)',
+  textSecondary: 'var(--color-text-secondary)',
+  textMuted: 'var(--color-text-muted)',
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -431,14 +431,19 @@ export function getEdgeStyle(type: EdgeType, state?: EdgeState): EdgeStyleConfig
  */
 export function getGlowStyle(color: string, intensity: 'low' | 'medium' | 'high' = 'medium'): string {
   const blur = intensity === 'low' ? 8 : intensity === 'high' ? 20 : 12;
-  const opacity = intensity === 'low' ? 0.3 : intensity === 'high' ? 0.6 : 0.4;
-  return `0 0 ${blur}px ${color}${Math.floor(opacity * 255).toString(16)}`;
+  const opacity = intensity === 'low' ? 30 : intensity === 'high' ? 60 : 40;
+  return `0 0 ${blur}px color-mix(in srgb, ${color} ${opacity}%, transparent)`;
 }
 
 /**
  * Create a semi-transparent version of a color
  */
 export function withOpacity(color: string, opacity: number): string {
+  // CSS variables and color-mix values cannot be decomposed into channels.
+  if (color.startsWith('var(') || color.startsWith('color-mix(')) {
+    return `color-mix(in srgb, ${color} ${Math.round(opacity * 100)}%, transparent)`;
+  }
+
   // If already rgba, replace opacity
   if (color.startsWith('rgba')) {
     return color.replace(/[\d.]+\)$/g, `${opacity})`);
