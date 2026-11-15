@@ -137,7 +137,7 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
       });
     }, prefersReducedMotion ? 0 : 120);
     return () => window.clearTimeout(timeout);
-  }, [diagram.id, layout.stacked, containerWidth, prefersReducedMotion]);
+  }, [diagram.id, diagram.nodes, layout.stacked, containerWidth, prefersReducedMotion]);
   
   // Handle new connections (if interaction allows)
   const onConnect = useCallback<OnConnect>(
