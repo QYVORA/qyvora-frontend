@@ -4,6 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import StudentOnboardingModal from '../StudentOnboardingModal';
+import { ToastProvider } from '@/core/contexts/ToastContext';
 import { usePopupManager } from '@/core/hooks/usePopupManager';
 
 const auth = vi.hoisted(() => ({
@@ -38,8 +39,10 @@ function DelayedBlocker() {
 const renderModal = (extra?: React.ReactNode) =>
   render(
     <MemoryRouter>
-      <StudentOnboardingModal />
-      {extra}
+      <ToastProvider>
+        <StudentOnboardingModal />
+        {extra}
+      </ToastProvider>
     </MemoryRouter>,
   );
 
@@ -81,9 +84,11 @@ describe('StudentOnboardingModal', () => {
     auth.user = { onboardingCompletedAt: '2026-01-01T00:00:00Z', onboardingSkippedAt: null };
     render(
       <MemoryRouter>
-        <DelayedBlocker />
-        <StudentOnboardingModal />
-        <TourProbe />
+        <ToastProvider>
+          <DelayedBlocker />
+          <StudentOnboardingModal />
+          <TourProbe />
+        </ToastProvider>
       </MemoryRouter>,
     );
     expect(
@@ -100,7 +105,7 @@ describe('StudentOnboardingModal', () => {
     auth.user = { onboardingCompletedAt: null, onboardingSkippedAt: null, bootcampStatus: 'not_enrolled' };
     renderModal();
     await user.click(screen.getByText('Skip'));
-    expect(api.post).toHaveBeenCalledWith('/profile/onboarding/skip');
+    expect(api.post).toHaveBeenCalledWith('/profile/onboarding/skip', {});
     expect(screen.queryByText('Welcome to QYVORA')).not.toBeInTheDocument();
   });
 });
