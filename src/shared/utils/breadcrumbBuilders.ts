@@ -16,8 +16,8 @@ export function buildBootcampBreadcrumbs(
 ): BreadcrumbItem[] {
   const { bootcampId, phaseId, roomId } = context;
   
-  const phase = BOOTCAMP_CONFIG.phases.find(p => p.id === phaseId);
-  const room = phase?.rooms.find(r => r.id === roomId);
+  const phase = (BOOTCAMP_CONFIG.phases ?? []).find(p => p.id === phaseId);
+  const room = (phase?.rooms ?? []).find(r => r.id === roomId);
   
   const breadcrumbs: BreadcrumbItem[] = [
     {

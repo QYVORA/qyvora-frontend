@@ -32,12 +32,12 @@ interface BreadcrumbProps {
  * deep hierarchy never wraps or overflows the topbar.
  */
 const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className, label = 'Breadcrumb' }) => {
-  const lastIndex = items.length - 1;
-  if (items.length === 0) return null;
+  const lastIndex = (items ?? []).length - 1;
+  if ((items ?? []).length === 0) return null;
 
   return (
     <nav aria-label={label} className={cn('flex min-w-0 items-center gap-1.5', className)}>
-      {items.map((item, index) => {
+      {(items ?? []).map((item, index) => {
         const isCurrent = index === lastIndex;
         const isDeep = index < lastIndex - 1;
         const hasHref = Boolean(item.href);

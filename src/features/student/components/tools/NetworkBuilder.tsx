@@ -42,7 +42,7 @@ import {
   createDefaultInterfaces,
 } from './network/interfaces';
 import { useTrafficSimulation } from './network/useTrafficSimulation';
-import type { DeviceNodeData, NetworkLinkData, DeviceType, TrafficLevel, LinkState } from './network/types';
+import { toNetworkLinkData, type DeviceNodeData, type NetworkLinkData, type DeviceType, type TrafficLevel, type LinkState } from './network/types';
 
 interface NetworkBuilderProps {
   open: boolean;
@@ -103,10 +103,10 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
   // Provide edge data to traffic engine
   useEffect(() => {
     setEdgeProvider(() =>
-      edges.map(e => ({
-        id: e.id,
-        data: (e.data ?? {}) as unknown as NetworkLinkData,
-      })),
+      edges.flatMap((e) => {
+        const data = toNetworkLinkData(e.data);
+        return data ? [{ id: e.id, data }] : [];
+      }),
     );
   }, [edges, setEdgeProvider]);
 
@@ -136,7 +136,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
       ...pendingConnection,
       id,
       type: 'network',
-      data: linkData as unknown as Record<string, unknown>,
+      data: { ...linkData },
       markerEnd: { type: MarkerType.ArrowClosed, color: '#334155' },
       selected: false,
     };
@@ -186,7 +186,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
       x: x ?? 300 + Math.random() * 200 - 100,
       y: y ?? 200 + Math.random() * 200 - 100,
     };
-    const newNode: Node = { id, type: 'device', position, data: data as unknown as Record<string, unknown> };
+    const newNode: Node = { id, type: 'device', position, data: data as Record<string, unknown> };
     setNodes((nds) => [...nds, newNode]);
     topoAddNode(id, data, position);
   }, [setNodes, topoAddNode]);
@@ -272,7 +272,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
       () => { setEdges((eds) => eds.filter((ed) => ed.id !== edge.id)); topoRemoveEdge(edge.id); setSelectedEdge(null); },
       () => {
         // Toggle link state
-        const linkData = edge.data as unknown as NetworkLinkData | undefined;
+        const linkData = toNetworkLinkData(edge.data);
         const currentState = linkData?.state ?? 'connected';
         const nextState: LinkState = currentState === 'connected' ? 'disconnected' : 'connected';
         setEdges((eds) => eds.map(ed => ed.id === edge.id ? { ...ed, data: { ...ed.data, state: nextState } } : ed));
@@ -484,7 +484,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
                 <div>
                   <label className="text-xs text-text-muted block mb-1">Medium</label>
                   <div className="text-xs font-mono text-text-primary">
-                    {(selectedEdge.data as unknown as NetworkLinkData)?.mediumLabel ?? 'Ethernet'}
+                    {toNetworkLinkData(selectedEdge.data)?.mediumLabel ?? 'Ethernet'}
                   </div>
                 </div>
                 <div>
@@ -497,7 +497,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
                           setEdges(eds => eds.map(e => e.id === selectedEdge.id ? { ...e, data: { ...e.data, state: s } } : e));
                         }}
                         className={`px-1.5 py-0.5 rounded text-micro font-mono border transition-colors ${
-                          (selectedEdge.data as unknown as NetworkLinkData)?.state === s
+                          toNetworkLinkData(selectedEdge.data)?.state === s
                             ? 'border-accent text-accent'
                             : 'border-border/20 text-text-muted hover:border-border/40'
                         }`}
@@ -547,8 +547,8 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
             onNodeClick={onNodeClick}
             onEdgeClick={onEdgeClick}
             onPaneClick={onPaneClick}
-            onNodeContextMenu={handleNodeContextMenu as any}
-            onEdgeContextMenu={handleEdgeContextMenu as any}
+            onNodeContextMenu={handleNodeContextMenu}
+            onEdgeContextMenu={handleEdgeContextMenu}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
             fitView

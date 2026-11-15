@@ -6,7 +6,7 @@ import {
   type EdgeProps,
 } from '@xyflow/react';
 import LinkStateIndicator from './LinkStateIndicator';
-import type { NetworkLinkData, LinkState } from './types';
+import { toNetworkLinkData, type LinkState } from './types';
 
 const STATE_STYLES: Record<LinkState, React.CSSProperties> = {
   connected:    { stroke: '#334155', strokeWidth: 1.5, opacity: 0.6 },
@@ -61,7 +61,7 @@ const NetworkEdge: React.FC<EdgeProps> = ({
   selected,
   markerEnd,
 }) => {
-  const linkData = data as unknown as NetworkLinkData | undefined;
+  const linkData = toNetworkLinkData(data);
   const mediumId = linkData?.mediumId ?? 'ethernet';
   const mediumLabel = linkData?.mediumLabel ?? 'Ethernet';
   const state = linkData?.state ?? 'connected';

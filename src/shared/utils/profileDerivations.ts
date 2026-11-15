@@ -96,8 +96,8 @@ export function deriveActivityEvents(profile: ProfileData): ActivityEvent[] {
   const events: ActivityEvent[] = [];
 
   // Completed rooms → lab events
-  if (profile.completedRooms.length > 0) {
-    const recent = profile.completedRooms.slice(-5).reverse();
+  if ((profile.completedRooms ?? []).length > 0) {
+    const recent = (profile.completedRooms ?? []).slice(-5).reverse();
     recent.forEach((room, i) => {
       events.push({
         id: `room-${room.roomId}`,

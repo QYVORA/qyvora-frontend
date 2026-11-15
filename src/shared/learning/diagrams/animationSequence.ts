@@ -29,7 +29,7 @@ export function createNodeSequenceAnimation(
 ): AnimationConfig {
   const { stepDuration = 1300 } = options ?? {};
 
-  const stages: AnimationStage[] = steps.map((step, index) => {
+  const stages: AnimationStage[] = (steps ?? []).map((step, index) => {
     const previous = index > 0 ? steps[index - 1].nodeId : null;
     const actions: AnimationStage['actions'] = [];
 

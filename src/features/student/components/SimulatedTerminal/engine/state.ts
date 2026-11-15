@@ -153,7 +153,7 @@ export function processInput(
 
     if (result.streamLines) {
       allStreamLines = result.streamLines;
-      finalOutput = result.streamLines.join('\n');
+      finalOutput = (result.streamLines ?? []).join('\n');
     }
 
     if (seqPtr.operator === '&&' && finalExitCode !== 0) break;

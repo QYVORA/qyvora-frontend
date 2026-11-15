@@ -85,7 +85,7 @@ export const FeatureCard = ({ icon: Icon, title, desc }: { icon: React.ElementTy
 
 export const BulletList = ({ items }: { items: { icon: React.ReactNode; text: React.ReactNode }[] }) => (
   <ul className="space-y-4 md:space-y-5 my-8 md:my-10 text-sm md:text-base font-mono text-text-secondary leading-[2] md:leading-[2.2]">
-    {items.map((item, i) => (
+    {(items ?? []).map((item, i) => (
       <li key={i} className="flex items-start gap-3 md:gap-4">
         <span className="mt-0.5 shrink-0">{item.icon}</span>
         <span className="min-w-0">{item.text}</span>

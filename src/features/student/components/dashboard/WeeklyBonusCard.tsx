@@ -15,14 +15,14 @@ const WeeklyBonusCard = ({ engagement }: WeeklyBonusCardProps) => {
   if (!operation) return null;
   const steps = operation.steps ?? [];
 
-  const doneSteps = steps.filter((step) => step.completed).length;
+  const doneSteps = (steps ?? []).filter((step) => step.completed).length;
   const remainingCp = steps
     .filter((step) => !step.completed)
     .reduce((sum, step) => sum + step.cpReward, 0);
   const weeklyProgress = engagement.weeklyProgress;
   const progress = typeof weeklyProgress === 'number' && Number.isFinite(weeklyProgress)
     ? Math.round(weeklyProgress * 100)
-    : steps.length > 0
+    : (steps ?? []).length > 0
       ? Math.round((doneSteps / steps.length) * 100)
       : 0;
   const unlocked = remainingCp <= 0;
@@ -44,7 +44,7 @@ const WeeklyBonusCard = ({ engagement }: WeeklyBonusCardProps) => {
         <p className="mt-0.5 truncate text-sm text-text-secondary">
           {unlocked
             ? 'All weekly objectives complete — bonus awarded.'
-            : `${remainingCp} CP left across ${steps.length - doneSteps} objective${steps.length - doneSteps === 1 ? '' : 's'}.`}
+            : `${remainingCp} CP left across ${(steps ?? []).length - doneSteps} objective${(steps ?? []).length - doneSteps === 1 ? '' : 's'}.`}
         </p>
         <div
           className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised"

@@ -64,9 +64,9 @@ const LeaderboardPage = () => {
     setSearchParams(params);
   };
 
-  const podium = entries.slice(0, 3);
-  const rest = entries.slice(3);
-  const remainingCount = Math.max(total - entries.length, 0);
+  const podium = (entries ?? []).slice(0, 3);
+  const rest = (entries ?? []).slice(3);
+  const remainingCount = Math.max(total - (entries ?? []).length, 0);
 
   const podiumOrder = [podium[1], podium[0], podium[2]].filter(Boolean) as typeof podium;
 

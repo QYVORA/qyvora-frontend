@@ -25,16 +25,16 @@ export function LearningPathDiagram({
   title = 'Learning path',
   className,
 }: LearningPathDiagramProps) {
-  if (items.length < 2) return null;
+  if ((items ?? []).length < 2) return null;
 
-  const nodes: FlowNode[] = items.map((item, index) => ({
+  const nodes: FlowNode[] = (items ?? []).map((item, index) => ({
     id: item.id,
     label: labelText(item.label, index),
     sublabel: `Section ${String(index + 1).padStart(2, '0')}`,
     status: item.id === activeId ? 'active' : 'default',
   }));
 
-  const arrows: FlowArrow[] = items.slice(1).map((item, index) => ({
+  const arrows: FlowArrow[] = (items ?? []).slice(1).map((item, index) => ({
     from: items[index].id,
     to: item.id,
     type: 'solid',
@@ -46,7 +46,7 @@ export function LearningPathDiagram({
       icon={<Route className="h-4 w-4 text-accent" aria-hidden="true" />}
       nodes={nodes}
       arrows={arrows}
-      compact={items.length > 3}
+      compact={(items ?? []).length > 3}
       caption="Follow the sections in order, or jump straight to one from the sidebar."
       className={className}
     />

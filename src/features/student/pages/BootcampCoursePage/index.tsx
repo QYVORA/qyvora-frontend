@@ -116,12 +116,12 @@ const BootcampCourse: React.FC = () => {
 
     return modules.flatMap((mod, modIdx) => {
       const originalIdx = course.modules.indexOf(mod);
-      const configPhase = BOOTCAMP_CONFIG.phases.find(
+      const configPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
         (phase) => phase.title.toLowerCase() === String(mod.title || '').toLowerCase(),
       ) || BOOTCAMP_CONFIG.phases[originalIdx] || BOOTCAMP_CONFIG.phases[modIdx];
 
       return (mod.rooms || []).map((room, roomIdx) => {
-        const configRoom = configPhase?.rooms.find(
+        const configRoom = (configPhase?.rooms ?? []).find(
           (candidate) => candidate.title.toLowerCase() === String(room.title || '').toLowerCase(),
         ) || configPhase?.rooms[roomIdx];
 
@@ -129,7 +129,7 @@ const BootcampCourse: React.FC = () => {
         const roomId = configRoom?.id;
         const locked = Boolean(mod.locked || room.locked);
         const completed = Boolean(room.completed);
-        const steps = configRoom?.steps.length ?? 0;
+        const steps = (configRoom?.steps ?? []).length ?? 0;
         const path = phaseId && roomId
           ? `/dashboard/bootcamps/${bootcampId}/phases/${phaseId}/rooms/${roomId}`
           : null;

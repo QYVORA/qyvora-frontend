@@ -47,7 +47,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
           />
           <select
             value={txFilter}
-            onChange={e => setTxFilter(e.target.value as any)}
+            onChange={e => setTxFilter(e.target.value as 'all' | 'credit' | 'purchase' | 'deduct')}
             className="bg-surface-raised border border-border-subtle rounded-xl px-2 py-1.5 text-xs text-text-primary focus:outline-none focus:border-accent"
           >
             <option value="all">{"All types"}</option>

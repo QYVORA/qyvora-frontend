@@ -107,7 +107,7 @@ const Marketplace: React.FC = () => {
   const filtered = products.filter((p) => !query || p.title?.toLowerCase().includes(query.toLowerCase()) || p.type?.toLowerCase().includes(query.toLowerCase()));
 
   const txRows = useMemo(() => {
-    return transactions.map((tx: any, idx) => ({
+    return (transactions ?? []).map((tx: any, idx) => ({
       id: String(tx?._id || tx?.id || `TXN-${idx + 1}`),
       shortId: String(tx?._id || tx?.id || `TXN-${idx + 1}`).slice(-8).toUpperCase(),
       desc: String(tx?.note || tx?.type || 'Points transaction'),

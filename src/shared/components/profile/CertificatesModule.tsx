@@ -110,9 +110,9 @@ const CertificatesModule: React.FC<CertificatesModuleProps> = ({
         icon={<Award className="h-4 w-4" />}
         title="Certificates"
         trailing={
-          credentials.length > 0 ? (
+          (credentials ?? []).length > 0 ? (
             <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-              {credentials.length}
+              {(credentials ?? []).length}
             </span>
           ) : undefined
         }
@@ -129,13 +129,13 @@ const CertificatesModule: React.FC<CertificatesModuleProps> = ({
         <p className="py-4 text-center text-sm text-text-muted">
           Could not load your certificates right now. Please try again later.
         </p>
-      ) : credentials.length === 0 ? (
+      ) : (credentials ?? []).length === 0 ? (
         <p className="py-4 text-center text-sm text-text-muted">
           No certificates yet. Complete a bootcamp to earn a verifiable credential.
         </p>
       ) : (
         <div className="space-y-3">
-          {credentials.map((credential, index) => (
+          {(credentials ?? []).map((credential, index) => (
             <CredentialRow
               key={credential.credentialId}
               credential={credential}

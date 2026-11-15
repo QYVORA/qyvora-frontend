@@ -52,10 +52,10 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
       const items = Array.from(
         internalRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])') ?? [],
       );
-      if (items.length === 0) return;
+      if ((items ?? []).length === 0) return;
       const current = items.indexOf(document.activeElement as HTMLElement);
       const focus = (index: number) => {
-        const next = (index + items.length) % items.length;
+        const next = (index + (items ?? []).length) % (items ?? []).length;
         items[next].focus();
       };
       if (event.key === 'ArrowDown') {
@@ -69,7 +69,7 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
         focus(0);
       } else if (event.key === 'End') {
         event.preventDefault();
-        focus(items.length - 1);
+        focus((items ?? []).length - 1);
       }
     };
 

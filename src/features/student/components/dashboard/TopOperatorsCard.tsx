@@ -77,15 +77,15 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
         </p>
       )}
 
-      {!loading && !error && entries.length === 0 && (
+      {!loading && !error && (entries ?? []).length === 0 && (
         <p className="type-body-sm text-text-secondary">
           No operators are ranked this week yet. Complete a Lab to appear on the board.
         </p>
       )}
 
-      {!loading && !error && entries.length > 0 && (
+      {!loading && !error && (entries ?? []).length > 0 && (
         <ul>
-          {entries.map((entry) => {
+          {(entries ?? []).map((entry) => {
             const handle = entry.hackerHandle || entry.name || 'operator';
             const isYou = currentUserId && entry.userId === currentUserId;
             return (

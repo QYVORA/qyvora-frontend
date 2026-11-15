@@ -136,9 +136,9 @@ const BootcampRoomPage: React.FC = () => {
       // because no graded quiz pass exists, route the user back to the quiz.
       if (err?.response?.status === 403 && err?.response?.data?.code === 'quiz_required') {
         setQuizPassed(false);
-        const phaseConfig = BOOTCAMP_CONFIG.phases.find((p) => p.id === phId);
-        const roomConfig = phaseConfig?.rooms.find((r) => r.id === rmId);
-        const checkpointIdx = roomConfig?.steps.length ?? 0;
+        const phaseConfig = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phId);
+        const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === rmId);
+        const checkpointIdx = (roomConfig?.steps ?? []).length ?? 0;
         setCurrentStepIdx(checkpointIdx);
         setSearchParams((prev) => {
           prev.set('step', String(checkpointIdx));
@@ -210,9 +210,9 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (apiLoading || !phaseId || !roomId) return;
-    const phaseConfig = BOOTCAMP_CONFIG.phases.find((p) => p.id === phaseId);
-    const roomConfig = phaseConfig?.rooms.find((r) => r.id === roomId);
-    if (!roomConfig || currentStepIdx >= roomConfig.steps.length) return;
+    const phaseConfig = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phaseId);
+    const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === roomId);
+    if (!roomConfig || currentStepIdx >= (roomConfig.steps ?? []).length) return;
 
     setViewedSteps((prev) => {
       if (prev.has(currentStepIdx)) return prev;
@@ -225,9 +225,9 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (apiLoading || !phaseId || !roomId) return;
-    const phaseConfig = BOOTCAMP_CONFIG.phases.find((p) => p.id === phaseId);
-    const roomConfig = phaseConfig?.rooms.find((r) => r.id === roomId);
-    const targetId = roomConfig && currentStepIdx >= roomConfig.steps.length
+    const phaseConfig = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phaseId);
+    const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === roomId);
+    const targetId = roomConfig && currentStepIdx >= (roomConfig.steps ?? []).length
       ? 'room-final-quiz'
       : `${phaseId}-${roomId}-step-${currentStepIdx + 1}`;
     scrollToStepId(targetId, prefersReducedMotion ? 'auto' : 'smooth');
@@ -236,10 +236,10 @@ const BootcampRoomPage: React.FC = () => {
   const completedRooms = new Set<string>();
   if (apiCourse) {
     (apiCourse.modules ?? []).forEach((mod) => {
-      const matchPhase = BOOTCAMP_CONFIG.phases.find((p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase());
+      const matchPhase = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase());
       if (matchPhase) {
         (mod.rooms ?? []).forEach((apiRoom) => {
-          const matchRoom = matchPhase.rooms.find((r) => r.title.toLowerCase() === String(apiRoom.title || '').toLowerCase());
+          const matchRoom = (matchPhase.rooms ?? []).find((r) => r.title.toLowerCase() === String(apiRoom.title || '').toLowerCase());
           if (matchRoom) {
             if (apiRoom.completed) completedRooms.add(`${matchPhase.id}:${matchRoom.id}`);
           }
@@ -248,8 +248,8 @@ const BootcampRoomPage: React.FC = () => {
     });
   }
 
-  const phase = BOOTCAMP_CONFIG.phases.find((p) => p.id === phaseId);
-  const room = phase?.rooms.find((r) => r.id === roomId);
+  const phase = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phaseId);
+  const room = (phase?.rooms ?? []).find((r) => r.id === roomId);
   const roomSteps = room?.steps ?? [];
   const moduleNumber = phaseId ? Number.parseInt(phaseId.replace('phase', ''), 10) : Number.NaN;
   const apiModule = apiCourse?.modules?.find((mod) => mod.moduleId === moduleNumber);
@@ -287,7 +287,7 @@ const BootcampRoomPage: React.FC = () => {
         return;
       }
       if (!quizPassed && quizModuleId) {
-        goToStep(room?.steps.length ?? 0);
+        goToStep((room?.steps ?? []).length ?? 0);
         return;
       }
       if (phaseId && roomId) await markRoomComplete(phaseId, roomId); else setShowCompleteOverlay(true);

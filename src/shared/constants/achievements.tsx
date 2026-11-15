@@ -59,7 +59,7 @@ export const LAB_ACHIEVEMENTS: Achievement[] = LABS.map((lab) => {
 /**
  * Bootcamp Achievements (Preserved compatibility)
  */
-export const BOOTCAMP_PHASE_ACHIEVEMENTS: Achievement[] = BOOTCAMP_CONFIG.phases.map((phase) => ({
+export const BOOTCAMP_PHASE_ACHIEVEMENTS: Achievement[] = (BOOTCAMP_CONFIG.phases ?? []).map((phase) => ({
   id: `phase-${phase.id}`,
   type: 'bootcamp' as const,
   title: phase.title,

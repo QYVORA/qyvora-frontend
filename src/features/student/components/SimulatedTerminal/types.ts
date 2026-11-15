@@ -30,7 +30,7 @@ export interface CommandResult {
 export type CommandHandler = (
   args: string[],
   state: TerminalState,
-) => CommandResult;
+) => InternalCommandResult;
 
 export interface TerminalState {
   cwd: string;

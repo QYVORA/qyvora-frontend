@@ -227,18 +227,18 @@ function isInstructionalList(
 ): boolean {
   if (sectionTitle && INSTRUCTIONAL_HINT.test(sectionTitle)) return true;
   if (lastParagraph && INSTRUCTIONAL_HINT.test(lastParagraph)) return true;
-  const actions = items.filter((item) => {
+  const actions = (items ?? []).filter((item) => {
     const plain = item.replace(/^[*_\s]+/, '');
     return IMPERATIVE.test(plain) || /`[^`]+`/.test(item);
   }).length;
-  return actions > items.length / 2;
+  return actions > (items ?? []).length / 2;
 }
 
 /** Most items are `**Term**` + separator → a glossary, not a task list. */
 function isDefinitionList(items: string[]): boolean {
-  if (items.length === 0) return false;
-  const defs = items.filter((item) => DEFINITION_ITEM.test(item.trim())).length;
-  return defs > items.length / 2;
+  if ((items ?? []).length === 0) return false;
+  const defs = (items ?? []).filter((item) => DEFINITION_ITEM.test(item.trim())).length;
+  return defs > (items ?? []).length / 2;
 }
 
 function cleanHeading(text: string): string {
@@ -610,7 +610,7 @@ export function markdownToBlocks(
       case 'list': {
         // Keep inline Markdown so bold, italics, and inline code survive inside
         // Recall/Do items; the block renderers use the rich prose component.
-        const items = segment.items.map((s) => s.trim());
+        const items = (segment.items ?? []).map((s) => s.trim());
         const instructional = isInstructionalList(items, sectionTitle, lastParagraph);
         const definition = !instructional && isDefinitionList(items);
         if (segment.ordered && instructional) {

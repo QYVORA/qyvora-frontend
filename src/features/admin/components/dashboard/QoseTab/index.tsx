@@ -94,11 +94,11 @@ const QoseTab = () => {
   }, []);
 
   const summary = useMemo(() => {
-    const paid = items.filter((item) => item.paymentStatus === 'paid');
-    const collected = items.reduce((sum, item) => sum + Number(item.amountPaidMinor || 0), 0);
-    const outstanding = items.reduce((sum, item) => sum + Number(item.remainingMinor || 0), 0);
+    const paid = (items ?? []).filter((item) => item.paymentStatus === 'paid');
+    const collected = (items ?? []).reduce((sum, item) => sum + Number(item.amountPaidMinor || 0), 0);
+    const outstanding = (items ?? []).reduce((sum, item) => sum + Number(item.remainingMinor || 0), 0);
     return {
-      total: items.length,
+      total: (items ?? []).length,
       paid: paid.length,
       collected,
       outstanding,
@@ -161,7 +161,7 @@ const QoseTab = () => {
         </Button>
       </div>
 
-      {items.length === 0 ? (
+      {(items ?? []).length === 0 ? (
         <Card className="p-6 text-center">
           <p className="text-sm font-bold text-text-primary">No QOSE registrations yet</p>
           <p className="type-body-sm mt-1 text-text-secondary">
@@ -178,7 +178,7 @@ const QoseTab = () => {
             <span className="text-right">Status</span>
           </div>
           <ul className="divide-y divide-border-subtle">
-            {items.map((item) => {
+            {(items ?? []).map((item) => {
               const open = expanded === item.id;
               return (
                 <li key={item.id}>

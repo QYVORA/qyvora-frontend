@@ -113,7 +113,7 @@ export const ls: CommandHandler = (args, state) => {
       ...entries,
     ];
   } else {
-    entries = entries.filter(c => !c.name.startsWith('.'));
+    entries = (entries ?? []).filter(c => !c.name.startsWith('.'));
   }
 
   if (sortBySize) entries.sort((a, b) => (b.content?.length || b.size) - (a.content?.length || a.size));
@@ -121,7 +121,7 @@ export const ls: CommandHandler = (args, state) => {
 
   if (long) {
     const totalBlocks = entries.reduce((sum, c) => sum + Math.ceil((c.content?.length || c.size) / 512), 0);
-    const lines = entries.map(c => {
+    const lines = (entries ?? []).map(c => {
       const size = c.content?.length || c.size;
       const displayName = color ? colorize(c.name, c.type, c.executable) : c.name;
       return `${c.permissions}  ${c.owner.padEnd(15)} ${c.group}  ${formatSize(size, human).padStart(8)} ${c.mtime ? formatTime(c.mtime) : 'Jan  1 00:00'} ${displayName}${c.executable ? '*' : ''}`;
@@ -129,7 +129,7 @@ export const ls: CommandHandler = (args, state) => {
     return { output: `total ${totalBlocks}\n` + lines.join('\n'), exitCode: 0 };
   }
 
-  const lines = entries.map(c => {
+  const lines = (entries ?? []).map(c => {
     const displayName = color ? colorize(c.name, c.type, c.executable) : c.name;
     return displayName + (c.type === 'dir' ? '/' : '') + (c.executable ? '*' : '');
   });

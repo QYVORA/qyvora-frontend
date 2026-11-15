@@ -20,11 +20,9 @@ import { DiagramColors } from '../theme/tokens';
 /**
  * Straight Edge — Direct linear connection
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const StraightEdge = memo<EdgeProps<any>>((props) => {
+export const StraightEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
   const { sourceX, sourceY, targetX, targetY, data, style } = props;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const edgeData = data as any;
+  const edgeData = data;
   const edgeColor = edgeData?.style?.color || DiagramColors.neutral;
   const edgeWidth = edgeData?.style?.width || 2;
   
@@ -52,11 +50,9 @@ StraightEdge.displayName = 'StraightEdge';
 /**
  * Step Edge — Right-angle connections
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const StepEdge = memo<EdgeProps<any>>((props) => {
+export const StepEdge = memo<EdgeProps<BaseEdgeType>>((props) => {
   const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, style } = props;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const edgeData = data as any;
+  const edgeData = data;
   const edgeColor = edgeData?.style?.color || DiagramColors.neutral;
   const edgeWidth = edgeData?.style?.width || 2;
   

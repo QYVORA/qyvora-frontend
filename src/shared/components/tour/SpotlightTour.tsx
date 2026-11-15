@@ -90,7 +90,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
   const getTargetRef = useRef(getTarget);
   getTargetRef.current = getTarget;
 
-  const step = steps[Math.min(stepIndex, steps.length - 1)];
+  const step = steps[Math.min(stepIndex, (steps ?? []).length - 1)];
   const labelsResolved = { ...DEFAULT_LABELS, ...labels };
 
   useEffect(() => {
@@ -206,9 +206,9 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
     setCardSize({ width: el.offsetWidth, height: el.offsetHeight });
   }, [open, stepIndex, isDesktop]);
 
-  if (!open || steps.length === 0) return null;
+  if (!open || (steps ?? []).length === 0) return null;
 
-  const isLast = stepIndex === steps.length - 1;
+  const isLast = stepIndex === (steps ?? []).length - 1;
   const isFirst = stepIndex === 0;
   const hasTarget = Boolean(step?.targetId && targetRect);
 
@@ -372,7 +372,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
 
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-black uppercase tracking-widest text-accent">
-            {stepIndex + 1} / {steps.length}
+            {stepIndex + 1} / {(steps ?? []).length}
           </span>
           <button
             onClick={onClose}

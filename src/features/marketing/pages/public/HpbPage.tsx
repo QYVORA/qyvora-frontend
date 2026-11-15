@@ -131,10 +131,10 @@ const HpbPage = () => {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {phases.map((phase) => {
+            {(phases ?? []).map((phase) => {
               const phaseNumber = Number(phase.id.replace('phase', '').padStart(2, '0'));
               const rooms = phase.rooms || [];
-              const minutes = rooms.reduce((sum, room) => sum + (room.estimatedMinutes || 0), 0);
+              const minutes = (rooms ?? []).reduce((sum, room) => sum + (room.estimatedMinutes || 0), 0);
               const hours = Math.max(1, Math.round((minutes / 60) * 10) / 10);
               const anchorId = `rooms-${phase.id}`;
               return (
@@ -152,7 +152,7 @@ const HpbPage = () => {
                   }
                   title={phase.title}
                   duration={`${hours}h`}
-                  lessonsCount={rooms.length}
+                  lessonsCount={(rooms ?? []).length}
                   actionLabel={"Rooms"}
                   className="min-h-[240px]"
                 />
@@ -176,7 +176,7 @@ const HpbPage = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            {phases.map((phase) => (
+            {(phases ?? []).map((phase) => (
               <Card
                 key={phase.id}
                 id={`rooms-${phase.id}`}

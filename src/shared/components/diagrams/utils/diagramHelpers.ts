@@ -182,7 +182,7 @@ export function createProcessFlow(
   title: string,
   steps: Array<{ id: string; label: string; description?: string }>
 ): DiagramDefinition {
-  const nodes: DiagramNode[] = steps.map((step) => ({
+  const nodes: DiagramNode[] = (steps ?? []).map((step) => ({
     id: step.id,
     type: 'process',
     label: step.label,
@@ -190,7 +190,7 @@ export function createProcessFlow(
   }));
   
   const edges: DiagramEdge[] = [];
-  for (let i = 0; i < steps.length - 1; i++) {
+  for (let i = 0; i < (steps ?? []).length - 1; i++) {
     edges.push({
       id: `flow-${i}`,
       source: steps[i].id,

@@ -25,7 +25,7 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
   const isLocked = mod.locked;
   const isComplete = progress === 100;
 
-  const configPhase = BOOTCAMP_CONFIG.phases.find(
+  const configPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
     (p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase()
   ) || BOOTCAMP_CONFIG.phases[modIdx];
 
@@ -60,7 +60,7 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {(mod.rooms || []).map((room: any, roomIdx: number) => {
-                const configRoom = configPhase?.rooms.find(
+                const configRoom = (configPhase?.rooms ?? []).find(
                   (r) => r.title.toLowerCase() === String(room.title || '').toLowerCase()
                 ) || configPhase?.rooms[roomIdx];
                 return (

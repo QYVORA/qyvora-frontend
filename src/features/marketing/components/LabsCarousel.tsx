@@ -43,7 +43,7 @@ const LabsCarousel: React.FC<LabsCarouselProps> = ({
 }) => {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
-  const total = labs.length;
+  const total = (labs ?? []).length;
   const prefersReduced = useReducedMotion();
 
   const next = useCallback(() => {
@@ -90,7 +90,7 @@ const LabsCarousel: React.FC<LabsCarouselProps> = ({
     }),
   };
 
-  if (!labs.length) return null;
+  if (!(labs ?? []).length) return null;
 
   const lab = labs[current];
   const baseDiff = lab.difficulty.split('-')[0];
@@ -190,7 +190,7 @@ const LabsCarousel: React.FC<LabsCarouselProps> = ({
 
             {/* Dots */}
             <div className="flex items-center gap-2">
-              {labs.map((_, i) => (
+              {(labs ?? []).map((_, i) => (
                 <button
                   key={i}
                   onClick={() => {

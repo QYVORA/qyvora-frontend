@@ -140,11 +140,11 @@ const InboxTab = () => {
         <div className="space-y-2" role="status">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-14 rounded-xl bg-surface border border-border-subtle animate-pulse" />)}</div>
       ) : error ? (
         <ErrorState message={"Failed to load inbox"} title={"Inbox could not be loaded."} />
-      ) : items.length === 0 ? (
+      ) : (items ?? []).length === 0 ? (
         <EmptyState icon={<Mail className="w-10 h-10 text-text-muted" />} title={"No messages yet"} />
       ) : (
         <div className="space-y-2">
-          {items.map((item) => {
+          {(items ?? []).map((item) => {
             const isContact = item.type === 'contact';
             const d = item.data;
             return (

@@ -51,7 +51,7 @@ const ContextMenu: React.FC<ContextMenuProps> = ({ state, onClose }) => {
       className="fixed z-[220] min-w-[180px] rounded-xl border border-border/50 bg-bg-card shadow-2xl shadow-black/50 py-1.5 animate-in fade-in zoom-in-95 duration-100"
       style={{ left: state.x, top: state.y }}
     >
-      {state.items.map((item, idx) => (
+      {(state.items ?? []).map((item, idx) => (
         <button
           key={idx}
           onClick={() => {

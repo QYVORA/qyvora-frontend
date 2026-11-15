@@ -37,13 +37,13 @@ const RoomSection: React.FC<RoomSectionProps> = ({ room, roomIndex }) => {
           {room.overview}
         </p>
 
-        {room.steps.length > 0 && (
+        {(room.steps ?? []).length > 0 && (
           <div className="mt-6 md:mt-8">
             <h4 className="text-xs font-black uppercase tracking-[0.3em] text-text-muted mb-3">
-              {`${room.steps.length} steps`}
+              {`${(room.steps ?? []).length} steps`}
             </h4>
             <ol className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
-              {room.steps.map((step, i) => (
+              {(room.steps ?? []).map((step, i) => (
                 <li
                   key={i}
                   className="flex items-start gap-3 rounded-xl border border-border/20 bg-bg-elevated/40 px-3 py-2.5 md:px-4 md:py-3"
@@ -62,7 +62,7 @@ const RoomSection: React.FC<RoomSectionProps> = ({ room, roomIndex }) => {
 
               <div className="flex items-center justify-between gap-4 mt-6 md:mt-8 pt-5">
           <span className="text-xs font-black uppercase tracking-widest text-text-muted">
-            {room.steps.length} {room.steps.length === 1 ? 'step' : 'steps'} · {room.estimatedMinutes} min
+            {(room.steps ?? []).length} {(room.steps ?? []).length === 1 ? 'step' : 'steps'} · {room.estimatedMinutes} min
           </span>
           <Link
             to="/register"

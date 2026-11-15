@@ -89,7 +89,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
       .then((res) => {
         if (!mounted) return;
         const items = Array.isArray(res.data) ? res.data : [];
-        setUnread(items.filter((n: { read?: boolean }) => !n.read).length);
+        setUnread((items ?? []).filter((n: { read?: boolean }) => !n.read).length);
       })
       .catch(() => undefined);
     return () => {
@@ -211,7 +211,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
               </h3>
             )}
             <ul className="space-y-0.5">
-              {section.items.map((item) => {
+              {(section.items ?? []).map((item) => {
                 const Icon = item.icon;
                 const active = isSectionActive(item.to);
                 return (

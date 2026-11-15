@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import api from '@/core/services/api';
-import { asArray } from '@/shared/utils/safeData';
+import { safeParse } from '@/core/services/safeParse';
+import { skillAchievementsResponseSchema } from './schemas';
 
 interface SkillAchievement {
   skill: string;
@@ -28,7 +29,13 @@ export function useSkillAchievements(): UseSkillAchievementsResult {
     try {
       const res = await api.get('/student/skill-achievements');
       if (res.data?.success) {
-        setAchievements(asArray<SkillAchievement>(res.data.achievements));
+        const parsed = safeParse(
+          skillAchievementsResponseSchema,
+          res.data,
+          '/student/skill-achievements',
+          { achievements: [] },
+        );
+        setAchievements(parsed.achievements);
       } else {
         setError('Failed to load skill achievements.');
       }

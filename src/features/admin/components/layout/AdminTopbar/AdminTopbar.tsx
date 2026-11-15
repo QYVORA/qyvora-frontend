@@ -36,9 +36,9 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
     try {
       const res = await api.get('/notifications');
       const items = Array.isArray(res.data) ? res.data : [];
-      setUnreadCount(items.filter((n: any) => !n.read).length);
+      setUnreadCount((items ?? []).filter((n: any) => !n.read).length);
       setNotificationsPreview(
-        items.slice(0, NOTIF_PREVIEW_LIMIT).map((item: any) => ({
+        (items ?? []).slice(0, NOTIF_PREVIEW_LIMIT).map((item: any) => ({
           id: String(item?.id || ''),
           title: String(item?.title || 'Notification'),
           message: String(item?.message || ''),
@@ -98,7 +98,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
     key: group.title,
     label: group.title,
     icon: group.items[0].icon as LucideIcon,
-    children: group.items.map((item) => ({
+    children: (group.items ?? []).map((item) => ({
       label: item.label,
       to: item.path,
       icon: item.icon as LucideIcon,

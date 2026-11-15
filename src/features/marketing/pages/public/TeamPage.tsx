@@ -119,8 +119,8 @@ const TeamPage = () => {
   const securityTeam = QUITEROOT_TEAMS.find((t) => t.id === 'security');
   const techTeam = QUITEROOT_TEAMS.find((t) => t.id === 'tech');
 
-  const securityMembers = securityTeam?.roles.filter((role) => role.holder !== null) || [];
-  const techMembers = techTeam?.roles.filter((role) => role.holder !== null) || [];
+  const securityMembers = (securityTeam?.roles ?? []).filter((role) => role.holder !== null) || [];
+  const techMembers = (techTeam?.roles ?? []).filter((role) => role.holder !== null) || [];
 
   const totalCount = teamData.length + securityMembers.length + techMembers.length;
 

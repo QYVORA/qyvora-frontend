@@ -257,7 +257,7 @@ const QosePage = () => {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {QOSE.phases.map((phase, index) => (
+              {(QOSE.phases ?? []).map((phase, index) => (
                 <LearningCard
                   key={phase.title}
                   type="bootcamp"

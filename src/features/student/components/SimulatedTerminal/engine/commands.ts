@@ -209,7 +209,7 @@ export function executeCommandInternal(
   }
 
   const stateWithStdin: TerminalState = stdin !== undefined ? { ...state, stdin } : state;
-  const result = handler(args, stateWithStdin) as any;
+  const result = handler(args, stateWithStdin);
 
   return {
     output: result.output,
@@ -219,7 +219,7 @@ export function executeCommandInternal(
     exit: result.exit,
     _stateOverride: result.stateOverride,
     streamLines: result.streamLines,
-  } as any;
+  };
 }
 
 export function executeCommand(input: string, state: TerminalState): CommandResult & { _clearLine?: boolean; _exit?: boolean; _stateOverride?: InternalCommandResult['stateOverride'] } {

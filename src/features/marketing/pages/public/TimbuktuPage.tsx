@@ -353,7 +353,7 @@ const TimbuktuPage = () => {
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-              {BUILD_FROM_SOURCE.steps.map(({ cmd, note }) => (
+              {(BUILD_FROM_SOURCE.steps ?? []).map(({ cmd, note }) => (
                 <div key={cmd} className="space-y-1.5">
                   <CodeBlock code={`$ ${cmd}`} lang="sh" copyable />
                   {note && (

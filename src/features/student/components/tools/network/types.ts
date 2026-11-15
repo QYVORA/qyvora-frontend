@@ -1,5 +1,6 @@
 import type { Position } from '@xyflow/react';
 import type { LucideIcon } from 'lucide-react';
+import { asRecord } from '@/shared/utils/safeData';
 
 // ── Interface Types ──────────────────────────────────────────────────────────
 
@@ -110,6 +111,44 @@ export interface NetworkLinkData {
   sourceInterface: string;
   targetInterface: string;
   trafficLevel: TrafficLevel;
+}
+
+const LINK_STATES: LinkState[] = ['disconnected', 'connected', 'negotiating', 'blocked', 'disabled', 'error', 'loop-detected'];
+const TRAFFIC_LEVELS: TrafficLevel[] = ['idle', 'low', 'medium', 'high', 'saturated'];
+
+function isLinkState(value: unknown): value is LinkState {
+  return typeof value === 'string' && LINK_STATES.includes(value as LinkState);
+}
+
+function isTrafficLevel(value: unknown): value is TrafficLevel {
+  return typeof value === 'string' && TRAFFIC_LEVELS.includes(value as TrafficLevel);
+}
+
+export function toNetworkLinkData(value: unknown): NetworkLinkData | undefined {
+  const record = asRecord(value);
+  if (
+    typeof record.mediumId !== 'string' ||
+    typeof record.mediumLabel !== 'string' ||
+    !isLinkState(record.state) ||
+    typeof record.bandwidth !== 'number' ||
+    typeof record.latency !== 'number' ||
+    typeof record.sourceInterface !== 'string' ||
+    typeof record.targetInterface !== 'string' ||
+    !isTrafficLevel(record.trafficLevel)
+  ) {
+    return undefined;
+  }
+
+  return {
+    mediumId: record.mediumId,
+    mediumLabel: record.mediumLabel,
+    state: record.state,
+    bandwidth: record.bandwidth,
+    latency: record.latency,
+    sourceInterface: record.sourceInterface,
+    targetInterface: record.targetInterface,
+    trafficLevel: record.trafficLevel,
+  };
 }
 
 // ── Packets ──────────────────────────────────────────────────────────────────

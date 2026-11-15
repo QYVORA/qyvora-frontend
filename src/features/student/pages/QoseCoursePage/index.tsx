@@ -66,14 +66,14 @@ const QoseCoursePage = () => {
           .map((labId) => getUnifiedLabById(labId))
           .filter((lab): lab is NonNullable<typeof lab> => Boolean(lab));
         const rooms = courseModule?.rooms || [];
-        const completedRooms = rooms.filter((room) => room.completed).length;
+        const completedRooms = (rooms ?? []).filter((room) => room.completed).length;
         const progress = rooms.length ? Math.round((completedRooms / rooms.length) * 100) : 0;
 
         return {
           ...entry,
           description: courseModule?.description || '',
           locked: Boolean(courseModule?.locked),
-          completed: rooms.length > 0 && completedRooms === rooms.length,
+          completed: (rooms ?? []).length > 0 && completedRooms === (rooms ?? []).length,
           progress,
           labs,
         };
@@ -199,7 +199,7 @@ const QoseCoursePage = () => {
               )}
 
               <div className="mt-auto flex flex-wrap gap-2">
-                {module.labs.map((lab) => (
+                {(module.labs ?? []).map((lab) => (
                   <Button
                     key={lab.id}
                     to={module.locked ? undefined : lab.route}
@@ -211,7 +211,7 @@ const QoseCoursePage = () => {
                     {lab.title}
                   </Button>
                 ))}
-                {!module.labs.length && (
+                {!(module.labs ?? []).length && (
                   <span className="type-meta text-text-muted">Labs for this week are being prepared.</span>
                 )}
               </div>

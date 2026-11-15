@@ -39,9 +39,7 @@ export const BaseEdge = memo<BaseEdgeProps>(({
   selected,
   markerEnd,
 }) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const edgeData = data as any;
-  const { type, label, state = 'normal', animated, dashed, style } = edgeData || {};
+  const { type, label, state = 'normal', animated, dashed, style } = data || {};
   
   // Get edge styling from theme
   const edgeStyleConfig = type ? getEdgeStyle(type, state) : {

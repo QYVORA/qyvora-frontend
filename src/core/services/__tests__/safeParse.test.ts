@@ -1,0 +1,31 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
+import { safeParse } from '../safeParse';
+
+const schema = z.object({ items: z.array(z.string()) });
+
+describe('safeParse', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('returns validated data', () => {
+    const parsed = safeParse(schema, { items: ['one'] }, '/items', { items: [] });
+    expect(parsed).toEqual({ items: ['one'] });
+  });
+
+  it('returns the fallback for missing data', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const parsed = safeParse(schema, {}, '/items', { items: [] });
+
+    expect(parsed).toEqual({ items: [] });
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('returns the fallback for invalid data', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const parsed = safeParse(schema, { items: 'nope' }, '/items', { items: [] });
+
+    expect(parsed).toEqual({ items: [] });
+  });
+});

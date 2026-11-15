@@ -88,8 +88,8 @@ const Notifications: React.FC = () => {
     }
   };
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
-  const displayed   = notifications.filter((n) => matchesFilter(n, filter));
+  const unreadCount = (notifications ?? []).filter((n) => !n.read).length;
+  const displayed   = (notifications ?? []).filter((n) => matchesFilter(n, filter));
   const visible     = displayed.slice(0, visibleCount);
   const hasMore     = visibleCount < displayed.length;
 

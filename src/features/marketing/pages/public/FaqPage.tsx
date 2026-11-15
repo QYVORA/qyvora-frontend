@@ -59,7 +59,7 @@ const FaqPage: React.FC = () => {
               </div>
 
               <div className="divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-bg-card">
-                {group.items.map((item) => (
+                {(group.items ?? []).map((item) => (
                   <details key={item.id} className="group">
                     <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-6">
                       <span>{item.question}</span>

@@ -19,10 +19,10 @@ export function buildBootcampCurriculum(
   // TODO: Fetch API data for completion status
   // For now, use static config with placeholder status logic
   
-  return BOOTCAMP_CONFIG.phases.map((phase, phaseIdx) => {
+  return (BOOTCAMP_CONFIG.phases ?? []).map((phase, phaseIdx) => {
     const isCurrentPhase = phase.id === currentPhaseId;
     
-    const children: CurriculumItem[] = phase.rooms.map((room, roomIdx) => {
+    const children: CurriculumItem[] = (phase.rooms ?? []).map((room, roomIdx) => {
       const isCurrentRoom = room.id === currentRoomId && isCurrentPhase;
       
       // Status logic (simplified - will integrate with API data)

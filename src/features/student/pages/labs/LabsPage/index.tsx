@@ -100,7 +100,7 @@ const LabsPage = () => {
 
   const items: LearningCatalogueItem[] = useMemo(
     () =>
-      labs.map((lab: UnifiedLab) => {
+      (labs ?? []).map((lab: UnifiedLab) => {
         const progress =
           lab.source === 'content'
             ? getContentLabProgress(lab.id, lab.lessonsCount ?? 0)
@@ -151,16 +151,16 @@ const LabsPage = () => {
     [labs],
   );
 
-  const totalCpMin = labs.reduce(
+  const totalCpMin = (labs ?? []).reduce(
     (sum, lab) => sum + (Number.parseInt(String(lab.cpReward ?? '').split('-')[0], 10) || 0),
     0,
   );
-  const totalCpMax = labs.reduce(
+  const totalCpMax = (labs ?? []).reduce(
     (sum, lab) =>
       sum + (Number.parseInt(String(lab.cpReward ?? '').split('-').pop() ?? '0', 10) || 0),
     0,
   );
-  const firstAvailable = items.find((item) => !item.muted) ?? items[0];
+  const firstAvailable = (items ?? []).find((item) => !item.muted) ?? items[0];
 
   return (
     <div className="min-h-full bg-canvas">
@@ -177,7 +177,7 @@ const LabsPage = () => {
           description="Choose any learning experience and jump straight into it. Your progress stays available when you return."
           metadata={
             <span className="type-meta inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-bold text-accent">{labs.length}</span> learning experiences ·{' '}
+              <span className="font-bold text-accent">{(labs ?? []).length}</span> learning experiences ·{' '}
               <span className="font-bold text-text-primary">{totalCpMin}-{totalCpMax}</span> CP available
             </span>
           }

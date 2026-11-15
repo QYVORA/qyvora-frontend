@@ -65,7 +65,7 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
         <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
           {"Suggested handles"}
         </span>
-        {suggestions.length > 0 && (
+        {(suggestions ?? []).length > 0 && (
           <button
             type="button"
             onClick={() => fetchSuggestions(debouncedName)}
@@ -90,9 +90,9 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
           </div>
         ) : error ? (
           <p className="text-xs text-danger">{error}</p>
-        ) : suggestions.length > 0 ? (
+        ) : (suggestions ?? []).length > 0 ? (
           <div className="flex gap-2 flex-wrap">
-            {suggestions.map((handle) => (
+            {(suggestions ?? []).map((handle) => (
               <button
                 key={handle}
                 type="button"

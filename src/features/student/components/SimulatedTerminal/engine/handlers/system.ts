@@ -351,9 +351,9 @@ const JOB_STORE: Record<number, { cmd: string; status: string }> = {};
 
 export const jobs: CommandHandler = (_args, _state) => {
   const entries = Object.entries(JOB_STORE);
-  if (entries.length === 0) return { output: 'No jobs running.', exitCode: 0 };
+  if ((entries ?? []).length === 0) return { output: 'No jobs running.', exitCode: 0 };
   return {
-    output: entries.map(([id, job]) => `[${id}]  ${job.status.padEnd(12)} ${job.cmd}`).join('\n'),
+    output: (entries ?? []).map(([id, job]) => `[${id}]  ${job.status.padEnd(12)} ${job.cmd}`).join('\n'),
     exitCode: 0,
   };
 };

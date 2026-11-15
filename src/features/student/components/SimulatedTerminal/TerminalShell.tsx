@@ -250,8 +250,8 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
 
     stateRef.current = result.newState;
 
-    if (result.newState.discoveredIps.length > prevDiscoveredIps.length) {
-      const newIps = result.newState.discoveredIps.filter(ip => !prevDiscoveredIps.includes(ip));
+    if ((result.newState?.discoveredIps ?? []).length > (prevDiscoveredIps ?? []).length) {
+      const newIps = (result.newState?.discoveredIps ?? []).filter(ip => !(prevDiscoveredIps ?? []).includes(ip));
       if (newIps.length > 0) {
         const hostnames: Record<string, string> = {};
         newIps.forEach(ip => {
@@ -382,8 +382,8 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       } else {
         const idx = reverseSearchIdx;
         const results = reverseSearchResults;
-        if (results.length > 0) {
-          const nextIdx = (idx - 1 + results.length) % results.length;
+        if ((results ?? []).length > 0) {
+          const nextIdx = (idx - 1 + (results ?? []).length) % (results ?? []).length;
           setReverseSearchIdx(nextIdx);
           setInput(stateRef.current.history[results[nextIdx]]);
         }
@@ -422,9 +422,9 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
             .filter(({ cmd }) => cmd.includes(newQuery))
             .map(({ i }) => i);
           setReverseSearchResults(results);
-          if (results.length > 0) {
-            setReverseSearchIdx(results.length - 1);
-            setInput(stateRef.current.history[results[results.length - 1]]);
+          if ((results ?? []).length > 0) {
+            setReverseSearchIdx((results ?? []).length - 1);
+            setInput(stateRef.current.history[results[(results ?? []).length - 1]]);
           } else {
             setReverseSearchIdx(-1);
           }
@@ -444,9 +444,9 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
           .filter(({ cmd }) => cmd.includes(newQuery))
           .map(({ i }) => i);
         setReverseSearchResults(results);
-        if (results.length > 0) {
-          setReverseSearchIdx(results.length - 1);
-          setInput(stateRef.current.history[results[results.length - 1]]);
+        if ((results ?? []).length > 0) {
+          setReverseSearchIdx((results ?? []).length - 1);
+          setInput(stateRef.current.history[results[(results ?? []).length - 1]]);
         } else {
           setReverseSearchIdx(-1);
         }

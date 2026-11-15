@@ -154,7 +154,7 @@ const toFrontendUser = (backendUser: BackendUser): User => {
     onboardingSkippedAt: backendUser?.onboardingSkippedAt || null,
     recoveryTokenAcknowledgedAt: backendUser?.recoveryTokenAcknowledgedAt || null,
     handleNeedsUpdate: !!backendUser?.handleNeedsUpdate,
-    preferences: (backendUser as any)?.preferences || undefined,
+    preferences: backendUser.preferences || undefined,
   };
 };
 
@@ -257,8 +257,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // If the login response already includes the user object, use it directly
     // to avoid an extra round-trip to /auth/me.
-    if (res.data?.user) {
-      setUser(toFrontendUser(res.data.user));
+    const sessionUser = res.data?.user;
+    if (sessionUser) {
+      setUser(toFrontendUser(sessionUser));
       return;
     }
 

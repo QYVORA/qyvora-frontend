@@ -38,7 +38,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
     useLabScenario<WebLabScenario>({
       labId,
       getScenarioId: (s) => s.id,
-      getStepIds: (s) => s.steps.map((_, i) => `${s.id}-step-${i}`),
+      getStepIds: (s) => (s.steps ?? []).map((_, i) => `${s.id}-step-${i}`),
       initialScenario: loading
         ? null
         : getResumeLabScenario(
@@ -49,7 +49,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
 
   const [viewStepIdx, setViewStepIdx] = useState<number | null>(null);
 
-  const stepCount = activeScenario?.steps.length ?? 0;
+  const stepCount = (activeScenario?.steps ?? []).length ?? 0;
   const firstIncomplete = activeScenario?.steps.findIndex((_, i) => !getStepState(i).isCompleted) ?? -1;
   const defaultActiveIndex = firstIncomplete === -1 ? stepCount + 2 : firstIncomplete + 2;
   const activeIndex = viewStepIdx ?? defaultActiveIndex;
@@ -70,7 +70,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
           isActive: activeIndex === 1,
           isCompleted: true,
         },
-        ...activeScenario.steps.map((step, i) => {
+        ...(activeScenario.steps ?? []).map((step, i) => {
           const state = getStepState(i);
           return {
             index: i + 2,

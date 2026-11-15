@@ -92,7 +92,7 @@ const PasswordLab = () => {
     useLabScenario<PasswordExercise>({
       labId: 'passwords',
       getScenarioId: (s) => s.id,
-      getStepIds: (s) => s.steps.map((_, i) => `${s.id}-step-${i}`),
+      getStepIds: (s) => (s.steps ?? []).map((_, i) => `${s.id}-step-${i}`),
       initialScenario: loading
         ? null
         : getResumeLabScenario(
@@ -103,7 +103,7 @@ const PasswordLab = () => {
 
   const [viewStepIdx, setViewStepIdx] = useState<number | null>(null);
 
-  const stepCount = activeScenario?.steps.length ?? 0;
+  const stepCount = (activeScenario?.steps ?? []).length ?? 0;
   const firstIncomplete = activeScenario?.steps.findIndex((_, i) => !getStepState(i).isCompleted) ?? -1;
   const defaultActiveIndex = firstIncomplete === -1 ? stepCount + 1 : firstIncomplete + 1;
   const activeIndex = viewStepIdx ?? defaultActiveIndex;
@@ -117,7 +117,7 @@ const PasswordLab = () => {
           isActive: activeIndex === 0,
           isCompleted: true,
         },
-        ...activeScenario.steps.map((_, i) => {
+        ...(activeScenario.steps ?? []).map((_, i) => {
           const state = getStepState(i);
           return {
             index: i + 1,

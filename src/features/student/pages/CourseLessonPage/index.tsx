@@ -67,7 +67,7 @@ const CourseLessonPage: React.FC = () => {
   const [resumeIdx, setResumeIdx] = useState<number | null>(null);
   const [completionAwarded, setCompletionAwarded] = useState(false);
 
-  const totalLessons = course?.lessons.length ?? 0;
+  const totalLessons = (course?.lessons ?? []).length ?? 0;
 
   useEffect(() => {
     if (!courseId) return;

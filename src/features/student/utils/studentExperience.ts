@@ -78,14 +78,14 @@ export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string
   const modules = Array.isArray(apiCourse?.modules) ? apiCourse.modules : [];
   modules.forEach((mod: any) => {
     // Find matching phase by title
-    const matchPhase = BOOTCAMP_CONFIG.phases.find(
+    const matchPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
       (p) => p.title.toLowerCase() === String(mod?.title || '').toLowerCase()
     );
     if (matchPhase) {
       const rooms = Array.isArray(mod?.rooms) ? mod.rooms : [];
-      rooms.forEach((apiRoom: any) => {
+      (rooms ?? []).forEach((apiRoom: any) => {
         if (apiRoom?.completed) {
-          const matchRoom = matchPhase.rooms.find(
+          const matchRoom = (matchPhase.rooms ?? []).find(
             (r) => r.title.toLowerCase() === String(apiRoom?.title || '').toLowerCase()
           );
           if (matchRoom) {

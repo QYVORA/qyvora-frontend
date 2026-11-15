@@ -437,7 +437,7 @@ The NovaCorp User Lookup API accepts a username and returns nothing, no product 
 
 ## The Stealthiest Technique
 
-This is the most stealthy injection technique. There's no error in the logs, no unusual data in the response, just a slightly slower HTTP reply. Automated security scanners often miss it. But for an attacker who knows what to look for, time-based blind injection is just as devastating as any other technique: we can extract credentials, API keys, and secrets one character at a time by measuring response times down to the millisecond.
+This is the most stealthy injection technique. There's no error in the logs, no unusual data in the response, just a slightly slower HTTP reply. Automated security scanners often miss it. But for an attacker who knows what to look for, time-based blind injection is just as devastating as with any other technique: we can extract credentials, API keys, and secrets one character at a time by measuring response times down to the millisecond.
 
 The key primitive is MySQL's \`SLEEP()\` function combined with an \`IF()\` condition: \`IF(condition, SLEEP(5), 0)\` makes the database pause only when our guess is correct. Slow answer means true, fast answer means false, and we build the data one bit at a time.
 

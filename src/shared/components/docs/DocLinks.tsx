@@ -23,11 +23,11 @@ interface DocLinksProps {
  * it should sit in the text flow instead of interrupting it.
  */
 const DocLinks: React.FC<DocLinksProps> = ({ items, className }) => {
-  if (!items.length) return null;
+  if (!(items ?? []).length) return null;
 
   return (
     <ul className={cn('min-w-0 border-t border-border-subtle', className)}>
-      {items.map((item) => (
+      {(items ?? []).map((item) => (
         <li key={item.href} className="border-b border-border-subtle">
           <a
             href={item.href}

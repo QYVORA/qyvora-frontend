@@ -54,7 +54,7 @@ function StartButton({ label, onClick, locked, cpCost, onUnlock }: { label: stri
  */
 export function LearningAccordion({ items, className, defaultOpen = 0 }: LearningAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(
-    defaultOpen >= 0 && defaultOpen < items.length ? defaultOpen : null,
+    defaultOpen >= 0 && defaultOpen < (items ?? []).length ? defaultOpen : null,
   );
 
   const toggleSection = (idx: number) => {
@@ -63,7 +63,7 @@ export function LearningAccordion({ items, className, defaultOpen = 0 }: Learnin
 
   return (
     <div className={cn('flex w-full flex-col gap-3 sm:gap-4', className)}>
-      {items.map((item, idx) => {
+      {(items ?? []).map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
           <section

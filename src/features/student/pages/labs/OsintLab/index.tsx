@@ -49,7 +49,7 @@ const OsintLab = () => {
     useLabScenario<OsintChallenge>({
       labId: 'osint',
       getScenarioId: (c) => c.id,
-      getStepIds: (c) => c.steps.map((_, i) => `${c.id}-step-${i}`),
+      getStepIds: (c) => (c.steps ?? []).map((_, i) => `${c.id}-step-${i}`),
       initialScenario: loading
         ? null
         : getResumeLabScenario(
@@ -60,7 +60,7 @@ const OsintLab = () => {
 
   const [viewStepIdx, setViewStepIdx] = useState<number | null>(null);
 
-  const stepCount = activeChallenge?.steps.length ?? 0;
+  const stepCount = (activeChallenge?.steps ?? []).length ?? 0;
   const firstIncomplete = activeChallenge?.steps.findIndex((_, i) => !getStepState(i).isCompleted) ?? -1;
   const defaultActiveIndex = firstIncomplete === -1 ? stepCount + 2 : firstIncomplete + 2;
   const activeIndex = viewStepIdx ?? defaultActiveIndex;
@@ -81,7 +81,7 @@ const OsintLab = () => {
           isActive: activeIndex === 1,
           isCompleted: true,
         },
-        ...activeChallenge.steps.map((step, i) => {
+        ...(activeChallenge.steps ?? []).map((step, i) => {
           const state = getStepState(i);
           return {
             index: i + 2,

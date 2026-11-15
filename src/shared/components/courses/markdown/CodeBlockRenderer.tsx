@@ -35,9 +35,10 @@ const CodeBlockRenderer: React.FC<{ text: string }> = ({ text }) => {
         // to a plain bash-styled block.
         pre: ({ node, children }) => {
           const codeNode = (node?.children ?? []).find(
-            (c: any) => c && c.type === 'element' && c.tagName === 'code',
-          ) as any;
-          const hasLanguage = /language-[\w-]+/.test(String(codeNode?.properties?.className || ''));
+            (c) => c.type === 'element' && c.tagName === 'code',
+          );
+          const codeClassName = codeNode && 'properties' in codeNode ? codeNode.properties?.className : '';
+          const hasLanguage = /language-[\w-]+/.test(String(codeClassName || ''));
           if (!hasLanguage) {
             return <FencedCodeBlock code={nodeText(codeNode).replace(/\n$/, '')} lang="bash" />;
           }

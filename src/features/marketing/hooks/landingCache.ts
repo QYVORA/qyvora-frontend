@@ -114,7 +114,7 @@ const isBlobOrDataUrl = (value: string) => /^(blob:|data:)/i.test(value);
  */
 const collectDynamicImageUrls = (snapshot: LandingSnapshot): string[] => {
   const urls = [
-    ...snapshot.bootcamps.map((item) => resolveImg(item.image)),
+    ...(snapshot.bootcamps ?? []).map((item) => resolveImg(item.image)),
     ...snapshot.marketItems.map((item) => resolveImg(item.coverUrl)),
   ]
     .map((value) => value.trim())
@@ -303,7 +303,7 @@ export const hydrateLandingImagesFromCache = async (
   // Process all image collections concurrently
   const [bootcamps, marketItems] = await Promise.all([
     Promise.all(
-      snapshot.bootcamps.map(async (item) => {
+      (snapshot.bootcamps ?? []).map(async (item) => {
         const image = await resolveImageFromCache(resolveImg(item.image));
         if (image?.startsWith('blob:')) objectUrls.push(image); // Track for cleanup
         return { ...item, image };

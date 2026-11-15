@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import api from '../../core/services/api';
 import { asRecord } from '../utils/safeData';
+import { safeParse } from '@/core/services/safeParse';
+import { preferencesResponseSchema } from './schemas';
 
 export interface UserPreferences {
   notifications: {
@@ -66,7 +68,7 @@ export function usePreferences() {
     api.get('/profile/preferences')
       .then((res) => {
         if (mounted && res.data?.preferences) {
-          setPreferences(mergePreferences(res.data.preferences));
+          setPreferences(mergePreferences(res.data?.preferences));
         }
       })
       .catch(() => {})
@@ -79,7 +81,7 @@ export function usePreferences() {
     try {
       const res = await api.put('/profile/preferences', updates);
       if (res.data?.preferences) {
-        setPreferences(mergePreferences(res.data.preferences));
+        setPreferences(mergePreferences(res.data?.preferences));
       }
       return true;
     } catch {

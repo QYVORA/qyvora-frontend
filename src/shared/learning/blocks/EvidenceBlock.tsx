@@ -25,13 +25,13 @@ export const EvidenceBlockComponent: React.FC<BlockRendererProps<EvidenceBlock>>
           </p>
         </div>
         <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
-          {block.entries.length} {block.entries.length === 1 ? 'entry' : 'entries'}
+          {(block.entries ?? []).length} {(block.entries ?? []).length === 1 ? 'entry' : 'entries'}
         </span>
       </div>
       
       {/* Entries */}
       <ul className="p-4 space-y-1.5" role="list">
-        {block.entries.map((entry, index) => (
+        {(block.entries ?? []).map((entry, index) => (
           <li
             key={index}
             className="flex items-start gap-2 font-mono text-sm md:text-base text-text-secondary leading-relaxed"

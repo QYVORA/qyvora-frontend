@@ -89,7 +89,7 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
   } = engagement;
 
   const steps = operation?.steps ?? [];
-  const doneSteps = steps.filter((step) => step.completed).length;
+  const doneSteps = (steps ?? []).filter((step) => step.completed).length;
   const remainingCp = steps
     .filter((step) => !step.completed)
     .reduce((sum, step) => sum + step.cpReward, 0);
@@ -128,7 +128,7 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
 
           <div className="mt-4 mb-2 flex items-center justify-between gap-3">
             <span className="type-meta">
-              {doneSteps}/{steps.length} objectives
+              {doneSteps}/{(steps ?? []).length} objectives
             </span>
             <span className="font-mono text-xs font-bold text-accent">
               +{operation.cpReward} CP bonus
@@ -151,7 +151,7 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
           )}
 
           <ul className="space-y-3">
-            {steps.map((step) => (
+            {(steps ?? []).map((step) => (
               <li key={step.id} className="flex items-start gap-3">
                 <span
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${

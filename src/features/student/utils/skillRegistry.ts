@@ -196,7 +196,7 @@ export function computeSkillProgress(
   allCompletedIds: Set<string>,
 ): SkillProgress {
   const items = getItemsForSkill(skillKey);
-  const total = items.length;
+  const total = (items ?? []).length;
   if (total === 0) return { total: 0, completed: 0, percentage: 0 };
 
   let completed = 0;
@@ -243,14 +243,14 @@ export function extractBootcampCompletedIds(modules: OverviewModule[]): Set<stri
   for (const mod of modules) {
     if (!mod.moduleId) continue;
     const phaseNum = mod.moduleId;
-    const phase = BOOTCAMP_CONFIG.phases.find(
+    const phase = (BOOTCAMP_CONFIG.phases ?? []).find(
       (p) => parseInt(p.id.replace('phase', ''), 10) === phaseNum,
     );
     if (!phase) continue;
 
     const roomsCompleted = mod.roomsCompleted ?? 0;
     // Mark the first N rooms as completed (approximation)
-    for (let i = 0; i < roomsCompleted && i < phase.rooms.length; i++) {
+    for (let i = 0; i < roomsCompleted && i < (phase.rooms ?? []).length; i++) {
       completed.add(`bootcamp:${phase.id}:${phase.rooms[i].id}`);
     }
   }

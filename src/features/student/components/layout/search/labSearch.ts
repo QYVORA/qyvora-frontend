@@ -36,7 +36,7 @@ const scoreLab = (lab: UnifiedLab, tokens: string[]): number | null => {
  */
 export function searchLabs(entries: UnifiedLab[], query: string, limit = 8): UnifiedLab[] {
   const trimmed = query.trim().toLowerCase();
-  if (!trimmed) return entries.slice(0, limit);
+  if (!trimmed) return (entries ?? []).slice(0, limit);
 
   const tokens = trimmed.split(/\s+/);
 

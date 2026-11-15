@@ -98,14 +98,14 @@ const AuditLogTab = () => {
         <div className="space-y-2" role="status">{Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} variant="card" className="h-12 rounded-xl bg-surface border border-border-subtle" />)}</div>
       ) : error ? (
         <ErrorState message={error} title={"Audit log unavailable"} />
-      ) : entries.length === 0 ? (
+      ) : (entries ?? []).length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-border py-12 text-center">
           <IconClock size={40} className="mx-auto mb-3 text-text-muted opacity-30" />
           <p className="text-sm text-text-muted font-bold">{"No audit log entries"}</p>
         </div>
       ) : (
         <div className="space-y-1">
-          {entries.map((entry) => (
+          {(entries ?? []).map((entry) => (
             <div key={entry.id} className="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-border-subtle bg-surface text-xs">
               <div className="w-2 h-2 rounded-full bg-accent/60 shrink-0" />
               <div className="flex-1 min-w-0 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 items-center sm:grid-cols-[120px_100px_minmax(0,1fr)_auto] sm:gap-y-0">

@@ -69,7 +69,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
     if (to) {
       return (
-        <Link to={to} className={classes} aria-label={ariaLabel} data-size={size} data-variant={variant} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
+        <Link to={to} className={classes} aria-label={ariaLabel} data-size={size} data-variant={variant} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement> /* eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion */)}>
           {content}
         </Link>
       );
@@ -84,7 +84,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           data-variant={variant}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
-          {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+          {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement> /* eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion */)}
         >
           {content}
         </a>

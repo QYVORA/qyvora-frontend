@@ -84,7 +84,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
         )}
         {configRoom && !roomDone && (
           <span className="text-xs sm:text-xs font-black uppercase tracking-widest text-text-muted">
-            {configRoom.steps.length} steps
+            {(configRoom.steps ?? []).length} steps
           </span>
         )}
       </div>

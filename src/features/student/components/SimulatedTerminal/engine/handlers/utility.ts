@@ -146,7 +146,7 @@ export const help: CommandHandler = (_args, _state) => {
 
 export const history: CommandHandler = (args, state) => {
   if (args.includes('-c')) {
-    return { output: '', exitCode: 0, stateOverride: { history: [] } as any };
+    return { output: '', exitCode: 0, stateOverride: { history: [] } };
   }
   if (state.history.length === 0) return { output: 'No command history.', exitCode: 0 };
   const lines = state.history.map((cmd, i) => `  ${i + 1}  ${cmd}`);
@@ -195,7 +195,7 @@ export const exportCmd: CommandHandler = (args, state) => {
 
 export const exitCmd: CommandHandler = (_args, state) => {
   if (state.inMsfConsole) {
-    return { output: '', exitCode: 0, stateOverride: { inMsfConsole: false } as any };
+    return { output: '', exitCode: 0, stateOverride: { inMsfConsole: false } };
   }
   return { output: 'exit', exitCode: 0, exit: true };
 };

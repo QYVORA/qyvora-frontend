@@ -72,7 +72,7 @@ const SessionPlannerCard = () => {
   const removePlan = async (planId: string) => {
     try {
       await api.delete(`/student/session-plans/${encodeURIComponent(planId)}`);
-      setPlans((items) => items.filter((item) => item._id !== planId));
+      setPlans((items) => (items ?? []).filter((item) => item._id !== planId));
     } catch {
       addToast('Could not remove this session.', 'error');
     }

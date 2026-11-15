@@ -24,13 +24,13 @@ const WhatContent: React.FC<{ value: string }> = ({ value }) => {
     .map((item) => item.trim())
     .filter(Boolean);
 
-  if (items.length <= 1) {
+  if ((items ?? []).length <= 1) {
     return <GameProse text={value} className="text-sm leading-6 md:text-[15px] md:leading-7" />;
   }
 
   return (
     <ul className="space-y-1.5" role="list">
-      {items.map((item, index) => {
+      {(items ?? []).map((item, index) => {
         const split = item.match(/^(.+?)\s*(?:—|–|::?|\s-\s)\s*(.+)$/);
         return (
           <li key={index} className="flex items-start gap-2 text-sm leading-6 text-text-secondary">

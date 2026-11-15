@@ -110,8 +110,8 @@ const PublicProfile: React.FC = () => {
     if (Object.keys(activityDates).length > 0 || profile.completedRooms.length > 0) {
       sections.push('activity');
     }
-    if (profile.completedRooms.length > 0) sections.push('labs');
-    if (profile.labsCompleted > 0 || profile.completedCourseIds.length > 0 || profile.completedLabIds.length > 0) {
+    if ((profile.completedRooms ?? []).length > 0) sections.push('labs');
+    if (profile.labsCompleted > 0 || (profile.completedCourseIds ?? []).length > 0 || (profile.completedLabIds ?? []).length > 0) {
       sections.push('courses');
     }
     sections.push('trophy');

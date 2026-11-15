@@ -124,7 +124,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
             {account && <div className="px-5 pt-2">{account}</div>}
             <p className="mb-3 mt-7 px-6 text-[14px] text-text-muted">{title}</p>
             <nav aria-label={title} className="px-3">
-              {items.map((item) => {
+              {(items ?? []).map((item) => {
                 const Icon = item.icon;
                 const isExpanded = expanded.has(item.key);
                 const active = activeMatcher ? activeMatcher(item, pathname) : false;
@@ -280,7 +280,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
         </div>
 
         <nav aria-label={title} className="flex-1 overflow-y-auto px-2 py-3">
-          {items.map((item) => {
+          {(items ?? []).map((item) => {
             const Icon = item.icon;
             const isExpanded = expanded.has(item.key);
             if (item.children?.length) {

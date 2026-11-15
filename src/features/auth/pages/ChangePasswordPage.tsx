@@ -37,7 +37,7 @@ const ChangePasswordPage: React.FC = () => {
       const res = await api.post('/auth/change-password', { passwordChangeToken, newPassword });
       if (res.data?.token) {
         const { setAccessToken } = await import('../../../core/services/api');
-        setAccessToken(res.data.token);
+        setAccessToken(String(res.data?.token));
       }
       addToast('Password changed. Session established.', 'success');
       

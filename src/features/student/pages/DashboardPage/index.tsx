@@ -109,7 +109,7 @@ const Dashboard = () => {
     return moduleProgressById.has(id) &&
       (typeof progress !== 'number' || !Number.isFinite(progress) || progress < 100);
   };
-  const myLearningBootcamps: MyLearningBootcamp[] = bootcamps.flatMap((item) => {
+  const myLearningBootcamps: MyLearningBootcamp[] = (bootcamps ?? []).flatMap((item) => {
     const id = String(item.id ?? '').trim();
     const title = item.title?.trim();
     if (!id || !title) return [];
@@ -123,7 +123,7 @@ const Dashboard = () => {
     }];
   });
 
-  const activeBootcamp = bootcamps.find(
+  const activeBootcamp = (bootcamps ?? []).find(
     (bc) => isBootcampActive(String(bc.id ?? '')),
   );
   const continuePath = activeBootcamp

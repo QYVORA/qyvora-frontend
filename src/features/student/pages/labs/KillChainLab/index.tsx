@@ -25,7 +25,7 @@ interface RequiredCommandStep {
 
 const getRequiredCommandSteps = (scenario: KillChainScenario): RequiredCommandStep[] => {
   const steps: RequiredCommandStep[] = [];
-  scenario.phases.forEach((phase) => {
+  (scenario.phases ?? []).forEach((phase) => {
     const optionalCommands = phase.commands.filter((cmd) => !cmd.isRequired).map((cmd) => cmd.command);
     phase.commands.forEach((command, cmdIdx) => {
       if (!command.isRequired) return;
@@ -96,7 +96,7 @@ const KillChainLab = () => {
         (c, cmdIdx) => c.isRequired && !completedSteps.has(`${phase.id}-${cmdIdx}`)
       )
     );
-    return idx === -1 ? activeScenario.phases.length - 1 : idx;
+    return idx === -1 ? (activeScenario.phases ?? []).length - 1 : idx;
   }, [activeScenario, completedSteps]);
 
   const stepItems: FocusedStepListItem[] = activeScenario
@@ -150,7 +150,7 @@ const KillChainLab = () => {
             return {
               id: s.id,
               title: s.title,
-              subtitle: `${s.phases.length} phases, full chain`,
+              subtitle: `${(s.phases ?? []).length} phases, full chain`,
               description: s.description,
               difficulty: s.difficulty,
               meta: (
@@ -214,7 +214,7 @@ const KillChainLab = () => {
                   <span className="text-xs font-black uppercase tracking-widest text-accent">Kill Chain Progress</span>
                 </div>
                 <KillChainDiagramSimple
-                  phases={activeScenario.phases.map((p) => p.name)}
+                  phases={(activeScenario.phases ?? []).map((p) => p.name)}
                   currentPhaseIndex={currentPhaseIndex}
                   completedPhaseIds={completedPhaseIds}
                 />

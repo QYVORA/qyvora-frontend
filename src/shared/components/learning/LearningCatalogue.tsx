@@ -42,8 +42,8 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
 
   const filters = useMemo(() => {
-    const counts: Record<string, number> = { all: items.length };
-    items.forEach((item) => {
+    const counts: Record<string, number> = { all: (items ?? []).length };
+    (items ?? []).forEach((item) => {
       const level = baseDifficulty(item.difficulty);
       if (DIFFICULTIES.includes(level as (typeof DIFFICULTIES)[number])) {
         counts[level] = (counts[level] ?? 0) + 1;
