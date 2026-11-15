@@ -125,7 +125,7 @@ export default defineConfig(() => ({
     minify: 'esbuild',
 
     // Generate source maps only in CI/staging — skip in prod for smaller output
-    sourcemap: false,
+    sourcemap: 'hidden',
 
     // Target modern browsers — smaller output, no legacy polyfills
     target: 'es2020',

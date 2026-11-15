@@ -40,7 +40,15 @@ class ErrorBoundaryInner extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     this.setState({ errorInfo });
-    console.error(`[ErrorBoundary${this.props.scope ? `/${this.props.scope}` : ''}]`, error, errorInfo);
+    const scope = this.props.scope ? `/${this.props.scope}` : '';
+    const route =
+      typeof window === 'undefined'
+        ? 'unknown'
+        : `${window.location.pathname}${window.location.search}`;
+    const componentStack = (errorInfo.componentStack ?? '').replace(/\s+/g, ' ').trim();
+    console.error(
+      `[ErrorBoundary${scope}] route=${route} error=${error.name}: ${error.message} stack=${error.stack ?? 'n/a'} componentStack=${componentStack || 'n/a'}`,
+    );
   }
 
   /**
