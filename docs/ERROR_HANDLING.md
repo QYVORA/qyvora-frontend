@@ -38,6 +38,21 @@ addToast('Profile updated', 'success');
 
 Toast types: `success`, `error`, `info`, `warning`.
 
+Optional structured content and a follow-up action:
+
+```tsx
+addToast('Profile updated', 'success', {
+  title: 'Saved',
+  action: { label: 'Undo', onClick: undoProfileChange },
+});
+```
+
+Defaults: 4s success, 5s info, 6s warning, 8s error; override with
+`duration` (clamped to 3s–15s). Every toast has a visible 44px **Dismiss**
+control, a countdown bar, pauses on hover/focus, supports swipe-to-dismiss and
+Escape, and the stack is capped at 4. Duplicate messages replace the existing
+toast rather than stacking.
+
 ## API Error Handling
 
 ### Interceptor-Level

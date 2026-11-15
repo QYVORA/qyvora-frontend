@@ -8,6 +8,7 @@ const { allStringChunks, findTokens } = require('./helpers.cjs');
  * later without a repo-wide failure.
  */
 const TARGET_FILES = [
+  'src/core/contexts/ToastContext.tsx',
   'src/shared/components/layout/AvatarMenu.tsx',
   'src/shared/components/layout/MobileMenu.tsx',
   'src/shared/components/layout/NavDropdown.tsx',

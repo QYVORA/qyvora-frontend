@@ -51,10 +51,17 @@ Manages dark/light theme switching. The default mode is `system` — a device-fo
 
 | Value | Type | Description |
 |-------|------|-------------|
-| `addToast` | `(message, type) => void` | Show a toast notification |
-| `toasts` | `Toast[]` | Active toast queue |
+| `addToast` | `(message, type, options?) => string` | Show a toast; returns its id |
+| `removeToast` | `(id) => void` | Dismiss one toast by id |
+| `clearToasts` | `() => void` | Dismiss every visible toast |
 
-Toast types: `success`, `error`, `info`, `warning`.
+Toast types: `success`, `error`, `info`, `warning`. Optional `ToastOptions`
+adds `title`, `duration` (3s–15s), `action` (`{ label, onClick }`), `id`, and
+`dedupe`. Defaults: 4s success, 5s info, 6s warning, 8s error.
+
+UX contract: every toast has a visible 44px dismiss control, a countdown
+progress bar, pauses on hover/focus, supports swipe-to-dismiss and Escape, and
+the stack is capped at 4 with duplicate messages replaced (not stacked).
 
 ## URL State
 

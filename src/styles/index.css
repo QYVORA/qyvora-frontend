@@ -591,6 +591,13 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Toast countdown — scaleX so the bar drains without layout work.
+   ToastItem pauses the animation (animation-play-state) alongside its timer. */
+@keyframes toast-countdown {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
 .animate-fade-in {
   animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
