@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Bell, CheckCheck, Loader2 } from 'lucide-react';
 import ScrollReveal from '@/shared/components/ScrollReveal';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import ErrorState from '@/shared/components/ui/ErrorState';

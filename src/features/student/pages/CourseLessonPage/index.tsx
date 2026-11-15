@@ -9,7 +9,7 @@ import type { LearningBlock } from '@/shared/learning';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import { LearningTaskAccordion } from '@/shared/components/learning/LearningTaskAccordion';
 import type { LearningTask } from '@/shared/components/learning/LearningTaskAccordion';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import CelebrationModal from '@/shared/components/CelebrationModal';
 import { useCelebrationTrigger } from '@/shared/hooks/useCelebrationTrigger';

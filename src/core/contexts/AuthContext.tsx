@@ -22,7 +22,8 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import request, {
+import request from '../services/request';
+import {
   clearAuthStorage,   // Wipes all locally stored auth data on logout / auth failure
   setAccessToken,     // Stores a short-lived access token returned after login
   setAuthSessionHint, // Marks that a session likely exists, avoids 401 noise for guests
@@ -239,7 +240,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const password = String(credentials?.password || '');
     const isAdminRoute = !!credentials?.isAdminRoute;
 
-    const res = await request.post('/auth/login', { email, password, isAdminRoute });
+    const res = await request.post<{
+      mustChangePassword?: boolean;
+      passwordChangeToken?: string;
+      token?: string;
+      user?: BackendUser;
+    }>('/auth/login', { email, password, isAdminRoute });
 
     // The backend signals a forced password change by returning this flag.
     // We throw a typed error rather than returning a special value so the

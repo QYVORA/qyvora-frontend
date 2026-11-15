@@ -6,7 +6,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 
 type StatusLevel = 'operational' | 'degraded' | 'outage' | 'unknown';

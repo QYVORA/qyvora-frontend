@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 import type { LabConnectionState } from '../data/simulations';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 

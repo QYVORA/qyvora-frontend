@@ -7,7 +7,7 @@ import Button from '@/shared/components/ui/Button';
 import { LearningCatalogue } from '@/shared/components/learning';
 import LearningCard from '@/shared/components/learning/LearningCard';
 import type { LearningCatalogueItem } from '@/shared/components/learning';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import {
   buildBootcampRoomLabs,

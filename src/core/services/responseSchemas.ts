@@ -12,6 +12,8 @@ const ackSchema = z.object({
   success: z.boolean().optional(),
 }).passthrough();
 
+const passthroughObjectSchema = z.object({}).passthrough();
+
 const jsonResponseSchema = z.union([
   record,
   unknownArray,
@@ -184,7 +186,9 @@ const entries: SchemaEntry[] = [
   { method: 'POST', pattern: /^\/qose\/register$/, schema: qoseSchema },
   { method: 'POST', pattern: /^\/qose\/claim$/, schema: qoseSchema },
   { method: 'POST', pattern: /^\/qose\/continue$/, schema: qoseSchema },
-  { method: 'GET', pattern: /^\/qose\/(info|plans|status)$/, schema: qoseSchema },
+  { method: 'GET', pattern: /^\/qose\/info$/, schema: passthroughObjectSchema },
+  { method: 'GET', pattern: /^\/qose\/plans$/, schema: z.object({ plans: unknownArray.default([]) }).passthrough() },
+  { method: 'GET', pattern: /^\/qose\/status$/, schema: passthroughObjectSchema },
   { method: 'POST', pattern: /^\/auth\/(login|register|change-password|update-handle)$/, schema: authResponseSchema },
   { method: 'GET', pattern: /^\/auth\/me$/, schema: authResponseSchema },
   { method: 'POST', pattern: /^\/auth\/suggest-handles$/, schema: z.object({ suggestions: unknownArray.default([]) }).passthrough() },

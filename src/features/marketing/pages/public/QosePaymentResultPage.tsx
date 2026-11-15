@@ -9,7 +9,7 @@ import { Card } from '@/shared/components/ui/Card';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 type VerifyState = 'idle' | 'loading' | 'processing' | 'success' | 'failed' | 'timeout' | 'error';
 
@@ -189,7 +189,7 @@ const QosePaymentResultPage = () => {
     setContinuing(true);
     setContinueError('');
     try {
-      const { data } = await request.post('/qose/continue', { registrationId: registration.id });
+      const { data } = await request.post<{ authorizationUrl?: string }>('/qose/continue', { registrationId: registration.id });
       const authorizationUrl = String(data?.authorizationUrl || '');
       if (!/^https:\/\//i.test(authorizationUrl)) {
         throw new Error('The payment provider did not return a valid checkout URL.');

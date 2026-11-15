@@ -32,15 +32,47 @@ function validateResponse<T>(
 
 const request = {
   get: async <T = unknown>(url: string, config?: AxiosRequestConfig) =>
-    validateResponse(await api.get<T>(url, config), 'GET', url),
+    validateResponse(
+      await (config ? api.get<T>(url, config) : api.get<T>(url)),
+      'GET',
+      url,
+    ),
   post: async <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
-    validateResponse(await api.post<T>(url, data, config), 'POST', url),
+    validateResponse(
+      await (config
+        ? api.post<T>(url, data, config)
+        : data === undefined
+          ? api.post<T>(url)
+          : api.post<T>(url, data)),
+      'POST',
+      url,
+    ),
   put: async <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
-    validateResponse(await api.put<T>(url, data, config), 'PUT', url),
+    validateResponse(
+      await (config
+        ? api.put<T>(url, data, config)
+        : data === undefined
+          ? api.put<T>(url)
+          : api.put<T>(url, data)),
+      'PUT',
+      url,
+    ),
   patch: async <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
-    validateResponse(await api.patch<T>(url, data, config), 'PATCH', url),
+    validateResponse(
+      await (config
+        ? api.patch<T>(url, data, config)
+        : data === undefined
+          ? api.patch<T>(url)
+          : api.patch<T>(url, data)),
+      'PATCH',
+      url,
+    ),
   delete: async <T = unknown>(url: string, config?: AxiosRequestConfig) =>
-    validateResponse(await api.delete<T>(url, config), 'DELETE', url),
+    validateResponse(
+      await (config ? api.delete<T>(url, config) : api.delete<T>(url)),
+      'DELETE',
+      url,
+    ),
 };
 
 export default request;

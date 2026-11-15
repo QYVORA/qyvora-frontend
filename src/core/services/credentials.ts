@@ -24,7 +24,7 @@
  * an error state rather than an invented list.
  */
 
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import type { EngagementResponse } from '../data/missions';
 
 let sharedData: EngagementResponse | null = null;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Send, Megaphone, Users } from 'lucide-react';
 import { IconWarning } from '@/shared/components/icons';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { INPUT_CLS, BTN_CLS } from '../../types/admin.types';

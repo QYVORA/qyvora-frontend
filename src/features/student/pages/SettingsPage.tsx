@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { Key, Eye, EyeOff, Loader2, Save, Copy, CheckCircle2, AlertTriangle, RefreshCw, Trash2, ChevronDown } from 'lucide-react';
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 import { useToast } from '../../../core/contexts/ToastContext';
 import { getDataSaverEnabled, setDataSaverEnabled } from '../utils/studentExperience';
 import SEO from '../../../shared/components/SEO';
@@ -110,7 +110,7 @@ const Settings: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    request.get('/profile/recovery-token')
+    request.get<{ available?: boolean; acknowledgedAt?: unknown; createdAt?: string | null }>('/profile/recovery-token')
       .then((res) => {
         if (!mounted) return;
         setTokenAvailable(Boolean(res.data?.available));
@@ -124,7 +124,7 @@ const Settings: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    request.get('/profile/sessions')
+    request.get<{ sessions?: unknown[] }>('/profile/sessions')
       .then((res) => { if (mounted) setSessions(res.data?.sessions || []); })
       .catch((err) => { console.warn('[Settings] sessions failed:', err?.response?.status || err?.message); })
       .finally(() => { if (mounted) setLoadingSessions(false); });
@@ -175,7 +175,7 @@ const Settings: React.FC = () => {
     setRegenerating(true);
     setConfirmRegenerate(false);
     try {
-      const res = await request.post('/profile/recovery-token/regenerate', {});
+      const res = await request.post<{ token?: string; createdAt?: string }>('/profile/recovery-token/regenerate', {});
       setLiveToken(res.data?.token || '');
       setTokenAvailable(true);
       setRecoveryAcked(false);

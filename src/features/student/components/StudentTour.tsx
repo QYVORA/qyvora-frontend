@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/core/contexts/AuthContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { usePopupManager } from '@/core/hooks/usePopupManager';
 import SpotlightTour, { TourStep } from '@/shared/components/tour/SpotlightTour';
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Send, Building2, Globe, Phone, User as UserIcon } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 import { Dialog, DialogContent } from '../../../shared/components/ui/Dialog';
 import Button from '../../../shared/components/ui/Button';
 import Input from '../../../shared/components/ui/Input';

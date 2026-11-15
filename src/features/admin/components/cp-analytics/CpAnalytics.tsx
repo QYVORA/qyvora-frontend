@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { TrendingUp, RefreshCw, BarChart2, ArrowDownLeft, ArrowUpRight, Activity, Users, Award } from 'lucide-react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { StatCard } from '@/shared/components/dashboard';
 import { CpTx, Range } from './types';
 import { buildKpis } from './utils';
@@ -46,7 +46,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
       });
       if (txFilter !== 'all') params.set('type', txFilter);
       if (txSearch.trim()) params.set('search', txSearch.trim());
-      const res = await request.get(`/admin/cp/transactions?${params}`);
+      const res = await request.get<{ items?: unknown; total?: unknown }>(`/admin/cp/transactions?${params}`);
       setTxs(asArray<CpTx>(res.data?.items));
       setTxTotal(Number(res.data?.total ?? 0));
       setTxPage(page);
@@ -61,7 +61,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
 
   const [allTxs, setAllTxs] = useState<CpTx[]>([]);
   useEffect(() => {
-    request.get('/admin/cp/transactions?limit=500&page=1')
+    request.get<{ items?: unknown }>('/admin/cp/transactions?limit=500&page=1')
       .then(res => setAllTxs(asArray<CpTx>(res.data?.items)))
       .catch(() => {});
   }, []);

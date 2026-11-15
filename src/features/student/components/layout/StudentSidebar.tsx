@@ -20,7 +20,7 @@ import {
 import { QyvoraMark, Logo } from '@/shared/components/brand';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { Tooltip, TooltipProvider } from '@/shared/components/ui/Tooltip';
 import { useLearningContext } from '@/core/hooks/useLearningContext';
 import { LearningCurriculumTree } from '@/shared/components/learning/LearningCurriculumTree';

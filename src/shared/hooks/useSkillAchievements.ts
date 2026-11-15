@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { safeParse } from '@/core/services/safeParse';
 import { skillAchievementsResponseSchema } from './schemas';
 
@@ -27,7 +27,7 @@ export function useSkillAchievements(): UseSkillAchievementsResult {
     setLoading(true);
     setError('');
     try {
-      const res = await request.get('/student/skill-achievements');
+      const res = await request.get<{ success?: boolean }>('/student/skill-achievements');
       if (res.data?.success) {
         const parsed = safeParse(
           skillAchievementsResponseSchema,

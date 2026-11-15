@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Toggle from '@/shared/components/ui/Toggle';
 import { useToast } from '@/core/contexts/ToastContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 export interface ProfileVisibilitySettings {
   githubPublic?: boolean;

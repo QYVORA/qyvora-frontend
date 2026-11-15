@@ -6,7 +6,7 @@ import {
 import FadeIn from '@/shared/components/ui/FadeIn';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
 import StepCard from '@/features/student/components/bootcamp-room/StepCard';
@@ -126,7 +126,7 @@ const BootcampRoomPage: React.FC = () => {
       const phaseNum = parseInt(phId.replace('phase', ''), 10);
       const roomNum = parseInt(rmId.replace('room', ''), 10);
       const backendRoomId = phaseNum * 100 + roomNum;
-      const response = await request.post(`/student/modules/${phaseNum}/rooms/${backendRoomId}/complete`, {});
+      const response = await request.post<{ reward?: { points?: number } }>(`/student/modules/${phaseNum}/rooms/${backendRoomId}/complete`, {});
       if (response.data?.reward?.points) setCompletionCpEarned(response.data.reward.points);
       setShowCompleteOverlay(true);
       loadCourseData();

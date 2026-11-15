@@ -7,7 +7,7 @@ import { useToast } from '@/core/contexts/ToastContext';
 import Logo from '@/shared/components/brand/Logo';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { useEffect, useRef, useState } from 'react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import NotificationsDropdown from './NotificationsDropdown';
 import { NAV_GROUPS } from './navGroups';
 import MobileMenu from '@/shared/components/layout/MobileMenu';

@@ -6,7 +6,7 @@ import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import {
   LAB_MODULE_MATRIX,

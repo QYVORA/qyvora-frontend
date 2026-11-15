@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Sparkles, RefreshCw } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { asArray } from '@/shared/utils/safeData';
 
 interface HandleSuggestionsProps {
@@ -25,7 +25,7 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
     setLoading(true);
     setError('');
     try {
-      const res = await request.post('/auth/suggest-handles', { name: fullName, email: email || '' });
+      const res = await request.post<{ suggestions?: unknown }>('/auth/suggest-handles', { name: fullName, email: email || '' });
       const list = asArray<string>(res.data?.suggestions);
       setSuggestions(list.filter((h: string) => h !== selectedHandleRef.current).slice(0, 4));
     } catch {

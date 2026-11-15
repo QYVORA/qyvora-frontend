@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock, GraduationCap, Users } from 'lucide-react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { asArray } from '@/shared/utils/safeData';
 import { useToast } from '@/core/contexts/ToastContext';
 import { Skeleton, ErrorState, EmptyState } from '@/shared/components/ui';
@@ -69,7 +69,7 @@ const InstructorTab = () => {
     setLoading(true);
     setError(false);
     try {
-      const response = await request.get('/admin/instructor/cohorts');
+      const response = await request.get<{ cohorts?: unknown }>('/admin/instructor/cohorts');
       const next = asArray<InstructorCohortSummary>(response.data?.cohorts);
       setCohorts(next);
       setSelectedId((current) => {
@@ -87,7 +87,7 @@ const InstructorTab = () => {
   const loadDetail = async (cohortId: string) => {
     setDetailLoading(true);
     try {
-      const response = await request.get(`/admin/instructor/cohorts/${cohortId}`);
+      const response = await request.get<{ cohort?: unknown }>(`/admin/instructor/cohorts/${cohortId}`);
       setDetail((response.data?.cohort || null) as InstructorCohortDetail | null);
     } catch {
       setDetail(null);

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Lock, Loader2 } from 'lucide-react';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { resolveNextRoomPath, setLastSyncNow } from '@/features/student/utils/studentExperience';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';

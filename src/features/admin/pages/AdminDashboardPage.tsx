@@ -21,7 +21,7 @@ import TemplatesPage from './certificates/TemplatesPage';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { SyncIndicator } from '@/shared/components/dashboard';
 import {
@@ -92,9 +92,9 @@ const AdminDashboardPage: React.FC = () => {
     const [ovRes, usersRes, productsRes, summaryRes, eventsRes] = await Promise.allSettled([
       request.get('/admin/overview'),
       request.get('/admin/users'),
-      request.get('/admin/cp-products'),
+      request.get<{ items?: CPProduct[] }>('/admin/cp-products'),
       request.get('/admin/security/summary'),
-      request.get('/admin/security/events?limit=50'),
+      request.get<{ items?: SecurityEventItem[] }>('/admin/security/events?limit=50'),
     ]);
 
     const outcomes: Record<string, SectionStatus> = {
@@ -156,7 +156,7 @@ const AdminDashboardPage: React.FC = () => {
   const handleUserBlockToggle = async (target: AdminUser) => {
     const wasBlocked = isUserBlocked(target);
     try {
-      const res = await request.patch(`/admin/users/${encodeURIComponent(target.id)}/block`, { blocked: !wasBlocked });
+      const res = await request.patch<{ audited?: boolean }>(`/admin/users/${encodeURIComponent(target.id)}/block`, { blocked: !wasBlocked });
       // The action succeeds even when the audit write failed — surface that
       // as a warning instead of reporting silent success.
       if (res?.data?.audited === false) {
@@ -184,14 +184,14 @@ const AdminDashboardPage: React.FC = () => {
       let coverUrl = '';
       if (coverFile) {
         const fd = new FormData(); fd.append('file', coverFile);
-        const res = await request.post('/admin/uploads/cp-product-images', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        const res = await request.post<{ relativeUrl?: string; url?: string }>('/admin/uploads/cp-product-images', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
         coverUrl = String(res.data?.relativeUrl || res.data?.url || '');
       }
 
       let fileMeta = null;
       if (productFile) {
         const fd = new FormData(); fd.append('file', productFile);
-        const res = await request.post('/admin/uploads/cp-products', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        const res = await request.post<{ fileId?: string; originalName?: string; size?: number; mime?: string }>('/admin/uploads/cp-products', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
         fileMeta = { fileId: String(res.data?.fileId || ''), fileName: String(res.data?.originalName || ''), fileSize: Number(res.data?.size || 0), fileMime: String(res.data?.mime || '') };
       }
 

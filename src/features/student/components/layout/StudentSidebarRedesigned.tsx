@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import { Logo } from '@/shared/components/brand';
 import { Avatar } from '@/shared/components/ui';

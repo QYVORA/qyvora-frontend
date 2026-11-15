@@ -5,7 +5,7 @@ import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import { AuthFormLayout } from '@/shared/components/layout';
 import { sanitizeError } from '../../../shared/utils/sanitizeError';
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 import ChangePasswordForm from '../components/ChangePasswordForm';
 
 import ADMIN_PATH from '@/shared/utils/adminPath';
@@ -34,7 +34,7 @@ const ChangePasswordPage: React.FC = () => {
         return;
       }
       
-      const res = await request.post('/auth/change-password', { passwordChangeToken, newPassword });
+      const res = await request.post<{ token?: string }>('/auth/change-password', { passwordChangeToken, newPassword });
       if (res.data?.token) {
         const { setAccessToken } = await import('../../../core/services/api');
         setAccessToken(String(res.data?.token));

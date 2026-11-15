@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Award, BookOpen, Home, Search, ShieldCheck, Swords, Terminal as TerminalIcon } from 'lucide-react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useAuth } from '@/core/contexts/AuthContext';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import SiteTopbar from '@/shared/components/layout/SiteTopbar';

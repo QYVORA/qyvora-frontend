@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useToast } from '@/core/contexts/ToastContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import Button from '@/shared/components/ui/Button';
 import HandleSuggestions from '@/shared/components/HandleSuggestions';

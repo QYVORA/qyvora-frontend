@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import request from '../../core/services/api';
+import request from '../../core/services/request';
 import { asRecord } from '../utils/safeData';
 import type { ProfileApiResponse, ProfileData, CompletedRoom, ProgressionStats } from '../types/profile';
 
@@ -61,7 +61,7 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
     let mounted = true;
     (async () => {
       try {
-        const res = await request.get('/profile/activity-calendar?days=365');
+        const res = await request.get<{ activityDates?: unknown }>('/profile/activity-calendar?days=365');
         if (!mounted) return;
         const dates = asRecord(res.data?.activityDates);
         const normalized: Record<string, number> = {};

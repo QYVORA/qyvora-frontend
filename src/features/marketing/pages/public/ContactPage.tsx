@@ -9,7 +9,7 @@ import Input from '@/shared/components/ui/Input';
 import { Card } from '@/shared/components/ui/Card';
 import CallRequestForm from '@/features/marketing/components/CallRequestForm';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 type ContactStatus = 'idle' | 'sending' | 'sent' | 'error';
 

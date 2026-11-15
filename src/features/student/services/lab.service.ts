@@ -5,7 +5,7 @@
  * attempted flag to the backend for validation. No flag values are
  * ever exposed in the client-side JavaScript bundle.
  */
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -34,7 +34,7 @@ export const verifyLabFlag = async (
   flag: string
 ): Promise<FlagVerificationResult> => {
   try {
-    const { data } = await request.post('/student/labs/verify-flag', {
+    const { data } = await request.post<FlagVerificationResult>('/student/labs/verify-flag', {
       labId,
       scenarioId,
       flag: flag.trim(),

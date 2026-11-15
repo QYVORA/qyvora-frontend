@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 type CallStatus = 'idle' | 'sending' | 'sent' | 'error';
 

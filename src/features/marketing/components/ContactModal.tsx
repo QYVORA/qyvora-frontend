@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Mail, Send, MessageSquare, AlertCircle, User } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 import { Dialog, DialogContent } from '../../../shared/components/ui/Dialog';
 import Button from '../../../shared/components/ui/Button';
 import { cn } from '../../../shared/utils/cn';

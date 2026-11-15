@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import { User, AlertCircle } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useAuth } from '@/core/contexts/AuthContext';
 import HandleSuggestions from '@/shared/components/HandleSuggestions';
 import Input from '@/shared/components/ui/Input';

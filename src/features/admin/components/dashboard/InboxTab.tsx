@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { IconShield, IconSearch } from '@/shared/components/icons';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import type { ContactMessage, ServiceRequestItem } from '../../types/admin.types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
@@ -32,8 +32,8 @@ const InboxTab = () => {
     setError(false);
     try {
       const [contactsRes, servicesRes] = await Promise.all([
-        request.get(`/admin/contact-messages?limit=${limit}&page=${p}`),
-        request.get(`/admin/service-requests?limit=${limit}&page=${p}`),
+        request.get<{ items?: unknown }>(`/admin/contact-messages?limit=${limit}&page=${p}`),
+        request.get<{ items?: unknown }>(`/admin/service-requests?limit=${limit}&page=${p}`),
       ]);
 
       const contacts = asArray<ContactMessage>(contactsRes.data?.items).map((d) => ({

@@ -18,7 +18,7 @@
  */
 
 import axios, { AxiosError } from 'axios';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

@@ -1,4 +1,4 @@
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 /**
  * Client for the authenticated QOSE registration + Paystack endpoints.

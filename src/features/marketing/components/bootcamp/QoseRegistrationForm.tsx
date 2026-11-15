@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import {
   FALLBACK_QOSE_PRICING,
   type PublicQosePlanOption,
@@ -59,7 +59,7 @@ const QoseRegistrationForm: React.FC<QoseRegistrationFormProps> = ({
     const formData = new FormData(event.currentTarget);
 
     try {
-      const { data } = await request.post('/qose/register', {
+      const { data } = await request.post<{ authorizationUrl?: string }>('/qose/register', {
         fullName: formData.get('fullName'),
         email: formData.get('email'),
         phone: formData.get('phone'),

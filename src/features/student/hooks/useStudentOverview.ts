@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 
 const CACHE_TTL_MS = 20_000;
 

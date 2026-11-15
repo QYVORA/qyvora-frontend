@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import CelebrationModal from '@/shared/components/CelebrationModal';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 

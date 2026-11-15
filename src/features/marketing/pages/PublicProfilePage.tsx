@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { IconArrowLeft } from '@/shared/components/icons';
 import { User, TrendingUp, Calendar } from 'lucide-react';
 import NotFoundPage from '@/shared/pages/NotFoundPage';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import PageLoader from '@/shared/components/PageLoader';
 import SEO from '@/shared/components/SEO';
 import { buildPersonProfile, toAbsoluteUrl } from '@/shared/seo/schema';
@@ -46,7 +46,7 @@ const PublicProfile: React.FC = () => {
   useEffect(() => {
     if (!handle) return;
     let mounted = true;
-    request.get(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
+    request.get<{ activityDates?: unknown }>(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
       .then((res) => {
         if (!mounted) return;
         const dates = asRecord(res.data?.activityDates);

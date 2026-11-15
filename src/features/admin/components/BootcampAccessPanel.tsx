@@ -3,7 +3,7 @@ import { Unlock, Users, Activity, Zap } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
 import { StatCard } from '@/shared/components/dashboard';
 import { ErrorState } from '@/shared/components/ui';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { HACKER_PROTOCOL_ID, BOOTCAMP_MODULES } from '@/features/admin/constants/bootcampModules';
 
 interface Props {
@@ -19,7 +19,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
   const load = () => {
     setLoading(true);
     setError(false);
-    request.get(`/admin/bootcamp/control-panel?bootcampId=${HACKER_PROTOCOL_ID}`)
+    request.get<{ controlPanel?: Record<string, unknown>; access?: { started?: boolean; unlockedModules?: unknown } }>(`/admin/bootcamp/control-panel?bootcampId=${HACKER_PROTOCOL_ID}`)
       .then(res => setPanel(res.data || null))
       .catch(() => setError(true))
       .finally(() => setLoading(false));
@@ -30,7 +30,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
   const patch = async (body: Record<string, unknown>, msg: string) => {
     setSaving(true);
     try {
-      const res = await request.patch('/admin/bootcamp/access', { bootcampId: HACKER_PROTOCOL_ID, ...body });
+      const res = await request.patch<{ controlPanel?: Record<string, unknown>; access?: { started?: boolean; unlockedModules?: unknown } }>('/admin/bootcamp/access', { bootcampId: HACKER_PROTOCOL_ID, ...body });
       setPanel((p: any) => ({
         ...p,
         ...res.data?.controlPanel,

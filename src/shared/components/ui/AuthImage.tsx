@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { resolveImg } from '@/shared/utils/resolveImg';
-import validatedRequest, { hasAuthSessionHint } from '@/core/services/api';
+import validatedRequest from '@/core/services/request';
+import { hasAuthSessionHint } from '@/core/services/api';
 
 // Only bootcamp imagery is auth-gated now: CP product covers are public
 // marketing assets served without requireAuth, so they render as plain <img>.

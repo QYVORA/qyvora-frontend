@@ -7,7 +7,7 @@ import SEO from '@/shared/components/SEO';
 import { AuthFormLayout } from '@/shared/components/layout';
 import { sanitizeError } from '../../../shared/utils/sanitizeError';
 import PasswordInput from '../components/PasswordInput';
-import request from '../../../core/services/api';
+import request from '../../../core/services/request';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import Input from '@/shared/components/ui/Input';
 import Button from '@/shared/components/ui/Button';

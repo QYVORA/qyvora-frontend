@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Filter, Link2 } from 'lucide-react';
 import { IconChevronRight, IconClock } from '@/shared/components/icons';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { Skeleton, ErrorState } from '@/shared/components/ui';
 import type { AuditLogEntry } from '@/features/admin/types/admin.types';
 import { asArray } from '@/shared/utils/safeData';
@@ -31,7 +31,7 @@ const AuditLogTab = () => {
       if (dateFrom) params.set('dateFrom', dateFrom);
       if (dateTo) params.set('dateTo', dateTo);
       if (correlationFilter.trim()) params.set('correlationId', correlationFilter.trim());
-      const res = await request.get(`/admin/audit-log?${params}`);
+      const res = await request.get<{ items?: unknown; total?: unknown; pages?: unknown; page?: unknown; availableActions?: unknown }>(`/admin/audit-log?${params}`);
       setEntries(asArray<AuditLogEntry>(res.data?.items));
       setTotal(Number(res.data?.total || 0));
       setTotalPages(Math.max(1, Number(res.data?.pages || 1)));

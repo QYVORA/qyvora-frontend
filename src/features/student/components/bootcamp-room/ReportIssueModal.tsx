@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Flag, Loader2 } from 'lucide-react';
-import request from '../../../../core/services/api';
+import request from '../../../../core/services/request';
 import { useToast } from '../../../../core/contexts/ToastContext';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
 

@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import type { LeaderboardEntry, Period } from './types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 

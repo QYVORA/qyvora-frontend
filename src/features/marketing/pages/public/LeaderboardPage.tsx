@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Trophy, Users, TrendingUp, Shield } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '@/core/contexts/AuthContext';
-import request from '@/core/services/api';
+import request from '@/core/services/request';
 import { LeaderboardRow, PodiumCard, useLeaderboard, PERIODS } from '@/shared/components/leaderboard';
 import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
@@ -42,7 +42,7 @@ const LeaderboardPage = () => {
 
   useEffect(() => {
     if (user) {
-      request.get('/student/cohorts').then(res => {
+      request.get<{ success?: boolean; cohorts?: Cohort[] }>('/student/cohorts').then(res => {
         if (res.data?.success) setMyCohorts(res.data.cohorts || []);
       }).catch(() => {});
     }
