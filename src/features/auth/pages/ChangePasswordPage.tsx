@@ -5,7 +5,7 @@ import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import { AuthFormLayout } from '@/shared/components/layout';
 import { sanitizeError } from '../../../shared/utils/sanitizeError';
-import api from '../../../core/services/api';
+import request from '../../../core/services/api';
 import ChangePasswordForm from '../components/ChangePasswordForm';
 
 import ADMIN_PATH from '@/shared/utils/adminPath';
@@ -34,14 +34,14 @@ const ChangePasswordPage: React.FC = () => {
         return;
       }
       
-      const res = await api.post('/auth/change-password', { passwordChangeToken, newPassword });
+      const res = await request.post('/auth/change-password', { passwordChangeToken, newPassword });
       if (res.data?.token) {
         const { setAccessToken } = await import('../../../core/services/api');
         setAccessToken(String(res.data?.token));
       }
       addToast('Password changed. Session established.', 'success');
       
-      const meRes = await api.get('/auth/me').catch(() => null);
+      const meRes = await request.get('/auth/me').catch(() => null);
       if (String(meRes?.data?.role || '').toLowerCase() === 'admin') {
         navigate(`${ADMIN_PATH}/dashboard`);
       } else {
