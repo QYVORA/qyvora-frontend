@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { resolveImg } from '@/shared/utils/resolveImg';
-import api, { hasAuthSessionHint } from '@/core/services/api';
+import validatedRequest, { hasAuthSessionHint } from '@/core/services/api';
 
 // Only bootcamp imagery is auth-gated now: CP product covers are public
 // marketing assets served without requireAuth, so they render as plain <img>.
@@ -70,7 +70,7 @@ export const AuthImage: React.FC<AuthImageProps> = ({
           // silent session restore is still in flight: the first request fires
           // without a token, 401s, the interceptor refreshes it, and the retry
           // succeeds — otherwise every protected image would render the fallback.
-          request = api
+          request = validatedRequest
             .get(toAbsoluteUrl(resolved), { responseType: 'blob' })
             .then((res) => res.data as Blob);
           inFlight.set(key, request);

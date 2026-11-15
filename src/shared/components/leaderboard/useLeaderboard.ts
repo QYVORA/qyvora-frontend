@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import type { LeaderboardEntry, Period } from './types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 
@@ -41,7 +41,7 @@ export function useLeaderboard(options: UseLeaderboardOptions = {}) {
       if (cohortIdRef.current) {
         url += `&cohortId=${cohortIdRef.current}`;
       }
-      const res = await api.get(url);
+      const res = await request.get(url);
       const data = asRecord(res.data);
       if (data.success) {
         const batch = asArray<LeaderboardEntry>(data.entries);

@@ -1,7 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { CalendarClock, Trash2 } from 'lucide-react';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
@@ -35,7 +35,7 @@ const SessionPlannerCard = () => {
   const loadPlans = useCallback(async () => {
     setPlansLoading(true);
     try {
-      const response = await api.get<{ items: SessionPlan[] }>('/student/session-plans');
+      const response = await request.get<{ items: SessionPlan[] }>('/student/session-plans');
       setPlans(asArray<SessionPlan>(response.data?.items));
       setError('');
     } catch {
@@ -53,7 +53,7 @@ const SessionPlannerCard = () => {
     event.preventDefault();
     setLoading(true);
     try {
-      await api.post('/student/session-plans', {
+      await request.post('/student/session-plans', {
         title: title.trim(),
         startsAt: new Date(startsAt).toISOString(),
         durationMinutes,
@@ -71,7 +71,7 @@ const SessionPlannerCard = () => {
 
   const removePlan = async (planId: string) => {
     try {
-      await api.delete(`/student/session-plans/${encodeURIComponent(planId)}`);
+      await request.delete(`/student/session-plans/${encodeURIComponent(planId)}`);
       setPlans((items) => (items ?? []).filter((item) => item._id !== planId));
     } catch {
       addToast('Could not remove this session.', 'error');

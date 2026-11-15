@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import api from '../../../core/services/api';
+import request from '../../../core/services/api';
 import type { LabConnectionState } from '../data/simulations';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 
@@ -27,7 +27,7 @@ export function useLabConnection(): UseLabConnectionReturn {
     let cancelled = false;
     const checkExistingConnection = async () => {
       try {
-        const { data } = await api.get('/student/labs/connections');
+        const { data } = await request.get('/student/labs/connections');
         if (cancelled) return;
         const active = asArray<Record<string, unknown>>(asRecord(data).connections)[0];
         if (active) {
@@ -52,7 +52,7 @@ export function useLabConnection(): UseLabConnectionReturn {
     setIsLoading(true);
     setError(null);
     try {
-      const { data } = await api.post('/student/labs/connect', { labId, scenarioId });
+      const { data } = await request.post('/student/labs/connect', { labId, scenarioId });
       const payload = asRecord(data);
       setConnection({
         connectionId: String(payload.connectionId || ''),
@@ -74,7 +74,7 @@ export function useLabConnection(): UseLabConnectionReturn {
     if (!conn) return;
     setIsLoading(true);
     try {
-      await api.post('/student/labs/disconnect', {
+      await request.post('/student/labs/disconnect', {
         connectionId: conn.connectionId,
       });
       setConnection(null);
@@ -90,7 +90,7 @@ export function useLabConnection(): UseLabConnectionReturn {
       const conn = connectionRef.current;
       if (!conn) return;
       try {
-        const { data } = await api.put('/student/labs/progress', {
+        const { data } = await request.put('/student/labs/progress', {
           connectionId: conn.connectionId,
           command,
           chapterId,

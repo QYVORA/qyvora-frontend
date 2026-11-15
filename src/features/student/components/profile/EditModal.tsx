@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Save } from 'lucide-react';
 import { useToast } from '../../../../core/contexts/ToastContext';
-import api from '../../../../core/services/api';
+import request from '../../../../core/services/api';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
 import Button from '../../../../shared/components/ui/Button';
 import HandleSuggestions from '../../../../shared/components/HandleSuggestions';
@@ -53,7 +53,7 @@ const EditModal: React.FC<EditModalProps> = ({ open, onOpenChange, initial, onSa
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await api.put('/profile', {
+      const res = await request.put('/profile', {
         name: form.name.trim(),
         hackerHandle: form.hackerHandle.trim(),
         bio: form.bio.trim(),

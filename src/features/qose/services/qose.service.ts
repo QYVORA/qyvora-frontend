@@ -1,4 +1,4 @@
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 /**
  * Client for the authenticated QOSE registration + Paystack endpoints.
@@ -124,19 +124,19 @@ export interface QoseVerificationResult {
 const data = <T>(response: { data: T }): T => response.data;
 
 export const getQoseInfo = async (): Promise<QoseInfo> =>
-  data(await api.get<QoseInfo>('/qose/info'));
+  data(await request.get<QoseInfo>('/qose/info'));
 
 export const getQoseRegistration = async (): Promise<QoseRegistrationState> =>
-  data(await api.get<QoseRegistrationState>('/qose/registration'));
+  data(await request.get<QoseRegistrationState>('/qose/registration'));
 
 export const selectQosePlan = async (plan: QosePlanId): Promise<QoseRegistrationState> =>
-  data(await api.post<QoseRegistrationState>('/qose/registration', { plan }));
+  data(await request.post<QoseRegistrationState>('/qose/registration', { plan }));
 
 export const initializeQosePayment = async (stage?: QoseStageId): Promise<QoseCheckout> =>
-  data(await api.post<QoseCheckout>('/qose/payments/initialize', stage ? { stage } : {}));
+  data(await request.post<QoseCheckout>('/qose/payments/initialize', stage ? { stage } : {}));
 
 export const verifyQosePayment = async (reference: string): Promise<QoseVerificationResult> =>
-  data(await api.post<QoseVerificationResult>('/qose/payments/verify', { reference }));
+  data(await request.post<QoseVerificationResult>('/qose/payments/verify', { reference }));
 
 export const formatGhs = (amountMinor: number, currency = 'GHS'): string => {
   const amount = Number(amountMinor || 0) / 100;

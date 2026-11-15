@@ -9,7 +9,7 @@ import type { LearningBlock } from '@/shared/learning';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import { LearningTaskAccordion } from '@/shared/components/learning/LearningTaskAccordion';
 import type { LearningTask } from '@/shared/components/learning/LearningTaskAccordion';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import CelebrationModal from '@/shared/components/CelebrationModal';
 import { useCelebrationTrigger } from '@/shared/hooks/useCelebrationTrigger';
@@ -128,7 +128,7 @@ const CourseLessonPage: React.FC = () => {
     setCompletedLessons(next);
     saveProgress(next, idx);
     if (courseId && next.size === totalLessons) {
-      api.post(`/student/labs/${encodeURIComponent(courseId)}/complete`)
+      request.post(`/student/labs/${encodeURIComponent(courseId)}/complete`)
         .then(() => setCompletionAwarded(true))
         .catch(() => addToast('Could not save Lab completion. Please try again.', 'error'));
     }

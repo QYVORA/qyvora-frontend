@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import CelebrationModal from '@/shared/components/CelebrationModal';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 
@@ -19,7 +19,7 @@ export function LabCelebration({ trigger, title, rewardCp, labId }: LabCelebrati
   useEffect(() => {
     if (!trigger || !labId) return;
     let active = true;
-    api.post(`/student/labs/${encodeURIComponent(labId)}/complete`)
+    request.post(`/student/labs/${encodeURIComponent(labId)}/complete`)
       .then(() => {
         if (active) setOpen(true);
       })

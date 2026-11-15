@@ -20,7 +20,7 @@ import {
 import { QyvoraMark, Logo } from '@/shared/components/brand';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { Tooltip, TooltipProvider } from '@/shared/components/ui/Tooltip';
 import { useLearningContext } from '@/core/hooks/useLearningContext';
 import { LearningCurriculumTree } from '@/shared/components/learning/LearningCurriculumTree';
@@ -84,8 +84,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
 
   useEffect(() => {
     let mounted = true;
-    api
-      .get('/notifications')
+    request.get('/notifications')
       .then((res) => {
         if (!mounted) return;
         const items = Array.isArray(res.data) ? res.data : [];

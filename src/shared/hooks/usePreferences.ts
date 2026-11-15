@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import api from '../../core/services/api';
+import request from '../../core/services/api';
 import { asRecord } from '../utils/safeData';
 import { safeParse } from '@/core/services/safeParse';
 import { preferencesResponseSchema } from './schemas';
@@ -65,7 +65,7 @@ export function usePreferences() {
 
   useEffect(() => {
     let mounted = true;
-    api.get('/profile/preferences')
+    request.get('/profile/preferences')
       .then((res) => {
         if (mounted && res.data?.preferences) {
           setPreferences(mergePreferences(res.data?.preferences));
@@ -79,7 +79,7 @@ export function usePreferences() {
   const updatePreferences = useCallback(async (updates: Partial<UserPreferences>) => {
     setSaving(true);
     try {
-      const res = await api.put('/profile/preferences', updates);
+      const res = await request.put('/profile/preferences', updates);
       if (res.data?.preferences) {
         setPreferences(mergePreferences(res.data?.preferences));
       }

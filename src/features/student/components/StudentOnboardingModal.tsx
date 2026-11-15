@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/core/contexts/AuthContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { usePopupManager } from '@/core/hooks/usePopupManager';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import { IconShield, IconTarget, IconLeaderboard, IconArrowRight } from '@/shared/components/icons';
@@ -56,7 +56,7 @@ const StudentOnboardingModal: React.FC = () => {
   const handleSkip = useCallback(async () => {
     setSubmitting(true);
     try {
-      await api.post('/profile/onboarding/skip');
+      await request.post('/profile/onboarding/skip');
       await refreshMe();
     } catch { /* best-effort */ }
     onDismiss();
@@ -65,7 +65,7 @@ const StudentOnboardingModal: React.FC = () => {
   const handleComplete = useCallback(async () => {
     setSubmitting(true);
     try {
-      await api.post('/profile/onboarding/complete');
+      await request.post('/profile/onboarding/complete');
       await refreshMe();
     } catch { /* best-effort */ }
     onDismiss();

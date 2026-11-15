@@ -6,7 +6,7 @@ import Button from '@/shared/components/ui/Button';
 import Skeleton from '@/shared/components/ui/Skeleton';
 import { Identicon } from '@/shared/components';
 import type { LeaderboardEntry } from '@/shared/components/leaderboard';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 interface TopOperatorsCardProps {
   currentUserId?: string;
@@ -25,7 +25,7 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
 
   useEffect(() => {
     let mounted = true;
-    api.get('/public/leaderboard?period=week&limit=5')
+    request.get('/public/leaderboard?period=week&limit=5')
       .then((res) => {
         if (!mounted) return;
         setEntries(Array.isArray(res.data?.entries) ? res.data.entries : []);

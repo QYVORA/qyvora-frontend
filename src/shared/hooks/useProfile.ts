@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import api from '../../core/services/api';
+import request from '../../core/services/api';
 import { asRecord } from '../utils/safeData';
 import type { ProfileApiResponse, ProfileData, CompletedRoom, ProgressionStats } from '../types/profile';
 
@@ -42,8 +42,8 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
     (async () => {
       try {
         const res = isOwnProfile
-          ? await api.get('/profile')
-          : await api.get(`/public/users/${encodeURIComponent(paramUsername || '')}`);
+          ? await request.get('/profile')
+          : await request.get(`/public/users/${encodeURIComponent(paramUsername || '')}`);
         if (!mounted) return;
         setRawProfile(res.data || null);
       } catch {
@@ -61,7 +61,7 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
     let mounted = true;
     (async () => {
       try {
-        const res = await api.get('/profile/activity-calendar?days=365');
+        const res = await request.get('/profile/activity-calendar?days=365');
         if (!mounted) return;
         const dates = asRecord(res.data?.activityDates);
         const normalized: Record<string, number> = {};

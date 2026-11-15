@@ -6,7 +6,7 @@ import {
 import FadeIn from '@/shared/components/ui/FadeIn';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
 import StepCard from '@/features/student/components/bootcamp-room/StepCard';
@@ -101,7 +101,7 @@ const BootcampRoomPage: React.FC = () => {
     setCourseLoadError(false);
     try {
       const query = bootcampId ? `?bootcampId=${encodeURIComponent(bootcampId)}` : '';
-      const courseRes = await api.get(`/student/course${query}`);
+      const courseRes = await request.get(`/student/course${query}`);
       if (!mountedRef.current) return;
       const payload = courseRes.data as ApiCourse | null;
       setApiCourse(payload && typeof payload === 'object' ? {
@@ -126,7 +126,7 @@ const BootcampRoomPage: React.FC = () => {
       const phaseNum = parseInt(phId.replace('phase', ''), 10);
       const roomNum = parseInt(rmId.replace('room', ''), 10);
       const backendRoomId = phaseNum * 100 + roomNum;
-      const response = await api.post(`/student/modules/${phaseNum}/rooms/${backendRoomId}/complete`, {});
+      const response = await request.post(`/student/modules/${phaseNum}/rooms/${backendRoomId}/complete`, {});
       if (response.data?.reward?.points) setCompletionCpEarned(response.data.reward.points);
       setShowCompleteOverlay(true);
       loadCourseData();
@@ -167,7 +167,7 @@ const BootcampRoomPage: React.FC = () => {
     const controller = new AbortController();
     const callSessionOpen = async () => {
       try {
-        await api.post(`/student/modules/${phaseNum}/rooms/${backendRoomId}/session-open`, {}, { signal: controller.signal });
+        await request.post(`/student/modules/${phaseNum}/rooms/${backendRoomId}/session-open`, {}, { signal: controller.signal });
       } catch (err: any) {
         if (err?.name === 'CanceledError' || err?.name === 'AbortError') return;
         if (err?.response?.status === 403) return;

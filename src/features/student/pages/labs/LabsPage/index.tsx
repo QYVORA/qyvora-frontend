@@ -7,7 +7,7 @@ import Button from '@/shared/components/ui/Button';
 import { LearningCatalogue } from '@/shared/components/learning';
 import LearningCard from '@/shared/components/learning/LearningCard';
 import type { LearningCatalogueItem } from '@/shared/components/learning';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import {
   buildBootcampRoomLabs,
@@ -70,7 +70,7 @@ const LabsPage = () => {
         let course: BootcampCatalogueCourse | undefined;
 
         try {
-          const response = await api.get(
+          const response = await request.get(
             `/student/course?bootcampId=${encodeURIComponent(HACKER_PROTOCOL_BOOTCAMP_ID)}`,
           );
           course = response.data as BootcampCatalogueCourse;

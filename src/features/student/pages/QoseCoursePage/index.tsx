@@ -6,7 +6,7 @@ import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import {
   LAB_MODULE_MATRIX,
@@ -33,8 +33,7 @@ const QoseCoursePage = () => {
 
   useEffect(() => {
     let cancelled = false;
-    api
-      .get(`/student/course?bootcampId=${encodeURIComponent(QOSE_BOOTCAMP_ID)}`)
+    request.get(`/student/course?bootcampId=${encodeURIComponent(QOSE_BOOTCAMP_ID)}`)
       .then((response) => {
         if (cancelled) return;
         const payload = response.data as Course | null;

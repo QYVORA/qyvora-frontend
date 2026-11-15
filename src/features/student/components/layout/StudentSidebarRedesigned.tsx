@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import { Logo } from '@/shared/components/brand';
 import { Avatar } from '@/shared/components/ui';
@@ -132,8 +132,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
 
   useEffect(() => {
     let mounted = true;
-    api
-      .get('/notifications')
+    request.get('/notifications')
       .then((res) => {
         if (!mounted) return;
         const items = Array.isArray(res.data) ? res.data : [];

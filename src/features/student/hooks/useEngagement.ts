@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import type { EngagementResponse } from '../data/missions';
 
 let sharedData: EngagementResponse | null = null;
@@ -13,7 +13,7 @@ const loadEngagement = async (): Promise<EngagementResponse> => {
   if (isCacheValid() && sharedData) return sharedData;
   if (inFlightPromise) return inFlightPromise;
 
-  inFlightPromise = api.get<EngagementResponse>('/student/engagement')
+  inFlightPromise = request.get<EngagementResponse>('/student/engagement')
     .then((res) => {
       if (!res.data) throw new Error('The engagement response was empty.');
       sharedData = res.data;

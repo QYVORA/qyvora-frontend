@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Toggle from '@/shared/components/ui/Toggle';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 export interface ProfileVisibilitySettings {
   githubPublic?: boolean;
@@ -33,7 +33,7 @@ export const ProfileVisibilityControls: React.FC<ProfileVisibilityControlsProps>
     const updated = { ...current, [key]: val };
     setCurrent(updated);
     try {
-      await api.put('/profile', updated);
+      await request.put('/profile', updated);
       addToast('Profile privacy preferences updated.', 'success');
       onChanged?.();
     } catch {

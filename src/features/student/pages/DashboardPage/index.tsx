@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/core/contexts/AuthContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { extractCpBalance } from '@/shared/utils/cpBalance';
 import {
   getBootcampProgressMap,
@@ -83,7 +83,7 @@ const Dashboard = () => {
     setBootcampsLoading(true);
     setBootcampsError(false);
     try {
-      const bcRes = await api.get<{ items?: BootcampCatalogEntry[] }>('/public/bootcamps');
+      const bcRes = await request.get<{ items?: BootcampCatalogEntry[] }>('/public/bootcamps');
       if (!mountedRef.current) return;
       setBootcamps(Array.isArray(bcRes.data?.items) ? bcRes.data.items : []);
     } catch (error) {

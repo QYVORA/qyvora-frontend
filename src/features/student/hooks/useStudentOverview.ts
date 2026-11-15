@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 
 const CACHE_TTL_MS = 20_000;
 
@@ -15,8 +15,7 @@ function fetchOverview(): Promise<any> {
   if (isCacheValid()) return Promise.resolve(sharedData);
   if (inFlightPromise) return inFlightPromise;
 
-  inFlightPromise = api
-    .get('/student/overview')
+  inFlightPromise = request.get('/student/overview')
     .then((res) => {
       sharedData = res.data || null;
       sharedTimestamp = Date.now();

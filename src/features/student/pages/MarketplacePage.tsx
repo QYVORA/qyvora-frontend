@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ShoppingBag, Search, Loader2, Download, BookOpen, Zap, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import api, { getAccessToken } from '@/core/services/api';
+import request, { getAccessToken } from '@/core/services/api';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
@@ -43,9 +43,9 @@ const Marketplace: React.FC = () => {
 
     let mounted = true;
     Promise.all([
-      api.get('/public/cp-products'),
-      api.get('/cp/balance').catch(() => null),
-      api.get('/cp/transactions?limit=100').catch(() => null),
+      request.get('/public/cp-products'),
+      request.get('/cp/balance').catch(() => null),
+      request.get('/cp/transactions?limit=100').catch(() => null),
     ]).then(([prodRes, balRes, txRes]) => {
       if (!mounted) return;
       const items = Array.isArray(prodRes.data?.items) ? prodRes.data.items : [];
@@ -69,10 +69,10 @@ const Marketplace: React.FC = () => {
     const id = String(product.id || '');
     setPurchasing(id);
     try {
-      await api.post('/cp/purchase', { productId: id });
+      await request.post('/cp/purchase', { productId: id });
       addToast(`${product.title} purchased successfully.`, 'success');
       setPurchased((prev) => new Set([...prev, id]));
-      const [balRes, txRes] = await Promise.all([api.get('/cp/balance').catch(() => null), api.get('/cp/transactions?limit=100').catch(() => null)]);
+      const [balRes, txRes] = await Promise.all([request.get('/cp/balance').catch(() => null), request.get('/cp/transactions?limit=100').catch(() => null)]);
       const dbBalance = extractCpBalance(balRes?.data) ?? 0;
       setBalance(dbBalance);
     } catch (err: any) {

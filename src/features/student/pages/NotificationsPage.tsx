@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Bell, CheckCheck, Loader2 } from 'lucide-react';
 import ScrollReveal from '@/shared/components/ScrollReveal';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import ErrorState from '@/shared/components/ui/ErrorState';
@@ -60,7 +60,7 @@ const Notifications: React.FC = () => {
   const filter: Filter = (FILTER_KEYS as string[]).includes(filterParam) ? filterParam as Filter : 'all';
 
   useEffect(() => {
-    api.get('/notifications')
+    request.get('/notifications')
       .then((res) => setNotifications(Array.isArray(res.data) ? res.data : []))
       .catch(() => { setNotifications([]); setFetchError(true); addToast("Failed to load notifications", 'error'); })
       .finally(() => setLoading(false));
@@ -68,7 +68,7 @@ const Notifications: React.FC = () => {
 
   const markRead = async (id: string) => {
     try {
-      await api.post(`/notifications/${id}/read`, {});
+      await request.post(`/notifications/${id}/read`, {});
       setNotifications((prev) => prev.map((n) => n.id === id ? { ...n, read: true } : n));
     } catch {
       addToast("Could not mark as read.", 'error');
@@ -78,7 +78,7 @@ const Notifications: React.FC = () => {
   const markAllRead = async () => {
     setMarkingAll(true);
     try {
-      await api.post('/notifications/read-all', {});
+      await request.post('/notifications/read-all', {});
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
       addToast("All notifications marked as read.", 'success');
     } catch {

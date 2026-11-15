@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Lock, Loader2 } from 'lucide-react';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import { resolveNextRoomPath, setLastSyncNow } from '@/features/student/utils/studentExperience';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
@@ -58,7 +58,7 @@ const BootcampCourse: React.FC = () => {
   const load = async () => {
     try {
       const query = bootcampId ? `?bootcampId=${encodeURIComponent(bootcampId)}` : '';
-      const courseRes = await api.get(`/student/course${query}`).catch(() => null);
+      const courseRes = await request.get(`/student/course${query}`).catch(() => null);
       if (!mountedRef.current) return;
       const payload = courseRes?.data as Course | null;
       setCourse(payload && typeof payload === 'object' ? {

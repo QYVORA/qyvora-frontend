@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { Key, Eye, EyeOff, Loader2, Save, Copy, CheckCircle2, AlertTriangle, RefreshCw, Trash2, ChevronDown } from 'lucide-react';
-import api from '../../../core/services/api';
+import request from '../../../core/services/api';
 import { useToast } from '../../../core/contexts/ToastContext';
 import { getDataSaverEnabled, setDataSaverEnabled } from '../utils/studentExperience';
 import SEO from '../../../shared/components/SEO';
@@ -110,7 +110,7 @@ const Settings: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    api.get('/profile/recovery-token')
+    request.get('/profile/recovery-token')
       .then((res) => {
         if (!mounted) return;
         setTokenAvailable(Boolean(res.data?.available));
@@ -124,7 +124,7 @@ const Settings: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    api.get('/profile/sessions')
+    request.get('/profile/sessions')
       .then((res) => { if (mounted) setSessions(res.data?.sessions || []); })
       .catch((err) => { console.warn('[Settings] sessions failed:', err?.response?.status || err?.message); })
       .finally(() => { if (mounted) setLoadingSessions(false); });
@@ -142,7 +142,7 @@ const Settings: React.FC = () => {
     if (newPassword.length < 8) { addToast("Password must be at least 8 characters.", 'error'); return; }
     setChangingPwd(true);
     try {
-      await api.put('/profile/password', { currentPassword, newPassword });
+      await request.put('/profile/password', { currentPassword, newPassword });
       addToast("Password updated successfully.", 'success');
       form.reset();
     } catch (err: any) {
@@ -163,7 +163,7 @@ const Settings: React.FC = () => {
   const acknowledgeToken = async () => {
     setAcking(true);
     try {
-      await api.post('/profile/recovery-token/ack', {});
+      await request.post('/profile/recovery-token/ack', {});
       setRecoveryAcked(true);
       setLiveToken('');
       addToast("Recovery token acknowledged.", 'success');
@@ -175,7 +175,7 @@ const Settings: React.FC = () => {
     setRegenerating(true);
     setConfirmRegenerate(false);
     try {
-      const res = await api.post('/profile/recovery-token/regenerate', {});
+      const res = await request.post('/profile/recovery-token/regenerate', {});
       setLiveToken(res.data?.token || '');
       setTokenAvailable(true);
       setRecoveryAcked(false);
@@ -188,7 +188,7 @@ const Settings: React.FC = () => {
 
   const handleRevokeSession = async (sessionId: string) => {
     try {
-      await api.post(`/profile/sessions/${sessionId}/revoke`);
+      await request.post(`/profile/sessions/${sessionId}/revoke`);
       setSessions((prev) => prev.filter((s) => s.id !== sessionId));
       addToast("Session revoked.", 'success');
     } catch { addToast("Failed to revoke session.", 'error'); }
@@ -196,7 +196,7 @@ const Settings: React.FC = () => {
 
   const handleRevokeAll = async () => {
     try {
-      await api.post('/profile/sessions/revoke-all');
+      await request.post('/profile/sessions/revoke-all');
       const currentUA = navigator.userAgent;
       setSessions((prev) => prev.filter((s) => s.userAgent === currentUA));
       addToast("All other sessions revoked.", 'success');
@@ -206,7 +206,7 @@ const Settings: React.FC = () => {
   const handleDeleteAccount = async () => {
     setDeleting(true);
     try {
-      await api.delete('/profile/account');
+      await request.delete('/profile/account');
       addToast("Account deleted successfully.", 'success');
       window.location.href = '/';
     } catch (err: any) {

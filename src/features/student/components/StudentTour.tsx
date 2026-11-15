@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/core/contexts/AuthContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { usePopupManager } from '@/core/hooks/usePopupManager';
 import SpotlightTour, { TourStep } from '@/shared/components/tour/SpotlightTour';
 
@@ -86,7 +86,7 @@ export const StudentTour: React.FC<StudentTourProps> = ({
     // keep their skip state and replays don't overwrite a completed state.
     if (user?.onboardingCompletedAt || user?.onboardingSkippedAt) return;
     try {
-      await api.post('/profile/onboarding/complete');
+      await request.post('/profile/onboarding/complete');
       await refreshMe();
     } catch {
       // Best-effort — the tour is informational, completion is a nice-to-have.

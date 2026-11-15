@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Users } from 'lucide-react';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import { BrandWhatsAppIcon } from '@/shared/components/icons';
@@ -46,7 +46,7 @@ const CommunityCard = () => {
   const loadCommunity = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await api.get<CommunityPayload>('/student/community');
+      const response = await request.get<CommunityPayload>('/student/community');
       const payload = response.data;
       setData({
         feed: asArray<CommunityPayload['feed'][number]>(payload?.feed),
@@ -70,7 +70,7 @@ const CommunityCard = () => {
     if (loadingId || followedIds.has(student.id)) return;
     setLoadingId(student.id);
     try {
-      await api.post(`/student/community/${encodeURIComponent(student.id)}/follow`);
+      await request.post(`/student/community/${encodeURIComponent(student.id)}/follow`);
       // Optimistic update: keep the suggestion visible in a "Following" state
       // instead of refetching (which made the whole list disappear).
       setFollowedIds((ids) => new Set(ids).add(student.id));
@@ -96,7 +96,7 @@ const CommunityCard = () => {
       return;
     }
     try {
-      const response = await api.get<{ items: CommunityStudent[] }>(`/student/community/${next}`);
+      const response = await request.get<{ items: CommunityStudent[] }>(`/student/community/${next}`);
       setRelationshipItems(asArray<CommunityStudent>(response.data?.items));
       setRelationship(next);
     } catch {
@@ -106,7 +106,7 @@ const CommunityCard = () => {
 
   const unfollow = async (student: CommunityStudent) => {
     try {
-      await api.delete(`/student/community/${encodeURIComponent(student.id)}/follow`);
+      await request.delete(`/student/community/${encodeURIComponent(student.id)}/follow`);
       setRelationshipItems((items) => (items ?? []).filter((item) => item.id !== student.id));
       setFollowedIds((ids) => {
         const next = new Set(ids);

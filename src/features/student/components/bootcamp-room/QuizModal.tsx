@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Loader2, ClipboardList, XCircle } from 'lucide-react';
 import { IconX, IconCheck } from '@/shared/components/icons';
 import Dobia from '@/shared/components/Dobia';
-import api from '../../../../core/services/api';
+import request from '../../../../core/services/api';
 import { useToast } from '../../../../core/contexts/ToastContext';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
 import { ROOM_QUIZ_BANK, FALLBACK_QUESTIONS } from '../../data/quizzes';
@@ -60,7 +60,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
     }
     setSubmitting(true);
     try {
-      const res = await api.post('/student/quiz', { moduleId, roomId, courseId, answers });
+      const res = await request.post('/student/quiz', { moduleId, roomId, courseId, answers });
       const score   = Number(res?.data?.score || 0);
       const passed  = Boolean(res?.data?.passed);
       const reward  = Number(res?.data?.reward?.points || 0);

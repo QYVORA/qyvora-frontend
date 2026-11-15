@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Flag, Loader2 } from 'lucide-react';
-import api from '../../../../core/services/api';
+import request from '../../../../core/services/api';
 import { useToast } from '../../../../core/contexts/ToastContext';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
 
@@ -23,7 +23,7 @@ const ReportIssueModal: React.FC<Props> = ({ phaseId, roomId, stepIdx, onClose }
     }
     setSubmitting(true);
     try {
-      await api.post('/student/report-issue', {
+      await request.post('/student/report-issue', {
         type: 'bootcamp_room',
         phaseId,
         roomId,

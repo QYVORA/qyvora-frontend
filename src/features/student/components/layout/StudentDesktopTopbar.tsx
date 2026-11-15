@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Award, BookOpen, Home, Search, ShieldCheck, Swords, Terminal as TerminalIcon } from 'lucide-react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useAuth } from '@/core/contexts/AuthContext';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import SiteTopbar from '@/shared/components/layout/SiteTopbar';
@@ -67,8 +67,7 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
 
   useEffect(() => {
     let mounted = true;
-    api
-      .get('/notifications')
+    request.get('/notifications')
       .then((res) => {
         if (!mounted) return;
         const items = Array.isArray(res.data) ? res.data : [];

@@ -5,7 +5,7 @@ import Button from '@/shared/components/ui/Button';
 import Toggle from '@/shared/components/ui/Toggle';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { goToGithubLink } from '@/features/auth/oauth';
 
 interface GithubConnectionCardProps {
@@ -44,7 +44,7 @@ const GithubConnectionCard: React.FC<GithubConnectionCardProps> = ({
   const handleTogglePublic = async (next: boolean) => {
     setBusy(true);
     try {
-      await api.put('/profile', { githubPublic: next });
+      await request.put('/profile', { githubPublic: next });
       addToast(next ? 'GitHub will show on your public profile.' : 'GitHub hidden from your public profile.', 'success');
       onChanged();
     } catch {
@@ -57,7 +57,7 @@ const GithubConnectionCard: React.FC<GithubConnectionCardProps> = ({
   const handleDisconnect = async () => {
     setBusy(true);
     try {
-      await api.post('/auth/github/disconnect', {});
+      await request.post('/auth/github/disconnect', {});
       addToast('GitHub disconnected.', 'success');
       onChanged();
     } catch (err: any) {
