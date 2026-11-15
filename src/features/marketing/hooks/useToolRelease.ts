@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { z } from 'zod';
+import { safeParse } from '@/core/services/safeParse';
 import {
   resolveAssetName,
   TOOL_INSTALL_CONFIG,
@@ -27,10 +29,24 @@ interface GithubAsset {
 interface GithubRelease {
   tag_name?: string;
   published_at?: string;
-  assets?: GithubAsset[];
+  assets: GithubAsset[];
   draft?: boolean;
   prerelease?: boolean;
 }
+
+const githubAssetSchema = z.object({
+  name: z.string(),
+  size: z.number().default(0),
+  browser_download_url: z.string(),
+}).passthrough();
+
+const githubReleaseSchema = z.object({
+  tag_name: z.string().optional(),
+  published_at: z.string().optional(),
+  assets: z.array(githubAssetSchema).default([]),
+  draft: z.boolean().optional(),
+  prerelease: z.boolean().optional(),
+}).passthrough();
 
 export interface ToolRelease {
   status: ReleaseStatus;
@@ -68,8 +84,14 @@ function fetchRelease(tool: ToolInstallKey): Promise<ToolRelease> {
       // is not ok (rate limit, network failure upstream) also degrades to
       // "unavailable" rather than showing fake download buttons.
       if (!res.ok) return UNAVAILABLE;
-      const data = (await res.json()) as GithubRelease;
-      if (!data || data.draft || !Array.isArray(data.assets)) return UNAVAILABLE;
+      const raw: unknown = await res.json();
+      const data: GithubRelease = safeParse(
+        githubReleaseSchema,
+        raw,
+        `GET github release ${repo}`,
+        { assets: [] },
+      );
+      if (data.draft) return UNAVAILABLE;
 
       const assets = new Map(data.assets.map((a) => [a.name, a]));
       const version = data.tag_name ?? '';
