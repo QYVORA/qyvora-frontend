@@ -27,6 +27,8 @@ import { edgeTypeRegistry } from '../edges/edgeRegistry';
 import { diagramEdgesToReactFlowEdges } from '../utils/edgeUtils';
 import { responsiveLayout } from '../utils/responsiveLayout';
 import { getNodeColor } from '../theme/tokens';
+import { useDiagramActivation } from '../hooks/useDiagramActivation';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import type { BaseNodeData } from '../nodes/BaseNode';
 
 export interface ReactFlowRendererProps {
@@ -65,8 +67,17 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
   onEdgeClick,
   className = '',
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+  const {
+    containerRef,
+    isActive,
+    hasActivated,
+    activate,
+    deactivate,
+    containerProps,
+  } = useDiagramActivation();
+
   // Measure the container so we can restack wide diagrams on narrow viewports.
-  const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
@@ -116,39 +127,43 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
     const instance = rfInstance.current;
     if (!instance) return;
     const frame = requestAnimationFrame(() => {
-      instance.fitView({ padding: 0.2, maxZoom: 1, duration: 200 });
+      instance.fitView({
+        padding: 0.2,
+        maxZoom: 1,
+        duration: prefersReducedMotion ? 0 : 200,
+      });
     });
     return () => cancelAnimationFrame(frame);
-  }, [layout.stacked, containerWidth]);
+  }, [layout.stacked, containerWidth, prefersReducedMotion]);
   
   // Handle new connections (if interaction allows)
   const onConnect = useCallback<OnConnect>(
     (connection) => {
-      if (diagram.interaction?.draggable) {
+      if (isActive && diagram.interaction?.draggable) {
         setEdges((eds) => addEdge(connection, eds));
       }
     },
-    [diagram.interaction, setEdges]
+    [diagram.interaction, isActive, setEdges]
   );
   
   // Handle node clicks
   const handleNodeClick = useCallback(
     (_event: React.MouseEvent, node: Node) => {
-      if (diagram.interaction?.selectable && onNodeClick) {
+      if (isActive && diagram.interaction?.selectable && onNodeClick) {
         onNodeClick(node.id);
       }
     },
-    [diagram.interaction, onNodeClick]
+    [diagram.interaction, isActive, onNodeClick]
   );
   
   // Handle edge clicks
   const handleEdgeClick = useCallback(
     (_event: React.MouseEvent, edge: Edge) => {
-      if (diagram.interaction?.selectable && onEdgeClick) {
+      if (isActive && diagram.interaction?.selectable && onEdgeClick) {
         onEdgeClick(edge.id);
       }
     },
-    [diagram.interaction, onEdgeClick]
+    [diagram.interaction, isActive, onEdgeClick]
   );
   
   // MiniMap node color function
@@ -162,11 +177,19 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
     <div
       ref={containerRef}
       className={`diagram-canvas ${className}`}
+      data-active={isActive}
+      data-activated={hasActivated}
+      role="group"
+      aria-label={
+        diagram.accessibility?.ariaLabel ??
+        `Interactive diagram${diagram.title ? `: ${diagram.title}` : ''}`
+      }
       style={
         isFullscreen
           ? undefined
           : { height: `clamp(260px, ${Math.round(layout.canvasHeight)}px, 70dvh)` }
       }
+      {...containerProps}
     >
       <ReactFlow
         key={`${diagram.id}-${layout.stacked ? 'v' : 'h'}`}
@@ -175,25 +198,35 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
         nodeTypes={nodeTypeRegistry}
         edgeTypes={edgeTypeRegistry}
         onInit={handleInit}
-        onNodesChange={diagram.interaction?.draggable ? onNodesChange : undefined}
-        onEdgesChange={diagram.interaction?.draggable ? onEdgesChange : undefined}
+        onNodesChange={
+          isActive && diagram.interaction?.draggable ? onNodesChange : undefined
+        }
+        onEdgesChange={
+          isActive && diagram.interaction?.draggable ? onEdgesChange : undefined
+        }
         onConnect={onConnect}
         onNodeClick={handleNodeClick}
         onEdgeClick={handleEdgeClick}
-        nodesDraggable={diagram.interaction?.draggable ?? false}
-        nodesConnectable={diagram.interaction?.draggable ?? false}
-        elementsSelectable={diagram.interaction?.selectable ?? true}
-        zoomOnScroll={false}
+        nodesDraggable={isActive && (diagram.interaction?.draggable ?? false)}
+        nodesConnectable={isActive && (diagram.interaction?.draggable ?? false)}
+        nodesFocusable={isActive}
+        edgesFocusable={isActive}
+        elementsSelectable={isActive && (diagram.interaction?.selectable ?? true)}
+        zoomOnScroll={isActive && (diagram.interaction?.zoomable ?? true)}
+        zoomOnPinch={isActive && (diagram.interaction?.zoomable ?? true)}
         panOnScroll={false}
-        panOnDrag={layout.fits ? false : (diagram.interaction?.pannable ?? true)}
+        panOnDrag={
+          isActive && !layout.fits ? (diagram.interaction?.pannable ?? true) : false
+        }
         zoomOnDoubleClick={false}
-        preventScrolling={false}
+        preventScrolling={isActive}
         minZoom={0.5}
         maxZoom={2}
         fitView
         fitViewOptions={{
           padding: 0.2,
           maxZoom: 1,
+          duration: prefersReducedMotion ? 0 : 200,
         }}
       >
         {/* Background grid */}
@@ -229,6 +262,30 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
           />
         )}
       </ReactFlow>
+
+      {!isActive && (
+        <button
+          type="button"
+          className="diagram-activation-hint"
+          onClick={activate}
+          aria-label="Activate diagram interaction"
+        >
+          <span className="diagram-hint-desktop">Click to interact</span>
+          <span className="diagram-hint-touch">Tap to interact</span>
+        </button>
+      )}
+
+      {isActive && (
+        <button
+          type="button"
+          className="diagram-active-indicator"
+          onClick={deactivate}
+          aria-label="Stop interacting with diagram"
+        >
+          <span className="diagram-active-dot" aria-hidden="true" />
+          Interacting — Esc to exit
+        </button>
+      )}
     </div>
   );
 });
