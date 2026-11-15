@@ -20,7 +20,7 @@ const GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5';
  * inside would duplicate it.
  */
 const ActiveDeployments = ({ bootcamps, limit = 3, className = '' }: ActiveDeploymentsProps) => {
-  const visible = bootcamps.slice(0, limit);
+  const visible = (bootcamps ?? []).slice(0, limit);
 
   if (visible.length === 0) {
     return (

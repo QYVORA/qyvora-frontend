@@ -188,7 +188,7 @@ const CommunityCard = () => {
             </p>
           )}
           <div className="space-y-3" aria-live="polite">
-            {data?.feed.slice(0, 3).map((activity) => (
+            {(data?.feed ?? []).slice(0, 3).map((activity) => (
               <div key={activity.id} className="border-t border-border-subtle pt-3">
                 <p className="type-body-sm text-text-secondary">
                   <span className="font-bold text-text-primary">
@@ -214,7 +214,7 @@ const CommunityCard = () => {
                 Suggested operators
               </h3>
               <div className="space-y-2">
-                {data.suggestions.slice(0, 3).map((student) => {
+                {(data?.suggestions ?? []).slice(0, 3).map((student) => {
                   const followed = followedIds.has(student.id);
                   return (
                     <div key={student.id} className="flex items-center justify-between gap-3">
