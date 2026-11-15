@@ -1,10 +1,18 @@
-name: Frontend CI
+name: Frontend CI & Netlify Deploy
 
 on:
   push:
     branches: [master]
   pull_request:
     branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qyvora-frontend-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   ci:
@@ -12,8 +20,6 @@ jobs:
 
     strategy:
       matrix:
-        # Node 18 fails: the vite/vitest dependency tree requires
-        # node:util.styleText (Node >= 20.12).
         node-version: [20, 22]
 
     steps:
@@ -23,7 +29,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -35,7 +41,37 @@ jobs:
         run: npm run typecheck
 
       - name: Test
-        run: npm test
+        run: npm run test
 
       - name: Build
         run: npm run build
+
+  deploy:
+    needs: ci
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+
+    env:
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+      VITE_CHAIN_API_BASE_URL: ${{ vars.VITE_CHAIN_API_BASE_URL }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production frontend
+        run: npm run build
+
+      - name: Deploy to Netlify
+        run: npx --yes netlify-cli@27.19.0 deploy --prod --dir=dist --message="GitHub Actions ${GITHUB_SHA}"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
