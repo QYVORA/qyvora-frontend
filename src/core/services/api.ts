@@ -361,5 +361,5 @@ api.interceptors.response.use(
 );
 
 // The default export is the fully configured `api` instance.
-// All feature modules import this and call api.get() / api.post() etc.
+// All feature modules import the request client and call request.get() / request.post() etc.
 export default api;
