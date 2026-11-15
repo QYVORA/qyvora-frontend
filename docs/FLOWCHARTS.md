@@ -1,8 +1,8 @@
 # QYVORA Flow Diagrams
 
-Shared diagram foundation for learning/docs content. One container, two
-node-based diagrams. Never hand-roll a new SVG flow layout — compose on the
-foundation.
+Shared diagram foundation for learning/docs content: one interactive React Flow
+renderer plus static flow/kill-chain compositions. Never hand-roll a new graph
+layout — compose on the foundation.
 
 ## Components
 
@@ -20,6 +20,33 @@ The single bordered container every diagram renders inside:
 - Carries the `wc-diagram` width constraint class
 - Content overflows horizontally (`overflow-x-auto`) instead of trapping page
   scroll — long flows scroll inside the frame
+
+### Diagram (interactive)
+
+`src/shared/components/diagrams/Diagram.tsx` owns interactive React Flow
+diagrams (labs, walkthroughs, any diagram with `nodes` + `edges` data). Use it
+instead of writing a new graph renderer.
+
+```tsx
+<Diagram definition={definition} showControls={false} showLegend={false} />
+```
+
+- **Activation**: the canvas starts inactive so wheel and touch gestures scroll
+  the page. A click, tap, Enter or Space activates zoom/pan; Escape, an outside
+  press or the “Interacting — Esc to exit” pill releases it. Inactive panes use
+  `touch-action: pan-y`.
+- **Canvas height**: `responsiveLayout` measures the container, stacks wide
+  diagrams into a column on narrow viewports, and returns a declared height
+  with a 260px floor. Tall stacks grow the page instead of clipping nodes.
+  Keep `layout: 'manual'` only when authored positions must be exact.
+- **Viewport**: `fitView` centers the graph with padding; resizes re-fit after
+  they settle. Reduced-motion users get an instant fit.
+- **React Flow attribution** stays as shipped. Do not hide, remove or restyle
+  it.
+
+`ReactFlowRenderer` is the React Flow adapter. Its chrome (grid, controls,
+minimap) uses `--dot-color`, `--color-bg-card`, `--color-border` and the other
+app tokens, so diagrams follow light and dark themes.
 
 ### FlowDiagram
 
@@ -64,19 +91,29 @@ security-education narrative; use `FlowDiagram` for generic process flows.
 
 ## Rules
 
-- **One container**: diagrams go in `DiagramFrame` (which sets `wc-diagram`);
-  don't wrap a diagram in extra bordered boxes (no cards in cards).
+- **One container**: static diagrams go in `DiagramFrame` (which sets
+  `wc-diagram`); interactive diagrams render through `Diagram`. Don't wrap
+  either in extra bordered boxes (no cards in cards).
 - **Statuses over colors**: keep flow meaning in the status tokens, not
   hardcoded Tailwind color classes.
 - **Accent only for the flow line**: the connecting line is
   `text-accent/40`/`text-accent/60` regardless of node status.
-- **Scrolling**: long horizontal flows scroll inside the frame; never let a
-  diagram push page width (no giant inline SVG grids).
+- **Scrolling**: long horizontal static flows scroll inside the frame; never
+  let a diagram push page width. Interactive canvases start inactive and only
+  capture wheel/touch once the reader activates them.
 
-## Node glyph artwork
+## Node silhouettes
 
-Node icons are small line-glyphs (lucide `Icon` nodes at `text-lg` or branded
-SVG marks). For purpose-built glyph artwork, generate flat monoline assets at
-64×64, transparent background, two near-black greys + the single accent
-`#06B66F`, 1.5–2px strokes — the same constraints as `docs/TROPHY-SPECS.md`
-global rules.
+Interactive nodes render a shape first, label second. `nodes/shapes.ts` maps
+every `NodeType` to a silhouette (`file`, `database`, `router`, `switch`,
+`firewall`, `cloud`, `user`, `target`, `warning`, …); `NodeShape.tsx` draws it
+with the node's token color. The small lucide glyph inside the silhouette keeps
+shared shape families distinguishable. Unknown authored types fall back to the
+generic shape node instead of React Flow's unstyled default.
+
+Never make a file, database or endpoint a plain rectangle when a silhouette
+exists. Labels stay sentence case at 12–13px; subtitles are muted and small.
+
+For purpose-built static glyph artwork, keep the flat monoline style: 64×64,
+transparent background, 1.5–2px strokes, token colors only — the same
+constraints as `docs/TROPHY-SPECS.md` global rules.

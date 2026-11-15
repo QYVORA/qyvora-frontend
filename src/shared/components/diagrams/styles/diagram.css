@@ -76,6 +76,14 @@
   transform: translate(-50%, -50%);
 }
 
+.diagram-canvas > .diagram-activation-hint {
+  animation: diagram-hint-in var(--dur-fast) var(--ease-smooth) both;
+}
+
+.diagram-canvas > .diagram-active-indicator {
+  animation: diagram-indicator-in var(--dur-fast) var(--ease-smooth) both;
+}
+
 .diagram-activation-hint:hover,
 .diagram-activation-hint:focus-visible {
   border-color: var(--color-accent);
@@ -205,6 +213,11 @@
 .diagram-node-disabled {
   opacity: 0.4;
   filter: grayscale(0.8);
+}
+
+/* Enter once when a node is first mounted; never replay on pan/zoom. */
+.react-flow__node .diagram-node {
+  animation: diagram-node-enter var(--dur-slow) var(--ease-spring) backwards;
 }
 
 /* Node labels */
@@ -368,6 +381,39 @@
    ANIMATIONS
    ───────────────────────────────────────────────────────────────────────────── */
 
+@keyframes diagram-node-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes diagram-hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes diagram-indicator-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes diagram-pulse {
   0%, 100% {
     box-shadow: 0 0 20px var(--color-accent-glow);
@@ -527,7 +573,10 @@
     transition: none !important;
   }
   
+  .diagram-node,
   .diagram-node-active,
+  .diagram-activation-hint,
+  .diagram-active-indicator,
   .diagram-packet,
   .diagram-signal,
   .edge-animated .react-flow__edge-path {

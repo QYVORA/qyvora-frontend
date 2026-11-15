@@ -8,6 +8,7 @@
 
 import React, { memo } from 'react';
 import { motion } from 'motion/react';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { DiagramAnimations } from '../theme/tokens';
 
 export interface PacketMarkerProps {
@@ -24,6 +25,8 @@ export const PacketMarker = memo<PacketMarkerProps>(({
   size = 8,
   delay = 0,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
       className="diagram-packet"
@@ -34,12 +37,12 @@ export const PacketMarker = memo<PacketMarkerProps>(({
         boxShadow: `0 0 ${size * 1.5}px ${color}`,
         '--packet-color': color,
       } as React.CSSProperties}
-      initial={{ opacity: 0, offsetDistance: '0%' }}
-      animate={{
+      initial={prefersReducedMotion ? false : { opacity: 0, offsetDistance: '0%' }}
+      animate={prefersReducedMotion ? undefined : {
         opacity: [0, 1, 1, 0],
         offsetDistance: ['0%', '0%', '100%', '100%'],
       }}
-      transition={{
+      transition={prefersReducedMotion ? { duration: 0 } : {
         duration: DiagramAnimations.duration.packet / 1000,
         delay,
         ease: 'linear',
@@ -67,6 +70,8 @@ export const SignalRing = memo<SignalRingProps>(({
   duration = 1.5,
   delay = 0,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
       className="diagram-signal"
@@ -74,9 +79,9 @@ export const SignalRing = memo<SignalRingProps>(({
         borderColor: color,
         '--signal-color': color,
       } as React.CSSProperties}
-      initial={{ scale: 0, opacity: 0.6 }}
-      animate={{ scale: 2, opacity: 0 }}
-      transition={{
+      initial={prefersReducedMotion ? false : { scale: 0, opacity: 0.6 }}
+      animate={prefersReducedMotion ? undefined : { scale: 2, opacity: 0 }}
+      transition={prefersReducedMotion ? { duration: 0 } : {
         duration,
         delay,
         ease: 'easeOut',
@@ -101,6 +106,7 @@ export const PulseEffect = memo<PulseEffectProps>(({
   intensity = 'medium',
   duration = 2,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
   const glowSize = intensity === 'low' ? 8 : intensity === 'high' ? 20 : 12;
   const opacityRange = intensity === 'low' ? [0.2, 0.4] : intensity === 'high' ? [0.4, 0.7] : [0.3, 0.5];
   
@@ -110,10 +116,10 @@ export const PulseEffect = memo<PulseEffectProps>(({
       style={{
         boxShadow: `0 0 ${glowSize}px ${color}`,
       }}
-      animate={{
+      animate={prefersReducedMotion ? undefined : {
         opacity: opacityRange,
       }}
-      transition={{
+      transition={prefersReducedMotion ? { duration: 0 } : {
         duration,
         ease: 'easeInOut',
         repeat: Infinity,
@@ -140,6 +146,8 @@ export const FlowLine = memo<FlowLineProps>(({
   length = 100,
   speed = 1,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
       className="absolute"
@@ -154,10 +162,10 @@ export const FlowLine = memo<FlowLineProps>(({
           transparent 16px
         )`,
       }}
-      animate={{
+      animate={prefersReducedMotion ? undefined : {
         backgroundPosition: ['0px 0px', '-16px 0px'],
       }}
-      transition={{
+      transition={prefersReducedMotion ? { duration: 0 } : {
         duration: 1 / speed,
         ease: 'linear',
         repeat: Infinity,
@@ -181,6 +189,8 @@ export const ProgressIndicator = memo<ProgressIndicatorProps>(({
   label,
   color = 'var(--color-accent)',
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="w-full">
       {label && (
@@ -192,9 +202,9 @@ export const ProgressIndicator = memo<ProgressIndicatorProps>(({
         <motion.div
           className="h-full rounded-full"
           style={{ backgroundColor: color }}
-          initial={{ width: '0%' }}
+          initial={prefersReducedMotion ? false : { width: '0%' }}
           animate={{ width: `${progress}%` }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.3, ease: 'easeOut' }}
         />
       </div>
     </div>
@@ -216,6 +226,7 @@ export const HighlightOverlay = memo<HighlightOverlayProps>(({
   color = 'var(--color-accent)',
   intensity = 0.2,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
   if (!show) return null;
   
   return (
@@ -224,10 +235,10 @@ export const HighlightOverlay = memo<HighlightOverlayProps>(({
       style={{
         backgroundColor: color,
       }}
-      initial={{ opacity: 0 }}
+      initial={prefersReducedMotion ? false : { opacity: 0 }}
       animate={{ opacity: intensity }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.2 }}
     />
   );
 });
