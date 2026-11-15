@@ -28,6 +28,7 @@
  */
 
 import axios, { AxiosError, AxiosHeaders, InternalAxiosRequestConfig } from 'axios';
+import { API_BASE_URL } from './apiBase';
 
 // ─── Storage keys ─────────────────────────────────────────────────────────────
 // Centralised here so a key name change never requires a grep across the codebase.
@@ -35,11 +36,8 @@ const CSRF_TOKEN_KEY        = 'qyvora_csrf_token';
 const AUTH_SESSION_HINT_KEY = 'qyvora_auth_session_hint';
 
 // ─── API base URL ─────────────────────────────────────────────────────────────
-// Read from the Vite environment at build time. Falls back to '/api' so the
-// app works out-of-the-box with a local reverse proxy (e.g. vite.config.ts
-// proxy rule) without any .env file required.
-const DEFAULT_API_BASE = '/api';
-export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).trim();
+// Resolved (and validated) in `apiBase.ts`. Re-exported for existing imports.
+export { API_BASE_URL } from './apiBase';
 
 // ─── In-memory auth state ─────────────────────────────────────────────────────
 

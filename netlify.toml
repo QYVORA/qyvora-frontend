@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# Default API host for the production deploy. Netlify UI variables take
+# precedence, so make sure the UI value is not a masked placeholder.
+[build.environment]
+  VITE_API_BASE_URL = "https://api.qyvora.org/api"
+
 [[redirects]]
   from = "/sw.js"
   to = "/sw.js"

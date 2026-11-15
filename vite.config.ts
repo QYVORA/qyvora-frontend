@@ -6,6 +6,18 @@ import webpConversion from './vite-plugin-webp-conversion';
 import swPrecache from './vite-plugin-sw-precache';
 import { vitePrerenderPlugin } from 'vite-prerender-plugin';
 
+// Catch a masked/placeholder API base at build time. The runtime resolver in
+// `src/core/services/apiBase.ts` falls back safely, but the deploy should be
+// fixed so absolute URLs (OAuth, uploads) also point at the real backend.
+const configuredApiBase = String(process.env.VITE_API_BASE_URL || '').trim();
+if (configuredApiBase && /[*\u2022\s]/.test(configuredApiBase)) {
+  console.warn(
+    `\n[api] Invalid VITE_API_BASE_URL "${configuredApiBase}" — expected "/api" or an absolute ` +
+      'https URL such as https://api.qyvora.org/api. The app will fall back at runtime; fix the ' +
+      'deploy environment variable.\n',
+  );
+}
+
 export default defineConfig(() => ({
   plugins: [
     react(),

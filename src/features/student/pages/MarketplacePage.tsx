@@ -3,6 +3,7 @@ import { ShoppingBag, Search, Loader2, Download, BookOpen, Zap, ArrowDownLeft, A
 import { motion } from 'motion/react';
 import request from '@/core/services/request';
 import { getAccessToken } from '@/core/services/api';
+import { API_BASE_URL } from '@/core/services/apiBase';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
@@ -88,7 +89,7 @@ const Marketplace: React.FC = () => {
     const id = String(product.id || '');
     setDownloading(id);
     try {
-      const base = String(import.meta.env.VITE_API_BASE_URL || '/api');
+      const base = API_BASE_URL;
       const token = getAccessToken();
       const res = await fetch(`${base}/cp/products/${id}/download`, {
         credentials: 'include',

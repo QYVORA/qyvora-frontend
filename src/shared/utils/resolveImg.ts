@@ -1,10 +1,12 @@
+import { API_BASE_URL } from '@/core/services/apiBase';
+
 export const resolveImg = (value?: string, fallback = ''): string => {
   const src = String(value || '').trim();
   if (!src) return fallback;
   if (/^(blob:|data:)/i.test(src)) return src;
 
-  const apiBase = String(import.meta.env.VITE_API_BASE_URL || '').trim();
-  const isDev = apiBase.startsWith('/api') || apiBase === '/api';
+  const apiBase = API_BASE_URL;
+  const isDev = apiBase.startsWith('/api');
 
   // Absolute URL — in dev, rewrite production backend URLs to go through the local proxy
   if (/^https?:\/\//i.test(src)) {
