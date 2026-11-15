@@ -28,15 +28,21 @@ describe('useDiagramActivation', () => {
     expect(screen.getByTestId('canvas')).toHaveAttribute('data-active', 'false');
   });
 
-  it('activates on a non-interactive canvas press', () => {
+  it('does not activate on pointer down so touch scrolling can win', () => {
     render(<Harness />);
     fireEvent.pointerDown(screen.getByTestId('canvas'));
+    expect(screen.getByTestId('canvas')).toHaveAttribute('data-active', 'false');
+  });
+
+  it('activates on a non-interactive canvas click', () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId('canvas'));
     expect(screen.getByTestId('canvas')).toHaveAttribute('data-active', 'true');
   });
 
-  it('does not activate when an interactive child is pressed', () => {
+  it('does not activate when an interactive child is clicked', () => {
     render(<Harness />);
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'Zoom' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom' }));
     expect(screen.getByTestId('canvas')).toHaveAttribute('data-active', 'false');
   });
 
@@ -54,11 +60,11 @@ describe('useDiagramActivation', () => {
 
   it('deactivates on Escape and outside presses', () => {
     render(<Harness />);
-    fireEvent.pointerDown(screen.getByTestId('canvas'));
+    fireEvent.click(screen.getByTestId('canvas'));
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.getByTestId('canvas')).toHaveAttribute('data-active', 'false');
 
-    fireEvent.pointerDown(screen.getByTestId('canvas'));
+    fireEvent.click(screen.getByTestId('canvas'));
     fireEvent.pointerDown(screen.getByTestId('outside'));
     expect(screen.getByTestId('canvas')).toHaveAttribute('data-active', 'false');
   });

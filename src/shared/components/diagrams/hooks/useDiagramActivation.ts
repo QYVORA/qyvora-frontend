@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   HTMLAttributes,
   KeyboardEvent as ReactKeyboardEvent,
-  PointerEvent as ReactPointerEvent,
+  MouseEvent as ReactMouseEvent,
   RefObject,
 } from 'react';
 
@@ -29,7 +29,7 @@ export interface DiagramActivation {
   deactivate: () => void;
   containerProps: Pick<
     HTMLAttributes<HTMLDivElement>,
-    'onPointerDownCapture' | 'onKeyDown' | 'tabIndex'
+    'onClickCapture' | 'onKeyDown' | 'tabIndex'
   >;
 }
 
@@ -89,8 +89,8 @@ export function useDiagramActivation({
     };
   }, [deactivate, isActive]);
 
-  const handlePointerDownCapture = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handleClickCapture = useCallback(
+    (event: ReactMouseEvent<HTMLDivElement>) => {
       if (isActive) return;
       if (isInteractiveTarget(event.target)) return;
       activate();
@@ -115,7 +115,7 @@ export function useDiagramActivation({
     activate,
     deactivate,
     containerProps: {
-      onPointerDownCapture: handlePointerDownCapture,
+      onClickCapture: handleClickCapture,
       onKeyDown: handleKeyDown,
       tabIndex: 0,
     },
