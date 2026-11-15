@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Send, Megaphone, Users } from 'lucide-react';
 import { IconWarning } from '@/shared/components/icons';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { INPUT_CLS, BTN_CLS } from '../../types/admin.types';
@@ -21,7 +21,7 @@ const BroadcastTab = () => {
     try {
       const payload: Record<string, unknown> = { title: title.trim(), message: message.trim(), targetFilter };
       if (targetFilter === 'by_role') payload.role = role;
-      const res = await api.post('/admin/announcements', payload);
+      const res = await request.post('/admin/announcements', payload);
       addToast("Broadcast sent", 'success');
       setTitle('');
       setMessage('');

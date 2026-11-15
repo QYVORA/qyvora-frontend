@@ -21,7 +21,7 @@ import TemplatesPage from './certificates/TemplatesPage';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { SyncIndicator } from '@/shared/components/dashboard';
 import {
@@ -90,11 +90,11 @@ const AdminDashboardPage: React.FC = () => {
     // Each section tracks its own outcome — a failed request renders an
     // explicit "data unavailable" state instead of silently becoming empty.
     const [ovRes, usersRes, productsRes, summaryRes, eventsRes] = await Promise.allSettled([
-      api.get('/admin/overview'),
-      api.get('/admin/users'),
-      api.get('/admin/cp-products'),
-      api.get('/admin/security/summary'),
-      api.get('/admin/security/events?limit=50'),
+      request.get('/admin/overview'),
+      request.get('/admin/users'),
+      request.get('/admin/cp-products'),
+      request.get('/admin/security/summary'),
+      request.get('/admin/security/events?limit=50'),
     ]);
 
     const outcomes: Record<string, SectionStatus> = {
@@ -147,7 +147,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const patchUser = async (id: string, payload: Record<string, unknown>, msg: string) => {
     try {
-      await api.patch(`/admin/users/${encodeURIComponent(id)}`, payload);
+      await request.patch(`/admin/users/${encodeURIComponent(id)}`, payload);
       addToast(msg, 'success');
       await loadAll();
     } catch (e: any) { addToast(e?.response?.data?.error || "Update failed", 'error'); }
@@ -156,7 +156,7 @@ const AdminDashboardPage: React.FC = () => {
   const handleUserBlockToggle = async (target: AdminUser) => {
     const wasBlocked = isUserBlocked(target);
     try {
-      const res = await api.patch(`/admin/users/${encodeURIComponent(target.id)}/block`, { blocked: !wasBlocked });
+      const res = await request.patch(`/admin/users/${encodeURIComponent(target.id)}/block`, { blocked: !wasBlocked });
       // The action succeeds even when the audit write failed — surface that
       // as a warning instead of reporting silent success.
       if (res?.data?.audited === false) {
@@ -173,7 +173,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleDeleteUserConfirmed = async (target: AdminUser) => {
     try {
-      await api.delete(`/admin/users/${encodeURIComponent(target.id)}`);
+      await request.delete(`/admin/users/${encodeURIComponent(target.id)}`);
       addToast("User deleted", 'success');
       await loadAll();
     } catch (e: any) { addToast(e?.response?.data?.error || "Delete failed", 'error'); }
@@ -184,14 +184,14 @@ const AdminDashboardPage: React.FC = () => {
       let coverUrl = '';
       if (coverFile) {
         const fd = new FormData(); fd.append('file', coverFile);
-        const res = await api.post('/admin/uploads/cp-product-images', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        const res = await request.post('/admin/uploads/cp-product-images', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
         coverUrl = String(res.data?.relativeUrl || res.data?.url || '');
       }
 
       let fileMeta = null;
       if (productFile) {
         const fd = new FormData(); fd.append('file', productFile);
-        const res = await api.post('/admin/uploads/cp-products', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        const res = await request.post('/admin/uploads/cp-products', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
         fileMeta = { fileId: String(res.data?.fileId || ''), fileName: String(res.data?.originalName || ''), fileSize: Number(res.data?.size || 0), fileMime: String(res.data?.mime || '') };
       }
 
@@ -207,10 +207,10 @@ const AdminDashboardPage: React.FC = () => {
       if (fileMeta) Object.assign(payload, fileMeta);
 
       if (form.id) {
-        await api.patch(`/admin/cp-products/${encodeURIComponent(form.id)}`, payload);
+        await request.patch(`/admin/cp-products/${encodeURIComponent(form.id)}`, payload);
         addToast("Product updated", 'success');
       } else {
-        await api.post('/admin/cp-products', payload);
+        await request.post('/admin/cp-products', payload);
         addToast("Product created", 'success');
       }
       await loadAll();
@@ -223,7 +223,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleDeleteProductConfirmed = async () => {
     if (!confirmDeleteProduct) return;
-    try { await api.delete(`/admin/cp-products/${encodeURIComponent(confirmDeleteProduct)}`); addToast("Product deleted", 'success'); await loadAll(); }
+    try { await request.delete(`/admin/cp-products/${encodeURIComponent(confirmDeleteProduct)}`); addToast("Product deleted", 'success'); await loadAll(); }
     catch (e: any) { addToast(e?.response?.data?.error || "Failed to delete product", 'error'); }
     finally { setConfirmDeleteProduct(null); }
   };

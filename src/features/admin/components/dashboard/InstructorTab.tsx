@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock, GraduationCap, Users } from 'lucide-react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { asArray } from '@/shared/utils/safeData';
 import { useToast } from '@/core/contexts/ToastContext';
 import { Skeleton, ErrorState, EmptyState } from '@/shared/components/ui';
@@ -69,7 +69,7 @@ const InstructorTab = () => {
     setLoading(true);
     setError(false);
     try {
-      const response = await api.get('/admin/instructor/cohorts');
+      const response = await request.get('/admin/instructor/cohorts');
       const next = asArray<InstructorCohortSummary>(response.data?.cohorts);
       setCohorts(next);
       setSelectedId((current) => {
@@ -87,7 +87,7 @@ const InstructorTab = () => {
   const loadDetail = async (cohortId: string) => {
     setDetailLoading(true);
     try {
-      const response = await api.get(`/admin/instructor/cohorts/${cohortId}`);
+      const response = await request.get(`/admin/instructor/cohorts/${cohortId}`);
       setDetail((response.data?.cohort || null) as InstructorCohortDetail | null);
     } catch {
       setDetail(null);
@@ -116,7 +116,7 @@ const InstructorTab = () => {
     if (!target || !selectedId) return;
     setSubmitting(true);
     try {
-      await api.post(
+      await request.post(
         `/admin/instructor/cohorts/${selectedId}/students/${target.id}/escalate`,
         { reason, note: note.trim() }
       );
@@ -137,7 +137,7 @@ const InstructorTab = () => {
 
   const updateEscalation = async (escalationId: string, status: InstructorEscalationStatus) => {
     try {
-      await api.patch(`/admin/instructor/escalations/${escalationId}`, { status });
+      await request.patch(`/admin/instructor/escalations/${escalationId}`, { status });
       addToast(`Escalation ${status}`, 'success');
       if (selectedId) await loadDetail(selectedId);
       await loadCohorts();

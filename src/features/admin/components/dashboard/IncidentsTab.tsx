@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Link2, OctagonAlert, Plus } from 'lucide-react';
 import { IconChevronRight } from '@/shared/components/icons';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import { Badge, ErrorState, Skeleton } from '@/shared/components/ui';
 import { INPUT_CLS, BTN_CLS, type IncidentItem, type IncidentStatus, type IncidentSeverity } from '../../types/admin.types';
@@ -45,7 +45,7 @@ const IncidentsTab = () => {
       const params = new URLSearchParams({ limit: String(limit), page: String(p) });
       if (statusFilter) params.set('status', statusFilter);
       if (severityFilter) params.set('severity', severityFilter);
-      const res = await api.get(`/admin/incidents?${params}`);
+      const res = await request.get(`/admin/incidents?${params}`);
       setIncidents(Array.isArray(res.data?.items) ? res.data.items : []);
       setTotalPages(Math.max(1, Number(res.data?.pages || 1)));
       setPage(Math.max(1, Number(res.data?.page || p)));
@@ -62,7 +62,7 @@ const IncidentsTab = () => {
     if (!form.title.trim()) return;
     setCreating(true);
     try {
-      const res = await api.post('/admin/incidents', {
+      const res = await request.post('/admin/incidents', {
         title: form.title.trim(),
         description: form.description.trim(),
         severity: form.severity,
@@ -86,7 +86,7 @@ const IncidentsTab = () => {
 
   const handleVisibilityToggle = async (incident: IncidentItem) => {
     try {
-      const res = await api.patch(`/admin/incidents/${encodeURIComponent(incident.id)}/status`, {
+      const res = await request.patch(`/admin/incidents/${encodeURIComponent(incident.id)}/status`, {
         status: incident.status,
         isPublic: !incident.isPublic,
       });
@@ -103,7 +103,7 @@ const IncidentsTab = () => {
 
   const handleStatusChange = async (incident: IncidentItem, status: IncidentStatus) => {
     try {
-      const res = await api.patch(`/admin/incidents/${encodeURIComponent(incident.id)}/status`, { status });
+      const res = await request.patch(`/admin/incidents/${encodeURIComponent(incident.id)}/status`, { status });
       if (res?.data?.audited === false) {
         addToast("Action applied, but its audit entry could not be written. Please verify and retry.", 'warning');
       } else {

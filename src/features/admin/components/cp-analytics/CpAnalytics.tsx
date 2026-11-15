@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { TrendingUp, RefreshCw, BarChart2, ArrowDownLeft, ArrowUpRight, Activity, Users, Award } from 'lucide-react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { StatCard } from '@/shared/components/dashboard';
 import { CpTx, Range } from './types';
 import { buildKpis } from './utils';
@@ -46,7 +46,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
       });
       if (txFilter !== 'all') params.set('type', txFilter);
       if (txSearch.trim()) params.set('search', txSearch.trim());
-      const res = await api.get(`/admin/cp/transactions?${params}`);
+      const res = await request.get(`/admin/cp/transactions?${params}`);
       setTxs(asArray<CpTx>(res.data?.items));
       setTxTotal(Number(res.data?.total ?? 0));
       setTxPage(page);
@@ -61,7 +61,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
 
   const [allTxs, setAllTxs] = useState<CpTx[]>([]);
   useEffect(() => {
-    api.get('/admin/cp/transactions?limit=500&page=1')
+    request.get('/admin/cp/transactions?limit=500&page=1')
       .then(res => setAllTxs(asArray<CpTx>(res.data?.items)))
       .catch(() => {});
   }, []);
@@ -92,9 +92,9 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
     if (cpAction !== 'set' && cpValue <= 0) { addToast("Points must be > 0.", 'error'); return; }
     setSaving(true);
     try {
-      if (cpAction === 'grant') await api.post('/admin/cp/grant', { userIds: [cpUserId], points: cpValue, reason: cpReason });
-      else if (cpAction === 'deduct') await api.post('/admin/cp/deduct', { userIds: [cpUserId], points: cpValue, reason: cpReason });
-      else await api.post('/admin/cp/set', { userIds: [cpUserId], value: cpValue, reason: cpReason });
+      if (cpAction === 'grant') await request.post('/admin/cp/grant', { userIds: [cpUserId], points: cpValue, reason: cpReason });
+      else if (cpAction === 'deduct') await request.post('/admin/cp/deduct', { userIds: [cpUserId], points: cpValue, reason: cpReason });
+      else await request.post('/admin/cp/set', { userIds: [cpUserId], value: cpValue, reason: cpReason });
       addToast("Points operation completed", 'success');
       setCpValue(0); setCpReason('');
       void loadTxs(1);

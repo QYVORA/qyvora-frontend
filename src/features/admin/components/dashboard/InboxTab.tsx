@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { IconShield, IconSearch } from '@/shared/components/icons';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { useToast } from '@/core/contexts/ToastContext';
 import type { ContactMessage, ServiceRequestItem } from '../../types/admin.types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
@@ -32,8 +32,8 @@ const InboxTab = () => {
     setError(false);
     try {
       const [contactsRes, servicesRes] = await Promise.all([
-        api.get(`/admin/contact-messages?limit=${limit}&page=${p}`),
-        api.get(`/admin/service-requests?limit=${limit}&page=${p}`),
+        request.get(`/admin/contact-messages?limit=${limit}&page=${p}`),
+        request.get(`/admin/service-requests?limit=${limit}&page=${p}`),
       ]);
 
       const contacts = asArray<ContactMessage>(contactsRes.data?.items).map((d) => ({
@@ -74,7 +74,7 @@ const InboxTab = () => {
 
   const updateContactStatus = async (id: string, status: string) => {
     try {
-      await api.patch(`/admin/contact-messages/${id}`, { status });
+      await request.patch(`/admin/contact-messages/${id}`, { status });
       addToast("Inbox updated", 'success');
       fetchAll(page);
     } catch { addToast("Failed to update", 'error'); }
@@ -82,7 +82,7 @@ const InboxTab = () => {
 
   const updateServiceStatus = async (id: string, status: string) => {
     try {
-      await api.patch(`/admin/service-requests/${id}`, { status });
+      await request.patch(`/admin/service-requests/${id}`, { status });
       addToast("Inbox updated", 'success');
       fetchAll(page);
     } catch { addToast("Failed to update", 'error'); }
@@ -93,7 +93,7 @@ const InboxTab = () => {
     const id = confirmDelete.data.id;
     const endpoint = confirmDelete.type === 'contact' ? 'contact-messages' : 'service-requests';
     try {
-      await api.delete(`/admin/${endpoint}/${id}`);
+      await request.delete(`/admin/${endpoint}/${id}`);
       addToast("Deleted", 'success');
       fetchAll(page);
     } catch { addToast("Failed to delete", 'error'); }

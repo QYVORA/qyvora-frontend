@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CreditCard, RefreshCw, Users, Wallet } from 'lucide-react';
 import { Badge, Button, Card, ErrorState, Select } from '@/shared/components/ui';
 import { StatCard } from '@/shared/components/dashboard';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import { asArray } from '@/shared/utils/safeData';
 import type { QoseAdminPayment, QoseAdminRegistration } from '../../../types/admin.types';
 
@@ -80,7 +80,7 @@ const QoseTab = () => {
     try {
       const query = new URLSearchParams({ page: '1', limit: '100' });
       if (nextStatus) query.set('paymentStatus', nextStatus);
-      const res = await api.get(`/admin/qose/registrations?${query.toString()}`);
+      const res = await request.get(`/admin/qose/registrations?${query.toString()}`);
       setItems(Array.isArray(res.data?.items) ? res.data.items : []);
     } catch (err: any) {
       setError(err?.response?.data?.error || 'Could not load QOSE registrations.');

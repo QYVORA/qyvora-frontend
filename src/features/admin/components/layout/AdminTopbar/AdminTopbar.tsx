@@ -7,7 +7,7 @@ import { useToast } from '@/core/contexts/ToastContext';
 import Logo from '@/shared/components/brand/Logo';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { useEffect, useRef, useState } from 'react';
-import api from '@/core/services/api';
+import request from '@/core/services/api';
 import NotificationsDropdown from './NotificationsDropdown';
 import { NAV_GROUPS } from './navGroups';
 import MobileMenu from '@/shared/components/layout/MobileMenu';
@@ -34,7 +34,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
   const loadNotificationsSnapshot = async () => {
     setNotifLoading(true);
     try {
-      const res = await api.get('/notifications');
+      const res = await request.get('/notifications');
       const items = Array.isArray(res.data) ? res.data : [];
       setUnreadCount((items ?? []).filter((n: any) => !n.read).length);
       setNotificationsPreview(
@@ -56,7 +56,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
 
   const markAllNotificationsRead = async () => {
     try {
-      await api.post('/notifications/read-all', {});
+      await request.post('/notifications/read-all', {});
       setUnreadCount(0);
       setNotificationsPreview((prev) => prev.map((item) => ({ ...item, read: true })));
       addToast("Marked as read", 'success');
