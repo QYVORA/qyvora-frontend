@@ -235,11 +235,11 @@ const BootcampRoomPage: React.FC = () => {
 
   const completedRooms = new Set<string>();
   if (apiCourse) {
-    apiCourse.modules.forEach((mod) => {
-      const matchPhase = BOOTCAMP_CONFIG.phases.find((p) => p.title.toLowerCase() === mod.title.toLowerCase());
+    (apiCourse.modules ?? []).forEach((mod) => {
+      const matchPhase = BOOTCAMP_CONFIG.phases.find((p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase());
       if (matchPhase) {
-        mod.rooms.forEach((apiRoom) => {
-          const matchRoom = matchPhase.rooms.find((r) => r.title.toLowerCase() === apiRoom.title.toLowerCase());
+        (mod.rooms ?? []).forEach((apiRoom) => {
+          const matchRoom = matchPhase.rooms.find((r) => r.title.toLowerCase() === String(apiRoom.title || '').toLowerCase());
           if (matchRoom) {
             if (apiRoom.completed) completedRooms.add(`${matchPhase.id}:${matchRoom.id}`);
           }
@@ -252,9 +252,9 @@ const BootcampRoomPage: React.FC = () => {
   const room = phase?.rooms.find((r) => r.id === roomId);
   const roomSteps = room?.steps ?? [];
   const moduleNumber = phaseId ? Number.parseInt(phaseId.replace('phase', ''), 10) : Number.NaN;
-  const apiModule = apiCourse?.modules.find((mod) => mod.moduleId === moduleNumber);
-  const apiRoom = apiModule?.rooms.find(
-    (apiRoomItem) => apiRoomItem.title.toLowerCase() === room?.title.toLowerCase(),
+  const apiModule = apiCourse?.modules?.find((mod) => mod.moduleId === moduleNumber);
+  const apiRoom = apiModule?.rooms?.find(
+    (apiRoomItem) => String(apiRoomItem.title || '').toLowerCase() === String(room?.title || '').toLowerCase(),
   );
   const isRoomLocked =
     courseLoadError || !apiModule || !apiRoom || Boolean(apiModule.locked || apiRoom.locked);

@@ -37,7 +37,7 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
           {"Weekly Operation"}
         </span>
         <Badge variant="info" size="sm">
-          {daysRemaining} {"days left"}
+          {daysRemaining ?? 0} {"days left"}
         </Badge>
       </div>
 
@@ -55,7 +55,7 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
         <div className="h-1.5 overflow-hidden rounded-full bg-surface-raised">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-[var(--dur-slow)] ease-[var(--ease-smooth)]"
-            style={{ width: `${Math.min(progress * 100, 100)}%` }}
+            style={{ width: `${Math.min((progress ?? 0) * 100, 100)}%` }}
           />
         </div>
       </div>
@@ -87,7 +87,7 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
           <Badge variant="accent" size="sm">
             {operation.badge}
           </Badge>
-          <span className="font-mono text-xs font-bold text-accent">+{cpAwarded} CP</span>
+          <span className="font-mono text-xs font-bold text-accent">+{cpAwarded ?? 0} CP</span>
         </div>
       ) : (
         <span className="type-meta">+{remainingCp} CP {"remaining"}</span>

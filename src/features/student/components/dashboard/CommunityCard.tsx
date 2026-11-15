@@ -17,23 +17,25 @@ interface CommunityStudent {
 }
 
 interface CommunityPayload {
-  feed: Array<{
+  feed?: Array<{
     id: string;
-    user: CommunityStudent;
+    user?: CommunityStudent;
     message: string;
     createdAt: string;
   }>;
-  suggestions: CommunityStudent[];
-  followingCount: number;
-  followerCount: number;
+  suggestions?: CommunityStudent[];
+  followingCount?: number;
+  followerCount?: number;
 }
+
+type LoadedCommunity = Required<CommunityPayload>;
 
 type Relationship = 'following' | 'followers';
 
 const CommunityCard = () => {
   const { addToast } = useToast();
   const community = SOCIAL_LINKS.find((link) => link.key === 'whatsapp');
-  const [data, setData] = useState<CommunityPayload | null>(null);
+  const [data, setData] = useState<LoadedCommunity | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadingId, setLoadingId] = useState('');
   const [error, setError] = useState('');

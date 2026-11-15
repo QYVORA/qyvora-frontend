@@ -19,8 +19,9 @@ const WeeklyBonusCard = ({ engagement }: WeeklyBonusCardProps) => {
   const remainingCp = steps
     .filter((step) => !step.completed)
     .reduce((sum, step) => sum + step.cpReward, 0);
-  const progress = Number.isFinite(engagement.weeklyProgress)
-    ? Math.round(engagement.weeklyProgress * 100)
+  const weeklyProgress = engagement.weeklyProgress;
+  const progress = typeof weeklyProgress === 'number' && Number.isFinite(weeklyProgress)
+    ? Math.round(weeklyProgress * 100)
     : steps.length > 0
       ? Math.round((doneSteps / steps.length) * 100)
       : 0;

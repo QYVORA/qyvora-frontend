@@ -10,6 +10,7 @@ import {
   type InstructorEscalationReason,
   type InstructorEscalationStatus,
   type InstructorLearner,
+  type InstructorEscalationItem,
   type InstructorCohortSummary,
   type InstructorCohortDetail,
   INPUT_CLS,
@@ -145,6 +146,8 @@ const InstructorTab = () => {
     }
   };
 
+  const members = asArray<InstructorLearner>(detail?.members);
+
   if (loading) {
     return (
       <div className="grid gap-4 lg:grid-cols-[280px_1fr]" role="status">
@@ -238,7 +241,7 @@ const InstructorTab = () => {
                 </div>
               </div>
 
-              {detail.members.length === 0 ? (
+              {members.length === 0 ? (
                 <EmptyState
                   icon={<Users className="h-5 w-5" />}
                   title="No learners in this cohort"
@@ -246,9 +249,10 @@ const InstructorTab = () => {
                 />
               ) : (
                 <div className="space-y-2">
-                  {detail.members.map((learner) => {
+                  {members.map((learner) => {
+                    const escalations = asArray<InstructorEscalationItem>(learner.escalations);
                     const risk = RISK_META[learner.risk];
-                    const activeEscalation = learner.escalations.find((item) => item.status !== 'resolved');
+                    const activeEscalation = escalations.find((item) => item.status !== 'resolved');
                     return (
                       <div key={learner.id} className="rounded-xl border border-border-subtle bg-surface p-4">
                         <div className="flex flex-wrap items-start gap-3">
@@ -301,9 +305,9 @@ const InstructorTab = () => {
                           <div className="h-full bg-accent" style={{ width: `${learner.progressPercent}%` }} />
                         </div>
 
-                        {learner.escalations.length > 0 && (
+                        {escalations.length > 0 && (
                           <div className="mt-3 space-y-1.5">
-                            {learner.escalations.map((escalation) => (
+                            {escalations.map((escalation) => (
                               <div
                                 key={escalation.id}
                                 className="flex flex-wrap items-center gap-2 rounded-lg border border-border-subtle bg-surface-raised px-3 py-2 text-xs"

@@ -43,7 +43,7 @@ export type QoseAdminRegistration = {
   currentStage: string | null;
   lastPaymentAt: string | null;
   createdAt: string | null;
-  payments: QoseAdminPayment[];
+  payments?: QoseAdminPayment[];
 };
 
 export type AdminUser = {
@@ -181,7 +181,7 @@ export type InstructorLearner = {
   lastActivityAt: string | null;
   daysSinceActivity: number | null;
   risk: InstructorRisk;
-  escalations: InstructorEscalationItem[];
+  escalations?: InstructorEscalationItem[];
 };
 
 export type InstructorCohortSummary = {
@@ -201,7 +201,7 @@ export type InstructorCohortSummary = {
 };
 
 export type InstructorCohortDetail = InstructorCohortSummary & {
-  members: InstructorLearner[];
+  members?: InstructorLearner[];
 };
 
 export const isUserBlocked = (u: AdminUser) =>

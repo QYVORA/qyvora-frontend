@@ -24,7 +24,7 @@ export interface QosePlan {
   amountMinor: number;
   currency: string;
   description: string;
-  stages: QosePlanStage[];
+  stages?: QosePlanStage[];
 }
 
 export interface QoseRegistrationWindow {
@@ -48,7 +48,7 @@ export interface QoseInfo {
     currency: string;
   };
   registrationWindow: QoseRegistrationWindow;
-  plans: QosePlan[];
+  plans?: QosePlan[];
 }
 
 export interface QosePayment {
@@ -94,8 +94,8 @@ export interface QoseRegistrationState {
   nextStage: QoseStageId | null;
   nextAmountMinor: number;
   progressPercent: number;
-  payments: QosePayment[];
-  stages: QoseStageLedgerEntry[];
+  payments?: QosePayment[];
+  stages?: QoseStageLedgerEntry[];
   dueDates?: Partial<Record<QoseStageId, string | null>>;
   graceUntil?: string | null;
   inGrace?: boolean;

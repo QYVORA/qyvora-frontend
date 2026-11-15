@@ -21,20 +21,20 @@ export interface WeeklyOperation {
   id: string;
   title: string;
   brief: string;
-  steps: WeeklyOperationStep[];
+  steps?: WeeklyOperationStep[];
   badge: string;
   cpReward: number;
 }
 
 export interface EngagementResponse {
-  mission: MissionTemplate;
-  status: MissionStatus;
-  completedAt: string | null;
-  cpAwarded: number;
-  weeklyOperation: WeeklyOperation;
-  weeklyStatus: MissionStatus;
-  weeklyCompletedAt: string | null;
-  weeklyCpAwarded: number;
-  weeklyDaysRemaining: number;
-  weeklyProgress: number;
+  mission?: MissionTemplate | null;
+  status?: MissionStatus;
+  completedAt?: string | null;
+  cpAwarded?: number;
+  weeklyOperation?: WeeklyOperation | null;
+  weeklyStatus?: MissionStatus;
+  weeklyCompletedAt?: string | null;
+  weeklyCpAwarded?: number;
+  weeklyDaysRemaining?: number;
+  weeklyProgress?: number;
 }

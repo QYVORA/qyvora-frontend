@@ -112,7 +112,7 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
             </span>
             <Badge variant="info" size="sm">
               <Clock className="mr-1 h-3 w-3" aria-hidden="true" />
-              {weeklyDaysRemaining} {weeklyDaysRemaining === 1 ? 'day' : 'days'} left
+              {weeklyDaysRemaining ?? 0} {(weeklyDaysRemaining ?? 0) === 1 ? 'day' : 'days'} left
             </Badge>
             <Badge variant={weeklyStatus === 'completed' ? 'success' : 'accent'} size="sm">
               {weeklyStatus === 'completed'
@@ -181,7 +181,7 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
                 <Badge variant="success" size="sm">Completed</Badge>
                 <Badge variant="accent" size="sm">{operation.badge}</Badge>
                 <span className="font-mono text-xs font-bold text-accent">
-                  +{weeklyCpAwarded} CP earned
+                  +{weeklyCpAwarded ?? 0} CP earned
                 </span>
               </>
             ) : (
@@ -220,7 +220,7 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
           {dailyStatus === 'completed' ? (
             <div className="mt-3 flex items-center gap-2">
               <Badge variant="success" size="sm">Completed</Badge>
-              <span className="font-mono text-xs font-bold text-accent">+{dailyCpAwarded} CP</span>
+              <span className="font-mono text-xs font-bold text-accent">+{dailyCpAwarded ?? 0} CP</span>
             </div>
           ) : (
             <Button to="/dashboard/labs" size="sm" variant="secondary" className="mt-3">

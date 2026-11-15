@@ -27,6 +27,8 @@ const DailyMissionCard = ({ engagement, loading }: DailyMissionCardProps) => {
     );
   }
 
+  if (!mission) return null;
+
   return (
     <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
       <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -54,7 +56,7 @@ const DailyMissionCard = ({ engagement, loading }: DailyMissionCardProps) => {
           <Badge variant="success" size="sm">
             {"Completed"}
           </Badge>
-          <span className="font-mono text-xs font-bold text-accent">+{cpAwarded} CP</span>
+          <span className="font-mono text-xs font-bold text-accent">+{cpAwarded ?? 0} CP</span>
         </div>
       ) : (
         <Button

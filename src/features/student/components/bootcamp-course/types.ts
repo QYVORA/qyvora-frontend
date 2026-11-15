@@ -25,7 +25,7 @@ export interface Module {
   roleTitle: string;
   badge: string;
   locked: boolean;
-  rooms: Room[];
+  rooms?: Room[];
   progress?: number;
   roomsCompleted?: number;
   roomsTotal?: number;
@@ -34,5 +34,5 @@ export interface Module {
 export interface Course {
   id: string;
   title: string;
-  modules: Module[];
+  modules?: Module[];
 }

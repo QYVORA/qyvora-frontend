@@ -81,9 +81,9 @@ const QoseCoursePage = () => {
     [course],
   );
 
-  const totalRooms = (course?.modules || []).reduce((sum, module) => sum + module.rooms.length, 0);
+  const totalRooms = (course?.modules || []).reduce((sum, module) => sum + (module.rooms ?? []).length, 0);
   const completedRooms = (course?.modules || []).reduce(
-    (sum, module) => sum + module.rooms.filter((room) => room.completed).length,
+    (sum, module) => sum + (module.rooms ?? []).filter((room) => room.completed).length,
     0,
   );
   const progress = totalRooms ? Math.round((completedRooms / totalRooms) * 100) : 0;

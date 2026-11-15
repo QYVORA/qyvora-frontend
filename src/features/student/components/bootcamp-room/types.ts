@@ -13,13 +13,13 @@ export interface ApiModule {
   description: string;
   locked: boolean;
   ctfCompleted?: boolean;
-  rooms: ApiRoom[];
+  rooms?: ApiRoom[];
 }
 
 export interface ApiCourse {
   id: string;
   title: string;
-  modules: ApiModule[];
+  modules?: ApiModule[];
 }
 
 export interface QuizQuestion {
