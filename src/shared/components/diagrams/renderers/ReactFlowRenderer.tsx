@@ -22,7 +22,7 @@ import {
   addEdge,
 } from '@xyflow/react';
 import type { DiagramDefinition, DiagramNode } from '../types';
-import { nodeTypeRegistry } from '../nodes/nodeRegistry';
+import { nodeTypeRegistry, resolveNodeType } from '../nodes/nodeRegistry';
 import { edgeTypeRegistry } from '../edges/edgeRegistry';
 import { diagramEdgesToReactFlowEdges } from '../utils/edgeUtils';
 import { responsiveLayout } from '../utils/responsiveLayout';
@@ -46,7 +46,7 @@ function diagramNodesToReactFlowNodes(
 ): Node<BaseNodeData>[] {
   return nodes.map((node, index) => ({
     id: node.id,
-    type: node.type,
+    type: resolveNodeType(node.type),
     position: node.position || { x: index * 200, y: 100 },
     data: {
       ...node,

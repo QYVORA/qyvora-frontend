@@ -286,8 +286,8 @@ export const EdgeStateColors: Record<EdgeState, string> = {
 export const DiagramSizing = {
   // Node dimensions
   node: {
-    width: 120,
-    height: 80,
+    width: 132,
+    height: 88,
     minWidth: 80,
     minHeight: 60,
     padding: 12,

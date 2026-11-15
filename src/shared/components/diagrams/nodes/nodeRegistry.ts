@@ -199,4 +199,13 @@ export function isNodeTypeRegistered(type: string): type is NodeType {
   return type in nodeTypeRegistry;
 }
 
+/**
+ * Resolve an authored node type to a registered React Flow node type.
+ * Unknown types fall back to the generic shape node instead of React Flow's
+ * default (which renders an unstyled box).
+ */
+export function resolveNodeType(type: string): string {
+  return isNodeTypeRegistered(type) ? type : 'default';
+}
+
 export default nodeTypeRegistry;

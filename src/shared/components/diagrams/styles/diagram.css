@@ -142,7 +142,7 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 .diagram-node {
-  @apply bg-bg-card rounded-lg border-2 transition-all;
+  @apply bg-bg-card rounded-lg border-2;
   border-color: var(--node-color, var(--color-border));
   padding: 0.75rem;
   min-width: 80px;
@@ -195,10 +195,28 @@
   @apply text-xs font-mono text-text-muted text-center mt-1;
 }
 
-/* Node icons */
-.diagram-node-icon {
-  @apply flex items-center justify-center mb-2;
-  color: var(--node-color, var(--color-accent));
+/* Node silhouettes */
+.diagram-node-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.diagram-node-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.diagram-node-glyph svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────

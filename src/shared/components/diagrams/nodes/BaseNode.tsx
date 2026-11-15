@@ -11,6 +11,8 @@ import { Handle, Position, type NodeProps } from '@xyflow/react';
 import type { Node } from '@xyflow/react';
 import type { DiagramNode, NodeState } from '../types';
 import { getNodeColor, getNodeBackgroundColor, DiagramSizing } from '../theme/tokens';
+import { getNodeShape } from './shapes';
+import { NodeShape } from './NodeShape';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-empty-object-type
 export type BaseNodeData = Omit<DiagramNode, 'position'>;
@@ -37,6 +39,7 @@ export const BaseNode = memo<BaseNodeProps>(({
   
   const nodeColor = style?.color || getNodeColor(type, state);
   const bgColor = style?.backgroundColor || getNodeBackgroundColor(type);
+  const shape = getNodeShape(type);
   
   // Build class names based on state
   const stateClasses: string[] = ['diagram-node'];
@@ -49,6 +52,7 @@ export const BaseNode = memo<BaseNodeProps>(({
   return (
     <div
       className={stateClasses.join(' ')}
+      data-node-shape={shape}
       style={{
         '--node-color': nodeColor,
         backgroundColor: bgColor,
@@ -90,11 +94,14 @@ export const BaseNode = memo<BaseNodeProps>(({
       
       {/* Node content */}
       <div className="flex flex-col items-center justify-center h-full gap-1">
-        {icon && (
-          <div className="diagram-node-icon" style={{ color: nodeColor }}>
-            {icon}
-          </div>
-        )}
+        <div className="diagram-node-visual">
+          <NodeShape kind={shape} color={nodeColor} size={32} />
+          {icon && (
+            <span className="diagram-node-glyph" style={{ color: nodeColor }}>
+              {icon}
+            </span>
+          )}
+        </div>
         
         <div className="diagram-node-label">
           {label}
