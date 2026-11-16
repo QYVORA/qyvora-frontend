@@ -56,7 +56,7 @@ export const CompactStatCard: React.FC<CompactStatCardProps> = ({
   );
 
   const iconClasses = cn(
-    'h-3.5 w-3.5 shrink-0',
+    'flex h-3.5 w-3.5 shrink-0 items-center justify-center overflow-hidden [&_svg]:h-3.5 [&_svg]:w-3.5',
     accent ? 'text-accent' : 'text-text-muted',
   );
 

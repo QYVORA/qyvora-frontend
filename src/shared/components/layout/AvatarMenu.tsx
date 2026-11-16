@@ -91,7 +91,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
       <Menu
         open={open}
         onClose={() => setOpen(false)}
-        className="absolute right-0 top-full mt-2 w-[300px]"
+        className="absolute right-0 top-full mt-2 w-[280px] max-w-[calc(100vw-1.5rem)]"
         labelledBy="avatar-menu-label"
       >
         <div id="avatar-menu-label" className="px-3 pb-3 pt-2">
@@ -104,7 +104,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
             {stats?.rank && <Badge variant="accent" pill>{stats.rank}</Badge>}
           </div>
           {stats && (
-            <dl className="mt-3 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 border-t border-border-subtle pt-3">
+            <dl className="mt-3 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2 border-t border-border-subtle pt-3">
               <div className="text-center min-w-0">
                 <dd className="truncate text-base font-medium tabular-nums text-text-primary">{stats.streakDays}</dd>
                 <dt className="truncate text-xs text-text-muted">Day streak</dt>
@@ -112,10 +112,6 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
               <div className="text-center min-w-0">
                 <dd className="truncate text-base font-medium tabular-nums text-text-primary">{formatCompact(stats.cp)}</dd>
                 <dt className="truncate text-xs text-text-muted">CP</dt>
-              </div>
-              <div className="text-center min-w-0">
-                <dd className="truncate text-base font-medium text-text-primary" title={stats.rank}>{stats.rank}</dd>
-                <dt className="truncate text-xs text-text-muted">Rank</dt>
               </div>
             </dl>
           )}
