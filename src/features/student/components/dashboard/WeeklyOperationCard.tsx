@@ -4,12 +4,16 @@ import Skeleton from '@/shared/components/ui/Skeleton';
 import type { EngagementResponse } from '@/features/student/data/missions';
 
 interface WeeklyOperationCardProps {
-  engagement: EngagementResponse;
+  engagement: EngagementResponse | null;
   loading?: boolean;
 }
 
 const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) => {
-  const { weeklyOperation: operation, weeklyStatus: status, weeklyDaysRemaining: daysRemaining, weeklyProgress: progress, weeklyCpAwarded: cpAwarded } = engagement ?? ({} as EngagementResponse);
+  const operation = engagement?.weeklyOperation;
+  const status = engagement?.weeklyStatus;
+  const daysRemaining = engagement?.weeklyDaysRemaining;
+  const progress = engagement?.weeklyProgress;
+  const cpAwarded = engagement?.weeklyCpAwarded;
   const steps = operation?.steps ?? [];
 
   if (loading) {

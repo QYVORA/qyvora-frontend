@@ -23,6 +23,7 @@ import { Logo } from '@/shared/components/brand';
 import { Avatar } from '@/shared/components/ui';
 import { CompactStatCard } from '@/shared/components/ui/CompactStatCard';
 import { formatCompact } from '@/shared/utils/formatCompact';
+import { extractCpBalance } from '@/shared/utils/cpBalance';
 import { cn } from '@/shared/utils/cn';
 
 interface NavChild {
@@ -222,7 +223,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
   const streakDays = overview?.xpSummary?.streakDays;
   const streakValue =
     typeof streakDays === 'number' && Number.isFinite(streakDays) ? streakDays : null;
-  const overviewCp = overview?.xpSummary?.cp;
+  const overviewCp = extractCpBalance(overview?.xpSummary);
   const cpValue = typeof user?.cp === 'number' ? user.cp : overviewCp;
   const rankDisplay = rankName || '-';
 

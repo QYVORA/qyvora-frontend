@@ -3,12 +3,14 @@ import Skeleton from '@/shared/components/ui/Skeleton';
 import type { EngagementResponse } from '@/features/student/data/missions';
 
 interface DailyMissionCardProps {
-  engagement: EngagementResponse;
+  engagement: EngagementResponse | null;
   loading?: boolean;
 }
 
 const DailyMissionCard = ({ engagement, loading }: DailyMissionCardProps) => {
-  const { mission, status, cpAwarded } = engagement ?? ({} as EngagementResponse);
+  const mission = engagement?.mission;
+  const status = engagement?.status;
+  const cpAwarded = engagement?.cpAwarded;
 
   const difficultyVariant = {
     beginner: 'accent' as const,
