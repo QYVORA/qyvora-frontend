@@ -170,6 +170,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
         document.body.style.overflow = '';
       };
     }
+    return undefined;
   }, [isMobileOpen]);
 
   useEffect(() => {

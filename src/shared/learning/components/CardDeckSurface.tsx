@@ -106,6 +106,7 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
       return () => window.clearTimeout(t);
     }
     setPrevSeenRank(deck.rank.index);
+    return undefined;
   }, [deck.rank.index]);
 
   // XP toast for the most recent award.
