@@ -27,9 +27,9 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
   const [range, setRange] = useState<Range>('30d');
   const [txPage, setTxPage] = useState(1);
   const [txTotal, setTxTotal] = useState(0);
-  const [txFilter, setTxFilter] = useState<'all' | 'credit' | 'purchase' | 'deduct'>('all');
+  const [txFilter, setTxFilter] = useState<'all' | 'credit' | 'purchase' | 'debit'>('all');
   const [txSearch, setTxSearch] = useState('');
-  const [cpAction, setCpAction] = useState<'grant' | 'deduct' | 'set'>('grant');
+  const [cpAction, setCpAction] = useState<'grant' | 'debit' | 'set'>('grant');
   const [cpUserId, setCpUserId] = useState(users[0]?.id || '');
   const [cpValue, setCpValue] = useState(0);
   const [cpReason, setCpReason] = useState('');
@@ -80,8 +80,8 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
     }
     const colors: Record<string, string> = {
       credit: 'var(--color-accent)', signup: 'var(--color-accent)', grant: 'var(--color-accent)',
-      purchase: 'var(--color-semantic-danger)', deduct: 'var(--color-semantic-danger)',
-      set: 'var(--color-semantic-info)',
+      purchase: 'var(--color-semantic-danger)', debit: 'var(--color-semantic-danger)', deduct: 'var(--color-semantic-danger)',
+      adjustment: 'var(--color-semantic-info)', set: 'var(--color-semantic-info)',
     };
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
@@ -94,7 +94,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
     setSaving(true);
     try {
       if (cpAction === 'grant') await request.post('/admin/cp/grant', { userIds: [cpUserId], points: cpValue, reason: cpReason });
-      else if (cpAction === 'deduct') await request.post('/admin/cp/deduct', { userIds: [cpUserId], points: cpValue, reason: cpReason });
+      else if (cpAction === 'debit') await request.post('/admin/cp/deduct', { userIds: [cpUserId], points: cpValue, reason: cpReason });
       else await request.post('/admin/cp/set', { userIds: [cpUserId], value: cpValue, reason: cpReason });
       addToast("Points operation completed", 'success');
       setCpValue(0); setCpReason('');

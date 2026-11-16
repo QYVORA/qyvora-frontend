@@ -3,13 +3,14 @@ import { Activity, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { CpTx } from './types';
 import { fmt } from './utils';
 import CpLogo from '@/shared/components/CpLogo';
+import { INPUT_CLS } from '../../types/admin.types';
 
 interface TransactionLedgerProps {
   txs: CpTx[];
   txTotal: number;
   txPage: number;
-  txFilter: 'all' | 'credit' | 'purchase' | 'deduct';
-  setTxFilter: (f: 'all' | 'credit' | 'purchase' | 'deduct') => void;
+  txFilter: 'all' | 'credit' | 'purchase' | 'debit';
+  setTxFilter: (f: 'all' | 'credit' | 'purchase' | 'debit') => void;
   txSearch: string;
   setTxSearch: (s: string) => void;
   loadTxs: (page: number) => Promise<void>;
@@ -47,13 +48,13 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
           />
           <select
             value={txFilter}
-            onChange={e => setTxFilter(e.target.value as 'all' | 'credit' | 'purchase' | 'deduct')}
-            className="bg-surface-raised border border-border-subtle rounded-xl px-2 py-1.5 text-xs text-text-primary focus:outline-none focus:border-accent"
+            onChange={e => setTxFilter(e.target.value as 'all' | 'credit' | 'purchase' | 'debit')}
+            className={`${INPUT_CLS} w-auto`}
           >
             <option value="all">{"All types"}</option>
             <option value="credit">{"Credit"}</option>
             <option value="purchase">{"Purchase"}</option>
-            <option value="deduct">{"Deduct"}</option>
+            <option value="debit">{"Debit"}</option>
           </select>
         </div>
       </div>

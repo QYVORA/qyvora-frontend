@@ -55,6 +55,13 @@ let csrfToken: string = localStorage.getItem(CSRF_TOKEN_KEY) || '';
 // Set to null once the refresh resolves or rejects.
 let refreshPromise: Promise<string | null> | null = null;
 
+// Cross-tab refresh coordination: multiple tabs sharing the same cookie jar can
+// race a rotation and trigger `refresh_reuse` (family revocation). Use a web lock
+// when available so only one tab performs the network refresh at a time.
+const REFRESH_LOCK_NAME = 'qyvora_auth_refresh_v1';
+const hasWebLocks = () =>
+  typeof navigator !== 'undefined' && typeof navigator.locks?.request === 'function';
+
 // Seeded from localStorage on module load. True if the user has previously
 // authenticated in this browser. Used to skip unnecessary refresh attempts
 // for unauthenticated visitors. Not a security control.
@@ -232,37 +239,59 @@ authApi.interceptors.request.use((config) => {
 
 // ─── Token refresh logic ──────────────────────────────────────────────────────
 
+const performRefreshNetwork = async (): Promise<string | null> => {
+  try {
+    const res = await authApi.post('/auth/refresh', {});
+    // Extract and persist any tokens the refresh endpoint returns
+    maybeUpdateAuthArtifacts(res.data, res.headers as Record<string, unknown>);
+    const token = getAccessToken();
+    if (token) return token;
+  } catch {
+    // fall through to session recovery
+  }
+
+  // Recovery: another tab may have rotated cookies successfully while this call
+  // raced/failed. Re-read the session via /auth/me (GET, CSRF-exempt) to adopt
+  // the latest access/CSRF tokens without triggering a refresh loop.
+  try {
+    const meRes = await authApi.get('/auth/me');
+    maybeUpdateAuthArtifacts(meRes.data, meRes.headers as Record<string, unknown>);
+    const token = getAccessToken();
+    if (token) return token;
+  } catch {
+    // no recoverable session
+  }
+
+  clearAuthStorage();
+  return null;
+};
+
 /**
  * Calls /auth/refresh to obtain a new access token using the httpOnly
  * refresh-token cookie. The browser sends the cookie automatically because
  * authApi has withCredentials: true.
  *
- * De-duplication: if a refresh is already in-flight (another request also
- * received a 401 at the same moment), all callers await the same promise
- * rather than firing duplicate refresh requests. `refreshPromise` is reset
- * to null in the finally block so the next refresh cycle starts fresh.
+ * De-duplication: in-tab callers share `refreshPromise`; cross-tab callers
+ * serialize via Web Locks when available to avoid rotation races/reuse.
  *
  * Returns the new access token string on success, or null on failure.
- * On failure, clearAuthStorage() is called to fully reset client auth state.
  */
 const tryRefreshToken = async (): Promise<string | null> => {
   if (!refreshPromise) {
-    refreshPromise = authApi
-      .post('/auth/refresh', {})
-      .then((res) => {
-        // Extract and persist any tokens the refresh endpoint returns
-        maybeUpdateAuthArtifacts(res.data, res.headers as Record<string, unknown>);
-        return getAccessToken() || null;
-      })
-      .catch((err) => {
-        clearAuthStorage();
-        return null;
-      })
-      .finally(() => {
-        // Always clear the shared promise so future 401s trigger a new refresh
-        // cycle rather than awaiting a long-settled promise.
-        refreshPromise = null;
-      });
+    refreshPromise = (async () => {
+      if (hasWebLocks()) {
+        // navigator.locks.request queues callers; only the holder runs the body.
+        return navigator.locks.request(REFRESH_LOCK_NAME, async () => {
+          // If another tab already refreshed while we waited, adopt its token.
+          const existing = getAccessToken();
+          if (existing) return existing;
+          return performRefreshNetwork();
+        });
+      }
+      return performRefreshNetwork();
+    })().finally(() => {
+      refreshPromise = null;
+    });
   }
   return refreshPromise;
 };

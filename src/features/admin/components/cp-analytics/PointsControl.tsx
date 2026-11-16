@@ -5,8 +5,8 @@ interface PointsControlProps {
   users: Array<{ id: string; hackerHandle?: string; name?: string; email?: string }>;
   cpUserId: string;
   setCpUserId: (id: string) => void;
-  cpAction: 'grant' | 'deduct' | 'set';
-  setCpAction: (action: 'grant' | 'deduct' | 'set') => void;
+  cpAction: 'grant' | 'debit' | 'set';
+  setCpAction: (action: 'grant' | 'debit' | 'set') => void;
   cpValue: number;
   setCpValue: (val: number) => void;
   cpReason: string;
@@ -53,15 +53,15 @@ const PointsControl: React.FC<PointsControlProps> = ({
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          {(['grant','deduct','set'] as const).map(a => (
+          {(['grant','debit','set'] as const).map(a => (
             <button key={a} onClick={() => setCpAction(a)}
               className={`py-2 transition-colors ${
                 cpAction === a
-                  ? a === 'deduct' ? 'border border-danger/40 text-danger bg-danger/10 rounded-xl text-xs font-bold uppercase tracking-wide'
+                  ? a === 'debit' ? 'border border-danger/40 text-danger bg-danger/10 rounded-xl text-xs font-bold uppercase tracking-wide'
                     : 'btn-primary'
                   : 'btn-secondary'
               }`}>
-              {({ grant: 'Grant', deduct: 'Deduct', set: 'Set' } as Record<string, string>)[a]}
+              {({ grant: 'Grant', debit: 'Debit', set: 'Set' } as Record<string, string>)[a]}
             </button>
           ))}
         </div>
