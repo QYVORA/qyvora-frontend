@@ -77,6 +77,12 @@ const OverviewTab = ({ data, status, onRetry }: OverviewTabProps) => {
       value: health.authFailures24h,
       accent: true,
     },
+    {
+      icon: <XCircle className={`w-5 h-5 ${health.serverErrors24h > 0 ? 'text-danger' : 'text-text-muted'}`} />,
+      label: "Server errors (24h)",
+      value: health.serverErrors24h,
+      accent: false,
+    },
   ] : [];
 
   const signupColumns: Column<OverviewData['recentSignups'][number]>[] = [
