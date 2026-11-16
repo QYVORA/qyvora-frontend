@@ -6,7 +6,7 @@ import {
 
 const record = z.record(z.string(), z.unknown());
 const unknownArray = z.array(z.unknown());
-const stringList = z.array(z.unknown()).default([]);
+const stringList = z.array(z.string()).default([]);
 
 const ackSchema = z.object({
   success: z.boolean().optional(),
@@ -29,33 +29,83 @@ const listEnvelopeSchema = z.union([
   }).passthrough(),
 ]);
 
+const xpSummarySchema = z.object({
+  totalXp: z.number().optional(),
+  rank: z.string().optional(),
+  progression: z.object({
+    points: z.number().optional(),
+    tierId: z.string().optional(),
+    rank: z.string().optional(),
+    next: z.object({
+      id: z.string().optional(),
+      name: z.string().optional(),
+      points: z.number().optional(),
+    }).passthrough().nullish(),
+    prev: z.object({
+      id: z.string().optional(),
+      name: z.string().optional(),
+      points: z.number().optional(),
+    }).passthrough().nullish(),
+    pointsToNext: z.number().optional(),
+    progress: z.number().optional(),
+    capped: z.boolean().optional(),
+  }).passthrough().nullish(),
+  streakDays: z.number().optional(),
+  visits: z.number().optional(),
+  visitDates: z.array(z.string()).default([]),
+  visitDurations: z.record(z.string(), z.number()).default({}),
+  breakdown: record.optional(),
+}).passthrough().nullish();
+
 const profileSchema = z.object({
   completedPhaseIds: stringList,
   completedCourseIds: stringList,
   completedLabIds: stringList,
   learn: z.object({
-    completedRooms: unknownArray.default([]),
+    completedRooms: z.array(record).default([]),
   }).passthrough().nullish(),
-  xpSummary: z.object({
-    progression: z.unknown().optional(),
-    level: z.number().optional(),
-    xp: z.number().optional(),
-    xpToNext: z.number().optional(),
-    rank: z.string().optional(),
-  }).passthrough().nullish(),
+  xpSummary: xpSummarySchema,
+}).passthrough();
+
+const missionStepSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  cpReward: z.number(),
+  completed: z.boolean(),
 }).passthrough();
 
 const missionSchema = z.object({
-  steps: unknownArray.default([]),
+  id: z.string(),
+  title: z.string(),
+  brief: z.string(),
+  estimatedTime: z.string(),
+  difficulty: z.string(),
+  cpReward: z.number(),
+  actionType: z.string(),
 }).passthrough().nullish();
 
 const weeklyOperationSchema = z.object({
-  steps: unknownArray.default([]),
+  id: z.string(),
+  title: z.string(),
+  brief: z.string(),
+  steps: z.array(missionStepSchema).default([]),
+  badge: z.string(),
+  cpReward: z.number(),
 }).passthrough().nullish();
+
+const engagementStatusSchema = z.enum(['not_started', 'in_progress', 'completed']);
 
 const engagementSchema = z.object({
   mission: missionSchema,
+  status: engagementStatusSchema.optional(),
+  completedAt: z.string().nullish(),
+  cpAwarded: z.number().optional(),
   weeklyOperation: weeklyOperationSchema,
+  weeklyStatus: engagementStatusSchema.optional(),
+  weeklyCompletedAt: z.string().nullish(),
+  weeklyCpAwarded: z.number().optional(),
+  weeklyDaysRemaining: z.number().optional(),
+  weeklyProgress: z.number().optional(),
   weeklyBonus: record.nullish(),
   streak: z.object({
     days: z.number().default(0),
@@ -67,12 +117,26 @@ const communitySchema = z.object({
   suggestions: unknownArray.default([]),
 }).passthrough();
 
+const overviewModuleSchema = z.object({
+  id: z.union([z.string(), z.number()]).optional(),
+  bootcampId: z.union([z.string(), z.number()]).optional(),
+  moduleId: z.union([z.string(), z.number()]).optional(),
+  title: z.string().optional(),
+  progress: z.number().optional(),
+  roomsCompleted: z.number().optional(),
+  roomsTotal: z.number().optional(),
+}).passthrough();
+
 const overviewSchema = z.object({
-  bootcamps: unknownArray.default([]),
-  labs: unknownArray.default([]),
-  courses: unknownArray.default([]),
-  modules: unknownArray.default([]),
+  bootcampId: z.string().optional(),
+  bootcampStatus: z.string().optional(),
+  learningPath: z.unknown().optional(),
+  modules: z.array(overviewModuleSchema).default([]),
+  snapshot: record.optional(),
   stats: record.optional(),
+  xpSummary: xpSummarySchema,
+  progressMeta: record.optional(),
+  onboarding: record.optional(),
 }).passthrough();
 
 const leaderboardSchema = z.union([
@@ -100,7 +164,17 @@ const qoseRegistrationsSchema = listEnvelopeSchema;
 const projectsSchema = listEnvelopeSchema;
 
 const landingStatsSchema = z.object({
-  stats: record.optional(),
+  stats: z.object({
+    studentsCount: z.number().optional(),
+    learnersTrained: z.number().optional(),
+    bootcampsCount: z.number().optional(),
+    zeroDayProductsCount: z.number().optional(),
+    vulnerabilitiesIdentified: z.number().optional(),
+    hackingTools: z.number().optional(),
+    openSourceProjects: z.number().optional(),
+    productsCount: z.number().optional(),
+    cpPoolSize: z.number().optional(),
+  }).passthrough().optional(),
   bootcamps: unknownArray.default([]),
   courses: unknownArray.default([]),
   labs: unknownArray.default([]),
@@ -208,6 +282,8 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/admin\/bootcamp\/control-panel$/, schema: record },
   { method: 'GET', pattern: /^\/admin\/projects$/, schema: projectsSchema },
 ];
+
+export type StudentOverview = z.infer<typeof overviewSchema>;
 
 export function getResponseSchema(method: string, url: string): z.ZodType<unknown> {
   const path = url.split('?')[0];

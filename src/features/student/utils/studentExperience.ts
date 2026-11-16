@@ -1,4 +1,5 @@
 import { BOOTCAMP_CONFIG } from '../constants/bootcampStructure';
+import type { StudentOverview } from '@/core/services/responseSchemas';
 
 const DATA_SAVER_KEY = 'hs_data_saver_v1';
 const LAST_SYNC_KEY = 'hs_last_sync_v1';
@@ -29,7 +30,7 @@ export function setDataSaverEnabled(enabled: boolean): void {
   }
 }
 
-export function getBootcampProgressMap(overview: any): Map<string, OverviewModule> {
+export function getBootcampProgressMap(overview: StudentOverview | null | undefined): Map<string, OverviewModule> {
   const map = new Map<string, OverviewModule>();
   const mods = Array.isArray(overview?.modules) ? overview.modules : [];
   mods.forEach((m: OverviewModule) => {
@@ -66,7 +67,7 @@ export function getBootcampProgressMap(overview: any): Map<string, OverviewModul
   return map;
 }
 
-export function getEnrolledIds(overview: any): Set<string> {
+export function getEnrolledIds(overview: StudentOverview | null | undefined): Set<string> {
   return new Set([...getBootcampProgressMap(overview).keys()]);
 }
 

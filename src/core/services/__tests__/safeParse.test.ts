@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { safeParse } from '../safeParse';
+import { onApiValidationFailure, safeParse } from '../safeParse';
 
 const schema = z.object({ items: z.array(z.string()) });
 
@@ -27,5 +27,20 @@ describe('safeParse', () => {
     const parsed = safeParse(schema, { items: 'nope' }, '/items', { items: [] });
 
     expect(parsed).toEqual({ items: [] });
+  });
+
+  it('notifies validation listeners and supports unsubscribe', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const listener = vi.fn();
+    const unsubscribe = onApiValidationFailure(listener);
+
+    safeParse(schema, { items: 'nope' }, '/items', { items: [] });
+    expect(listener).toHaveBeenCalledWith(
+      expect.objectContaining({ endpoint: '/items' }),
+    );
+
+    unsubscribe();
+    safeParse(schema, { items: 'nope' }, '/items', { items: [] });
+    expect(listener).toHaveBeenCalledOnce();
   });
 });

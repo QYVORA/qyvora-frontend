@@ -3,6 +3,7 @@ import { Award, BookOpen, Home, Search, ShieldCheck, Swords, Terminal as Termina
 import request from '@/core/services/request';
 import { useAuth } from '@/core/contexts/AuthContext';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import { extractCpBalance } from '@/shared/utils/cpBalance';
 import SiteTopbar from '@/shared/components/layout/SiteTopbar';
 import type { NavItem } from '@/shared/components/layout/SiteTopbar';
 import AvatarMenu from '@/shared/components/layout/AvatarMenu';
@@ -81,7 +82,7 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
 
   const stats = {
     streakDays: overview?.xpSummary?.streakDays ?? 0,
-    cp: user?.cp ?? overview?.xpSummary?.cp ?? 0,
+    cp: extractCpBalance(overview?.xpSummary) ?? user?.cp ?? 0,
     rank: overview?.xpSummary?.progression?.rank ?? user?.rank ?? 'Candidate',
   };
 

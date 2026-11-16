@@ -8,6 +8,7 @@ import {
 } from '@/features/student/utils/studentExperience';
 import { getContentLabProgress } from '@/features/student/utils/savedLabs';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import type { StudentOverview } from '@/core/services/responseSchemas';
 import useEngagement from '@/features/student/hooks/useEngagement';
 import { Button, Card, FadeIn } from '@/shared/components/ui';
 import PageBody from '@/shared/components/layout/PageBody';
@@ -41,7 +42,7 @@ interface BootcampCatalogEntry {
   title?: string;
 }
 
-function pickCpBalance(userCp: number | undefined, overview: any): number | undefined {
+function pickCpBalance(userCp: number | undefined, overview: StudentOverview | null | undefined): number | undefined {
   const fromOverview = extractCpBalance(overview?.xpSummary) ?? extractCpBalance(overview);
   if (typeof fromOverview === 'number' && Number.isFinite(fromOverview)) return fromOverview;
   if (typeof userCp === 'number' && Number.isFinite(userCp)) return userCp;
@@ -134,11 +135,11 @@ const Dashboard = () => {
 
   const overviewModules = Array.isArray(overview?.modules) ? overview.modules : [];
   const totalRoomsDone = overviewModules.reduce(
-    (sum: number, module: any) => sum + Number(module.roomsCompleted || 0),
+    (sum, module) => sum + Number(module.roomsCompleted || 0),
     0,
   );
   const totalRooms = overviewModules.reduce(
-    (sum: number, module: any) => sum + Number(module.roomsTotal || 0),
+    (sum, module) => sum + Number(module.roomsTotal || 0),
     0,
   );
   const streakDaysValue = overview?.xpSummary?.streakDays;
