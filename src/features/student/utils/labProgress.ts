@@ -5,26 +5,22 @@
  * Key: qyvora_lab_progress → Record<string, LabProgressEntry>
  */
 
-export interface LabProgressEntry {
-  completed: boolean;
-  completedAt: number;
-  hintsUsed: number;
-  steps?: string[];
-}
+import {
+  labProgressSchema,
+  type LabProgressEntry,
+} from '@/shared/utils/storageSchemas';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+
+export type { LabProgressEntry };
 
 const STORAGE_KEY = 'qyvora_lab_progress';
 
 function readAll(): Record<string, LabProgressEntry> {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
+  return readStoredJson(STORAGE_KEY, labProgressSchema, {});
 }
 
 function writeAll(data: Record<string, LabProgressEntry>): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  writeStoredJson(STORAGE_KEY, data);
 }
 
 export function markLabCompleted(scenarioId: string, hintsUsed = 0): void {

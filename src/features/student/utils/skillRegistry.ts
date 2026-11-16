@@ -13,6 +13,8 @@
 
 import { COURSES } from '@/features/student/data/courses';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampStructure';
+import { courseProgressSchema, labProgressSchema } from '@/shared/utils/storageSchemas';
+import { readStoredJson } from '@/shared/utils/safeStorage';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -154,37 +156,24 @@ export function getCompletedItemIds(): Set<string> {
 
   // 2. Course lessons — from localStorage
   for (const course of COURSES) {
-    try {
-      const raw = localStorage.getItem(`qyvora_course_progress_${course.id}`);
-      if (!raw) continue;
-      const parsed = JSON.parse(raw);
-      const completedLessons: string[] = parsed.completedLessons || [];
-      const totalLessons = course.lessons?.length || 0;
-      if (totalLessons > 0 && completedLessons.length >= totalLessons) {
-        completed.add(`course:${course.id}`);
-      }
-    } catch {
-      // ignore
+    const parsed = readStoredJson(`qyvora_course_progress_${course.id}`, courseProgressSchema.nullable(), null);
+    const completedLessons = parsed?.completedLessons ?? [];
+    const totalLessons = course.lessons?.length || 0;
+    if (totalLessons > 0 && completedLessons.length >= totalLessons) {
+      completed.add(`course:${course.id}`);
     }
   }
 
   // 3. Lab scenarios — from localStorage
-  try {
-    const raw = localStorage.getItem('qyvora_lab_progress');
-    if (raw) {
-      const labProgress: Record<string, { completed: boolean }> = JSON.parse(raw);
-      for (const [scenarioId, progress] of Object.entries(labProgress)) {
-        if (progress.completed) {
-          // Find the lab item by scenario ID
-          const item = ALL_LEARNING_ITEMS.find(
-            (i) => i.source === 'lab' && i.id.endsWith(`:${scenarioId}`),
-          );
-          if (item) completed.add(item.id);
-        }
-      }
+  const labProgress = readStoredJson('qyvora_lab_progress', labProgressSchema, {});
+  for (const [scenarioId, progress] of Object.entries(labProgress)) {
+    if (progress.completed) {
+      // Find the lab item by scenario ID
+      const item = ALL_LEARNING_ITEMS.find(
+        (i) => i.source === 'lab' && i.id.endsWith(`:${scenarioId}`),
+      );
+      if (item) completed.add(item.id);
     }
-  } catch {
-    // ignore
   }
 
   return completed;

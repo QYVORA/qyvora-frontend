@@ -50,8 +50,6 @@ export {
   registerDailyXp,
   dayKey,
   DAILY_TARGET,
-  readStorage,
-  writeStorage,
 } from '../gamification/deckGamification';
 export type {
   RankTier,

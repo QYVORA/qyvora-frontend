@@ -19,6 +19,8 @@ import type { BootcampCatalogueCourse, UnifiedLab } from '@/features/student/dat
 import { getContentLabProgress } from '@/features/student/utils/savedLabs';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
 import LabCard from './LabCard';
+import { readStoredJson } from '@/shared/utils/safeStorage';
+import { stepIndexesSchema } from '@/shared/utils/storageSchemas';
 
 const PRACTICAL_LAB_IDS = new Set(PRACTICAL_LABS.map((lab) => lab.id));
 
@@ -41,20 +43,9 @@ const getRoomProgress = (lab: UnifiedLab): number => {
   const totalSteps = lab.lessonsCount;
   if (!roomId || !totalSteps) return 0;
 
-  try {
-    const raw = localStorage.getItem(`hpb_viewedSteps_${lab.phaseId}_${roomId}`);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(parsed)) return 0;
-    const viewed = new Set(
-      parsed.filter(
-        (step): step is number =>
-          Number.isInteger(step) && step >= 0 && step < totalSteps,
-      ),
-    );
-    return Math.round((viewed.size / totalSteps) * 100);
-  } catch {
-    return 0;
-  }
+  const parsed = readStoredJson(`hpb_viewedSteps_${lab.phaseId}_${roomId}`, stepIndexesSchema, []);
+  const viewed = new Set(parsed.filter((step) => step < totalSteps));
+  return Math.round((viewed.size / totalSteps) * 100);
 };
 
 const LabsPage = () => {

@@ -22,6 +22,7 @@
  * should import from here directly.
  */
 
+import { z } from 'zod';
 import type {
   BackendStats,
   Bootcamp,
@@ -30,6 +31,7 @@ import type {
 import { resolveImg } from '../components/landing/helpers';
 import { getAccessToken } from '../../../core/services/api';
 import { AUTH_PATHS } from '../../../shared/components/ui/AuthImage';
+import { readStoredJson, writeStoredJson } from '../../../shared/utils/safeStorage';
 
 // ─── Storage keys ─────────────────────────────────────────────────────────────
 
@@ -68,6 +70,44 @@ export interface LandingSnapshot {
 interface StoredLandingSnapshot extends LandingSnapshot {
   cachedAt: number; // Unix timestamp (ms) of when this snapshot was written
 }
+
+const backendStatsSchema = z.object({
+  stats: z.object({
+    studentsCount: z.number().optional(),
+    learnersTrained: z.number().optional(),
+    bootcampsCount: z.number().optional(),
+    zeroDayProductsCount: z.number().optional(),
+    vulnerabilitiesIdentified: z.number().optional(),
+    hackingTools: z.number().optional(),
+    openSourceProjects: z.number().optional(),
+    productsCount: z.number().optional(),
+    cpPoolSize: z.number().optional(),
+  }).passthrough().optional(),
+}).passthrough();
+
+const bootcampSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  level: z.string().optional(),
+  duration: z.string().optional(),
+  priceLabel: z.string().optional(),
+  image: z.string().optional(),
+}).passthrough();
+
+const marketplaceItemSchema = z.object({
+  id: z.string().optional(),
+  title: z.string(),
+  cpPrice: z.number().optional(),
+  coverUrl: z.string().optional(),
+}).passthrough();
+
+const storedLandingSnapshotSchema = z.object({
+  stats: backendStatsSchema.nullish(),
+  bootcamps: z.array(bootcampSchema).default([]),
+  marketItems: z.array(marketplaceItemSchema).default([]),
+  cachedAt: z.number().optional(),
+}).passthrough();
 
 // ─── URL utilities ────────────────────────────────────────────────────────────
 
@@ -143,23 +183,14 @@ const collectDynamicImageUrls = (snapshot: LandingSnapshot): string[] => {
  * the landing page from rendering. The API fetch will populate the data anyway.
  */
 export const readLandingSnapshot = (): LandingSnapshot | null => {
-  try {
-    const raw = localStorage.getItem(LANDING_CACHE_KEY);
-    if (!raw) return null;
+  const parsed = readStoredJson(LANDING_CACHE_KEY, storedLandingSnapshotSchema.nullable(), null);
+  if (!parsed) return null;
 
-    const parsed = JSON.parse(raw) as Partial<StoredLandingSnapshot> | null;
-    if (!parsed || typeof parsed !== 'object') return null;
-
-    return {
-      stats: (parsed.stats as BackendStats | null) ?? null,
-      bootcamps:    Array.isArray(parsed.bootcamps)    ? (parsed.bootcamps    as Bootcamp[])         : [],
-      marketItems:  Array.isArray(parsed.marketItems)  ? (parsed.marketItems  as MarketplaceItem[])  : [],
-    };
-  } catch {
-    // Catches JSON.parse failures and any unexpected runtime errors.
-    // A corrupted cache entry is treated the same as an absent one.
-    return null;
-  }
+  return {
+    stats: parsed.stats ?? null,
+    bootcamps: parsed.bootcamps,
+    marketItems: parsed.marketItems,
+  };
 };
 
 import { isCategoryAllowed } from '../../../shared/utils/storageConsent';
@@ -173,15 +204,11 @@ import { isCategoryAllowed } from '../../../shared/utils/storageConsent';
  */
 export const writeLandingSnapshot = (snapshot: LandingSnapshot): void => {
   if (!isCategoryAllowed('analytics')) return;
-  try {
-    const payload: StoredLandingSnapshot = {
-      ...snapshot,
-      cachedAt: Date.now(),
-    };
-    localStorage.setItem(LANDING_CACHE_KEY, JSON.stringify(payload));
-  } catch {
-    // Ignore storage quota and serialization failures.
-  }
+  const payload: StoredLandingSnapshot = {
+    ...snapshot,
+    cachedAt: Date.now(),
+  };
+  writeStoredJson(LANDING_CACHE_KEY, payload);
 };
 
 // ─── Image cache (Cache Storage API) ─────────────────────────────────────────

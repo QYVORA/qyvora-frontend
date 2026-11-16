@@ -24,6 +24,8 @@ import type { ApiCourse, ApiModule, ApiRoom } from '@/features/student/component
 import { asArray } from '@/shared/utils/safeData';
 import SEO from '@/shared/components/SEO';
 import { BootcampRoomSkeleton } from '@/features/student/components/StudentSkeletons';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import { stepIndexesSchema } from '@/shared/utils/storageSchemas';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UTILITY: Format time
@@ -72,16 +74,11 @@ const BootcampRoomPage: React.FC = () => {
     return step ? Math.max(0, parseInt(step, 10) || 0) : 0;
   });
   const viewedStepsKey = `hpb_viewedSteps_${phaseId || 'hpb'}_${roomId || ''}`;
-  const [viewedSteps, setViewedSteps] = useState<Set<number>>(() => {
-    try {
-      const raw = localStorage.getItem(viewedStepsKey);
-      const parsed = raw ? JSON.parse(raw) : null;
-      if (Array.isArray(parsed)) return new Set<number>(parsed);
-    } catch { /* ignore */ }
-    return new Set([0]);
-  });
+  const [viewedSteps, setViewedSteps] = useState<Set<number>>(() =>
+    new Set(readStoredJson(viewedStepsKey, stepIndexesSchema, [0])),
+  );
   const persistViewedSteps = useCallback((next: Set<number>) => {
-    try { localStorage.setItem(viewedStepsKey, JSON.stringify([...next])); } catch { /* ignore */ }
+    writeStoredJson(viewedStepsKey, [...next]);
   }, [viewedStepsKey]);
   const [quizPassed, setQuizPassed] = useState(false);
   const [showCompleteOverlay, setShowCompleteOverlay] = useState(false);
@@ -196,14 +193,7 @@ const BootcampRoomPage: React.FC = () => {
   }, [searchParams]);
 
   useEffect(() => {
-    setViewedSteps(() => {
-      try {
-        const raw = localStorage.getItem(viewedStepsKey);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (Array.isArray(parsed)) return new Set<number>(parsed);
-      } catch { /* ignore */ }
-      return new Set([0]);
-    });
+    setViewedSteps(new Set(readStoredJson(viewedStepsKey, stepIndexesSchema, [0])));
     setQuizPassed(false);
     resetSession();
   }, [phaseId, roomId, viewedStepsKey, resetSession]);

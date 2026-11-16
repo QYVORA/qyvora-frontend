@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useCallback, useEffect, useMemo, type ReactNode } from 'react';
 import type { SimulationType, NetworkProfile, BrowserState } from './types';
+import { discoveredIpsSchema } from '@/shared/utils/storageSchemas';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 
 // ── Discovery ───────────────────────────────────────────────────────────────
 interface DiscoveryState {
@@ -76,19 +78,16 @@ export function useSimulation() {
 // ── Provider ────────────────────────────────────────────────────────────────
 export function SimulationProvider({ children }: { children: ReactNode }) {
   // Discovery state
-  const [discoveredIps, setDiscoveredIps] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('qyvora_discovered_ips');
-      return saved ? JSON.parse(saved) : [];
-    } catch { return []; }
-  });
+  const [discoveredIps, setDiscoveredIps] = useState<string[]>(() =>
+    readStoredJson('qyvora_discovered_ips', discoveredIpsSchema, []),
+  );
   const [discoveredHostnames, setDiscoveredHostnames] = useState<string[]>([]);
 
   const addDiscovery = useCallback((ip: string, hostname?: string) => {
     setDiscoveredIps(prev => {
       if (prev.includes(ip)) return prev;
       const next = [...prev, ip];
-      localStorage.setItem('qyvora_discovered_ips', JSON.stringify(next));
+      writeStoredJson('qyvora_discovered_ips', next);
       return next;
     });
     if (hostname) {

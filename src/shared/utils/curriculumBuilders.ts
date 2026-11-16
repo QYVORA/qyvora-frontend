@@ -6,6 +6,8 @@
 import type { CurriculumItem, LearningItemStatus } from '@/shared/types/learning';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
 import { getCourseById } from '@/features/student/data/courses';
+import { courseProgressSchema } from '@/shared/utils/storageSchemas';
+import { readStoredJson } from '@/shared/utils/safeStorage';
 
 /**
  * Build bootcamp curriculum tree structure.
@@ -83,17 +85,8 @@ export function buildCourseCurriculum(
 
   // Get completed lessons from localStorage
   const storageKey = `qyvora_course_progress_${courseId}`;
-  let completedLessons = new Set<string>();
-  
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      completedLessons = new Set(parsed.completedLessons || []);
-    }
-  } catch {
-    // Ignore storage errors
-  }
+  const progress = readStoredJson(storageKey, courseProgressSchema.nullable(), null);
+  const completedLessons = new Set(progress?.completedLessons ?? []);
 
   return course.lessons.map((lesson, idx) => {
     let status: LearningItemStatus = 'upcoming';

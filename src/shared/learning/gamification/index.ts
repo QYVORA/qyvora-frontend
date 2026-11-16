@@ -7,8 +7,6 @@ export {
   dayKey,
   yesterdayKey,
   DAILY_TARGET,
-  readStorage,
-  writeStorage,
 } from './deckGamification';
 export type {
   RankTier,

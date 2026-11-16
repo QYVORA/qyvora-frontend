@@ -16,6 +16,8 @@ import { useCelebrationTrigger } from '@/shared/hooks/useCelebrationTrigger';
 import Button from '@/shared/components/ui/Button';
 import type { Lesson } from '@/features/student/data/courses';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import { courseProgressSchema } from '@/shared/utils/storageSchemas';
 
 const STORAGE_KEY = 'qyvora_course_progress';
 
@@ -71,14 +73,13 @@ const CourseLessonPage: React.FC = () => {
 
   useEffect(() => {
     if (!courseId) return;
-    const saved = localStorage.getItem(`${STORAGE_KEY}_${courseId}`);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setCompletedLessons(new Set(parsed.completedLessons));
-        setResumeIdx(Number(parsed.lastLesson) || 0);
-      } catch {}
-    }
+    const saved = readStoredJson(
+      `${STORAGE_KEY}_${courseId}`,
+      courseProgressSchema,
+      { completedLessons: [], lastLesson: 0 },
+    );
+    setCompletedLessons(new Set(saved.completedLessons));
+    setResumeIdx(saved.lastLesson);
   }, [courseId]);
 
   const lessonParam = Number(searchParams.get('lesson'));
@@ -117,10 +118,10 @@ const CourseLessonPage: React.FC = () => {
 
   const saveProgress = useCallback((lessons: Set<string>, idx: number) => {
     if (!courseId) return;
-    localStorage.setItem(`${STORAGE_KEY}_${courseId}`, JSON.stringify({
+    writeStoredJson(`${STORAGE_KEY}_${courseId}`, {
       completedLessons: [...lessons],
       lastLesson: idx,
-    }));
+    });
   }, [courseId]);
 
   const markLessonComplete = useCallback((lesson: Lesson, idx: number) => {

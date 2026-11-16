@@ -9,12 +9,22 @@
  * - analytics: Performance data (Landing cache)
  */
 
+import { z } from 'zod';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+
 export interface CookiePreferences {
   strictly_necessary: boolean;
   functional: boolean;
   analytics: boolean;
   consentedAt?: string;
 }
+
+const cookiePreferencesSchema = z.object({
+  strictly_necessary: z.boolean().default(true),
+  functional: z.boolean().default(true),
+  analytics: z.boolean().default(true),
+  consentedAt: z.string().optional(),
+}).passthrough();
 
 const STORAGE_KEY = 'qyvora_cookie_preferences';
 
@@ -29,13 +39,7 @@ export const DEFAULT_PREFERENCES: CookiePreferences = {
  * Returns null if the user hasn't made a choice yet.
  */
 export const getCookiePreferences = (): CookiePreferences | null => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as CookiePreferences;
-  } catch {
-    return null;
-  }
+  return readStoredJson(STORAGE_KEY, cookiePreferencesSchema.nullable(), null);
 };
 
 /**
@@ -47,8 +51,8 @@ export const setCookiePreferences = (prefs: Omit<CookiePreferences, 'consentedAt
     strictly_necessary: true, // Force safety
     consentedAt: new Date().toISOString(),
   };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-  
+  writeStoredJson(STORAGE_KEY, payload);
+
   // Dispatch a custom event so other parts of the app can react instantly
   window.dispatchEvent(new Event('qyvora_cookie_consent_updated'));
 };

@@ -15,6 +15,8 @@ import EmptyState from '@/shared/components/ui/EmptyState';
 import { extractCpBalance } from '@/shared/utils/cpBalance';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { MarketplaceSkeleton } from '../components/StudentSkeletons';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import { marketplaceProductsSchema } from '@/shared/utils/storageSchemas';
 
 const CACHE_KEY = 'qyvora_marketplace_cache_v2';
 const PAGE_SIZE = 10;
@@ -35,13 +37,8 @@ const Marketplace: React.FC = () => {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(CACHE_KEY);
-      if (raw) {
-        const cached = JSON.parse(raw);
-        if (Array.isArray(cached)) setProducts(cached);
-      }
-    } catch { /* ignore */ }
+    const cached = readStoredJson(CACHE_KEY, marketplaceProductsSchema, []);
+    if (cached.length > 0) setProducts(cached);
 
     let mounted = true;
     Promise.all([
@@ -52,7 +49,7 @@ const Marketplace: React.FC = () => {
       if (!mounted) return;
       const items = Array.isArray(prodRes.data?.items) ? prodRes.data.items : [];
       setProducts(items);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(items)); } catch { /* ignore */ }
+      writeStoredJson(CACHE_KEY, items);
       const txItems = Array.isArray(txRes?.data?.items) ? txRes.data.items : [];
       setTransactions(txItems);
       const dbBalance = extractCpBalance(balRes?.data) ?? user?.cp ?? 0;

@@ -8,58 +8,89 @@ import { injectCourseContent } from './context/courseContent';
 import { injectLabContent } from './context/labContent';
 import { getDeviceByIp, getHostnameForIp } from '@/features/student/data/fakeNetwork';
 import type { TerminalState, TerminalLine, TerminalContext, VFSNode, ProcessInputResult } from './types';
+import { z } from 'zod';
+import { readStoredJson, removeStoredItem, writeStoredJson } from '@/shared/utils/safeStorage';
 
 const LS_KEY_LINES = 'qyvora_terminal_lines';
 const LS_KEY_STATE = 'qyvora_terminal_state';
 
+const terminalLineSchema = z.object({
+  type: z.enum(['input', 'output', 'error', 'system', 'prompt']),
+  text: z.string(),
+});
+
+function isVfsNode(value: unknown, depth = 0): value is VFSNode {
+  if (depth > 64 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const node = value as Record<string, unknown>;
+  if (node.type !== 'file' && node.type !== 'dir') return false;
+  if (typeof node.name !== 'string') return false;
+  if (typeof node.permissions !== 'string') return false;
+  if (typeof node.owner !== 'string') return false;
+  if (typeof node.group !== 'string') return false;
+  if (typeof node.size !== 'number' || !Number.isFinite(node.size)) return false;
+  if (!Array.isArray(node.children) || !node.children.every((child) => isVfsNode(child, depth + 1))) return false;
+  if (node.content !== undefined && typeof node.content !== 'string') return false;
+  if (node.executable !== undefined && typeof node.executable !== 'boolean') return false;
+  if (node.symlink !== undefined && typeof node.symlink !== 'string') return false;
+  return true;
+}
+
+const vfsNodeSchema = z.custom<VFSNode>((value) => isVfsNode(value), {
+  message: 'Invalid virtual filesystem node',
+});
+
+const persistedTerminalStateSchema = z.object({
+  cwd: z.string(),
+  user: z.string(),
+  hostname: z.string(),
+  home: z.string(),
+  env: z.record(z.string(), z.string()),
+  history: z.array(z.string()),
+  root: vfsNodeSchema,
+  isRoot: z.boolean(),
+  aliases: z.record(z.string(), z.string()),
+  lastExitCode: z.number().int(),
+  inMsfConsole: z.boolean().optional(),
+  discoveredIps: z.array(z.string()),
+});
+
+type PersistedTerminalState = z.infer<typeof persistedTerminalStateSchema>;
+
 function saveTerminalData(lines: TerminalLine[], state: TerminalState) {
-  try {
-    localStorage.setItem(LS_KEY_LINES, JSON.stringify(lines));
-    const serializable = {
-      cwd: state.cwd,
-      user: state.user,
-      hostname: state.hostname,
-      home: state.home,
-      env: state.env,
-      history: state.history,
-      root: state.root,
-      isRoot: state.isRoot,
-      aliases: state.aliases,
-      lastExitCode: state.lastExitCode,
-      inMsfConsole: state.inMsfConsole,
-      discoveredIps: state.discoveredIps,
-    };
-    localStorage.setItem(LS_KEY_STATE, JSON.stringify(serializable));
-  } catch {}
+  writeStoredJson(LS_KEY_LINES, lines);
+  const serializable: PersistedTerminalState = {
+    cwd: state.cwd,
+    user: state.user,
+    hostname: state.hostname,
+    home: state.home,
+    env: state.env,
+    history: state.history,
+    root: state.root,
+    isRoot: state.isRoot,
+    aliases: state.aliases,
+    lastExitCode: state.lastExitCode,
+    inMsfConsole: state.inMsfConsole,
+    discoveredIps: state.discoveredIps,
+  };
+  writeStoredJson(LS_KEY_STATE, serializable);
 }
 
 function loadTerminalLines(): TerminalLine[] | null {
-  try {
-    const raw = localStorage.getItem(LS_KEY_LINES);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed as TerminalLine[];
-    return null;
-  } catch {
-    return null;
-  }
+  return readStoredJson(LS_KEY_LINES, z.array(terminalLineSchema).nullable(), null);
 }
 
 function loadTerminalState(): TerminalState | null {
-  try {
-    const raw = localStorage.getItem(LS_KEY_STATE);
-    if (!raw) return null;
-    return JSON.parse(raw) as TerminalState;
-  } catch {
-    return null;
-  }
+  const persisted = readStoredJson(LS_KEY_STATE, persistedTerminalStateSchema.nullable(), null);
+  if (!persisted) return null;
+  return {
+    ...persisted,
+    historyIndex: persisted.history.length,
+  };
 }
 
 export function clearTerminalStorage() {
-  try {
-    localStorage.removeItem(LS_KEY_LINES);
-    localStorage.removeItem(LS_KEY_STATE);
-  } catch {}
+  removeStoredItem(LS_KEY_LINES);
+  removeStoredItem(LS_KEY_STATE);
 }
 
 function collectTabMatches(root: VFSNode, lastPart: string): string[] {

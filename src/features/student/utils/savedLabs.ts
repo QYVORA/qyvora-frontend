@@ -6,19 +6,14 @@
  * implies a backend write. A window event keeps mounted dashboard cards in
  * sync when an item is saved or removed.
  */
+import { courseProgressSchema, savedLabsSchema } from '@/shared/utils/storageSchemas';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+
 const SAVED_KEY = 'qyvora_saved_labs';
 export const SAVED_LABS_EVENT = 'qyvora:saved-labs-changed';
 
 export function getSavedLabIds(): string[] {
-  try {
-    const raw = localStorage.getItem(SAVED_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed)
-      ? Array.from(new Set(parsed.filter((id): id is string => typeof id === 'string')))
-      : [];
-  } catch {
-    return [];
-  }
+  return Array.from(new Set(readStoredJson(SAVED_KEY, savedLabsSchema, [])));
 }
 
 function emitChange() {
@@ -32,11 +27,7 @@ export function toggleSavedLab(id: string): boolean {
   const nowSaved = !current.has(id);
   if (nowSaved) current.add(id);
   else current.delete(id);
-  try {
-    localStorage.setItem(SAVED_KEY, JSON.stringify(Array.from(current)));
-  } catch {
-    // Storage can be unavailable in private mode — the UI still reflects intent.
-  }
+  writeStoredJson(SAVED_KEY, Array.from(current));
   emitChange();
   return nowSaved;
 }
@@ -49,25 +40,13 @@ const RECENT_KEY = 'qyvora_recent_labs';
 export const RECENT_LABS_EVENT = 'qyvora:recent-labs-changed';
 
 export function getRecentLabIds(): string[] {
-  try {
-    const raw = localStorage.getItem(RECENT_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed)
-      ? Array.from(new Set(parsed.filter((id): id is string => typeof id === 'string')))
-      : [];
-  } catch {
-    return [];
-  }
+  return Array.from(new Set(readStoredJson(RECENT_KEY, savedLabsSchema, [])));
 }
 
 export function markLabRecent(id: string): void {
   if (!id) return;
   const next = [id, ...getRecentLabIds().filter((entry) => entry !== id)].slice(0, 12);
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-  } catch {
-    // ignore
-  }
+  writeStoredJson(RECENT_KEY, next);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event(RECENT_LABS_EVENT));
   }
@@ -89,14 +68,9 @@ const COURSE_PROGRESS_KEY = 'qyvora_course_progress';
 /** Reads known local content-Lab progress; undefined means no reliable value is available. */
 export function getContentLabProgress(labId: string, totalLessons: number): number | undefined {
   if (!totalLessons) return undefined;
-  try {
-    const raw = localStorage.getItem(`${COURSE_PROGRESS_KEY}_${labId}`);
-    if (!raw) return undefined;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed?.completedLessons)) return undefined;
-    const completed = parsed.completedLessons.length;
-    return Math.min(100, Math.round((completed / totalLessons) * 100));
-  } catch {
-    return undefined;
-  }
+  const key = `${COURSE_PROGRESS_KEY}_${labId}`;
+  const parsed = readStoredJson(key, courseProgressSchema.nullable(), null);
+  if (parsed === null) return undefined;
+  const completed = parsed.completedLessons.length;
+  return Math.min(100, Math.round((completed / totalLessons) * 100));
 }

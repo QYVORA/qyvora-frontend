@@ -17,25 +17,20 @@ import {
   rankFor,
   resolveAward,
   registerDailyXp,
-  readStorage,
-  writeStorage,
   dayKey,
   DAILY_TARGET,
 } from '../gamification/deckGamification';
 import type { RankInfo, AwardResult, StreakState } from '../gamification/deckGamification';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import {
+  deckPersistSchema,
+  lifetimeXpSchema,
+  streakStateSchema,
+  type DeckPersist,
+  type LifetimeXp,
+} from '@/shared/utils/storageSchemas';
 
 // ── Storage shapes ───────────────────────────────────────────────────────────
-
-interface DeckPersist {
-  done: string[];
-  xp: number;
-  combo: number;
-  maxCombo: number;
-}
-
-interface LifetimePersist {
-  xp: number;
-}
 
 const deckKey = (deckId: string) => `qv.deck.${deckId}`;
 const LIFETIME_KEY = 'qv.xp.lifetime';
@@ -85,15 +80,14 @@ export function useDeckGamification({
 }: UseDeckGamificationOptions): UseDeckGamificationResult {
   const [deck, setDeck] = useState<DeckPersist>(() => {
     if (!enabled) return emptyDeck();
-    return readStorage<DeckPersist>(deckKey(deckId), emptyDeck());
+    return readStoredJson(deckKey(deckId), deckPersistSchema, emptyDeck());
   });
-  const [lifetime, setLifetime] = useState<LifetimePersist>(() =>
-    enabled ? readStorage<LifetimePersist>(LIFETIME_KEY, { xp: 0 }) : { xp: 0 },
+  const [lifetime, setLifetime] = useState<LifetimeXp>(() =>
+    enabled ? readStoredJson(LIFETIME_KEY, lifetimeXpSchema, { xp: 0 }) : { xp: 0 },
   );
   const [streakState, setStreakState] = useState<StreakState>(() => {
     if (!enabled) return emptyStreak();
-    const s = readStorage<StreakState>(STREAK_KEY, emptyStreak());
-    return { ...s, daily: s.daily ?? {} };
+    return readStoredJson(STREAK_KEY, streakStateSchema, emptyStreak());
   });
   const [lastAward, setLastAward] = useState<AwardResult | null>(null);
   const [lastAwardCardId, setLastAwardCardId] = useState<string | null>(null);
@@ -104,17 +98,17 @@ export function useDeckGamification({
   // Persist on change.
   useEffect(() => {
     if (!enabled) return;
-    writeStorage(deckKey(deckId), deck);
+    writeStoredJson(deckKey(deckId), deck);
   }, [deck, deckId, enabled]);
 
   useEffect(() => {
     if (!enabled) return;
-    writeStorage(LIFETIME_KEY, lifetime);
+    writeStoredJson(LIFETIME_KEY, lifetime);
   }, [lifetime, enabled]);
 
   useEffect(() => {
     if (!enabled) return;
-    writeStorage(STREAK_KEY, streakState);
+    writeStoredJson(STREAK_KEY, streakState);
   }, [streakState, enabled]);
 
   // Static rank baseline — used to detect a rank-up on the very first award too.
@@ -196,7 +190,7 @@ export function useDeckGamification({
   const resetDeck = useCallback(() => {
     setDeck(emptyDeck());
     if (!enabled) return;
-    writeStorage(deckKey(deckId), emptyDeck());
+    writeStoredJson(deckKey(deckId), emptyDeck());
   }, [deckId, enabled]);
 
   // Rank-up detection after each lifetime change.
