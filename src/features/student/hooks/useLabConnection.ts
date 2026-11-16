@@ -73,12 +73,18 @@ export function useLabConnection(): UseLabConnectionReturn {
     const conn = connectionRef.current;
     if (!conn) return;
     setIsLoading(true);
+    setError(null);
     try {
       await request.post('/student/labs/disconnect', {
         connectionId: conn.connectionId,
       });
       setConnection(null);
     } catch (err: any) {
+      const status = err?.response?.status;
+      if (status === 404 || status === 410) {
+        setConnection(null);
+        return;
+      }
       setError(err?.response?.data?.error || 'Failed to disconnect');
     } finally {
       setIsLoading(false);
@@ -106,8 +112,11 @@ export function useLabConnection(): UseLabConnectionReturn {
               }
             : prev
         );
-      } catch {
-        // Progress update failed silently
+      } catch (err: any) {
+        const status = err?.response?.status;
+        if (status === 404 || status === 410) {
+          setConnection(null);
+        }
       }
     },
     []
