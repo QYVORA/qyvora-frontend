@@ -111,28 +111,49 @@ const UsersTab: React.FC<UsersTabProps> = ({
     {
       key: 'recoveryToken',
       header: "Recovery",
-      render: (item) => (
-        item.recoveryToken ? (
+      render: (item) => {
+        const token = String(item.recoveryToken || '').trim();
+        const isMasked = !token || /^•+$/.test(token);
+
+        if (isMasked) {
+          return (
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-black uppercase text-text-muted/40 tracking-widest">
+                {token ? 'Protected' : 'N/A'}
+              </span>
+              {item.recoveryTokenAcknowledgedAt && (
+                <Tooltip content="Token acknowledged">
+                  <IconShield size={16} className="text-accent" />
+                </Tooltip>
+              )}
+            </div>
+          );
+        }
+
+        return (
           <div className="flex items-center gap-3 group/token">
             <div className="max-w-[120px] truncate font-mono text-xs text-accent/70 bg-surface-raised px-3 py-1.5 rounded-lg shadow-sm">
-              {item.recoveryToken}
+              {token}
             </div>
             <button
-              onClick={() => { navigator.clipboard.writeText(item.recoveryToken || ''); addToast("Token copied to clipboard", 'success'); }}
+              type="button"
+              onClick={() => {
+                void navigator.clipboard.writeText(token);
+                addToast('Token copied to clipboard', 'success');
+              }}
               className="p-2 rounded-lg hover:bg-surface-raised text-text-muted hover:text-accent transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]"
+              aria-label="Copy recovery token"
             >
               <Copy className="w-4 h-4" />
             </button>
             {item.recoveryTokenAcknowledgedAt && (
-              <Tooltip content={"Token acknowledged"}>
+              <Tooltip content="Token acknowledged">
                 <IconShield size={16} className="text-accent" />
               </Tooltip>
             )}
           </div>
-        ) : (
-          <span className="text-xs font-black uppercase text-text-muted/40 tracking-widest">{"N/A"}</span>
-        )
-      ),
+        );
+      },
     },
     {
       key: 'status',
@@ -206,15 +227,28 @@ const UsersTab: React.FC<UsersTabProps> = ({
         ) : (
           <div className="mt-3 text-xs font-black uppercase text-text-muted/40 tracking-widest">{"Never"}</div>
         )}
-        {item.recoveryToken && (
+        {item.recoveryToken && !/^•+$/.test(String(item.recoveryToken).trim()) ? (
           <div className="flex items-center gap-3 mt-4 p-3 bg-surface-raised rounded-xl shadow-sm">
             <IconShield size={16} className="text-accent" />
-            <span className="font-mono text-xs text-accent/70 truncate flex-1">{item.recoveryToken}</span>
-            <button onClick={() => { navigator.clipboard.writeText(item.recoveryToken || ''); addToast("Token copied to clipboard", 'success'); }} className="p-1.5 hover:text-accent transition-colors">
+            <span className="font-mono text-xs text-accent/70 truncate flex-1">{String(item.recoveryToken).trim()}</span>
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard.writeText(String(item.recoveryToken).trim());
+                addToast('Token copied to clipboard', 'success');
+              }}
+              className="p-1.5 hover:text-accent transition-colors"
+              aria-label="Copy recovery token"
+            >
               <Copy className="w-4 h-4" />
             </button>
           </div>
-        )}
+        ) : item.recoveryToken ? (
+          <div className="flex items-center gap-2 mt-4 text-xs font-black uppercase text-text-muted/40 tracking-widest">
+            <IconShield size={16} className="text-accent/60" />
+            <span>Protected</span>
+          </div>
+        ) : null}
       </div>
       <div className="grid grid-cols-2 gap-3 pt-2">
         <button
