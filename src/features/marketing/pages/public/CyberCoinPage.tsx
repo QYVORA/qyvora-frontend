@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Trophy, Users, Zap, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Trophy, Users, Zap, CheckCircle2, Wallet, Lightbulb, Package } from 'lucide-react';
 import { IconArrowRight as IconArrow } from '@/shared/components/icons';
 import SEO from '@/shared/components/SEO';
 import ScrollReveal from '@/shared/components/ScrollReveal';
@@ -18,7 +18,7 @@ const CyberCoinPage: React.FC = () => {
     <div className="min-h-dvh w-full bg-canvas">
       <SEO
         title="CyberPoints (CP) - Learning Verification System | QYVORA"
-        description="CP: QYVORA's learning verification and credential ecosystem. Verifiable proof of cybersecurity skills earned through hands-on learning, labs, and real-world challenges."
+        description="CP: QYVORA's learning verification and spendable learning currency. Earn CP through hands-on labs, then spend it on private unlocks, deeper hints, resource packs and cosmetics."
       />
 
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
@@ -33,15 +33,15 @@ const CyberCoinPage: React.FC = () => {
               <span>{"CyberPoints (CP)"}</span>
             </span>
           }
-          description="QYVORA's learning verification system. Every point you earn represents verifiable proof of completed labs, challenges, and real-world cybersecurity work — not just completion certificates."
+          description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges — and can unlock private labs, deeper hints, resource packs and cosmetics."
           actions={
             <>
               <Button size="lg" to="/register">
                 {"Start Learning"}
                 <IconArrow size={14} />
               </Button>
-              <Button variant="secondary" size="lg" to="/bootcamp">
-                {"View Bootcamp"}
+              <Button variant="secondary" size="lg" to="/dashboard/wallet">
+                {"Open Wallet"}
               </Button>
             </>
           }
@@ -103,7 +103,68 @@ const CyberCoinPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 03 · WHY IT MATTERS — Credential verification value ─────────── */}
+      {/* ── 03 · SPEND CP — Optional unlocks and learning aids ────────── */}
+      <section className="mt-14 w-full md:mt-20">
+        <ScrollReveal>
+          <div className="mb-12 max-w-2xl">
+            <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
+              {"Spend CP"}
+            </p>
+            <h2 className="type-h2 text-3xl font-black uppercase tracking-tight text-text-primary md:text-5xl">
+              {"Optional Upgrades, Earned Not Bought"}
+            </h2>
+            <p className="type-body mt-3 text-text-secondary">
+              {"CP is earned through verified work. Use it for private lab unlocks, deeper hints, resource packs and cosmetics. The core curriculum stays free."}
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {[
+            {
+              icon: <Wallet className="h-5 w-5" />,
+              title: "Private labs",
+              description: "Unlock additional scenario access for 25 CP. Server-side checks keep every entitlement honest.",
+            },
+            {
+              icon: <Lightbulb className="h-5 w-5" />,
+              title: "Deeper hints",
+              description: "The first two hints in a lab are free. Go deeper for 5 or 10 CP when you are truly stuck.",
+            },
+            {
+              icon: <Package className="h-5 w-5" />,
+              title: "Packs & cosmetics",
+              description: "Resource packs cost 20–50 CP and cosmetics 40 CP. Browse what is currently available in the marketplace.",
+            },
+          ].map((item, index) => (
+            <ScrollReveal key={item.title} delay={0.05 * index}>
+              <div className="flex h-full flex-col rounded-2xl border border-border-subtle bg-canvas p-6">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center text-accent">
+                  {item.icon}
+                </div>
+                <h3 className="type-h3 mb-2 text-xl font-black uppercase tracking-tight text-text-primary">
+                  {item.title}
+                </h3>
+                <p className="type-body-sm text-text-secondary">
+                  {item.description}
+                </p>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button size="lg" to="/dashboard/wallet">
+            {"Open Wallet"}
+            <IconArrow size={14} />
+          </Button>
+          <Button variant="secondary" size="lg" to="/dashboard/marketplace">
+            {"Browse Marketplace"}
+          </Button>
+        </div>
+      </section>
+
+      {/* ── 04 · WHY IT MATTERS — Credential verification value ─────────── */}
       <section className="mt-14 w-full md:mt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <ScrollReveal>

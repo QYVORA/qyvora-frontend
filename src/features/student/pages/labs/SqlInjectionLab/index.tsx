@@ -12,7 +12,6 @@ import { LabListingSkeleton } from '@/features/student/components/StudentSkeleto
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
-import { getLabCpCost } from '@/features/student/data/simulations/labAccess';
 
 const SQL_ATTACK_FLOW_NODES = [
   { id: 'input', label: 'Input Field', icon: <Keyboard className="w-4 h-4" />, status: 'warning' as const },
@@ -28,7 +27,7 @@ const SQL_ATTACK_FLOW_ARROWS = [
 type SqlInjectionTarget = typeof SQL_INJECTION_TARGETS[number];
 
 const SqlInjectionLab = () => {
-  const { isLocked, purchaseLab, loading } = useLabAccess();
+  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
   const { activeScenario: activeTarget, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<SqlInjectionTarget>({
       labId: 'sql-injection',
@@ -100,9 +99,11 @@ const SqlInjectionLab = () => {
       celebrationTitle={activeTarget?.name || ''}
       celebrationCp={activeTarget?.cpReward || 0}
       listingContent={
-        <LearningAccordion
+        <>
+          <p className="mb-3 type-meta text-text-secondary">CP balance: <span className="text-accent">{balance} CP</span></p>
+          <LearningAccordion
           items={SQL_INJECTION_TARGETS.map((target) => {
-            const cpCost = getLabCpCost(target.id);
+            const cpCost = getLabPrice(target.id);
             const locked = isLocked(target.id);
             return {
               id: target.id,
@@ -125,7 +126,8 @@ const SqlInjectionLab = () => {
               } : undefined,
             };
           })}
-        />
+          />
+        </>
       }
       relatedContent={<RelatedContent {...getRelatedContentForLab('sql-injection')} title="Continue This Topic" />}
       walkthroughContent={

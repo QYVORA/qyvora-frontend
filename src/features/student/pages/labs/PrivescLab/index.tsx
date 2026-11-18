@@ -14,7 +14,6 @@ import { LabListingSkeleton } from '@/features/student/components/StudentSkeleto
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
-import { getLabCpCost } from '@/features/student/data/simulations/labAccess';
 
 const PRIVESC_FLOW_NODES = [
   { id: 'you', label: 'You', icon: <User className="w-4 h-4" />, status: 'active' as const },
@@ -30,7 +29,7 @@ const PRIVESC_FLOW_ARROWS = [
 ];
 
 const PrivescLab = () => {
-  const { isLocked, purchaseLab, loading } = useLabAccess();
+  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
   const { activeScenario, completedSteps, handleComplete, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<PrivescScenario>({
       labId: 'privesc',
@@ -95,9 +94,11 @@ const PrivescLab = () => {
       celebrationTitle={activeScenario?.title || ''}
       celebrationCp={50}
       listingContent={
-        <LearningAccordion
+        <>
+          <p className="mb-3 type-meta text-text-secondary">CP balance: <span className="text-accent">{balance} CP</span></p>
+          <LearningAccordion
           items={PRIVESC_SCENARIOS.map((scenario) => {
-            const cpCost = getLabCpCost(scenario.id);
+            const cpCost = getLabPrice(scenario.id);
             const locked = isLocked(scenario.id);
             return {
               id: scenario.id,
@@ -107,7 +108,7 @@ const PrivescLab = () => {
               difficulty: scenario.difficulty,
               meta: (
                 <span className="text-xs font-black uppercase tracking-widest text-accent">
-                  {cpCost ? `${cpCost} CP` : '50 CP'}
+                  {locked && cpCost ? `${cpCost} CP to unlock` : locked ? 'Unlock available' : 'Free lab'}
                 </span>
               ),
               onStart: () => {
@@ -124,7 +125,8 @@ const PrivescLab = () => {
               } : undefined,
             };
           })}
-        />
+          />
+        </>
       }
       relatedContent={<RelatedContent {...getRelatedContentForLab('privesc')} title="Continue This Topic" />}
       walkthroughContent={

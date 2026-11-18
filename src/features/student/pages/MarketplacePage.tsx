@@ -9,6 +9,7 @@ import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import CpLogo from '@/shared/components/CpLogo';
 import { AuthImage } from '@/shared/components/ui';
+import Button from '@/shared/components/ui/Button';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import EmptyState from '@/shared/components/ui/EmptyState';
@@ -17,6 +18,9 @@ import { formatNumber } from '@/shared/utils/formatNumber';
 import { MarketplaceSkeleton } from '../components/StudentSkeletons';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { marketplaceProductsSchema } from '@/shared/utils/storageSchemas';
+import SectionCard from '@/shared/components/ui/SectionCard';
+import CpCatalogItemCard from '@/shared/components/cp/CpCatalogItemCard';
+import useCpWallet from '@/features/student/hooks/useCpWallet';
 
 const CACHE_KEY = 'qyvora_marketplace_cache_v2';
 const PAGE_SIZE = 10;
@@ -24,6 +28,7 @@ const PAGE_SIZE = 10;
 const Marketplace: React.FC = () => {
   const { user } = useAuth();
   const { addToast } = useToast();
+  const wallet = useCpWallet();
   const [products, setProducts] = useState<any[]>([]);
   const [balance, setBalance] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -138,7 +143,38 @@ const Marketplace: React.FC = () => {
               </span>
             ) : undefined
           }
+          actions={<Button to="/dashboard/wallet" variant="secondary">Open wallet</Button>}
         />
+
+        <SectionCard
+          title="CP catalog"
+          icon={<ShoppingBag className="h-5 w-5" />}
+          description="Resource packs, cosmetics and paid unlocks. Prices and entitlements are checked by the server."
+          actions={<span className="type-meta text-text-secondary">{wallet.catalog.length} items</span>}
+        >
+          {wallet.loading ? (
+            <p role="status" className="text-sm text-text-muted">Loading catalog…</p>
+          ) : wallet.catalog.length === 0 ? (
+            <EmptyState
+              icon={<ShoppingBag className="h-6 w-6" />}
+              title="No catalog items found."
+            />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {wallet.catalog.map((item) => (
+                <CpCatalogItemCard
+                  key={item.sku}
+                  item={item}
+                  owned={wallet.entitlements.some((owned) => owned.sku === item.sku)}
+                  balance={wallet.balance}
+                  onPurchased={() => {
+                    void wallet.refresh().then(() => addToast(`${item.title} unlocked.`, 'success'));
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </SectionCard>
 
         <div className="space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

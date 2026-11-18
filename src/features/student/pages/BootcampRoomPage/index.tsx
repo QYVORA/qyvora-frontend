@@ -27,6 +27,7 @@ import SEO from '@/shared/components/SEO';
 import { BootcampRoomSkeleton } from '@/features/student/components/StudentSkeletons';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { stepIndexesSchema } from '@/shared/utils/storageSchemas';
+import PracticalExamPanel from '@/shared/components/exams/PracticalExamPanel';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UTILITY: Format time
@@ -459,6 +460,8 @@ const BootcampRoomPage: React.FC = () => {
                   if (index >= 0) goToStep(index);
                 }}
               />
+
+              <PracticalExamPanel roomId={roomId || ''} />
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border-subtle bg-surface px-6 py-5">
                 <p className="text-sm text-text-secondary">

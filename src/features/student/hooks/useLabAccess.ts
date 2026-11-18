@@ -1,62 +1,108 @@
-import { useState, useEffect, useCallback } from 'react';
-import request from '@/core/services/request';
-import { isAdvancedLab, getLabCpCost } from '@/features/student/data/simulations/labAccess';
-import { asArray, asRecord } from '@/shared/utils/safeData';
-
-interface LabAccessState {
-  purchased: Set<string>;
-  loading: boolean;
-}
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useToast } from '@/core/contexts/ToastContext';
+import {
+  fetchCpBalance,
+  fetchCpCatalog,
+  fetchCpEntitlements,
+  getCatalogPrice,
+  hasEntitlement,
+  labSku,
+  spendCp,
+} from '@/core/services/cp';
+import type { CpCatalogItem, CpEntitlement } from '@/core/services/responseSchemas';
 
 const useLabAccess = () => {
-  const [state, setState] = useState<LabAccessState>({ purchased: new Set(), loading: true });
+  const { addToast } = useToast();
+  const [entitlements, setEntitlements] = useState<CpEntitlement[]>([]);
+  const [catalog, setCatalog] = useState<CpCatalogItem[]>([]);
+  const [balance, setBalance] = useState(0);
+  const [loading, setLoading] = useState(true);
 
-  const fetchPurchases = useCallback(async () => {
-    try {
-      const res = await request.get<{ items?: unknown }>('/cp/transactions?limit=200');
-      const items = asArray<Record<string, unknown>>(res.data?.items);
-      const purchased = new Set<string>();
-      for (const item of items) {
-        const metadata = asRecord(asRecord(item).metadata);
-        if (asRecord(item).type === 'purchase' && typeof metadata.slug === 'string') {
-          purchased.add(metadata.slug);
-        }
-      }
-      setState({ purchased, loading: false });
-    } catch {
-      setState({ purchased: new Set(), loading: false });
-    }
+  const refetch = useCallback(async () => {
+    const [items, owned, currentBalance] = await Promise.all([
+      fetchCpCatalog().catch(() => []),
+      fetchCpEntitlements().catch(() => []),
+      fetchCpBalance().catch(() => 0),
+    ]);
+    setCatalog(items);
+    setEntitlements(owned);
+    setBalance(currentBalance);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
-    fetchPurchases();
-  }, [fetchPurchases]);
+    void refetch();
+  }, [refetch]);
 
-  const isLocked = useCallback((scenarioId: string): boolean => {
-    if (!isAdvancedLab(scenarioId)) return false;
-    return !state.purchased.has(scenarioId);
-  }, [state.purchased]);
+  const purchased = useMemo(
+    () => new Set(entitlements.map((entitlement) => entitlement.sku)),
+    [entitlements],
+  );
 
-  const purchaseLab = useCallback(async (scenarioId: string, labId: string): Promise<boolean> => {
-    const cpCost = getLabCpCost(scenarioId);
-    if (!cpCost) return false;
+  const getLabPrice = useCallback(
+    (scenarioId: string) => getCatalogPrice(catalog, labSku(scenarioId)),
+    [catalog],
+  );
 
-    try {
-      const res = await request.post<{ success?: boolean }>('/cp/purchase-lab', { scenarioId, labId, cpCost });
-      if (res.data?.success) {
-        setState(prev => ({
-          ...prev,
-          purchased: new Set([...prev.purchased, scenarioId]),
-        }));
-        return true;
+  const isLocked = useCallback(
+    (scenarioId: string) => {
+      const sku = labSku(scenarioId);
+      if (!catalog.some((item) => item.sku === sku)) return false;
+      return !hasEntitlement(entitlements, sku, scenarioId);
+    },
+    [catalog, entitlements],
+  );
+
+  const purchaseLab = useCallback(
+    async (scenarioId: string, labId: string): Promise<boolean> => {
+      const sku = labSku(scenarioId);
+      const price = getLabPrice(scenarioId);
+      if (price <= 0) {
+        addToast('This lab has no server price yet. Try again later.', 'error');
+        return false;
       }
-      return false;
-    } catch {
-      return false;
-    }
-  }, []);
+      const confirmed = typeof window === 'undefined'
+        ? false
+        : window.confirm(`Unlock this private lab for ${price} CP? Your balance is ${balance} CP.`);
+      if (!confirmed) return false;
 
-  return { ...state, isLocked, purchaseLab, refetch: fetchPurchases };
+      try {
+        const result = await spendCp(sku, scenarioId || labId);
+        if (!result.success) {
+          addToast('Unlock failed. Check your balance and try again.', 'error');
+          return false;
+        }
+        setBalance(result.balance);
+        if (result.entitlement) {
+          const entitlement = result.entitlement;
+          setEntitlements((prev) => [
+            ...prev.filter((item) => item.sku !== entitlement.sku || item.resourceId !== entitlement.resourceId),
+            entitlement,
+          ]);
+        } else {
+          await refetch();
+        }
+        addToast(`Lab unlocked for ${price} CP.`, 'success');
+        return true;
+      } catch {
+        addToast('Unlock failed. Check your connection and try again.', 'error');
+        return false;
+      }
+    },
+    [addToast, balance, getLabPrice, refetch],
+  );
+
+  return {
+    purchased,
+    entitlements,
+    catalog,
+    balance,
+    loading,
+    isLocked,
+    getLabPrice,
+    purchaseLab,
+    refetch,
+  };
 };
 
 export default useLabAccess;

@@ -95,6 +95,7 @@ const AuthCallbackPage  = lazy(() => import('../features/auth/pages/AuthCallback
 const DashboardPage     = lazy(() => import('../features/student/pages/DashboardPage'));
 const QoseRegistrationPage = lazy(() => import('../features/qose/pages/QoseRegistrationPage'));
 const MarketplacePage   = lazy(() => import('../features/student/pages/MarketplacePage'));
+const WalletPage        = lazy(() => import('../features/student/pages/WalletPage'));
 
 const ProfilePage       = lazy(() => import('../features/student/pages/ProfilePage'));
 const CertificatesPage  = lazy(() => import('../features/student/pages/CertificatesPage'));
@@ -357,6 +358,7 @@ export const AppRouter = () => {
           <Route path="/dashboard/courses/:courseId" element={<Wrap scope="Course"><StudentOnly><CourseLessonPage /></StudentOnly></Wrap>} />
 
           <Route path="/dashboard/marketplace"   element={<Wrap scope="Market"><StudentOnly><MarketplacePage /></StudentOnly></Wrap>} />
+          <Route path="/dashboard/wallet"       element={<Wrap scope="Wallet"><StudentOnly><WalletPage /></StudentOnly></Wrap>} />
           
           <Route path="/dashboard/profile"       element={<Wrap scope="Profile"><StudentOnly><ProfilePage /></StudentOnly></Wrap>} />
           <Route path="/dashboard/profile/:username" element={<Wrap scope="Profile"><StudentOnly><ProfilePage /></StudentOnly></Wrap>} />

@@ -14,7 +14,6 @@ import { LabListingSkeleton } from '@/features/student/components/StudentSkeleto
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
-import { getLabCpCost } from '@/features/student/data/simulations/labAccess';
 
 const HASH_CRACKING_NODES: FlowNode[] = [
   { id: 'hash', label: 'Hash File', icon: <FileText className="w-4 h-4" />, status: 'warning' },
@@ -87,7 +86,7 @@ const passwordOverviewDiagram: DiagramDefinition = {
 };
 
 const PasswordLab = () => {
-  const { isLocked, purchaseLab, loading } = useLabAccess();
+  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
   const { activeScenario, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<PasswordExercise>({
       labId: 'passwords',
@@ -154,9 +153,10 @@ const PasswordLab = () => {
       listingContent={
         <>
           <Diagram definition={passwordOverviewDiagram} showControls={false} showLegend={false} className="mb-6" />
+          <p className="mb-3 type-meta text-text-secondary">CP balance: <span className="text-accent">{balance} CP</span></p>
           <LearningAccordion
           items={PASSWORD_EXERCISES.map((scenario) => {
-            const cpCost = getLabCpCost(scenario.id);
+            const cpCost = getLabPrice(scenario.id);
             const locked = isLocked(scenario.id);
             return {
               id: scenario.id,

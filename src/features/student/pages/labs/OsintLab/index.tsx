@@ -11,7 +11,6 @@ import { LabListingSkeleton } from '@/features/student/components/StudentSkeleto
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
-import { getLabCpCost } from '@/features/student/data/simulations/labAccess';
 import { Diagram } from '@/shared/components/diagrams';
 import type { DiagramDefinition } from '@/shared/components/diagrams';
 
@@ -44,7 +43,7 @@ const osintDiagram: DiagramDefinition = {
 };
 
 const OsintLab = () => {
-  const { isLocked, purchaseLab, loading } = useLabAccess();
+  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
   const { activeScenario: activeChallenge, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<OsintChallenge>({
       labId: 'osint',
@@ -118,9 +117,10 @@ const OsintLab = () => {
       listingContent={
         <>
           <Diagram definition={osintDiagram} showControls={false} showLegend={false} className="mb-6" />
+          <p className="mb-3 type-meta text-text-secondary">CP balance: <span className="text-accent">{balance} CP</span></p>
           <LearningAccordion
           items={OSINT_CHALLENGES.map((challenge) => {
-            const cpCost = getLabCpCost(challenge.id);
+            const cpCost = getLabPrice(challenge.id);
             const locked = isLocked(challenge.id);
             return {
               id: challenge.id,

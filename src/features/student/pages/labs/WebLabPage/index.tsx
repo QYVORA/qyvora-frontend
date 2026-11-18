@@ -9,8 +9,8 @@ import { LabListingSkeleton } from '@/features/student/components/StudentSkeleto
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
-import { getLabCpCost } from '@/features/student/data/simulations/labAccess';
 import type { WebLabScenario } from '@/features/student/data/simulations/web-lab-types';
+import PracticalExamPanel from '@/shared/components/exams/PracticalExamPanel';
 
 export interface WebLabPageProps {
   labId: string;
@@ -33,7 +33,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
   relatedLabId,
   diagram,
 }) => {
-  const { isLocked, purchaseLab, loading } = useLabAccess();
+  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
   const { activeScenario, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<WebLabScenario>({
       labId,
@@ -107,9 +107,10 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
       listingContent={
         <>
           {diagram}
+          <p className="mb-3 type-meta text-text-secondary">CP balance: <span className="text-accent">{balance} CP</span></p>
           <LearningAccordion
           items={scenarios.map((scenario) => {
-            const cpCost = getLabCpCost(scenario.id);
+            const cpCost = getLabPrice(scenario.id);
             const locked = isLocked(scenario.id);
             return {
               id: scenario.id,
@@ -156,6 +157,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
             stepIdPrefix="ws-step"
+            footer={<PracticalExamPanel roomId={labId} title="Lab practical check" />}
           >
             <WalkthroughStep
               stepIndex={0}

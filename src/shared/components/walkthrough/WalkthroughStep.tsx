@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Lightbulb, Target, ClipboardList, Search, MessageSquare } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
 import { cn } from '@/shared/utils/cn';
@@ -8,6 +8,15 @@ import { StepNumberHeader } from '@/shared/components/learning/StepNumberHeader'
 import { EducationalMarkdownRenderer } from '@/shared/components/courses/CodeBlockRenderer';
 import { LearningContentRenderer } from '@/shared/learning';
 import type { LearningBlock } from '@/shared/learning';
+import {
+  fetchCpCatalog,
+  fetchCpEntitlements,
+  getCatalogPrice,
+  hasEntitlement,
+  hintSku,
+  spendCp,
+} from '@/core/services/cp';
+import type { CpCatalogItem, CpEntitlement } from '@/core/services/responseSchemas';
 
 export interface ProgressiveHintLevel {
   level: 1 | 2 | 3 | 4;
@@ -49,11 +58,52 @@ export function WalkthroughStep({
   isLocked, isCompleted, isActive, flagId, labId,
   onFlagSubmit, onComplete, children, skipFlag, hideHeader = false,
 }: WalkthroughStepProps) {
-  const [showHint, setShowHint] = useState(false);
-  const [visibleHintLevel, setVisibleHintLevel] = useState(0);
+  const [legacyHintShown, setLegacyHintShown] = useState(false);
   const [flagSuccess, setFlagSuccess] = useState(false);
+  const [catalog, setCatalog] = useState<CpCatalogItem[]>([]);
+  const [entitlements, setEntitlements] = useState<CpEntitlement[]>([]);
+  const [hintBusy, setHintBusy] = useState<string | null>(null);
+  const [hintFeedback, setHintFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    setHintFeedback(null);
+    Promise.all([
+      fetchCpCatalog().catch(() => []),
+      fetchCpEntitlements().catch(() => []),
+    ]).then(([items, owned]) => {
+      if (!mounted) return;
+      setCatalog(items);
+      setEntitlements(owned);
+    });
+    return () => { mounted = false; };
+  }, [flagId]);
 
   const handleCorrect = () => { setFlagSuccess(true); onComplete(flagId); };
+
+  const isHintRevealed = (index: number) => {
+    if (index < 2) return true;
+    return hasEntitlement(entitlements, hintSku(index === 2 ? 2 : 3), flagId);
+  };
+
+  const revealPaidHint = async (sku: string, price: number) => {
+    setHintBusy(sku);
+    setHintFeedback(null);
+    try {
+      const result = await spendCp(sku, flagId);
+      if (result.success) {
+        const entitlement = result.entitlement ?? { sku, resourceId: flagId, expiresAt: null };
+        setEntitlements((prev) => [...prev, entitlement]);
+        setHintFeedback({ ok: true, message: 'Hint revealed.' });
+      } else {
+        setHintFeedback({ ok: false, message: 'Not enough CP or hint unavailable.' });
+      }
+    } catch {
+      setHintFeedback({ ok: false, message: 'Could not reveal this hint. Try again.' });
+    } finally {
+      setHintBusy(null);
+    }
+  };
 
   return (
     <div
@@ -145,7 +195,7 @@ export function WalkthroughStep({
         {/* Progressive Hints */}
         {progressiveHints && progressiveHints.length > 0 && (
           <div className="space-y-2">
-            {progressiveHints.slice(0, visibleHintLevel).map((ph) => (
+            {progressiveHints.map((ph, index) => isHintRevealed(index) ? (
               <section key={ph.level} className="border-l-2 border-warning/40 pl-4">
                 <div className="mb-1 flex items-center gap-2">
                   <Lightbulb className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
@@ -155,19 +205,26 @@ export function WalkthroughStep({
                 </div>
                 <p className="text-sm leading-6 text-warning/90 sm:text-[15px] sm:leading-7">{ph.content}</p>
               </section>
-            ))}
-            {visibleHintLevel < progressiveHints.length && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (!showHint) setShowHint(true);
-                  setVisibleHintLevel(prev => prev + 1);
-                }}
-                className="flex items-center gap-1.5 text-[13px] font-medium text-text-muted transition-colors hover:text-warning"
-              >
-                <Lightbulb className="w-3 h-3" />
-                {visibleHintLevel === 0 ? 'Need a hint?' : 'Need another hint?'}
-              </button>
+            ) : null)}
+            {(() => {
+              const nextIndex = progressiveHints.findIndex((_, index) => !isHintRevealed(index));
+              if (nextIndex < 2) return null;
+              const sku = hintSku(nextIndex === 2 ? 2 : 3);
+              const price = getCatalogPrice(catalog, sku, nextIndex === 2 ? 5 : 10);
+              return (
+                <button
+                  type="button"
+                  disabled={hintBusy === sku}
+                  onClick={() => { void revealPaidHint(sku, price); }}
+                  className="flex min-h-[44px] items-center gap-1.5 text-[13px] font-medium text-accent transition-colors hover:brightness-110 disabled:opacity-50"
+                >
+                  <Lightbulb className="w-3 h-3" />
+                  {hintBusy === sku ? 'Unlocking…' : `Reveal for ${price} CP`}
+                </button>
+              );
+            })()}
+            {hintFeedback && (
+              <p role="status" className="text-xs text-text-secondary">{hintFeedback.message}</p>
             )}
           </div>
         )}
@@ -175,7 +232,7 @@ export function WalkthroughStep({
         {/* Legacy single hint (fallback) */}
         {!progressiveHints && hint && (
           <div>
-            {showHint ? (
+            {legacyHintShown ? (
               <section className="border-l-2 border-warning/40 pl-4">
                 <div className="mb-2 flex items-center gap-2">
                   <Lightbulb className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
@@ -186,7 +243,7 @@ export function WalkthroughStep({
             ) : (
               <button
                 type="button"
-                onClick={() => setShowHint(true)}
+                onClick={() => setLegacyHintShown(true)}
                 className="flex items-center gap-1.5 text-[13px] font-medium text-text-muted transition-colors hover:text-warning"
               >
                 <Lightbulb className="w-3 h-3" />

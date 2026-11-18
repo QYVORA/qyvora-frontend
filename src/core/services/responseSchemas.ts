@@ -218,6 +218,78 @@ const adminOverviewSchema = z.object({
   security: record.optional(),
 }).passthrough();
 
+export const cpCatalogItemSchema = z.object({
+  sku: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().default(''),
+  price: z.number().finite().default(0),
+  kind: z.string().default(''),
+  resourceType: z.string().default(''),
+}).passthrough();
+
+export const cpCatalogResponseSchema = z.object({
+  success: z.boolean().default(false),
+  items: z.array(cpCatalogItemSchema).default([]),
+}).passthrough();
+
+export const cpEntitlementSchema = z.object({
+  sku: z.string().min(1),
+  resourceId: z.string().nullable().default(null),
+  expiresAt: z.string().nullable().default(null),
+}).passthrough();
+
+export const cpEntitlementsResponseSchema = z.object({
+  success: z.boolean().default(false),
+  entitlements: z.array(cpEntitlementSchema).default([]),
+  items: z.array(cpEntitlementSchema).default([]),
+}).passthrough();
+
+export const cpReceiptSchema = z.object({
+  type: z.string().default(''),
+  points: z.number().finite().default(0),
+  eventId: z.string().default(''),
+}).passthrough();
+
+export const cpSpendResponseSchema = z.object({
+  success: z.boolean().default(false),
+  balance: z.number().finite().default(0),
+  entitlement: cpEntitlementSchema.nullish(),
+  receipt: cpReceiptSchema.nullish(),
+}).passthrough();
+
+export const cpBalanceResponseSchema = z.object({
+  success: z.boolean().default(false),
+  balance: z.number().finite().default(0),
+}).passthrough();
+
+export const examQuestionSchema = z.object({
+  id: z.string().min(1),
+  prompt: z.string().min(1),
+  type: z.enum(['command', 'text']).default('text'),
+  hint: z.string().default(''),
+  order: z.number().finite().default(0),
+}).passthrough();
+
+export const examQuestionsResponseSchema = z.object({
+  success: z.boolean().default(false),
+  questions: z.array(examQuestionSchema).default([]),
+  items: z.array(examQuestionSchema).default([]),
+}).passthrough();
+
+export const examAnswerResponseSchema = z.object({
+  success: z.boolean().default(false),
+  correct: z.boolean().default(false),
+  message: z.string().optional(),
+  completed: z.boolean().default(false),
+}).passthrough();
+
+export type CpCatalogItem = z.infer<typeof cpCatalogItemSchema>;
+export type CpEntitlement = z.infer<typeof cpEntitlementSchema>;
+export type CpReceipt = z.infer<typeof cpReceiptSchema>;
+export type CpSpendResponse = z.infer<typeof cpSpendResponseSchema>;
+export type ExamQuestion = z.infer<typeof examQuestionSchema>;
+export type ExamAnswerResponse = z.infer<typeof examAnswerResponseSchema>;
+
 type SchemaEntry = {
   method?: string;
   pattern: RegExp;
@@ -251,6 +323,12 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/student\/labs\/access$/, schema: labAccessSchema },
   { method: 'GET', pattern: /^\/cp\/transactions$/, schema: cpTransactionsSchema },
   { method: 'POST', pattern: /^\/cp\/purchase-lab$/, schema: ackSchema },
+  { method: 'GET', pattern: /^\/cp\/catalog$/, schema: cpCatalogResponseSchema },
+  { method: 'GET', pattern: /^\/cp\/entitlements$/, schema: cpEntitlementsResponseSchema },
+  { method: 'POST', pattern: /^\/cp\/spend$/, schema: cpSpendResponseSchema },
+  { method: 'GET', pattern: /^\/cp\/balance$/, schema: cpBalanceResponseSchema },
+  { method: 'GET', pattern: /^\/student\/exams\/[^/]+$/, schema: examQuestionsResponseSchema },
+  { method: 'POST', pattern: /^\/student\/exams\/[^/]+\/answer$/, schema: examAnswerResponseSchema },
   { method: 'GET', pattern: /^\/student\/course$/, schema: courseSchema },
   { method: 'POST', pattern: /^\/student\/quiz$/, schema: ackSchema },
   { method: 'POST', pattern: /^\/student\/report-issue$/, schema: ackSchema },

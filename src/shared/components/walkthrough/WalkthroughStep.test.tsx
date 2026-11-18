@@ -6,6 +6,25 @@ import { WalkthroughStep, ProgressiveHintLevel } from './WalkthroughStep';
 const mockFlagSubmit = vi.fn<(step: string, flag: string) => Promise<{ correct: boolean }>>();
 const onComplete = vi.fn();
 
+const { mockSpendCp, ownedSkus } = vi.hoisted(() => ({
+  mockSpendCp: vi.fn(),
+  ownedSkus: [] as string[],
+}));
+
+vi.mock('@/core/services/cp', () => ({
+  fetchCpCatalog: vi.fn().mockResolvedValue([]),
+  fetchCpEntitlements: vi.fn(async () => ownedSkus.map((sku) => ({
+    sku,
+    resourceId: 'step-1',
+    expiresAt: null,
+  }))),
+  getCatalogPrice: (_items: unknown, _sku: string, fallback: number) => fallback,
+  hasEntitlement: (items: { sku: string; resourceId: string | null }[], sku: string, resourceId?: string) =>
+    items.some((item) => item.sku === sku && (resourceId === undefined || item.resourceId === null || item.resourceId === resourceId)),
+  hintSku: (level: 2 | 3) => `hint:level${level}`,
+  spendCp: mockSpendCp,
+}));
+
 vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
   EducationalMarkdownRenderer: ({ text }: { text: string }) => (
     <div data-testid="narrative">{text}</div>
@@ -38,6 +57,17 @@ function renderStep(overrides: Partial<Parameters<typeof WalkthroughStep>[0]> = 
 beforeEach(() => {
   mockFlagSubmit.mockReset();
   onComplete.mockReset();
+  mockSpendCp.mockReset();
+  ownedSkus.length = 0;
+  mockSpendCp.mockImplementation(async (sku: string, resourceId?: string) => {
+    ownedSkus.push(sku);
+    return {
+      success: true,
+      balance: 20,
+      entitlement: { sku, resourceId: resourceId ?? 'step-1', expiresAt: null },
+      receipt: null,
+    };
+  });
 });
 
 describe('WalkthroughStep — content rendering', () => {
@@ -114,17 +144,21 @@ describe('WalkthroughStep — hint reveals', () => {
     expect(screen.getByText('Try nmap.')).toBeInTheDocument();
   });
 
-  it('reveals progressive hints one level at a time', async () => {
+  it('shows the first two progressive hints for free and sells deeper hints', async () => {
     const progressiveHints: ProgressiveHintLevel[] = [
       { level: 1, content: 'Think about ports.' },
       { level: 2, content: 'Try nmap -p 8080.' },
+      { level: 3, content: 'Check the service banner.' },
+      { level: 4, content: 'Look for the default credential.' },
     ];
     renderStep({ progressiveHints } as never);
     const user = userEvent.setup();
-    expect(screen.queryByText('Think about ports.')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Need a hint?' }));
     expect(screen.getByText('Think about ports.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Need another hint?' }));
     expect(screen.getByText('Try nmap -p 8080.')).toBeInTheDocument();
+    expect(screen.queryByText('Check the service banner.')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Reveal for 5 CP' }));
+    expect(await screen.findByText('Check the service banner.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reveal for 10 CP' })).toBeInTheDocument();
+    expect(mockSpendCp).toHaveBeenCalledWith('hint:level2', 'step-1');
   });
 });

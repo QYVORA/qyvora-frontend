@@ -13,7 +13,6 @@ import { LabListingSkeleton } from '@/features/student/components/StudentSkeleto
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
-import { getLabCpCost } from '@/features/student/data/simulations/labAccess';
 
 interface RequiredCommandStep {
   phase: KillChainPhase;
@@ -42,7 +41,7 @@ const getRequiredCommandSteps = (scenario: KillChainScenario): RequiredCommandSt
 };
 
 const KillChainLab = () => {
-  const { isLocked, purchaseLab, loading } = useLabAccess();
+  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
   const {
     activeScenario,
     completedSteps,
@@ -143,9 +142,11 @@ const KillChainLab = () => {
       celebrationTitle={activeScenario?.title || ''}
       celebrationCp={activeScenario?.cpReward || 0}
       listingContent={
-        <LearningAccordion
+        <>
+          <p className="mb-3 type-meta text-text-secondary">CP balance: <span className="text-accent">{balance} CP</span></p>
+          <LearningAccordion
           items={KILL_CHAIN_SCENARIOS.map((s) => {
-            const cpCost = getLabCpCost(s.id);
+            const cpCost = getLabPrice(s.id);
             const locked = isLocked(s.id);
             return {
               id: s.id,
@@ -168,7 +169,8 @@ const KillChainLab = () => {
               } : undefined,
             };
           })}
-        />
+          />
+        </>
       }
       relatedContent={<RelatedContent {...getRelatedContentForLab('killchain')} title="Continue This Topic" />}
       walkthroughContent={
