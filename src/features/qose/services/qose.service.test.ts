@@ -31,7 +31,7 @@ describe('qose.service', () => {
     await expect(getQoseInfo()).resolves.toEqual({ bootcamp: { id: 'bc_qose' } });
     await expect(getQoseRegistration()).resolves.toEqual({ registered: false, bootcampId: 'bc_qose' });
 
-    expect(getMock).toHaveBeenNthCalledWith(1, '/qose/info');
+    expect(getMock).toHaveBeenNthCalledWith(1, '/qose/me');
     expect(getMock).toHaveBeenNthCalledWith(2, '/qose/registration');
   });
 

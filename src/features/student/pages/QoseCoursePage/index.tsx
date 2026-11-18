@@ -12,20 +12,45 @@ import {
   LAB_MODULE_MATRIX,
   getUnifiedLabById,
 } from '@/features/student/data/labs';
-import type { Course, Module, Room } from '@/features/student/components/bootcamp-course/types';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
+import type { Course, Module } from '@/features/student/components/bootcamp-course/types';
 import { asArray } from '@/shared/utils/safeData';
 import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
 
 const QOSE_BOOTCAMP_ID = 'qose';
 
-/**
- * QOSE programme overview.
- *
- * QOSE is delivered as a 12-week lab-led programme. Each week maps to the
- * practical labs in the shared lab matrix, so this page is the QOSE-specific
- * learning destination instead of dropping paid students into the general lab
- * catalogue. Opening a lab uses the existing protected lab walkthrough.
- */
+type UnifiedLab = NonNullable<ReturnType<typeof getUnifiedLabById>>;
+
+interface RoomView {
+  id: string;
+  title: string;
+  overview: string;
+  completed: boolean;
+  locked: boolean;
+  route: string;
+}
+
+interface ModuleView {
+  moduleId: number;
+  title: string;
+  week: string;
+  description: string;
+  rooms: RoomView[];
+  labs: UnifiedLab[];
+  completed: boolean;
+  locked: boolean;
+  progress: number;
+}
+
+interface PhaseView {
+  id: string;
+  title: string;
+  codename: string;
+  modules: ModuleView[];
+  completed: boolean;
+  progress: number;
+}
+
 const QoseCoursePage = () => {
   const { data: overview, loading: overviewLoading } = useStudentOverview();
   const [course, setCourse] = useState<Course | null>(null);
@@ -40,10 +65,7 @@ const QoseCoursePage = () => {
         setCourse(payload && typeof payload === 'object' ? {
           id: String(payload.id || ''),
           title: String(payload.title || ''),
-          modules: asArray<Module>(payload.modules).map((mod) => ({
-            ...mod,
-            rooms: asArray<Room>(mod?.rooms),
-          })),
+          modules: asArray<Module>(payload.modules),
         } : null);
       })
       .catch(() => {
@@ -57,44 +79,67 @@ const QoseCoursePage = () => {
     };
   }, []);
 
-  const modules = useMemo(
-    () =>
-      LAB_MODULE_MATRIX.map((entry, index) => {
-        const courseModule = course?.modules?.find((module) => module.moduleId === index + 1);
-        const labs = entry.labs
+  const phaseViews = useMemo<PhaseView[]>(() => {
+    const apiModules = course?.modules ?? [];
+    return QOSE_BOOTCAMP_CONFIG.phases.map((phase) => {
+      const moduleIds = [...new Set(phase.rooms.map((room) => room.moduleId ?? 0))].filter(Boolean);
+      const modules = moduleIds.map((moduleId): ModuleView => {
+        const configRooms = phase.rooms.filter((room) => room.moduleId === moduleId);
+        const apiModule = apiModules.find((item) => item.moduleId === moduleId);
+        const codename = `QOSE-M${String(moduleId).padStart(2, '0')}`;
+        const matrixEntry = LAB_MODULE_MATRIX.find((entry) => entry.module === codename);
+        const labs = (matrixEntry?.labs ?? [])
           .map((labId) => getUnifiedLabById(labId))
-          .filter((lab): lab is NonNullable<typeof lab> => Boolean(lab));
-        const rooms = courseModule?.rooms || [];
-        const completedRooms = (rooms ?? []).filter((room) => room.completed).length;
-        const progress = rooms.length ? Math.round((completedRooms / rooms.length) * 100) : 0;
-
+          .filter((lab): lab is UnifiedLab => Boolean(lab));
+        const rooms = configRooms.map((room): RoomView => {
+          const title = String(room.title || '').toLowerCase();
+          const apiRoom = apiModule?.rooms?.find(
+            (item) => String(item.title || '').toLowerCase() === title,
+          );
+          return {
+            id: room.id,
+            title: room.title,
+            overview: room.overview,
+            completed: Boolean(apiRoom?.completed),
+            locked: Boolean(apiModule?.locked || apiRoom?.locked),
+            route: `/dashboard/bootcamps/qose/phases/${phase.id}/rooms/${room.id}`,
+          };
+        });
+        const completedRooms = rooms.filter((room) => room.completed).length;
         return {
-          ...entry,
-          description: courseModule?.description || '',
-          locked: Boolean(courseModule?.locked),
-          completed: (rooms ?? []).length > 0 && completedRooms === (rooms ?? []).length,
-          progress,
+          moduleId,
+          title: matrixEntry?.title || apiModule?.title || configRooms[0]?.moduleTitle || codename,
+          week: matrixEntry?.week || `Week ${moduleId}`,
+          description: apiModule?.description || '',
+          rooms,
           labs,
+          completed: rooms.length > 0 && completedRooms === rooms.length,
+          locked: Boolean(apiModule?.locked),
+          progress: rooms.length ? Math.round((completedRooms / rooms.length) * 100) : 0,
         };
-      }),
-    [course],
-  );
+      });
+      const allRooms = modules.flatMap((module) => module.rooms);
+      const completedRooms = allRooms.filter((room) => room.completed).length;
+      return {
+        id: phase.id,
+        title: phase.title,
+        codename: phase.codename,
+        modules,
+        completed: allRooms.length > 0 && completedRooms === allRooms.length,
+        progress: allRooms.length ? Math.round((completedRooms / allRooms.length) * 100) : 0,
+      };
+    });
+  }, [course]);
 
-  const totalRooms = (course?.modules || []).reduce((sum, module) => sum + (module.rooms ?? []).length, 0);
-  const completedRooms = (course?.modules || []).reduce(
-    (sum, module) => sum + (module.rooms ?? []).filter((room) => room.completed).length,
-    0,
-  );
-  const progress = totalRooms ? Math.round((completedRooms / totalRooms) * 100) : 0;
-  const completedWeeks = modules.filter((module) => module.completed).length;
-  const nextModule = modules.find((module) => !module.completed && !module.locked) || modules[0];
+  const allRooms = phaseViews.flatMap((phase) => phase.modules.flatMap((module) => module.rooms));
+  const completedRooms = allRooms.filter((room) => room.completed).length;
+  const progress = allRooms.length ? Math.round((completedRooms / allRooms.length) * 100) : 0;
+  const nextRoom = allRooms.find((room) => !room.completed && !room.locked);
 
   if (overviewLoading || loading) {
     return (
       <div className="min-h-dvh bg-canvas px-[var(--app-gutter,12px)] py-16">
-        <p className="type-body-sm text-text-secondary" role="status">
-          Loading QOSE programme…
-        </p>
+        <p className="type-body-sm text-text-secondary" role="status">Loading QOSE programme…</p>
       </div>
     );
   }
@@ -143,22 +188,22 @@ const QoseCoursePage = () => {
       />
       <LearningWorkspaceShell
         kicker="QYVORA · QOSE"
-        title={course?.title || 'Offensive Security Engineer Bootcamp'}
-        description="Twelve weeks, one engagement cycle. Each week opens the practical labs that carry its topic."
+        title={course?.title || QOSE_BOOTCAMP_CONFIG.title}
+        description="Twelve weeks, six phases, one engagement cycle. Complete each room checkpoint to unlock the next step."
         backTo="/dashboard"
         backLabel="Back to Dashboard"
         icon={<img src={qoseLogo} alt="" />}
         heroArtSrc={qoseLogo}
         stats={[
           { label: 'progress', value: `${progress}%`, accent: true },
-          { label: 'weeks', value: `${completedWeeks}/${modules.length}` },
-          { label: 'rooms', value: `${completedRooms}/${totalRooms}` },
+          { label: 'phases', value: `${phaseViews.filter((phase) => phase.completed).length}/${phaseViews.length}` },
+          { label: 'rooms', value: `${completedRooms}/${allRooms.length}` },
         ]}
-        progress={{ value: progress, label: `${completedRooms}/${totalRooms} rooms` }}
+        progress={{ value: progress, label: `${completedRooms}/${allRooms.length} rooms` }}
         actions={
-          nextModule?.labs[0] ? (
-            <Button to={nextModule.labs[0].route}>
-              Continue QOSE labs
+          nextRoom ? (
+            <Button to={nextRoom.route}>
+              Continue QOSE
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           ) : (
@@ -166,53 +211,82 @@ const QoseCoursePage = () => {
           )
         }
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {modules.map((module) => (
-            <Card key={module.module} className="flex flex-col gap-4 p-5 md:p-6">
-              <div className="flex items-start justify-between gap-3">
+        <div className="space-y-6">
+          {phaseViews.map((phase) => (
+            <Card key={phase.id} className="flex flex-col gap-5 p-5 md:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">
-                    {module.week}
+                    {phase.codename}
                   </p>
-                  <h2 className="mt-1 text-lg font-bold text-text-primary">{module.title}</h2>
+                  <h2 className="mt-1 text-lg font-bold text-text-primary">{phase.title}</h2>
                 </div>
-                {module.completed ? (
+                {phase.completed ? (
                   <Badge variant="success" size="sm">
                     <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
                     Complete
                   </Badge>
-                ) : module.locked ? (
-                  <Badge variant="warning" size="sm">
-                    <Lock className="mr-1 h-3 w-3" aria-hidden="true" />
-                    Locked
-                  </Badge>
                 ) : (
-                  <Badge variant="accent" size="sm">
-                    {module.progress}%
-                  </Badge>
+                  <Badge variant="accent" size="sm">{phase.progress}%</Badge>
                 )}
               </div>
 
-              {module.description && (
-                <p className="type-body-sm text-text-secondary">{module.description}</p>
-              )}
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                {phase.modules.map((module) => (
+                  <div key={module.moduleId} className="rounded-2xl border border-border p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">
+                          {module.week}
+                        </p>
+                        <h3 className="mt-1 text-base font-bold text-text-primary">{module.title}</h3>
+                      </div>
+                      <Badge variant={module.locked ? 'warning' : 'accent'} size="sm">
+                        {module.locked ? 'Locked' : `${module.progress}%`}
+                      </Badge>
+                    </div>
 
-              <div className="mt-auto flex flex-wrap gap-2">
-                {(module.labs ?? []).map((lab) => (
-                  <Button
-                    key={lab.id}
-                    to={module.locked ? undefined : lab.route}
-                    variant="secondary"
-                    size="sm"
-                    disabled={module.locked}
-                    aria-disabled={module.locked}
-                  >
-                    {lab.title}
-                  </Button>
+                    {module.description && (
+                      <p className="type-body-sm mt-3 text-text-secondary">{module.description}</p>
+                    )}
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {module.rooms.map((room) => (
+                        <Button
+                          key={room.id}
+                          to={room.locked ? undefined : room.route}
+                          variant={room.completed ? 'secondary' : 'primary'}
+                          size="sm"
+                          disabled={room.locked}
+                          aria-disabled={room.locked}
+                          title={room.overview}
+                        >
+                          {room.completed ? (
+                            <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
+                          ) : room.locked ? (
+                            <Lock className="mr-1 h-3 w-3" aria-hidden="true" />
+                          ) : null}
+                          {room.title}
+                        </Button>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
+                      {module.labs.map((lab) => (
+                        <Button
+                          key={lab.id}
+                          to={module.locked ? undefined : lab.route}
+                          variant="ghost"
+                          size="sm"
+                          disabled={module.locked}
+                          aria-disabled={module.locked}
+                        >
+                          {lab.title}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
                 ))}
-                {!(module.labs ?? []).length && (
-                  <span className="type-meta text-text-muted">Labs for this week are being prepared.</span>
-                )}
               </div>
             </Card>
           ))}

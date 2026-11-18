@@ -33,6 +33,8 @@ export interface QoseRegistrationWindow {
   classesBeginAt: string;
   isOpen: boolean;
   enforced: boolean;
+  graceOpen?: boolean;
+  graceNote?: string;
 }
 
 export interface QoseInfo {
@@ -124,7 +126,7 @@ export interface QoseVerificationResult {
 const data = <T>(response: { data: T }): T => response.data;
 
 export const getQoseInfo = async (): Promise<QoseInfo> =>
-  data(await request.get<QoseInfo>('/qose/info'));
+  data(await request.get<QoseInfo>('/qose/me'));
 
 export const getQoseRegistration = async (): Promise<QoseRegistrationState> =>
   data(await request.get<QoseRegistrationState>('/qose/registration'));

@@ -8,12 +8,13 @@ import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
+import { getBootcampConfig } from '@/features/student/constants/qoseBootcampConfig';
 import StepCard from '@/features/student/components/bootcamp-room/StepCard';
 import QuizModal from '@/features/student/components/bootcamp-room/QuizModal';
 import RoomCompletionCelebration from '@/features/student/components/bootcamp-room/RoomCompletionCelebration';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
+import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
 import { LearningTaskAccordion } from '@/shared/components/learning/LearningTaskAccordion';
 import type { LearningTask } from '@/shared/components/learning/LearningTaskAccordion';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
@@ -52,6 +53,10 @@ const BootcampRoomPage: React.FC = () => {
   }>();
 
   const phaseId = phaseIdParam || (moduleId ? `phase${moduleId}` : undefined);
+  const isQose = String(bootcampId || '').trim().toLowerCase() === 'qose';
+  const config = getBootcampConfig(bootcampId);
+  const backTo = isQose ? `/dashboard/bootcamps/${bootcampId || 'qose'}` : '/dashboard/labs';
+  const bootcampLogo = isQose ? qoseLogo : hpbLogo;
   const navigate = useNavigate();
   const { addToast } = useToast();
 
@@ -118,12 +123,28 @@ const BootcampRoomPage: React.FC = () => {
     finally { if (mountedRef.current) setApiLoading(false); }
   }, [bootcampId, addToast]);
 
+  const findRoomContext = useCallback((phId: string | undefined, rmId: string | undefined) => {
+    if (!phId || !rmId || !apiCourse) return null;
+    const phaseConfig = config.phases.find((item) => item.id === phId);
+    const configRoom = phaseConfig?.rooms.find((item) => item.id === rmId);
+    if (!configRoom) return null;
+    const title = String(configRoom.title || '').toLowerCase();
+    for (const apiModule of apiCourse.modules ?? []) {
+      const apiRoom = (apiModule.rooms ?? []).find(
+        (item) => String(item.title || '').toLowerCase() === title,
+      );
+      if (apiRoom) return { apiModule, apiRoom, configRoom };
+    }
+    return null;
+  }, [apiCourse, config]);
+
   const markRoomComplete = async (phId: string, rmId: string) => {
     try {
-      const phaseNum = parseInt(phId.replace('phase', ''), 10);
-      const roomNum = parseInt(rmId.replace('room', ''), 10);
-      const backendRoomId = phaseNum * 100 + roomNum;
-      const response = await request.post<{ reward?: { points?: number } }>(`/student/modules/${phaseNum}/rooms/${backendRoomId}/complete`, {});
+      const context = findRoomContext(phId, rmId);
+      const phaseNum = context?.apiModule.moduleId ?? parseInt(phId.replace('phase', ''), 10);
+      const roomNum = context?.apiRoom.roomId
+        ?? phaseNum * 100 + (config.phases.find((item) => item.id === phId)?.rooms.findIndex((item) => item.id === rmId) ?? 0) + 1;
+      const response = await request.post<{ reward?: { points?: number } }>(`/student/modules/${phaseNum}/rooms/${roomNum}/complete`, {});
       if (response.data?.reward?.points) setCompletionCpEarned(response.data.reward.points);
       setShowCompleteOverlay(true);
       loadCourseData();
@@ -133,7 +154,7 @@ const BootcampRoomPage: React.FC = () => {
       // because no graded quiz pass exists, route the user back to the quiz.
       if (err?.response?.status === 403 && err?.response?.data?.code === 'quiz_required') {
         setQuizPassed(false);
-        const phaseConfig = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phId);
+        const phaseConfig = (config.phases ?? []).find((p) => p.id === phId);
         const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === rmId);
         const checkpointIdx = (roomConfig?.steps ?? []).length ?? 0;
         setCurrentStepIdx(checkpointIdx);
@@ -158,13 +179,14 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (!phaseId || !roomId || !bootcampId || apiLoading || bootcampStatus !== 'enrolled') return;
-    const phaseNum = parseInt(phaseId.replace('phase', ''), 10);
-    const roomNum = parseInt(roomId.replace('room', ''), 10);
-    const backendRoomId = phaseNum * 100 + roomNum;
+    const context = findRoomContext(phaseId, roomId);
+    if (!context) return;
+    const moduleId = context.apiModule.moduleId;
+    const apiRoomId = context.apiRoom.roomId;
     const controller = new AbortController();
     const callSessionOpen = async () => {
       try {
-        await request.post(`/student/modules/${phaseNum}/rooms/${backendRoomId}/session-open`, {}, { signal: controller.signal });
+        await request.post(`/student/modules/${moduleId}/rooms/${apiRoomId}/session-open`, {}, { signal: controller.signal });
       } catch (err: any) {
         if (err?.name === 'CanceledError' || err?.name === 'AbortError') return;
         if (err?.response?.status === 403) return;
@@ -174,12 +196,12 @@ const BootcampRoomPage: React.FC = () => {
     };
     callSessionOpen();
     return () => controller.abort();
-  }, [phaseId, roomId, bootcampId, apiLoading, bootcampStatus, addToast]);
+  }, [phaseId, roomId, bootcampId, apiLoading, bootcampStatus, addToast, findRoomContext]);
 
   useEffect(() => {
     if (!apiLoading && bootcampStatus === 'not_enrolled' && redirectCountRef.current < MAX_REDIRECTS) {
       redirectCountRef.current += 1;
-      navigate('/dashboard/labs', { replace: true });
+      navigate(backTo, { replace: true });
     }
   }, [apiLoading, bootcampStatus, navigate]);
 
@@ -200,7 +222,7 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (apiLoading || !phaseId || !roomId) return;
-    const phaseConfig = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phaseId);
+    const phaseConfig = (config.phases ?? []).find((p) => p.id === phaseId);
     const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === roomId);
     if (!roomConfig || currentStepIdx >= (roomConfig.steps ?? []).length) return;
 
@@ -215,7 +237,7 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (apiLoading || !phaseId || !roomId) return;
-    const phaseConfig = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phaseId);
+    const phaseConfig = (config.phases ?? []).find((p) => p.id === phaseId);
     const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === roomId);
     const targetId = roomConfig && currentStepIdx >= (roomConfig.steps ?? []).length
       ? 'room-final-quiz'
@@ -224,34 +246,28 @@ const BootcampRoomPage: React.FC = () => {
   }, [apiLoading, phaseId, roomId, currentStepIdx, prefersReducedMotion]);
 
   const completedRooms = new Set<string>();
-  if (apiCourse) {
-    (apiCourse.modules ?? []).forEach((mod) => {
-      const matchPhase = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase());
-      if (matchPhase) {
-        (mod.rooms ?? []).forEach((apiRoom) => {
-          const matchRoom = (matchPhase.rooms ?? []).find((r) => r.title.toLowerCase() === String(apiRoom.title || '').toLowerCase());
-          if (matchRoom) {
-            if (apiRoom.completed) completedRooms.add(`${matchPhase.id}:${matchRoom.id}`);
-          }
-        });
-      }
+  (config.phases ?? []).forEach((phaseConfig) => {
+    (phaseConfig.rooms ?? []).forEach((configRoom) => {
+      const context = findRoomContext(phaseConfig.id, configRoom.id);
+      if (context?.apiRoom.completed) completedRooms.add(`${phaseConfig.id}:${configRoom.id}`);
     });
-  }
+  });
 
-  const phase = (BOOTCAMP_CONFIG.phases ?? []).find((p) => p.id === phaseId);
+  const phase = (config.phases ?? []).find((p) => p.id === phaseId);
   const room = (phase?.rooms ?? []).find((r) => r.id === roomId);
   const roomSteps = room?.steps ?? [];
-  const moduleNumber = phaseId ? Number.parseInt(phaseId.replace('phase', ''), 10) : Number.NaN;
-  const apiModule = apiCourse?.modules?.find((mod) => mod.moduleId === moduleNumber);
-  const apiRoom = apiModule?.rooms?.find(
-    (apiRoomItem) => String(apiRoomItem.title || '').toLowerCase() === String(room?.title || '').toLowerCase(),
-  );
+  const context = findRoomContext(phaseId, roomId);
+  const apiModule = context?.apiModule;
+  const apiRoom = context?.apiRoom;
   const isRoomLocked =
     courseLoadError || !apiModule || !apiRoom || Boolean(apiModule.locked || apiRoom.locked);
   const isRoomComplete = completedRooms.has(`${phaseId}:${roomId}`);
   const quizModuleId = apiModule ? String(apiModule.moduleId) : '';
   const quizCourseId = apiCourse?.id || bootcampId || '';
-  const quizRoomId = room ? String((phase?.rooms ?? []).findIndex((r) => r.id === roomId) + 1) : '';
+  const apiRoomIndex = apiModule?.rooms?.findIndex(
+    (item) => String(item.title || '').toLowerCase() === String(room?.title || '').toLowerCase(),
+  ) ?? -1;
+  const quizRoomId = apiRoomIndex >= 0 ? String(apiRoomIndex + 1) : '';
 
   const goToStep = (idx: number) => {
     const isCheckpoint = Boolean(room && idx >= roomSteps.length);
@@ -294,7 +310,7 @@ const BootcampRoomPage: React.FC = () => {
         <div className="w-full bg-canvas min-h-dvh">
           <SEO
             title={roomTitle}
-            description={`Complete the "${roomTitle}" room in the Hacker Protocol Bootcamp on QYVORA.`}
+            description={`Complete the "${roomTitle}" room in ${config.title} on QYVORA.`}
             noindex
           />
           <div className="w-full px-3 pt-8 pb-16 md:px-4 md:pb-20 lg:px-6 lg:pb-24">
@@ -304,9 +320,9 @@ const BootcampRoomPage: React.FC = () => {
                 title={"Room not found."}
                 description={"This room doesn't exist in the bootcamp config."}
                 action={
-                  <Button to="/dashboard/labs" variant="secondary">
+                  <Button to={backTo} variant="secondary">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    {"Back to Labs"}
+                    {isQose ? 'Back to QOSE programme' : 'Back to Labs'}
                   </Button>
                 }
               />
@@ -320,9 +336,9 @@ const BootcampRoomPage: React.FC = () => {
                     : "This room is locked. Your instructor will unlock it when it's time."
                 }
                 action={
-                  <Button to="/dashboard/labs" variant="secondary">
+                  <Button to={backTo} variant="secondary">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    {"Back to Labs"}
+                    {isQose ? 'Back to QOSE programme' : 'Back to Labs'}
                   </Button>
                 }
               />
@@ -397,7 +413,7 @@ const BootcampRoomPage: React.FC = () => {
         show={showCompleteOverlay} roomTitle={room.title} cpEarned={completionCpEarned}
         onClose={() => {
           setShowCompleteOverlay(false);
-          navigate('/dashboard/labs');
+          navigate(backTo);
         }}
       />
 
@@ -405,10 +421,10 @@ const BootcampRoomPage: React.FC = () => {
         kicker={`${phase.codename} - ${phase.title}`}
         title={room.title}
         description={room.overview}
-        backTo="/dashboard/labs"
-        backLabel={"Back to Labs"}
-        icon={<img src={hpbLogo} alt="" />}
-        heroArtSrc={hpbLogo}
+        backTo={backTo}
+        backLabel={isQose ? 'Back to QOSE programme' : 'Back to Labs'}
+        icon={<img src={bootcampLogo} alt="" />}
+        heroArtSrc={bootcampLogo}
         stats={[
           { label: "min", value: room.estimatedMinutes },
           { label: "steps", value: roomSteps.length },

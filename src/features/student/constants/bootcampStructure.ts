@@ -33,6 +33,8 @@ export interface BootcampRoom {
   id: string;       // e.g. "room1"
   title: string;    // MUST match backend room title exactly (case-insensitive)
   overview: string;
+  moduleId?: number;
+  moduleTitle?: string;
   estimatedMinutes: number; // Estimated time to complete this room
   steps: BootcampStep[];
 }
