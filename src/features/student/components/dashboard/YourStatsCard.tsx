@@ -104,7 +104,7 @@ const YourStatsCard = ({
 
       <div className="p-[var(--app-card-pad)] pt-4">
       {metrics.length > 0 ? (
-        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
+        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
           {metrics.map((metric) => (
             <div
               key={metric.key}

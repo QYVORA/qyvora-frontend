@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import DashboardPromoRow from '../DashboardPromoRow';
 import { renderDashboard } from './renderDashboard';
 
@@ -32,5 +32,13 @@ describe('DashboardPromoRow', () => {
   it('renders without API data', async () => {
     const { container } = renderDashboard(<DashboardPromoRow />);
     await waitFor(() => expect(container).toBeInTheDocument());
+  });
+
+  it('keeps the community actions aligned at the bottom of the card', async () => {
+    renderDashboard(<DashboardPromoRow />);
+
+    const join = await screen.findByRole('link', { name: /join whatsapp/i });
+    expect(join.parentElement).toHaveClass('justify-end');
+    expect(join.closest('section')).not.toHaveClass('sm:flex-row');
   });
 });

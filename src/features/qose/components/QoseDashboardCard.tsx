@@ -39,7 +39,7 @@ const QoseDashboardCard = () => {
 
   if (!visible || !state) return null;
 
-  const stages = asArray<QoseStageLedgerEntry>(state?.stages);
+  const stages = asArray<QoseStageLedgerEntry>(state.stages);
   const registered = state.registered;
   const fullyPaid = registered && state.remainingMinor <= 0;
   const partial = registered && state.amountPaidMinor > 0 && state.remainingMinor > 0;
@@ -58,7 +58,7 @@ const QoseDashboardCard = () => {
     : '';
 
   const title = !registered
-    ? 'QOSE Cohort 1 is open'
+    ? 'QOSE registration grace period'
     : fullyPaid
       ? 'QOSE seat secured'
       : locked
@@ -72,7 +72,7 @@ const QoseDashboardCard = () => {
               : 'Finish your QOSE registration';
 
   const body = !registered
-    ? 'The 12-week Offensive Security Engineer bootcamp follows HPB. Register and start with GH₵300.'
+    ? 'The published deadline has passed, but a grace period is open. Register and start with GH₵300.'
     : fullyPaid
       ? 'Tuition fully paid. Open your QOSE programme and continue the weekly labs.'
       : locked
@@ -84,9 +84,9 @@ const QoseDashboardCard = () => {
             : `${formatGhs(state.remainingMinor)} remaining on your ${state.paymentPlan === 'full' ? 'full payment' : 'instalment'} plan${dueDate ? ` · next due ${dueDate}` : ''}.`;
 
   return (
-    <Card tone="feature" className="flex flex-col gap-5 p-[var(--app-card-pad)] md:flex-row md:items-center md:justify-between md:gap-6">
+    <Card tone="feature" className="flex h-full flex-col gap-4 p-[var(--app-card-pad)]">
       <div className="flex min-w-0 items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-surface-raised p-1.5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-surface-raised p-1.5">
           <img
             src={qoseLogo}
             alt=""
@@ -99,7 +99,7 @@ const QoseDashboardCard = () => {
           <p className="type-kicker uppercase tracking-[0.12em] text-accent">
             {'QOSE · Cohort 1'}
           </p>
-          <h2 className="mt-1 text-lg font-black uppercase tracking-tight text-text-primary md:text-xl">
+          <h2 className="mt-1 text-lg font-bold leading-snug text-text-primary md:text-xl">
             {title}
           </h2>
           <p className="type-body-sm mt-1 text-text-secondary">{body}</p>
@@ -109,7 +109,7 @@ const QoseDashboardCard = () => {
         to={fullyPaid ? '/dashboard/bootcamps/qose' : '/dashboard/qose'}
         variant={fullyPaid ? 'secondary' : 'primary'}
         trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-        className="shrink-0"
+        className="mt-1 w-full justify-center"
       >
         {fullyPaid ? 'Open QOSE programme' : registered ? 'Continue payment' : 'View QOSE'}
       </Button>

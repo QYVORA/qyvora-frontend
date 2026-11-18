@@ -120,7 +120,7 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
 
       <Link
         to="/dashboard/competitive"
-        className="mt-4 inline-flex items-center gap-1 border-t border-border-subtle pt-3 text-sm font-medium text-accent hover:underline"
+        className="mt-4 inline-flex min-h-[44px] items-center gap-1 border-t border-border-subtle pt-3 text-sm font-medium text-accent hover:underline"
       >
         View the full leaderboard <ArrowRight className="h-3 w-3" aria-hidden="true" />
       </Link>

@@ -38,11 +38,11 @@ const DashboardPromoRow = () => {
     'https://whatsapp.com/channel/0029Vb8Aw6L5EjxzLY6L2m1V';
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)]">
+    <div className="grid min-w-0 grid-cols-1 items-stretch gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)]">
       <Card
         as="section"
         tone="hero"
-        className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:p-5"
+        className="flex h-full flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:p-5"
       >
         <div className="min-w-0">
           <p className="type-meta inline-flex items-center gap-1.5 text-accent">
@@ -52,7 +52,7 @@ const DashboardPromoRow = () => {
           <h2 className="mt-0.5 text-base font-bold text-text-primary sm:text-lg">
             The mobile app goes where you go
           </h2>
-          <p className="mt-0.5 line-clamp-1 text-sm text-text-secondary">
+          <p className="mt-0.5 line-clamp-2 text-sm text-text-secondary">
             Keep your streak, labs and alerts in your pocket. Install QYVORA and pick up training between sessions.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -79,15 +79,15 @@ const DashboardPromoRow = () => {
         <Card
           as="section"
           tone="feature"
-          className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 md:p-5"
+          className="flex h-full flex-col justify-between gap-4 p-4 md:p-5"
         >
           <div className="min-w-0">
             <h2 className="text-base font-bold text-text-primary">Join our community</h2>
-            <p className="mt-0.5 line-clamp-1 text-sm text-text-secondary">
+            <p className="mt-1 line-clamp-2 text-sm text-text-secondary">
               Get cohort updates, lab drops and help from other operators.
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-1 self-start sm:self-auto">
+          <div className="flex w-full items-center justify-end gap-1">
             <Button
               href={communityHref}
               external

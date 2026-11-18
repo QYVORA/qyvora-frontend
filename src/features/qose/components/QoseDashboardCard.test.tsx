@@ -59,7 +59,7 @@ describe('QoseDashboardCard', () => {
 
     renderCard();
 
-    expect(await screen.findByText('QOSE Cohort 1 is open')).toBeInTheDocument();
+    expect(await screen.findByText('QOSE registration grace period')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /View QOSE/i })).toHaveAttribute('href', '/dashboard/qose');
   });
 
