@@ -12,6 +12,7 @@ interface LabCardProps {
   route: string;
   accentColor: string;
   tags?: string[];
+  accessLabel?: string;
 }
 
 /**
@@ -35,7 +36,17 @@ const LAB_PREFIXES: Record<string, string> = {
   'attack-paths': 'apath-',
 };
 
-const LabCard: React.FC<LabCardProps> = ({ id, title, description, difficulty, cpReward, route, accentColor, tags }) => {
+const LabCard: React.FC<LabCardProps> = ({
+  id,
+  title,
+  description,
+  difficulty,
+  cpReward,
+  route,
+  accentColor,
+  tags,
+  accessLabel,
+}) => {
   const { user } = useAuth();
 
   const prefix = LAB_PREFIXES[id];
@@ -43,9 +54,7 @@ const LabCard: React.FC<LabCardProps> = ({ id, title, description, difficulty, c
     ? [...getAllCompletedLabIds()].some((scenarioId) => scenarioId.startsWith(prefix))
     : false;
 
-  const actionLabel = completed
-    ? "Completed"
-    : "Start";
+  const actionLabel = completed ? 'Completed' : 'Start';
 
   return (
     <LearningCard
@@ -60,6 +69,7 @@ const LabCard: React.FC<LabCardProps> = ({ id, title, description, difficulty, c
       actionLabel={actionLabel}
       progress={completed ? 100 : undefined}
       tags={tags}
+      accessLabel={accessLabel}
     />
   );
 };

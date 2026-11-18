@@ -13,6 +13,7 @@ import {
   buildBootcampRoomLabs,
   HACKER_PROTOCOL_BOOTCAMP_ID,
   PRACTICAL_LABS,
+  QOSE_BOOTCAMP_ID,
   UNIFIED_LABS,
 } from '@/features/student/data/labs';
 import type { BootcampCatalogueCourse, UnifiedLab } from '@/features/student/data/labs';
@@ -38,12 +39,15 @@ const getPhaseVariant = (phaseId?: string): HpbVariant | undefined => {
 };
 
 const getRoomProgress = (lab: UnifiedLab): number => {
-  if (!lab.phaseId || !lab.id.startsWith('hpb:')) return 0;
-  const roomId = lab.id.split(':')[2];
+  if (lab.source !== 'bootcamp' || !lab.phaseId) return 0;
   const totalSteps = lab.lessonsCount;
-  if (!roomId || !totalSteps) return 0;
+  if (!totalSteps) return 0;
 
-  const parsed = readStoredJson(`hpb_viewedSteps_${lab.phaseId}_${roomId}`, stepIndexesSchema, []);
+  const [, phaseId, roomId] = lab.id.split(':');
+  if (!phaseId || !roomId) return 0;
+
+  const storagePrefix = lab.bootcampId === QOSE_BOOTCAMP_ID ? 'qose_viewedSteps' : 'hpb_viewedSteps';
+  const parsed = readStoredJson(`${storagePrefix}_${phaseId}_${roomId}`, stepIndexesSchema, []);
   const viewed = new Set(parsed.filter((step) => step < totalSteps));
   return Math.round((viewed.size / totalSteps) * 100);
 };
@@ -57,24 +61,44 @@ const LabsPage = () => {
 
     const loadBootcampRooms = async () => {
       try {
-        const { BOOTCAMP_CONFIG } = await import('@/features/student/constants/bootcampConfig');
-        let course: BootcampCatalogueCourse | undefined;
+        const [{ BOOTCAMP_CONFIG }, { QOSE_BOOTCAMP_CONFIG }] = await Promise.all([
+          import('@/features/student/constants/bootcampConfig'),
+          import('@/features/student/constants/qoseBootcampConfig'),
+        ]);
+
+        let hpbCourse: BootcampCatalogueCourse | undefined;
+        let qoseCourse: BootcampCatalogueCourse | undefined;
+        let accessWarning = false;
 
         try {
           const response = await request.get(
             `/student/course?bootcampId=${encodeURIComponent(HACKER_PROTOCOL_BOOTCAMP_ID)}`,
           );
-          course = response.data as BootcampCatalogueCourse;
+          hpbCourse = response.data as BootcampCatalogueCourse;
         } catch {
-          if (!cancelled) {
-            addToast('Could not confirm bootcamp access. Rooms remain protected until access is available.', 'error');
-          }
+          accessWarning = true;
+        }
+
+        try {
+          const response = await request.get(
+            `/student/course?bootcampId=${encodeURIComponent(QOSE_BOOTCAMP_ID)}`,
+          );
+          qoseCourse = response.data as BootcampCatalogueCourse;
+        } catch {
+          // QOSE is paid/restricted for many students; rooms remain discoverable but locked.
         }
 
         if (!cancelled) {
-          setBootcampLabs(
-            buildBootcampRoomLabs(BOOTCAMP_CONFIG, HACKER_PROTOCOL_BOOTCAMP_ID, course),
-          );
+          if (accessWarning) {
+            addToast(
+              'Some bootcamp access could not be confirmed. Restricted Labs remain protected until access is available.',
+              'error',
+            );
+          }
+          setBootcampLabs([
+            ...buildBootcampRoomLabs(BOOTCAMP_CONFIG, HACKER_PROTOCOL_BOOTCAMP_ID, hpbCourse),
+            ...buildBootcampRoomLabs(QOSE_BOOTCAMP_CONFIG, QOSE_BOOTCAMP_ID, qoseCourse),
+          ]);
         }
       } catch {
         if (!cancelled) addToast('Could not load bootcamp learning experiences.', 'error');
@@ -105,6 +129,17 @@ const LabsPage = () => {
             ? Math.min(progress ?? 0, 99)
             : progress;
         const phaseVariant = getPhaseVariant(lab.phaseId);
+        const associationTags = lab.associations?.map((association) => association.label) ?? [];
+        const tags =
+          lab.source === 'bootcamp'
+            ? Array.from(new Set([...associationTags, ...lab.tags]))
+            : Array.from(
+                new Set([
+                  ...associationTags,
+                  ...(lab.isNew ? ['New'] : []),
+                  ...lab.tags.filter((tag) => !associationTags.includes(tag)),
+                ]),
+              );
 
         return {
           key: lab.id,
@@ -118,15 +153,12 @@ const LabsPage = () => {
           description: shortDescription(lab.description),
           duration: lab.estimatedMinutes ? `${lab.estimatedMinutes} min` : undefined,
           lessonsCount: lab.lessonsCount,
-          tags:
-            lab.source === 'bootcamp'
-              ? lab.tags
-              : lab.isNew
-                ? ['New']
-                : undefined,
-          badge: phaseVariant ? (
-            <HpbAvatar variant={phaseVariant} className="h-14 w-14 shrink-0" />
-          ) : undefined,
+          tags,
+          badge:
+            lab.source === 'bootcamp' && phaseVariant && lab.bootcampId !== QOSE_BOOTCAMP_ID ? (
+              <HpbAvatar variant={phaseVariant} className="h-14 w-14 shrink-0" />
+            ) : undefined,
+          accessLabel: lab.isLocked ? lab.accessLabel : undefined,
           actionLabel: lab.isLocked
             ? 'Locked'
             : isCompleted
@@ -137,7 +169,8 @@ const LabsPage = () => {
           progress:
             isCompleted ? 100 : progressValue && progressValue > 0 ? progressValue : undefined,
           muted: lab.isLocked,
-        } satisfies LearningCatalogueItem;
+          bootcampId: lab.bootcampId,
+        } satisfies LearningCatalogueItem & { bootcampId?: string };
       }),
     [labs],
   );
@@ -184,7 +217,7 @@ const LabsPage = () => {
           gridClassName="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3"
           showSearch
           searchPlaceholder="Search Labs…"
-          filterLabel={(id) => (id === 'all' ? 'All levels' : id.charAt(0).toUpperCase() + id.slice(1))}
+          filterLabel={(id) => (id === 'all' ? 'All Labs' : id)}
           renderItem={(item) => {
             if (item.id && PRACTICAL_LAB_IDS.has(item.id)) {
               return (
@@ -197,11 +230,12 @@ const LabsPage = () => {
                   route={item.to ?? ''}
                   accentColor={item.accentColor ?? ''}
                   tags={item.tags}
+                  accessLabel={item.accessLabel}
                 />
               );
             }
 
-            const { key, ...cardProps } = item;
+            const { key, bootcampId: _bootcampId, ...cardProps } = item as LearningCatalogueItem & { bootcampId?: string };
             return <LearningCard key={key} {...cardProps} />;
           }}
           emptyTitle="No Labs found"

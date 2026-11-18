@@ -21,6 +21,14 @@ import { LAB_CATALOGUE } from './lab-module-matrix';
 export { HACKER_PROTOCOL_BOOTCAMP_ID } from '@/features/student/constants/bootcampIds';
 
 export type LabFormat = 'content' | 'hands-on' | 'hybrid';
+export type LabAccess = 'open' | 'enrolled' | 'paid' | 'restricted';
+
+export interface LabBootcampAssociation {
+  bootcampId: string;
+  /** Visible label/tag (e.g. HPB, QOSE). */
+  label: string;
+  access: LabAccess;
+}
 
 export interface UnifiedLab {
   /** Stable id used by progress, saved items and routes. */
@@ -39,8 +47,16 @@ export interface UnifiedLab {
   /** Where the underlying content comes from — kept for analytics only. */
   source: 'content' | 'practical' | 'bootcamp';
   tags: string[];
+  /** Bootcamp associations for discovery and access messaging (one or more). */
+  associations: LabBootcampAssociation[];
+  /** Primary access classification for this lab in the unified catalogue. */
+  access: LabAccess;
+  /** Human-readable access requirement when access is restricted. */
+  accessLabel?: string;
+  bootcampId?: string;
   phaseId?: string;
   phaseTitle?: string;
+  moduleId?: number;
   isLocked?: boolean;
   isCompleted?: boolean;
 }
@@ -70,12 +86,27 @@ export const LAB_FORMAT_SHORT_LABELS: Record<LabFormat, string> = {
   hybrid: 'Hybrid',
 };
 
+export const QOSE_BOOTCAMP_ID = 'qose';
+
 const labStatusById = new Map(LAB_CATALOGUE.map((entry) => [entry.labId, entry.status]));
+const labModuleById = new Map(LAB_CATALOGUE.map((entry) => [entry.labId, entry.module]));
 
 const formatForCourse = (course: Course): LabFormat =>
   course.lessons.some((lesson) => lesson.hasTerminal || lesson.hasCodePlayground)
     ? 'hybrid'
     : 'content';
+
+export const INDEPENDENT_ASSOCIATION: LabBootcampAssociation = {
+  bootcampId: 'independent',
+  label: 'Independent',
+  access: 'open',
+};
+
+export const QOSE_ASSOCIATION: LabBootcampAssociation = {
+  bootcampId: QOSE_BOOTCAMP_ID,
+  label: 'QOSE',
+  access: 'paid',
+};
 
 export const CONTENT_LABS: UnifiedLab[] = COURSES.map((course) => ({
   id: course.id,
@@ -87,22 +118,34 @@ export const CONTENT_LABS: UnifiedLab[] = COURSES.map((course) => ({
   estimatedMinutes: course.estimatedMinutes,
   lessonsCount: course.lessons.length,
   source: 'content',
-  tags: [course.categoryId],
+  tags: ['Independent', course.categoryId].filter(Boolean),
+  associations: [INDEPENDENT_ASSOCIATION],
+  access: 'open',
 }));
 
-export const PRACTICAL_LABS: UnifiedLab[] = LABS.map((lab: LabDef) => ({
-  id: lab.id,
-  title: lab.title,
-  description: lab.desc,
-  format: 'hands-on',
-  difficulty: lab.difficulty,
-  route: lab.route,
-  accentColor: lab.accentColor,
-  cpReward: lab.cpReward,
-  isNew: labStatusById.get(lab.id) === 'new',
-  source: 'practical',
-  tags: ['hands-on'],
-}));
+export const PRACTICAL_LABS: UnifiedLab[] = LABS.map((lab: LabDef) => {
+  const qoseModule = labModuleById.get(lab.id);
+  const isQoseLab = Boolean(qoseModule);
+  const associations = isQoseLab ? [QOSE_ASSOCIATION] : [INDEPENDENT_ASSOCIATION];
+
+  return {
+    id: lab.id,
+    title: lab.title,
+    description: lab.desc,
+    format: 'hands-on',
+    difficulty: lab.difficulty,
+    route: lab.route,
+    accentColor: lab.accentColor,
+    cpReward: lab.cpReward,
+    isNew: labStatusById.get(lab.id) === 'new',
+    source: 'practical',
+    tags: isQoseLab ? ['QOSE', 'Hands-on'] : ['Independent', 'Hands-on'],
+    associations,
+    access: isQoseLab ? 'paid' : 'open',
+    accessLabel: isQoseLab ? 'QOSE registration required' : undefined,
+    bootcampId: isQoseLab ? QOSE_BOOTCAMP_ID : undefined,
+  };
+});
 
 export const UNIFIED_LABS: UnifiedLab[] = [...PRACTICAL_LABS, ...CONTENT_LABS];
 
@@ -110,16 +153,26 @@ export const buildBootcampRoomLabs = (
   config: BootcampConfig,
   bootcampId: string,
   course?: BootcampCatalogueCourse,
-): UnifiedLab[] =>
-  (config.phases ?? []).flatMap((phase, phaseIndex) => {
+): UnifiedLab[] => {
+  const isQose = bootcampId === QOSE_BOOTCAMP_ID || config.id === QOSE_BOOTCAMP_ID;
+  const association: LabBootcampAssociation = isQose
+    ? QOSE_ASSOCIATION
+    : { bootcampId, label: 'HPB', access: 'enrolled' };
+  const accessLabel = isQose
+    ? 'QOSE registration required'
+    : 'Bootcamp enrollment required';
+
+  return (config.phases ?? []).flatMap((phase, phaseIndex) => {
     const modules = Array.isArray(course?.modules) ? course.modules : [];
-    const module = modules.find((item) => item.moduleId === phaseIndex + 1);
 
     return (phase.rooms ?? []).map((room) => {
+      const moduleId = room.moduleId ?? phaseIndex + 1;
+      const module = modules.find((item) => item.moduleId === moduleId);
       const rooms = Array.isArray(module?.rooms) ? module.rooms : [];
       const apiRoom = (rooms ?? []).find(
         (item) => item.title.trim().toLowerCase() === room.title.trim().toLowerCase(),
       );
+      const isLocked = !module || !apiRoom || Boolean(module.locked || apiRoom.locked);
 
       return {
         id: `${config.id}:${phase.id}:${room.id}`,
@@ -131,14 +184,20 @@ export const buildBootcampRoomLabs = (
         estimatedMinutes: room.estimatedMinutes,
         lessonsCount: (room.steps ?? []).length,
         source: 'bootcamp',
-        tags: [phase.codename, phase.title],
+        tags: [association.label, phase.codename, phase.title].filter(Boolean),
+        associations: [association],
+        access: association.access,
+        accessLabel: isLocked ? accessLabel : undefined,
+        bootcampId,
         phaseId: phase.id,
         phaseTitle: phase.title,
-        isLocked: !module || !apiRoom || Boolean(module.locked || apiRoom.locked),
+        moduleId,
+        isLocked,
         isCompleted: Boolean(apiRoom?.completed),
       };
     });
   });
+};
 
 export const getUnifiedLabById = (id: string): UnifiedLab | undefined =>
   UNIFIED_LABS.find((lab) => lab.id === id);

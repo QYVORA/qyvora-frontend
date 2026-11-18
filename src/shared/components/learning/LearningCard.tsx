@@ -29,6 +29,7 @@ export interface LearningCardProps {
   imageAlt?: string;
   icon?: React.ReactNode;
   tags?: string[];
+  accessLabel?: string;
   actionLabel?: string;
   actionIcon?: React.ReactNode;
   /** Set false for informational cards with no destination (the action pill would be dead). */
@@ -83,6 +84,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   imageAlt = '',
   icon,
   tags,
+  accessLabel,
   actionLabel,
   actionIcon,
   showAction = true,
@@ -225,6 +227,9 @@ export const LearningCard: React.FC<LearningCardProps> = ({
             {description}
           </p>
         )}
+        {accessLabel && (
+          <p className="text-[12px] font-medium text-warning">{accessLabel}</p>
+        )}
 
         {typeof progress === 'number' && (
           <div className="w-full bg-surface-raised h-1 rounded-full overflow-hidden my-1">
@@ -319,6 +324,14 @@ export const LearningCard: React.FC<LearningCardProps> = ({
                 Free
               </span>
             )}
+            {tags?.slice(0, 2).map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center rounded-md border border-border-subtle bg-surface-raised px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
           {!image && renderVisualSlot()}
         </div>
@@ -333,6 +346,9 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           <p className="text-xs sm:text-sm text-text-muted leading-relaxed text-text-secondary line-clamp-3 mb-2">
             {description}
           </p>
+        )}
+        {accessLabel && (
+          <p className="mb-2 text-[12px] font-medium text-warning">{accessLabel}</p>
         )}
 
         {/* Progress Bar */}

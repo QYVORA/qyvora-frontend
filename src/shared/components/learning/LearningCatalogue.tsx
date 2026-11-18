@@ -42,6 +42,35 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
 
   const filters = useMemo(() => {
+    const associationCounts = new Map<string, number>();
+    (items ?? []).forEach((item) => {
+      (item.tags ?? []).forEach((tag) => {
+        if (['Independent', 'HPB', 'QOSE'].includes(tag)) {
+          associationCounts.set(tag, (associationCounts.get(tag) ?? 0) + 1);
+        }
+      });
+    });
+
+    const associationFilters = ['Independent', 'HPB', 'QOSE']
+      .filter((tag) => (associationCounts.get(tag) ?? 0) > 0)
+      .map((tag) => ({
+        id: tag,
+        label: filterLabel?.(tag) ?? tag,
+        count: associationCounts.get(tag),
+      }));
+
+    const hasAssociations = associationFilters.length > 0;
+    if (hasAssociations) {
+      return [
+        {
+          id: 'all',
+          label: filterLabel?.('all') ?? 'All Labs',
+          count: (items ?? []).length,
+        },
+        ...associationFilters,
+      ];
+    }
+
     const counts: Record<string, number> = { all: (items ?? []).length };
     (items ?? []).forEach((item) => {
       const level = baseDifficulty(item.difficulty);
@@ -59,7 +88,7 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
     return [
       {
         id: 'all',
-        label: filterLabel?.('all') ?? "All",
+        label: filterLabel?.('all') ?? 'All',
         count: counts.all,
       },
       ...difficultyFilters,
@@ -69,14 +98,19 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
   const filteredItems = useMemo(() => {
     let result = items;
     if (activeFilter !== 'all') {
-      result = result.filter((item) => baseDifficulty(item.difficulty) === activeFilter);
+      if (['Independent', 'HPB', 'QOSE'].includes(activeFilter)) {
+        result = result.filter((item) => (item.tags ?? []).includes(activeFilter));
+      } else {
+        result = result.filter((item) => baseDifficulty(item.difficulty) === activeFilter);
+      }
     }
     if (searchQuery) {
       const q = searchQuery.trim().toLowerCase();
       result = result.filter(
         (item) =>
           item.title?.toLowerCase().includes(q) ||
-          item.description?.toLowerCase().includes(q),
+          item.description?.toLowerCase().includes(q) ||
+          (item.tags ?? []).some((tag) => tag.toLowerCase().includes(q)),
       );
     }
     return result;
