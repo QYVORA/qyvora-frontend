@@ -3,18 +3,24 @@ import { ArrowRight, BookOpen, Bug, FlaskConical, GraduationCap } from 'lucide-r
 import { COURSES } from '@/features/student/data/courses';
 import { LABS } from '@/features/student/constants/labs';
 import { PHASES } from '@/features/marketing/data/learnData';
+import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import { Card } from '@/shared/components/ui/Card';
+import { LearningCard } from '@/shared/components/learning/LearningCard';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
 import CpLogo from '@/shared/components/CpLogo';
 import Button from '@/shared/components/ui/Button';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import featuredLearningBand from '@/assets/backgrounds/featured-learning-band.webp';
 
+const QOSE_PHASES = QOSE_BOOTCAMP_CONFIG.phases;
+const QOSE_ROOM_COUNT = QOSE_PHASES.reduce((total, phase) => total + phase.rooms.length, 0);
+
 /**
  * FeaturedLearningBlock — the full learning ecosystem on one landing section.
- * Hacker Protocol Bootcamp is the flagship, featured card; courses, labs,
- * simulations and Cyber Points sit beside it as destination cards. Cards
+ * Hacker Protocol Bootcamp is the flagship, featured card; QOSE, courses,
+ * labs, simulations and Cyber Points sit beside it as destination cards. Cards
  * render naturally so the collection continues visibly below.
  */
 const FeaturedLearningBlock: React.FC = () => {
@@ -92,6 +98,27 @@ const FeaturedLearningBlock: React.FC = () => {
               </div>
             </div>
           </Card>
+
+          <LearningCard
+            type="bootcamp"
+            title={'QOSE Bootcamp'}
+            description={`Twelve weeks of offensive security engineering: ${QOSE_PHASES.length} phases, ${QOSE_ROOM_COUNT} rooms and a capstone.`}
+            to={BOOTCAMPS.qose.path}
+            badge={
+              <img
+                src={BOOTCAMPS.qose.logo}
+                alt=""
+                width={BOOTCAMPS.qose.logoWidth}
+                height={BOOTCAMPS.qose.logoHeight}
+                className="h-16 w-16 object-contain"
+              />
+            }
+            badgeText={BOOTCAMPS.qose.statusLabel}
+            duration={'12 weeks'}
+            lessonsCount={QOSE_ROOM_COUNT}
+            modulesCount={QOSE_PHASES.length}
+            actionLabel={'Explore QOSE'}
+          />
 
           {/* Labs */}
           <Card to="/learn?tab=labs" interactive className="flex min-h-[240px] flex-col gap-3 p-6">

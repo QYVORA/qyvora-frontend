@@ -415,7 +415,7 @@ const QosePage = () => {
                   description={registration.status === 'open'
                     ? `The published deadline has passed, but the grace period is open. Register and pay ${pricing.totalLabel} in full, or start with ${firstInstalmentAmount} and pay ${secondInstalmentAmount} in each of the next two months. Your seat is confirmed after the first payment is verified.`
                     : registration.status === 'pre-registration'
-                      ? "The published registration window opens 18 November and closes 14 December 2026 at 23:59 GMT. Classes began 1 December."
+                      ? "Registration details will be announced on this page and in the QOSE community group. Classes began 1 December 2026."
                       : "The published registration window has closed. Contact the QOSE team about a future cohort."}
                 >
                   {registration.status === 'open' ? (

@@ -237,32 +237,32 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
       {
         title: 'Entering the Profession',
         summary:
-          'Offensive-security methodology, the engagement lifecycle, scope and rules of engagement, attack-surface mapping, evidence and reporting.',
+          'Offensive-security methodology, the engagement lifecycle, scope and rules of engagement, professional reconnaissance, evidence and reporting.',
       },
       {
-        title: 'Web Application Security',
+        title: 'Security Foundations',
         summary:
-          'The OWASP-aligned web attack surface, validation, exploitation and reporting against an authorized target.',
+          'Web application security foundations: validation, common vulnerability classes, exploitation and reporting against authorized targets.',
       },
       {
-        title: 'Network & Systems',
+        title: 'Offensive Security Foundations',
         summary:
-          'Network- and host-level assessment: enumeration, service analysis, exploitation and privilege escalation within scope.',
+          'Advanced web and API security, followed by network enumeration, service analysis and host-level assessment within scope.',
       },
       {
-        title: 'Enterprise Security',
+        title: 'Core Technical Domains',
         summary:
-          'Active Directory and enterprise identity exposure, credential attacks and lateral movement inside a lab environment.',
+          'Linux and Windows security, followed by wireless security and the practical constraints of each domain.',
       },
       {
-        title: 'Offensive Security Engineering',
+        title: 'Advanced Offensive Operations',
         summary:
-          'Turning assessment findings into tooling, automation and repeatable method.',
+          'Active Directory foundations, enterprise attack paths, credential attacks and lateral movement inside a lab environment.',
       },
       {
-        title: 'Advanced Security Exposure',
+        title: 'Career Acceleration',
         summary:
-          'Advanced offensive exposure, culminating in the QOSE capstone and a professional security report.',
+          'Offensive security automation and advanced exposure, culminating in the QOSE capstone and a professional security report.',
       },
     ],
     ethics: ETHICS_COMMON,

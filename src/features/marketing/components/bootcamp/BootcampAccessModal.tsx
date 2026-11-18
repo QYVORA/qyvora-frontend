@@ -97,14 +97,13 @@ const BootcampAccessModalHost: React.FC = () => {
           ) : (
             <>
               <p className="text-sm font-mono leading-[2] text-text-secondary">
-                {bootcamp.name} is currently being prepared for launch. Enrollment is not
-                open on the website yet, so we are not taking sign-ups here — that would be a
-                promise we cannot keep today.
+                {bootcamp.name} is not open for website enrollment right now. Join the
+                community group for the current schedule, intake window and launch
+                announcements.
               </p>
               <p className="text-sm font-mono leading-[2] text-text-secondary">
-                The fastest way to be in the first cohort is the {bootcamp.acronym} community
-                group. You will get the launch announcement, the schedule and the intake window
-                as soon as they are confirmed.
+                The {bootcamp.acronym} group is the fastest way to hear when the next intake
+                opens or when an existing cohort changes status.
               </p>
             </>
           )}

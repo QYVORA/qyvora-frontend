@@ -2,11 +2,12 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Bug, ShieldCheck, Globe, Coins } from 'lucide-react';
 import { UNIFIED_LABS, LAB_FORMAT_SHORT_LABELS } from '@/features/student/data/labs';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
 import { PHASES } from '@/features/marketing/data/learnData';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
 import { Card } from '@/shared/components/ui/Card';
-import Badge from '@/shared/components/ui/Badge';
+import { LearningCard } from '@/shared/components/learning/LearningCard';
 import LabBadge from '@/shared/components/LabBadge';
 import CourseBadge from '@/shared/components/CourseBadge';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
@@ -29,19 +30,21 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
 
 const TAB_CTA_LABELS: Record<TabId, string> = {
   labs: 'Browse labs',
-  bootcamp: 'Explore the bootcamp',
+  bootcamp: 'Explore QOSE',
   simulations: 'Open simulations',
   cp: 'About CyberPoints',
 };
 
 const SUGGESTED_CTA: Record<TabId, string> = {
   labs: '/register',
-  bootcamp: '/register',
+  bootcamp: '/qose',
   simulations: '/simulations',
   cp: '/cp',
 };
 
 const TAB_IDS = TABS.map((tab) => tab.id);
+const QOSE_PHASES = QOSE_BOOTCAMP_CONFIG.phases;
+const QOSE_ROOM_COUNT = QOSE_PHASES.reduce((total, phase) => total + phase.rooms.length, 0);
 
 /**
  * LearnPage — the public learning discovery hub. Tabs surface each content
@@ -87,34 +90,30 @@ const LearnPage: React.FC = () => {
         ));
       case 'bootcamp':
         return [
-          <Card
+          <LearningCard
             key="qose"
+            type="bootcamp"
+            title={BOOTCAMPS.qose.name}
+            description={BOOTCAMPS.qose.tagline}
             to={BOOTCAMPS.qose.path}
-            interactive
-            className="flex min-h-[190px] flex-col gap-3 p-6"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden">
-                <img
-                  src={BOOTCAMPS.qose.logo}
-                  alt={BOOTCAMPS.qose.logoAlt}
-                  width={BOOTCAMPS.qose.logoWidth}
-                  height={BOOTCAMPS.qose.logoHeight}
-                  className="h-full w-auto max-h-full max-w-full object-contain"
-                />
-              </div>
-              <Badge variant="warning" size="sm">
-                {BOOTCAMPS.qose.statusLabel}
-              </Badge>
-            </div>
-            <h3 className="text-base font-bold text-text-primary">
-              {BOOTCAMPS.qose.name}
-            </h3>
-            <p className="type-body-sm flex-1 line-clamp-3">{BOOTCAMPS.qose.tagline}</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border-subtle pt-3">
-              <span className="type-meta">{`12 weeks · Online`}</span>
-            </div>
-          </Card>,
+            badgeText={BOOTCAMPS.qose.statusLabel}
+            duration={'12 weeks · Online'}
+            lessonsCount={QOSE_ROOM_COUNT}
+            modulesCount={QOSE_PHASES.length}
+            actionLabel={'Explore QOSE'}
+          />,
+          ...QOSE_PHASES.map((phase, index) => (
+            <LearningCard
+              key={phase.id}
+              type="bootcamp"
+              title={`Phase ${index + 1}: ${phase.title}`}
+              description={phase.rooms[0]?.moduleTitle ?? phase.codename}
+              to={BOOTCAMPS.qose.path}
+              badgeText={phase.codename}
+              lessonsCount={phase.rooms.length}
+              actionLabel={'View rooms'}
+            />
+          )),
           ...PHASES.map((phase) => {
             const hpbVariant = `phase${Number(phase.id)}` as HpbVariant;
             return (
@@ -145,13 +144,13 @@ const LearnPage: React.FC = () => {
     <div className="w-full bg-canvas">
       <SEO
         title={"Learn | QYVORA"}
-        description={"Labs, the Hacker Protocol Bootcamp, simulations and more."}
+        description={"Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp."}
       />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
           kicker="QYVORA"
           title={"Learn | QYVORA".replace(' | QYVORA', '')}
-          description={"Labs, the Hacker Protocol Bootcamp, simulations and more."}
+          description={"Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp."}
         />
 
         <UnderlineTabs

@@ -4,24 +4,25 @@
 
 import type { BreadcrumbItem } from '@/shared/components/ui/Breadcrumb';
 import type { LearningContext } from '@/shared/types/learning';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
+import { getBootcampConfig } from '@/features/student/constants/qoseBootcampConfig';
 import { getCourseById } from '@/features/student/data/courses';
 
 /**
  * Build breadcrumbs for bootcamp room pages
- * Format: Hacker Protocol Bootcamp > Phase 1: Reconnaissance > Room 2: OSINT
+ * Format: Bootcamp > Phase title > Room title
  */
 export function buildBootcampBreadcrumbs(
   context: LearningContext & { type: 'bootcamp' }
 ): BreadcrumbItem[] {
   const { bootcampId, phaseId, roomId } = context;
-  
-  const phase = (BOOTCAMP_CONFIG.phases ?? []).find(p => p.id === phaseId);
+  const config = getBootcampConfig(bootcampId);
+
+  const phase = config.phases.find(p => p.id === phaseId);
   const room = (phase?.rooms ?? []).find(r => r.id === roomId);
-  
+
   const breadcrumbs: BreadcrumbItem[] = [
     {
-      label: 'HPB',
+      label: String(bootcampId || '').trim().toLowerCase() === 'qose' ? 'QOSE' : 'HPB',
       href: `/dashboard/bootcamps/${bootcampId}`,
     },
   ];

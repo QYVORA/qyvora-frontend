@@ -43,4 +43,12 @@ describe('LearnPage lab cards', () => {
       expect(badge).toHaveClass('h-24', 'w-24');
     }
   });
+
+  it('shows the current QOSE phases and links the bootcamp CTA to QOSE', () => {
+    renderLearn('bootcamp');
+
+    expect(screen.getByRole('heading', { name: /Entering the Profession/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Career Acceleration/i })).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: /Explore QOSE/i }).length).toBeGreaterThan(0);
+  });
 });

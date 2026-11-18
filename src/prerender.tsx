@@ -296,17 +296,17 @@ const routeContent: Record<string, RouteContent> = {
   },
   '/learn': {
     title: 'Learn | QYVORA',
-    description: 'Labs, the Hacker Protocol Bootcamp, simulations and more.',
+    description: 'Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp.',
     h1: 'Learn',
-    lead: 'Labs, the Hacker Protocol Bootcamp, simulations and more.',
+    lead: 'Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp.',
     sections: [
       {
         heading: 'What is here',
         body: 'Everything QYVORA teaches is collected on one page and grouped by how you want to learn.',
         bullets: [
-          'COURSES: structured offensive security material you can work through at your own pace',
           'LABS: hands-on exercises against deliberately vulnerable targets',
-          'BOOTCAMP: the Hacker Protocol Bootcamp, our structured cohort programme',
+          'HPB: the Hacker Protocol Bootcamp, our structured five-phase foundation programme',
+          'QOSE: the offensive security engineer bootcamp with six phases, twelve weeks and forty-seven rooms',
           'SIMULATIONS: browser-based tooling you can try with no account and no setup',
           'CYBERPOINTS: the points system that tracks your progress across the platform',
         ],
@@ -314,6 +314,7 @@ const routeContent: Record<string, RouteContent> = {
     ],
     links: [
       { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'QOSE Bootcamp', href: '/qose' },
       { label: 'Simulations', href: '/simulations' },
       { label: 'Services', href: '/services' },
       { label: 'Zero Day Market', href: '/zero-day-market' },
@@ -806,15 +807,15 @@ const routeContent: Record<string, RouteContent> = {
   },
   '/qose': {
     title: 'Offensive Security Engineer Bootcamp (QOSE) | QYVORA',
-    // QOSE-COMPLETE (2026-11-06): keep static/prerendered copy aligned with the
-    // canonical Cohort 1 dates and the 3-month delivery model.
-    description: 'QOSE is a 3-month, practical-first online bootcamp that turns Hacker Protocol Bootcamp graduates into entry-level offensive-security practitioners.',
+    // Keep static/prerendered copy aligned with the canonical Cohort 1 dates,
+    // grace-period registration and 12-week delivery model.
+    description: 'QOSE is a 12-week, practical-first online bootcamp with 6 phases and 47 rooms that turns HPB graduates into entry-level offensive-security practitioners.',
     h1: 'QYVORA Offensive Security Engineer Bootcamp',
-    lead: 'Three months from Hacker Protocol Bootcamp foundations to structured, authorized assessment work. Cohort 1 registration opens 10 November 2026.',
+    lead: 'Twelve weeks, six phases and forty-seven rooms from Hacker Protocol Bootcamp foundations to structured, authorized assessment work. Cohort 1 registration is open in a grace period after the published deadline.',
     sections: [
       {
         heading: 'What it covers',
-        body: 'Offensive security operations and the engagement lifecycle, professional reconnaissance and attack-surface mapping, web application security, network and systems security, enterprise security, offensive security engineering, and advanced security exposure.',
+        body: 'Offensive security methodology, professional reconnaissance, web application security, network and systems security, enterprise attack paths, offensive security automation, and a capstone report.',
       },
       {
         heading: 'Who it is for',
@@ -822,7 +823,7 @@ const routeContent: Record<string, RouteContent> = {
       },
       {
         heading: 'Cohort 1 dates',
-        body: 'Registration opens 10 November and closes 14 November 2026 at 23:59 GMT. Classes begin 15 November 2026. The form starts a secure Paystack checkout for full payment or the first instalment; a seat is confirmed only after the first payment is verified.',
+        body: 'The published registration deadline was 14 December 2026 at 23:59 GMT. A grace period is now open, so you can still register. Classes began 1 December 2026. The form starts a secure Paystack checkout for full payment or the first instalment; a seat is confirmed only after the first payment is verified.',
       },
     ],
     links: [
@@ -1406,7 +1407,7 @@ const routeContent: Record<string, RouteContent> = {
       {
         heading: 'Bootcamps and registration',
         // Keep prerendered FAQ copy aligned with the live registration window.
-        body: 'QOSE registration opens 10 November and closes 14 November 2026 at 23:59 GMT; classes begin 15 November. Tuition is GH\u20b5800, payable in full or as GH\u20b5300 followed by GH\u20b5250 in each of the next two months. The form starts a secure Paystack checkout; a seat is confirmed only after the first payment is verified.',
+        body: 'The published QOSE registration deadline was 14 December 2026 at 23:59 GMT, but a grace period is open. Classes began 1 December 2026. Tuition is GH\u20b5800, payable in full or as GH\u20b5300 followed by GH\u20b5250 in each of the next two months. The form starts a secure Paystack checkout; a seat is confirmed only after the first payment is verified.',
       },
       {
         heading: 'Credentials and verification',

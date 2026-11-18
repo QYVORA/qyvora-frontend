@@ -4,7 +4,7 @@
  */
 
 import type { CurriculumItem, LearningItemStatus } from '@/shared/types/learning';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
+import { getBootcampConfig } from '@/features/student/constants/qoseBootcampConfig';
 import { getCourseById } from '@/features/student/data/courses';
 import { courseProgressSchema } from '@/shared/utils/storageSchemas';
 import { readStoredJson } from '@/shared/utils/safeStorage';
@@ -18,13 +18,15 @@ export function buildBootcampCurriculum(
   currentPhaseId: string,
   currentRoomId: string
 ): CurriculumItem[] {
+  const config = getBootcampConfig(bootcampId);
+
   // TODO: Fetch API data for completion status
   // For now, use static config with placeholder status logic
-  
-  return (BOOTCAMP_CONFIG.phases ?? []).map((phase, phaseIdx) => {
+
+  return config.phases.map((phase, phaseIdx) => {
     const isCurrentPhase = phase.id === currentPhaseId;
-    
-    const children: CurriculumItem[] = (phase.rooms ?? []).map((room, roomIdx) => {
+
+    const children: CurriculumItem[] = phase.rooms.map((room, roomIdx) => {
       const isCurrentRoom = room.id === currentRoomId && isCurrentPhase;
       
       // Status logic (simplified - will integrate with API data)
@@ -35,7 +37,7 @@ export function buildBootcampCurriculum(
         status = 'completed';
       }
       // Rooms in future phases are locked
-      if (phaseIdx > BOOTCAMP_CONFIG.phases.findIndex(p => p.id === currentPhaseId)) {
+      if (phaseIdx > config.phases.findIndex(p => p.id === currentPhaseId)) {
         status = 'locked';
       }
 
@@ -53,9 +55,9 @@ export function buildBootcampCurriculum(
     let sectionStatus: LearningItemStatus = 'upcoming';
     if (isCurrentPhase) {
       sectionStatus = 'active';
-    } else if (phaseIdx < BOOTCAMP_CONFIG.phases.findIndex(p => p.id === currentPhaseId)) {
+    } else if (phaseIdx < config.phases.findIndex(p => p.id === currentPhaseId)) {
       sectionStatus = 'completed';
-    } else if (phaseIdx > BOOTCAMP_CONFIG.phases.findIndex(p => p.id === currentPhaseId)) {
+    } else if (phaseIdx > config.phases.findIndex(p => p.id === currentPhaseId)) {
       sectionStatus = 'locked';
     }
 

@@ -1,4 +1,4 @@
-import { BOOTCAMP_CONFIG } from '../constants/bootcampStructure';
+import { getBootcampConfig } from '../constants/qoseBootcampConfig';
 import type { StudentOverview } from '@/core/services/responseSchemas';
 
 const DATA_SAVER_KEY = 'hs_data_saver_v1';
@@ -73,13 +73,15 @@ export function getEnrolledIds(overview: StudentOverview | null | undefined): Se
 
 export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string | null {
   if (!bootcampId) return null;
-  
+
+  const config = getBootcampConfig(bootcampId);
+
   // Build completed rooms set from API course data if provided
   const done = new Set<string>();
   const modules = Array.isArray(apiCourse?.modules) ? apiCourse.modules : [];
   modules.forEach((mod: any) => {
     // Find matching phase by title
-    const matchPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
+    const matchPhase = (config.phases ?? []).find(
       (p) => p.title.toLowerCase() === String(mod?.title || '').toLowerCase()
     );
     if (matchPhase) {
@@ -98,7 +100,7 @@ export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string
   });
 
   // Find first incomplete room
-  for (const phase of BOOTCAMP_CONFIG.phases) {
+  for (const phase of config.phases) {
     for (const room of phase.rooms) {
       const key = `${phase.id}:${room.id}`;
       if (!done.has(key)) {
@@ -108,9 +110,10 @@ export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string
   }
 
   // All rooms completed or no API data provided, return first room
-  const first = BOOTCAMP_CONFIG.phases[0]?.rooms[0];
-  if (!first) return null;
-  return `/dashboard/bootcamps/${bootcampId}/phases/${BOOTCAMP_CONFIG.phases[0].id}/rooms/${first.id}`;
+  const firstPhase = config.phases[0];
+  const first = firstPhase?.rooms[0];
+  if (!firstPhase || !first) return null;
+  return `/dashboard/bootcamps/${bootcampId}/phases/${firstPhase.id}/rooms/${first.id}`;
 }
 
 export function setLastSyncNow(scope: string): string {
