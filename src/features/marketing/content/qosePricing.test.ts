@@ -18,11 +18,13 @@ const info: QoseInfo = {
     currency: 'GHS',
   },
   registrationWindow: {
-    opensAt: '2026-11-10T00:00:00.000Z',
-    closesAt: '2026-11-15T00:00:00.000Z',
-    classesBeginAt: '2026-11-15T00:00:00.000Z',
+    opensAt: '2026-11-18T00:00:00.000Z',
+    closesAt: '2026-12-14T23:59:00.000Z',
+    classesBeginAt: '2026-12-01T00:00:00.000Z',
     isOpen: true,
     enforced: true,
+    graceOpen: true,
+    graceNote: 'Grace period open.',
   },
   plans: [
     {

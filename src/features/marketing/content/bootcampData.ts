@@ -52,37 +52,29 @@ export const BOOTCAMP_WHATSAPP_URLS = {
 export type BootcampStatus = 'open' | 'pre-registration' | 'closed';
 
 /**
- * QOSE cohort 1 registration window. Keep these UTC instants aligned with the
- * backend guard and QOSE cohort docs; Ghana observes GMT (UTC+00:00).
- * QOSE cohort date window added 2026-11-06; see core/archive/QOSE_READINESS_AUDIT_2026-11-06.md.
+ * Published QOSE registration window, retained for reporting. Registration is
+ * currently open through an explicit grace period after the deadline.
  */
-export const QOSE_REGISTRATION_OPENS_AT = Date.UTC(2026, 10, 10, 0, 0, 0);
-export const QOSE_REGISTRATION_CLOSES_AT = Date.UTC(2026, 10, 15, 0, 0, 0);
+export const QOSE_REGISTRATION_OPENS_AT = Date.UTC(2026, 10, 18, 0, 0, 0);
+export const QOSE_REGISTRATION_CLOSES_AT = Date.UTC(2026, 11, 14, 23, 59, 0);
+export const QOSE_CLASSES_BEGIN_AT = Date.UTC(2026, 11, 1, 0, 0, 0);
 
-export const getQoseRegistrationState = (now = Date.now()) => {
-  if (now < QOSE_REGISTRATION_OPENS_AT) {
-    return {
-      status: 'pre-registration' as const,
-      statusLabel: 'Registration opens 10 November 2026',
-      statusNote: 'Registration opens 10 November and closes 14 November 2026 at 23:59 GMT. Classes begin 15 November. Choose full payment or three instalments; your seat is confirmed after the first payment is verified.',
-      ctaLabel: 'Registration opens 10 Nov',
-    };
-  }
-  if (now < QOSE_REGISTRATION_CLOSES_AT) {
-    return {
-      status: 'open' as const,
-      statusLabel: 'Registration open · Closes 14 November 2026 at 23:59 GMT',
-      statusNote: 'Registration is open until 14 November 2026 at 23:59 GMT. Classes begin 15 November. Choose full payment or three instalments; your seat is confirmed after the first payment is verified.',
-      ctaLabel: 'Register & pay',
-    };
-  }
-  return {
-    status: 'closed' as const,
-    statusLabel: 'Registration closed · Classes begin 15 November 2026',
-    statusNote: 'Registration for this cohort has closed. Contact QYVORA through the community group with questions about a future cohort.',
-    ctaLabel: 'Registration closed',
-  };
-};
+export interface QoseRegistrationState {
+  status: BootcampStatus;
+  statusLabel: string;
+  statusNote: string;
+  ctaLabel: string;
+  gracePeriod: boolean;
+}
+
+export const getQoseRegistrationState = (): QoseRegistrationState => ({
+  status: 'open',
+  statusLabel: 'Registration grace period · deadline passed',
+  statusNote:
+    'The published registration deadline was 14 December 2026 at 23:59 GMT. A grace period is now open, so you can still register. Classes began 1 December 2026. Choose full payment or three instalments; your seat is confirmed after the first payment is verified.',
+  ctaLabel: 'Register & pay',
+  gracePeriod: true,
+});
 
 export interface BootcampFact {
   label: string;
@@ -215,8 +207,8 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
       'A practical-first offensive security programme that turns Hacker Protocol Bootcamp graduates into entry-level offensive-security practitioners capable of conducting structured, authorized security assessments. QOSE is not HPB 2.0 — it begins where HPB ends, with one premise: you know the tools, now learn how to conduct an engagement.',
     audience:
       'Learners who have completed the Hacker Protocol Bootcamp or hold equivalent grounding in the Linux terminal, networking, scripting, reconnaissance, web security, OSINT and basic privilege escalation. Delivery is online, on Kali Linux with VMs and containerized labs.',
-    // The getters keep QOSE status accurate across the registration window.
-    // Backend registration uses the same UTC boundaries as a server-side guard.
+    // The published window remains reporting metadata; registration is open
+    // through an explicit grace period after that deadline.
     get status() { return getQoseRegistrationState().status; },
     get statusLabel() { return getQoseRegistrationState().statusLabel; },
     get statusNote() { return getQoseRegistrationState().statusNote; },
@@ -225,8 +217,8 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     logoHeight: LOGO_SIZE.height,
     logoAlt: 'QYVORA Offensive Security Engineer Bootcamp logo',
     facts: [
-      { label: 'Registration', value: '10–14 November 2026' },
-      { label: 'Classes begin', value: '15 November 2026' },
+      { label: 'Registration', value: 'Grace period open · deadline 14 Dec 2026' },
+      { label: 'Classes begin', value: '1 December 2026' },
       { label: 'Duration', value: '3 months' },
       { label: 'Delivery', value: 'Online' },
       { label: 'Tuition', value: 'GH₵800 · 3 instalments' },

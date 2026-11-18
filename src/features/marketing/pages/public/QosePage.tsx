@@ -18,13 +18,14 @@ import {
   type QosePricing,
 } from '@/features/marketing/content/qosePricing';
 import { getQoseInfo } from '@/features/qose/services/qose.service';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
 import qoseHeaderBg from '@/assets/backgrounds/qose-header.webp';
 
 const QOSE = BOOTCAMPS.qose;
 
 const QOSE_COHORT_DETAILS = [
-  'Registration: 10–14 November 2026 (closes 23:59 GMT)',
-  'Classes begin 15 November 2026',
+  'Published registration deadline: 14 December 2026 (grace period open)',
+  'Classes began 1 December 2026',
   'Three months, delivered online',
   'Kali Linux, VMs and containerized labs',
   'Prerequisite: Hacker Protocol Bootcamp',
@@ -37,14 +38,20 @@ const QOSE_COHORT_DETAILS = [
  * documentation. Cohort 1 registration is date-gated in UTC and the public
  * form starts a Paystack checkout; the seat is confirmed only after the first
  * payment is verified server-side.
- * Cohort date and copy alignment added 2026-11-06; see core readiness audit.
+ * Cohort dates are reported from the published window; registration is open
+ * through an explicit grace period.
  *
- * Structure mirrors `/hpb` exactly: the same `ProgrammeHeroCard` over its own
- * mapped scene, the same facts strip, the same card primitives and the same
- * mapped CTA card.
+ * Structure mirrors `/hpb`: the same hero card, facts strip, phase cards,
+ * room index, ethics card and mapped CTA card, using QOSE content throughout.
  */
 const QosePage = () => {
-  // Refresh the date-gated CTA while the page remains open across a boundary.
+  const phases = QOSE_BOOTCAMP_CONFIG.phases;
+
+  const scrollToRooms = (anchorId: string) => () => {
+    document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Refresh the CTA state while the page remains open across a boundary.
   const [registration, setRegistration] = useState(() => getQoseRegistrationState());
   const [pricing, setPricing] = useState<QosePricing>(FALLBACK_QOSE_PRICING);
 
@@ -67,7 +74,9 @@ const QosePage = () => {
     };
   }, []);
 
-  const [firstInstalment, secondInstalment, thirdInstalment] = pricing.instalments;
+  const firstInstalmentAmount = pricing.instalments.at(0)?.amount ?? 'GH₵300';
+  const secondInstalmentAmount = pricing.instalments.at(1)?.amount ?? 'GH₵250';
+  const thirdInstalmentAmount = pricing.instalments.at(2)?.amount ?? 'GH₵250';
 
   return (
     <div className="w-full bg-canvas">
@@ -84,8 +93,11 @@ const QosePage = () => {
           kicker={"QYVORA · Bootcamp"}
           status={
             <>
-              <Badge variant={registration.status === 'open' ? 'success' : 'warning'} size="md">
-                {registration.status === 'open'
+              <Badge
+                variant={registration.status === 'open' && !registration.gracePeriod ? 'success' : 'warning'}
+                size="md"
+              >
+                {registration.status === 'open' && !registration.gracePeriod
                   ? <CheckCircle2 className="mr-1.5 h-3 w-3" aria-hidden="true" />
                   : <Clock className="mr-1.5 h-3 w-3" aria-hidden="true" />}
                 {registration.statusLabel}
@@ -135,7 +147,7 @@ const QosePage = () => {
                 {"Full payment or three instalments."}
               </h2>
               <p className="type-body mt-3 max-w-2xl text-text-secondary">
-                {`Registration opens 10 November and closes 14 November 2026 at 23:59 GMT. Classes begin 15 November. Pay the full ${pricing.totalLabel} or start with ${firstInstalment?.amount || 'GH₵300'}, then ${secondInstalment?.amount || 'GH₵250'} in month 2 and ${thirdInstalment?.amount || 'GH₵250'} in month 3. A seat is confirmed only after the payment is verified on our server.`}
+                {`The published registration deadline was 14 December 2026 at 23:59 GMT; a grace period is open. Classes began 1 December. Pay the full ${pricing.totalLabel} or start with ${firstInstalmentAmount}, then ${secondInstalmentAmount} in month 2 and ${thirdInstalmentAmount} in month 3. A seat is confirmed only after the payment is verified on our server.`}
               </p>
             </div>
 
@@ -249,28 +261,106 @@ const QosePage = () => {
                 id="qose-phases-title"
                 className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
               >
-                {"Six phases, twelve weeks, one engagement cycle"}
+                {"Six phases, twelve modules, forty-seven rooms"}
               </h2>
               <p className="type-body mt-3 max-w-2xl text-text-secondary">
-                {"Students move through the same engagement cycle again and again at increasing depth — reconnaissance, enumeration, attack surface, validation, exploitation, privilege escalation, lateral movement, evidence and report."}
+                {"Pick a phase to jump straight to its rooms below. The same engagement cycle repeats at increasing depth — reconnaissance, enumeration, attack surface, validation, exploitation, privilege escalation, lateral movement, evidence and report."}
               </p>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {(QOSE.phases ?? []).map((phase, index) => (
-                <LearningCard
-                  key={phase.title}
-                  type="bootcamp"
-                  showAction={false}
-                  badge={
-                    <span className="flex h-14 w-14 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 font-mono text-lg font-black text-accent">
-                      {String(index + 1).padStart(2, '0')}
+              {phases.map((phase, index) => {
+                const rooms = phase.rooms;
+                const minutes = rooms.reduce((sum, room) => sum + (room.estimatedMinutes || 0), 0);
+                const hours = Math.max(1, Math.round((minutes / 60) * 10) / 10);
+                return (
+                  <LearningCard
+                    key={phase.id}
+                    type="bootcamp"
+                    onClick={scrollToRooms(`qose-rooms-${phase.id}`)}
+                    badge={
+                      <span className="flex h-14 w-14 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 font-mono text-lg font-black text-accent">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    }
+                    title={phase.title}
+                    duration={`${hours}h`}
+                    lessonsCount={rooms.length}
+                    actionLabel={"Rooms"}
+                    className="min-h-[240px]"
+                  />
+                );
+              })}
+            </div>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section aria-labelledby="qose-rooms-heading" className="mt-14 md:mt-20">
+            <div className="mb-6 md:mb-8">
+              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+                {"Room index"}
+              </span>
+              <h2
+                id="qose-rooms-heading"
+                className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+              >
+                {"Rooms by phase"}
+              </h2>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              {phases.map((phase) => (
+                <Card
+                  key={phase.id}
+                  id={`qose-rooms-${phase.id}`}
+                  className="scroll-mt-24 overflow-hidden p-0"
+                >
+                  <div className="flex min-h-[56px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 md:px-7">
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="type-label shrink-0 uppercase tracking-[0.12em] text-text-tertiary">
+                        {`Phase ${phase.id.replace('phase', '')}`}
+                      </span>
+                      <span className="text-sm font-bold uppercase tracking-tight text-text-primary md:text-base">
+                        {phase.title}
+                      </span>
                     </span>
-                  }
-                  title={phase.title}
-                  description={phase.summary}
-                  className="min-h-[240px]"
-                />
+                    <span className="type-meta shrink-0">
+                      {`${phase.rooms.length} rooms`}
+                    </span>
+                  </div>
+
+                  <ul className="border-t border-border-subtle">
+                    {phase.rooms.map((room) => (
+                      <li
+                        key={room.id}
+                        className="flex flex-col gap-1 border-b border-border-subtle px-5 py-4 last:border-b-0 md:flex-row md:items-baseline md:gap-6 md:px-7"
+                      >
+                        <span className="type-label shrink-0 text-accent md:w-28">
+                          {`Room ${room.id}`}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-bold text-text-primary">
+                            {room.title}
+                          </span>
+                          {room.moduleTitle && (
+                            <span className="type-meta mt-1 block text-text-tertiary">
+                              {room.moduleTitle}
+                            </span>
+                          )}
+                          {room.overview && (
+                            <span className="type-body-sm mt-1 block text-text-muted">
+                              {room.overview}
+                            </span>
+                          )}
+                        </span>
+                        <span className="type-meta shrink-0 md:w-24 md:text-right">
+                          {room.estimatedMinutes ? `${room.estimatedMinutes}m` : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
               ))}
             </div>
           </section>
@@ -315,12 +405,18 @@ const QosePage = () => {
               <div id="qose-enrol" className="scroll-mt-24">
                 <ProgrammeCtaCard
                   kicker={"Enrolment"}
-                  title={registration.status === 'closed' ? "Registration closed" : "QOSE Cohort 1 · Classes begin 15 November 2026"}
+                  title={
+                    registration.status === 'closed'
+                      ? "Registration closed"
+                      : registration.gracePeriod
+                        ? "QOSE Cohort 1 · Registration grace period"
+                        : "QOSE Cohort 1 · Classes began 1 December 2026"
+                  }
                   description={registration.status === 'open'
-                    ? `Register and pay ${pricing.totalLabel} in full, or start with ${firstInstalment?.amount || 'GH₵300'} and pay ${secondInstalment?.amount || 'GH₵250'} in each of the next two months. Your seat is confirmed after the first payment is verified.`
+                    ? `The published deadline has passed, but the grace period is open. Register and pay ${pricing.totalLabel} in full, or start with ${firstInstalmentAmount} and pay ${secondInstalmentAmount} in each of the next two months. Your seat is confirmed after the first payment is verified.`
                     : registration.status === 'pre-registration'
-                      ? "Registration opens 10 November and closes 14 November 2026 at 23:59 GMT. This cohort's classes begin 15 November."
-                      : "This cohort's registration window has closed. Contact the QOSE team about a future cohort."}
+                      ? "The published registration window opens 18 November and closes 14 December 2026 at 23:59 GMT. Classes began 1 December."
+                      : "The published registration window has closed. Contact the QOSE team about a future cohort."}
                 >
                   {registration.status === 'open' ? (
                     <QoseRegistrationForm

@@ -92,7 +92,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'qose-dates',
         question: 'When does the next QOSE cohort start?',
         answer:
-          'Registration opens 10 November and closes 14 November 2026 at 23:59 GMT. Classes begin 15 November. QOSE runs for three months.',
+          'The published registration deadline was 14 December 2026 at 23:59 GMT, but a grace period is open. Classes began 1 December. QOSE runs for three months.',
         links: [{ label: 'QOSE dates and tuition', to: '/qose#qose-tuition-title' }],
       },
       {
