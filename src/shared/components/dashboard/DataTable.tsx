@@ -1,7 +1,6 @@
 import { useState, useMemo, type ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { IconChevronRight, IconSearch } from '@/shared/components/icons';
-import { Skeleton } from '@/shared/components/ui';
 
 export interface Column<T> {
   key: string;
@@ -17,7 +16,6 @@ interface DataTableProps<T> {
   data: T[];
   columns: Column<T>[];
   keyExtractor: (item: T) => string;
-  loading?: boolean;
   searchable?: boolean;
   searchPlaceholder?: string;
   searchFilter?: (item: T, query: string) => boolean;
@@ -30,7 +28,7 @@ interface DataTableProps<T> {
 }
 
 function DataTable<T>({
-  data, columns, keyExtractor, loading, searchable, searchPlaceholder,
+  data, columns, keyExtractor, searchable, searchPlaceholder,
   searchFilter, pageSize: initialPageSize = 25, emptyIcon, emptyTitle, emptyAction,
   mobileCard, minWidth = 'min-w-[640px]',
 }: DataTableProps<T>) {
@@ -70,16 +68,6 @@ function DataTable<T>({
       setSortDir('asc');
     }
   };
-
-  if (loading) {
-    return (
-      <div className="space-y-2">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="h-14 rounded-xl bg-surface border border-border-subtle animate-pulse" />
-        ))}
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-4">
@@ -204,5 +192,4 @@ function DataTable<T>({
   );
 }
 
-export { Skeleton as TableSkeleton };
 export default DataTable;

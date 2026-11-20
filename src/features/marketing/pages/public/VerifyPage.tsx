@@ -8,7 +8,6 @@ import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
 import { Card } from '@/shared/components/ui/Card';
 import InlineAlert from '@/shared/components/ui/InlineAlert';
-import Skeleton from '@/shared/components/ui/Skeleton';
 import CertificateFrame from '@/shared/components/certificates/CertificateFrame';
 import {
   verifyCredential,
@@ -199,13 +198,10 @@ const VerifyPage: React.FC = () => {
         {/* Result region */}
         <div className="mt-6" role="status" aria-live="polite">
           {checking && (
-            <Card className="flex flex-col gap-4 p-5 md:p-6">
+            <Card className="p-5 md:p-6">
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 Checking credential…
               </p>
-              <Skeleton variant="text" className="w-1/3" />
-              <Skeleton variant="text" className="w-2/3" />
-              <Skeleton variant="text" className="w-1/2" />
             </Card>
           )}
 

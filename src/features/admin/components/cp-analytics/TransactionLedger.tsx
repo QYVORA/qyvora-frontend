@@ -30,6 +30,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
   loading,
   totalPages,
 }) => {
+  if (loading) return null;
 
   return (
     <div className="rounded-2xl border border-border-subtle bg-surface overflow-hidden">
@@ -59,20 +60,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
         </div>
       </div>
 
-      {loading ? (
-        <div>
-          {[0,1,2,3,4].map(i => (
-            <div key={i} className="px-5 py-3.5 flex items-center gap-3 animate-pulse">
-              <div className="w-8 h-8 rounded-lg bg-accent-dim/30 flex-none" />
-              <div className="flex-1 space-y-1.5">
-                <div className="h-3 bg-accent-dim/30 rounded w-1/3" />
-                <div className="h-2 bg-accent-dim/20 rounded w-1/2" />
-              </div>
-              <div className="w-16 h-4 bg-accent-dim/20 rounded flex-none" />
-            </div>
-          ))}
-        </div>
-      ) : txs.length === 0 ? (
+      {txs.length === 0 ? (
         <div className="py-12 text-center text-sm text-text-muted">{"No transactions found."}</div>
       ) : (
         <>

@@ -15,7 +15,7 @@
  * All actual page content is rendered by AppRouter.
  */
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { AppRouter } from './router';
@@ -24,7 +24,7 @@ import ErrorBoundary from '../shared/components/ErrorBoundary';
 import AdaptiveMode from '../shared/components/AdaptiveMode';
 import PreferencesApplier from '../shared/components/PreferencesApplier';
 import CustomCursor from '@/shared/components/cursor/CustomCursor';
-import { SplashLoader } from '../shared/components/PageLoader';
+import { PageLoadingProvider } from '../shared/components/PageLoader';
 
 export default function App() {
   useEffect(() => {
@@ -47,17 +47,6 @@ export default function App() {
       making them easy to triage in production error tracking tools.
     */
     <ErrorBoundary scope="App">
-      {/*
-        SplashLoader
-        ─────────────────────────────────────────────────────────────────────
-        A one-time, self-completing boot overlay mounted at the top of the app
-        tree, independent of Suspense and auth. On every full page load / hard
-        refresh it plays its full animation (hold → fade → remove) no matter
-        how fast the page underneath resolves, so the loader never "just
-        flashes". It removes itself and never re-appears on SPA navigation.
-      */}
-      <SplashLoader />
-
       {/*
         MotionConfig (animation defaults)
         ───────────────────────────────────────────────────────────────────────
@@ -93,6 +82,7 @@ export default function App() {
           routes resolve using the v7 rules, no future flags needed.
         */}
         <Router>
+          <PageLoadingProvider>
 
           {/*
             AdaptiveMode
@@ -135,8 +125,11 @@ export default function App() {
             component for the current URL. See router/index.tsx for the
             full route map.
           */}
-          <AppRouter />
+          <Suspense fallback={null}>
+            <AppRouter />
+          </Suspense>
 
+          </PageLoadingProvider>
         </Router>
       </MotionConfig>
     </ErrorBoundary>

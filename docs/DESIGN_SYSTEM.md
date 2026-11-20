@@ -75,13 +75,11 @@ The `Identicon` component (`src/shared/components/Identicon.tsx`) renders a jden
 - **Desktop:** two-column grid — left `AuthHero` (globe), right form column at `max-w-lg`, vertically centered (`my-auto`).
 - **No forced scroll.** Use `min-h-dvh` (natural page scroll) instead of `md:h-dvh md:overflow-y-auto`, so short forms never scroll and tall forms scroll only when needed.
 
-## Skeleton Components
+## Page Loading
 
-All skeletons must match the real component's size, scale, and structure:
+Initial page loading uses the centralized `PageLoader` from `src/shared/components/PageLoader.tsx` through `PageLoadingProvider`, `PageRouteReady`, and `usePageDataReady`. It stays visible until the page's required data and render lifecycle are ready, then the fully populated page appears.
 
-- Avatar placeholders mirror the real avatar box (e.g. `ProfileSkeleton` uses `w-16 h-16 sm:w-20 sm:h-20 rounded-2xl` to match the `ProfileIdentityBlock` identicon).
-- Card skeletons use the same grid, padding, and aspect ratios as the live cards (e.g. `aspect-square` learning cards, `aspect-[16/9]` product covers, `w-9 h-9 md:w-10 md:h-10` leaderboard avatars).
-- Icon chips, buttons, and stat cells use identical dimensions to their real counterparts.
+Do not create skeleton layouts or placeholder cards that mimic avatars, metrics, lists, or tables. Independent operations may use small spinners or `role="status"` indicators. See `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
 
 ## Scroll to Top
 

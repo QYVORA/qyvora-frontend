@@ -5,7 +5,7 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import { ScrollReveal } from '@/shared/components';
 import { LeaderboardRow, useLeaderboard, PERIODS } from '@/shared/components/leaderboard';
 import SEO from '@/shared/components/SEO';
-import { CompetitiveSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import Button from '@/shared/components/ui/Button';
 import FadeIn from '@/shared/components/ui/FadeIn';
@@ -32,6 +32,8 @@ const CompetitivePage = () => {
   const handlePeriodChange = (newPeriod: Period) => {
     setSearchParams({ period: newPeriod });
   };
+
+  usePageDataReady(loading);
 
   return (
     <FadeIn>
@@ -85,9 +87,7 @@ const CompetitivePage = () => {
           </div>
         )}
 
-        {loading ? (
-          <CompetitiveSkeleton />
-        ) : (entries ?? []).length === 0 ? (
+        {loading ? null : (entries ?? []).length === 0 ? (
           <div className="rounded-2xl border-2 border-dashed border-border py-16 text-center">
             <Trophy className="mx-auto mb-4 h-14 w-14 text-text-muted opacity-30" />
             <p className="text-lg text-text-muted font-bold">{"No operators ranked yet"}</p>

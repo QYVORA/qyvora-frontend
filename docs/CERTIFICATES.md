@@ -289,7 +289,7 @@ other dashboard page.
 - Fetches the learner's own credentials via `getUserCredentials(user.uid)` → `GET /api/credentials/user/:userId`
 - Credential cards show the programme logo, programme name, completion date, result, status badge and credential ID
 - Each card exposes **View** (opens the certificate in a `DialogContent`) and **Verify** (links to `/verify/<credentialId>`)
-- Loading uses `Skeleton` with `role="status"` / `aria-live="polite"`; failure shows an `ErrorState` rather than implying the learner has none; no credentials shows an `EmptyState`
+- Loading uses the centralized `PageLoader`; failure shows an `ErrorState` rather than implying the learner has none; no credentials shows an `EmptyState`
 
 ### Downloading Certificates ✅ IMPLEMENTED
 
@@ -392,7 +392,7 @@ registry once `GET /api/credentials/verify/:credentialId` ships.
 - **Revoked:** revocation notice — the credential no longer proves completion; no certificate
   preview is shown
 - **Not found / invalid / error:** clear InlineAlert or card with recovery guidance
-- Loading state uses `Skeleton` with `role="status"` / `aria-live="polite"` on the result region
+- Verification progress uses a local `role="status"` / `aria-live="polite"` message; initial page loading uses the centralized `PageLoader`
 
 ### API contract (spec'd — `CREDENTIAL-DATA-MODEL.md`)
 

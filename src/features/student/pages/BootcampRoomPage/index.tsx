@@ -24,9 +24,10 @@ import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import type { ApiCourse, ApiModule, ApiRoom } from '@/features/student/components/bootcamp-room/types';
 import { asArray } from '@/shared/utils/safeData';
 import SEO from '@/shared/components/SEO';
-import { BootcampRoomSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { stepIndexesSchema } from '@/shared/utils/storageSchemas';
+import { normalizeProgressionStats } from '@/shared/utils/profileDerivations';
 import PracticalExamPanel from '@/shared/components/exams/PracticalExamPanel';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -65,6 +66,7 @@ const BootcampRoomPage: React.FC = () => {
   const redirectCountRef = useRef(0);
   const MAX_REDIRECTS = 3;
   const { data: overview, refetch: refetchOverview } = useStudentOverview();
+  const progression = normalizeProgressionStats(overview?.xpSummary?.progression) ?? undefined;
 
   useEffect(() => {
     mountedRef.current = true;
@@ -308,7 +310,8 @@ const BootcampRoomPage: React.FC = () => {
     } finally { setCompleting(false); }
   };
 
-  if (apiLoading) return <BootcampRoomSkeleton />;
+  usePageDataReady(apiLoading);
+  if (apiLoading) return null;
 
   const roomTitle = room?.title || "Room";
 
@@ -371,6 +374,19 @@ const BootcampRoomPage: React.FC = () => {
         isActive={index === currentStepIdx}
         isViewed={viewedSteps.has(index)}
         hideHeader
+        progression={progression}
+        onDeckComplete={() => {
+          if (index < roomSteps.length - 1) goToStep(index + 1);
+          else if (quizModuleId) goToStep(roomSteps.length);
+          else void handleComplete();
+        }}
+        continueLabel={
+          index < roomSteps.length - 1
+            ? 'Next step'
+            : quizModuleId
+              ? 'Take checkpoint'
+              : 'Finish room'
+        }
       />
     ),
   }));

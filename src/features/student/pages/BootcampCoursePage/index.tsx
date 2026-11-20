@@ -10,7 +10,7 @@ import SEO from '@/shared/components/SEO';
 import FadeIn from '@/shared/components/ui/FadeIn';
 import Button from '@/shared/components/ui/Button';
 import EmptyState from '@/shared/components/ui/EmptyState';
-import { BootcampCourseSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import { LearningAccordion, LearningFilterStrip } from '@/shared/components/learning';
 import type { LearningAccordionItem } from '@/shared/components/learning/LearningAccordion';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
@@ -157,7 +157,8 @@ const BootcampCourse: React.FC = () => {
 
   const firstIncompleteIdx = taskItems.findIndex((item) => !item.completed && !item.locked);
 
-  if (loading || overviewLoading) return <BootcampCourseSkeleton />;
+  usePageDataReady(loading || overviewLoading);
+  if (loading || overviewLoading) return null;
 
   if (!isEnrolled) {
     return (

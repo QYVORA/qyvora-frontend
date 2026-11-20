@@ -58,9 +58,8 @@ sections" in AGENTS.md.
 
 ## Empty / error / loading states
 
-- **Loading skeleton** → `Skeleton` primitives (`src/shared/components/ui/Skeleton.tsx`),
-  page-level skeletons in `StudentSkeletons.tsx` / admin skeletons. Pulse animation
-  via the shared component.
+- **Loading** → centralized `PageLoader` (`src/shared/components/PageLoader.tsx`) gated by
+  `PageRouteReady` and `usePageDataReady`. No page-level skeletons or placeholder layouts.
 - **Error** → `ErrorState` (`src/shared/components/ui/ErrorState.tsx`).
 - **Empty** → `EmptyState` (`src/shared/components/ui/EmptyState.tsx`) — the single
   canonical empty state (dashed `border-border-subtle` panel, optional icon box,

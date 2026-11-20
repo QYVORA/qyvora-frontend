@@ -13,7 +13,7 @@ import useEngagement from '@/features/student/hooks/useEngagement';
 import { Button, Card, FadeIn } from '@/shared/components/ui';
 import PageBody from '@/shared/components/layout/PageBody';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
-import { DashboardSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import SEO from '@/shared/components/SEO';
 import StudentTour from '@/features/student/components/StudentTour';
 import StudentOnboardingModal from '@/features/student/components/StudentOnboardingModal';
@@ -163,7 +163,8 @@ const Dashboard = () => {
       return progress !== undefined && progress > 0 && progress < 100;
     })
     .map((lab) => lab.id);
-  if (bootcampsLoading || overviewLoading) return <DashboardSkeleton />;
+  usePageDataReady(bootcampsLoading || overviewLoading);
+  if (bootcampsLoading || overviewLoading) return null;
 
   return (
     <FadeIn>

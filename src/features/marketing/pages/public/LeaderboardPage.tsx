@@ -10,7 +10,8 @@ import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
-import { ErrorState, Skeleton } from '@/shared/components/ui';
+import { ErrorState } from '@/shared/components/ui';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import type { Period, LeaderboardEntry } from '@/shared/components/leaderboard';
 
 type AuthUser = ReturnType<typeof useAuth>['user'];
@@ -37,6 +38,8 @@ const LeaderboardPage = () => {
       networkFailed: "Failed to load leaderboard. Check connection and try again.",
     },
   });
+
+  usePageDataReady(!loading);
 
   const [myCohorts, setMyCohorts] = useState<Cohort[]>([]);
 
@@ -69,6 +72,8 @@ const LeaderboardPage = () => {
   const remainingCount = Math.max(total - (entries ?? []).length, 0);
 
   const podiumOrder = [podium[1], podium[0], podium[2]].filter(Boolean) as typeof podium;
+
+  if (loading) return null;
 
   return (
     <div className="min-h-full w-full bg-canvas">
@@ -142,20 +147,6 @@ const LeaderboardPage = () => {
 
           {error ? (
             <ErrorState message={error} title="Leaderboard Unavailable" bare />
-          ) : loading ? (
-            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3 md:gap-6">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`flex h-full flex-col items-center gap-3 rounded-2xl border border-border-subtle bg-surface p-6 text-center md:order-2 md:p-8 ${i === 0 ? 'md:order-2' : i === 1 ? 'md:order-1' : 'md:order-3'}`}
-                >
-                  <Skeleton variant="icon" className="h-24 w-24 rounded-full md:h-28 md:w-28" />
-                  <Skeleton variant="title" className="mt-2 w-32" />
-                  <Skeleton className="h-3 w-20" />
-                  <Skeleton variant="stat-value" className="mt-2 h-8 w-24" />
-                </div>
-              ))}
-            </div>
           ) : podium.length === 0 ? (
             <EmptyState
               icon={<Trophy className="h-6 w-6" />}

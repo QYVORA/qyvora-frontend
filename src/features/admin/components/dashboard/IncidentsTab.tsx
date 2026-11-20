@@ -4,7 +4,7 @@ import { ChevronLeft, Link2, OctagonAlert, Plus } from 'lucide-react';
 import { IconChevronRight } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
-import { Badge, ErrorState, Skeleton } from '@/shared/components/ui';
+import { Badge, ErrorState } from '@/shared/components/ui';
 import { INPUT_CLS, BTN_CLS, type IncidentItem, type IncidentStatus, type IncidentSeverity } from '../../types/admin.types';
 
 const STATUS_VARIANT: Record<IncidentStatus, 'danger' | 'warning' | 'success'> = {
@@ -122,6 +122,8 @@ const IncidentsTab = () => {
       default: return [{ label: "Reopen", status: 'open' }];
     }
   };
+
+  if (loading) return null;
 
   return (
     <div className="space-y-6">
@@ -241,9 +243,7 @@ const IncidentsTab = () => {
         </div>
       )}
 
-      {loading ? (
-        <div className="space-y-2" role="status">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} variant="card" className="h-16 rounded-xl bg-surface border border-border-subtle" />)}</div>
-      ) : error ? (
+      {error ? (
         <ErrorState message={error} title={"Incident tracker unavailable"} />
       ) : incidents.length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-border py-12 text-center">

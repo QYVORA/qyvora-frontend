@@ -8,7 +8,7 @@
 - Dark terminal theme: bg `#000000` lifting through `bg-alt #080808 → bg-card #050505 → bg-elevated #0b0b0b`. Single accent `#06B66F`. Text `#EEF0EE` (70% = secondary, 40% = muted).
 - Use design tokens as Tailwind utilities (`bg-bg-card`, `text-accent`, `border-border`). **Never raw hexes** except in flagged files (CodeBlock, Ide, topicMap).
 - Cards `rounded-2xl`. Buttons/inputs/badges `rounded-xl`/`rounded-lg`. Never mix radius scales in one component.
-- Buttons: always `<Button>`. Inputs: always `<Input>`. Skeletons: always `<Skeleton>`.
+- Buttons: always `<Button>`. Inputs: always `<Input>`. Page loading: centralized loader only (`docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`).
 - All user-visible strings through i18n `useTranslation()`.
 - All headings `font-black`; Space Grotesk applied globally (never add `font-display`). Body is JetBrains Mono.
 - Reduced motion respected in 3 layers: CSS + `MotionConfig` + `useReducedMotion()`.
@@ -183,14 +183,12 @@ ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLa
 
 **Used in:** DailyMissionCard, WeeklyOperationCard, admin IncidentsTab.
 
-### 2.7 `Skeleton` — default export
-`src/shared/components/ui/Skeleton.tsx`
+### 2.7 `PageLoader` / centralized loading — default + named exports
+`src/shared/components/PageLoader.tsx`
 
-**Props:** `{ variant?: 'text'|'card'|'icon'|'image'|'title'|'stat-value'; className? }` — all `animate-pulse bg-bg-elevated`, `aria-hidden`.
+**Named exports:** `PageLoadingProvider`, `usePageDataReady`, `PageRouteReady`, `PageReadySignal`, `DelayedPageLoader`. Default export: visual `PageLoader`.
 
-**Variants:** `text h-3 w-full rounded` · `card h-32 w-full rounded-2xl` · `icon h-12 w-12 rounded-2xl` · `image aspect-video rounded-2xl` · `title h-6 w-3/4 rounded-lg` · `stat-value h-10 w-32 rounded-lg`. **Native only** — never `react-loading-skeleton`.
-
-**Used in:** StatCard, DataTable, dashboard/landing sections, StudentSkeletons, bootcamp configs.
+**Usage:** `PageLoadingProvider` is mounted once under `BrowserRouter`; `Wrap`/router guards register route readiness with `PageRouteReady` and `usePageDataReady(...)`. Pages never render skeleton layouts. Independent operations may use their own small spinner/status indicator. See `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
 
 ### 2.8 `Tooltip` / `TooltipProvider` — named exports
 `src/shared/components/ui/Tooltip.tsx` (Radix)
@@ -203,10 +201,10 @@ ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLa
 
 ### 2.9 Other `ui/` primitives
 
-- **`FadeIn`** (default): `motion.div` opacity fade-in (mount-time, skeleton→content swaps), respects reduced motion. Props `{children, className?, duration?=0.3}`. Used on all student pages.
+- **`FadeIn`** (default): `motion.div` opacity fade-in (mount-time), respects reduced motion. Props `{children, className?, duration?=0.3}`. Used on all student pages.
 - **`ErrorState`** (default): `flex items-start gap-3 p-4 rounded-2xl border border-danger/30 bg-danger/5` with `Dobia` mascot (angry/confused) + title/message in `text-danger`. Props `{message, title?, icon?, className?, severity?, bare?}`. `bare` = centered mascot only. Used across admin + student + marketing.
 - **`FilterTabs`** (default): `role="tablist" flex gap-2 flex-wrap`; buttons `min-h-[44px] rounded-xl font-black uppercase tracking-wider`; active `bg-accent text-on-accent`, idle `bg-bg-card border-border text-text-muted`. Props `{tabs, activeKey, onChange, size?, className?}`. Used in Leaderboard period filter.
-- **`AuthImage`** (named): fetches auth-gated `/uploads/bootcamps/` blobs through axios (Bearer + 401 refresh), fallback for guests, pulse placeholder. Props `extends ImgHTMLAttributes {src?, fallback?}`. Used in market/bootcamp imagery.
+- **`AuthImage`** (named): fetches auth-gated `/uploads/bootcamps/` blobs through axios (Bearer + 401 refresh), fallback for guests, flat neutral loading box. Props `extends ImgHTMLAttributes {src?, fallback?}`. Used in market/bootcamp imagery.
 - **`StatCounter`** (default): count-up number. **DEAD — no usages.**
 - **`DottedMapOverlay`** (default): `absolute inset-0 pointer-events-none` accent dotted world map. Props `{opacity?=.24, className?}`. Used in LandingLabs/Pillars/Services + ServiceDetailPage.
 - **`SimpleHeading`** (default): **canonical dynamic section heading** — a huge `<h2>` (`font-black tracking-tight leading-[1.06]`, `compact text-3xl→5xl`, standard `text-4xl→7xl`) split into accent+primary spans, so a section heading fills/dominates its split-screen area instead of reading as a small strip. Props `{text, align?, compact?, accentWords?, accentPlacement?, accentText?, kicker?, description?, variant?, className?}`. `accentWords`/`accentPlacement` split by word count; `accentText` renders a verbatim accent phrase (for i18n two-key `title`+`titleAccent` pairs); `kicker` renders the uppercase eyebrow above; `description` renders muted mono text below (wrapped in a `space-y-4` block when kicker/description present). Now the standard for all split-screen section headings: used in `/cp` (all `compact`), ServicesPage, ServiceDetailPage, SimulationsPage, SimulationPage, and the landing sections (Market, Blogs, Quiteroot, OpenSourceTools, Leaderboard, Team), plus TermsContentSection.
@@ -218,25 +216,25 @@ ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLa
 
 Location: `src/shared/components/dashboard/` (barrel `index.ts`).
 
-### 3.1 `StatCard` + `StatCardSkeleton` — default + named
+### 3.1 `StatCard` — default
 `src/shared/components/dashboard/StatCard.tsx`
 
 **Props:**
 ```ts
 { icon?; label: string; value: ReactNode; trend?: {direction:'up'|'down'|'flat'; value; label?};
-  accent?: boolean; loading?: boolean; onClick?; href?; ...HTMLAttributes }  // forwards data-* attributes
+  accent?: boolean; onClick?; href?; ...HTMLAttributes }
 ```
 
-**Shape:** polymorphic `a`/`button`/`div` on `card-accent bg-bg-card p-5`. Icon in `w-10 h-10 rounded-xl bg-bg-elevated` (or `bg-accent/10` when `accent`); label `text-[10px] font-black uppercase tracking-[0.2em] text-text-muted`; value `font-mono text-2xl font-black tabular-nums` (accent when `accent`); trend icon `TrendingUp`(accent)/`TrendingDown`(danger)/`IconMinus`(muted). `StatCardSkeleton` = 3 skeleton blocks in `card-accent bg-bg-card p-5 space-y-4`.
+**Shape:** polymorphic `a`/`button`/`div` on `card-accent bg-bg-card p-5`. Icon in `w-10 h-10 rounded-xl bg-bg-elevated` (or `bg-accent/10` when `accent`); label `text-[10px] font-black uppercase tracking-[0.2em] text-text-muted`; value `font-mono text-2xl font-black tabular-nums` (accent when `accent`); trend icon `TrendingUp`(accent)/`TrendingDown`(danger)/`IconMinus`(muted). Page loading is handled by the centralized `PageLoader`.
 
 **Used in:** student DashboardPage (Rank / CP / Streak / Rooms), admin Overview/Security/Users/cp-analytics.
 
 ### 3.2 `DataTable` + `Column` — default + type
 `src/shared/components/dashboard/DataTable.tsx`
 
-**Props:** `{ data: T[]; columns: Column<T>[]; keyExtractor; loading?; searchable?; searchPlaceholder?; searchFilter?; pageSize?=25; emptyIcon?; emptyTitle?; emptyAction?; mobileCard?; minWidth?='min-w-[640px]' }`. `Column<T> = { key; header; render; sortable?; hideOnMobile?; className?; headerClassName? }`.
+**Props:** `{ data: T[]; columns: Column<T>[]; keyExtractor; searchable?; searchPlaceholder?; searchFilter?; pageSize?=25; emptyIcon?; emptyTitle?; emptyAction?; mobileCard?; minWidth?='min-w-[640px]' }`. `Column<T> = { key; header; render; sortable?; hideOnMobile?; className?; headerClassName? }`.
 
-**Shape:** loading → 8 skeleton rows (`h-14 rounded-xl bg-bg-card border`); search bar; desktop `<table>` uppercase sortable `<th>` + accent arrows, rows `hover:bg-accent-dim/5`; mobile falls back to `mobileCard` list; pagination with page-size select + prev/next `w-11 h-11`; dashed empty state.
+**Shape:** search bar; desktop `<table>` uppercase sortable `<th>` + accent arrows, rows `hover:bg-accent-dim/5`; mobile falls back to `mobileCard` list; pagination with page-size select + prev/next `w-11 h-11`; dashed empty state. Initial loading is handled by the centralized `PageLoader`; table-only refresh indicators use `role="status"`.
 
 **Used in:** admin Overview/Security/Users/ZeroDayMarket.
 
@@ -523,8 +521,8 @@ Location: `src/features/student/`. Shell = `AppShell` (clearance `pt-20 md:pt-24
 | Area | Primary components used |
 |---|---|
 | **Student dashboard** | `StatCard`, `SectionButton` (local), `DashboardHero`, `DailyMissionCard`, `WeeklyOperationCard`, `WeekActivity`, `ActiveDeployments`, `CpEarnHint`, `ProgressionPanel`, `SkillMatrix`, `LearningCard`, `FadeIn`, `ErrorState`, `StudentOnboardingModal`, `StudentTour` |
-| **Admin** | `StatCard`, `DataTable`, `Skeleton`, `ErrorState`, `Badge`, `Tooltip`, `Dialog`/`ConfirmDialog`, `SyncIndicator`, `AuthImage`, `BottomSheet` | 
-| **Marketing landing** | `ScrollReveal`, `Carousel`, `DragMarquee`, `LearningCard`/`CourseCard`/`LabCard`, `FilterTabs`, `LeaderboardRow`, `ErrorState`, `Skeleton` |
+| **Admin** | `StatCard`, `DataTable`, `PageLoader`, `ErrorState`, `Badge`, `Tooltip`, `Dialog`/`ConfirmDialog`, `SyncIndicator`, `AuthImage`, `BottomSheet` |
+| **Marketing landing** | `ScrollReveal`, `Carousel`, `DragMarquee`, `LearningCard`/`CourseCard`/`LabCard`, `FilterTabs`, `LeaderboardRow`, `ErrorState`, `PageLoader` |
 | **Public collections** | `CardCollection`, `ViewToggle`, `BatchPagination`, `Carousel`, `LearningCard` wrappers |
 | **Courses/labs/bootcamp learning** | `LearningToolbar`, `LearningNav`, `StepRenderer`, `StepNumberHeader`, `LearningAccordion`, `LabPage`, `TerminalWrapper`, `LearningCard`, `LearningCatalogue`, `LearningFilterStrip`, `LearningDetailShell` |
 | **Student profile** | `ProfileIdentityBlock`, `ProfileMetricsStrip`, `ModuleHeader`, `CoursesModule`, `LabsModule`, `TrophyCabinet`, `AchievementsSection`, `ActivityTimeline`, `ContributionCalendar` |
@@ -552,6 +550,6 @@ These exist but have **no active usage** — don't build on them, and prefer the
 ## How to use this document
 
 1. **Choose a component** – find it in the Table of Contents or the matrix (§14). Read its section for the exact class string + props.
-2. **Reuse, don't reinvent** – if a primitive exists (`Button`, `Input`, `Skeleton`, `Dialog`, `BottomSheet`, `Badge`, `LearningCard`, `ScrollReveal`, `Carousel`), use it. The AGENTS.md rules forbid introducing new patterns.
+2. **Reuse, don't reinvent** – if a primitive exists (`Button`, `Input`, `Dialog`, `BottomSheet`, `Badge`, `LearningCard`, `ScrollReveal`, `Carousel`) use it, and use the centralized `PageLoader` for page initialization. The AGENTS.md rules forbid introducing new patterns.
 3. **Match the visual language** – cards `rounded-2xl`, buttons `btn-*`, accent-only green `#06B66F`, `font-black uppercase tracking` micro-labels, `min-h` touch targets, token utilities only.
 4. **Mirror existing implementations** – when unsure, open the file this doc points to and copy its structure.

@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Button } from '@/shared/components/ui';
 import { RefreshCw, Home } from 'lucide-react';
 import Dobia from './Dobia';
+import { PageReadySignal } from './PageLoader';
 
 interface Props {
   children: ReactNode;
@@ -83,6 +84,7 @@ class ErrorBoundaryInner extends Component<Props, State> {
 
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
+        <PageReadySignal />
         <div className="terminal-card w-full max-w-md text-center space-y-6 p-8 border border-border">
 
           {/* Dobia mascot */}

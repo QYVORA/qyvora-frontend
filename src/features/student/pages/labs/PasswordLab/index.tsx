@@ -10,7 +10,7 @@ import RelatedContent from '@/shared/components/RelatedContent';
 import { FlowDiagram, type FlowNode, type FlowArrow } from '@/shared/components/diagrams/FlowDiagram';
 import { Diagram } from '@/shared/components/diagrams';
 import type { DiagramDefinition } from '@/shared/components/diagrams';
-import { LabListingSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
@@ -138,7 +138,8 @@ const PasswordLab = () => {
       ]
     : [];
 
-  if (loading) return <LabListingSkeleton />;
+  usePageDataReady(loading);
+  if (loading) return null;
 
   return (
     <LabPage

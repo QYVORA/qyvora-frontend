@@ -1,5 +1,4 @@
 import { Badge, Button } from '@/shared/components/ui';
-import Skeleton from '@/shared/components/ui/Skeleton';
 import type { EngagementResponse } from '@/features/student/data/missions';
 
 interface DailyMissionCardProps {
@@ -18,16 +17,7 @@ const DailyMissionCard = ({ engagement, loading }: DailyMissionCardProps) => {
     advanced: 'danger' as const,
   };
 
-  if (loading) {
-    return (
-      <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
-        <Skeleton className="mb-4 h-4 w-32" />
-        <Skeleton className="mb-3 h-6 w-48" />
-        <Skeleton className="mb-5 h-4 w-full" />
-        <Skeleton className="h-10 w-28" />
-      </div>
-    );
-  }
+  if (loading) return null;
 
   if (!mission) return null;
 

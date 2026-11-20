@@ -68,7 +68,7 @@ Most content pages use `PageBody`:
 
 | State | Visual |
 |---|---|
-| Loading | pulsing skeleton cards or rows; `role="status"` where provided |
+| Loading | centralized `PageLoader` for page initialization; small local spinner/status for independent operations |
 | Empty | dashed or bordered panel, icon tile, title, optional description + action |
 | Error | danger-tinted panel, Dobia avatar, bold title, muted error text |
 | Success | toast or inline success alert |
@@ -877,7 +877,7 @@ Member card:
 │ CP balances verified on QYVORA Chain · N operators                           │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-States: skeleton podium · empty “No operators ranked yet” · error panel.
+States: centralized page loader · empty “No operators ranked yet” · error panel.
 ```
 
 ### 3.20 CyberPoints — `/cp`
@@ -969,7 +969,7 @@ States: skeleton podium · empty “No operators ranked yet” · error panel.
 │                                          └──────────────────────────────────┘ │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ RESULT REGION — aria-live                                                    │
-│ checking skeleton → error “Verification unavailable”                         │
+│ checking status → error “Verification unavailable”                           │
 │ → “Credential not found”                                                     │
 │ → “Credential revoked” + record fields                                       │
 │ → “Credential verified” + status/block + copy link + record fields           │
@@ -1289,7 +1289,7 @@ PageHeader
   [Continue] or [Browse Courses]
 
 [Search courses…] — only when purchased courses exist
-[loading: MyCoursesSkeleton]
+[centralized PageLoader until courses are ready]
 [ErrorState: Failed to load your courses.]
 
 AVAILABLE COURSES — grid 1 / sm:2 / lg:3
@@ -1335,7 +1335,7 @@ LearningTaskAccordion
 Completion: CelebrationModal — “Course Complete”
 ```
 
-States: course not found, access skeleton, “Course Not Unlocked”, completed lesson persisted locally.
+States: course not found, centralized page loader, “Course Not Unlocked”, completed lesson persisted locally.
 
 ### 6.4 Bootcamp course — `/dashboard/bootcamps/:bootcampId`
 
@@ -1370,7 +1370,7 @@ LearningWorkspaceShell
 ### 6.5 Bootcamp room — `/dashboard/bootcamps/:bootcampId/phases/:phaseId/rooms/:roomId`
 
 ```text
-Loading: BootcampRoomSkeleton
+Loading: centralized PageLoader
 
 LOCKED / MISSING
 LearningWorkspaceShell
@@ -1495,7 +1495,7 @@ PageHeader
 
 Period tabs: [All Time] [This Week] [This Month]
 
-[loading: CompetitiveSkeleton]
+[centralized PageLoader until leaderboard data is ready]
 [error banner]
 
 Desktop header:
@@ -1631,7 +1631,7 @@ PageHeader
   Your verifiable credentials — view, verify and download each certificate…
 
 [ErrorState: Could not load certificates]
-or [loading: 3 card skeletons, grid sm:2 xl:3]
+or [centralized PageLoader until credentials are ready]
 or
   [CertificateClaimCard]
     Certificate ready · Claim your HPB certificate
@@ -1728,7 +1728,7 @@ empty: “No active sessions found.”
 
 ```text
 LOADING
-skeleton title + text + two payment-plan cards
+centralized PageLoader until registration data is ready
 
 ERROR
 ErrorState “QOSE registration unavailable” [Try again]
@@ -1870,7 +1870,7 @@ All admin screens are inside `AdminLayout`, at `/mr-robot/dashboard?tab=<tab>`.
 │ Last updated: HH:MM:SS                    error: Failed to sync… [Retry]     │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-First load: 4-card skeleton grid.
+First load: centralized `PageLoader` until admin data is ready.
 ```
 
 ### 7.2 Overview — `?tab=overview`

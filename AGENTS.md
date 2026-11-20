@@ -65,7 +65,7 @@ h2 compact bento sections: **title only, no description**.
 - **Learning Cards**: all learning items (labs, courses, bootcamp phases, lessons, related items) MUST use the canonical `LearningCard` component derived from the preferred Lab Card visual reference.
 - **Buttons**: always use `<Button>` component for CTAs. Raw buttons need `.btn-primary`/`.btn-secondary`/`.btn-danger` classes (or a documented exception — see `docs/UI-PATTERN-INVENTORY.md` §2b-i: sim/tool/walkthrough interactives, canvas controls, input adornments, `role="switch"`/segmented controls, row-level action links, admin table actions). Never add ad-hoc glow drop-shadows to buttons.
 - **Inputs**: always use `<Input>` component (`@/shared/components/ui/Input`). Standard style: `bg-bg-card border border-border rounded-xl py-3 px-4 text-text-primary focus:border-accent outline-none font-mono text-sm`.
-- **Skeletons**: always use native `@/shared/components/ui/Skeleton.tsx` with pulse animation. Never import third-party `react-loading-skeleton` or its CSS.
+- **Loading**: page initialization uses the centralized `PageLoader` via `PageLoadingProvider`, `PageRouteReady`, and `usePageDataReady`; never create skeleton layouts or page-specific loading placeholders. Independent operations keep their own small spinner/status indicator. See `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
 - **Dialogs**: desktop use `DialogContent` (Radix), mobile use `BottomSheet`. Always pass `title`, always have `aria-describedby`
 - **Icons**: `lucide-react` only. Named imports. No emoji as icons
 - **i18n**: all user-facing strings through `useTranslation()`
@@ -128,7 +128,7 @@ h2 compact bento sections: **title only, no description**.
 - `useNavInvert` hook + `data-nav-invert` attributes
 - `PublicBottomNav`, `StudentBottomNav`, `GoCodeCarousel`, `CardGrid` components
 - Bottom navigation on any surface (mobile = shared topbar + hamburger `MobileMenu`)
-- `react-loading-skeleton` package imports
+- Skeleton components, skeleton layouts, or `react-loading-skeleton` imports
 - Dual walkthrough toolbars (`WalkthroughToolbar`)
 - A second overlay system (`OverlayManager` — overlay gating is `usePopupManager` only)
 - Legacy layouts/components (`LandingLayout`, `StudentLayout`, `Navbar`, `Footer`, `RoomTopBar`)

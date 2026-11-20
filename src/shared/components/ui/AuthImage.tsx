@@ -105,7 +105,7 @@ export const AuthImage: React.FC<AuthImageProps> = ({
   if (loading) {
     return (
       <div
-        className={`animate-pulse bg-border/30 ${className}`}
+        className={`bg-border/30 ${className}`}
         style={style}
       />
     );

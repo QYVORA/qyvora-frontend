@@ -60,9 +60,10 @@ describe('NotificationList', () => {
     expect(screen.queryByRole('button', { name: /payment confirmed/i })).toBeNull();
   });
 
-  it('renders skeleton rows while loading', () => {
-    render(<NotificationList items={[unread]} loading />);
+  it('renders no placeholder rows while loading', () => {
+    const { container } = render(<NotificationList items={[unread]} loading />);
     expect(screen.queryByText('New badge unlocked')).toBeNull();
+    expect(container.firstChild).toBeNull();
   });
 
   it('renders the empty state when there are no notifications', () => {

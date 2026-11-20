@@ -66,7 +66,7 @@ const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) 
           <div className="mb-1.5 flex items-center justify-between gap-3">
             <span className="type-meta">Progress to {nextName}</span>
             <span className="font-mono text-[11px] font-bold text-accent">
-              {pointsToNext > 0 ? `${pointsToNext} CP to go` : `${progress}%`}
+              {pointsToNext > 0 ? `${pointsToNext} XP to go` : `${progress}%`}
             </span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-surface-raised">
@@ -75,7 +75,7 @@ const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) 
         </div>
       ) : (
         <p className="mt-4 type-body-sm text-text-secondary">
-          You have reached the top of the current progression ladder. Keep earning CP to stay ahead.
+          You have reached the top of the current progression ladder. Keep completing learning milestones to earn XP.
         </p>
       )}
 

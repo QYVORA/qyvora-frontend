@@ -119,11 +119,8 @@ const CertificatesModule: React.FC<CertificatesModuleProps> = ({
       />
 
       {loading ? (
-        <div className="space-y-3" role="status" aria-live="polite">
-          <span className="sr-only">Loading certificates…</span>
-          {[0, 1].map((i) => (
-            <div key={i} className="h-[72px] animate-pulse rounded-xl border border-border-subtle bg-surface-raised/60" />
-          ))}
+        <div className="py-4 text-center text-sm text-text-muted" role="status" aria-live="polite">
+          Loading certificates
         </div>
       ) : error ? (
         <p className="py-4 text-center text-sm text-text-muted">

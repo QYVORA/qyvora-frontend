@@ -1151,26 +1151,17 @@ style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
 
 ### Loading & Empty States
 
-#### Skeleton (`src/shared/components/ui/Skeleton.tsx`)
+#### Centralized page loading (`src/shared/components/PageLoader.tsx`)
 
 ```tsx
-<Skeleton variant="card" className="..." />
+<PageLoadingProvider>
+  <AppRouter />
+</PageLoadingProvider>
 ```
 
-**Variants:**
-- `text`: `h-3 w-full rounded`
-- `card`: `h-32 w-full rounded-2xl`
-- `icon`: `h-12 w-12 rounded-2xl`
-- `image`: `aspect-video w-full rounded-2xl`
-- `title`: `h-6 w-3/4 rounded-lg`
-- `stat-value`: `h-10 w-32 rounded-lg`
+`PageLoader` is the single full-screen loading overlay. `PageRouteReady` registers route/chunk readiness and `usePageDataReady(ready)` registers critical data readiness by pathname. The loader unmounts only when all gates for the current route are ready; `PageReadySignal` releases it on error-boundary fallback.
 
-**Base:**
-```css
-animate-pulse bg-border/30 aria-hidden="true"
-```
-
-**Rule:** Skeletons must match real component dimensions exactly
+**Rule:** No skeleton layouts or placeholder cards. Independent operations may use a small spinner or `role="status"` message. See `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
 
 #### EmptyState (`src/shared/components/ui/EmptyState.tsx`)
 
@@ -1457,7 +1448,7 @@ Pattern:
 | Dialog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | BottomSheet | ✓ | ✓ | | ✓ | ✓ | ✓ |
 | EmptyState | | | | ✓ | ✓ | |
-| Skeleton | | | | ✓ | ✓ | |
+| PageLoader | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | DifficultyBadge | ✓ | ✓ | | ✓ | | ✓ |
 
 ---
@@ -1620,7 +1611,7 @@ This comprehensive specification consolidates:
 ### Statistics
 
 - **Page Categories Identified:** 6 (Public Marketing, Tool Docs, Student Dashboard, Admin Dashboard, Auth, Walkthrough)
-- **Reusable Component Patterns:** 25+ (Button, Badge, Input, CardBase, CardMedia, CardStat, LearningCard, Dialog, BottomSheet, EmptyState, Skeleton, CodeBlock, etc.)
+- **Reusable Component Patterns:** 25+ (Button, Badge, Input, CardBase, CardMedia, CardStat, LearningCard, Dialog, BottomSheet, EmptyState, PageLoader, CodeBlock, etc.)
 - **Typography Levels:** 15+ (h1 variants, h2 variants, h3, kickers, body, code, etc.)
 - **Color Tokens:** 35+ (surfaces, text, borders, semantic, difficulty, code)
 - **Spacing/Layout Patterns:** 20+ (gutters, clearance, grids, width constraints)

@@ -77,8 +77,8 @@ does and WHY.
 5. Respect `prefers-reduced-motion` in `useAnimationEngine` (no autoplay, step-only).
 6. For renderer `svg`/`mermaid`: silently fall back to react-flow, dev `console.warn`, remove the
    "coming soon" UI.
-7. Lazy-load: `DiagramBlock` imports `Diagram` via `React.lazy` + `Suspense` (skeleton at the
-   computed height).
+7. Lazy-load: `DiagramBlock` imports `Diagram` via `React.lazy` + `Suspense` with a small
+   `role="status"` indicator at the computed height.
 
 ## PHASE 5 — Diagram markers in content + diagram library (D1)
 

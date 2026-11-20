@@ -39,12 +39,12 @@ The development-facing checklist distilled from the platform audit. Read this
   Learning content always `LearningCard`; product covers `aspect-[16/9]`.
 - Buttons: `<Button>` or `btn-*` classes. Raw buttons need a documented exception.
 - Inputs: `<Input>` component. Dialogs: `DialogContent`/`BottomSheet` + title +
-  `aria-describedby`. Skeletons: shared `Skeleton`, never `react-loading-skeleton`.
+  `aria-describedby`. Page loading: centralized `PageLoader`; no skeleton layouts.
 - Icons: `lucide-react` named imports + `Icon*` aliases and `Brand*`/course SVG
   assets from `@/shared/components/icons`. Brand/logo/achievement glyphs use their
   dedicated SVG components — never lucide stand-ins (see AGENTS.md Profile rules).
-- Empty/error/loading: `EmptyState` (single canonical), `ErrorState`, matching
-  skeletons. Never re-create empty states.
+- Empty/error/loading: `EmptyState` (single canonical), `ErrorState`, centralized
+  `PageLoader`. Never re-create empty states or skeleton layouts.
 
 ### Layout
 - No `max-w-*` page containers; `px-3 md:px-4 lg:px-6`; `wc-*` for content width.
@@ -61,13 +61,13 @@ The development-facing checklist distilled from the platform audit. Read this
   mode="wait"`, stable viewport heights.
 
 ### Content & state
-- Include skeleton → error → empty → data for any async view.
+- Include centralized page loading → error → empty → data for any async view.
 - All interactive states per `docs/COMPONENT_STATES.md`; a11y target
   `min-h-[48px]`, focus never suppressed.
 
 ### What NOT to do
 - Do not reintroduce anything in AGENTS.md "Do Not Reintroduce" (legacy layouts,
-  `react-loading-skeleton`, dual walkthrough toolbars, second overlay manager,
+  skeleton components, dual walkthrough toolbars, second overlay manager,
   `font-display`, `h-dvh` sections, settings topbar variant, etc.).
 - Do not add `zustand`/`@tanstack/react-query`, `NavCard`, or fork shared
   primitives into a feature folder.

@@ -110,18 +110,7 @@ const QoseTab = () => {
     void load(value);
   };
 
-  if (loading) {
-    return (
-      <div className="space-y-4" role="status" aria-label="Loading QOSE registrations">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-28 animate-pulse rounded-2xl border border-border-subtle bg-surface" />
-          ))}
-        </div>
-        <div className="h-64 animate-pulse rounded-2xl border border-border-subtle bg-surface" />
-      </div>
-    );
-  }
+  if (loading) return null;
 
   if (error) {
     return (

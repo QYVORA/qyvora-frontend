@@ -13,7 +13,7 @@ import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import { formatNumber } from '@/shared/utils/formatNumber';
-import { MarketplaceSkeleton } from '../components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { asArray } from '@/shared/utils/safeData';
 import { marketplaceProductsSchema } from '@/shared/utils/storageSchemas';
@@ -131,7 +131,8 @@ const Marketplace: React.FC = () => {
   const visibleTxRows = txRows.slice(0, visibleCount);
   const hasMore = visibleCount < txRows.length;
 
-  if (loading) return <MarketplaceSkeleton />;
+  usePageDataReady(loading);
+  if (loading) return null;
 
   return (
     <div className="min-h-full bg-canvas">

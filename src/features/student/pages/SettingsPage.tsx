@@ -12,7 +12,7 @@ import PageHeader from '../../../shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
 import SectionHeader from '../../../shared/components/ui/SectionHeader';
-import { SettingsSkeleton } from '../components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import { usePreferences } from '../../../shared/hooks/usePreferences';
 import { useThemeContext, LIGHT_THEME_ENABLED } from '../../../core/contexts/ThemeContext';
 import { SETTINGS_SECTIONS, type SettingsSectionId } from '../constants/settingsSections';
@@ -226,7 +226,8 @@ const Settings: React.FC = () => {
     setDataSaverEnabled(enabled);
   };
 
-  if (prefsLoading || loadingRecovery) return <SettingsSkeleton />;
+  usePageDataReady(prefsLoading || loadingRecovery);
+  if (prefsLoading || loadingRecovery) return null;
 
   return (
     <FadeIn>

@@ -31,7 +31,10 @@ const listEnvelopeSchema = z.union([
 
 const xpSummarySchema = z.object({
   totalXp: z.number().optional(),
+  cpPoints: z.number().optional(),
+  lifetimeXp: z.number().optional(),
   rank: z.string().optional(),
+  rankSource: z.string().optional(),
   progression: z.object({
     points: z.number().optional(),
     tierId: z.string().optional(),

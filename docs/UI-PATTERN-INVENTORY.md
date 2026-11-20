@@ -238,17 +238,22 @@ Destructive confirmation variant with cancel/confirm buttons.
 
 ## 6. Loading & Empty States
 
-### 6a. Skeleton
+### 6a. Centralized page loading
 
-**Implementation**: `src/shared/components/ui/Skeleton.tsx`
+**Implementation**: `src/shared/components/PageLoader.tsx`
 
 ```tsx
-<Skeleton variant="card" className="..." />
+<PageLoadingProvider>
+  <AppRouter />
+</PageLoadingProvider>
 ```
 
-Variants: `text` (`h-3 w-full rounded`), `card` (`h-32 w-full rounded-2xl`), `icon` (`h-12 w-12 rounded-2xl`), `image` (`aspect-video w-full rounded-2xl`), `title` (`h-6 w-3/4 rounded-lg`), `stat-value` (`h-10 w-32 rounded-lg`).
-
-All: `animate-pulse bg-border/30`, `aria-hidden="true"`.
+- `PageLoader` is the single visual full-screen loader; `DelayedPageLoader` delays mount briefly to avoid flashes.
+- `PageRouteReady` registers the route/chunk gate inside each router `Wrap`.
+- `usePageDataReady(ready)` registers critical page data readiness; the shared loader stays visible until all current-path gates are true.
+- `PageReadySignal` releases the loader when an error boundary fallback takes over.
+- Skeleton layouts are removed application-wide. Independent operations keep small spinners or `role="status"` messages.
+- Full lifecycle: `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
 
 ### 6b. EmptyState
 

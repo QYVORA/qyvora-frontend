@@ -5,7 +5,7 @@ import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import type { ContactMessage, ServiceRequestItem } from '../../types/admin.types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
-import { Skeleton, ErrorState, EmptyState } from '@/shared/components/ui';
+import { ErrorState, EmptyState } from '@/shared/components/ui';
 import { Dialog, DialogContent, ConfirmDialog } from '@/shared/components/ui/Dialog';
 
 type InboxItem = {
@@ -107,6 +107,8 @@ const InboxTab = () => {
     service: ['new', 'contacted', 'qualified', 'closed', 'archived'],
   };
 
+  if (loading) return null;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
@@ -136,9 +138,7 @@ const InboxTab = () => {
         <span className="text-xs text-text-muted font-mono">{`${total} items`}</span>
       </div>
 
-      {loading ? (
-        <div className="space-y-2" role="status">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-14 rounded-xl bg-surface border border-border-subtle animate-pulse" />)}</div>
-      ) : error ? (
+      {error ? (
         <ErrorState message={"Failed to load inbox"} title={"Inbox could not be loaded."} />
       ) : (items ?? []).length === 0 ? (
         <EmptyState icon={<Mail className="w-10 h-10 text-text-muted" />} title={"No messages yet"} />

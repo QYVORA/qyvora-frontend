@@ -46,22 +46,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="w-full space-y-8" role="status">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {[0, 1, 2].map(i => (
-            <div key={i} className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-3 animate-pulse">
-              <div className="h-4 w-24 bg-border/30 rounded" />
-              <div className="h-8 w-16 bg-border/30 rounded" />
-            </div>
-          ))}
-        </div>
-        <div className="h-28 rounded-2xl border border-border-subtle bg-surface animate-pulse" />
-        <div className="h-64 rounded-2xl border border-border-subtle bg-surface animate-pulse" />
-      </div>
-    );
-  }
+  if (loading) return null;
 
   if (error) {
     return <ErrorState message={"Bootcamp control panel could not be loaded."} title={"Bootcamp control panel unavailable"} />;

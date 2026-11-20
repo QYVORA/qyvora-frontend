@@ -1,14 +1,12 @@
 import React from 'react';
 import { cn } from '@/shared/utils/cn';
 import { formatCompact } from '@/shared/utils/formatCompact';
-import Skeleton from '@/shared/components/ui/Skeleton';
 
 export interface CompactStatCardProps {
   icon?: React.ReactNode;
   label: string;
   value: string | number;
   accent?: boolean;
-  loading?: boolean;
   className?: string;
   /** If the value is a rank string (not numeric), it will be truncated with title attribute */
   isRank?: boolean;
@@ -16,30 +14,16 @@ export interface CompactStatCardProps {
   href?: string;
 }
 
-const CompactStatCardSkeleton = () => (
-  <div className="flex h-[76px] min-w-0 flex-col justify-center gap-1.5 overflow-hidden rounded-xl border border-border-subtle bg-surface px-2.5 animate-pulse">
-    <div className="flex min-w-0 max-w-full items-center gap-1.5">
-      <Skeleton className="h-3.5 w-3.5 shrink-0 rounded" />
-      <Skeleton className="h-4 w-10 rounded" />
-    </div>
-    <Skeleton className="h-px w-full rounded-none" />
-    <Skeleton className="h-2.5 w-3/4 rounded" />
-  </div>
-);
-
 export const CompactStatCard: React.FC<CompactStatCardProps> = ({
   icon,
   label,
   value,
   accent = false,
-  loading,
   className,
   isRank = false,
   onClick,
   href,
 }) => {
-  if (loading) return <CompactStatCardSkeleton />;
-
   const valueString =
     isRank && typeof value === 'number' && Number.isFinite(value)
       ? `#${formatCompact(value)}`

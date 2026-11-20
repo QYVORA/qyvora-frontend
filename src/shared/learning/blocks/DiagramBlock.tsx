@@ -7,7 +7,7 @@
  */
 
 import React, { Suspense, lazy, useState } from 'react';
-import { X } from 'lucide-react';
+import { Loader2, X } from 'lucide-react';
 import type { DiagramBlock } from '../types/blocks';
 import type { BlockRendererProps } from '../utils/blockRegistry';
 import type { DiagramDefinition, DiagramNode } from '@/shared/components/diagrams';
@@ -16,13 +16,15 @@ const Diagram = lazy(() =>
   import('@/shared/components/diagrams').then((m) => ({ default: m.Diagram }))
 );
 
-function DiagramSkeleton() {
+function DiagramFallback() {
   return (
     <div
-      className="diagram-canvas animate-pulse rounded-2xl border border-border bg-bg-card"
+      className="diagram-canvas flex items-center justify-center rounded-2xl border border-border bg-bg-card"
       role="status"
-      aria-label="Loading diagram"
-    />
+    >
+      <span className="sr-only">Loading diagram</span>
+      <Loader2 className="h-5 w-5 animate-spin text-text-muted" aria-hidden="true" />
+    </div>
   );
 }
 
@@ -55,7 +57,7 @@ export const DiagramBlockComponent: React.FC<BlockRendererProps<DiagramBlock>> =
         </h4>
       )}
 
-      <Suspense fallback={<DiagramSkeleton />}>
+      <Suspense fallback={<DiagramFallback />}>
         <Diagram
           definition={diagramDefinition}
           className="wc-diagram"

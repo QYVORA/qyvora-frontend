@@ -28,7 +28,6 @@ const TARGET_FILES = [
   'src/shared/components/ui/PageHeader.tsx',
   'src/features/admin/layouts/AdminLayout.tsx',
   'src/features/marketing/pages/PublicProfilePage.tsx',
-  'src/features/student/components/StudentSkeletons.tsx',
   'src/features/student/components/dashboard/DashboardHero.tsx',
   'src/features/student/components/dashboard/MyLearningCard.tsx',
   'src/features/student/components/dashboard/NewLabsCard.tsx',

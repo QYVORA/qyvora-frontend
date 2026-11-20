@@ -96,13 +96,14 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
         api.xpSummary?.rank ||
         api.rank ||
         authUser?.rank ||
-        "Candidate"
+        ''
       ),
       progression,
       bio: String(api.bio || ''),
       organization: String(api.organization || ''),
       email: String(api.email || ''),
       cp: Number(api.cpPoints || authUser?.cp || 0),
+      lifetimeXp: Number(api.xpSummary?.lifetimeXp ?? progression?.points ?? 0),
       labsCompleted: Number(api.labsCompleted || 0),
       coursesCompleted: Number(api.coursesCompleted || (api.completedCourseIds ? api.completedCourseIds.length : 0)),
       bootcampCompleted:
@@ -114,8 +115,13 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
       completedLabIds: Array.isArray(api.completedLabIds) ? api.completedLabIds : [],
       completedRooms,
       xpLevel: Number(api.xpSummary?.level || 1),
-      xpCurrent: Number(api.xpSummary?.xp || 0),
-      xpToNext: Number(api.xpSummary?.xpToNext || 100),
+      xpCurrent: Number(api.xpSummary?.lifetimeXp ?? progression?.points ?? 0),
+      xpToNext: Number(
+        api.xpSummary?.progression?.pointsToNext
+        ?? progression?.pointsToNext
+        ?? api.xpSummary?.xpToNext
+        ?? 0
+      ),
       joinDate: String(api.createdAt || ''),
       country: String(api.country || ''),
       website: String(api.website || ''),

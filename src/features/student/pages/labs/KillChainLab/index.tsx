@@ -9,7 +9,7 @@ import type { KillChainScenario, KillChainPhase, KillChainCommand } from '@/feat
 import { getRelatedContentForLab } from '@/shared/constants/topicMap';
 import RelatedContent from '@/shared/components/RelatedContent';
 import { KillChainDiagramSimple } from '@/shared/components/diagrams/KillChainDiagram';
-import { LabListingSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
@@ -129,7 +129,8 @@ const KillChainLab = () => {
       ]
     : [];
 
-  if (loading) return <LabListingSkeleton />;
+  usePageDataReady(loading);
+  if (loading) return null;
 
   return (
     <LabPage

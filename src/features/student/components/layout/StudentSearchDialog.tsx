@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { Loader2, Search } from 'lucide-react';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import Input from '@/shared/components/ui/Input';
-import Skeleton from '@/shared/components/ui/Skeleton';
 import type { UnifiedLab } from '@/features/student/data/labs';
 import LabSearchResultRow from './search/LabSearchResultRow';
 import { useLabSearch } from './search/useLabSearch';
@@ -141,19 +140,7 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
             </div>
           )}
 
-          {waiting ? (
-            <div className="space-y-2 rounded-xl border border-border-subtle bg-surface-raised p-3">
-              {[0, 1, 2].map((index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <Skeleton variant="icon" className="shrink-0" />
-                  <div className="flex-1 space-y-2">
-                    <Skeleton variant="text" />
-                    <Skeleton variant="text" className="w-2/3" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (results ?? []).length === 0 ? (
+          {waiting ? null : (results ?? []).length === 0 ? (
             <div className="rounded-xl border border-border-subtle bg-surface-raised px-4 py-8 text-center">
               <Search className="mx-auto h-5 w-5 text-text-tertiary" aria-hidden="true" />
               <p className="mt-2 text-sm font-medium text-text-primary">No Labs found</p>

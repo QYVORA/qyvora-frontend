@@ -20,6 +20,10 @@ describe('RankInsignia', () => {
     expect(normalizeRank('Architect')).toBe('Architect');
     expect(normalizeRank('Vanguard')).toBe('Vanguard');
     expect(normalizeRank('vanguard elite')).toBe('Vanguard');
+    expect(normalizeRank('seeker')).toBe('Candidate');
+    expect(normalizeRank('operator')).toBe('Contributor');
+    expect(normalizeRank('agent')).toBe('Architect');
+    expect(normalizeRank('master-operator')).toBe('Vanguard');
     // Fallback for unknown rank
     expect(normalizeRank('Novice Unknown')).toBe('Candidate');
     expect(normalizeRank(undefined)).toBe('Candidate');
@@ -47,11 +51,19 @@ describe('RankInsignia', () => {
     expect(screen.getByText('Specialist')).toBeInTheDocument();
   });
 
-  it('provides authoritative metadata for each rank tier', () => {
-    expect(RANK_TIERS.Candidate.minPoints).toBe(0);
-    expect(RANK_TIERS.Contributor.minPoints).toBe(3000);
-    expect(RANK_TIERS.Specialist.minPoints).toBe(5000);
-    expect(RANK_TIERS.Architect.minPoints).toBe(9000);
-    expect(RANK_TIERS.Vanguard.minPoints).toBe(17000);
+  it('renders backend-provided rank names and stable tier ids', () => {
+    render(<RankInsignia rank="Master Operator" tierId="master-operator" showLabel />);
+    expect(screen.getByText('Master Operator')).toBeInTheDocument();
+    expect(screen.getByLabelText('Vanguard rank insignia')).toBeInTheDocument();
+  });
+
+  it('provides icon metadata for each supported insignia tier', () => {
+    expect(Object.keys(RANK_TIERS)).toEqual([
+      'Candidate',
+      'Contributor',
+      'Specialist',
+      'Architect',
+      'Vanguard',
+    ]);
   });
 });

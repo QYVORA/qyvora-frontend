@@ -384,16 +384,11 @@ flex gap-3 pt-2
 
 ---
 
-## Component 7: ProfileSkeleton (Loading State)
+## Component 7: Profile loading state
 
-**File:** `src/features/student/components/StudentSkeletons.tsx` (exported as `ProfileSkeleton`)
+**File:** `src/features/student/pages/ProfilePage.tsx` with `src/shared/components/PageLoader.tsx`
 
-Shown while profile data is being fetched. Uses `OverviewCardSkeleton` with `stats={3}` and `action` prop, plus skeleton placeholders for the meta row and an additional card row.
-
-### Skeleton Rows
-1. **Overview card:** `OverviewCardSkeleton` (accent-colored skeleton block)
-2. **Meta row:** Two skeleton lines left (`h-3 w-28`, `h-3 w-40`) + two button skeletons right (`h-10 w-24 rounded-xl`)
-3. **Additional row:** `flex items-center gap-3 rounded-xl border border-border/30 bg-bg-card px-4 py-3` with 3 skeleton elements
+Profile pages call `usePageDataReady(loading || !profile)` and render nothing until the centralized `PageLoader` releases. There is no `ProfileSkeleton` or other profile-specific placeholder. Independent actions such as profile edits use their own button spinner/status feedback.
 
 ---
 

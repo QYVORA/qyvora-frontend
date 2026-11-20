@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Filter, Link2 } from 'lucide-react';
 import { IconChevronRight, IconClock } from '@/shared/components/icons';
 import request from '@/core/services/request';
-import { Skeleton, ErrorState } from '@/shared/components/ui';
+import { ErrorState } from '@/shared/components/ui';
 import type { AuditLogEntry } from '@/features/admin/types/admin.types';
 import { asArray } from '@/shared/utils/safeData';
 
@@ -45,6 +45,8 @@ const AuditLogTab = () => {
   };
 
   useEffect(() => { fetchLogs(page); }, [page, actionFilter]);
+
+  if (loading) return null;
 
   return (
     <div className="space-y-6">
@@ -94,9 +96,7 @@ const AuditLogTab = () => {
         <span className="text-xs text-text-muted font-mono">{`${total} entries`}</span>
       </div>
 
-      {loading ? (
-        <div className="space-y-2" role="status">{Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} variant="card" className="h-12 rounded-xl bg-surface border border-border-subtle" />)}</div>
-      ) : error ? (
+      {error ? (
         <ErrorState message={error} title={"Audit log unavailable"} />
       ) : (entries ?? []).length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-border py-12 text-center">

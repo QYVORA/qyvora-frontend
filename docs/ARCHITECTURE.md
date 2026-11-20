@@ -218,8 +218,8 @@ features/
 
 | Subdirectory | Contents | Importable by |
 |---|---|---|
-| `components/` | ErrorBoundary, PageLoader, SEO, ScrollReveal, ScrollToTop, Identicon, ConsentBanner, CommunityPopup | All features |
-| `components/ui/` | Dialog, BottomSheet, Tooltip, Card, Skeleton, SimpleHeading, StatCounter | All features |
+| `components/` | ErrorBoundary, PageLoader (`PageLoadingProvider`, `PageRouteReady`, `usePageDataReady`), SEO, ScrollReveal, ScrollToTop, Identicon, ConsentBanner, CommunityPopup | All features |
+| `components/ui/` | Dialog, BottomSheet, Tooltip, Card, SimpleHeading, StatCounter | All features |
 | `components/layout/` | PublicNavigation, PublicFooter, AuthFormLayout | Layouts |
 | `components/brand/` | Logo, QyvoraLogotype, QyvoraMark | All features |
 | `components/backgrounds/` | GridBoxedBackground, AdinkraBackground | All features |

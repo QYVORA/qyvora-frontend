@@ -10,7 +10,7 @@ interface FadeInProps {
 }
 
 /**
- * Mount-time opacity fade for skeleton→content swaps. Renders a plain
+ * Mount-time opacity fade for content swaps. Renders a plain
  * wrapper (no animation) when the user prefers reduced motion.
  */
 const FadeIn: React.FC<FadeInProps> = ({ children, className = '', duration = 0.3 }) => {

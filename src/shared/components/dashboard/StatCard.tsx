@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { IconMinus } from '@/shared/components/icons';
-import { Skeleton } from '@/shared/components/ui';
 
 export interface TrendData {
   direction: 'up' | 'down' | 'flat';
@@ -15,7 +14,6 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLElement> {
   value: ReactNode;
   trend?: TrendData;
   accent?: boolean;
-  loading?: boolean;
   onClick?: () => void;
   href?: string;
 }
@@ -31,22 +29,10 @@ const TrendIcon = ({ direction }: { direction: TrendData['direction'] }) => {
   }
 };
 
-export const StatCardSkeleton = () => (
-  <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4">
-    <div className="flex items-center gap-3">
-      <Skeleton className="w-10 h-10 rounded-xl bg-surface-raised shrink-0" />
-      <Skeleton className="h-3 w-24 bg-border/30 rounded" />
-    </div>
-    <Skeleton className="h-8 w-16 bg-border/30 rounded" />
-  </div>
-);
-
 const StatCard = ({
-  icon, label, value, trend, accent, loading, className, onClick, href,
+  icon, label, value, trend, accent, className, onClick, href,
   ...rest
 }: StatCardProps) => {
-  if (loading) return <StatCardSkeleton />;
-
   const Tag = href ? 'a' : onClick ? 'button' : 'div';
   const hrefProps = href ? { href } : {};
   const clickProps = onClick ? { onClick, type: 'button' as const } : {};

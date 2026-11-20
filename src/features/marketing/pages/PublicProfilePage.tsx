@@ -4,7 +4,7 @@ import { IconArrowLeft } from '@/shared/components/icons';
 import { User, TrendingUp, Calendar } from 'lucide-react';
 import NotFoundPage from '@/shared/pages/NotFoundPage';
 import request from '@/core/services/request';
-import PageLoader from '@/shared/components/PageLoader';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import SEO from '@/shared/components/SEO';
 import { buildPersonProfile, toAbsoluteUrl } from '@/shared/seo/schema';
 import { asRecord } from '@/shared/utils/safeData';
@@ -32,6 +32,7 @@ const PublicProfile: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [activityDates, setActivityDates] = useState<Record<string, number>>({});
+  usePageDataReady(!loading);
 
   useEffect(() => {
     if (!handle) { setNotFound(true); setLoading(false); return; }
@@ -65,6 +66,7 @@ const PublicProfile: React.FC = () => {
     const completedRooms: CompletedRoom[] = Array.isArray(profileApi.learn?.completedRooms)
       ? profileApi.learn!.completedRooms
       : [];
+    const progression = profileApi.xpSummary?.progression || profileApi.progression || undefined;
     return {
       id: String(profileApi.id || ''),
       username: String(profileApi.handle || handle),
@@ -72,14 +74,16 @@ const PublicProfile: React.FC = () => {
       rank: String(
         profileApi.xpSummary?.progression?.rank ||
         profileApi.progression?.rank ||
+        profileApi.xpSummary?.rank ||
         profileApi.rank ||
-        'Operator'
+        ''
       ),
-      progression: profileApi.xpSummary?.progression || profileApi.progression || undefined,
+      progression,
       bio: String(profileApi.bio || ''),
       organization: String(profileApi.organization || ''),
       email: String(profileApi.email || ''),
       cp: Number(profileApi.cpPoints || 0),
+      lifetimeXp: Number(profileApi.xpSummary?.lifetimeXp ?? progression?.points ?? 0),
       labsCompleted: Number(profileApi.labsCompleted || 0),
       coursesCompleted: Number(profileApi.coursesCompleted || 0),
       bootcampCompleted: profileApi.bootcampStatus === 'completed' || profileApi.bootcampCompleted === true,
@@ -88,8 +92,13 @@ const PublicProfile: React.FC = () => {
       completedLabIds: Array.isArray(profileApi.completedLabIds) ? profileApi.completedLabIds : [],
       completedRooms,
       xpLevel: Number(profileApi.xpSummary?.level || 1),
-      xpCurrent: Number(profileApi.xpSummary?.xp || 0),
-      xpToNext: Number(profileApi.xpSummary?.xpToNext || 100),
+      xpCurrent: Number(profileApi.xpSummary?.lifetimeXp ?? progression?.points ?? 0),
+      xpToNext: Number(
+        profileApi.xpSummary?.progression?.pointsToNext
+        ?? progression?.pointsToNext
+        ?? profileApi.xpSummary?.xpToNext
+        ?? 0
+      ),
       joinDate: String(profileApi.createdAt || ''),
       country: String(profileApi.country || ''),
       website: String(profileApi.website || ''),
@@ -119,7 +128,7 @@ const PublicProfile: React.FC = () => {
   }, [profile, activityDates]);
 
   if (!isValidHandle) return <NotFoundPage />;
-  if (loading) return <PageLoader />;
+  if (loading) return null;
   if (notFound || !profile) {
     return (
       <div className="min-h-dvh bg-canvas flex flex-col items-center justify-center gap-6 px-4">
@@ -185,9 +194,11 @@ const PublicProfile: React.FC = () => {
 
             <RankLevelCard
               rank={profile.rank}
-              xpLevel={profile.xpLevel}
-              xpCurrent={profile.xpCurrent}
-              xpToNext={profile.xpToNext}
+              tierId={profile.progression?.tierId}
+              lifetimeXp={profile.lifetimeXp}
+              nextRank={profile.progression?.next?.name}
+              progress={profile.progression?.progress}
+              pointsToNext={profile.progression?.pointsToNext}
               cp={profile.cp}
             />
 
@@ -203,7 +214,7 @@ const PublicProfile: React.FC = () => {
               { icon: <CpLogo className="h-4 w-4" />, value: profile.cp.toLocaleString(), accent: true, label: 'CP' },
               { icon: <User className="h-4 w-4" />, value: profile.rank, label: 'Rank' },
               { icon: <QyvoraMark className="h-4 w-4" />, value: profile.labsCompleted, label: 'Labs' },
-              { icon: <TrendingUp className="h-4 w-4" />, value: profile.xpLevel, label: 'Level' },
+              { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
               { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },
             ]} />
           </section>

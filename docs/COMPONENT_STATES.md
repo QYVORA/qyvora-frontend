@@ -2,7 +2,8 @@
 
 State matrix for the canonical primitives. Every interactive component must
 implement all applicable states below; every non-interactive component should be
-covered by its skeleton, empty, and error counterparts.
+covered by its empty and error counterparts, with initial loading handled by the
+centralized page loader.
 
 ## Buttons (`Button`, `btn-*` classes)
 
@@ -34,7 +35,7 @@ covered by its skeleton, empty, and error counterparts.
 | active | `active:scale-95` (where the whole card is a control) |
 | selected | `border-accent` + `shadow-[0_0_16px_var(--color-accent-dim)]` |
 | muted / locked | `opacity-60 cursor-default`, no hover accent |
-| loading | matching `Skeleton` layout (same grid/padding/aspect) |
+| loading | centralized `PageLoader` for page initialization; no card skeleton |
 
 ## Dialogs & sheets
 
@@ -58,8 +59,8 @@ covered by its skeleton, empty, and error counterparts.
 
 ## Data loading pattern (all pages)
 
-1. Skeleton (`role="status"`) → 2. Error (`ErrorState`) → 3. Empty (`EmptyState`)
-   → 4. Data.
+1. Centralized page loader → 2. Error (`ErrorState`) → 3. Empty (`EmptyState`)
+   → 4. Data. Independent operations may use a local spinner/status indicator.
 
 ## Accessibility baseline
 

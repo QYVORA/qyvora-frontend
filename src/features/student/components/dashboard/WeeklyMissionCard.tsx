@@ -1,5 +1,5 @@
 import { Check, Clock, Target, Zap } from 'lucide-react';
-import { Badge, Button, Card, Skeleton } from '@/shared/components/ui';
+import { Badge, Button, Card } from '@/shared/components/ui';
 import type { EngagementResponse } from '@/features/student/data/missions';
 
 interface WeeklyMissionCardProps {
@@ -26,17 +26,7 @@ const difficultyVariant = {
  * each section renders only when its data exists.
  */
 const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissionCardProps) => {
-  if (loading) {
-    return (
-      <Card as="section" className="p-5 md:p-6">
-        <Skeleton className="mb-4 h-4 w-32" />
-        <Skeleton className="mb-3 h-6 w-48" />
-        <Skeleton className="mb-5 h-4 w-full" />
-        <Skeleton className="mb-2 h-3 w-full" />
-        <Skeleton className="h-10 w-28" />
-      </Card>
-    );
-  }
+  if (loading) return null;
 
   if (error) {
     return (

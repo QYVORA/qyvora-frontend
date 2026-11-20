@@ -35,6 +35,7 @@ import { comboMultiplier } from '../gamification/deckGamification';
 import { blockLabel, blockTitle, blockXp, hasValidation, truncate } from '../utils/blockMeta';
 import { interleavePractice } from '../utils/interleavePractice';
 import Button from '@/shared/components/ui/Button';
+import type { ProgressionStats } from '@/shared/types/profile';
 
 export interface CardDeckSurfaceProps {
   deckId: string;
@@ -52,6 +53,10 @@ export interface CardDeckSurfaceProps {
   continueLabel?: string;
   /** Locked units award no XP and persist nothing. */
   enabled?: boolean;
+  labId?: string;
+  scenarioId?: string;
+  onOpenTerminal?: (options?: { initialCommands?: string[] }) => void;
+  progression?: ProgressionStats;
   className?: string;
 }
 
@@ -66,6 +71,10 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
   onDeckComplete,
   continueLabel,
   enabled = true,
+  labId,
+  scenarioId,
+  onOpenTerminal,
+  progression,
   className,
 }) => {
   const deck = useDeckGamification({ deckId, totalCards: blocks.length, enabled });
@@ -80,7 +89,8 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [levelUpRank, setLevelUpRank] = useState<string | null>(null);
   const [awardFlash, setAwardFlash] = useState<string | null>(null);
-  const [prevSeenRank, setPrevSeenRank] = useState(deck.rank.index);
+  const effectiveRankLabel = progression?.rank || deck.rank.rank;
+  const [prevSeenRank, setPrevSeenRank] = useState(effectiveRankLabel);
 
   const totalCards = cards.length;
   const current = cards[Math.min(activeIdx, Math.max(totalCards - 1, 0))] ?? null;
@@ -99,15 +109,15 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
 
   // Level-up flash when the lifetime rank crosses a boundary.
   useEffect(() => {
-    if (deck.rank.index > prevSeenRank) {
-      setLevelUpRank(deck.rank.rank);
+    if (effectiveRankLabel !== prevSeenRank) {
+      setLevelUpRank(effectiveRankLabel);
       setShowLevelUp(true);
+      setPrevSeenRank(effectiveRankLabel);
       const t = window.setTimeout(() => setShowLevelUp(false), 4000);
       return () => window.clearTimeout(t);
     }
-    setPrevSeenRank(deck.rank.index);
     return undefined;
-  }, [deck.rank.index]);
+  }, [effectiveRankLabel, prevSeenRank]);
 
   // XP toast for the most recent award.
   useEffect(() => {
@@ -179,8 +189,21 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
       onCheckpointSubmit,
       onComplete,
       onReward: handleReward,
+      labId,
+      scenarioId,
+      onOpenTerminal,
     }),
-    [surface, sequenceId, unitId, onCheckpointSubmit, onComplete, handleReward],
+    [
+      surface,
+      sequenceId,
+      unitId,
+      onCheckpointSubmit,
+      onComplete,
+      handleReward,
+      labId,
+      scenarioId,
+      onOpenTerminal,
+    ],
   );
 
   const handleKeyDown = useCallback(
@@ -204,6 +227,14 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
 
   const multiplier = comboMultiplier(deck.combo);
   const showingComplete = deck.deckComplete;
+  const rankView = progression
+    ? {
+        rank: progression.rank,
+        nextName: progression.next?.name ?? null,
+        xpToNext: progression.pointsToNext,
+        progressPct: progression.progress,
+      }
+    : deck.rank;
 
   const doneCards = cards.filter((b) => deck.isDone(b.id));
 
@@ -216,12 +247,12 @@ export const CardDeckSurface: React.FC<CardDeckSurfaceProps> = ({
       >
         {/* Deck status strip */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-border/40 bg-bg-card px-4 py-3 mb-6">
-          <div className="flex items-center gap-1.5" title={deck.rank.nextName ? `${deck.rank.xpToNext} XP to ${deck.rank.nextName}` : 'Top rank'}>
+          <div className="flex items-center gap-1.5" title={rankView.nextName && rankView.xpToNext != null ? `${rankView.xpToNext} XP to ${rankView.nextName}` : 'Top rank'}>
             <Trophy className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-            <span className="text-[12px] font-medium text-text-primary">{deck.rank.rank}</span>
-            {deck.rank.nextName && (
+            <span className="text-[12px] font-medium text-text-primary">{rankView.rank}</span>
+            {rankView.nextName && (
               <span className="hidden sm:inline-block h-1 w-16 rounded-full bg-bg-elevated overflow-hidden border border-border/30">
-                <span className="block h-full bg-accent" style={{ width: `${deck.rank.progressPct}%` }} />
+                <span className="block h-full bg-accent" style={{ width: `${rankView.progressPct}%` }} />
               </span>
             )}
           </div>

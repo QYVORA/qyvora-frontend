@@ -8,7 +8,7 @@ import LabPage from '@/shared/components/learning/LabPage';
 import { getRelatedContentForLab } from '@/shared/constants/topicMap';
 import RelatedContent from '@/shared/components/RelatedContent';
 import { FlowDiagram } from '@/shared/components/diagrams/FlowDiagram';
-import { LabListingSkeleton } from '@/features/student/components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
 import { getResumeLabScenario } from '@/features/student/utils/labProgress';
@@ -86,7 +86,8 @@ const SqlInjectionLab = () => {
       ]
     : [];
 
-  if (loading) return <LabListingSkeleton />;
+  usePageDataReady(loading);
+  if (loading) return null;
 
   return (
     <LabPage

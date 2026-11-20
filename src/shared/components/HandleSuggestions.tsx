@@ -79,16 +79,7 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
       </div>
 
       <div className="min-h-8">
-        {loading ? (
-          <div className="flex gap-2 flex-wrap">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="h-8 w-24 rounded-lg bg-bg-card border border-border animate-pulse"
-              />
-            ))}
-          </div>
-        ) : error ? (
+        {loading ? null : error ? (
           <p className="text-xs text-danger">{error}</p>
         ) : (suggestions ?? []).length > 0 ? (
           <div className="flex gap-2 flex-wrap">

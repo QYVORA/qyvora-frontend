@@ -5,28 +5,36 @@ import RankInsignia from './RankInsignia';
 
 interface RankLevelCardProps {
   rank?: string;
-  xpLevel?: number;
-  xpCurrent?: number;
-  xpToNext?: number;
+  tierId?: string;
+  lifetimeXp?: number;
+  nextRank?: string;
+  progress?: number;
+  pointsToNext?: number;
   cp?: number;
 }
 
-/** Rank, level progress and CP — moved out of the identity block. */
+const clamp = (value: number, max = 100) => Math.max(0, Math.min(max, value));
+
 const RankLevelCard: React.FC<RankLevelCardProps> = ({
   rank,
-  xpLevel,
-  xpCurrent = 0,
-  xpToNext = 0,
+  tierId,
+  lifetimeXp = 0,
+  nextRank,
+  progress = 0,
+  pointsToNext = 0,
   cp = 0,
 }) => {
-  const percent = xpToNext > 0 ? Math.min(Math.round((xpCurrent / xpToNext) * 100), 100) : 0;
+  const safeLifetimeXp = Number.isFinite(lifetimeXp) ? Math.max(0, Math.floor(lifetimeXp)) : 0;
+  const safeProgress = Number.isFinite(progress) ? clamp(Math.round(progress)) : 0;
+  const safePointsToNext = Number.isFinite(pointsToNext) ? Math.max(0, Math.floor(pointsToNext)) : 0;
+  const safeNextRank = typeof nextRank === 'string' ? nextRank.trim() : '';
 
   return (
     <Card tone="feature" className="p-[var(--app-card-pad)]">
       <div className="flex items-center gap-3">
-        {rank && <RankInsignia rank={rank} size="sm" />}
+        <RankInsignia rank={rank} tierId={tierId} size="sm" />
         <div className="min-w-0">
-          <p className="text-base font-bold text-text-primary">{rank || 'Candidate'}</p>
+          <p className="text-base font-bold text-text-primary">{rank || 'Unranked'}</p>
           <p className="text-sm text-text-muted">Current rank</p>
         </div>
         <div className="ml-auto flex items-center gap-1.5 text-sm font-medium text-text-primary">
@@ -36,16 +44,22 @@ const RankLevelCard: React.FC<RankLevelCardProps> = ({
         </div>
       </div>
 
-      {xpLevel != null && xpToNext > 0 && (
+      <p className="mt-3 text-[13px] tabular-nums text-text-secondary">
+        {safeLifetimeXp.toLocaleString()} lifetime XP
+      </p>
+
+      {safeNextRank ? (
         <div className="mt-4">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-text-primary">Level {xpLevel}</span>
+            <span className="text-sm font-medium text-text-primary">Next rank: {safeNextRank}</span>
             <span className="text-[13px] tabular-nums text-text-muted">
-              {xpCurrent.toLocaleString()} / {xpToNext.toLocaleString()} XP
+              {safePointsToNext > 0 ? `${safePointsToNext.toLocaleString()} XP to go` : `${safeProgress}%`}
             </span>
           </div>
-          <Progress label={`Level ${xpLevel} progress`} hideLabel value={percent} size="strip" />
+          <Progress label={`Progress to ${safeNextRank}`} hideLabel value={safeProgress} size="strip" />
         </div>
+      ) : (
+        <p className="mt-4 text-sm text-text-muted">Top rank reached</p>
       )}
     </Card>
   );

@@ -4,6 +4,7 @@ import { RefreshCw } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import { Button, PageHeader } from '@/shared/components/ui';
 import PageBody from '@/shared/components/layout/PageBody';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 
 import CpAnalytics from '../components/CpAnalytics';
 import BootcampAccessPanel from '../components/BootcampAccessPanel';
@@ -81,6 +82,8 @@ const AdminDashboardPage: React.FC = () => {
   const [securityEvents, setSecurityEvents] = useState<SecurityEventItem[]>([]);
   const [confirmDeleteUser, setConfirmDeleteUser] = useState<AdminUser | null>(null);
   const [confirmDeleteProduct, setConfirmDeleteProduct] = useState<string | null>(null);
+
+  usePageDataReady(!loading);
 
   const loadAll = async () => {
     setLoading(true);
@@ -240,6 +243,8 @@ const AdminDashboardPage: React.FC = () => {
   const activeLabel = TAB_LABELS[activeTab] ?? 'Overview';
 
   // ── Render ────────────────────────────────────────────────────────────────────
+  if (loading) return null;
+
   return (
     <>
     <SEO title="Admin Dashboard" description="QYVORA administrator control panel." noindex />
@@ -278,18 +283,7 @@ const AdminDashboardPage: React.FC = () => {
         />
 
         {/* ── MAIN CONTENT ────────────────────────────────────────────── */}
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="status">
-            {[0,1,2,3].map(i => (
-              <div key={i} className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4 animate-pulse">
-                <div className="h-10 w-10 rounded-xl bg-surface-raised" />
-                <div className="h-3 w-20 bg-surface-raised rounded animate-pulse" />
-                <div className="h-6 w-24 bg-surface-raised rounded animate-pulse" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div>
+        <div>
             {/* ── OVERVIEW ──────────────────────────────────────────────── */}
             {activeTab === 'overview' && <OverviewTab data={overview} status={statuses.overview} onRetry={() => void loadAll()} />}
 
@@ -354,8 +348,7 @@ const AdminDashboardPage: React.FC = () => {
                 onRetry={() => void loadAll()}
               />
             )}
-          </div>
-        )}
+        </div>
 
         <div className="mt-6">
           <SyncIndicator lastSync={lastSync} error={syncError} onRetry={() => void loadAll()} />

@@ -20,8 +20,8 @@ import {
   PageHeader,
   Progress,
   SectionHeader,
-  Skeleton,
 } from '@/shared/components/ui';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import { useToast } from '@/core/contexts/ToastContext';
 import { asArray } from '@/shared/utils/safeData';
 import useQoseRegistration from '../hooks/useQoseRegistration';
@@ -383,22 +383,8 @@ const QoseRegistrationPage = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-full bg-canvas">
-        <PageBody spacing="sections">
-          <div className="space-y-5" role="status" aria-label="Loading QOSE registration">
-            <Skeleton variant="title" />
-            <Skeleton variant="text" className="w-2/3" />
-            <div className="grid gap-4 md:grid-cols-2">
-              <Skeleton variant="card" />
-              <Skeleton variant="card" />
-            </div>
-          </div>
-        </PageBody>
-      </div>
-    );
-  }
+  usePageDataReady(loading);
+  if (loading) return null;
 
   if (error || !info) {
     return (

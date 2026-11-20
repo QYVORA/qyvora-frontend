@@ -1,4 +1,42 @@
-import type { ProfileData, Trophy, ActivityEvent } from '@/shared/types/profile';
+import type {
+  ProfileData,
+  Trophy,
+  ActivityEvent,
+  ProgressionStats,
+  ProgressionNextTier,
+} from '@/shared/types/profile';
+
+const toFiniteNumber = (value: unknown): number => {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : 0;
+};
+
+const toNextTier = (value: unknown): ProgressionNextTier | null => {
+  if (!value || typeof value !== 'object') return null;
+  const tier = value as Record<string, unknown>;
+  return {
+    id: String(tier.id ?? ''),
+    name: String(tier.name ?? ''),
+    points: Math.max(0, Math.floor(toFiniteNumber(tier.points))),
+  };
+};
+
+export function normalizeProgressionStats(value: unknown): ProgressionStats | null {
+  if (!value || typeof value !== 'object') return null;
+  const stats = value as Record<string, unknown>;
+  if (stats.points == null && stats.rank == null) return null;
+
+  return {
+    points: Math.max(0, Math.floor(toFiniteNumber(stats.points))),
+    tierId: String(stats.tierId ?? ''),
+    rank: String(stats.rank ?? ''),
+    next: toNextTier(stats.next),
+    prev: toNextTier(stats.prev),
+    pointsToNext: Math.max(0, Math.floor(toFiniteNumber(stats.pointsToNext))),
+    progress: Math.max(0, Math.min(100, Math.round(toFiniteNumber(stats.progress)))),
+    capped: stats.capped === true,
+  };
+}
 
 /**
  * Derives trophies from available profile data.

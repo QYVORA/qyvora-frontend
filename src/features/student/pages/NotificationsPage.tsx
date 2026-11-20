@@ -11,7 +11,7 @@ import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import Button from '@/shared/components/ui/Button';
 import { notificationTypeStyle } from '@/shared/components/notifications/NotificationList';
-import { NotificationsSkeleton } from '../components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 
 interface Notification {
   id: string;
@@ -93,7 +93,8 @@ const Notifications: React.FC = () => {
   const visible     = displayed.slice(0, visibleCount);
   const hasMore     = visibleCount < displayed.length;
 
-  if (loading) return <NotificationsSkeleton />;
+  usePageDataReady(loading);
+  if (loading) return null;
 
   if (fetchError) {
     return (

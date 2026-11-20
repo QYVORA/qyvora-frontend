@@ -84,7 +84,6 @@ Places that assume the current `h-16` / `h-[72px]` topbar or `top-24` sticky off
 - `src/features/student/components/layout/StudentDesktopTopbar.tsx:129` — `h-16 … md:h-[72px]`.
 - `src/features/student/pages/ProfilePage.tsx:125` — `lg:sticky lg:top-24`.
 - `src/features/marketing/pages/PublicProfilePage.tsx:152` — `lg:sticky lg:top-24`.
-- `src/features/student/components/StudentSkeletons.tsx:145` — `lg:sticky lg:top-24` (profile skeleton).
 - `src/shared/components/learning/LearningTaskAccordion.tsx:113` — `scroll-mt-24`.
 - `src/shared/components/walkthrough/__tests__/WalkthroughLayout.test.tsx:108` — asserts `scroll-mt-24`.
 - `src/shared/learning/renderer/LearningBlockRenderer.tsx:49` — `scroll-mt-20 md:scroll-mt-24`.

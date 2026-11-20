@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import EmptyState from '@/shared/components/ui/EmptyState';
-import Skeleton from '@/shared/components/ui/Skeleton';
 
 /** Minimal shape every notifications surface (dialog, sheet, dropdown) renders. */
 export interface NotificationListEntry {
@@ -179,29 +178,6 @@ export const NotificationRow: React.FC<NotificationRowProps> = ({
   );
 };
 
-const NotificationSkeleton: React.FC<{ count?: number; dense?: boolean }> = ({
-  count = 4,
-  dense = false,
-}) => (
-  <div className="space-y-2" aria-hidden="true">
-    {Array.from({ length: count }).map((_, index) => (
-      <div
-        key={index}
-        className={cn(
-          'flex items-start gap-3 rounded-xl border border-border-subtle bg-surface/40',
-          dense ? 'p-3' : 'p-3.5',
-        )}
-      >
-        <Skeleton variant="icon" className={cn('rounded-lg', dense ? 'h-8 w-8' : 'h-9 w-9')} />
-        <div className="min-w-0 flex-1 space-y-2">
-          <Skeleton variant="text" className="h-3.5 w-2/3" />
-          <Skeleton variant="text" className="h-3 w-full" />
-        </div>
-      </div>
-    ))}
-  </div>
-);
-
 interface NotificationListProps {
   items: NotificationListEntry[];
   loading?: boolean;
@@ -214,7 +190,7 @@ interface NotificationListProps {
 
 /**
  * Shared notification list used by the topbar dialog, bottom sheet and dropdown.
- * Loading → skeleton rows, empty → shared EmptyState, otherwise canonical rows.
+ * Loading → nothing, empty → shared EmptyState, otherwise canonical rows.
  */
 const NotificationList: React.FC<NotificationListProps> = ({
   items,
@@ -225,7 +201,7 @@ const NotificationList: React.FC<NotificationListProps> = ({
   emptyTitle = 'No notifications yet.',
   emptyMessage,
 }) => {
-  if (loading) return <NotificationSkeleton dense={dense} />;
+  if (loading) return null;
 
   if ((items ?? []).length === 0) {
     return (

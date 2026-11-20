@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Trophy } from 'lucide-react';
 import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
-import Skeleton from '@/shared/components/ui/Skeleton';
 import { Identicon } from '@/shared/components';
 import type { LeaderboardEntry } from '@/shared/components/leaderboard';
 import request from '@/core/services/request';
@@ -40,6 +39,8 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
     return () => { mounted = false; };
   }, []);
 
+  if (loading) return null;
+
   return (
     <Card as="section" className="flex flex-col p-5 md:p-6">
       <div className="mb-4 flex items-start justify-between gap-3">
@@ -56,20 +57,6 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
           Board
         </Button>
       </div>
-
-      {loading && (
-        <div className="space-y-2.5" role="status" aria-label="Loading community operators">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-3">
-              <Skeleton className="h-10 w-10 rounded-xl" />
-              <div className="flex-1 space-y-1.5">
-                <Skeleton className="h-3 w-1/2" />
-                <Skeleton className="h-2.5 w-1/3" />
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
 
       {!loading && error && (
         <p className="type-body-sm text-text-secondary">

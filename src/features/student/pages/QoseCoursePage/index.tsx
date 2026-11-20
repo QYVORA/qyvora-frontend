@@ -8,6 +8,7 @@ import EmptyState from '@/shared/components/ui/EmptyState';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import {
   LAB_MODULE_MATRIX,
   getUnifiedLabById,
@@ -136,13 +137,8 @@ const QoseCoursePage = () => {
   const progress = allRooms.length ? Math.round((completedRooms / allRooms.length) * 100) : 0;
   const nextRoom = allRooms.find((room) => !room.completed && !room.locked);
 
-  if (overviewLoading || loading) {
-    return (
-      <div className="min-h-dvh bg-canvas px-[var(--app-gutter,12px)] py-16">
-        <p className="type-body-sm text-text-secondary" role="status">Loading QOSE programme…</p>
-      </div>
-    );
-  }
+  usePageDataReady(overviewLoading || loading);
+  if (overviewLoading || loading) return null;
 
   const isEnrolled = Boolean(
     overview?.bootcampStatus &&

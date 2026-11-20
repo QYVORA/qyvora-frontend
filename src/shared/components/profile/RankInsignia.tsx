@@ -48,11 +48,11 @@ export const RANK_TIERS: Record<RankTier, RankInfo> = {
 export function normalizeRank(rank?: string): RankTier {
   if (!rank) return 'Candidate';
   const clean = rank.trim().toLowerCase();
-  if (clean.includes('vanguard')) return 'Vanguard';
-  if (clean.includes('architect')) return 'Architect';
+  if (clean === 'seeker' || clean.includes('candidate')) return 'Candidate';
+  if (clean === 'operator' || clean.includes('contributor')) return 'Contributor';
   if (clean.includes('specialist')) return 'Specialist';
-  if (clean.includes('contributor')) return 'Contributor';
-  if (clean.includes('candidate')) return 'Candidate';
+  if (clean === 'agent' || clean.includes('architect')) return 'Architect';
+  if (clean === 'strategist' || clean === 'master-operator' || clean.includes('vanguard')) return 'Vanguard';
   return 'Candidate';
 }
 
@@ -328,6 +328,7 @@ export const RANK_INSIGNIA_MAP: Record<RankTier, React.FC<{ className?: string }
 
 interface RankInsigniaProps {
   rank?: string;
+  tierId?: string;
   className?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   showLabel?: boolean;
@@ -343,11 +344,12 @@ const SIZE_CLASSES = {
 
 export const RankInsignia: React.FC<RankInsigniaProps> = ({
   rank,
+  tierId,
   className = '',
   size = 'md',
   showLabel = false,
 }) => {
-  const tier = normalizeRank(rank);
+  const tier = normalizeRank(tierId || rank);
   const InsigniaComponent = RANK_INSIGNIA_MAP[tier] || UnknownRankInsignia;
   const sizeCls = SIZE_CLASSES[size] || SIZE_CLASSES.md;
 
@@ -359,7 +361,7 @@ export const RankInsignia: React.FC<RankInsigniaProps> = ({
     <div className={`inline-flex items-center gap-1.5 ${className}`}>
       <InsigniaComponent className={sizeCls} />
       <span className="text-sm font-medium text-text-primary">
-        {tier}
+        {rank || tier}
       </span>
     </div>
   );

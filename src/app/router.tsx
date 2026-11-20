@@ -138,7 +138,7 @@ const NetworkVizToolPage  = lazy(() => import('../features/student/pages/tools/N
 const AdminDashboardPage= lazy(() => import('../features/admin/pages/AdminDashboardPage'));
 
 // ─── Loading fallback ─────────────────────────────────────────────────────────
-import PageLoader, { DelayedPageLoader } from '../shared/components/PageLoader';
+import { PageRouteReady, usePageDataReady } from '../shared/components/PageLoader';
 import CommunityPopup from '../shared/components/CommunityPopup';
 
 import ADMIN_PATH from '@/shared/utils/adminPath';
@@ -154,7 +154,8 @@ const Wrap = ({ children, scope }: { children: ReactNode; scope?: string }) => (
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
     >
-      <Suspense fallback={<DelayedPageLoader />}>
+      <Suspense fallback={null}>
+        <PageRouteReady />
         {children}
       </Suspense>
     </motion.div>
@@ -165,7 +166,8 @@ const Wrap = ({ children, scope }: { children: ReactNode; scope?: string }) => (
 const StudentOnly = ({ children }: { children: ReactNode }) => {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <PageLoader />;
+  usePageDataReady(!loading);
+  if (loading) return null;
   if (!user) return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (user.isAdmin) return <Navigate to={`${ADMIN_PATH}/dashboard`} replace />;
   return <>{children}</>;
@@ -174,7 +176,8 @@ const StudentOnly = ({ children }: { children: ReactNode }) => {
 const AdminOnly = ({ children }: { children: ReactNode }) => {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <PageLoader />;
+  usePageDataReady(!loading);
+  if (loading) return null;
   if (!user) return <Navigate to={`${ADMIN_PATH}?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (!user.isAdmin) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
@@ -223,9 +226,20 @@ const BootcampOverviewRoute = () => {
 const StudentShellGate = ({ children }: { children: ReactNode }) => {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <PageLoader />;
+  usePageDataReady(!loading);
+  if (loading) return null;
   if (!user) return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (user.isAdmin) return <Navigate to={ADMIN_PATH} replace />;
+  return <>{children}</>;
+};
+
+const AdminShellGate = ({ children }: { children: ReactNode }) => {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  usePageDataReady(!loading);
+  if (loading) return null;
+  if (!user) return <Navigate to={`${ADMIN_PATH}?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
+  if (!user.isAdmin) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 };
 
@@ -313,21 +327,21 @@ export const AppRouter = () => {
 
         {/* ── Tool documentation routes (docs shell, not the public shell) ─ */}
         <Route element={<DocsShell />}>
-          <Route path="/anansi" element={toolDoc('anansi')} />
-          <Route path="/toha3ee" element={toolDoc('toha3ee')} />
-          <Route path="/jabari" element={toolDoc('jabari')} />
-          <Route path="/aksum" element={toolDoc('aksum')} />
-          <Route path="/shaka" element={toolDoc('shaka')} />
-          <Route path="/nzinga" element={toolDoc('nzinga')} />
-          <Route path="/sekhmet" element={toolDoc('sekhmet')} />
-          <Route path="/mansa" element={toolDoc('mansa')} />
-          <Route path="/amanirenas" element={toolDoc('amanirenas')} />
-          <Route path="/amina" element={toolDoc('amina')} />
-          <Route path="/sundiata" element={toolDoc('sundiata')} />
-          <Route path="/timbuktu" element={toolDoc('timbuktu')} />
-          <Route path="/kush" element={toolDoc('kush')} />
-          <Route path="/imhotep" element={toolDoc('imhotep')} />
-          <Route path="/qyvora-common" element={toolDoc('qyvora-common')} />
+          <Route path="/anansi" element={<Wrap scope="Anansi">{toolDoc('anansi')}</Wrap>} />
+          <Route path="/toha3ee" element={<Wrap scope="Toha3ee">{toolDoc('toha3ee')}</Wrap>} />
+          <Route path="/jabari" element={<Wrap scope="Jabari">{toolDoc('jabari')}</Wrap>} />
+          <Route path="/aksum" element={<Wrap scope="Aksum">{toolDoc('aksum')}</Wrap>} />
+          <Route path="/shaka" element={<Wrap scope="Shaka">{toolDoc('shaka')}</Wrap>} />
+          <Route path="/nzinga" element={<Wrap scope="Nzinga">{toolDoc('nzinga')}</Wrap>} />
+          <Route path="/sekhmet" element={<Wrap scope="Sekhmet">{toolDoc('sekhmet')}</Wrap>} />
+          <Route path="/mansa" element={<Wrap scope="Mansa">{toolDoc('mansa')}</Wrap>} />
+          <Route path="/amanirenas" element={<Wrap scope="Amanirenas">{toolDoc('amanirenas')}</Wrap>} />
+          <Route path="/amina" element={<Wrap scope="Amina">{toolDoc('amina')}</Wrap>} />
+          <Route path="/sundiata" element={<Wrap scope="Sundiata">{toolDoc('sundiata')}</Wrap>} />
+          <Route path="/timbuktu" element={<Wrap scope="Timbuktu">{toolDoc('timbuktu')}</Wrap>} />
+          <Route path="/kush" element={<Wrap scope="Kush">{toolDoc('kush')}</Wrap>} />
+          <Route path="/imhotep" element={<Wrap scope="Imhotep">{toolDoc('imhotep')}</Wrap>} />
+          <Route path="/qyvora-common" element={<Wrap scope="QYVORA Common">{toolDoc('qyvora-common')}</Wrap>} />
         </Route>
 
         {/* ── Auth routes ───────── */}
@@ -401,7 +415,7 @@ export const AppRouter = () => {
         <Route path="/dashboard/tools/network-visualizer" element={<Wrap scope="Network Visualizer Tool"><StudentOnly><NetworkVizToolPage /></StudentOnly></Wrap>} />
 
         {/* ── Admin routes ───────────────────────────────────────────────── */}
-        <Route element={<AdminLayout />}>
+        <Route element={<AdminShellGate><AdminLayout /></AdminShellGate>}>
           <Route path={`${ADMIN_PATH}/dashboard`} element={<Wrap scope="Admin Dashboard"><AdminOnly><AdminDashboardPage /></AdminOnly></Wrap>} />
         </Route>
 

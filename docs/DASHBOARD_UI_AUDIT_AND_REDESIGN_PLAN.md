@@ -28,7 +28,7 @@ router.tsx (/dashboard)
          ├─ useAuth + useToast
          ├─ useStudentOverview ── GET /student/overview
          ├─ useEngagement ─────── GET /student/engagement
-         ├─ DashboardSkeleton (while page-level requests load)
+          ├─ centralized PageLoader (while page-level requests load)
          └─ PageBody
             ├─ ErrorState (conditional)
             ├─ CertificateClaimBanner
@@ -85,7 +85,7 @@ router.tsx (/dashboard)
 - There are 5 widgets in the left stack and up to 7 in the right stack. Community precedes My Learning on the left, while discovery appears below several secondary items on the right. The primary learning task is therefore not the first substantial content surface after the hero.
 - The page uses a good consistent outer gutter (`PageBody`: `px-3 md:px-4 lg:px-6`) and broadly consistent inter-card gaps (`gap-5`, then `lg:gap-6`/`xl:gap-7`); keep that rhythm rather than adding new spacing scales. `PageBody spacing="sections"` adds 32px vertical spacing between top-level blocks.
 - `WeeklyMissionCard` combines the full weekly objective list and today's mission in one tall widget. `CpEarnHint` then repeats a CTA derived from that same mission data.
-- The dashboard skeleton in [`StudentSkeletons.tsx`](../src/features/student/components/StudentSkeletons.tsx) describes an older page: a `1fr_340px` hero row, separate “Today”, metric, learning-catalog, Skill Matrix and progression sections. It does not mirror the current equal-column widget stacks, so loading can present a different hierarchy and geometry from the populated page.
+- Initial dashboard loading is now owned by the centralized `PageLoader` via `usePageDataReady(...)`. The removed `StudentSkeletons.tsx` described an older page and no longer exists; loading no longer presents a different hierarchy from the populated page.
 
 ### C. My Learning and learning data
 
@@ -114,7 +114,7 @@ router.tsx (/dashboard)
 - `SessionPlannerCard` has real API-backed CRUD and useful empty/error states. It is a utility, not a primary learning task; its creation form makes it taller than a compact upcoming-session preview.
 - [`useEngagement.ts`](../src/features/student/hooks/useEngagement.ts) converts request failure to `null` without exposing an error. The page renders a “No weekly mission is active” fallback when `engagement` is null, including while its request is still loading, so a failed/unresolved request can look like a genuine empty state; the `WeeklyMissionCard` loading branch is bypassed in this path.
 - [`useStudentOverview.ts`](../src/features/student/hooks/useStudentOverview.ts) exposes an `error`, but [`DashboardPage/index.tsx`](../src/features/student/pages/DashboardPage/index.tsx) does not read it. The page's `syncError` is separate; the bootcamp request catches its own failure and returns `null`, so that failure does not reach the outer error handler. Distinguish loading, empty and failed states in the redesign rather than showing zero/default metrics as if they were populated.
-- `CommunityCard` has no explicit initial skeleton; while data is null it can show zero relationship counts and an otherwise empty feed area. `TopOperatorsCard` has loading, empty and error states; `SessionPlannerCard` has empty/error states; `QoseDashboardCard` and the certificate banner intentionally hide on request failure.
+- `CommunityCard` has no explicit initial placeholder; the centralized page loader prevents the dashboard from appearing before critical data is available. `TopOperatorsCard` has loading, empty and error states; `SessionPlannerCard` has empty/error states; `QoseDashboardCard` and the certificate banner intentionally hide on request failure.
 - No mock learning records were found in the dashboard path: the course/Lab catalogs are bundled product content. There are, however, fallback copy and values (`Candidate`, zero counts/CP, generic descriptions, and the Recent-to-recommendation fallback) that must remain visibly distinct from real populated data.
 
 ### F. Skill Matrix dependency check
@@ -186,7 +186,7 @@ Use one outer surface for each major widget. Inside surfaces, use headings, alig
 - Retain the `PageBody` gutters and use a consistent 16–24px widget gap, adjusted only at existing breakpoints.
 - Use the shared `rounded-2xl` major-card convention, neutral subtle borders and existing dark surface tokens. Keep accent for active tabs, links, progress and meaningful status.
 - Prefer one outer panel, with internal padding aligned to existing `p-5 md:p-6` patterns. Use dividers for learning and leaderboard rows; use a small metric grid with dividers rather than a grid of nested cards.
-- Avoid fixed/minimum heights unless a chart or skeleton geometry requires them. The dashboard should expand with content, not leave chart-sized empty regions.
+- Avoid fixed/minimum heights unless a chart requires them. The dashboard should expand with content, not leave chart-sized empty regions.
 
 ## 5. Component-level changes
 
@@ -210,7 +210,7 @@ Use one outer surface for each major widget. Inside surfaces, use headings, alig
 | `CertificateClaimBanner` | Keep | It is an eligibility-gated action notice, not a general dashboard card. |
 | `SkillMatrix` | Remove from dashboard composition; retain component | It is tall, downstream of the main grid and uses approximate/mixed-source data. Decide on a better destination before any deletion or data-model change. |
 | `SkillStats` / `SkillRadarChart` / `skillRegistry` | Keep pending destination decision | These are currently coupled to Skill Matrix and have no other discovered dashboard consumer; preserve them until the matrix's future home/data contract is decided. |
-| `DashboardSkeleton` | Refactor | Make loading geometry match the redesigned page and preserve the same column/order transitions without old sections that are no longer rendered. |
+| `DashboardSkeleton` | Removed | Centralized `PageLoader` owns initial loading; no duplicate dashboard placeholder layout remains. |
 | `DailyMissionCard`, `WeeklyOperationCard`, `ActiveDeployments` | Keep for now; verify consumers before cleanup | They are exported but not mounted by this dashboard. They should not be added alongside the current combined mission/catalog widgets. |
 | `Card` / `CardBase` shared primitives | Keep | Reuse existing primitives; do not change global surface behavior for a dashboard-only redesign. Prefer the calmer `Card` for dashboard surfaces. |
 | `FilterTabs` | Keep; audit semantics when refactoring tabs | It already provides the established visual pattern and selected state. Ensure the My Learning tab panel has complete keyboard and assistive-technology behavior without causing regressions to other consumers. |
@@ -292,10 +292,10 @@ This sequence is planning only; each phase is independently verifiable. Do not s
 
 ### Phase 2 — Refactor the dashboard composition and loading geometry
 
-- **Files/components:** `DashboardPage/index.tsx`, `StudentSkeletons.tsx`, existing `DashboardHero`, `QoseDashboardCard`, `CertificateClaimBanner`, shared `PageBody` usage.
-- **Outcome:** Full-width, predictable primary/supporting composition and a matching responsive skeleton; Skill Matrix is no longer in the dashboard composition, but its files/data remain intact.
+- **Files/components:** `DashboardPage/index.tsx`, existing `DashboardHero`, `QoseDashboardCard`, `CertificateClaimBanner`, shared `PageBody` usage, centralized `PageLoader` gating.
+- **Outcome:** Full-width, predictable primary/supporting composition; Skill Matrix is no longer in the dashboard composition, but its files/data remain intact.
 - **Dependencies:** Phase 1 data-state decisions; no backend dependency for layout-only work.
-- **Acceptance criteria:** Wide layout uses a wider learning area and narrower support rail; smaller breakpoints stack in the same logical order; no page-level width cap or fixed widget height; skeleton and populated page have matching order/geometry; no unrelated shell/navigation changes.
+- **Acceptance criteria:** Wide layout uses a wider learning area and narrower support rail; smaller breakpoints stack in the same logical order; no page-level width cap or fixed widget height; loader remains until required data is ready; no unrelated shell/navigation changes.
 - **Regression risks:** Page height/order changes, conditional QOSE/certificate notices moving content, and topbar clearance if page padding is duplicated. Keep `PageBody` and `AppShell` as the layout owners.
 
 ### Phase 3 — Unify My Learning rows and states
@@ -316,7 +316,7 @@ This sequence is planning only; each phase is independently verifiable. Do not s
 
 ### Phase 5 — Responsive, accessibility and state verification
 
-- **Files/components:** Dashboard page, all retained dashboard widgets, `DashboardSkeleton`, shared tab/button primitives only if needed.
+- **Files/components:** Dashboard page, all retained dashboard widgets, centralized `PageLoader` gating, shared tab/button primitives only if needed.
 - **Outcome:** Verified desktop/tablet/mobile layouts and all loading, empty, error and populated states.
 - **Dependencies:** Phases 2–4.
 - **Acceptance criteria:** Review 360, 768, 1024, 1440 and 1920px widths; test keyboard-only tabs/links/bookmarks and screen-reader labels; verify 44–48px interactive targets, focus-visible states, no horizontal overflow, reduced-motion behavior, loading/error/empty states, and no data loss across the existing local-storage keys.
@@ -344,6 +344,6 @@ This sequence is planning only; each phase is independently verifiable. Do not s
 ## Source references reviewed
 
 - Frontend route/shell/page: `src/app/router.tsx`, `src/features/student/layouts/AppShell.tsx`, `src/features/student/pages/DashboardPage/index.tsx`.
-- Dashboard components/data: `src/features/student/components/dashboard/`, `src/features/student/components/StudentSkeletons.tsx`, `src/features/student/hooks/useStudentOverview.ts`, `src/features/student/hooks/useEngagement.ts`, `src/features/student/utils/savedLabs.ts`, `src/features/student/utils/skillRegistry.ts`, `src/features/student/data/labs/`.
+- Dashboard components/data: `src/features/student/components/dashboard/`, `src/shared/components/PageLoader.tsx`, `src/features/student/hooks/useStudentOverview.ts`, `src/features/student/hooks/useEngagement.ts`, `src/features/student/utils/savedLabs.ts`, `src/features/student/utils/skillRegistry.ts`, `src/features/student/data/labs/`.
 - Shared UI/design conventions: `src/shared/components/ui/Card.tsx`, `src/shared/components/ui/FilterTabs.tsx`, `src/shared/components/layout/PageBody.tsx`, `src/shared/components/LabBadge.tsx`, `src/shared/components/CourseBadge.tsx`, `src/styles/index.css`, `docs/TOKENS.md`, `docs/RESPONSIVE.md`, `docs/UI-PRINCIPLES.md`, `docs/UI-PATTERN-INVENTORY.md`.
 - Backend contracts inspected read-only: `../../qyvora-backend/src/modules/student/routes/student.routes.ts`, `controllers/student-course.controller.ts`, `controllers/student-utils.ts`, `controllers/daily-mission.controller.ts`, `controllers/community.controller.ts`, `controllers/skill-achievement.controller.ts`, and `models/StudentOverview.ts`.

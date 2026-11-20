@@ -14,6 +14,10 @@ export interface CompletedRoom {
 
 export interface XpSummary {
   rank?: string;
+  rankSource?: string;
+  totalXp?: number;
+  cpPoints?: number;
+  lifetimeXp?: number;
   level?: number;
   xp?: number;
   xpToNext?: number;
@@ -98,6 +102,7 @@ export interface ProfileData {
   organization: string;
   email: string;
   cp: number;
+  lifetimeXp: number;
   labsCompleted: number;
   coursesCompleted: number;
   bootcampCompleted: boolean;

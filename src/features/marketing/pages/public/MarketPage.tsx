@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, ArrowRight, ShoppingBag } from 'lucide-react';
 import { IconLock, IconMarketplace } from '@/shared/components/icons';
 import request from '@/core/services/request';
-import { Skeleton, ErrorState, BatchPagination } from '@/shared/components/ui';
+import { ErrorState, BatchPagination } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
@@ -11,6 +11,7 @@ import Button from '@/shared/components/ui/Button';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { CardCollection, ViewToggle, type ViewMode } from '@/shared/components/card-collection';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import ProductCard, { type MarketProduct } from './cards/ProductCard';
 
 const MarketPage = () => {
@@ -19,6 +20,8 @@ const MarketPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
+
+  usePageDataReady(!loading);
 
   useEffect(() => {
     let mounted = true;
@@ -51,6 +54,8 @@ const MarketPage = () => {
 
   const totalPages = Math.ceil(filtered.length / BATCH_SIZE);
   const currentBatch = filtered.slice(page * BATCH_SIZE, (page + 1) * BATCH_SIZE);
+
+  if (loading) return null;
 
   return (
     <div className="min-h-full w-full bg-canvas">
@@ -90,23 +95,7 @@ const MarketPage = () => {
             <ViewToggle value={view} onChange={setView} label="Market view mode" />
           </div>
 
-          {loading ? (
-            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="card-accent overflow-hidden bg-surface">
-                  <Skeleton className="aspect-[16/9] w-full rounded-none" />
-                  <div className="flex flex-col gap-2.5 p-4">
-                    <Skeleton className="h-5 w-3/4 rounded" />
-                    <Skeleton className="h-3 w-full rounded bg-border/20" />
-                    <div className="flex items-center justify-between pt-2">
-                      <Skeleton className="h-4 w-16 rounded" />
-                      <Skeleton className="h-8 w-20 rounded-lg" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : error ? (
+          {error ? (
             <ErrorState message={error} title="Marketplace Unavailable" bare />
           ) : filtered.length === 0 ? (
             <EmptyState

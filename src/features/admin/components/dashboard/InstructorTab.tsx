@@ -3,7 +3,7 @@ import { AlertTriangle, CheckCircle2, Clock, GraduationCap, Users } from 'lucide
 import request from '@/core/services/request';
 import { asArray } from '@/shared/utils/safeData';
 import { useToast } from '@/core/contexts/ToastContext';
-import { Skeleton, ErrorState, EmptyState } from '@/shared/components/ui';
+import { ErrorState, EmptyState } from '@/shared/components/ui';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import {
   type InstructorRisk,
@@ -148,18 +148,7 @@ const InstructorTab = () => {
 
   const members = asArray<InstructorLearner>(detail?.members);
 
-  if (loading) {
-    return (
-      <div className="grid gap-4 lg:grid-cols-[280px_1fr]" role="status">
-        <div className="space-y-2">
-          {[0, 1, 2].map((i) => <Skeleton key={i} variant="card" className="h-24" />)}
-        </div>
-        <div className="space-y-2">
-          {[0, 1, 2, 3].map((i) => <Skeleton key={i} variant="card" className="h-28" />)}
-        </div>
-      </div>
-    );
-  }
+  if (loading) return null;
 
   if (error) {
     return <ErrorState title="Cohorts could not be loaded" message="Check the backend connection and try again." />;
@@ -216,11 +205,7 @@ const InstructorTab = () => {
         </div>
 
         <div className="min-w-0 space-y-3">
-          {detailLoading ? (
-            <div className="space-y-2" role="status">
-              {[0, 1, 2, 3].map((i) => <Skeleton key={i} variant="card" className="h-28" />)}
-            </div>
-          ) : !detail ? (
+          {detailLoading ? null : !detail ? (
             <EmptyState title="Select a cohort" description="Choose a cohort to see learner progress and interventions." />
           ) : (
             <>

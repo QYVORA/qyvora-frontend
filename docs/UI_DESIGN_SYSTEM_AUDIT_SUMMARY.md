@@ -242,7 +242,7 @@ All measurements are implementation-level, not generic descriptions.
 - CardBase, CardMedia, CardStat (3 card primitives)
 - LearningCard (canonical learning content card)
 - Dialog (desktop), BottomSheet (mobile)
-- EmptyState, Skeleton (loading states)
+- EmptyState, PageLoader (empty and centralized loading states)
 
 **Code/Terminal:**
 - CodeBlock (go, sh, json, text)

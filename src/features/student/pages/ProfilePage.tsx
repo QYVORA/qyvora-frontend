@@ -6,7 +6,7 @@ import { useToast } from '../../../core/contexts/ToastContext';
 import { useProfile } from '../../../shared/hooks/useProfile';
 import { useSkillAchievements } from '../../../shared/hooks/useSkillAchievements';
 import EditModal from '../components/profile/EditModal';
-import { ProfileSkeleton } from '../components/StudentSkeletons';
+import { usePageDataReady } from '@/shared/components/PageLoader';
 import SEO from '../../../shared/components/SEO';
 import ProfileIdentityBlock from '../../../shared/components/profile/ProfileIdentityBlock';
 import ProfileLayout from '../../../shared/components/profile/ProfileLayout';
@@ -110,7 +110,8 @@ const Profile: React.FC = () => {
     return sections;
   }, [profile, activityDates, isOwnProfile]);
 
-  if (loading || !profile) return <ProfileSkeleton />;
+  usePageDataReady(loading || !profile);
+  if (loading || !profile) return null;
 
   return (
     <div className="min-h-full bg-canvas">
@@ -152,9 +153,11 @@ const Profile: React.FC = () => {
 
             <RankLevelCard
               rank={profile.rank}
-              xpLevel={profile.xpLevel}
-              xpCurrent={profile.xpCurrent}
-              xpToNext={profile.xpToNext}
+              tierId={profile.progression?.tierId}
+              lifetimeXp={profile.lifetimeXp}
+              nextRank={profile.progression?.next?.name}
+              progress={profile.progression?.progress}
+              pointsToNext={profile.progression?.pointsToNext}
               cp={profile.cp}
             />
 
@@ -184,7 +187,7 @@ const Profile: React.FC = () => {
               { icon: <CpLogo className="h-4 w-4" />, value: profile.cp.toLocaleString(), accent: true, label: 'CP' },
               { icon: <User className="h-4 w-4" />, value: profile.rank, label: 'Rank' },
               { icon: <Bug className="h-4 w-4" />, value: profile.labsCompleted, label: 'Labs' },
-              { icon: <TrendingUp className="h-4 w-4" />, value: profile.xpLevel, label: 'Level' },
+              { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
               { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },
             ]} />
           </section>

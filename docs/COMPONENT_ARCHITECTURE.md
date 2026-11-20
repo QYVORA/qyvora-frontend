@@ -68,7 +68,6 @@ graph TD
 | `Dialog` | Radix dialog wrapper with `DialogContent` |
 | `SimpleHeading` | Reusable section heading |
 | `PageHeader` | Page/section title with back/nav + CTAs |
-| `Skeleton` | Loading skeleton placeholder |
 | `StatCounter` | Animated number counter |
 | `Tooltip` | Radix tooltip wrapper |
 
@@ -94,7 +93,7 @@ graph TD
 | `LanguageSwitcher` | i18n language selector |
 | `ConsentBanner` | Storage consent notification |
 | `CommunityPopup` | Community join prompt |
-| `PageLoader` | Full-page loading spinner |
+| `PageLoader` | Centralized page-level loading provider, gates, and visual overlay |
 | `Identicon` | Jdenticon-based user avatar |
 | `ChainLogo` | QYVORA chain logo |
 | `CpLogo` | Cyber Points logo |

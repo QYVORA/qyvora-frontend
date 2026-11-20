@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import type { BootcampStep } from '../../constants/bootcampConfig';
 import StepRenderer from '@/shared/components/learning/StepRenderer';
-import { LearningContentRenderer, parseMarkdownToBlocks } from '@/shared/learning';
+import { LearningUnitDeck, parseMarkdownToBlocks } from '@/shared/learning';
 import type { LearningBlock } from '@/shared/learning';
+import type { ProgressionStats } from '@/shared/types/profile';
 
 interface Props {
   step: BootcampStep;
@@ -12,6 +13,9 @@ interface Props {
   isActive: boolean;
   isViewed: boolean;
   hideHeader?: boolean;
+  progression?: ProgressionStats;
+  onDeckComplete?: () => void;
+  continueLabel?: string;
 }
 
 const StepCard: React.FC<Props> = ({
@@ -22,6 +26,9 @@ const StepCard: React.FC<Props> = ({
   isActive,
   isViewed,
   hideHeader = false,
+  progression,
+  onDeckComplete,
+  continueLabel,
 }) => {
   const blocks = useMemo<LearningBlock[]>(() => {
     const baseId = `bootcamp-${phaseId}-${roomId}-${stepNum}`;
@@ -47,7 +54,7 @@ const StepCard: React.FC<Props> = ({
       isCompleted={isViewed && !isActive}
       statusLabel={isActive ? 'Current Focus' : undefined}
     >
-      <LearningContentRenderer
+      <LearningUnitDeck
         unit={{
           id: `${phaseId}-${roomId}-step-${stepNum}`,
           number: stepNum,
@@ -60,6 +67,10 @@ const StepCard: React.FC<Props> = ({
           sequenceId: `${phaseId}-${roomId}`,
           unitId: `${phaseId}-${roomId}-step-${stepNum}`,
         }}
+        deckId={`bootcamp-${phaseId}-${roomId}-step-${stepNum}`}
+        progression={progression}
+        onDeckComplete={onDeckComplete}
+        continueLabel={continueLabel}
       />
     </StepRenderer>
   );
