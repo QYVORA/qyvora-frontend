@@ -88,8 +88,9 @@ const BootcampRoomPage: React.FC = () => {
   }, [viewedStepsKey]);
   const [quizPassed, setQuizPassed] = useState(false);
   const [showCompleteOverlay, setShowCompleteOverlay] = useState(false);
-  const [completionCpEarned, setCompletionCpEarned] = useState(250);
+  const [completionCpEarned, setCompletionCpEarned] = useState(0);
   const [completing, setCompleting] = useState(false);
+  const completingRef = useRef(false);
 
   const { timeSpent, resetSession } = useRoomSession();
   const prefersReducedMotion = useReducedMotion();
@@ -140,6 +141,9 @@ const BootcampRoomPage: React.FC = () => {
   }, [apiCourse, config]);
 
   const markRoomComplete = async (phId: string, rmId: string) => {
+    if (completingRef.current || isRoomComplete) return;
+    completingRef.current = true;
+    setCompleting(true);
     try {
       const context = findRoomContext(phId, rmId);
       const phaseNum = context?.apiModule.moduleId ?? parseInt(phId.replace('phase', ''), 10);
@@ -170,6 +174,9 @@ const BootcampRoomPage: React.FC = () => {
       }
       console.error('Failed to complete room:', err?.response?.data || err);
       addToast("Failed to mark room as complete", 'error');
+    } finally {
+      completingRef.current = false;
+      setCompleting(false);
     }
   };
 

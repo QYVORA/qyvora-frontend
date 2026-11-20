@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, ClipboardList, XCircle } from 'lucide-react';
 import { IconX, IconCheck } from '@/shared/components/icons';
 import Dobia from '@/shared/components/Dobia';
 import request from '../../../../core/services/request';
 import { useToast } from '../../../../core/contexts/ToastContext';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
-import { ROOM_QUIZ_BANK, FALLBACK_QUESTIONS } from '../../data/quizzes';
+import type { RoomQuizResponse } from '@/core/services/responseSchemas';
 import type { RoomQuiz, QuizQuestion } from './types';
 
 interface QuizModalProps {
@@ -26,58 +26,79 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
     score: number;
     passed: boolean;
     reward?: number;
-    questions: QuizQuestion[];
-    answerResults: Array<{ correct: boolean; correctAnswer: string }>;
   } | null>(null);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   useEffect(() => {
+    let active = true;
     setLoading(true);
-    try {
-      const key = `${moduleId}:${roomId}`;
-      const bankQuestions = (ROOM_QUIZ_BANK as Record<string, QuizQuestion[]>)[key];
-      const questions: QuizQuestion[] = bankQuestions || FALLBACK_QUESTIONS.map((q) => ({
-        ...q,
-        correctIndex: q.correctIndex ?? 0,
-      }));
-      setQuiz({
-        scope: { type: 'room', id: key, courseId, moduleId, roomId },
-        questions,
+    setError('');
+
+    const query = new URLSearchParams({
+      type: 'room',
+      moduleId,
+      roomId,
+      courseId,
+    }).toString();
+
+    request.get<RoomQuizResponse>(`/student/quiz?${query}`)
+      .then((res) => {
+        if (!active) return;
+        const questions: QuizQuestion[] = res?.data?.questions ?? res?.data?.items ?? [];
+        if (!questions.length) {
+          setQuiz(null);
+          setError('Quiz not available for this room yet.');
+          return;
+        }
+        setQuiz({
+          scope: { type: 'room', id: `${moduleId}:${roomId}`, courseId, moduleId, roomId },
+          questions,
+        });
+      })
+      .catch(() => {
+        if (!active) return;
+        setError('Could not load quiz.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-    } catch (err: any) {
-      setError("Could not load quiz.");
-    } finally {
-      setLoading(false);
-    }
+
+    return () => { active = false; };
   }, [moduleId, roomId, courseId]);
 
   const submit = async () => {
-    if (!quiz) return;
+    if (!quiz || submittingRef.current || result) return;
     if (Object.keys(answers).length < quiz.questions.length) {
-      addToast("Answer all questions before submitting.", 'error');
+      addToast('Answer all questions before submitting.', 'error');
       return;
     }
+    submittingRef.current = true;
     setSubmitting(true);
     try {
-      const res = await request.post<{ score?: number; passed?: boolean; reward?: { points?: number } }>('/student/quiz', { moduleId, roomId, courseId, answers });
-      const score   = Number(res?.data?.score || 0);
-      const passed  = Boolean(res?.data?.passed);
-      const reward  = Number(res?.data?.reward?.points || 0);
-      const answerResults = quiz.questions.map((q) => ({
-        correct: answers[q.id] === q.correctIndex,
-        correctAnswer: q.options[q.correctIndex],
-      }));
-      setResult({ score, passed, reward, questions: quiz.questions, answerResults });
+      const res = await request.post<{ score?: number; passed?: boolean; reward?: { points?: number } }>(
+        '/student/quiz',
+        { type: 'room', moduleId, roomId, courseId, answers },
+      );
+      const score = Number(res?.data?.score || 0);
+      const passed = Boolean(res?.data?.passed);
+      const reward = Number(res?.data?.reward?.points || 0);
+      setResult({ score, passed, reward });
       if (passed) {
-        addToast(`Quiz passed! ${score}% · +${reward} CP`, 'success');
-        // Let the user see the "Passed" screen and click "Continue" themselves
+        addToast(
+          reward > 0
+            ? `Quiz passed! ${score}% · +${reward} CP`
+            : `Quiz passed! ${score}% · Complete the room to earn CP.`,
+          'success',
+        );
       } else {
         addToast(`Score: ${score}% · need 70% to pass`, 'info');
       }
     } catch (err: any) {
-      addToast(err?.response?.data?.error || "Could not submit quiz.", 'error');
+      addToast(err?.response?.data?.error || 'Could not submit quiz.', 'error');
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };
@@ -99,7 +120,6 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
 
           {!loading && result && (
             <div className="space-y-6">
-              {/* Simple score display */}
               <div aria-live="polite" aria-atomic="true" className="text-center py-6">
                 <div className={`text-6xl font-black mb-3 ${result.passed ? 'text-accent' : 'text-danger'}`}>
                   {result.score}%
@@ -110,6 +130,9 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                 {result.passed && (result.reward ?? 0) > 0 && (
                   <div className="text-xs text-text-muted">+{result.reward} CP earned</div>
                 )}
+                {result.passed && (result.reward ?? 0) <= 0 && (
+                  <div className="mt-2 text-xs text-text-muted">Complete the room to earn CP.</div>
+                )}
                 {!result.passed && (
                   <p className="text-sm text-text-muted mt-3">
                     Review the content and retry when ready.
@@ -117,7 +140,6 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                 )}
               </div>
 
-              {/* Action buttons */}
               <div className="flex flex-col gap-3">
                 {result.passed ? (
                   <button
