@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, ChevronDown, Lock } from 'lucide-react';
+import Button from '@/shared/components/ui/Button';
+import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import { cn } from '@/shared/utils/cn';
 import { DifficultyBadge } from './LearningCard';
 
@@ -19,7 +21,11 @@ export interface LearningAccordionItem {
   locked?: boolean;
   completed?: boolean;
   cpCost?: number;
-  onUnlock?: () => void;
+  onUnlock?: () => boolean | void | Promise<boolean | void>;
+  unlockLoading?: boolean;
+  unlockDisabled?: boolean;
+  unlockUnavailable?: boolean;
+  unlockHint?: string;
 }
 
 interface LearningAccordionProps {
@@ -28,19 +34,134 @@ interface LearningAccordionProps {
   defaultOpen?: number;
 }
 
-function StartButton({ label, onClick, locked, cpCost, onUnlock }: { label: string; onClick?: () => void; locked?: boolean; cpCost?: number; onUnlock?: () => void }) {
-  if (locked && cpCost) {
+function UnlockButton({
+  cpCost,
+  onUnlock,
+  loading,
+  disabled,
+  unavailable,
+  hint,
+}: {
+  cpCost?: number;
+  onUnlock?: () => boolean | void | Promise<boolean | void>;
+  loading?: boolean;
+  disabled?: boolean;
+  unavailable?: boolean;
+  hint?: string;
+}) {
+  const [confirming, setConfirming] = useState(false);
+  const [pending, setPending] = useState(false);
+  const busy = Boolean(loading || pending);
+
+  if (unavailable || !cpCost || !onUnlock) {
     return (
-      <button type="button" onClick={onUnlock} className="btn-secondary px-5 py-2.5 mt-4 flex items-center gap-2">
-        <Lock className="w-3 h-3" aria-hidden="true" />
+      <p role="status" className="mt-4 type-meta text-text-muted">
+        {"Unlock unavailable. Refresh the page and try again."}
+      </p>
+    );
+  }
+
+  const handleConfirm = async () => {
+    if (busy) return;
+    setPending(true);
+    try {
+      await onUnlock();
+    } finally {
+      setPending(false);
+      setConfirming(false);
+    }
+  };
+
+  return (
+    <div className="mt-4">
+      <Button
+        type="button"
+        variant="secondary"
+        icon={<Lock className="h-3.5 w-3.5" aria-hidden="true" />}
+        disabled={disabled || busy}
+        loading={busy}
+        onClick={() => setConfirming(true)}
+      >
         {`Unlock for ${cpCost} CP`}
-      </button>
+      </Button>
+      {hint && <p className="mt-1 type-meta text-text-muted">{hint}</p>}
+      <Dialog
+        open={confirming}
+        onOpenChange={(open) => {
+          if (!busy) setConfirming(open);
+        }}
+      >
+        <DialogContent
+          title="Unlock lab"
+          description={`Spend ${cpCost} CP to unlock this scenario? The server checks the price and your balance before charging.`}
+          hideClose={busy}
+          maxWidth="max-w-md"
+        >
+          <p className="mb-6 -mt-1 text-sm text-text-secondary">
+            {`Spend ${cpCost} CP to unlock this scenario? The server checks the price and your balance before charging.`}
+          </p>
+          <div className="flex gap-3">
+            <Button
+              type="button"
+              variant="secondary"
+              className="flex-1"
+              disabled={busy}
+              onClick={() => setConfirming(false)}
+            >
+              {"Cancel"}
+            </Button>
+            <Button
+              type="button"
+              className="flex-1"
+              loading={busy}
+              onClick={() => { void handleConfirm(); }}
+            >
+              {busy ? 'Unlocking…' : `Spend ${cpCost} CP`}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function StartButton({
+  label,
+  onClick,
+  locked,
+  cpCost,
+  onUnlock,
+  unlockLoading,
+  unlockDisabled,
+  unlockUnavailable,
+  unlockHint,
+}: {
+  label: string;
+  onClick?: () => void;
+  locked?: boolean;
+  cpCost?: number;
+  onUnlock?: () => boolean | void | Promise<boolean | void>;
+  unlockLoading?: boolean;
+  unlockDisabled?: boolean;
+  unlockUnavailable?: boolean;
+  unlockHint?: string;
+}) {
+  if (locked) {
+    return (
+      <UnlockButton
+        cpCost={cpCost}
+        onUnlock={onUnlock}
+        loading={unlockLoading}
+        disabled={unlockDisabled}
+        unavailable={unlockUnavailable}
+        hint={unlockHint}
+      />
     );
   }
   return (
-    <button type="button" onClick={onClick} className="btn-primary px-5 py-2.5 mt-4">
+    <Button type="button" className="mt-4" onClick={onClick}>
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -54,7 +175,7 @@ function StartButton({ label, onClick, locked, cpCost, onUnlock }: { label: stri
  */
 export function LearningAccordion({ items, className, defaultOpen = 0 }: LearningAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(
-    defaultOpen >= 0 && defaultOpen < (items ?? []).length ? defaultOpen : null,
+    defaultOpen >= 0 && defaultOpen < items.length ? defaultOpen : null,
   );
 
   const toggleSection = (idx: number) => {
@@ -63,7 +184,7 @@ export function LearningAccordion({ items, className, defaultOpen = 0 }: Learnin
 
   return (
     <div className={cn('flex w-full flex-col gap-3 sm:gap-4', className)}>
-      {(items ?? []).map((item, idx) => {
+      {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
           <section
@@ -161,6 +282,10 @@ export function LearningAccordion({ items, className, defaultOpen = 0 }: Learnin
                         locked={item.locked}
                         cpCost={item.cpCost}
                         onUnlock={item.onUnlock}
+                        unlockLoading={item.unlockLoading}
+                        unlockDisabled={item.unlockDisabled}
+                        unlockUnavailable={item.unlockUnavailable}
+                        unlockHint={item.unlockHint}
                       />
                     )}
                   </div>

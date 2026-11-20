@@ -29,7 +29,7 @@ const PRIVESC_FLOW_ARROWS = [
 ];
 
 const PrivescLab = () => {
-  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
+  const { isLocked, purchaseLab, loading, loadError, getLabPrice, balance, isPurchasingLab } = useLabAccess();
   const { activeScenario, completedSteps, handleComplete, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<PrivescScenario>({
       labId: 'privesc',
@@ -108,7 +108,11 @@ const PrivescLab = () => {
               difficulty: scenario.difficulty,
               meta: (
                 <span className="text-xs font-black uppercase tracking-widest text-accent">
-                  {locked && cpCost ? `${cpCost} CP to unlock` : locked ? 'Unlock available' : 'Free lab'}
+                  {locked
+                    ? loadError || !cpCost
+                      ? 'Unlock unavailable'
+                      : `${cpCost} CP unlock`
+                    : 'Free lab'}
                 </span>
               ),
               onStart: () => {
@@ -116,13 +120,16 @@ const PrivescLab = () => {
               },
               startLabel: "Start",
               locked,
-              cpCost: locked ? cpCost ?? undefined : undefined,
+              cpCost: locked ? cpCost || undefined : undefined,
               onUnlock: cpCost ? async () => {
                 const success = await purchaseLab(scenario.id, 'privesc');
                 if (success) {
                   startScenario(scenario);
                 }
               } : undefined,
+              unlockLoading: isPurchasingLab(scenario.id, 'privesc'),
+              unlockUnavailable: loadError || !cpCost,
+              unlockHint: cpCost > 0 && balance < cpCost ? `Need ${cpCost - balance} more CP` : undefined,
             };
           })}
           />

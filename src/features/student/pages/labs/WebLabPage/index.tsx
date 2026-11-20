@@ -33,7 +33,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
   relatedLabId,
   diagram,
 }) => {
-  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
+  const { isLocked, purchaseLab, loading, loadError, getLabPrice, balance, isPurchasingLab } = useLabAccess();
   const { activeScenario, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<WebLabScenario>({
       labId,
@@ -120,17 +120,24 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
               difficulty: scenario.difficulty,
               meta: (
                 <span className="text-xs font-black uppercase tracking-widest text-accent">
-                  {scenario.cpReward} CP
+                  {locked
+                    ? loadError || !cpCost
+                      ? 'Unlock unavailable'
+                      : `${cpCost} CP unlock`
+                    : `${scenario.cpReward} CP reward`}
                 </span>
               ),
               onStart: () => startScenario(scenario),
               startLabel: 'Start',
               locked,
-              cpCost: locked ? cpCost ?? undefined : undefined,
+              cpCost: locked ? cpCost || undefined : undefined,
               onUnlock: cpCost ? async () => {
                 const success = await purchaseLab(scenario.id, labId);
                 if (success) startScenario(scenario);
               } : undefined,
+              unlockLoading: isPurchasingLab(scenario.id, labId),
+              unlockUnavailable: loadError || !cpCost,
+              unlockHint: cpCost > 0 && balance < cpCost ? `Need ${cpCost - balance} more CP` : undefined,
             };
           })}
         />

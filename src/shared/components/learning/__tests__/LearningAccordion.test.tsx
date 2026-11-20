@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LearningAccordion } from '../LearningAccordion';
@@ -38,5 +38,38 @@ describe('LearningAccordion', () => {
 
     await waitFor(() => expect(screen.queryByText('Recon description')).not.toBeInTheDocument());
     expect(header).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('confirms CP unlocks and shows a pending state', async () => {
+    let resolveUnlock: (value: boolean) => void = () => {};
+    const onUnlock = vi.fn(() => new Promise<boolean>((resolve) => {
+      resolveUnlock = resolve;
+    }));
+    const user = userEvent.setup();
+    render(
+      <LearningAccordion
+        items={[
+          {
+            id: 'locked',
+            title: 'Private lab',
+            description: 'Locked lab description',
+            locked: true,
+            cpCost: 25,
+            onStart: () => {},
+            onUnlock,
+          },
+        ]}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Unlock for 25 CP' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Spend 25 CP' }));
+
+    expect(await screen.findByRole('button', { name: /Unlocking/ })).toBeDisabled();
+    expect(onUnlock).toHaveBeenCalledTimes(1);
+
+    resolveUnlock(true);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });

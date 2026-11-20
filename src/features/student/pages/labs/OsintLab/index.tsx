@@ -43,7 +43,7 @@ const osintDiagram: DiagramDefinition = {
 };
 
 const OsintLab = () => {
-  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
+  const { isLocked, purchaseLab, loading, loadError, getLabPrice, balance, isPurchasingLab } = useLabAccess();
   const { activeScenario: activeChallenge, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<OsintChallenge>({
       labId: 'osint',
@@ -130,17 +130,24 @@ const OsintLab = () => {
               difficulty: challenge.difficulty,
               meta: (
                 <span className="text-xs font-black uppercase tracking-widest text-accent">
-                  {challenge.cpReward} CP
+                  {locked
+                    ? loadError || !cpCost
+                      ? 'Unlock unavailable'
+                      : `${cpCost} CP unlock`
+                    : `${challenge.cpReward} CP reward`}
                 </span>
               ),
               onStart: () => startScenario(challenge),
               startLabel: "Start",
               locked,
-              cpCost: locked ? cpCost ?? undefined : undefined,
+              cpCost: locked ? cpCost || undefined : undefined,
               onUnlock: cpCost ? async () => {
                 const success = await purchaseLab(challenge.id, 'osint');
                 if (success) startScenario(challenge);
               } : undefined,
+              unlockLoading: isPurchasingLab(challenge.id, 'osint'),
+              unlockUnavailable: loadError || !cpCost,
+              unlockHint: cpCost > 0 && balance < cpCost ? `Need ${cpCost - balance} more CP` : undefined,
             };
           })}
         />

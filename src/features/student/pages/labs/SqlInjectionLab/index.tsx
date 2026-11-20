@@ -27,7 +27,7 @@ const SQL_ATTACK_FLOW_ARROWS = [
 type SqlInjectionTarget = typeof SQL_INJECTION_TARGETS[number];
 
 const SqlInjectionLab = () => {
-  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
+  const { isLocked, purchaseLab, loading, loadError, getLabPrice, balance, isPurchasingLab } = useLabAccess();
   const { activeScenario: activeTarget, completedSteps, handleFlagSubmit, getStepState, allDone, startScenario, exitScenario } =
     useLabScenario<SqlInjectionTarget>({
       labId: 'sql-injection',
@@ -113,17 +113,24 @@ const SqlInjectionLab = () => {
               difficulty: target.difficulty,
               meta: (
                 <span className="text-xs font-black uppercase tracking-widest text-accent">
-                  {target.cpReward} CP
+                  {locked
+                    ? loadError || !cpCost
+                      ? 'Unlock unavailable'
+                      : `${cpCost} CP unlock`
+                    : `${target.cpReward} CP reward`}
                 </span>
               ),
               onStart: () => startScenario(target),
               startLabel: "Start",
               locked,
-              cpCost: locked ? cpCost ?? undefined : undefined,
+              cpCost: locked ? cpCost || undefined : undefined,
               onUnlock: cpCost ? async () => {
                 const success = await purchaseLab(target.id, 'sql-injection');
                 if (success) startScenario(target);
               } : undefined,
+              unlockLoading: isPurchasingLab(target.id, 'sql-injection'),
+              unlockUnavailable: loadError || !cpCost,
+              unlockHint: cpCost > 0 && balance < cpCost ? `Need ${cpCost - balance} more CP` : undefined,
             };
           })}
           />

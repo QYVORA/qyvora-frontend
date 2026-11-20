@@ -41,7 +41,7 @@ const getRequiredCommandSteps = (scenario: KillChainScenario): RequiredCommandSt
 };
 
 const KillChainLab = () => {
-  const { isLocked, purchaseLab, loading, getLabPrice, balance } = useLabAccess();
+  const { isLocked, purchaseLab, loading, loadError, getLabPrice, balance, isPurchasingLab } = useLabAccess();
   const {
     activeScenario,
     completedSteps,
@@ -156,17 +156,24 @@ const KillChainLab = () => {
               difficulty: s.difficulty,
               meta: (
                 <span className="text-xs font-black uppercase tracking-widest text-accent">
-                  {s.cpReward} CP
+                  {locked
+                    ? loadError || !cpCost
+                      ? 'Unlock unavailable'
+                      : `${cpCost} CP unlock`
+                    : `${s.cpReward} CP reward`}
                 </span>
               ),
               onStart: () => startScenario(s),
               startLabel: "Start",
               locked,
-              cpCost: locked ? cpCost ?? undefined : undefined,
+              cpCost: locked ? cpCost || undefined : undefined,
               onUnlock: cpCost ? async () => {
                 const success = await purchaseLab(s.id, 'kill-chain');
                 if (success) startScenario(s);
               } : undefined,
+              unlockLoading: isPurchasingLab(s.id, 'kill-chain'),
+              unlockUnavailable: loadError || !cpCost,
+              unlockHint: cpCost > 0 && balance < cpCost ? `Need ${cpCost - balance} more CP` : undefined,
             };
           })}
           />
