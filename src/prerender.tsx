@@ -1293,9 +1293,9 @@ const routeContent: Record<string, RouteContent> = {
     ],
   },
   '/cp': {
-    title: 'Cyber Coin (CP) | QYVORA',
-    description: 'CP, the QYVORA Cyber Coin. The reward layer connecting learning, execution, and achievement across the QYVORA cybersecurity ecosystem.',
-    h1: 'CP | QYVORA Cyber Coin',
+    title: 'CyberPoints (CP) | QYVORA',
+    description: 'CyberPoints (CP) are QYVORA’s spendable learning rewards. Earn CP for verified labs and milestones, then use it for private unlocks, hints and resources.',
+    h1: 'CP | QYVORA CyberPoints',
     lead: 'Earn Your Progress. CP is the reward layer connecting learning, execution, and achievement across the QYVORA cybersecurity ecosystem. Learn. Execute. Earn.',
     sections: [
       {
@@ -1310,7 +1310,7 @@ const routeContent: Record<string, RouteContent> = {
         heading: 'How you earn CP',
         bullets: [
           'Lab Completed - + CP',
-          'Quiz Passed - + CP',
+          'Quiz Passed - Room reward unlocked on completion',
           'Phase Completed - + CP',
           'Attack Lab Completed - + CP',
           'Challenge Completed - + CP',
@@ -1318,8 +1318,8 @@ const routeContent: Record<string, RouteContent> = {
         ],
       },
       {
-        heading: 'Future architecture',
-        body: 'CP is designed with a future-ready architecture that can connect verified cybersecurity achievements with a blockchain-backed reward infrastructure. Blockchain settlement is planned, not deployed. CP currently functions as the QYVORA platform reward system and is not a publicly tradable asset.',
+        heading: 'Verified CP records',
+        body: 'CP rewards are recorded on QYVORA’s Proof-of-Authority chain, with the chain acting as the source of truth for balances and spending. CP is a learning reward and is not a publicly tradable asset.',
       },
     ],
     links: [

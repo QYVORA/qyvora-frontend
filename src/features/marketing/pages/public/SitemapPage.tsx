@@ -35,7 +35,7 @@ const GROUPS: SitemapGroup[] = [
     title: 'Platform',
     links: [
       { label: 'Leaderboard', to: '/leaderboard' },
-      { label: 'Cyber Coin', to: '/cp' },
+      { label: 'CyberPoints', to: '/cp' },
       { label: 'Zero-Day Market', to: '/zero-day-market' },
       { label: 'Community guidelines', to: '/acceptable-use' },
     ],
