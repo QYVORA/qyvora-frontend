@@ -10,8 +10,10 @@ import {
   fetchCpCatalog,
   fetchCpEntitlements,
   getCatalogPrice,
+  getCpSpendErrorMessage,
   hasEntitlement,
   hintSku,
+  isPaidLabScenario,
   labSku,
   readCpReceipts,
   spendCp,
@@ -28,14 +30,17 @@ beforeEach(() => {
 });
 
 describe('CP helpers', () => {
-  it('builds lab and hint SKUs', () => {
-    expect(labSku('privesc')).toBe('private_lab');
+  it('builds lab and hint SKUs only for paid scenarios', () => {
+    expect(isPaidLabScenario('privesc-005')).toBe(true);
+    expect(isPaidLabScenario('privesc')).toBe(false);
+    expect(labSku('privesc-005')).toBe('private_lab');
+    expect(labSku('privesc')).toBe('');
     expect(hintSku(2)).toBe('hint:level2');
     expect(hintSku(3)).toBe('hint:level3');
   });
 
   it('reads server prices and checks resource-scoped entitlements', () => {
-    const catalog = [{ sku: 'private_lab', title: 'Lab', description: '', price: 25, kind: 'lab', resourceType: 'scenario' }];
+    const catalog = [{ sku: 'private_lab', title: 'Lab', description: '', price: 25, kind: 'lab', resourceType: 'scenario', requiresResourceId: true }];
     const entitlements = [{ sku: 'private_lab', resourceId: 'privesc', expiresAt: null }];
 
     expect(getCatalogPrice(catalog, 'private_lab', 0)).toBe(25);
@@ -43,6 +48,15 @@ describe('CP helpers', () => {
     expect(hasEntitlement(entitlements, 'private_lab', 'privesc')).toBe(true);
     expect(hasEntitlement(entitlements, 'private_lab', 'other')).toBe(false);
     expect(hasEntitlement(entitlements, 'hint:level2')).toBe(false);
+    expect(hasEntitlement([{ sku: 'private_lab', resourceId: null, expiresAt: null }], 'private_lab', 'privesc')).toBe(false);
+  });
+
+  it('maps CP spend errors to actionable messages', () => {
+    expect(getCpSpendErrorMessage({ response: { data: { code: 'balance_unavailable' } } })).toMatch(/temporarily unavailable/);
+    expect(getCpSpendErrorMessage({ response: { data: { code: 'cp_sync_required' } } })).toMatch(/out of sync/);
+    expect(getCpSpendErrorMessage({ response: { data: { code: 'invalid_lab_scenario' } } })).toMatch(/not available/);
+    expect(getCpSpendErrorMessage({ response: { data: { code: 'insufficient_cp', error: 'Not enough CP' } } })).toBe('Not enough CP');
+    expect(getCpSpendErrorMessage({ response: { data: { alreadyOwned: true } } })).toMatch(/No CP was spent/);
   });
 });
 
@@ -93,6 +107,7 @@ describe('CP endpoint fallbacks', () => {
 
     await expect(spendCp('private_lab', 'privesc')).resolves.toEqual({
       success: false,
+      alreadyOwned: false,
       balance: 0,
       entitlement: null,
       receipt: null,
@@ -102,9 +117,10 @@ describe('CP endpoint fallbacks', () => {
 
   it('posts the chosen SKU and stores a receipt on success', async () => {
     apiPost.mockResolvedValue({
-      data: {
-        success: true,
-        balance: 20,
+        data: {
+          success: true,
+          alreadyOwned: true,
+          balance: 20,
         entitlement: { sku: 'private_lab', resourceId: 'privesc', expiresAt: null },
         receipt: { type: 'spend', points: 5, eventId: 'evt-1' },
       },
@@ -113,6 +129,7 @@ describe('CP endpoint fallbacks', () => {
     const result = await spendCp('private_lab', 'privesc');
 
     expect(result.success).toBe(true);
+    expect(result.alreadyOwned).toBe(true);
     expect(result.balance).toBe(20);
     expect(readCpReceipts()).toHaveLength(1);
     expect(readCpReceipts()[0]).toMatchObject({ sku: 'private_lab', resourceId: 'privesc', eventId: 'evt-1' });

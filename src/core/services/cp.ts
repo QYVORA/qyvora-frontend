@@ -24,19 +24,56 @@ const storedReceiptSchema = cpReceiptSchema.extend({
 export type CpReceiptRecord = z.infer<typeof storedReceiptSchema>;
 export type CpSpendResult = {
   success: boolean;
+  alreadyOwned: boolean;
   balance: number;
   entitlement: CpEntitlement | null;
   receipt: CpReceipt | null;
 };
 
+export const PAID_LAB_SCENARIOS = new Set([
+  'privesc-005',
+  'privesc-009',
+  'privesc-010',
+  'sqli-time-1',
+  'wac-bola-1',
+  'api-ssrf-1',
+]);
+
 let catalogCache: { at: number; items: CpCatalogItem[] } | null = null;
 
-export function labSku(_scenarioId: string): string {
-  return 'private_lab';
+export function isPaidLabScenario(scenarioId: string): boolean {
+  return PAID_LAB_SCENARIOS.has(scenarioId);
+}
+
+export function labSku(scenarioId: string): string {
+  return isPaidLabScenario(scenarioId) ? 'private_lab' : '';
 }
 
 export function hintSku(level: 2 | 3): string {
   return `hint:level${level}`;
+}
+
+export function getCpSpendErrorMessage(error: unknown, fallback = 'Unlock failed. Try again.'): string {
+  if (!error || typeof error !== 'object') return fallback;
+  const source = error as {
+    message?: unknown;
+    response?: { data?: { code?: unknown; error?: unknown; alreadyOwned?: unknown } };
+  };
+  const data = source.response?.data;
+  const code = typeof data?.code === 'string' ? data.code : '';
+  const apiMessage = typeof data?.error === 'string' && data.error.trim() ? data.error : '';
+  const fallbackMessage = typeof source.message === 'string' && source.message.trim() ? source.message : fallback;
+
+  if (data?.alreadyOwned === true || code === 'already_owned' || code === 'alreadyOwned') {
+    return 'You already own this unlock. No CP was spent.';
+  }
+  const messages: Record<string, string> = {
+    balance_unavailable: 'CP balance is temporarily unavailable. Try again in a moment.',
+    cp_sync_required: 'Your CP balance is out of sync. Refresh the page and try again.',
+    invalid_lab_scenario: 'This lab unlock is not available. Refresh the lab list and try again.',
+    insufficient_cp: apiMessage || 'You do not have enough CP for this unlock.',
+  };
+  return messages[code] ?? apiMessage ?? fallbackMessage;
 }
 
 export function getCatalogPrice(items: CpCatalogItem[], sku: string, fallback = 0): number {
@@ -51,7 +88,7 @@ export function hasEntitlement(
   return items.some(
     (item) =>
       item.sku === sku &&
-      (resourceId === undefined || item.resourceId === null || item.resourceId === resourceId),
+      (resourceId === undefined || item.resourceId === resourceId),
   );
 }
 
@@ -90,7 +127,13 @@ export async function spendCp(sku: string, resourceId?: string): Promise<CpSpend
   });
   const data = response.data;
   if (data.success !== true) {
-    return { success: false, balance: data.balance, entitlement: null, receipt: null };
+    return {
+      success: false,
+      alreadyOwned: false,
+      balance: data.balance,
+      entitlement: null,
+      receipt: null,
+    };
   }
 
   if (data.receipt) {
@@ -104,6 +147,7 @@ export async function spendCp(sku: string, resourceId?: string): Promise<CpSpend
 
   return {
     success: true,
+    alreadyOwned: data.alreadyOwned,
     balance: data.balance,
     entitlement: data.entitlement ?? null,
     receipt: data.receipt ?? null,

@@ -225,6 +225,7 @@ export const cpCatalogItemSchema = z.object({
   price: z.number().finite().default(0),
   kind: z.string().default(''),
   resourceType: z.string().default(''),
+  requiresResourceId: z.boolean().default(false),
 }).passthrough();
 
 export const cpCatalogResponseSchema = z.object({
@@ -248,10 +249,14 @@ export const cpReceiptSchema = z.object({
   type: z.string().default(''),
   points: z.number().finite().default(0),
   eventId: z.string().default(''),
+  transactionId: z.string().nullish(),
+  sku: z.string().nullish(),
+  resourceId: z.string().nullish(),
 }).passthrough();
 
 export const cpSpendResponseSchema = z.object({
   success: z.boolean().default(false),
+  alreadyOwned: z.boolean().default(false),
   balance: z.number().finite().default(0),
   entitlement: cpEntitlementSchema.nullish(),
   receipt: cpReceiptSchema.nullish(),
@@ -260,6 +265,38 @@ export const cpSpendResponseSchema = z.object({
 export const cpBalanceResponseSchema = z.object({
   success: z.boolean().default(false),
   balance: z.number().finite().default(0),
+}).passthrough();
+
+export const roomQuizQuestionSchema = z.object({
+  id: z.string().min(1),
+  text: z.string().min(1),
+  options: z.array(z.string()).min(2).default([]),
+});
+
+export const roomQuizResponseSchema = z.object({
+  success: z.boolean().default(false),
+  questions: z.array(roomQuizQuestionSchema).default([]),
+  items: z.array(roomQuizQuestionSchema).default([]),
+  scope: record.nullish(),
+});
+
+export const roomQuizSubmitResponseSchema = z.object({
+  success: z.boolean().default(true),
+  score: z.number().finite().default(0),
+  total: z.number().finite().default(0),
+  correct: z.number().finite().default(0),
+  passed: z.boolean().default(false),
+  alreadyPassed: z.boolean().default(false),
+  reward: record.nullish(),
+}).passthrough();
+
+export const labCompletionResponseSchema = z.object({
+  success: z.boolean().default(false),
+  labId: z.string().default(''),
+  alreadyCompleted: z.boolean().default(false),
+  badgeAwarded: z.boolean().default(false),
+  cpAwarded: z.number().finite().default(0),
+  reward: record.nullish(),
 }).passthrough();
 
 export const examQuestionSchema = z.object({
@@ -287,6 +324,10 @@ export type CpCatalogItem = z.infer<typeof cpCatalogItemSchema>;
 export type CpEntitlement = z.infer<typeof cpEntitlementSchema>;
 export type CpReceipt = z.infer<typeof cpReceiptSchema>;
 export type CpSpendResponse = z.infer<typeof cpSpendResponseSchema>;
+export type RoomQuizQuestion = z.infer<typeof roomQuizQuestionSchema>;
+export type RoomQuizResponse = z.infer<typeof roomQuizResponseSchema>;
+export type RoomQuizSubmitResponse = z.infer<typeof roomQuizSubmitResponseSchema>;
+export type LabCompletionResponse = z.infer<typeof labCompletionResponseSchema>;
 export type ExamQuestion = z.infer<typeof examQuestionSchema>;
 export type ExamAnswerResponse = z.infer<typeof examAnswerResponseSchema>;
 
@@ -321,16 +362,18 @@ const entries: SchemaEntry[] = [
   { method: 'POST', pattern: /^\/student\/labs\/connect$/, schema: labConnectionSchema },
   { method: 'PUT', pattern: /^\/student\/labs\/progress$/, schema: labConnectionSchema },
   { method: 'GET', pattern: /^\/student\/labs\/access$/, schema: labAccessSchema },
+  { method: 'POST', pattern: /^\/student\/labs\/[^/]+\/complete$/, schema: labCompletionResponseSchema },
   { method: 'GET', pattern: /^\/cp\/transactions$/, schema: cpTransactionsSchema },
   { method: 'POST', pattern: /^\/cp\/purchase-lab$/, schema: ackSchema },
   { method: 'GET', pattern: /^\/cp\/catalog$/, schema: cpCatalogResponseSchema },
   { method: 'GET', pattern: /^\/cp\/entitlements$/, schema: cpEntitlementsResponseSchema },
   { method: 'POST', pattern: /^\/cp\/spend$/, schema: cpSpendResponseSchema },
   { method: 'GET', pattern: /^\/cp\/balance$/, schema: cpBalanceResponseSchema },
+  { method: 'GET', pattern: /^\/student\/quiz$/, schema: roomQuizResponseSchema },
   { method: 'GET', pattern: /^\/student\/exams\/[^/]+$/, schema: examQuestionsResponseSchema },
   { method: 'POST', pattern: /^\/student\/exams\/[^/]+\/answer$/, schema: examAnswerResponseSchema },
   { method: 'GET', pattern: /^\/student\/course$/, schema: courseSchema },
-  { method: 'POST', pattern: /^\/student\/quiz$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/student\/quiz$/, schema: roomQuizSubmitResponseSchema },
   { method: 'POST', pattern: /^\/student\/report-issue$/, schema: ackSchema },
   { method: 'GET', pattern: /^\/credentials\/user\/[^/]+$/, schema: credentialsSchema },
   { method: 'GET', pattern: /^\/credentials\/verify\/[^/]+$/, schema: z.object({ valid: z.boolean().optional(), credential: record.nullish() }).passthrough() },
