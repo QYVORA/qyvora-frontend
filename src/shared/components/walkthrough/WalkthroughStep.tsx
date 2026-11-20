@@ -12,6 +12,7 @@ import {
   fetchCpCatalog,
   fetchCpEntitlements,
   getCatalogPrice,
+  getCpSpendErrorMessage,
   hasEntitlement,
   hintSku,
   spendCp,
@@ -96,10 +97,10 @@ export function WalkthroughStep({
         setEntitlements((prev) => [...prev, entitlement]);
         setHintFeedback({ ok: true, message: 'Hint revealed.' });
       } else {
-        setHintFeedback({ ok: false, message: 'Not enough CP or hint unavailable.' });
+        setHintFeedback({ ok: false, message: 'Hint unavailable. No CP was spent.' });
       }
-    } catch {
-      setHintFeedback({ ok: false, message: 'Could not reveal this hint. Try again.' });
+    } catch (error) {
+      setHintFeedback({ ok: false, message: getCpSpendErrorMessage(error, 'Could not reveal this hint. Try again.') });
     } finally {
       setHintBusy(null);
     }
