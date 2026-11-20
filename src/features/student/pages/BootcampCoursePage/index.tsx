@@ -137,7 +137,7 @@ const BootcampCourse: React.FC = () => {
 
         return {
           id: `${phaseId || mod.moduleId}:${roomId || room.roomId}`,
-          title: configRoom?.title || room.title || `Room ${roomIdx + 1}`,
+          title: configRoom?.title || room.title || `Lab ${roomIdx + 1}`,
           subtitle: `${configPhase?.codename || `Phase ${originalIdx + 1}`} · ${mod.title}`,
           description: configRoom?.overview || room.overview || '',
           meta: (
@@ -148,7 +148,7 @@ const BootcampCourse: React.FC = () => {
           ),
           locked,
           completed,
-          startLabel: completed ? 'Review room' : 'Start room',
+          startLabel: completed ? 'Review lab' : 'Start lab',
           onStart: path && !locked ? () => navigate(path) : undefined,
         };
       });

@@ -53,7 +53,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
           : roomDone ? 'text-accent'
             : 'text-text-primary group-hover/card:text-accent'
       }`}>
-        {configRoom?.title || room.title || `Room ${roomIdx + 1}`}
+        {configRoom?.title || room.title || `Lab ${roomIdx + 1}`}
       </h3>
 
       <div className="flex-1 min-h-0 mb-2 flex flex-col">
@@ -73,11 +73,11 @@ const RoomCard: React.FC<RoomCardProps> = ({
       <div className="flex items-center justify-between mt-auto pt-2">
         {roomDone ? (
           <span className="flex items-center gap-1.5 text-xs sm:text-xs font-black uppercase tracking-widest text-accent">
-            Review room <IconArrowRight size={12} />
+            Review lab <IconArrowRight size={12} />
           </span>
         ) : !isRoomLocked ? (
           <span className="flex items-center gap-1.5 text-xs sm:text-xs font-black uppercase tracking-widest text-accent">
-            Enter room <IconArrowRight size={12} />
+            Enter lab <IconArrowRight size={12} />
           </span>
         ) : (
           <span />

@@ -63,7 +63,7 @@ const PhaseHeroSection: React.FC<PhaseHeroSectionProps> = ({
         <div className="flex flex-wrap items-center gap-4">
           <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-text-muted/60">
             <ListChecks className="h-4 w-4" />
-            {roomsDone}/{roomsTotal} <span className="hidden sm:inline">Modules</span>
+            {roomsDone}/{roomsTotal} <span className="hidden sm:inline">Labs</span>
           </span>
           {progress > 0 && (
             <span className="rounded-xl bg-accent-dim px-3 py-1 font-mono text-xs font-black text-accent shadow-sm">

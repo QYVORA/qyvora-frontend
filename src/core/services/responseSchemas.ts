@@ -128,6 +128,7 @@ const overviewModuleSchema = z.object({
   progress: z.number().optional(),
   roomsCompleted: z.number().optional(),
   roomsTotal: z.number().optional(),
+  labRef: record.optional(),
 }).passthrough();
 
 const overviewSchema = z.object({
@@ -135,10 +136,11 @@ const overviewSchema = z.object({
   bootcampStatus: z.string().optional(),
   learningPath: z.unknown().optional(),
   modules: z.array(overviewModuleSchema).default([]),
-  snapshot: record.optional(),
+  snapshot: z.union([record, z.array(record)]).optional(),
   stats: record.optional(),
   xpSummary: xpSummarySchema,
   progressMeta: record.optional(),
+  terminology: record.optional(),
   onboarding: record.optional(),
 }).passthrough();
 
@@ -198,6 +200,7 @@ const courseSchema = z.object({
   modules: unknownArray.default([]),
   lessons: unknownArray.default([]),
   rooms: unknownArray.default([]),
+  terminology: record.optional(),
 }).passthrough();
 
 const qoseSchema = z.object({

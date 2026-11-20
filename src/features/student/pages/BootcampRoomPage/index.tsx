@@ -175,7 +175,7 @@ const BootcampRoomPage: React.FC = () => {
         return;
       }
       console.error('Failed to complete room:', err?.response?.data || err);
-      addToast("Failed to mark room as complete", 'error');
+      addToast("Failed to mark lab as complete", 'error');
     } finally {
       completingRef.current = false;
       setCompleting(false);
@@ -201,7 +201,7 @@ const BootcampRoomPage: React.FC = () => {
         if (err?.name === 'CanceledError' || err?.name === 'AbortError') return;
         if (err?.response?.status === 403) return;
         console.error('Failed to open room session:', err?.response?.data || err?.message || err);
-        addToast("Failed to open room session", 'error');
+        addToast("Failed to open lab session", 'error');
       }
     };
     callSessionOpen();
@@ -313,7 +313,7 @@ const BootcampRoomPage: React.FC = () => {
   usePageDataReady(apiLoading);
   if (apiLoading) return null;
 
-  const roomTitle = room?.title || "Room";
+  const roomTitle = room?.title || "Lab";
 
   if (!phase || !room || isRoomLocked) {
     return (
@@ -321,15 +321,15 @@ const BootcampRoomPage: React.FC = () => {
         <div className="w-full bg-canvas min-h-dvh">
           <SEO
             title={roomTitle}
-            description={`Complete the "${roomTitle}" room in ${config.title} on QYVORA.`}
+            description={`Complete the "${roomTitle}" lab in ${config.title} on QYVORA.`}
             noindex
           />
           <div className="w-full px-3 pt-8 pb-16 md:px-4 md:pb-20 lg:px-6 lg:pb-24">
             {!phase || !room ? (
               <EmptyState
                 icon={<BookOpen className="h-6 w-6" aria-hidden="true" />}
-                title={"Room not found."}
-                description={"This room doesn't exist in the bootcamp config."}
+                title={"Lab not found."}
+                description={"This lab doesn't exist in the bootcamp config."}
                 action={
                   <Button to={backTo} variant="secondary">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +344,7 @@ const BootcampRoomPage: React.FC = () => {
                 description={
                   courseLoadError
                     ? "Bootcamp access could not be confirmed. Refresh and try again."
-                    : "This room is locked. Your instructor will unlock it when it's time."
+                    : "This lab is locked. Your instructor will unlock it when it's time."
                 }
                 action={
                   <Button to={backTo} variant="secondary">
@@ -385,7 +385,7 @@ const BootcampRoomPage: React.FC = () => {
             ? 'Next step'
             : quizModuleId
               ? 'Take checkpoint'
-              : 'Finish room'
+              : 'Finish lab'
         }
       />
     ),
@@ -463,7 +463,7 @@ const BootcampRoomPage: React.FC = () => {
         }}
         actions={
           <Button variant="secondary" onClick={() => goToStep(continueIndex)}>
-            {isRoomComplete ? "Review room" : nextIncompleteIdx >= 0 ? "Continue training" : "Go to checkpoint"}
+            {isRoomComplete ? "Review lab" : nextIncompleteIdx >= 0 ? "Continue training" : "Go to checkpoint"}
           </Button>
         }
       >
