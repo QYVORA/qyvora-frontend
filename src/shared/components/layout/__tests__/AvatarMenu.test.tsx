@@ -1,0 +1,63 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import AvatarMenu from '../AvatarMenu';
+
+const auth = vi.hoisted(() => ({
+  user: { username: 'operator', email: 'operator@example.com', cp: 420, rank: 'Operator' },
+  logout: vi.fn(),
+}));
+
+vi.mock('@/core/contexts/AuthContext', () => ({ useAuth: () => auth }));
+vi.mock('@/core/contexts/ToastContext', () => ({
+  useToast: () => ({ addToast: vi.fn(), clearToasts: vi.fn() }),
+}));
+vi.mock('@/shared/hooks/useFullscreen', () => ({
+  useFullscreen: () => ({ isFullscreen: false, toggleFullscreen: vi.fn() }),
+}));
+vi.mock('@/core/contexts/ThemeContext', () => ({
+  LIGHT_THEME_ENABLED: false,
+  useThemeContext: () => ({ mode: 'dark', toggleTheme: vi.fn() }),
+}));
+
+const rect = (x: number, y: number, right: number, bottom: number): DOMRect =>
+  ({ x, y, right, bottom, left: x, top: y, width: right - x, height: bottom - y }) as DOMRect;
+
+const renderMenu = () =>
+  render(
+    <MemoryRouter>
+      <header>
+        <AvatarMenu />
+      </header>
+    </MemoryRouter>,
+  );
+
+describe('AvatarMenu', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('floats the menu below the topbar, aligned to the trigger, across fullscreen changes', async () => {
+    let topbarBottom = 80;
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      if (this.tagName === 'HEADER') return rect(0, 0, 1024, topbarBottom);
+      if (this.getAttribute('aria-label') === 'Account menu') return rect(940, 16, 1000, 64);
+      return rect(0, 0, 0, 0);
+    });
+
+    const user = userEvent.setup();
+    renderMenu();
+    await user.click(screen.getByRole('button', { name: /Account menu/i }));
+
+    const menu = await screen.findByRole('menu');
+    expect(menu.closest('header')).toBeNull();
+    const floatingLayer = menu.parentElement as HTMLElement;
+    expect(floatingLayer).toHaveClass('fixed');
+    expect(floatingLayer).toHaveStyle({ top: '88px', right: '24px' });
+
+    topbarBottom = 64;
+    fireEvent(document, new Event('fullscreenchange'));
+    expect(floatingLayer).toHaveStyle({ top: '72px', right: '24px' });
+  });
+});

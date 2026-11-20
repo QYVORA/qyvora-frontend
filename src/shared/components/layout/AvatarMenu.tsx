@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   BadgeCheck,
@@ -32,6 +33,8 @@ interface AvatarMenuProps {
   stats?: AvatarMenuStats;
 }
 
+const MENU_GAP_PX = 8;
+
 /**
  * AvatarMenu — the signed-in account menu shared by public and app topbars.
  * Reads identity from `useAuth()` only; stats are passed in by the shell that
@@ -43,8 +46,37 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [menuPosition, setMenuPosition] = useState<{ top: number; right: number } | null>(null);
   const { isFullscreen, toggleFullscreen } = useFullscreen();
   const { mode, toggleTheme } = useThemeContext();
+
+  useEffect(() => {
+    if (!open) {
+      setMenuPosition(null);
+      return;
+    }
+
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const triggerRect = trigger.getBoundingClientRect();
+      const topbar = trigger.closest('header');
+      const topbarBottom = topbar?.getBoundingClientRect().bottom ?? triggerRect.bottom;
+      setMenuPosition({
+        top: topbarBottom + MENU_GAP_PX,
+        right: Math.max(0, window.innerWidth - triggerRect.right),
+      });
+    };
+
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    document.addEventListener('fullscreenchange', updatePosition);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      document.removeEventListener('fullscreenchange', updatePosition);
+    };
+  }, [open, isFullscreen]);
 
   if (!user) return null;
 
@@ -62,6 +94,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
   return (
     <div className="relative">
       <button
+        ref={triggerRef}
         type="button"
         data-menu-trigger
         onClick={() => setOpen((value) => !value)}
@@ -88,75 +121,82 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         )}
       </button>
 
-      <Menu
-        open={open}
-        onClose={() => setOpen(false)}
-        className="absolute right-0 top-full mt-2 w-[280px] max-w-[calc(100vw-1.5rem)]"
-        labelledBy="avatar-menu-label"
-      >
-        <div id="avatar-menu-label" className="px-3 pb-3 pt-2">
-          <div className="flex items-center gap-3">
-            <Avatar name={userDisplayName} size={40} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-medium text-text-primary">{userDisplayName}</p>
-              <p className="truncate text-sm text-text-muted">{user.email}</p>
-            </div>
-            {stats?.rank && <Badge variant="accent" pill>{stats.rank}</Badge>}
-          </div>
-          {stats && (
-            <dl className="mt-3 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2 border-t border-border-subtle pt-3">
-              <div className="text-center min-w-0">
-                <dd className="truncate text-base font-medium tabular-nums text-text-primary">{stats.streakDays}</dd>
-                <dt className="truncate text-xs text-text-muted">Day streak</dt>
+      {menuPosition &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div className="fixed" style={menuPosition}>
+            <Menu
+              open={open}
+              onClose={() => setOpen(false)}
+              className="w-[280px] max-w-[calc(100vw-1.5rem)]"
+              labelledBy="avatar-menu-label"
+            >
+              <div id="avatar-menu-label" className="px-3 pb-3 pt-2">
+                <div className="flex items-center gap-3">
+                  <Avatar name={userDisplayName} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-medium text-text-primary">{userDisplayName}</p>
+                    <p className="truncate text-sm text-text-muted">{user.email}</p>
+                  </div>
+                  {stats?.rank && <Badge variant="accent" pill>{stats.rank}</Badge>}
+                </div>
+                {stats && (
+                  <dl className="mt-3 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2 border-t border-border-subtle pt-3">
+                    <div className="text-center min-w-0">
+                      <dd className="truncate text-base font-medium tabular-nums text-text-primary">{stats.streakDays}</dd>
+                      <dt className="truncate text-xs text-text-muted">Day streak</dt>
+                    </div>
+                    <div className="text-center min-w-0">
+                      <dd className="truncate text-base font-medium tabular-nums text-text-primary">{formatCompact(stats.cp)}</dd>
+                      <dt className="truncate text-xs text-text-muted">CP</dt>
+                    </div>
+                  </dl>
+                )}
               </div>
-              <div className="text-center min-w-0">
-                <dd className="truncate text-base font-medium tabular-nums text-text-primary">{formatCompact(stats.cp)}</dd>
-                <dt className="truncate text-xs text-text-muted">CP</dt>
-              </div>
-            </dl>
-          )}
-        </div>
-        <MenuSeparator />
-        <MenuItem icon={<User />} to="/dashboard/profile" onClick={() => setOpen(false)}>
-          View profile
-        </MenuItem>
-        {showDashboard && (
-          <MenuItem icon={<LayoutDashboard />} to="/dashboard" onClick={() => setOpen(false)}>
-            Dashboard
-          </MenuItem>
+              <MenuSeparator />
+              <MenuItem icon={<User />} to="/dashboard/profile" onClick={() => setOpen(false)}>
+                View profile
+              </MenuItem>
+              {showDashboard && (
+                <MenuItem icon={<LayoutDashboard />} to="/dashboard" onClick={() => setOpen(false)}>
+                  Dashboard
+                </MenuItem>
+              )}
+              <MenuItem
+                icon={<Bell />}
+                to="/dashboard/notifications"
+                onClick={() => setOpen(false)}
+                trailing={unread > 0 ? unread : undefined}
+              >
+                Notifications
+              </MenuItem>
+              <MenuItem icon={<Settings />} to="/dashboard/settings" onClick={() => setOpen(false)}>
+                Settings
+              </MenuItem>
+              <MenuSeparator />
+              <MenuItem icon={<BadgeCheck />} to="/dashboard/certificates" onClick={() => setOpen(false)}>
+                Certificates
+              </MenuItem>
+              <MenuItem icon={<BookOpen />} to="/dashboard/marketplace" onClick={() => setOpen(false)}>
+                Marketplace
+              </MenuItem>
+              <MenuSeparator />
+              <MenuItem icon={isFullscreen ? <Minimize /> : <Maximize />} onClick={toggleFullscreen}>
+                {isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+              </MenuItem>
+              {LIGHT_THEME_ENABLED && (
+                <MenuItem icon={mode === 'dark' ? <Sun /> : <Moon />} onClick={toggleTheme}>
+                  {mode === 'dark' ? 'Light mode' : 'Dark mode'}
+                </MenuItem>
+              )}
+              <MenuSeparator />
+              <MenuItem icon={<LogOut />} danger onClick={handleLogout}>
+                Log out
+              </MenuItem>
+            </Menu>
+          </div>,
+          document.body,
         )}
-        <MenuItem
-          icon={<Bell />}
-          to="/dashboard/notifications"
-          onClick={() => setOpen(false)}
-          trailing={unread > 0 ? unread : undefined}
-        >
-          Notifications
-        </MenuItem>
-        <MenuItem icon={<Settings />} to="/dashboard/settings" onClick={() => setOpen(false)}>
-          Settings
-        </MenuItem>
-        <MenuSeparator />
-        <MenuItem icon={<BadgeCheck />} to="/dashboard/certificates" onClick={() => setOpen(false)}>
-          Certificates
-        </MenuItem>
-        <MenuItem icon={<BookOpen />} to="/dashboard/marketplace" onClick={() => setOpen(false)}>
-          Marketplace
-        </MenuItem>
-        <MenuSeparator />
-        <MenuItem icon={isFullscreen ? <Minimize /> : <Maximize />} onClick={toggleFullscreen}>
-          {isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-        </MenuItem>
-        {LIGHT_THEME_ENABLED && (
-          <MenuItem icon={mode === 'dark' ? <Sun /> : <Moon />} onClick={toggleTheme}>
-            {mode === 'dark' ? 'Light mode' : 'Dark mode'}
-          </MenuItem>
-        )}
-        <MenuSeparator />
-        <MenuItem icon={<LogOut />} danger onClick={handleLogout}>
-          Log out
-        </MenuItem>
-      </Menu>
     </div>
   );
 };
