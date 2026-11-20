@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 /**
  * RegisterPage now redirects to LoginPage with the registration form.
@@ -7,10 +7,11 @@ import { useNavigate } from 'react-router-dom';
  */
 const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    navigate('/login', { replace: true, state: { authMode: 'register' } });
-  }, [navigate]);
+    navigate(`/login${location.search}`, { replace: true, state: { authMode: 'register' } });
+  }, [navigate, location.search]);
 
   return null;
 };

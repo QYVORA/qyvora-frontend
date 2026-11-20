@@ -164,16 +164,18 @@ const Wrap = ({ children, scope }: { children: ReactNode; scope?: string }) => (
 // ─── Route guards ─────────────────────────────────────────────────────────────
 const StudentOnly = ({ children }: { children: ReactNode }) => {
   const { user, loading } = useAuth();
+  const location = useLocation();
   if (loading) return <PageLoader />;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (user.isAdmin) return <Navigate to={`${ADMIN_PATH}/dashboard`} replace />;
   return <>{children}</>;
 };
 
 const AdminOnly = ({ children }: { children: ReactNode }) => {
   const { user, loading } = useAuth();
+  const location = useLocation();
   if (loading) return <PageLoader />;
-  if (!user) return <Navigate to={ADMIN_PATH} replace />;
+  if (!user) return <Navigate to={`${ADMIN_PATH}?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (!user.isAdmin) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 };
@@ -220,8 +222,9 @@ const BootcampOverviewRoute = () => {
  */
 const StudentShellGate = ({ children }: { children: ReactNode }) => {
   const { user, loading } = useAuth();
+  const location = useLocation();
   if (loading) return <PageLoader />;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (user.isAdmin) return <Navigate to={ADMIN_PATH} replace />;
   return <>{children}</>;
 };
@@ -284,7 +287,7 @@ export const AppRouter = () => {
           <Route path="/quiteroot" element={<Wrap scope="Quiteroot"><QuiterootPage /></Wrap>} />
           <Route path="/simulations" element={<Wrap scope="Simulations"><SimulationsPage /></Wrap>} />
           <Route path="/simulations/:slug" element={<Wrap scope="Simulation"><SimulationPage /></Wrap>} />
-          <Route path="/cp" element={<Wrap scope="Cyber Coin"><CyberCoinPage /></Wrap>} />
+          <Route path="/cp" element={<Wrap scope="CyberPoints"><CyberCoinPage /></Wrap>} />
           <Route path="/contact" element={<Wrap scope="Contact"><ContactPage /></Wrap>} />
           <Route path="/faq" element={<Wrap scope="FAQ"><FaqPage /></Wrap>} />
           <Route path="/resources" element={<Wrap scope="Resources"><ResourcesPage /></Wrap>} />

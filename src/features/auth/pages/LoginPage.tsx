@@ -9,6 +9,7 @@ import { sanitizeError } from '../../../shared/utils/sanitizeError';
 import PasswordInput from '../components/PasswordInput';
 import request from '../../../core/services/request';
 import ADMIN_PATH from '@/shared/utils/adminPath';
+import { sanitizeReturnPath } from '../oauth';
 import Input from '@/shared/components/ui/Input';
 import Button from '@/shared/components/ui/Button';
 import AuthForm, { type AuthMode } from '../components/AuthForm';
@@ -20,6 +21,13 @@ const LoginPage: React.FC = () => {
   const location = useLocation();
 
   const isAdminLoginRoute = location.pathname === ADMIN_PATH;
+  const defaultRedirect = isAdminLoginRoute ? `${ADMIN_PATH}/dashboard` : '/dashboard';
+  const sanitizedRedirect = sanitizeReturnPath(new URLSearchParams(location.search).get('redirect'), defaultRedirect);
+  const redirectIsAuthPage = sanitizedRedirect === '/login' || sanitizedRedirect === '/register';
+  const redirectIsAdminPage = sanitizedRedirect === ADMIN_PATH || sanitizedRedirect.startsWith(`${ADMIN_PATH}/`);
+  const postLoginRedirect = redirectIsAuthPage || (isAdminLoginRoute ? !redirectIsAdminPage : redirectIsAdminPage)
+    ? defaultRedirect
+    : sanitizedRedirect;
   
   const [mode, setMode] = useState<AuthMode>(() =>
     (location.state as { authMode?: AuthMode } | null)?.authMode === 'register' ? 'register' : 'login'
@@ -95,12 +103,12 @@ const LoginPage: React.FC = () => {
       addToast('Signed in successfully.', 'success');
 
       if (isAdminLoginRoute) {
-        navigate(`${ADMIN_PATH}/dashboard`);
+        navigate(postLoginRedirect);
         return;
       }
 
       setFormMessage('Login successful.');
-      navigate('/dashboard');
+      navigate(postLoginRedirect);
     } catch (err: any) {
       if (err instanceof MustChangePasswordError) {
         setIsLoading(false);
@@ -143,7 +151,7 @@ const LoginPage: React.FC = () => {
       clearToasts();
       addToast('Account created successfully.', 'success');
       setFormMessage('Account created successfully.');
-      navigate('/dashboard');
+      navigate(postLoginRedirect);
     } catch (err: any) {
       const msg = sanitizeError(err, 'register');
       setFormMessage(msg);
@@ -232,6 +240,7 @@ const LoginPage: React.FC = () => {
     handleRef,
     onLoginSubmit: handleLoginSubmit,
     onRegisterSubmit: handleRegisterSubmit,
+    redirectTo: postLoginRedirect,
   };
 
   return (

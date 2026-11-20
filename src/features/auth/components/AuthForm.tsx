@@ -52,6 +52,7 @@ interface AuthFormProps {
   handleRef: React.RefObject<HTMLInputElement | null>;
   onLoginSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onRegisterSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  redirectTo?: string;
 }
 
 const labels = {
@@ -72,13 +73,14 @@ const AuthForm: React.FC<AuthFormProps> = ({
   handleRef,
   onLoginSubmit,
   onRegisterSubmit,
+  redirectTo = '/dashboard',
 }) => {
   const prefersReduced = useReducedMotion();
   const { addToast } = useToast();
 
   const handleOAuthClick = (provider: 'GitHub' | 'Google') => {
     if (provider === 'GitHub') {
-      goToGithubAuth('/dashboard');
+      goToGithubAuth(redirectTo);
       return;
     }
     addToast(`${provider} sign-in is coming soon.`, 'info');
