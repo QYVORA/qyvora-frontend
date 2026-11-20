@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { KeyRound, ReceiptText, ShoppingBag, Wallet } from 'lucide-react';
+import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
 import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
@@ -33,20 +34,27 @@ function asHistoryRow(value: unknown, index: number): HistoryRow {
 }
 
 const WalletPage = () => {
-  const { balance, catalog, entitlements, receipts, loading } = useCpWallet();
+  const { addToast } = useToast();
+  const { balance, catalog, entitlements, receipts, loading, refresh } = useCpWallet();
   const [transactions, setTransactions] = useState<unknown[]>([]);
 
-  useEffect(() => {
-    let mounted = true;
-    request.get<{ items?: unknown[] }>('/cp/transactions?limit=100')
-      .then((response) => {
-        if (mounted) setTransactions(asArray<unknown>(response.data.items));
-      })
-      .catch(() => {
-        if (mounted) setTransactions([]);
-      });
-    return () => { mounted = false; };
+  const loadTransactions = useCallback(async () => {
+    try {
+      const response = await request.get<{ items?: unknown[] }>('/cp/transactions?limit=100');
+      setTransactions(asArray<unknown>(response.data.items));
+    } catch {
+      setTransactions([]);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadTransactions();
+  }, [loadTransactions]);
+
+  const shopItems = useMemo(
+    () => catalog.filter((item) => !item.requiresResourceId),
+    [catalog],
+  );
 
   const history = useMemo(
     () => [...receipts, ...transactions].map(asHistoryRow),
@@ -79,19 +87,23 @@ const WalletPage = () => {
               title="Shop"
               icon={<ShoppingBag className="h-5 w-5" />}
               description="Prices come from the server. Purchases are confirmed before any CP is spent."
-              actions={<span className="type-meta text-text-secondary">{catalog.length} items</span>}
+              actions={<span className="type-meta text-text-secondary">{shopItems.length} items</span>}
             >
-              {catalog.length === 0 ? (
-                <p className="text-sm text-text-secondary">No catalog items are available right now.</p>
+              {shopItems.length === 0 ? (
+                <p className="text-sm text-text-secondary">No standalone catalog items are available right now.</p>
               ) : (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {catalog.map((item) => (
+                  {shopItems.map((item) => (
                     <CpCatalogItemCard
                       key={item.sku}
                       item={item}
                       owned={entitlements.some((owned) => owned.sku === item.sku)}
                       balance={balance}
-                      onPurchased={() => {}}
+                      onPurchased={(result) => {
+                        void Promise.all([refresh(), loadTransactions()]).then(() => {
+                          addToast(result.alreadyOwned ? 'Already owned. No CP was spent.' : `${item.title} unlocked.`, 'success');
+                        });
+                      }}
                     />
                   ))}
                 </div>

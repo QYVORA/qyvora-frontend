@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Button from '@/shared/components/ui/Button';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
-import { spendCp, type CpSpendResult } from '@/core/services/cp';
+import { getCpSpendErrorMessage, spendCp, type CpSpendResult } from '@/core/services/cp';
 
 interface CpPurchaseButtonProps {
   sku: string;
@@ -28,24 +28,36 @@ export function CpPurchaseButton({
 }: CpPurchaseButtonProps) {
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
   const insufficient = typeof balance === 'number' && balance < price;
 
   const handleConfirm = async () => {
+    if (pendingRef.current) return;
+    pendingRef.current = true;
     setPending(true);
     setFeedback(null);
     try {
       const result = await spendCp(sku, resourceId);
       setFeedback(
         result.success
-          ? { ok: true, message: `Purchased for ${price} CP.` }
+          ? {
+              ok: true,
+              message: result.alreadyOwned
+                ? 'Already unlocked. No CP was spent.'
+                : `Purchased for ${price} CP.`,
+            }
           : { ok: false, message: 'Purchase failed. Check your balance and try again.' },
       );
       if (result.success) onPurchased?.(result);
-    } catch {
-      setFeedback({ ok: false, message: 'Purchase failed. Check your balance and try again.' });
+    } catch (error) {
+      setFeedback({
+        ok: false,
+        message: getCpSpendErrorMessage(error, 'Purchase failed. Check your balance and try again.'),
+      });
     } finally {
+      pendingRef.current = false;
       setPending(false);
     }
   };

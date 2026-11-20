@@ -1,10 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ShoppingBag, Search, Loader2, Download, BookOpen, Zap, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import request from '@/core/services/request';
 import { getAccessToken } from '@/core/services/api';
 import { API_BASE_URL } from '@/core/services/apiBase';
-import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import CpLogo from '@/shared/components/CpLogo';
@@ -13,10 +12,10 @@ import Button from '@/shared/components/ui/Button';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import EmptyState from '@/shared/components/ui/EmptyState';
-import { extractCpBalance } from '@/shared/utils/cpBalance';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { MarketplaceSkeleton } from '../components/StudentSkeletons';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import { asArray } from '@/shared/utils/safeData';
 import { marketplaceProductsSchema } from '@/shared/utils/storageSchemas';
 import SectionCard from '@/shared/components/ui/SectionCard';
 import CpCatalogItemCard from '@/shared/components/cp/CpCatalogItemCard';
@@ -26,13 +25,12 @@ const CACHE_KEY = 'qyvora_marketplace_cache_v2';
 const PAGE_SIZE = 10;
 
 const Marketplace: React.FC = () => {
-  const { user } = useAuth();
   const { addToast } = useToast();
   const wallet = useCpWallet();
   const [products, setProducts] = useState<any[]>([]);
-  const [balance, setBalance] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [purchasing, setPurchasing] = useState<string | null>(null);
+  const purchasingRef = useRef<string | null>(null);
   const [downloading, setDownloading] = useState<string | null>(null);
   const [purchased, setPurchased] = useState<Set<string>>(new Set());
   const [shakePurchase, setShakePurchase] = useState<string | null>(null);
@@ -48,18 +46,18 @@ const Marketplace: React.FC = () => {
     let mounted = true;
     Promise.all([
       request.get<{ items?: unknown[] }>('/public/cp-products'),
-      request.get('/cp/balance').catch(() => null),
       request.get<{ items?: unknown[] }>('/cp/transactions?limit=100').catch(() => null),
-    ]).then(([prodRes, balRes, txRes]) => {
+    ]).then(([prodRes, txRes]) => {
       if (!mounted) return;
       const items = Array.isArray(prodRes.data?.items) ? prodRes.data.items : [];
       setProducts(items);
       writeStoredJson(CACHE_KEY, items);
       const txItems = Array.isArray(txRes?.data?.items) ? txRes.data.items : [];
       setTransactions(txItems);
-      const dbBalance = extractCpBalance(balRes?.data) ?? user?.cp ?? 0;
-      setBalance(dbBalance);
-      const purchasedIds = new Set<string>(txItems.filter((tx: any) => tx.type === 'purchase' && tx.productId).map((tx: any) => String(tx.productId)));
+      const purchasedIds = new Set<string>(txItems
+        .filter((tx: any) => tx.type === 'purchase')
+        .map((tx: any) => String(tx.productId || tx.metadata?.productId || ''))
+        .filter(Boolean));
       setPurchased(purchasedIds);
     }).catch(() => {
       if (mounted) { addToast("Failed to load marketplace", 'error'); if (products.length === 0) setProducts([]); }
@@ -71,18 +69,24 @@ const Marketplace: React.FC = () => {
 
   const handlePurchase = async (product: any) => {
     const id = String(product.id || '');
+    if (!id || purchasingRef.current || purchased.has(id)) return;
+    purchasingRef.current = id;
     setPurchasing(id);
     try {
       await request.post('/cp/purchase', { productId: id });
       addToast(`${product.title} purchased successfully.`, 'success');
       setPurchased((prev) => new Set([...prev, id]));
-      const [balRes, txRes] = await Promise.all([request.get('/cp/balance').catch(() => null), request.get<{ items?: unknown[] }>('/cp/transactions?limit=100').catch(() => null)]);
-      const dbBalance = extractCpBalance(balRes?.data) ?? 0;
-      setBalance(dbBalance);
+      await Promise.all([
+        wallet.refresh(),
+        request.get<{ items?: unknown[] }>('/cp/transactions?limit=100')
+          .then((txRes) => setTransactions(asArray<unknown>(txRes.data.items)))
+          .catch(() => setTransactions([])),
+      ]);
     } catch (err: any) {
       addToast(err?.response?.data?.error || "Purchase failed.", 'error');
       setShakePurchase(id);
     } finally {
+      purchasingRef.current = null;
       setPurchasing(null);
     }
   };
@@ -109,6 +113,10 @@ const Marketplace: React.FC = () => {
   };
 
   const filtered = products.filter((p) => !query || p.title?.toLowerCase().includes(query.toLowerCase()) || p.type?.toLowerCase().includes(query.toLowerCase()));
+  const catalogItems = useMemo(
+    () => wallet.catalog.filter((item) => !item.requiresResourceId),
+    [wallet.catalog],
+  );
 
   const txRows = useMemo(() => {
     return (transactions ?? []).map((tx: any, idx) => ({
@@ -135,13 +143,11 @@ const Marketplace: React.FC = () => {
           title={"Marketplace"}
           description={"Redeem your CyberPoints."}
           metadata={
-            balance !== null ? (
-              <span className="type-meta flex items-center gap-1.5">
-                <CpLogo className="h-3.5 w-3.5" />
-                <span className="font-bold text-accent">{formatNumber(balance)}</span>
-                {"CP Balance"}
-              </span>
-            ) : undefined
+            <span className="type-meta flex items-center gap-1.5">
+              <CpLogo className="h-3.5 w-3.5" />
+              <span className="font-bold text-accent">{formatNumber(wallet.balance)}</span>
+              {"CP Balance"}
+            </span>
           }
           actions={<Button to="/dashboard/wallet" variant="secondary">Open wallet</Button>}
         />
@@ -150,25 +156,27 @@ const Marketplace: React.FC = () => {
           title="CP catalog"
           icon={<ShoppingBag className="h-5 w-5" />}
           description="Resource packs, cosmetics and paid unlocks. Prices and entitlements are checked by the server."
-          actions={<span className="type-meta text-text-secondary">{wallet.catalog.length} items</span>}
+          actions={<span className="type-meta text-text-secondary">{catalogItems.length} items</span>}
         >
           {wallet.loading ? (
             <p role="status" className="text-sm text-text-muted">Loading catalog…</p>
-          ) : wallet.catalog.length === 0 ? (
+          ) : catalogItems.length === 0 ? (
             <EmptyState
               icon={<ShoppingBag className="h-6 w-6" />}
-              title="No catalog items found."
+              title="No standalone catalog items found."
             />
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {wallet.catalog.map((item) => (
+              {catalogItems.map((item) => (
                 <CpCatalogItemCard
                   key={item.sku}
                   item={item}
                   owned={wallet.entitlements.some((owned) => owned.sku === item.sku)}
                   balance={wallet.balance}
-                  onPurchased={() => {
-                    void wallet.refresh().then(() => addToast(`${item.title} unlocked.`, 'success'));
+                  onPurchased={(result) => {
+                    void wallet.refresh().then(() => {
+                      addToast(result.alreadyOwned ? 'Already owned. No CP was spent.' : `${item.title} unlocked.`, 'success');
+                    });
                   }}
                 />
               ))}

@@ -8,7 +8,10 @@ const { mockSpendCp, mockFetchExamQuestions, mockSubmitExamAnswer } = vi.hoisted
   mockSubmitExamAnswer: vi.fn(),
 }));
 
-vi.mock('@/core/services/cp', () => ({ spendCp: mockSpendCp }));
+vi.mock('@/core/services/cp', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/core/services/cp')>(),
+  spendCp: mockSpendCp,
+}));
 vi.mock('@/core/services/exams', () => ({
   fetchExamQuestions: mockFetchExamQuestions,
   submitExamAnswer: mockSubmitExamAnswer,
@@ -35,6 +38,17 @@ describe('CpPurchaseButton', () => {
 
     expect(await screen.findByText(/Purchase failed/)).toBeInTheDocument();
     expect(mockSpendCp).toHaveBeenCalledWith('lab:privesc', undefined);
+  });
+
+  it('surfaces specific server spend errors', async () => {
+    mockSpendCp.mockRejectedValue({ response: { data: { code: 'balance_unavailable' } } });
+    render(<CpPurchaseButton sku="private_lab" price={25} balance={25} />);
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Unlock' }));
+    await user.click(screen.getByRole('button', { name: 'Spend 25 CP' }));
+
+    expect(await screen.findByText(/temporarily unavailable/)).toBeInTheDocument();
   });
 });
 
