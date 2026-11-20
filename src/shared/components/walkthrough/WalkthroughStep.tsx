@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Lightbulb, Target, ClipboardList, Search, MessageSquare } from 'lucide-react';
+import { ChevronDown, Lightbulb, Target, ClipboardList, Search, MessageSquare, TerminalSquare } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
 import { cn } from '@/shared/utils/cn';
+import Button from '@/shared/components/ui/Button';
 import InlineQuiz, { QuizQuestion } from '@/shared/components/courses/InlineQuiz';
 import { CommandBlock, FlagInput, StepComplete } from './StepParts';
 import { StepNumberHeader } from '@/shared/components/learning/StepNumberHeader';
 import { EducationalMarkdownRenderer } from '@/shared/components/courses/CodeBlockRenderer';
 import { LearningContentRenderer } from '@/shared/learning';
-import type { LearningBlock } from '@/shared/learning';
+import type {
+  CommandChallengeConfig,
+  LearningBlock,
+  TerminalExerciseConfig,
+} from '@/shared/learning/types/blocks';
+import CommandChallengeBlockComponent from '@/shared/learning/blocks/CommandChallengeBlock';
+import TerminalExerciseBlockComponent from '@/shared/learning/blocks/TerminalExerciseBlock';
 import {
   fetchCpCatalog,
   fetchCpEntitlements,
@@ -36,6 +43,18 @@ export interface WalkthroughStepProps {
   evidence?: string[];
   reflection?: string;
   quiz?: QuizQuestion[];
+  scenarioId?: string;
+  commandChallenge?: CommandChallengeConfig;
+  terminalExercise?: TerminalExerciseConfig;
+  terminalAccess?: {
+    label?: string;
+    description?: string;
+    ctaLabel?: string;
+  };
+  requiresTerminal?: boolean;
+  onOpenTerminal?: (options?: { initialCommands?: string[] }) => void;
+  onCommandComplete?: (challengeId: string) => void;
+  onQuizComplete?: (passed: boolean, score: number) => void;
   /** Extra semantic blocks (e.g. diagrams) rendered inline in the reading flow. */
   extraBlocks?: LearningBlock[];
   isLocked: boolean;
@@ -54,13 +73,16 @@ export interface WalkthroughStepProps {
 const HINT_LEVEL_LABELS = ['General Guidance', 'Approach', 'Tool Hint', 'Example Command'];
 
 export function WalkthroughStep({
-  stepIndex, title,   narrative, hint, progressiveHints, commandInstruction,
-  mission, objectives, evidence, reflection, quiz, extraBlocks,
+  stepIndex, title, narrative, hint, progressiveHints, commandInstruction,
+  mission, objectives, evidence, reflection, quiz, scenarioId,
+  commandChallenge, terminalExercise, terminalAccess, requiresTerminal,
+  onOpenTerminal, onCommandComplete, onQuizComplete, extraBlocks,
   isLocked, isCompleted, isActive, flagId, labId,
   onFlagSubmit, onComplete, children, skipFlag, hideHeader = false,
 }: WalkthroughStepProps) {
   const [legacyHintShown, setLegacyHintShown] = useState(false);
   const [flagSuccess, setFlagSuccess] = useState(false);
+  const [terminalAccessExpanded, setTerminalAccessExpanded] = useState(true);
   const [catalog, setCatalog] = useState<CpCatalogItem[]>([]);
   const [entitlements, setEntitlements] = useState<CpEntitlement[]>([]);
   const [hintBusy, setHintBusy] = useState<string | null>(null);
@@ -81,6 +103,14 @@ export function WalkthroughStep({
   }, [flagId]);
 
   const handleCorrect = () => { setFlagSuccess(true); onComplete(flagId); };
+
+  const handleCommandSolved = (challengeId: string) => {
+    onCommandComplete?.(challengeId);
+  };
+
+  const handleQuizComplete = (passed: boolean, score: number) => {
+    onQuizComplete?.(passed, score);
+  };
 
   const isHintRevealed = (index: number) => {
     if (index < 2) return true;
@@ -193,6 +223,78 @@ export function WalkthroughStep({
           <CommandBlock command={commandInstruction} labId={labId} />
         )}
 
+        {(() => {
+          const blockContext = {
+            surface: 'lab' as const,
+            sequenceId: labId,
+            unitId: flagId,
+            labId,
+            scenarioId,
+            onOpenTerminal,
+          };
+          const showTerminalAccess = Boolean(onOpenTerminal && (terminalAccess || requiresTerminal || terminalExercise));
+
+          if (!showTerminalAccess && !commandChallenge && !terminalExercise) return null;
+
+          return (
+            <div className="space-y-3">
+              {showTerminalAccess && (
+                <section className="rounded-2xl border border-border-subtle bg-surface px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => setTerminalAccessExpanded((expanded) => !expanded)}
+                    aria-expanded={terminalAccessExpanded}
+                    className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <TerminalSquare className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      <span className="text-sm font-medium text-text-primary">
+                        {terminalAccess?.label ?? 'Simulated terminal access'}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={cn('h-4 w-4 shrink-0 text-text-muted transition-transform', terminalAccessExpanded && 'rotate-180')}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {terminalAccessExpanded && (
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3">
+                      <p className="text-sm leading-6 text-text-secondary">
+                        {terminalAccess?.description ??
+                          'Open the integrated terminal to practise the commands in this step without leaving the lab.'}
+                      </p>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => onOpenTerminal?.({ initialCommands: terminalExercise?.initialCommands })}
+                      >
+                        {terminalAccess?.ctaLabel ?? 'Open terminal'}
+                      </Button>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {commandChallenge && (
+                <CommandChallengeBlockComponent
+                  block={{ ...commandChallenge, type: 'command-challenge' }}
+                  context={blockContext}
+                  onSolved={handleCommandSolved}
+                />
+              )}
+
+              {terminalExercise && (
+                <TerminalExerciseBlockComponent
+                  block={{ ...terminalExercise, type: 'terminal-exercise' }}
+                  context={blockContext}
+                  onOpen={onOpenTerminal}
+                />
+              )}
+            </div>
+          );
+        })()}
+
         {/* Progressive Hints */}
         {progressiveHints && progressiveHints.length > 0 && (
           <div className="space-y-2">
@@ -262,7 +364,14 @@ export function WalkthroughStep({
               title,
               blocks: extraBlocks,
             }}
-            context={{ surface: 'lab', sequenceId: labId, unitId: flagId }}
+            context={{
+              surface: 'lab',
+              sequenceId: labId,
+              unitId: flagId,
+              labId,
+              scenarioId,
+              onOpenTerminal,
+            }}
           />
         )}
 
@@ -273,6 +382,7 @@ export function WalkthroughStep({
           <InlineQuiz
             questions={quiz}
             title="Check your understanding"
+            onComplete={handleQuizComplete}
           />
         )}
 

@@ -30,7 +30,10 @@ export interface BlockRenderContext {
   
   /** Lab-specific context */
   labId?: string;
-  
+  scenarioId?: string;
+
+  onOpenTerminal?: (options?: { initialCommands?: string[] }) => void;
+
   /** Additional surface-specific context */
   metadata?: Record<string, any>;
 }

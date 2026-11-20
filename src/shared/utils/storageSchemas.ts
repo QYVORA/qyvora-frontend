@@ -16,11 +16,20 @@ export const courseProgressSchema = z.object({
 
 export type CourseProgress = z.infer<typeof courseProgressSchema>;
 
+const labQuizAttemptSchema = z.object({
+  score: z.number().finite().default(0),
+  passed: z.boolean().default(false),
+  attempts: z.number().int().nonnegative().default(0),
+  completedAt: z.number().default(0),
+}).passthrough();
+
 const emptyLabProgressEntry = {
   completed: false,
   completedAt: 0,
   hintsUsed: 0,
   steps: [] as string[],
+  quizzes: {} as Record<string, z.infer<typeof labQuizAttemptSchema>>,
+  completedCommands: [] as string[],
 };
 
 export const labProgressEntrySchema = z.object({
@@ -28,9 +37,12 @@ export const labProgressEntrySchema = z.object({
   completedAt: z.number().default(0),
   hintsUsed: z.number().int().nonnegative().default(0),
   steps: z.array(z.string()).default([]),
+  quizzes: z.record(z.string(), labQuizAttemptSchema).default({}),
+  completedCommands: z.array(z.string()).default([]),
 }).passthrough().catch(emptyLabProgressEntry);
 
 export type LabProgressEntry = z.infer<typeof labProgressEntrySchema>;
+export type LabQuizAttempt = z.infer<typeof labQuizAttemptSchema>;
 
 export const labProgressSchema = z.record(z.string(), labProgressEntrySchema);
 

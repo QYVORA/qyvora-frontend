@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { TerminalShell } from '@/features/student/components/SimulatedTerminal/TerminalShell';
 import type { TerminalContext } from '@/features/student/components/SimulatedTerminal/types';
@@ -10,6 +10,10 @@ export interface TerminalWrapperProps {
   initialCommands?: string[];
   mode?: 'modal' | 'inline' | 'raw';
   title?: string;
+  isFullscreen?: boolean;
+  onFullscreenChange?: (fullscreen: boolean) => void;
+  showChrome?: boolean;
+  className?: string;
 }
 
 function cn(...classes: (string | boolean | undefined | null)[]): string {
@@ -22,12 +26,22 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
   context,
   initialCommands,
   mode = 'modal',
+  title,
+  isFullscreen: controlledFullscreen,
+  onFullscreenChange,
+  showChrome = true,
+  className,
 }) => {
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [internalFullscreen, setInternalFullscreen] = useState(false);
+  const isFullscreen = controlledFullscreen ?? internalFullscreen;
 
   const handleToggleFullscreen = useCallback(() => {
-    setIsFullscreen(prev => !prev);
-  }, []);
+    if (controlledFullscreen !== undefined) {
+      onFullscreenChange?.(!controlledFullscreen);
+      return;
+    }
+    setInternalFullscreen((prev) => !prev);
+  }, [controlledFullscreen, onFullscreenChange]);
 
   const handleClose = useCallback(() => {
     onOpenChange(false);
@@ -40,7 +54,8 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
       onClose={handleClose}
       onToggleFullscreen={handleToggleFullscreen}
       isFullscreen={isFullscreen}
-      showChrome={mode !== 'raw'}
+      showChrome={showChrome && mode !== 'raw'}
+      title={title}
     />
   );
 
@@ -75,7 +90,7 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
 
   if (mode === 'raw') {
     if (!open) return null;
-    return shell;
+    return <div className={cn('h-full min-h-0', className)}>{shell}</div>;
   }
 
   // mode === 'inline'

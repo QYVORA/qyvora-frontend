@@ -4,6 +4,8 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
+  kind?: 'concept' | 'technical' | 'command-recall';
+  hint?: string;
 }
 
 export interface Lesson {

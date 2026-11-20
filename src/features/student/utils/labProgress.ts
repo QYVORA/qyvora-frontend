@@ -8,6 +8,7 @@
 import {
   labProgressSchema,
   type LabProgressEntry,
+  type LabQuizAttempt,
 } from '@/shared/utils/storageSchemas';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 
@@ -32,6 +33,8 @@ export function markLabCompleted(scenarioId: string, hintsUsed = 0): void {
     completedAt: Date.now(),
     hintsUsed,
     steps: existing?.steps ?? [],
+    quizzes: existing?.quizzes ?? {},
+    completedCommands: existing?.completedCommands ?? [],
   };
   writeAll(data);
 }
@@ -47,6 +50,8 @@ export function markStepCompleted(scenarioId: string, stepId: string): void {
     completedAt: 0,
     hintsUsed: 0,
     steps: [],
+    quizzes: {},
+    completedCommands: [],
   };
   const steps = new Set(entry.steps ?? []);
   if (steps.has(stepId)) return;
@@ -63,6 +68,63 @@ export function getCompletedSteps(scenarioId: string): Set<string> {
 export function getLabProgress(scenarioId: string): LabProgressEntry | null {
   const data = readAll();
   return data[scenarioId] ?? null;
+}
+
+export function recordQuizAttempt(
+  scenarioId: string,
+  quizId: string,
+  passed: boolean,
+  score: number,
+): void {
+  const data = readAll();
+  const entry = data[scenarioId] ?? {
+    completed: false,
+    completedAt: 0,
+    hintsUsed: 0,
+    steps: [],
+    quizzes: {},
+    completedCommands: [],
+  };
+  const previous: LabQuizAttempt | undefined = entry.quizzes[quizId];
+  data[scenarioId] = {
+    ...entry,
+    quizzes: {
+      ...entry.quizzes,
+      [quizId]: {
+        score,
+        passed: passed || previous?.passed === true,
+        attempts: (previous?.attempts ?? 0) + 1,
+        completedAt: Date.now(),
+      },
+    },
+  };
+  writeAll(data);
+}
+
+export function getQuizAttempts(scenarioId: string): LabProgressEntry['quizzes'] {
+  return readAll()[scenarioId].quizzes;
+}
+
+export function recordCommandChallenge(scenarioId: string, challengeId: string): void {
+  const data = readAll();
+  const entry = data[scenarioId] ?? {
+    completed: false,
+    completedAt: 0,
+    hintsUsed: 0,
+    steps: [],
+    quizzes: {},
+    completedCommands: [],
+  };
+  if (entry.completedCommands.includes(challengeId)) return;
+  data[scenarioId] = {
+    ...entry,
+    completedCommands: [...entry.completedCommands, challengeId],
+  };
+  writeAll(data);
+}
+
+export function getCompletedCommandChallenges(scenarioId: string): Set<string> {
+  return new Set(readAll()[scenarioId].completedCommands);
 }
 
 export function getAllCompletedLabIds(): Set<string> {

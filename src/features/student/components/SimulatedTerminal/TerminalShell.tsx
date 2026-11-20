@@ -52,6 +52,7 @@ const persistedTerminalStateSchema = z.object({
   lastExitCode: z.number().int(),
   inMsfConsole: z.boolean().optional(),
   discoveredIps: z.array(z.string()),
+  allowedCommands: z.array(z.string()).optional(),
 });
 
 type PersistedTerminalState = z.infer<typeof persistedTerminalStateSchema>;
@@ -71,6 +72,7 @@ function saveTerminalData(lines: TerminalLine[], state: TerminalState) {
     lastExitCode: state.lastExitCode,
     inMsfConsole: state.inMsfConsole,
     discoveredIps: state.discoveredIps,
+    allowedCommands: state.allowedCommands,
   };
   writeStoredJson(LS_KEY_STATE, serializable);
 }
@@ -119,6 +121,7 @@ interface TerminalShellProps {
   isFullscreen?: boolean;
   showChrome?: boolean;
   noWrap?: boolean;
+  title?: string;
 }
 
 const KALI_BG = '#0c0c0c';
@@ -140,6 +143,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   isFullscreen,
   showChrome = true,
   noWrap = false,
+  title,
 }) => {
   const savedLines = useRef<TerminalLine[] | null>(loadTerminalLines());
   const savedState = useRef<TerminalState | null>(savedLines.current ? loadTerminalState() : null);
@@ -167,12 +171,18 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       state = injectCourseContent(state, context.courseId, context.lessonId);
     }
     if (context?.type === 'lab' && context.labId) {
-      state = injectLabContent(state, context.labId, context.scenarioId);
+      state = injectLabContent(state, context.labId, context.scenarioId, context.config);
     }
 
     stateRef.current = state;
 
     const initial: TerminalLine[] = [];
+    if (context?.type === 'lab') {
+      initial.push({
+        type: 'system',
+        text: context.config?.notice ?? 'Simulated lab environment — commands run locally; no real OS isolation.',
+      });
+    }
 
     for (const cmd of initialCommands) {
       const result = processInput(cmd, state);
@@ -217,7 +227,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       if (prevRoomKeyRef.current !== labKey) {
         prevRoomKeyRef.current = labKey;
         const state = stateRef.current;
-        const newState = injectLabContent(state, context.labId, context.scenarioId);
+        const newState = injectLabContent(state, context.labId, context.scenarioId, context.config);
         stateRef.current = newState;
       }
     }
@@ -572,7 +582,9 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
           className="flex items-center justify-between px-2.5 py-1 shrink-0 border-b"
           style={{ background: KALI_TITLE_BG, borderColor: KALI_BORDER }}
         >
-          <span className="text-xs font-mono text-white/30 tracking-[0.12em] select-none truncate">_terminal <span className="text-white/20">v2.0, type "help"</span></span>
+          <span className="text-xs font-mono text-white/30 tracking-[0.12em] select-none truncate">
+            {title ?? '_terminal'} <span className="text-white/20">· simulated · type "help"</span>
+          </span>
           <div className="flex items-center gap-1">
             {onToggleFullscreen && (
               <button

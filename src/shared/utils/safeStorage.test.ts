@@ -64,7 +64,14 @@ describe('safeStorage', () => {
 
     const result = readStoredJson('labs', labProgressSchema, {}, storage);
     expect(result.good.completed).toBe(true);
-    expect(result.bad).toEqual({ completed: false, completedAt: 0, hintsUsed: 0, steps: [] });
+    expect(result.bad).toEqual({
+      completed: false,
+      completedAt: 0,
+      hintsUsed: 0,
+      steps: [],
+      quizzes: {},
+      completedCommands: [],
+    });
   });
 
   it('normalizes persisted course and deck progress', () => {

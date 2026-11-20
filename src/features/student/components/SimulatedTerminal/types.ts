@@ -47,6 +47,7 @@ export interface TerminalState {
   inMsfConsole?: boolean;
   stdin?: string;
   discoveredIps: string[];
+  allowedCommands?: string[];
 }
 
 export interface PipelineStage {
@@ -58,6 +59,25 @@ export interface PipelineStage {
   pipeToNext?: boolean;
 }
 
+export interface LabTerminalFile {
+  path: string;
+  content: string;
+  permissions?: string;
+  owner?: string;
+  group?: string;
+  executable?: boolean;
+}
+
+export interface LabTerminalConfig {
+  label?: string;
+  notice?: string;
+  startingDirectory?: string;
+  allowedCommands?: string[];
+  env?: Record<string, string>;
+  files?: LabTerminalFile[];
+  initialCommands?: string[];
+}
+
 export interface TerminalContext {
   type: 'dashboard' | 'bootcamp' | 'course' | 'lab';
   labId?: string;
@@ -67,6 +87,7 @@ export interface TerminalContext {
   roomId?: string;
   courseId?: string;
   lessonId?: string;
+  config?: LabTerminalConfig;
 }
 
 export interface InternalCommandResult extends CommandResult {

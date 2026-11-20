@@ -5,11 +5,12 @@ import { executeCommandInternal } from './commands';
 import { parse, expandHistory, expandVars, applyGlobbing, executeSequence } from './parser';
 import { resolvePath, findNode, addChild, updateNodeAtPath } from './filesystem';
 import { pathBasename, pathDirname } from './filesystem';
+import { applyLabTerminalConfig } from '../context/labTerminalConfig';
 
 export function createInitialState(context?: TerminalContext): TerminalState {
   const root = buildDefaultFilesystem();
 
-  return {
+  return applyLabTerminalConfig({
     cwd: '/home/kali',
     user: 'kali',
     hostname: 'kali',
@@ -35,7 +36,7 @@ export function createInitialState(context?: TerminalContext): TerminalState {
     },
     lastExitCode: 0,
     discoveredIps: [],
-  };
+  }, context?.config);
 }
 
 function executeStage(

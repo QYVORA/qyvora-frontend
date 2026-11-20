@@ -28,6 +28,8 @@ import CodeBreakdownBlockComponent from './CodeBreakdownBlock';
 import ComparisonBlockComponent from './ComparisonBlock';
 import HintBlockComponent from './HintBlock';
 import ChallengeBlockComponent from './ChallengeBlock';
+import CommandChallengeBlockComponent from './CommandChallengeBlock';
+import TerminalExerciseBlockComponent from './TerminalExerciseBlock';
 import LabBlockComponent from './LabBlock';
 import PlaygroundBlockComponent from './PlaygroundBlock';
 
@@ -153,6 +155,18 @@ blockRegistry.register({
 });
 
 blockRegistry.register({
+  type: 'command-challenge',
+  component: CommandChallengeBlockComponent,
+  description: 'Validated command-entry exercise',
+});
+
+blockRegistry.register({
+  type: 'terminal-exercise',
+  component: TerminalExerciseBlockComponent,
+  description: 'Guided exercise in the simulated terminal',
+});
+
+blockRegistry.register({
   type: 'lab',
   component: LabBlockComponent,
   description: 'Lab handoff card',
@@ -186,6 +200,8 @@ export {
   ComparisonBlockComponent,
   HintBlockComponent,
   ChallengeBlockComponent,
+  CommandChallengeBlockComponent,
+  TerminalExerciseBlockComponent,
   LabBlockComponent,
   PlaygroundBlockComponent,
 };

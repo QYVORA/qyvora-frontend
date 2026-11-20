@@ -54,6 +54,7 @@ const TARGET_FILES = [
   'src/shared/components/learning/LearningTaskAccordion.tsx',
   'src/shared/components/learning/LearningWorkspaceShell.tsx',
   'src/shared/components/learning/StepNumberHeader.tsx',
+  'src/shared/components/learning/TerminalWrapper.tsx',
   'src/shared/components/profile/AchievementDetails.tsx',
   'src/shared/components/profile/AchievementsSection.tsx',
   'src/shared/components/profile/ActivityTimeline.tsx',
@@ -100,6 +101,8 @@ const TARGET_FILES = [
   'src/shared/components/walkthrough/WalkthroughLayout.tsx',
   'src/shared/components/walkthrough/WalkthroughStep.tsx',
   'src/shared/learning/components/CardDeckSurface.tsx',
+  'src/shared/learning/blocks/CommandChallengeBlock.tsx',
+  'src/shared/learning/blocks/TerminalExerciseBlock.tsx',
 ];
 
 const LEGACY_STYLE = /\b(?:font-display|font-black|tracking-widest|shadow-lg|shadow-2xl|rounded-3xl)\b/g;

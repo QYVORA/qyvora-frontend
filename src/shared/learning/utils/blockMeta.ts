@@ -33,6 +33,8 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   checkpoint: 'Checkpoint',
   hint: 'Hint',
   challenge: 'Challenge',
+  'command-challenge': 'Challenge',
+  'terminal-exercise': 'Practice',
   lab: 'Lab',
   playground: 'Playground',
   debrief: 'Debrief',
@@ -57,6 +59,8 @@ const INTERACTIVE_TYPES: ReadonlySet<BlockType> = new Set<BlockType>([
   'do',
   'command',
   'challenge',
+  'command-challenge',
+  'terminal-exercise',
   'lab',
   'comparison',
   'http',
@@ -83,6 +87,8 @@ export function blockXp(block: Pick<LearningBlock, 'type'>): number {
     case 'do':
     case 'command':
     case 'challenge':
+    case 'command-challenge':
+    case 'terminal-exercise':
     case 'lab':
     case 'comparison':
     case 'http':

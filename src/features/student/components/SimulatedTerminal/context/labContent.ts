@@ -1,4 +1,5 @@
-import type { VFSNode, TerminalState } from '../types';
+import type { VFSNode, TerminalState, LabTerminalConfig } from '../types';
+import { applyLabTerminalConfig } from './labTerminalConfig';
 
 interface LabFiles {
   name: string;
@@ -45,6 +46,7 @@ export function injectLabContent(
   state: TerminalState,
   labId: string,
   _scenarioId?: string,
+  config?: LabTerminalConfig,
 ): TerminalState {
   const root = { ...state.root };
 
@@ -78,7 +80,7 @@ export function injectLabContent(
 
   projectsDir.children = [...projectsDir.children, labDir];
 
-  return {
+  return applyLabTerminalConfig({
     ...state,
     cwd: `/home/kali/Projects/${labId}`,
     env: {
@@ -86,5 +88,5 @@ export function injectLabContent(
       LAB_ID: labId,
       LAB_DIR: `/home/kali/Projects/${labId}`,
     },
-  };
+  }, config);
 }

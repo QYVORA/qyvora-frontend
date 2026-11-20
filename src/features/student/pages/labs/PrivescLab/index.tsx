@@ -13,7 +13,7 @@ import { FlowDiagram } from '@/shared/components/diagrams/FlowDiagram';
 import { LabListingSkeleton } from '@/features/student/components/StudentSkeletons';
 import useLabAccess from '@/features/student/hooks/useLabAccess';
 import useLabScenario from '@/features/student/hooks/useLabScenario';
-import { getResumeLabScenario } from '@/features/student/utils/labProgress';
+import { getResumeLabScenario, recordCommandChallenge, recordQuizAttempt } from '@/features/student/utils/labProgress';
 
 const PRIVESC_FLOW_NODES = [
   { id: 'you', label: 'You', icon: <User className="w-4 h-4" />, status: 'active' as const },
@@ -169,6 +169,27 @@ const PrivescLab = () => {
               isActive={false}
               flagId="briefing"
               labId="privesc"
+              scenarioId={activeScenario.id}
+              requiresTerminal
+              commandChallenge={{
+                id: 'privesc-current-user',
+                challengeId: 'linux-current-user',
+                prompt: 'Run the command that prints the current username.',
+                hint: 'It is a single Linux command.',
+                length: 6,
+                successMessage: 'Correct — you identified the current user.',
+              }}
+              terminalExercise={{
+                id: 'privesc-terminal-practice',
+                title: 'Practise in the terminal',
+                instructions: [
+                  'Open the integrated terminal for this lab.',
+                  'Run the command you entered above.',
+                  'Compare the output with your enumeration notes.',
+                ],
+                ctaLabel: 'Open practice terminal',
+              }}
+              onCommandComplete={(challengeId) => recordCommandChallenge(activeScenario.id, challengeId)}
               onFlagSubmit={async () => ({ correct: false })}
               onComplete={() => {}}
               skipFlag
@@ -191,6 +212,9 @@ const PrivescLab = () => {
                   flagId={chapter.id}
                   labId="privesc"
                   onFlagSubmit={handleFlagSubmit}
+                  onQuizComplete={(passed, score) =>
+                    recordQuizAttempt(activeScenario.id, `${chapter.id}-quiz`, passed, score)
+                  }
                   onComplete={(stepId) => {
                     setViewStepIdx(null);
                     handleComplete(stepId);

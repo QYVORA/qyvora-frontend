@@ -290,6 +290,11 @@ export const roomQuizSubmitResponseSchema = z.object({
   reward: record.nullish(),
 }).passthrough();
 
+export const labCommandChallengeResponseSchema = z.object({
+  correct: z.boolean().default(false),
+  message: z.string().default(''),
+}).passthrough();
+
 export const labCompletionResponseSchema = z.object({
   success: z.boolean().default(false),
   labId: z.string().default(''),
@@ -327,6 +332,7 @@ export type CpSpendResponse = z.infer<typeof cpSpendResponseSchema>;
 export type RoomQuizQuestion = z.infer<typeof roomQuizQuestionSchema>;
 export type RoomQuizResponse = z.infer<typeof roomQuizResponseSchema>;
 export type RoomQuizSubmitResponse = z.infer<typeof roomQuizSubmitResponseSchema>;
+export type LabCommandChallengeResponse = z.infer<typeof labCommandChallengeResponseSchema>;
 export type LabCompletionResponse = z.infer<typeof labCompletionResponseSchema>;
 export type ExamQuestion = z.infer<typeof examQuestionSchema>;
 export type ExamAnswerResponse = z.infer<typeof examAnswerResponseSchema>;
@@ -362,6 +368,7 @@ const entries: SchemaEntry[] = [
   { method: 'POST', pattern: /^\/student\/labs\/connect$/, schema: labConnectionSchema },
   { method: 'PUT', pattern: /^\/student\/labs\/progress$/, schema: labConnectionSchema },
   { method: 'GET', pattern: /^\/student\/labs\/access$/, schema: labAccessSchema },
+  { method: 'POST', pattern: /^\/student\/labs\/command-challenges\/verify$/, schema: labCommandChallengeResponseSchema },
   { method: 'POST', pattern: /^\/student\/labs\/[^/]+\/complete$/, schema: labCompletionResponseSchema },
   { method: 'GET', pattern: /^\/cp\/transactions$/, schema: cpTransactionsSchema },
   { method: 'POST', pattern: /^\/cp\/purchase-lab$/, schema: ackSchema },

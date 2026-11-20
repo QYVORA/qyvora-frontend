@@ -187,6 +187,10 @@ export function executeCommandInternal(
 
   if (!cmd) return { output: '', exitCode: 0 };
 
+  if (state.allowedCommands && !state.allowedCommands.includes(cmd)) {
+    return { output: '', error: `bash: ${cmd}: command not available in this lab`, exitCode: 127 };
+  }
+
   args = args.map(a => expandVars(a, state));
 
   if (args.includes('--help') || args.includes('-h') && !['ls', 'df', 'du', 'sort', 'free', 'grep', 'find', 'tree'].includes(cmd)) {

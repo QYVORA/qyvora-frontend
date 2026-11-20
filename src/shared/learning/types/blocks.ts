@@ -32,6 +32,8 @@ export type BlockType =
   | 'checkpoint'
   | 'hint'
   | 'challenge'
+  | 'command-challenge'
+  | 'terminal-exercise'
   | 'lab'
   | 'playground'
   | 'debrief'
@@ -320,6 +322,34 @@ export interface ChallengeBlock extends BaseBlock {
   resources?: string[]; // What they have available
 }
 
+export interface CommandChallengeConfig {
+  id: string;
+  challengeId: string;
+  prompt: string;
+  hint?: string;
+  progressiveHints?: Array<{ level: number; content: string }>;
+  length?: number;
+  successMessage?: string;
+}
+
+export interface CommandChallengeBlock extends BaseBlock, CommandChallengeConfig {
+  type: 'command-challenge';
+  title?: string;
+}
+
+export interface TerminalExerciseConfig {
+  id: string;
+  title?: string;
+  instructions: string[];
+  ctaLabel?: string;
+  initialCommands?: string[];
+  completesOnOpen?: boolean;
+}
+
+export interface TerminalExerciseBlock extends BaseBlock, TerminalExerciseConfig {
+  type: 'terminal-exercise';
+}
+
 /** Lab handoff */
 export interface LabBlock extends BaseBlock {
   type: 'lab';
@@ -362,6 +392,8 @@ export type LearningBlock =
   | CheckpointBlock
   | HintBlock
   | ChallengeBlock
+  | CommandChallengeBlock
+  | TerminalExerciseBlock
   | LabBlock
   | PlaygroundBlock
   | DebriefBlock
@@ -429,6 +461,14 @@ export function isRecallBlock(block: LearningBlock): block is RecallBlock {
 
 export function isChallengeBlock(block: LearningBlock): block is ChallengeBlock {
   return block.type === 'challenge';
+}
+
+export function isCommandChallengeBlock(block: LearningBlock): block is CommandChallengeBlock {
+  return block.type === 'command-challenge';
+}
+
+export function isTerminalExerciseBlock(block: LearningBlock): block is TerminalExerciseBlock {
+  return block.type === 'terminal-exercise';
 }
 
 export function isLabBlock(block: LearningBlock): block is LabBlock {

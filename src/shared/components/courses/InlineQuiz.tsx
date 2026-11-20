@@ -9,6 +9,8 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
+  kind?: 'concept' | 'technical' | 'command-recall';
+  hint?: string;
 }
 
 interface InlineQuizProps {
@@ -31,6 +33,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
 
   if (!questions || questions.length === 0) {
     return (
@@ -71,6 +74,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
     setCurrentQ(0);
     setSubmitted(false);
     setShowResults(false);
+    setRevealedHints({});
   };
 
   if (showResults) {
@@ -180,7 +184,29 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
       </div>
 
       <div className="space-y-3">
+        {question.kind && (
+          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-accent">
+            {question.kind === 'command-recall' ? 'Command recall' : question.kind === 'technical' ? 'Technical' : 'Concept'}
+          </p>
+        )}
         <p className="text-base font-semibold leading-7 text-text-primary sm:text-lg">{question.question}</p>
+        {question.hint && !submitted && (
+          <div>
+            {revealedHints[question.id] ? (
+              <p className="rounded-md border border-warning/25 bg-warning/5 px-3 py-2 text-sm leading-6 text-warning/90">
+                {question.hint}
+              </p>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setRevealedHints((prev) => ({ ...prev, [question.id]: true }))}
+                className="min-h-[44px] text-sm font-medium text-text-muted transition-colors hover:text-warning"
+              >
+                Need a hint?
+              </button>
+            )}
+          </div>
+        )}
         <div className="space-y-2">
           {question.options.map((opt, idx) => (
             <button
