@@ -91,16 +91,22 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
   const runCpAction = async () => {
     if (!cpUserId) { addToast("Select a user first.", 'error'); return; }
     if (cpAction !== 'set' && cpValue <= 0) { addToast("Points must be > 0.", 'error'); return; }
+    const reason = cpReason.trim();
+    if (!reason) { addToast("A reason is required for CP changes.", 'error'); return; }
     setSaving(true);
     try {
-      if (cpAction === 'grant') await request.post('/admin/cp/grant', { userIds: [cpUserId], points: cpValue, reason: cpReason });
-      else if (cpAction === 'debit') await request.post('/admin/cp/deduct', { userIds: [cpUserId], points: cpValue, reason: cpReason });
-      else await request.post('/admin/cp/set', { userIds: [cpUserId], value: cpValue, reason: cpReason });
+      if (cpAction === 'grant') await request.post('/admin/cp/grant', { userIds: [cpUserId], points: cpValue, reason });
+      else if (cpAction === 'debit') await request.post('/admin/cp/deduct', { userIds: [cpUserId], points: cpValue, reason });
+      else await request.post('/admin/cp/set', { userIds: [cpUserId], value: cpValue, reason });
       addToast("Points operation completed", 'success');
       setCpValue(0); setCpReason('');
       void loadTxs(1);
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Points operation failed", 'error');
+    } catch (error) {
+      const response = error && typeof error === 'object'
+        ? (error as { response?: { data?: { error?: unknown } } }).response
+        : undefined;
+      const message = typeof response?.data?.error === 'string' ? response.data.error : "Points operation failed";
+      addToast(message, 'error');
     } finally {
       setSaving(false);
     }

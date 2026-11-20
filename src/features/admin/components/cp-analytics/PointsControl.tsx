@@ -75,7 +75,8 @@ const PointsControl: React.FC<PointsControlProps> = ({
         <input
           value={cpReason}
           onChange={e => setCpReason(e.target.value)}
-          placeholder={"Reason (optional)"}
+          placeholder={"Reason (required)"}
+          aria-label={"Reason"}
           className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent"
         />
         <button
