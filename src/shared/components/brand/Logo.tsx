@@ -3,7 +3,7 @@ import { QyvoraLogotype } from './QyvoraLogotype';
 import { QyvoraMark } from './QyvoraMark';
 
 export type LogoSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
-export type LogoVariant = 'full' | 'mark';
+export type LogoVariant = 'full' | 'mark' | 'tile';
 
 interface LogoProps {
   className?: string;
@@ -30,7 +30,24 @@ const markSizes: Record<LogoSize, string> = {
   '3xl': 'w-[140px]',
 };
 
+const tileSizes: Record<LogoSize, string> = {
+  sm: 'h-10 w-10 p-1',
+  md: 'h-14 w-14 p-1',
+  lg: 'h-16 w-16 p-1.5',
+  xl: 'h-20 w-20 p-2',
+  '2xl': 'h-24 w-24 p-2.5',
+  '3xl': 'h-28 w-28 p-3',
+};
+
 const Logo: React.FC<LogoProps> = ({ className = '', size = 'md', variant = 'full', color = 'var(--color-accent)' }) => {
+  if (variant === 'tile') {
+    return (
+      <div className={`flex flex-none items-center justify-center rounded-md bg-accent ${tileSizes[size]} max-w-full ${className}`}>
+        <QyvoraMark className="w-full h-auto block" color="var(--color-on-accent)" />
+      </div>
+    );
+  }
+
   if (variant === 'mark') {
     return (
       <div className={`logo-wrap flex-none ${markSizes[size]} max-w-full ${className}`}>

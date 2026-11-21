@@ -11,6 +11,7 @@ import request from '@/core/services/request';
 import NotificationsDropdown from './NotificationsDropdown';
 import { NAV_GROUPS } from './navGroups';
 import MobileMenu from '@/shared/components/layout/MobileMenu';
+import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
 import type { NavItem } from '@/shared/components/layout/NavDropdown';
 import MobileNotificationsSheet from './MobileNotificationsSheet';
 import type { NotificationItem } from './types';
@@ -123,7 +124,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
         <div className="px-3 md:px-4 lg:px-6 h-20 md:h-24 flex items-center gap-2 md:gap-3">
           {/* Logo + ADMIN badge — lg:hidden; the sidebar rail owns branding at lg+ */}
           <Link to={overviewPath} className="lg:hidden flex items-center gap-3 flex-none shrink-0" aria-label={"Admin Console"}>
-            <Logo size="md" variant="mark" />
+            <Logo size="md" variant="tile" />
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent-dim/40 px-2 py-0.5">
               <IconShield size={12} className="text-accent" />
               <span className="text-xs font-black text-accent font-mono tracking-[0.2em]">{"ADMIN"}</span>
@@ -137,14 +138,14 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
-              className="flex h-12 w-12 items-center justify-center rounded-md text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+              className={`${topbarTileClass} lg:hidden`}
             >
               <Menu className="h-6 w-6" aria-hidden="true" />
             </button>
             <div ref={notifRef} className="relative">
               <button
                 onClick={() => { const next = !notifOpen; setNotifOpen(next); if (next) loadNotificationsSnapshot(); }}
-                className="relative flex h-12 w-12 items-center justify-center rounded-md text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:h-[52px] md:w-[52px]"
+                className={`relative ${topbarTileClass}`}
                 aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount > 9 ? '9+' : unreadCount} unread)` : ''}`}
               >
                 <IconNotification size={24} />
@@ -168,7 +169,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
             {/* Admin profile chip — desktop */}
             <div
               aria-label={"Admin profile"}
-              className="hidden md:flex h-[52px] w-[52px] rounded-md border border-accent/30 bg-accent-dim items-center justify-center text-accent font-black text-base flex-none"
+              className="hidden md:flex h-14 w-14 items-center justify-center rounded-md border border-accent/30 text-base font-medium text-accent flex-none"
             >
               {(user?.username || user?.email || 'A').substring(0, 2).toUpperCase()}
             </div>
@@ -176,7 +177,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
             {/* Logout — desktop */}
             <button
               onClick={handleLogout}
-              className="hidden md:flex h-[52px] w-[52px] items-center justify-center rounded-md border border-semantic-danger/25 bg-semantic-danger/10 text-semantic-danger transition-colors hover:bg-semantic-danger/15 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-semantic-danger"
+              className="hidden md:flex h-14 w-14 items-center justify-center rounded-md border border-semantic-danger/25 text-semantic-danger transition-colors hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-semantic-danger"
               title="Log out"
               aria-label={"Log out"}
             >

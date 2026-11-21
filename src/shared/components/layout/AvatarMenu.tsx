@@ -101,13 +101,13 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
-        className="relative flex h-12 items-center gap-2 rounded-full pl-1 pr-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="relative flex h-14 items-center gap-2 rounded-md pl-1.5 pr-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Avatar
           name={userDisplayName}
           size={40}
           ring
-          ringOffsetClassName="ring-offset-surface-raised"
+          ringOffsetClassName="ring-offset-surface"
         />
         <ChevronDown
           className={`h-[18px] w-[18px] text-text-muted transition-transform ${open ? 'rotate-180' : ''}`}
@@ -115,7 +115,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         />
         {unread > 0 && (
           <span
-            className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-surface-raised bg-accent"
+            className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-accent"
             aria-label={`${unread} unread notifications`}
           />
         )}

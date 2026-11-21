@@ -7,6 +7,7 @@ import { extractCpBalance } from '@/shared/utils/cpBalance';
 import SiteTopbar from '@/shared/components/layout/SiteTopbar';
 import type { NavItem } from '@/shared/components/layout/SiteTopbar';
 import AvatarMenu from '@/shared/components/layout/AvatarMenu';
+import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
 import StudentSearchDialog from './StudentSearchDialog';
 import TopbarSearch from './TopbarSearch';
 
@@ -106,9 +107,9 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
               aria-label="Open search"
               aria-controls="student-search-results"
               title="Search Labs"
-              className="flex h-12 w-12 items-center justify-center rounded-md text-accent transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+              className={`${topbarTileClass} lg:hidden`}
             >
-              <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <Search className="h-6 w-6 shrink-0" aria-hidden="true" />
             </button>
             <AvatarMenu unread={unread} stats={stats} />
           </>

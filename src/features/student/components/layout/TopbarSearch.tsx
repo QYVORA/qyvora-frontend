@@ -4,6 +4,7 @@ import { Loader2, Search } from 'lucide-react';
 import Input from '@/shared/components/ui/Input';
 import type { UnifiedLab } from '@/features/student/data/labs';
 import { cn } from '@/shared/utils/cn';
+import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
 import LabSearchResultRow from './search/LabSearchResultRow';
 import { useLabSearch } from './search/useLabSearch';
 
@@ -123,7 +124,7 @@ const TopbarSearch = () => {
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
           icon={<Search className="h-4 w-4" aria-hidden="true" />}
-          className="h-12 min-h-12 rounded-md bg-canvas"
+          className="h-14 min-h-14 rounded-md bg-canvas"
         />
       ) : (
         <button
@@ -133,9 +134,9 @@ const TopbarSearch = () => {
           aria-expanded={false}
           aria-controls="topbar-lab-search-results"
           title="Search Labs (Ctrl+K)"
-          className="flex h-12 w-12 items-center justify-center rounded-md text-accent transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className={topbarTileClass}
         >
-          <Search className="h-5 w-5" aria-hidden="true" />
+          <Search className="h-6 w-6" aria-hidden="true" />
         </button>
       )}
 

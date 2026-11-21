@@ -27,6 +27,26 @@ const renderTopbar = () =>
   );
 
 describe('SiteTopbar', () => {
+  it('renders the brand as a filled accent tile with a knocked-out mark', () => {
+    renderTopbar();
+
+    const brand = screen.getByRole('link', { name: 'QYVORA home' });
+    expect(brand.firstElementChild).toHaveClass('bg-accent', 'rounded-md', 'h-14', 'w-14');
+    const mark = within(brand).getByRole('img', { name: 'QYVORA' });
+    expect(mark.querySelector('g')).toHaveAttribute('fill', 'var(--color-on-accent)');
+  });
+
+  it('keeps nav links fill-free so only the logo tile is accent-filled', () => {
+    renderTopbar();
+
+    const brand = screen.getByRole('link', { name: 'QYVORA home' });
+    expect(brand.firstElementChild).toHaveClass('bg-accent');
+
+    const active = screen.getByRole('link', { name: 'Home' });
+    expect(active).toHaveClass('text-text-primary');
+    expect(active.className).not.toMatch(/bg-(?:surface|accent|canvas)/);
+  });
+
   it('renders plain items and dropdown items', () => {
     renderTopbar();
 

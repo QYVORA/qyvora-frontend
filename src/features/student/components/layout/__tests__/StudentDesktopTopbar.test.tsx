@@ -53,7 +53,8 @@ describe('StudentDesktopTopbar', () => {
 
     const logo = screen.getByRole('link', { name: /QYVORA dashboard/i });
     expect(logo).toHaveAttribute('href', '/dashboard');
-    expect(logo.querySelector('[fill]')).toHaveAttribute('fill', 'var(--color-accent)');
+    expect(logo.firstElementChild).toHaveClass('bg-accent', 'rounded-md', 'h-14', 'w-14');
+    expect(logo.querySelector('[fill]')).toHaveAttribute('fill', 'var(--color-on-accent)');
     const nav = within(screen.getByRole('navigation', { name: 'Primary' }));
     expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
     expect(nav.getByRole('link', { name: 'Labs' })).toHaveAttribute('href', '/dashboard/labs');

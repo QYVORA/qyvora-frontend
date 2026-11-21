@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import Menu, { MenuItem } from '@/shared/components/ui/Menu';
+import { topbarNavIconClass, topbarNavItemClass } from './topbarStyles';
 
 export interface NavChild {
   label: string;
@@ -78,17 +79,9 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
             onOpenChange(true);
           }
         }}
-        className={cn(
-          'flex h-14 min-w-[84px] flex-col items-center justify-center gap-2 rounded-md px-3 text-base font-medium transition-colors',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-          active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
-        )}
+        className={topbarNavItemClass(active)}
       >
-        <Icon
-          className={cn(
-            'h-6 w-6 shrink-0 text-accent transition-transform duration-200',
-            active && 'scale-110',
-          )}
+        <Icon className={topbarNavIconClass(active)}
           strokeWidth={2}
           aria-hidden="true"
         />

@@ -5,6 +5,7 @@ import { Logo } from '@/shared/components/brand';
 import { useScrollDirection } from '@/shared/hooks/useScrollDirection';
 import NavDropdown from './NavDropdown';
 import type { NavItem } from './NavDropdown';
+import { topbarNavIconClass, topbarNavItemClass, topbarTileClass } from './topbarStyles';
 
 export type { NavItem, NavChild } from './NavDropdown';
 
@@ -78,9 +79,9 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
             onClick={onMobileMenuOpen}
             aria-label="Open menu"
             aria-expanded={mobileMenuOpen}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+            className={`${topbarTileClass} lg:hidden`}
           >
-            <MenuIcon className="h-10 w-10" aria-hidden="true" />
+            <MenuIcon className="h-6 w-6" aria-hidden="true" />
           </button>
 
           <Link
@@ -88,7 +89,7 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
             aria-label={logoLabel}
             className="hidden shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:flex"
           >
-            <Logo variant="mark" size="md" />
+            <Logo variant="tile" size="md" />
           </Link>
 
           <nav className="hidden min-w-0 flex-1 items-center justify-start gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
@@ -111,16 +112,10 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
                 <NavLink
                   key={item.key}
                   to={item.to ?? '/'}
-                  className={() =>
-                    [
-                      'flex h-14 min-w-[84px] flex-col items-center justify-center gap-2 rounded-md px-3 text-base font-medium transition-colors',
-                      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                      active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
-                    ].join(' ')
-                  }
+                  className={() => topbarNavItemClass(active)}
                 >
                   <item.icon
-                    className={`h-6 w-6 shrink-0 text-accent transition-transform duration-200 ${active ? 'scale-110' : ''}`}
+                    className={topbarNavIconClass(active)}
                     strokeWidth={2}
                     aria-hidden="true"
                   />

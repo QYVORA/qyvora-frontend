@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Bug, FlaskConical, GraduationCap } from 'lucide-react';
+import { ArrowRight, FlaskConical, GraduationCap } from 'lucide-react';
 import { COURSES } from '@/features/student/data/courses';
 import { LABS } from '@/features/student/constants/labs';
 import { PHASES } from '@/features/marketing/data/learnData';
@@ -9,6 +9,8 @@ import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
+import LabBadge from '@/shared/components/LabBadge';
+import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 import CpLogo from '@/shared/components/CpLogo';
 import Button from '@/shared/components/ui/Button';
 import ScrollReveal from '@/shared/components/ScrollReveal';
@@ -16,6 +18,8 @@ import featuredLearningBand from '@/assets/backgrounds/featured-learning-band.we
 
 const QOSE_PHASES = QOSE_BOOTCAMP_CONFIG.phases;
 const QOSE_ROOM_COUNT = QOSE_PHASES.reduce((total, phase) => total + phase.rooms.length, 0);
+const FOUNDATIONS_ART = getLabBadgeAsset(COURSES[0].id)?.image;
+const ATTACK_ART = getLabBadgeAsset(LABS[0].id)?.image;
 
 /**
  * FeaturedLearningBlock — the full learning ecosystem on one landing section.
@@ -121,35 +125,58 @@ const FeaturedLearningBlock: React.FC = () => {
           />
 
           {/* Labs */}
-          <Card to="/learn?tab=labs" interactive className="flex min-h-[240px] flex-col gap-3 p-6">
-            <span className="flex h-11 w-11 items-center justify-center text-accent">
-              <BookOpen className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Labs"}</p>
-            <h3 className="type-h3 font-bold text-text-primary">
-              {"Self-paced foundations"}
-            </h3>
-            <p className="type-body-sm flex-1">{COURSES.length} {"hands-on labs across the core security stack."}</p>
-            <div className="flex items-center justify-between">
-              <span className="type-meta">{COURSES.length} {"labs"}</span>
-              <span className="type-meta text-accent">{`up to 150 CP`}</span>
+          <Card to="/learn?tab=labs" interactive className="relative h-[280px] overflow-hidden p-6 [--hero-art-rotate:-12deg]">
+            {FOUNDATIONS_ART && (
+              <>
+                <img src={FOUNDATIONS_ART} alt="" aria-hidden="true" className="learning-hero-art" />
+                <div aria-hidden="true" className="learning-hero-shade" />
+              </>
+            )}
+            <div className="relative z-10 flex h-full flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {COURSES.slice(0, 4).map((course) => (
+                  <span key={course.id} title={course.title} className="flex h-12 w-12 items-center justify-center overflow-hidden">
+                    <LabBadge labId={course.id} glow={false} className="h-full w-full" />
+                  </span>
+                ))}
+              </div>
+              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Labs"}</p>
+              <h3 className="text-xl font-bold text-text-primary md:text-2xl">
+                {"Self-paced foundations"}
+              </h3>
+              <p className="flex-1 text-sm text-text-secondary md:text-base">{COURSES.length} {"hands-on labs across the core security stack."}</p>
+              <div className="flex items-center justify-between">
+                <span className="type-meta">{COURSES.length} {"labs"}</span>
+                <span className="type-meta text-accent">{`up to 150 CP`}</span>
+              </div>
             </div>
           </Card>
 
           {/* Labs */}
-          <Card to="/learn?tab=labs" interactive className="flex min-h-[240px] flex-col gap-3 p-6">
-            <span className="flex h-11 w-11 items-center justify-center text-accent">
-              <Bug className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Labs"}</p>
-            <h3 className="type-h3 font-bold text-text-primary">
-              {"Attack labs"}
-            </h3>
-            <p className="type-body-sm flex-1">{"Realistic exploitation scenarios with live simulated targets."}</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              {LABS.slice(0, 4).map((lab) => (
-                <span key={lab.id} className="type-meta">{lab.title.split(' ')[0]}</span>
-              ))}
+          <Card to="/learn?tab=labs" interactive className="relative h-[280px] overflow-hidden p-6 [--hero-art-rotate:-12deg]">
+            {ATTACK_ART && (
+              <>
+                <img src={ATTACK_ART} alt="" aria-hidden="true" className="learning-hero-art" />
+                <div aria-hidden="true" className="learning-hero-shade" />
+              </>
+            )}
+            <div className="relative z-10 flex h-full flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {LABS.slice(0, 4).map((lab) => (
+                  <span key={lab.id} title={lab.title} className="flex h-12 w-12 items-center justify-center overflow-hidden">
+                    <LabBadge labId={lab.id} accentColor={lab.accentColor} glow={false} className="h-full w-full" />
+                  </span>
+                ))}
+              </div>
+              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Labs"}</p>
+              <h3 className="text-xl font-bold text-text-primary md:text-2xl">
+                {"Attack labs"}
+              </h3>
+              <p className="flex-1 text-sm text-text-secondary md:text-base">{"Realistic exploitation scenarios with live simulated targets."}</p>
+              <div className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
+                {"Explore labs"}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </div>
             </div>
           </Card>
 

@@ -29,13 +29,13 @@ const PathBlock: React.FC = () => {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
+              <p className="mb-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">
                 {"Choose your path"}
               </p>
-              <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
+              <h2 className="text-3xl font-bold text-text-primary md:text-5xl">
                 {"Learn. Practice. Prove."}
               </h2>
-              <p className="type-body mt-2 max-w-prose">{"Three ways in. Your journey through the platform depends on what you want out of it."}</p>
+              <p className="mt-2 max-w-prose text-sm text-text-secondary md:text-base">{"Three ways in. Your journey through the platform depends on what you want out of it."}</p>
             </div>
           </div>
         </ScrollReveal>
@@ -43,10 +43,10 @@ const PathBlock: React.FC = () => {
         <div className="grid gap-6 md:grid-cols-3">
           {PATHS.map((path) => (
             <Card key={path.key} to={path.to} interactive tone="feature" className="flex min-h-[220px] flex-col gap-3 p-6">
-              <h3 className="type-h3 font-bold text-text-primary">
+              <h3 className="text-xl font-bold text-text-primary md:text-2xl">
                 {path.title}
               </h3>
-              <p className="type-body-sm flex-1">{path.desc}</p>
+              <p className="flex-1 text-sm text-text-secondary md:text-base">{path.desc}</p>
               <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">
                 {path.cta}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
