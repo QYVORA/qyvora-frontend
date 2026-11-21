@@ -138,7 +138,7 @@ const PasswordLab = () => {
       ]
     : [];
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

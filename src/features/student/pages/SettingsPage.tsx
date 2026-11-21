@@ -226,7 +226,7 @@ const Settings: React.FC = () => {
     setDataSaverEnabled(enabled);
   };
 
-  usePageDataReady(prefsLoading || loadingRecovery);
+  usePageDataReady(!prefsLoading && !loadingRecovery);
   if (prefsLoading || loadingRecovery) return null;
 
   return (

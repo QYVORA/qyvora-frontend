@@ -310,7 +310,7 @@ const BootcampRoomPage: React.FC = () => {
     } finally { setCompleting(false); }
   };
 
-  usePageDataReady(apiLoading);
+  usePageDataReady(!apiLoading);
   if (apiLoading) return null;
 
   const roomTitle = room?.title || "Lab";

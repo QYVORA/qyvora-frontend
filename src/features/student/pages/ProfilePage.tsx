@@ -110,7 +110,7 @@ const Profile: React.FC = () => {
     return sections;
   }, [profile, activityDates, isOwnProfile]);
 
-  usePageDataReady(loading || !profile);
+  usePageDataReady(!loading && !!profile);
   if (loading || !profile) return null;
 
   return (

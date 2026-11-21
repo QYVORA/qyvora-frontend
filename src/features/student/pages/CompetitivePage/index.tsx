@@ -33,7 +33,7 @@ const CompetitivePage = () => {
     setSearchParams({ period: newPeriod });
   };
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
 
   return (
     <FadeIn>

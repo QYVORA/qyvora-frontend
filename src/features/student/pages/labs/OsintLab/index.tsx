@@ -102,7 +102,7 @@ const OsintLab = () => {
       ]
     : [];
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

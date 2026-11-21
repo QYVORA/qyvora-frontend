@@ -86,7 +86,7 @@ const SqlInjectionLab = () => {
       ]
     : [];
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

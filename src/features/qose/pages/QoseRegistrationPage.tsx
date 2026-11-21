@@ -383,7 +383,7 @@ const QoseRegistrationPage = () => {
     }
   };
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   if (error || !info) {

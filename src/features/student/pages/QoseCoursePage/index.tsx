@@ -137,7 +137,7 @@ const QoseCoursePage = () => {
   const progress = allRooms.length ? Math.round((completedRooms / allRooms.length) * 100) : 0;
   const nextRoom = allRooms.find((room) => !room.completed && !room.locked);
 
-  usePageDataReady(overviewLoading || loading);
+  usePageDataReady(!overviewLoading && !loading);
   if (overviewLoading || loading) return null;
 
   const isEnrolled = Boolean(

@@ -118,7 +118,7 @@ const CertificatesPage = () => {
     setDialogOpen(true);
   };
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
 
   return (
     <FadeIn>

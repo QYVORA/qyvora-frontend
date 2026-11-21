@@ -81,7 +81,7 @@ const PrivescLab = () => {
       ]
     : [];
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

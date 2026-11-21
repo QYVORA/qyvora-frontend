@@ -131,7 +131,7 @@ const Marketplace: React.FC = () => {
   const visibleTxRows = txRows.slice(0, visibleCount);
   const hasMore = visibleCount < txRows.length;
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

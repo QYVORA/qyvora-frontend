@@ -93,7 +93,7 @@ const Notifications: React.FC = () => {
   const visible     = displayed.slice(0, visibleCount);
   const hasMore     = visibleCount < displayed.length;
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   if (fetchError) {

@@ -129,7 +129,7 @@ const KillChainLab = () => {
       ]
     : [];
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

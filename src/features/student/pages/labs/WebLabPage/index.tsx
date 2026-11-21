@@ -92,7 +92,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
       ]
     : [];
 
-  usePageDataReady(loading);
+  usePageDataReady(!loading);
   if (loading) return null;
 
   return (

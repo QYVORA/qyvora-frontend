@@ -157,7 +157,7 @@ const BootcampCourse: React.FC = () => {
 
   const firstIncompleteIdx = taskItems.findIndex((item) => !item.completed && !item.locked);
 
-  usePageDataReady(loading || overviewLoading);
+  usePageDataReady(!loading && !overviewLoading);
   if (loading || overviewLoading) return null;
 
   if (!isEnrolled) {

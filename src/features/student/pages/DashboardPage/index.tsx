@@ -163,7 +163,7 @@ const Dashboard = () => {
       return progress !== undefined && progress > 0 && progress < 100;
     })
     .map((lab) => lab.id);
-  usePageDataReady(bootcampsLoading || overviewLoading);
+  usePageDataReady(!bootcampsLoading && !overviewLoading);
   if (bootcampsLoading || overviewLoading) return null;
 
   return (
