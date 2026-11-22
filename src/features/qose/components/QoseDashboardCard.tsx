@@ -86,13 +86,13 @@ const QoseDashboardCard = () => {
   return (
     <Card tone="feature" className="flex h-full flex-col gap-4 p-[var(--app-card-pad)]">
       <div className="flex min-w-0 items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-surface-raised p-1.5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center">
           <img
             src={qoseLogo}
             alt=""
             width={48}
             height={48}
-            className="h-full w-full object-contain"
+            className="h-9 w-9 object-contain"
           />
         </span>
         <div className="min-w-0">

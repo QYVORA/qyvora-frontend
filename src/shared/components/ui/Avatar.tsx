@@ -9,10 +9,6 @@ interface AvatarProps {
   name: string;
   src?: string | null;
   size?: AvatarSize;
-  /** Accent ring for the topbar / active states. */
-  ring?: boolean;
-  /** Surface the ring gap should match (defaults to the page canvas). */
-  ringOffsetClassName?: string;
   /** Shape of the avatar. Defaults to the canonical circle. */
   shape?: 'circle' | 'square';
   className?: string;
@@ -29,16 +25,13 @@ const SIZE_CLASS: Record<AvatarSize, string> = {
 };
 
 /**
- * Avatar: image → identicon fallback → initial. 1px border by default,
- * optional accent ring. Circles are canonical; `shape="square"` is for
- * surfaces that explicitly use an 8px-radius avatar tile.
+ * Avatar: image → identicon fallback → initial. Circles are canonical;
+ * `shape="square"` is for surfaces that explicitly use an 8px-radius avatar tile.
  */
 const Avatar: React.FC<AvatarProps> = ({
   name,
   src,
   size = 40,
-  ring,
-  ringOffsetClassName = 'ring-offset-canvas',
   shape = 'circle',
   className,
 }) => {
@@ -50,9 +43,6 @@ const Avatar: React.FC<AvatarProps> = ({
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-surface-raised',
         shape === 'square' ? 'rounded-lg' : 'rounded-full',
-        ring
-          ? cn('ring-2 ring-accent ring-offset-2', ringOffsetClassName)
-          : 'border border-border-subtle',
         SIZE_CLASS[size],
         className,
       )}

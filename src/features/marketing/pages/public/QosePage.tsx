@@ -89,7 +89,7 @@ const QosePage = () => {
         <ProgrammeHeroCard
           headingId="qose-hero-title"
           background={qoseHeaderBg}
-          mark={<BootcampLogo bootcamp={QOSE} size="sm" accent />}
+          mark={<BootcampLogo bootcamp={QOSE} size="sm" />}
           kicker={"QYVORA · Bootcamp"}
           status={
             <>

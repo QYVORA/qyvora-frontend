@@ -80,7 +80,7 @@ export function WalkthroughLayout({
 }: WalkthroughLayoutProps) {
   const allDone = totalSteps > 0 && completedCount === totalSteps;
   const badgeAsset = getLabBadgeAsset(labId);
-  const heroBadge = <LabBadge labId={labId} className="h-full w-full" glow={false} />;
+  const heroBadge = <LabBadge labId={labId} className="h-full w-full" />;
   const { connection, isConnected, isLoading, error, connect, disconnect } = useLabConnection();
   const { network, browser } = useSimulation();
   const prefersReducedMotion = useReducedMotion();

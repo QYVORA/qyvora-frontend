@@ -32,5 +32,6 @@ describe('TopOperatorsCard', () => {
   it('renders without API data', async () => {
     const { container } = renderDashboard(<TopOperatorsCard {...(({} as Parameters<typeof TopOperatorsCard>[0]))} />);
     await waitFor(() => expect(container).toBeInTheDocument());
+    expect(container.querySelector('.border-accent\\/30')).toBeNull();
   });
 });

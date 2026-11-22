@@ -199,7 +199,6 @@ const Page: React.FC = () => {
               {[24, 32, 40, 48, 64].map((size) => (
                 <Avatar key={size} name="operator" size={size as 24 | 32 | 40 | 48 | 64} />
               ))}
-              <Avatar name="operator" size={40} ring />
             </div>
           </div>
         </div>

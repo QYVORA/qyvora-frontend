@@ -30,7 +30,7 @@ const WeeklyBonusCard = ({ engagement }: WeeklyBonusCardProps) => {
   return (
     <Card as="section" tone="strip" className="flex items-center gap-4 p-[var(--app-card-pad)]">
       <span
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-raised text-accent"
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-raised text-accent"
         aria-hidden="true"
       >
         <Gift className="h-6 w-6" />

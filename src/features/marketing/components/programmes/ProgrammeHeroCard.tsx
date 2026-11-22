@@ -21,7 +21,7 @@ export interface ProgrammeHeroCardProps {
   /** Mapped dark scene from `src/assets/backgrounds`. */
   background: string;
   /**
-   * Tile-sized programme mark — `BootcampLogo size="sm" accent` for bootcamps,
+   * Compact transparent programme mark — `BootcampLogo size="sm"` for bootcamps,
    * `CpLogo` for the CP coin. Sized by the caller, never by this card.
    */
   mark: React.ReactNode;

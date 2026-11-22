@@ -86,7 +86,6 @@ const NewLabsCard = ({ labs, excludeLabIds = [] }: NewLabsCardProps) => {
                     labId={lab.id}
                     accentColor={lab.accentColor}
                     className="h-16 w-16 shrink-0 sm:h-20 sm:w-20"
-                    glow={false}
                   />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">

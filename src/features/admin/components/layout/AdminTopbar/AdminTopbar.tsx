@@ -169,7 +169,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
             {/* Admin profile chip — desktop */}
             <div
               aria-label={"Admin profile"}
-              className="hidden md:flex h-14 w-14 items-center justify-center rounded-md border border-accent/30 text-base font-medium text-accent flex-none"
+              className="hidden md:flex h-14 w-14 items-center justify-center rounded-md text-base font-medium text-accent flex-none"
             >
               {(user?.username || user?.email || 'A').substring(0, 2).toUpperCase()}
             </div>

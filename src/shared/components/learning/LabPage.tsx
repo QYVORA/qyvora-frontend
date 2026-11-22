@@ -65,7 +65,7 @@ const LabPage: React.FC<LabPageProps> = ({
           backLabel={backLabel ?? "Back to Labs"}
           title={`${title} ${accentWord}`}
           description={description || `Master ${title.toLowerCase()} techniques through hands-on challenges`}
-          heroArt={<LabBadge labId={labId} className="h-full w-full" glow={false} />}
+          heroArt={<LabBadge labId={labId} className="h-full w-full" />}
           heroArtSrc={getLabBadgeAsset(labId)?.image}
         >
           <div className="w-full space-y-10">

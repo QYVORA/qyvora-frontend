@@ -5,7 +5,6 @@ interface LabBadgeProps {
   labId: string;
   accentColor?: string;
   className?: string;
-  glow?: boolean;
 }
 
 const BADGE_BG = '#0c1222';
@@ -142,7 +141,7 @@ const LAB_BADGE_CONFIG: Record<string, {
  * thick colored outer ring with tick marks → secondary decorative ring →
  * dark circular interior → inner boundary → lab-specific illustration.
  */
-const LabBadge: React.FC<LabBadgeProps> = ({ labId, accentColor, className = '', glow = true }) => {
+const LabBadge: React.FC<LabBadgeProps> = ({ labId, accentColor, className = '' }) => {
   const asset = getLabBadgeAsset(labId);
   if (asset) {
     return (
@@ -151,13 +150,6 @@ const LabBadge: React.FC<LabBadgeProps> = ({ labId, accentColor, className = '',
         role="img"
         aria-label={`${asset.title} badge`}
       >
-        {glow && (
-          <div
-            className="absolute inset-0 rounded-full opacity-20 blur-md"
-            style={{ backgroundColor: accentColor || '#06B66F' }}
-            aria-hidden="true"
-          />
-        )}
         <img
           src={asset.image}
           alt=""
@@ -232,14 +224,8 @@ const LabBadge: React.FC<LabBadgeProps> = ({ labId, accentColor, className = '',
         <path d="M 140 140 A 40 40 0 0 1 126 152" fill="none" stroke={ringColor} strokeWidth="0.6" opacity="0.15" />
       </svg>
 
-      {/* Lab illustration — centered, with subtle glow for depth */}
+      {/* Lab illustration — centered */}
       <div className="relative z-10 flex items-center justify-center w-[52%] h-[52%]">
-        {glow && (
-          <div
-            className="absolute inset-0 rounded-full opacity-20 blur-md"
-            style={{ backgroundColor: ringColor }}
-          />
-        )}
         <Illustration />
       </div>
     </div>

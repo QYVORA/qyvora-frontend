@@ -28,7 +28,7 @@ function formatTimestamp(iso: string): string {
 
 function GenericBadge({ icon }: { icon: React.ReactNode }) {
   return (
-    <span className="relative z-10 flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-raised text-accent">
+    <span className="relative z-10 flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-surface-raised text-accent">
       {icon}
     </span>
   );

@@ -34,7 +34,7 @@ const HpbPage = () => {
         <ProgrammeHeroCard
           headingId="hpb-hero-title"
           background={hpbHeaderBg}
-          mark={<BootcampLogo bootcamp={HPB} size="sm" accent />}
+          mark={<BootcampLogo bootcamp={HPB} size="sm" />}
           kicker={"QYVORA · Bootcamp"}
           status={
             <>

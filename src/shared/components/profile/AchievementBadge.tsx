@@ -11,9 +11,15 @@ interface AchievementBadgeProps {
 }
 
 const SIZES = {
-  sm: 'w-12 h-12 p-1.5',
-  md: 'w-16 h-16 p-2',
-  lg: 'w-20 h-20 p-2.5',
+  sm: 'h-12 w-12',
+  md: 'h-16 w-16',
+  lg: 'h-20 w-20',
+};
+
+const ART_SIZES = {
+  sm: 'h-9 w-9',
+  md: 'h-12 w-12',
+  lg: 'h-[60px] w-[60px]',
 };
 
 export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
@@ -68,9 +74,9 @@ export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
         aria-label={`${achievement.title} (${achievement.category}) — View details`}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`group relative flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${SIZES[size]} ${className}`}
+        className={`relative flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${SIZES[size]} ${className}`}
       >
-        <div className="relative flex h-full w-full items-center justify-center">
+        <div className={`relative flex items-center justify-center ${ART_SIZES[size]}`}>
           {badgeAsset ? (
             <img
               src={badgeAsset.image}
@@ -78,10 +84,10 @@ export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
               draggable={false}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-contain transition-opacity duration-150 group-hover:opacity-100"
+              className="h-full w-full object-contain"
             />
           ) : (
-            <Icon className="h-full w-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition-opacity duration-150 group-hover:opacity-100" />
+            <Icon className="h-full w-full object-contain" />
           )}
         </div>
       </button>

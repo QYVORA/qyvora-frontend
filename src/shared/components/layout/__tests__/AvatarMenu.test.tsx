@@ -38,6 +38,13 @@ describe('AvatarMenu', () => {
     vi.restoreAllMocks();
   });
 
+  it('renders the account avatar without a decorative border or ring', () => {
+    renderMenu();
+
+    const avatar = screen.getByRole('img', { name: 'Avatar for operator' });
+    expect(avatar.className).not.toMatch(/(^|\s)(border|border-\S+|ring-\S+)/);
+  });
+
   it('floats the menu below the topbar, aligned to the trigger, across fullscreen changes', async () => {
     let topbarBottom = 80;
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {

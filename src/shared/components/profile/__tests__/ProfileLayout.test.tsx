@@ -14,6 +14,7 @@ describe('profile composition (Phase J)', () => {
     expect(avatar).toBeInTheDocument();
     expect(avatar?.parentElement).toHaveClass('translate-y-1/2');
     expect(avatar).toHaveClass('rounded-full');
+    expect(avatar?.className).not.toMatch(/(^|\s)(border|border-\S+)/);
   });
 
   it('keeps the identity block borderless and avatar-free', () => {

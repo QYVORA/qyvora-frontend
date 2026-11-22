@@ -12,6 +12,7 @@ describe('AchievementBadge', () => {
     const btn = screen.getByRole('button', { name: new RegExp(sample.title, 'i') });
     expect(btn).toBeInTheDocument();
     expect(btn).toHaveAttribute('aria-expanded', 'false');
+    expect(btn.className).not.toMatch(/(^|\s)(border|border-\S+|bg-\S+|p[xytb]?-\S+|shadow-\S+|hover:scale-\S+)/);
   });
 
   it('uses the official Lab badge artwork for learning achievements', () => {

@@ -114,15 +114,15 @@ const toBootcampItem = (bootcamp: MyLearningBootcamp): LearningItem => ({
 
 const LearningIdentity = ({ item }: { item: LearningItem }) => (
   <span
-    className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-surface-raised p-2"
+    className="flex h-16 w-16 shrink-0 items-center justify-center"
     aria-hidden="true"
   >
     {item.kind === 'course' ? (
-      <CourseBadge courseId={item.id} className="h-full w-full object-contain" glow={false} />
+      <CourseBadge courseId={item.id} className="h-12 w-12" />
     ) : item.kind === 'lab' ? (
-      <LabBadge labId={item.id} className="h-full w-full object-contain" glow={false} />
+      <LabBadge labId={item.id} className="h-12 w-12" />
     ) : (
-      <HpbAvatar variant="phase1" size={64} className="h-full w-full object-contain" />
+      <HpbAvatar variant="phase1" size={48} className="h-12 w-12" />
     )}
   </span>
 );

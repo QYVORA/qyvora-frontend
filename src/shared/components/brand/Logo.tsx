@@ -30,20 +30,29 @@ const markSizes: Record<LogoSize, string> = {
   '3xl': 'w-[140px]',
 };
 
-const tileSizes: Record<LogoSize, string> = {
-  sm: 'h-10 w-10 p-1',
-  md: 'h-14 w-14 p-1',
-  lg: 'h-16 w-16 p-1.5',
-  xl: 'h-20 w-20 p-2',
-  '2xl': 'h-24 w-24 p-2.5',
-  '3xl': 'h-28 w-28 p-3',
+const bareMarkSizes: Record<LogoSize, string> = {
+  sm: 'h-10 w-10',
+  md: 'h-14 w-14',
+  lg: 'h-16 w-16',
+  xl: 'h-20 w-20',
+  '2xl': 'h-24 w-24',
+  '3xl': 'h-28 w-28',
+};
+
+const bareMarkArtSizes: Record<LogoSize, string> = {
+  sm: 'w-8',
+  md: 'w-12',
+  lg: 'w-[52px]',
+  xl: 'w-16',
+  '2xl': 'w-[76px]',
+  '3xl': 'w-[88px]',
 };
 
 const Logo: React.FC<LogoProps> = ({ className = '', size = 'md', variant = 'full', color = 'var(--color-accent)' }) => {
   if (variant === 'tile') {
     return (
-      <div className={`flex flex-none items-center justify-center rounded-md bg-accent ${tileSizes[size]} max-w-full ${className}`}>
-        <QyvoraMark className="w-full h-auto block" color="var(--color-on-accent)" />
+      <div className={`logo-wrap flex flex-none items-center justify-center ${bareMarkSizes[size]} max-w-full ${className}`}>
+        <QyvoraMark className={`${bareMarkArtSizes[size]} h-auto block`} color={color} />
       </div>
     );
   }

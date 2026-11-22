@@ -28,37 +28,26 @@ const BootcampFacts = ({ facts }: { facts: BootcampFact[] }) => (
 const BootcampLogo = ({
   bootcamp,
   size = 'md',
-  accent = false,
   className = '',
 }: {
   bootcamp: Pick<Bootcamp, 'logo' | 'logoAlt' | 'logoWidth' | 'logoHeight' | 'acronym'>;
   size?: 'sm' | 'md' | 'lg';
-  /** Accent-tinted tile — for lockups that sit next to accent copy. */
-  accent?: boolean;
   className?: string;
 }) => {
   const frame = {
-    sm: 'h-16 w-16 rounded-xl p-2.5',
-    md: 'h-20 w-20 rounded-2xl p-3.5',
-    lg: 'h-24 w-24 rounded-2xl p-4',
+    sm: 'h-11 w-11',
+    md: 'h-[52px] w-[52px]',
+    lg: 'h-16 w-16',
   }[size];
 
-  const tone = accent
-    ? 'border-accent/25 bg-accent/10'
-    : 'border-border-subtle bg-surface-raised';
-
   return (
-    <div
-      className={`flex shrink-0 items-center justify-center rounded-xl border ${tone} ${frame} ${className}`}
-    >
-      <img
-        src={bootcamp.logo}
-        alt={`${bootcamp.acronym} logo`}
-        width={bootcamp.logoWidth}
-        height={bootcamp.logoHeight}
-        className="h-full w-full object-contain"
-      />
-    </div>
+    <img
+      src={bootcamp.logo}
+      alt={`${bootcamp.acronym} logo`}
+      width={bootcamp.logoWidth}
+      height={bootcamp.logoHeight}
+      className={`shrink-0 object-contain ${frame} ${className}`}
+    />
   );
 };
 

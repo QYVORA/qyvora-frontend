@@ -42,7 +42,7 @@ const AuthHero: React.FC = () => {
           <ul className="mt-10 grid gap-4">
             {authBullets.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3 text-sm text-text-secondary">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-accent">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface text-accent">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 {text}

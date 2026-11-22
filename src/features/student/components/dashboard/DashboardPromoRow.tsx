@@ -68,7 +68,7 @@ const DashboardPromoRow = () => {
         </div>
 
         <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface-raised text-text-primary"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-surface-raised text-text-primary"
           aria-hidden="true"
         >
           <QrCode className="h-8 w-8" strokeWidth={1.5} />

@@ -4,12 +4,11 @@ import LabBadge from '@/shared/components/LabBadge';
 interface CourseBadgeProps {
   courseId: string;
   className?: string;
-  glow?: boolean;
 }
 
 /** Compatibility wrapper for profile surfaces that still use the old name. */
-const CourseBadge: FC<CourseBadgeProps> = ({ courseId, className = '', glow = true }) => (
-  <LabBadge labId={courseId} className={className} glow={glow} />
+const CourseBadge: FC<CourseBadgeProps> = ({ courseId, className = '' }) => (
+  <LabBadge labId={courseId} className={className} />
 );
 
 export default CourseBadge;

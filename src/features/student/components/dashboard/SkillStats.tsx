@@ -68,7 +68,7 @@ const SkillStats = ({ modules = [] }: SkillStatsProps) => {
             {"Completion"}
           </p>
         </div>
-        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface-raised border border-border-subtle">
+        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface-raised">
           <CpLogo className="w-4 h-4" />
           <span className="text-sm font-black text-accent tabular-nums">{average}%</span>
         </div>

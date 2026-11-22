@@ -142,7 +142,7 @@ const CelebrationModal: React.FC<CelebrationModalProps> = ({
                   <img
                     src={badgeImage}
                     alt={badgeImageAlt || 'Lab badge'}
-                    className="mx-auto mb-4 h-32 w-32 select-none object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+                    className="mx-auto mb-4 h-32 w-32 select-none object-contain"
                     draggable={false}
                   />
                 )}

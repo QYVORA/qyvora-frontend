@@ -136,7 +136,7 @@ const FeaturedLearningBlock: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2">
                 {COURSES.slice(0, 4).map((course) => (
                   <span key={course.id} title={course.title} className="flex h-12 w-12 items-center justify-center overflow-hidden">
-                    <LabBadge labId={course.id} glow={false} className="h-full w-full" />
+                    <LabBadge labId={course.id} className="h-full w-full" />
                   </span>
                 ))}
               </div>
@@ -164,7 +164,7 @@ const FeaturedLearningBlock: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2">
                 {LABS.slice(0, 4).map((lab) => (
                   <span key={lab.id} title={lab.title} className="flex h-12 w-12 items-center justify-center overflow-hidden">
-                    <LabBadge labId={lab.id} accentColor={lab.accentColor} glow={false} className="h-full w-full" />
+                    <LabBadge labId={lab.id} accentColor={lab.accentColor} className="h-full w-full" />
                   </span>
                 ))}
               </div>

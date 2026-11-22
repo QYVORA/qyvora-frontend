@@ -150,7 +150,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
               alt="sopt4"
               width={96}
               height={96}
-              className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-accent/20 shrink-0"
+              className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shrink-0"
             />
             <div className="min-w-0">
               <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">sopt4. Our COO</h3>

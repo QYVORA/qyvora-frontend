@@ -28,7 +28,7 @@ const ProfileBanner: React.FC<ProfileBannerProps> = ({
         avatarUrl={avatarUrl}
         size="banner"
         shape="circle"
-        className="border-2 border-border ring-4 ring-canvas"
+        className="ring-4 ring-canvas"
       />
     </div>
 

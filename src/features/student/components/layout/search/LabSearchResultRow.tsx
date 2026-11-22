@@ -31,7 +31,6 @@ const LabVisual = ({ lab, size = 'sm' }: { lab: UnifiedLab; size?: 'sm' | 'md' }
         labId={lab.id}
         accentColor={lab.accentColor}
         className={boxClass}
-        glow={false}
       />
     );
   }
@@ -42,7 +41,7 @@ const LabVisual = ({ lab, size = 'sm' }: { lab: UnifiedLab; size?: 'sm' | 'md' }
   }
 
   return (
-    <span className={cn('flex items-center justify-center rounded-lg border border-border-subtle bg-surface-raised text-accent', boxClass)}>
+    <span className={cn('flex items-center justify-center rounded-lg bg-surface-raised text-accent', boxClass)}>
       <FlaskConical className={iconClass} aria-hidden="true" />
     </span>
   );

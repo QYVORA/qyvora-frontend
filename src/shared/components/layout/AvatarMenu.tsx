@@ -103,12 +103,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         aria-label="Account menu"
         className="relative flex h-14 items-center gap-2 rounded-md pl-1.5 pr-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <Avatar
-          name={userDisplayName}
-          size={40}
-          ring
-          ringOffsetClassName="ring-offset-surface"
-        />
+        <Avatar name={userDisplayName} size={40} />
         <ChevronDown
           className={`h-[18px] w-[18px] text-text-muted transition-transform ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
