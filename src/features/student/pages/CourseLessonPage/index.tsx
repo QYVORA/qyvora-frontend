@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { FadeIn, EmptyState } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
 import { getCourseById, getCategoryById } from '@/features/student/data/courses';
-import { LearningUnitDeck, parseMarkdownToBlocks } from '@/shared/learning';
+import { LearningContentRenderer, parseMarkdownToBlocks } from '@/shared/learning';
 import type { LearningBlock } from '@/shared/learning';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import { LearningTaskAccordion } from '@/shared/components/learning/LearningTaskAccordion';
@@ -18,8 +18,6 @@ import type { Lesson } from '@/features/student/data/courses';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { courseProgressSchema } from '@/shared/utils/storageSchemas';
-import { normalizeProgressionStats } from '@/shared/utils/profileDerivations';
-import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 
 const STORAGE_KEY = 'qyvora_course_progress';
 
@@ -66,8 +64,6 @@ const CourseLessonPage: React.FC = () => {
   const { addToast } = useToast();
   const course = getCourseById(courseId || '');
   const badge = getLabBadgeAsset(courseId || '');
-  const { data: overview } = useStudentOverview();
-  const progression = normalizeProgressionStats(overview?.xpSummary?.progression) ?? undefined;
 
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const [resumeIdx, setResumeIdx] = useState<number | null>(null);
@@ -192,28 +188,45 @@ const CourseLessonPage: React.FC = () => {
         </span>
       ),
       content: (
-        <LearningUnitDeck
-          unit={{
-            id: lesson.id,
-            number: index + 1,
-            title: lesson.title,
-            blocks,
-            completionType: lesson.hasQuiz ? 'checkpoint' : 'view',
-          }}
-          context={{
-            surface: 'course',
-            sequenceId: lesson.id,
-            unitId: lesson.id,
-            onComplete: () => markLessonComplete(lesson, index),
-          }}
-          deckId={`course-${courseId}-lesson-${lesson.id}`}
-          progression={progression}
-          onDeckComplete={() => {
-            markLessonComplete(lesson, index);
-            if (index < totalLessons - 1) selectLesson(index + 1);
-          }}
-          continueLabel={index < totalLessons - 1 ? 'Next lesson' : 'Finish lesson'}
-        />
+        <div className="space-y-8">
+          <LearningContentRenderer
+            unit={{
+              id: lesson.id,
+              number: index + 1,
+              title: lesson.title,
+              blocks,
+              completionType: lesson.hasQuiz ? 'checkpoint' : 'view',
+            }}
+            context={{
+              surface: 'course',
+              sequenceId: lesson.id,
+              unitId: lesson.id,
+              onComplete: () => markLessonComplete(lesson, index),
+            }}
+          />
+
+          <div className="flex flex-wrap items-center gap-3 border-t border-border-subtle pt-6">
+            <Button
+              onClick={() => markLessonComplete(lesson, index)}
+              variant={isCompleted ? 'secondary' : 'primary'}
+            >
+              {isCompleted ? (
+                <>
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  {"Completed"}
+                </>
+              ) : (
+                "Mark complete"
+              )}
+            </Button>
+            {index < totalLessons - 1 && (
+              <Button variant="secondary" onClick={() => selectLesson(index + 1)}>
+                {"Next lesson"}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+        </div>
       ),
     };
   });

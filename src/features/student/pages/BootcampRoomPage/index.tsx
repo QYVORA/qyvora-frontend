@@ -27,7 +27,6 @@ import SEO from '@/shared/components/SEO';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { stepIndexesSchema } from '@/shared/utils/storageSchemas';
-import { normalizeProgressionStats } from '@/shared/utils/profileDerivations';
 import PracticalExamPanel from '@/shared/components/exams/PracticalExamPanel';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -66,7 +65,6 @@ const BootcampRoomPage: React.FC = () => {
   const redirectCountRef = useRef(0);
   const MAX_REDIRECTS = 3;
   const { data: overview, refetch: refetchOverview } = useStudentOverview();
-  const progression = normalizeProgressionStats(overview?.xpSummary?.progression) ?? undefined;
 
   useEffect(() => {
     mountedRef.current = true;
@@ -374,7 +372,6 @@ const BootcampRoomPage: React.FC = () => {
         isActive={index === currentStepIdx}
         isViewed={viewedSteps.has(index)}
         hideHeader
-        progression={progression}
         onDeckComplete={() => {
           if (index < roomSteps.length - 1) goToStep(index + 1);
           else if (quizModuleId) goToStep(roomSteps.length);

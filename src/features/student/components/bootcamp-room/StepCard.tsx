@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
+import { ArrowRight } from 'lucide-react';
 import type { BootcampStep } from '../../constants/bootcampConfig';
 import StepRenderer from '@/shared/components/learning/StepRenderer';
-import { LearningUnitDeck, parseMarkdownToBlocks } from '@/shared/learning';
+import { LearningContentRenderer, parseMarkdownToBlocks } from '@/shared/learning';
 import type { LearningBlock } from '@/shared/learning';
-import type { ProgressionStats } from '@/shared/types/profile';
+import Button from '@/shared/components/ui/Button';
 
 interface Props {
   step: BootcampStep;
@@ -13,7 +14,6 @@ interface Props {
   isActive: boolean;
   isViewed: boolean;
   hideHeader?: boolean;
-  progression?: ProgressionStats;
   onDeckComplete?: () => void;
   continueLabel?: string;
 }
@@ -26,7 +26,6 @@ const StepCard: React.FC<Props> = ({
   isActive,
   isViewed,
   hideHeader = false,
-  progression,
   onDeckComplete,
   continueLabel,
 }) => {
@@ -54,7 +53,7 @@ const StepCard: React.FC<Props> = ({
       isCompleted={isViewed && !isActive}
       statusLabel={isActive ? 'Current Focus' : undefined}
     >
-      <LearningUnitDeck
+      <LearningContentRenderer
         unit={{
           id: `${phaseId}-${roomId}-step-${stepNum}`,
           number: stepNum,
@@ -67,11 +66,15 @@ const StepCard: React.FC<Props> = ({
           sequenceId: `${phaseId}-${roomId}`,
           unitId: `${phaseId}-${roomId}-step-${stepNum}`,
         }}
-        deckId={`bootcamp-${phaseId}-${roomId}-step-${stepNum}`}
-        progression={progression}
-        onDeckComplete={onDeckComplete}
-        continueLabel={continueLabel}
       />
+
+      {onDeckComplete && (
+        <div className="mt-6 flex justify-end border-t border-border-subtle pt-5">
+          <Button onClick={onDeckComplete} trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}>
+            {continueLabel ?? 'Continue'}
+          </Button>
+        </div>
+      )}
     </StepRenderer>
   );
 };
