@@ -18,6 +18,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   to?: string;
   /** Renders the button as an anchor. */
   href?: string;
+  /** Anchor download filename. */
+  download?: string;
   /** Open href in a new tab. */
   external?: boolean;
   /** Accessible label for icon-only usage */
@@ -55,7 +57,7 @@ const baseClasses =
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { variant = 'primary', size = 'md', icon, trailingIcon, className, children, disabled, loading = false, to, href, external, ariaLabel, ...props },
+    { variant = 'primary', size = 'md', icon, trailingIcon, className, children, disabled, loading = false, to, href, download, external, ariaLabel, ...props },
     ref,
   ) => {
     const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
@@ -82,6 +84,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           aria-label={ariaLabel}
           data-size={size}
           data-variant={variant}
+          download={download}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
           {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement> /* eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion */)}
