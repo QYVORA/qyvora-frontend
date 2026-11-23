@@ -52,6 +52,32 @@
   --z-loader: 9999;
   --z-cursor: 2147483647;
 
+  --z-index-base: 0;
+  --z-index-content: 1;
+  --z-index-content-raised: 2;
+  --z-index-raised: 10;
+  --z-index-local: 20;
+  --z-index-rail: 90;
+  --z-index-nav: 100;
+  --z-index-nav-overlay: 110;
+  --z-index-sheet-overlay: 120;
+  --z-index-sheet: 130;
+  --z-index-pwa: 140;
+  --z-index-community: 145;
+  --z-index-consent: 150;
+  --z-index-menu: 160;
+  --z-index-tooltip: 170;
+  --z-index-context: 180;
+  --z-index-dialog: 200;
+  --z-index-dialog-content: 201;
+  --z-index-nested-dialog: 210;
+  --z-index-nested-dialog-content: 211;
+  --z-index-toast: 500;
+  --z-index-tour: 600;
+  --z-index-celebration: 700;
+  --z-index-loader: 9999;
+  --z-index-cursor: 2147483647;
+
   /* ── Micro type scale (replaces the text-xs/[9px]/[8px]/[7px] drift) ── */
   --text-kicker:    10px;
   --text-tiny:      9px;

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Loader2 } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
-import LabBadge from '@/shared/components/LabBadge';
+import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 import type { ViewMode } from '@/shared/components/card-collection';
 
 export type LearningCardType = 'lab' | 'course' | 'bootcamp' | 'lesson' | 'product' | 'resource';
@@ -62,6 +62,27 @@ export const DifficultyBadge: React.FC<{ difficulty: string }> = ({ difficulty }
   );
 };
 
+const hexToRgb = (hex?: string) => {
+  if (!hex) return null;
+  const normalized = hex.replace('#', '').trim();
+  const full = normalized.length === 3
+    ? normalized.split('').map((c) => c + c).join('')
+    : normalized;
+  if (full.length !== 6) return null;
+  const value = Number.parseInt(full, 16);
+  if (Number.isNaN(value)) return null;
+  return { r: (value >> 16) & 255, g: (value >> 8) & 255, b: value & 255 };
+};
+
+const artworkStageStyle = (accentColor?: string): React.CSSProperties => {
+  const rgb = hexToRgb(accentColor);
+  const glow = rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)` : 'rgba(6, 182, 111, 0.14)';
+  const glowSoft = rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)` : 'rgba(6, 182, 111, 0.06)';
+  return {
+    background: `radial-gradient(ellipse 70% 60% at 50% 35%, ${glow}, transparent 72%), linear-gradient(180deg, ${glowSoft}, rgba(0,0,0,0) 60%)`,
+  };
+};
+
 export const LearningCard: React.FC<LearningCardProps> = ({
   id,
   type = 'lab',
@@ -101,8 +122,10 @@ export const LearningCard: React.FC<LearningCardProps> = ({
 }) => {
   const linkTarget = to || href;
   const isExpanded = view === 'expanded';
+  const badgeAsset = id ? getLabBadgeAsset(id) : undefined;
+  const artworkSrc = image || badgeAsset?.image;
+  const artworkAlt = imageAlt || (artworkSrc ? `${title} artwork` : '');
 
-  /** Footer renders only when it has something to say — no empty rule, no dead pill. */
   const hasMeta =
     cpReward !== undefined ||
     Boolean(duration) ||
@@ -111,28 +134,12 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     (price !== undefined && !isFree);
 
   const containerClasses = [
-    'group/card relative rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left',
+    'group/card relative rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left overflow-hidden',
     active ? 'border-accent/60' : '',
-    isExpanded ? 'p-4 md:p-5 gap-2' : 'h-full min-h-[220px] p-4 md:p-5 justify-between',
+    isExpanded ? 'p-4 md:p-5 gap-3' : 'h-full min-h-[220px]',
     muted ? 'opacity-60 cursor-default' : 'hover:border-accent/40',
     className,
   ].join(' ');
-
-  // ── Card Header (Badges / Visual Slot) ───────────────────────────────────
-  const renderVisualSlot = () => {
-    if (badge) return badge;
-    if (id && type === 'lab') {
-      return <LabBadge labId={id} accentColor={accentColor} className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />;
-    }
-    if (icon) {
-      return (
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center text-accent">
-          {icon}
-        </div>
-      );
-    }
-    return null;
-  };
 
   const renderDifficulty = () => {
     if (difficulty) {
@@ -148,7 +155,6 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     return null;
   };
 
-  // ── Action Button Render ──────────────────────────────────────────────────
   const renderAction = () => {
     if (!showAction) return null;
     const defaultLabel = type === 'lab' ? 'Launch' : type === 'course' ? 'Start Lab' : 'View';
@@ -189,50 +195,86 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     return actionContent;
   };
 
-  // ── EXPANDED (LIST) VIEW ─────────────────────────────────────────────────
+  const renderArtwork = (compact = false) => {
+    if (badge) {
+      return (
+        <div className={compact ? 'flex h-16 w-16 shrink-0 items-center justify-center' : 'flex h-full w-full items-center justify-center p-6 sm:p-8'}>
+          {badge}
+        </div>
+      );
+    }
+    if (artworkSrc) {
+      return (
+        <img
+          src={artworkSrc}
+          alt={artworkAlt}
+          width={compact ? 96 : 640}
+          height={compact ? 96 : 400}
+          loading="lazy"
+          decoding="async"
+          className={compact ? 'h-full w-full object-contain' : 'h-full w-full object-contain p-6 sm:p-8 transition-transform duration-500 ease-[var(--ease-smooth)] group-hover/card:scale-[1.03]'}
+        />
+      );
+    }
+    if (icon) {
+      return (
+        <div className={compact ? 'flex h-14 w-14 shrink-0 items-center justify-center text-accent' : 'flex h-full w-full items-center justify-center p-8 text-accent [&_svg]:h-20 [&_svg]:w-20'}>
+          {icon}
+        </div>
+      );
+    }
+    return null;
+  };
+
+  const hasArtwork = Boolean(badge || artworkSrc || icon);
+
   if (isExpanded) {
     const expandedContent = (
       <>
-        <div className="relative z-10">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                {renderDifficulty()}
-                {owned && (
-                  <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-                    Owned
-                  </span>
-                )}
-                {isFree && !owned && (
-                  <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-                    Free
-                  </span>
-                )}
-                {tags?.slice(0, 2).map((tag) => (
-                  <span key={tag} className="text-[12px] font-medium text-text-muted">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-              <h3 className="text-base font-medium text-text-primary group-hover/card:text-accent transition-colors leading-snug truncate">
-                {title}
-              </h3>
+        <div className="flex items-start gap-4">
+          {hasArtwork && (
+            <div
+              className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-surface-raised sm:h-24 sm:w-24"
+              style={artworkStageStyle(accentColor)}
+            >
+              {renderArtwork(true)}
             </div>
-            {renderVisualSlot()}
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+              {renderDifficulty()}
+              {owned && (
+                <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+                  Owned
+                </span>
+              )}
+              {isFree && !owned && (
+                <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+                  Free
+                </span>
+              )}
+              {tags?.slice(0, 2).map((tag) => (
+                <span key={tag} className="text-[12px] font-medium text-text-muted">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+            <h3 className="text-base font-medium text-text-primary group-hover/card:text-accent transition-colors leading-snug">
+              {title}
+            </h3>
+            {description && (
+              <p className="mt-1 text-xs sm:text-sm text-text-muted leading-relaxed text-text-secondary line-clamp-2">
+                {description}
+              </p>
+            )}
+            {accessLabel && (
+              <p className="mt-1 text-[12px] font-medium text-warning">{accessLabel}</p>
+            )}
           </div>
         </div>
 
-        {description && (
-          <p className="text-xs sm:text-sm text-text-muted leading-relaxed text-text-secondary line-clamp-2">
-            {description}
-          </p>
-        )}
-        {accessLabel && (
-          <p className="text-[12px] font-medium text-warning">{accessLabel}</p>
-        )}
-
         {typeof progress === 'number' && (
-          <div className="w-full bg-surface-raised h-1 rounded-full overflow-hidden my-1">
+          <div className="w-full bg-surface-raised h-1 rounded-full overflow-hidden">
             <div className="bg-accent h-full rounded-full transition-[width] duration-[var(--dur-slow)] ease-[var(--ease-smooth)]" style={{ width: `${progress}%` }} />
           </div>
         )}
@@ -282,102 +324,88 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     return <div className={containerClasses}>{expandedContent}</div>;
   }
 
-  // ── STANDARD (GRID) VIEW ─────────────────────────────────────────────────
   const gridContent = (
     <>
-      <div>
-        {/* Cover Image slot if present */}
-        {image && (
-          <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden mb-3 border border-border-subtle bg-surface-raised">
-            <img
-              src={image}
-              alt={imageAlt || title}
-              width={640}
-              height={360}
-              loading="lazy"
-              className="w-full h-full object-cover"
-            />
-            {owned && (
-              <span className="absolute top-2 right-2 rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-                Owned
-              </span>
-            )}
-            {isFree && !owned && (
-              <span className="absolute top-2 right-2 rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-                Free
-              </span>
-            )}
-          </div>
-        )}
+      {hasArtwork && (
+        <div
+          className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-surface-raised"
+          style={artworkStageStyle(accentColor)}
+        >
+          {renderArtwork(false)}
+          {owned && (
+            <span className="absolute top-3 right-3 z-raised rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+              Owned
+            </span>
+          )}
+          {isFree && !owned && (
+            <span className="absolute top-3 right-3 z-raised rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+              Free
+            </span>
+          )}
+        </div>
+      )}
 
-        {/* Top Header Row with Badges and Icon */}
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 mb-2">
-          <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-            {renderDifficulty()}
-            {!image && owned && (
-              <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-                Owned
-              </span>
-            )}
-            {!image && isFree && !owned && (
-              <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
-                Free
-              </span>
-            )}
-            {tags?.slice(0, 2).map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center rounded-md border border-border-subtle bg-surface-raised px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          {!image && renderVisualSlot()}
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <div className="flex items-center gap-1.5 flex-wrap mb-3">
+          {renderDifficulty()}
+          {!hasArtwork && owned && (
+            <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+              Owned
+            </span>
+          )}
+          {!hasArtwork && isFree && !owned && (
+            <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+              Free
+            </span>
+          )}
+          {tags?.slice(0, 2).map((tag) => (
+            <span
+              key={tag}
+              className="inline-flex items-center rounded-md border border-border-subtle bg-surface-raised px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted"
+            >
+              {tag}
+            </span>
+          ))}
         </div>
 
-        {/* Title */}
-        <h3 className="text-base font-medium text-text-primary group-hover/card:text-accent transition-colors leading-snug break-words mb-1">
+        <h3 className="text-base font-medium text-text-primary group-hover/card:text-accent transition-colors leading-snug break-words mb-2">
           {title}
         </h3>
 
-        {/* Description */}
         {description && (
-          <p className="text-xs sm:text-sm text-text-muted leading-relaxed text-text-secondary line-clamp-3 mb-2">
+          <p className="text-xs sm:text-sm text-text-muted leading-relaxed text-text-secondary line-clamp-3 mb-3">
             {description}
           </p>
         )}
         {accessLabel && (
-          <p className="mb-2 text-[12px] font-medium text-warning">{accessLabel}</p>
+          <p className="mb-3 text-[12px] font-medium text-warning">{accessLabel}</p>
         )}
 
-        {/* Progress Bar */}
         {typeof progress === 'number' && (
-          <div className="w-full bg-surface-raised h-1 rounded-full overflow-hidden my-2">
+          <div className="w-full bg-surface-raised h-1 rounded-full overflow-hidden mt-auto mb-3">
             <div className="bg-accent h-full rounded-full transition-[width] duration-[var(--dur-slow)] ease-[var(--ease-smooth)]" style={{ width: `${progress}%` }} />
           </div>
         )}
-      </div>
 
-      {/* Bottom Footer Row with Metadata and Action CTA */}
-      {showAction || hasMeta ? (
-        <div className="flex items-center justify-between mt-auto pt-3 border-t border-border-subtle">
-          <div className="flex items-center gap-2 text-[12px] tabular-nums text-text-muted">
-            {cpReward !== undefined && (
-              <span className="font-medium text-accent">
-                {cpReward} CP
-              </span>
-            )}
-            {duration && <span>{duration}</span>}
-            {lessonsCount && <span>{lessonsCount} lessons</span>}
-            {modulesCount && <span>{modulesCount} modules</span>}
-            {price !== undefined && !isFree && (
-              <span className="font-medium tabular-nums text-text-primary">{price}</span>
-            )}
+        {showAction || hasMeta ? (
+          <div className={`flex items-center justify-between pt-3 border-t border-border-subtle ${typeof progress === 'number' ? '' : 'mt-auto'}`}>
+            <div className="flex items-center gap-2 text-[12px] tabular-nums text-text-muted min-w-0">
+              {cpReward !== undefined && (
+                <span className="font-medium text-accent">
+                  {cpReward} CP
+                </span>
+              )}
+              {duration && <span>{duration}</span>}
+              {lessonsCount && <span>{lessonsCount} lessons</span>}
+              {modulesCount && <span>{modulesCount} modules</span>}
+              {price !== undefined && !isFree && (
+                <span className="font-medium tabular-nums text-text-primary">{price}</span>
+              )}
+            </div>
+            <div className="shrink-0 ml-3">{renderAction()}</div>
           </div>
-          <div className="shrink-0">{renderAction()}</div>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </>
   );
 

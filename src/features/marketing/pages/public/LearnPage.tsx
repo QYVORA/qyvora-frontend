@@ -8,8 +8,6 @@ import { PHASES } from '@/features/marketing/data/learnData';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
 import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
-import LabBadge from '@/shared/components/LabBadge';
-import CourseBadge from '@/shared/components/CourseBadge';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import PageHeader from '@/shared/components/ui/PageHeader';
@@ -62,31 +60,21 @@ const LearnPage: React.FC = () => {
     switch (active) {
       case 'labs':
         return UNIFIED_LABS.map((lab) => (
-          <Card key={lab.id} to={lab.route} interactive className="flex min-h-[220px] flex-col gap-3 p-6">
-            <div className="flex items-center gap-3">
-              {lab.source === 'content' ? (
-                <CourseBadge courseId={lab.id} className="h-24 w-24 shrink-0" />
-              ) : (
-                <LabBadge labId={lab.id} accentColor={lab.accentColor} className="h-24 w-24 shrink-0" />
-              )}
-              <span className="type-meta">{LAB_FORMAT_SHORT_LABELS[lab.format]}</span>
-            </div>
-            <h3 className="text-base font-bold text-text-primary">
-              {lab.title}
-            </h3>
-            <p className="type-body-sm flex-1 line-clamp-3">
-              {shortDescription(lab.description)}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border-subtle pt-3">
-              {lab.cpReward && <span className="type-meta text-accent">{lab.cpReward} CP</span>}
-              {lab.lessonsCount !== undefined && (
-                <span className="type-meta">{lab.lessonsCount} lessons</span>
-              )}
-              {lab.estimatedMinutes !== undefined && (
-                <span className="type-meta">{lab.estimatedMinutes} min</span>
-              )}
-            </div>
-          </Card>
+          <LearningCard
+            key={lab.id}
+            id={lab.id}
+            type="lab"
+            title={lab.title}
+            description={shortDescription(lab.description)}
+            to={lab.route}
+            difficulty={lab.difficulty}
+            accentColor={lab.accentColor}
+            cpReward={lab.cpReward}
+            lessonsCount={lab.lessonsCount}
+            duration={lab.estimatedMinutes !== undefined ? `${lab.estimatedMinutes} min` : undefined}
+            tags={[LAB_FORMAT_SHORT_LABELS[lab.format]]}
+            actionLabel="View lab"
+          />
         ));
       case 'bootcamp':
         return [

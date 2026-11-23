@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -47,36 +47,54 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const [menuPosition, setMenuPosition] = useState<{ top: number; right: number } | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null);
   const { isFullscreen, toggleFullscreen } = useFullscreen();
   const { mode, toggleTheme } = useThemeContext();
 
-  useEffect(() => {
+  const updatePosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    const menu = menuRef.current;
+    if (!trigger || !menu) return;
+    const triggerRect = trigger.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    const topbar = trigger.closest('header');
+    const topbarBottom = topbar?.getBoundingClientRect().bottom ?? triggerRect.bottom;
+    const gutter = 8;
+    const width = menuRect.width || 280;
+    const height = menuRect.height || 320;
+    const maxLeft = Math.max(gutter, window.innerWidth - width - gutter);
+    const desiredLeft = triggerRect.right - width;
+    const left = Math.min(Math.max(gutter, desiredLeft), maxLeft);
+    const below = topbarBottom + MENU_GAP_PX;
+    const above = triggerRect.top - height - MENU_GAP_PX;
+    const top = below + height > window.innerHeight - gutter && above >= gutter
+      ? above
+      : Math.max(gutter, Math.min(below, window.innerHeight - height - gutter));
+    setMenuPosition({ top, left });
+  }, []);
+
+  useLayoutEffect(() => {
     if (!open) {
       setMenuPosition(null);
-      return;
+      return undefined;
     }
-
-    const updatePosition = () => {
-      const trigger = triggerRef.current;
-      if (!trigger) return;
-      const triggerRect = trigger.getBoundingClientRect();
-      const topbar = trigger.closest('header');
-      const topbarBottom = topbar?.getBoundingClientRect().bottom ?? triggerRect.bottom;
-      setMenuPosition({
-        top: topbarBottom + MENU_GAP_PX,
-        right: Math.max(0, window.innerWidth - triggerRect.right),
-      });
-    };
-
     updatePosition();
+    const frame = requestAnimationFrame(updatePosition);
+    const menu = menuRef.current;
+    const observer = menu ? new ResizeObserver(updatePosition) : null;
+    if (menu && observer) observer.observe(menu);
     window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
     document.addEventListener('fullscreenchange', updatePosition);
     return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
       window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
       document.removeEventListener('fullscreenchange', updatePosition);
     };
-  }, [open, isFullscreen]);
+  }, [open, isFullscreen, updatePosition]);
 
   if (!user) return null;
 
@@ -116,14 +134,18 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         )}
       </button>
 
-      {menuPosition &&
+      {open &&
         typeof document !== 'undefined' &&
         createPortal(
-          <div className="fixed" style={menuPosition}>
+          <div
+            ref={menuRef}
+            className="fixed z-menu max-w-[calc(100vw-1rem)]"
+            style={menuPosition ?? { top: -9999, left: -9999, visibility: 'hidden' }}
+          >
             <Menu
               open={open}
               onClose={() => setOpen(false)}
-              className="w-[280px] max-w-[calc(100vw-1.5rem)]"
+              className="w-[280px] max-w-[calc(100vw-1rem)]"
               labelledBy="avatar-menu-label"
             >
               <div id="avatar-menu-label" className="px-3 pb-3 pt-2">

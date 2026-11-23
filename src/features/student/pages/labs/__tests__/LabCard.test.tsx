@@ -55,15 +55,12 @@ describe('LabCard', () => {
     expect(link.getAttribute('href')).toBe('/dashboard/labs/privesc');
   });
 
-  it('renders the official badge without numbered or decorative backgrounds', () => {
+  it('renders the official badge artwork in the image-led card', () => {
     renderCard();
     const link = screen.getByRole('link');
-    expect(link.querySelector('img')).toHaveAttribute('src', getLabBadgeImage('privesc'));
-    // No numbered badges ("01", "02", etc.)
+    const image = link.querySelector('img');
+    expect(image).toHaveAttribute('src', getLabBadgeImage('privesc'));
+    expect(image).toHaveAttribute('alt', 'Privilege Escalation artwork');
     expect(screen.queryByText('01')).toBeNull();
-    // No radial-gradient backgrounds
-    expect(link.querySelector('[style*="radial-gradient"]')).toBeNull();
-    // No dot-map or grid backgrounds
-    expect(link.querySelector('[style*="DotMap"]')).toBeNull();
   });
 });

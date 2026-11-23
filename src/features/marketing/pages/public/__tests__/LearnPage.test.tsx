@@ -32,15 +32,13 @@ describe('LearnPage lab cards', () => {
     expect(screen.getByRole('tab', { name: /labs/i })).toHaveAttribute('aria-selected', 'true');
   });
 
-  it('renders every lab with its official badge artwork at the enlarged size', () => {
+  it('renders every lab with its official artwork in the image-led card', () => {
     renderLearn('labs');
 
     for (const lab of LABS) {
-      const badge = screen.getByRole('img', { name: `${lab.title} badge` });
-      const image = badge.querySelector('img');
-
-      expect(image).toHaveAttribute('src', getLabBadgeImage(lab.id));
-      expect(badge).toHaveClass('h-24', 'w-24');
+      const artwork = screen.getByRole('img', { name: `${lab.title} artwork` });
+      expect(artwork).toHaveAttribute('src', getLabBadgeImage(lab.id));
+      expect(screen.getByRole('heading', { name: lab.title })).toBeTruthy();
     }
   });
 
