@@ -89,8 +89,8 @@
 - **Session Management** — Secure token handling; 2FA toggle (enable/disable/verify) — see `KNOWN_ISSUES.md` (not yet enforced at login)
 
 **Learning Systems**
-- **Attack Labs (5 labs)** — all terminal-based with flag verification (Privilege Escalation, Password Cracking, SQL Injection, OSINT, Kill Chain)
-- **Simulated Terminal** — 114+ commands, Kali Linux emulation, virtual filesystem (`TerminalShell` behind shared `TerminalWrapper`)
+- **Attack Labs (13 labs)** — terminal-based simulations with flag verification (see `src/features/student/constants/labs.ts`)
+- **Simulated Terminal** — ~149 commands, Kali Linux emulation, virtual filesystem (`TerminalShell` behind shared `TerminalWrapper`)
 - **13 Simulation Components** — Browser, HTTP Inspector, SQL Console, etc.
 - **Course System (12 courses)** — structured lessons with quizzes and code playgrounds
 - **Bootcamp System** — Hacker Protocol Bootcamp, 5 phases / 19 rooms

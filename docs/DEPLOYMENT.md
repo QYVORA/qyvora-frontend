@@ -27,6 +27,8 @@ Set in Netlify dashboard (not in repository):
 |----------|---------|
 | `VITE_API_BASE_URL` | Backend API base URL — production value: `https://api.qyvora.org/api` |
 
+No frontend content API env vars or service credentials are required; service auth belongs to the backend/content API.
+
 ## SPA Routing
 
 All routes redirect to `index.html` for client-side routing:

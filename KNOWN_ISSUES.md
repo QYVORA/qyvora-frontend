@@ -38,6 +38,16 @@ The connection (connectionId/targetIp/expiresAt/commandsRun/chaptersCompleted) i
 
 ---
 
+## 4. Canonical content ownership moved out of the frontend, integration pending
+
+**Location:** `qyvora-learning-content-api` (independent repo) vs `src/features/student/constants/` and `src/features/student/data/` in this repo.
+
+**Status:** OPEN — integration planned / not yet wired.
+
+Canonical lab and curriculum definitions now live in `qyvora-learning-content-api`; frontend simulations and local content files remain the current rendering source. The core backend has no content API client/config yet, so no content is delivered through the content API today. The frontend must not call the content API directly or hold service credentials.
+
+---
+
 ## Historical note
 
 The Aug-2026 `USER_FLOW_AUDIT.md` and `AUDIT_FIXES_CHANGELOG.md` findings (dead ContactPage/LoginForm/BlogsPage duplicates, orphaned ChainExplorer, `/events` 404, `SimulatedTerminal` merge, notification filters, lesson `?lesson=` param, hardcoded bootcamp ID, etc.) are **all resolved** — verified against current code and removed from the repo. See `docs/HANDOFF_AUDIT.md` Phase 1 for the evidence.

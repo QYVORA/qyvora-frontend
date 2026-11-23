@@ -88,7 +88,6 @@ Routes are defined in `src/app/router.tsx` — the single source of truth for al
 
 | Path | Component | Description |
 |------|-----------|-------------|
-| `/dashboard/tools/ide` | IdeToolPage | Full-screen IDE |
 | `/dashboard/tools/terminal` | TerminalToolPage | Full-screen terminal |
 | `/dashboard/tools/network-visualizer` | NetworkVizToolPage | Full-screen network visualizer |
 

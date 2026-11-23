@@ -5,6 +5,12 @@
 
 ## Overview
 
+> **Content ownership (2026-11-23):** canonical structured content is owned by the
+> independent `qyvora-learning-content-api`. Only the core backend is authorized to call it;
+> that integration is planned / not yet wired, so the local content files described here
+> remain the current frontend rendering data. The frontend has no content API client or
+> service credentials.
+
 QYVORA's Learning System V2 introduces a **semantic learning block architecture** that separates content (what we teach) from learning semantics (how we teach it) from presentation (how it appears).
 
 ### Key Principle

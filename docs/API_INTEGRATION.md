@@ -4,6 +4,19 @@
 > **Source:** `src/core/services/api.ts`  
 > **Client:** Axios with interceptors for auth and CSRF
 
+## Service boundary
+
+The frontend calls the core backend only. `qyvora-learning-content-api` is a separate
+service that owns curriculum definitions, validation, version metadata and content
+delivery; the core backend is its sole authorized client. Backend -> content API is
+**planned / not yet wired** (no backend client/config exists yet). The frontend has no
+content API references, no content API env vars and no service credentials.
+Local content files remain the current rendering source.
+
+**Data calls:** use the validated `request` wrapper from `src/core/services/request.ts`
+for all API reads (see AGENTS.md "API Data Safety"); `api.ts` is the transport and
+interceptor layer, not the entry point for component/service data calls.
+
 ## Architecture
 
 ```mermaid
@@ -73,9 +86,9 @@ Refresh is **de-duplicated** — concurrent 401s share a single refresh promise.
 
 ### 403 Forbidden → CSRF Recovery
 
-1. Fetch new CSRF token from `/auth/csrf`
-2. Update localStorage
-3. Retry original request with new CSRF token
+1. On `Invalid/Missing CSRF token`, call `GET /auth/me` (CSRF-exempt); refresh the access token first if none is held in memory
+2. Seed/update the CSRF token from that response (clear the stale local token if absent)
+3. Retry the original request with the recovered CSRF token once
 
 ## Token Storage Model
 
@@ -101,7 +114,7 @@ Refresh is **de-duplicated** — concurrent 401s share a single refresh promise.
 | `lab.service` | `features/student/services/lab.service.ts` | Lab flag verification, progress |
 | `pwa` | `core/services/pwa.ts` | Service worker, install prompt, update lifecycle, web push |
 
-> Note: The frontend has no direct chain client. `chain.service.ts` and `tokenBalance.ts` were removed (2026-08); CP balances are read via `GET /api/cp/balance` through the shared Axios client (`core/services/api.ts`).
+> Note: The frontend has no direct chain client. `chain.service.ts` and `tokenBalance.ts` were removed (2026-08); CP balances are read via `GET /api/cp/balance` through the validated `request` wrapper (`core/services/request.ts`), which uses the Axios transport in `core/services/api.ts`.
 
 ## Dev Proxy
 

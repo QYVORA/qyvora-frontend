@@ -1,7 +1,7 @@
 # QYVORA Architecture
 
-> **Status:** Approved · **Last updated:** 2026-10-07
-> **Scope:** qyvora-frontend, qyvora-backend, qyvora-chain
+> **Status:** Approved · **Last updated:** 2026-11-23
+> **Scope:** qyvora-frontend, qyvora-backend, qyvora-chain, qyvora-learning-content-api
 > **Audience:** Senior engineers maintaining or extending the QYVORA platform
 > **Authority:** This document is the single source of truth for architectural decisions. Future implementations must follow these rules. If code conflicts with this document, the code is wrong unless a deviation is explicitly documented below.
 
@@ -25,13 +25,13 @@
 
 ## 1. Purpose
 
-QYVORA is an African offensive security training platform. The platform consists of three independently deployable services that together deliver a bootcamp-based learning experience with a CP (Cyber Points) token economy on an immutable ledger.
+QYVORA is an African offensive security training platform. The platform consists of four independently deployable services that together deliver a bootcamp-based learning experience with a CP (Cyber Points) token economy on an immutable ledger. The fourth service, `qyvora-learning-content-api`, owns curriculum definition, validation, version metadata and content delivery; the backend-to-content-API link is planned / not yet wired.
 
-This document defines the intended architecture of all three services, documents where the current implementation deviates, and provides enforceable rules for future development.
+This document defines the intended architecture of all four services, documents where the current implementation deviates, and provides enforceable rules for future development.
 
 **Related documents:**
 - `ARCHITECTURE_BOUNDARIES.md` — Hardening status, service boundary rules, and accepted exclusions
-- `DATA_FLOW.md` — Mermaid diagram of request/response flow across all three services
+- `DATA_FLOW.md` — Mermaid diagram of request/response flow across all four services (content API link planned / not yet wired)
 - `QYVORA_ENGINEERING_ARCHITECTURE_SECURITY_REVIEW.md` — Full security and architecture review with scores
 
 ---
@@ -47,14 +47,19 @@ This document defines the intended architecture of all three services, documents
 │              │  ◄──────────  │              │  ◄──────────  │              │
 │  React 19    │     JSON      │  Express 4   │    blocks     │  PoA Ledger  │
 │  Vite 6      │               │  Mongoose    │               │  SHA-256     │
-└──────────────┘               └──────┬───────┘               └──────────────┘
-                                      │
-                                      │ Mongoose
-                                      ▼
-                               ┌──────────────┐
-                               │   MongoDB    │
-                               └──────────────┘
+└──────────────┘               └──┬────┬──────┘               └──────────────┘
+                                  │    │
+                     Mongoose ▼    │    ▼ HTTP — PLANNED / NOT IMPLEMENTED
+                           ┌──────────┐  ┌────────────────────────────┐
+                           │ MongoDB  │  │ qyvora-learning-content-   │
+                           └──────────┘  │ api                        │
+                                         │ curriculum + delivery      │
+                                         └────────────────────────────┘
 ```
+
+The frontend has no content API client and no service credentials. The backend is the
+sole authorized client of the content API; that integration is planned / not yet wired,
+so local frontend content files remain the current rendering source.
 
 ### 2.2 Service Responsibilities
 
@@ -63,12 +68,19 @@ This document defines the intended architecture of all three services, documents
 | `qyvora-frontend` | React SPA — marketing pages, student dashboard, admin panel, PWA | React 19.2.7, Vite 6.2.0, Tailwind CSS 4.1.14 | 5173 |
 | `qyvora-backend` | Express API — auth, bootcamps, CP ledger, admin ops, file uploads, bridge to chain | Express 4, Mongoose, Joi | 3000 |
 | `qyvora-chain` | Private PoA ledger — immutable event recording, CP token source of truth | Express 4, SHA-256, HMAC | 4100 |
+| `qyvora-learning-content-api` | Independent service — curriculum definitions, validation, version metadata, content delivery | HTTP service (own repo) | — |
+
+Ownership rules: the content API does **not** own auth, enrollment, progress, XP/CP or
+blockchain. Frontend -> core backend -> content API is the only valid chain; the backend
+client for that last hop is planned / not yet wired (no client/config exists yet). Local
+content constants are legacy/transitional rendering data until integration lands.
 
 ### 2.3 Source of Truth
 
 - **CP balances:** The chain is the source of truth. MongoDB is a read cache. All CP write operations must go through the outbox to the chain. Backend CP operations (credit, debit, set) write to MongoDB for fast reads but must always reconcile with the chain.
 - **User data:** MongoDB is the source of truth. Chain records reference userId but does not store user profiles.
 - **Bootcamp progress:** MongoDB tracks progress, room completion status, quiz scores. Chain records immutable completion events.
+- **Learning content:** canonical structured content is owned by `qyvora-learning-content-api`; local frontend content files remain the current rendering source until backend integration (planned / not yet wired).
 
 ### 2.4 Deployment
 
@@ -121,6 +133,22 @@ This document defines the intended architecture of all three services, documents
 - Modify or delete blocks (append-only)
 - Expose write endpoints without PoA + HMAC authentication
 
+### 3.4 Learning Content API
+
+**Scope:** Curriculum organization, bootcamp/phase/module/lesson definitions, quiz,
+exercise, lab and assessment definitions, content validation, versioning, publication
+and retrieval, and content metadata. Independent repo:
+`https://github.com/QYVORA/qyvora-learning-content-api.git`.
+
+**Must NOT do:**
+- Own auth, enrollment, progress, XP/CP or blockchain responsibilities
+- Accept direct frontend traffic — the core backend is the sole authorized client
+- Hold or issue frontend service credentials
+
+**Current state:** backend -> content API integration is planned / not yet wired;
+the backend has no content API client/config yet. The frontend has no references to
+the content API and no service credentials.
+
 ---
 
 ## 4. Data Flow
@@ -146,14 +174,14 @@ See `DATA_FLOW.md` for the complete flow diagram.
 
 **Balance Resolution:**
 1. Frontend requests a page that displays CP balance
-2. Frontend calls backend `GET /api/cp/balance` (via the Axios client `api.ts`)
+2. Frontend calls backend `GET /api/cp/balance` (via the validated `request` wrapper in `src/core/services/request.ts`)
 3. Backend calls `cpToken.service.resolveCpBalance(userId)` which resolves the true balance from the chain (MongoDB `cpPoints` read-model as fallback if the chain is unreachable)
 
 **Frontend → Chain direct call:** None. The frontend never calls chain endpoints directly (`tokenBalance.service.ts` and `VITE_CHAIN_API_BASE_URL` were removed 2026-08). All chain reads go through the backend.
 
 ### 4.2 Data Flow Rules
 
-1. **All API requests from the frontend must use the Axios client (`api.ts`)**, which handles token attachment, CSRF headers, and response interceptor logic automatically.
+1. **All frontend API reads must use the validated `request` wrapper** (`src/core/services/request.ts`), which uses the Axios transport (`api.ts`) for token attachment, CSRF headers and response interceptor logic, and validates responses against schemas.
 
 2. **The frontend must never call chain API endpoints.** CP balances are resolved by the backend and exposed through backend routes (`GET /api/cp/balance`, profile, leaderboard).
 
@@ -162,6 +190,8 @@ See `DATA_FLOW.md` for the complete flow diagram.
 4. **Chain failure must never block the user response.** The outbox pattern ensures eventual consistency; the backend should respond to the user immediately after the MongoDB write succeeds.
 
 5. **Security events must be logged for all non-GET requests that return >= 400.** The `securityEventLogger` middleware handles this in the backend.
+
+6. **The frontend must never call the Learning Content API or hold service credentials.** Only the core backend is authorized to call it; that link is planned / not yet wired, so local frontend content files remain the current rendering source.
 
 ---
 
@@ -858,17 +888,17 @@ From `admin.controller.ts`:
 **Files:**
 - `qyvora-backend/src/modules/student/controllers/student.controller.ts`
 
-**Classification:** Technical debt. Content changes require code deployment. Should be moved to a content service or database collection.
+**Classification:** Technical debt. Content changes require code deployment. Quiz/exercise definitions are now owned by `qyvora-learning-content-api`; backend wiring to it is planned / not yet wired, so the controller copy remains until integration lands.
 
 ### 9.8 Large Static Content in Source
 
-**Current:** `bootcampConfig.ts` (~4050 lines) and `lessons.ts` (~2630 lines) live in frontend source, inflating JS bundles and coupling content changes to code deploys.
+**Current:** `bootcampConfig.ts` (~5999 lines) and `lessons.ts` (~2630 lines) live in frontend source, inflating JS bundles and coupling content changes to code deploys.
 
 **Files:**
 - `qyvora-frontend/src/features/student/constants/bootcampConfig.ts`
 - `qyvora-frontend/src/features/student/data/courses/lessons.ts`
 
-**Classification:** Technical debt. Should be moved to structured data served by the backend API.
+**Classification:** Technical debt. Canonical structured content ownership is moving to `qyvora-learning-content-api`; backend integration is planned / not yet wired, so these local files remain the current rendering source.
 
 ### 9.9 Chain Balance O(n) Computation
 
@@ -892,12 +922,13 @@ From `admin.controller.ts`:
 | **P0** | Chain balance O(n) computation | Scalability bottleneck | Weeks | Open |
 | **P1** | Repository layer for Progress, Quiz, Notifications | Inconsistent data rules | Days | Open |
 | **P1** | Shared API contracts | Silent contract drift | Days | Open |
-| **P1** | Hard-coded quiz answers | Content changes require deploy | Days | Open |
-| **P2** | Direct frontend→chain calls | Bypasses backend auth | Hours | Open |
+| **P1** | Backend → content API client | Target service exists; no integration or env wiring in backend | Days | Planned / NOT IMPLEMENTED |
+| **P1** | Hard-coded quiz answers | Content changes require deploy; target service exists, migration outstanding | Days | Open |
+| **P2** | Direct frontend→chain calls | Bypasses backend auth | Hours | Resolved (§9.4) |
 | **P2** | Process-local cache | Not horizontally scalable | Hours | Open |
-| **P2** | No frontend tests | High regression likelihood | Weeks | Open |
-| **P3** | Large static content in source | Bundle noise, deploy friction | Weeks | Open |
-| **P3** | Missing chain README routes | Documentation debt | Hours | Open |
+| **P2** | No frontend tests | High regression likelihood | — | Resolved (128 test files in `src/`) |
+| **P3** | Large static content in source | Bundle noise, deploy friction; content API is the target owner, migration outstanding | Weeks | Open |
+| **P3** | Missing chain README routes | Documentation debt | Hours | Resolved in chain repo |
 
 ### 10.2 Items Already Fixed
 
@@ -950,15 +981,15 @@ The following must be addressed before running multiple backend replicas:
 
 ### 11.5 Observability
 
-- Structured logging with correlation IDs across all three services
+- Structured logging with correlation IDs across all four services
 - Request metrics (latency, error rate, throughput) per endpoint
 - Chain-specific metrics: block height, integrity check results, outbox queue depth
 
 ### 11.6 Content Management
 
-- Move bootcamp content (`bootcampConfig.ts`, `lessons.ts`) to database or CMS
-- Make bootcamp enrollment policy configurable (remove hard-coded bootcamp ID)
-- Make quiz answer keys content-managed (remove from controller code)
+- `qyvora-learning-content-api` now owns curriculum definitions, validation, version metadata and content delivery. Connect the core backend to it as sole authorized client (planned / not yet wired); local files remain the current rendering source until then
+- Make bootcamp enrollment policy configurable (remove hard-coded bootcamp ID) — enrollment stays in the backend
+- Move quiz answer keys out of controller code into content owned by the content API; this wiring is also planned / not yet wired
 
 ---
 

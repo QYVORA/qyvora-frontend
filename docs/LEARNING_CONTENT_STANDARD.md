@@ -3,6 +3,10 @@
 Rules for writing lesson, lab, and bootcamp card content. The chunker in
 `markdownChunker.ts` turns this Markdown into cards — write for the learner.
 
+Canonical structured content ownership is moving to `qyvora-learning-content-api`;
+backend integration is planned / not yet wired, so local content files remain the current
+frontend rendering data. These writing rules still apply to frontend content.
+
 ## One idea at a time
 
 - Each card teaches one idea. Keep prose under ~700 characters; the chunker

@@ -106,6 +106,7 @@ h2 compact bento sections: **title only, no description**.
 
 - **Import alias**: `@/` everywhere. Avoid relative imports beyond one level
 - **Dependency direction**: `core` -> `shared` -> `features` (never reverse)
+- **Service boundaries**: learning content is owned by `qyvora-learning-content-api`. Frontend -> core backend -> content API only; the frontend never calls the content API directly and never holds service credentials. The backend is the sole authorized client, and its content API client is not yet implemented (planned / not yet wired). Local content constants remain legacy/transitional rendering data until backend integration lands.
 - **React.memo**: use on heavy/presentational components. Lazy-load below-the-fold canvas
 - **Z-index scale**: navbar `z-nav`, dialog overlay `z-dialog`, dialog content `z-dialog-content`, toast `z-toast`, page loader `z-loader`
 

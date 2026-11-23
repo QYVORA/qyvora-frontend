@@ -1,8 +1,8 @@
 # QYVORA Simulations — Central Reference
 
 > **Status:** ✅ IMPLEMENTED  
-> **Components:** 5 labs (all terminal-based), Terminal with 114+ commands, 12 additional simulation components  
-> **Last Verified:** 2026-07-24
+> **Components:** 13 labs (terminal-based simulations), Terminal with ~149 commands, 12 additional simulation components
+> **Last Verified:** 2026-11-23
 
 All interactive simulation systems in one place.
 
@@ -28,7 +28,7 @@ All interactive simulation systems in one place.
 │                        │  ├── BootcampRoomPage          │ │
 │                        │  │   ├── QuizModal             │ │
 │                        │  │   └── QuizGateModal         │ │
-│                        │  └── Labs (5 labs)             │ │
+│                        │  └── Labs (13-lab catalogue)   │ │
 │                        │      ├── WalkthroughLayout     │ │
 │                        │      └── Terminal (breakout)   │ │
 │                        └──────────────────────────────┘ │
@@ -48,7 +48,7 @@ All interactive simulation systems in one place.
 | `types.ts` | TypeScript interfaces |
 | `engine/state.ts` | Input processing, pipeline execution |
 | `engine/parser.ts` | Shell tokenizer (quotes, pipes, redirects, globs) |
-| `engine/commands.ts` | Command registry (114+ entries) |
+| `engine/commands.ts` | Command registry (~149 entries) |
 | `engine/filesystem.ts` | Virtual filesystem (VFS) utilities |
 | `engine/streaming.ts` | Line-by-line output animation |
 | `engine/handlers/*.ts` | Command implementations (10 modules) |
@@ -75,7 +75,7 @@ All interactive simulation systems in one place.
 }
 ```
 
-**Commands (114+):**
+**Commands (~149):**
 
 | Category | Commands |
 |----------|----------|
@@ -325,7 +325,7 @@ Profiles with realistic device configs (IPs, hostnames, OS, vendor, open ports, 
 ## Component Dependency Map
 
 ```
-WalkthroughLayout (all 5 labs)
+WalkthroughLayout (hands-on lab walkthroughs)
 ├── TerminalShell (breakout mode, primary simulation)
 │   └── TerminalShell → engine (commands, parser, filesystem, streaming)
 ├── WalkthroughStep

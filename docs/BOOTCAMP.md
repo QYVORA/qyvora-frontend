@@ -4,9 +4,16 @@
 
 > **Status:** ✅ FULLY IMPLEMENTED (V2 Architecture Available)  
 > **Last Updated:** 2026-10-07  
-> **Config:** `src/features/student/constants/bootcampConfig.ts` (4028 lines, legacy)  
+> **Config:** `src/features/student/constants/bootcampConfig.ts` (5999 lines, legacy)
 > **V2 Content:** `src/features/student/data/bootcamp-v2/` (semantic blocks)  
 > **Pages:** `HpbPage` (public) · `BootcampCoursePage`, `BootcampRoomPage` (student)
+
+## Content ownership
+
+Canonical structured content is owned by `qyvora-learning-content-api`; the core backend
+will be its sole authorized client. That integration is planned / not yet wired, so the
+local files listed above are the current frontend rendering data, not the canonical
+source. The frontend never calls the content API directly or holds service credentials.
 
 ## Overview
 

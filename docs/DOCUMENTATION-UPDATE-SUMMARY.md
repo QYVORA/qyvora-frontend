@@ -2,7 +2,12 @@
 
 **Date:** 2026-10-07  
 **Session:** Complete documentation refresh for qyvora-frontend  
-**Status:** ✅ COMPLETE
+**Status:** ✅ COMPLETE (as of 2026-10-07; see 2026-11-23 note below)
+
+> **Dated note (2026-11-23):** this summary reflects the October 2026 refresh only.
+> The new service boundary (`qyvora-learning-content-api`; frontend -> core backend
+> -> content API, with backend wiring planned / not yet wired) is documented in
+> `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/API_INTEGRATION.md` and the docs index.
 
 ## Overview
 
@@ -243,7 +248,7 @@ These tasks were deprioritized as the core documentation is now comprehensive:
 - [x] Component references correct
 - [x] API endpoint paths accurate
 - [x] File paths verified
-- [x] No outdated information
+- [~] No outdated information — true for the 2026-10-07 refresh only; see the 2026-11-23 note above for later service-boundary changes
 - [x] Consistent formatting
 
 ## Impact Assessment

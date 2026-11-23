@@ -1,8 +1,12 @@
 # QYVORA OFFSEC — Frontend
 
-**Last Updated:** 2026-10-07
+**Last Updated:** 2026-11-23
 
 React 19 + Vite 6 frontend for the QYVORA offensive security training platform.
+
+## Platform services
+
+This frontend is one of four independent QYVORA services: `qyvora-frontend` (this repo, UI), `qyvora-backend` (auth, enrollment, progress, XP/CP), `qyvora-chain` (blockchain), and `qyvora-learning-content-api` (curriculum definition, validation, version metadata and content delivery; https://github.com/QYVORA/qyvora-learning-content-api.git). The frontend calls the core backend only; canonical structured content ownership is moving to the content API, but backend integration is **planned / not yet wired** — local frontend content files remain the current rendering source.
 
 ## Recent Features (2026)
 
@@ -43,12 +47,14 @@ Runs at `http://localhost:5173`.
 ## Environment Variables
 
 ```env
-# Local dev — points to local backend
-VITE_API_BASE_URL=http://localhost:3000/api
+# Local dev — uses the Vite /api proxy to http://localhost:3000
+VITE_API_BASE_URL=/api
 
 # Production — points to deployed backend
 VITE_API_BASE_URL=<YOUR_API_BASE_URL>
 ```
+
+No frontend content API env vars or service credentials are required; service auth belongs to backend/content API.
 
 ## Scripts
 
@@ -258,7 +264,7 @@ src/
 │   │   │   ├── RecoveryTokenModal.tsx
 │   │   │   └── WelcomeModal.tsx
 │   │   ├── constants/
-│   │   │   └── bootcampConfig.ts # Single source of truth for bootcamp structure
+│   │   │   └── bootcampConfig.ts # Current frontend rendering configuration; canonical structured content is owned by qyvora-learning-content-api (integration pending)
 │   │   ├── data/
 │   │   │   └── quizzes.ts
 │   │   ├── layouts/
@@ -347,7 +353,7 @@ docs/
 | `/dashboard/bootcamps/:bootcampId/phases/:phaseId/rooms/:roomId` | Student | Room walkthrough |
 | `/dashboard/courses` | Student | Enrolled courses |
 | `/dashboard/courses/:courseId` | Student | Course lesson |
-| `/dashboard/labs` | Student | Attack Labs overview (5 labs) |
+| `/dashboard/labs` | Student | Attack Labs overview (13 labs) |
 | `/dashboard/labs/privesc` | Student | Privilege escalation lab |
 | `/dashboard/labs/passwords` | Student | Password cracking lab |
 | `/dashboard/labs/sql-injection` | Student | SQL injection lab |
@@ -357,8 +363,8 @@ docs/
 | `/dashboard/profile` | Student | Operator profile |
 | `/dashboard/settings` | Student | Settings |
 | `/dashboard/networks` | Student | Network lab |
-| `/dashboard/tools/ide` | Student | Full-screen IDE |
 | `/dashboard/tools/terminal` | Student | Full-screen terminal |
+| `/dashboard/tools/network-visualizer` | Student | Full-screen network visualizer |
 | `/mr-robot/dashboard` | Admin | Admin dashboard |
 | `/:handle` | Public | Public profile |
 | `/*` | Public | Catch-all 404 |
