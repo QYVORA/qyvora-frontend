@@ -61,19 +61,19 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
           <section
             key={section.id}
             id={section.id}
-            className="scroll-mt-20 border-b border-border-subtle py-10 last:border-b-0 md:scroll-mt-8"
+            className="scroll-mt-20 py-10 md:scroll-mt-8"
           >
             <header className="mb-6">
               {section.kicker && (
-                <p className="text-kicker font-black uppercase tracking-[0.3em] text-accent">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                   {section.kicker}
                 </p>
               )}
-              <h2 className="mt-2 text-2xl font-black uppercase tracking-tight text-text-primary md:text-3xl">
+              <h2 className="mt-2 text-xl font-semibold tracking-tight text-text-primary md:text-2xl">
                 {section.title}
               </h2>
               {section.description && (
-                <p className="mt-3 text-sm leading-[2] text-text-secondary md:text-base md:leading-[2.2]">
+                <p className="mt-3 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
                   {section.description}
                 </p>
               )}

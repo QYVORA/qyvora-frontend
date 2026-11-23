@@ -46,7 +46,7 @@ const DocPager: React.FC<DocPagerProps> = ({ slug }) => {
   return (
     <nav
       aria-label="Tool navigation"
-      className="grid grid-cols-1 gap-3 border-t border-border-subtle pt-6 sm:grid-cols-2"
+      className="grid grid-cols-1 gap-3 pt-6 sm:grid-cols-2"
     >
       {previous ? (
         <Link
@@ -103,7 +103,7 @@ export default DocPager;
 
 /** Slim docs footer: a way back to the toolkit index and the docs index. */
 export const DocColophon: React.FC = () => (
-  <footer className="mt-10 flex flex-col gap-3 border-t border-border-subtle pt-6 sm:flex-row sm:items-center sm:justify-between">
+  <footer className="mt-10 flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
     <p className="font-mono text-xs text-text-muted">
       Part of the{' '}
       <Link

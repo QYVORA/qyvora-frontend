@@ -25,16 +25,16 @@ const DocFacts: React.FC<DocFactsProps> = ({ items, className }) => {
   return (
     <dl
       className={cn(
-        'grid grid-cols-1 gap-x-8 border-t border-border-subtle sm:grid-cols-2 lg:grid-cols-3',
+        'grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3',
         className,
       )}
     >
       {(items ?? []).map((item) => (
         <div
           key={item.label}
-          className="flex min-w-0 flex-col gap-0.5 border-b border-border-subtle py-3"
+          className="flex min-w-0 flex-col gap-0.5 py-3"
         >
-          <dt className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-text-muted">
+          <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
             {item.label}
           </dt>
           <dd

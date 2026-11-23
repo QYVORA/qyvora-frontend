@@ -34,12 +34,12 @@ const ToolDocSection: React.FC<ToolDocSectionProps> = ({
       {(kicker || title) && (
         <div className="mb-8 md:mb-10">
           {kicker && (
-            <p className="text-kicker mb-3 font-black uppercase tracking-[0.3em] text-accent">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
               {kicker}
             </p>
           )}
           {title && (
-            <h2 className="text-2xl font-black uppercase tracking-tight text-text-primary md:text-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-text-primary md:text-4xl">
               {title}
               {accent && (
                 <>
@@ -50,7 +50,7 @@ const ToolDocSection: React.FC<ToolDocSectionProps> = ({
             </h2>
           )}
           {description && (
-            <p className="mt-4 max-w-2xl text-sm font-mono text-text-secondary leading-[2] md:text-base md:leading-[2.2]">
+            <p className="mt-4 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
               {description}
             </p>
           )}

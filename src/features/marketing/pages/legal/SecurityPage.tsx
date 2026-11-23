@@ -39,7 +39,7 @@ const SecurityPage: React.FC = () => (
         { label: 'Terms of Service', to: '/terms' },
       ]}
     />
-    <div className="border-t border-border-subtle bg-canvas">
+    <div className="bg-canvas">
       <PublicContainer className="py-12 md:py-16 lg:py-20">
         <CompliancePosture />
       </PublicContainer>

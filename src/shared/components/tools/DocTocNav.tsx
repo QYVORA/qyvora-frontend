@@ -49,23 +49,26 @@ const DocTocNav: React.FC<DocTocNavProps> = ({ sections }) => {
   if (!sections.length) return null;
 
   return (
-    <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
-      {sections.map((section) => (
-        <a
-          key={section.id}
-          href={`#${section.id}`}
-          onClick={jumpTo(section.id)}
-          aria-current={activeId === section.id ? 'true' : undefined}
-          className={cn(
-            'inline-flex min-h-[44px] items-center rounded-full border px-4 text-xs font-black uppercase tracking-widest transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-            activeId === section.id
-              ? 'border-accent/40 bg-accent/10 text-accent'
-              : 'border-border-subtle bg-surface-raised text-text-secondary hover:border-accent/40 hover:text-accent',
-          )}
-        >
-          {section.label}
-        </a>
-      ))}
+    <nav aria-label="On this page" className="mt-8">
+      <ul className="flex flex-wrap gap-2">
+        {sections.map((section) => (
+          <li key={section.id} className="flex">
+            <a
+              href={`#${section.id}`}
+              onClick={jumpTo(section.id)}
+              aria-current={activeId === section.id ? 'true' : undefined}
+              className={cn(
+                'inline-flex min-h-[44px] max-w-full items-center rounded-full border px-4 py-2 text-left text-xs font-medium leading-snug transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                activeId === section.id
+                  ? 'border-accent/40 bg-accent/10 text-accent'
+                  : 'border-border-subtle bg-surface-raised text-text-secondary hover:border-accent/40 hover:text-accent',
+              )}
+            >
+              {section.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 };

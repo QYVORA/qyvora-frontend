@@ -21,7 +21,7 @@ const FinalCtaBlock: React.FC = () => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-hero opacity-60" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
             <div className="relative flex min-h-[360px] flex-col items-start justify-center gap-6 px-6 py-14 md:items-center md:px-12 md:py-16 md:text-center">
               <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-accent">
                 {"Start learning"}

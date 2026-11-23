@@ -29,8 +29,8 @@ const DocHeader: React.FC<DocHeaderProps> = ({ tool, summary, facts }) => {
   const canInstall = Boolean(TOOL_INSTALL_CONFIG[tool.slug as ToolInstallKey]);
 
   return (
-    <header className="border-b border-border-subtle pb-8">
-      <p className="text-kicker font-black uppercase tracking-[0.3em] text-accent">
+    <header className="pb-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
         Reference
         <span className="mx-2 text-text-muted" aria-hidden="true">
           /
@@ -55,12 +55,12 @@ const DocHeader: React.FC<DocHeaderProps> = ({ tool, summary, facts }) => {
           </span>
         )}
 
-        <h1 className="min-w-0 text-3xl font-black uppercase tracking-tight text-text-primary md:text-4xl">
+        <h1 className="min-w-0 text-3xl font-semibold tracking-tight text-text-primary md:text-4xl">
           {tool.displayName}
         </h1>
       </div>
 
-      <p className="mt-4 max-w-2xl text-sm leading-[2] text-text-secondary md:text-base md:leading-[2.2]">
+      <p className="mt-4 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
         {summary}
       </p>
 

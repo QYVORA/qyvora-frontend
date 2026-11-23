@@ -43,29 +43,29 @@ const TermsContentSection: React.FC = () => {
       <PublicContainer>
         <div className="mt-12 md:mt-16">
           {termsData.sections.map((section, idx) => (
-            <section key={idx} id={`terms-${idx + 1}`} className="doc-anchor py-10 md:py-14">
-              <h2 className="flex items-baseline gap-4 text-2xl font-black uppercase tracking-tight text-text-primary md:text-4xl">
-                <span className="shrink-0 font-mono text-sm font-black text-accent md:text-xl">
+            <section key={idx} id={`terms-${idx + 1}`} className="doc-anchor py-10 md:py-12">
+              <h2 className="flex items-baseline gap-4 text-xl font-semibold tracking-tight text-text-primary md:text-2xl">
+                <span className="shrink-0 font-mono text-sm font-medium text-accent">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                {section.title}
+                <span>{section.title}</span>
               </h2>
 
               {section.body && (
-                <p className="mt-6 max-w-none text-sm font-mono text-text-secondary leading-[2] md:text-base md:leading-[2.2]">
+                <p className="mt-5 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
                   {section.body}
                 </p>
               )}
 
               {section.bullets.length > 0 && (
-                <ul className="mt-5 flex flex-col gap-3">
+                <ul className="mt-5 flex max-w-[72ch] flex-col gap-3">
                   {section.bullets.map((bullet, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-3 text-sm font-mono text-text-secondary leading-[2] md:text-base md:leading-[2.2]"
+                      className="flex items-start gap-3 text-sm leading-7 text-text-secondary md:text-base md:leading-8"
                     >
-                      <span className="mt-[0.95rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      {bullet}
+                      <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -73,9 +73,9 @@ const TermsContentSection: React.FC = () => {
             </section>
           ))}
 
-          <div className="mt-6 border-t border-border-subtle pt-6">
-            <h2 className="type-label text-accent">Related policies</h2>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <nav aria-label="Related policies" className="mt-8 pt-2">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-text-muted">Related policies</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               {[
                 { label: 'Privacy Policy', to: '/privacy' },
                 { label: 'Cookie Policy', to: '/cookies' },
@@ -84,16 +84,17 @@ const TermsContentSection: React.FC = () => {
                 { label: 'Accessibility', to: '/accessibility' },
                 { label: 'Community Guidelines', to: '/acceptable-use' },
               ].map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="inline-flex min-h-[44px] items-center text-sm font-bold text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  {link.label}
-                </Link>
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="inline-flex min-h-[44px] items-center text-sm font-medium text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
         </div>
       </PublicContainer>
     </div>

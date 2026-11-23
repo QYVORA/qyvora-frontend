@@ -31,7 +31,7 @@ const ToolDocHero: React.FC<ToolDocHeroProps> = ({
               {logo}
             </div>
           )}
-          <h1 className="text-3xl font-black uppercase tracking-tight text-text-primary md:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-text-primary md:text-4xl lg:text-5xl">
             {toolName}
             {accentWord && (
               <>
@@ -40,7 +40,7 @@ const ToolDocHero: React.FC<ToolDocHeroProps> = ({
               </>
             )}
           </h1>
-          <p className="mt-4 max-w-2xl text-sm font-mono text-text-secondary leading-[2] md:text-base md:leading-[2.2]">
+          <p className="mt-4 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
             {description}
           </p>
         </div>
@@ -48,13 +48,13 @@ const ToolDocHero: React.FC<ToolDocHeroProps> = ({
       </div>
 
       {stats && stats.length > 0 && (
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-border-subtle pt-4">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-4">
           {stats.map((stat) => (
             <div key={stat.label} className="flex items-center gap-2">
-              <span className="font-mono text-base font-black text-accent md:text-lg">
+              <span className="font-mono text-base font-semibold text-accent md:text-lg">
                 {stat.value}
               </span>
-              <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+              <span className="text-xs font-medium uppercase tracking-[0.08em] text-text-muted">
                 {stat.label}
               </span>
             </div>
