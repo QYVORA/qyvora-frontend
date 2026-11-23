@@ -55,7 +55,6 @@ export const PUBLIC_FOOTER_COLUMNS: PublicFooterColumn[] = [
       { key: 'about', label: 'About', to: '/about' },
       { key: 'team', label: 'Team', to: '/team' },
       { key: 'leadership', label: 'Leadership', to: '/leadership' },
-      { key: 'quiteroot', label: 'Quiteroot', to: '/quiteroot' },
       { key: 'contact', label: 'Contact', to: '/contact' },
       { key: 'faq', label: 'FAQ', to: '/faq' },
     ],

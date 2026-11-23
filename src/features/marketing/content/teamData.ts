@@ -1,15 +1,9 @@
 import wsuits6Img from '@/assets/team/wsuits6.webp';
 import sopt4Img from '@/assets/team/sopt4.webp';
-import ghostImg from '@/assets/quiteroot/WhatsApp Image 2026-07-16 at 10.45.41 PM.webp';
-import karimHamidImg from '@/assets/team/karim_hamid.webp';
+import ghostImg from '@/assets/team/ghost-venom.webp';
 
 /**
- * QYVORA leadership — the five founding and executive roles: CEO, COO, CMO, HRM, CM.
- *
- * Quiteroot is QYVORA's technical community and is a separate structure, not
- * leadership. Its members are placed by assessed capability rather than by
- * officer appointment, so they are published on /quiteroot with the roles the
- * Quiteroot documentation defines — see `quiterootData.ts`.
+ * QYVORA leadership — CEO, COO, and CMO.
  */
 export interface TeamSocials {
   youtube?: string;
@@ -79,9 +73,9 @@ export const teamData: TeamMember[] = [
     id: 'ghostVenom',
     name: 'Ghost Venom',
     role: 'Chief Marketing Officer',
-    bio: 'Nigerian ethical hacker, penetration tester, content creator, and QYVORA community manager.',
-    profile: 'Ghost Venom is a passionate ethical hacker and penetration tester from Nigeria. Alongside creating cybersecurity content, he manages the QYVORA community, making security knowledge more accessible, encouraging responsible practice, and helping operators learn together in public.',
-    disciplines: ['Penetration testing', 'Security content', 'Community building'],
+    bio: 'Nigerian ethical hacker, penetration tester, and cybersecurity content creator at QYVORA.',
+    profile: 'Ghost Venom is a passionate ethical hacker and penetration tester from Nigeria. Alongside creating cybersecurity content, he helps make security knowledge more accessible and encourages responsible practice across QYVORA.',
+    disciplines: ['Penetration testing', 'Security content', 'Marketing'],
     location: 'Nigeria',
     image: ghostImg,
     width: 1254,
@@ -89,30 +83,5 @@ export const teamData: TeamMember[] = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/ghost-malware-222ab4285/',
     },
-  },
-  {
-    id: 'abdulKarimHamid',
-    name: 'Abdul Karim Hamid',
-    role: 'Human Resources Manager',
-    bio: 'Human resources lead keeping QYVORA\'s operator crew staffed, connected, and growing from Tamale.',
-    profile: 'Abdul Karim Hamid is QYVORA\'s Human Resources Manager. Based in Tamale, he oversees the people side of the operation: hiring, culture, and keeping operators connected across the team as QYVORA expands its workforce across Ghana and Nigeria.',
-    disciplines: ['Human resources', 'People operations', 'Team building'],
-    location: 'Tamale, Ghana',
-    image: karimHamidImg,
-    width: 560,
-    height: 560,
-    socials: {
-      linkedin: 'https://gh.linkedin.com/in/karim-hamid-659345384',
-      instagram: 'https://www.instagram.com/hybrid_hamid',
-    },
-  },
-  {
-    id: 'communityManager',
-    name: 'Community Manager',
-    role: 'CM',
-    bio: 'Community Manager position - building and nurturing QYVORA\'s global cybersecurity community.',
-    profile: 'The Community Manager role at QYVORA focuses on building engagement across the platform\'s user base, managing community forums, organizing events, and fostering a collaborative learning environment for security practitioners. This position is currently being filled.',
-    disciplines: ['Community building', 'Content moderation', 'Event management'],
-    socials: {},
   },
 ];

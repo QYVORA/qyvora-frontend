@@ -82,7 +82,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
     updatePosition();
     const frame = requestAnimationFrame(updatePosition);
     const menu = menuRef.current;
-    const observer = menu ? new ResizeObserver(updatePosition) : null;
+    const observer = menu && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updatePosition) : null;
     if (menu && observer) observer.observe(menu);
     window.addEventListener('resize', updatePosition);
     window.addEventListener('scroll', updatePosition, true);

@@ -77,7 +77,6 @@ const routeContent: Record<string, RouteContent> = {
       { label: 'kush', href: '/kush' },
       { label: 'imhotep', href: '/imhotep' },
       { label: 'Zero Day Market', href: '/zero-day-market' },
-      { label: 'Quiteroot', href: '/quiteroot' },
       { label: 'Blog', href: '/blogs' },
       { label: 'Team', href: '/team' },
       { label: 'Leadership', href: '/leadership' },
@@ -757,9 +756,9 @@ const routeContent: Record<string, RouteContent> = {
   },
   '/blogs/hpb-2026-cohort-case-study': {
     title: 'HPB 2026 Cohort Case Study | QYVORA Blog',
-    description: 'How the HPB 2026 Cohort produced a COO, formed the Quiteroot tech team, and proved Africa\'s talent pipeline works.',
+    description: 'How the HPB 2026 Cohort produced operators proved Africa\'s talent pipeline works.',
     h1: 'HPB 2026 Cohort - Case Study',
-    lead: 'From Training to Team Building: The Hacker Protocol Bootcamp Story. How the cohort produced a COO, formed the Quiteroot tech team, and proved Africa\'s talent pipeline works.',
+    lead: 'From Training to Team Building: The Hacker Protocol Bootcamp Story. How the cohort produced operators proved Africa\'s talent pipeline works.',
     sections: [
       {
         heading: 'Post details',
@@ -780,30 +779,6 @@ const routeContent: Record<string, RouteContent> = {
       },
     ],
     links: [{ label: 'Leaderboard', href: '/leaderboard' }],
-  },
-  '/quiteroot': {
-    title: 'Quiteroot | QYVORA',
-    description: "Quiteroot is QYVORA's technical team: a Tech Team and a Security Team. Every role is published, filled or open, and open roles are advertised on the Contact page.",
-    h1: 'Quiteroot',
-    lead: "QYVORA's technical team, split into two branches: the Tech Team that builds QYVORA's products and interfaces, and the Security Team that runs its offensive-security tooling, research and authorized security work.",
-    sections: [
-      {
-        heading: 'Quiteroot Tech Team',
-        body: 'Junior and Senior Frontend Developers, Junior and Senior Backend Developers, a Full-Stack Developer, a UI/UX Designer and a Graphic & Brand Designer. Every documented role is published, whether it is filled or open.',
-      },
-      {
-        heading: 'Quiteroot Security Team',
-        body: 'A Senior Penetration Tester, a Junior Penetration Tester, a Security Researcher, an Offensive Security Engineer and a Security Tool Developer. No testing without written authorization.',
-      },
-      {
-        heading: 'Every role is published',
-        body: 'A person is placed in a Quiteroot role because QYVORA has demonstrated what they can do, never because the seat needs filling. Open roles show the evidence that qualifies, so you can see exactly what is being looked for before you apply.',
-      },
-    ],
-    links: [
-      { label: 'Apply on the Contact page', href: '/contact' },
-      { label: 'Team', href: '/team' },
-    ],
   },
   '/qose': {
     title: 'Offensive Security Engineer Bootcamp (QOSE) | QYVORA',
@@ -829,7 +804,6 @@ const routeContent: Record<string, RouteContent> = {
     links: [
       { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
       { label: 'Learn', href: '/learn' },
-      { label: 'Quiteroot', href: '/quiteroot' },
     ],
   },
   '/anansi': {
@@ -1331,29 +1305,29 @@ const routeContent: Record<string, RouteContent> = {
   },
   '/team': {
     title: 'Team | QYVORA',
-    description: 'Meet the complete QYVORA team - leadership, security operators, and engineers building Africa\'s offensive security platform.',
+    description: 'Meet the QYVORA leadership team building Africa\'s offensive security platform.',
     h1: 'Our Team',
-    lead: 'The complete QYVORA team directory — leadership, security operators, and engineers.',
+    lead: 'The QYVORA leadership team building Africa\'s offensive security platform.',
     sections: [
       {
-        heading: 'Three organizational sections',
+        heading: 'Leadership',
         bullets: [
-          'Founding & Leadership — Five executive positions steering the company',
-          'QYVORA Security Team — Offensive security operators and researchers',
-          'QYVORA Tech Team — Engineers and designers building the platform',
+          'CEO - Chief Executive Officer',
+          'COO - Chief Operating Officer',
+          'CMO - Chief Marketing Officer',
         ],
       },
     ],
     links: [
       { label: 'Leadership', href: '/leadership' },
-      { label: 'Quiteroot', href: '/quiteroot' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   '/leadership': {
     title: 'Leadership | QYVORA',
-    description: 'QYVORA\'s founding and executive leadership team - the five core positions driving the company\'s vision and operations.',
+    description: 'QYVORA\'s founding and executive leadership team driving the company\'s vision and operations.',
     h1: 'Founding & Executive Team',
-    lead: 'The five founding and executive leaders steering QYVORA across Africa\'s cybersecurity landscape.',
+    lead: 'The founding and executive leaders steering QYVORA across Africa\'s cybersecurity landscape.',
     sections: [
       {
         heading: 'Leadership positions',
@@ -1361,8 +1335,6 @@ const routeContent: Record<string, RouteContent> = {
           'CEO - Chief Executive Officer',
           'COO - Chief Operating Officer',
           'CMO - Chief Marketing Officer',
-          'HRM - Human Resources Manager',
-          'CM - Community Manager',
         ],
       },
     ],

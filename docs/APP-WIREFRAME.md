@@ -765,7 +765,7 @@ Not found: “Blog Not Found” + [Back to Blogs].
 │ Built in Africa, for African defenders.                                      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ FIVE TILES                                                                   │
-│ [The team] [Leadership] [Quiteroot] [Contact] [Legal]                        │
+│ [The team] [Leadership] [Contact] [Legal]                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -783,11 +783,11 @@ Not found: “Blog Not Found” + [Back to Blogs].
 │                                                                              │
 │ 02. QYVORA SECURITY TEAM                                                     │
 │ Security Operations & Research                                               │
-│ [member card] ... or empty-state link to /quiteroot?team=security            │
+│ [member card]                                                                 │
 │                                                                              │
 │ 03. QYVORA TECH TEAM                                                         │
 │ Engineering & Development                                                    │
-│ [member card] ... or empty-state link to /quiteroot?team=tech                │
+│ [member card]                                                                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ Join QYVORA CTA · [View open roles] [Get in touch]                           │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -824,31 +824,6 @@ Member card:
 │ └────────────────────┘ └────────────────────┘ └────────────────────┘        │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ [Meet the complete team → /team]                                             │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-### 3.18 Quiteroot — `/quiteroot`
-
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ PageHeader                                                                   │
-│ QYVORA · Technical Team                                                      │
-│ Quiteroot                                                                    │
-│ metadata: Teams / Roles / In place · Open                                    │
-│ [Apply to Quiteroot]                                                         │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ Branch tabs: [Tech] [Security]     (?team=tech | ?team=security)             │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ QUITEROOT TEAM SECTION                                                       │
-│ branch header + description                                                  │
-│                                                                              │
-│ per role:                                                                    │
-│ ┌ filled role ─────────────────────────────────────────────────────────────┐ │
-│ │ holder identity · role · profile link                                     │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
-│ ┌ open role ───────────────────────────────────────────────────────────────┐ │
-│ │ capability evidence · responsibilities · [Apply]                          │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -2253,7 +2228,6 @@ MOBILE — bottom sheet
 | `/blogs/:slug` | Blog detail |
 | `/team` | Team |
 | `/leadership` | Leadership |
-| `/quiteroot` | Quiteroot |
 | `/simulations` | Simulations index |
 | `/simulations/:slug` | Simulation detail |
 | `/cp` | CyberPoints |

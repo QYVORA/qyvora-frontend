@@ -45,7 +45,6 @@ export default defineConfig(() => ({
         '/services/employee-cybersecurity-bootcamp',
         '/blogs',
         '/zero-day-market',
-        '/quiteroot',
         '/anansi',
         '/toha3ee',
         '/jabari',

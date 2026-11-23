@@ -27,21 +27,17 @@ const renderTopbar = () =>
   );
 
 describe('SiteTopbar', () => {
-  it('renders the brand as a transparent mark without a decorative tile', () => {
+  it('renders the brand as an accent home tile', () => {
     renderTopbar();
 
     const brand = screen.getByRole('link', { name: 'QYVORA home' });
-    expect(brand.firstElementChild).toHaveClass('h-14', 'w-14');
-    expect(brand.firstElementChild?.className).not.toMatch(/(^|\s)(bg-\S+|border|border-\S+|rounded-\S+|p[xytbr]?-\S+)/);
+    expect(brand.firstElementChild).toHaveClass('h-14', 'w-14', 'bg-accent');
     const mark = within(brand).getByRole('img', { name: 'QYVORA' });
-    expect(mark.querySelector('g')).toHaveAttribute('fill', 'var(--color-accent)');
+    expect(mark.querySelector('g')).toHaveAttribute('fill', 'var(--color-on-accent)');
   });
 
-  it('keeps nav links and the brand fill-free', () => {
+  it('keeps nav links fill-free', () => {
     renderTopbar();
-
-    const brand = screen.getByRole('link', { name: 'QYVORA home' });
-    expect(brand.firstElementChild?.className).not.toMatch(/(^|\s)bg-\S+/);
 
     const active = screen.getByRole('link', { name: 'Home' });
     expect(active).toHaveClass('text-text-primary');
