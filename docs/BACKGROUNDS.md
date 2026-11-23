@@ -68,7 +68,7 @@ remain.
 - `.grid-fade` — faint column grid with a fade-to-transparent backdrop.
 - `.border-beam` / `.nav-border-beam` — animated 1px conic/linear accent
   borders (`@property --beam-angle` or the nav sweep). Inner content needs
-  `relative z-[2]`.
+  `relative z-content-raised`.
 - Dark-persistence: `data-theme-persist="dark"` forces dark tokens on a subtree
   even in light mode. Used by `PublicFooter`, `AdminLayout`, `AuthFormLayout`,
   `CodeBlock`, `NotFoundPage`, and every generated-art region listed above.

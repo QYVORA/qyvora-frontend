@@ -107,11 +107,11 @@ h2 compact bento sections: **title only, no description**.
 - **Import alias**: `@/` everywhere. Avoid relative imports beyond one level
 - **Dependency direction**: `core` -> `shared` -> `features` (never reverse)
 - **React.memo**: use on heavy/presentational components. Lazy-load below-the-fold canvas
-- **Z-index scale**: navbar `z-[100]`, dialog overlay `z-[200]`, dialog content `z-[201]`, toast `z-[500]`, page loader `z-[9999]`
+- **Z-index scale**: navbar `z-nav`, dialog overlay `z-dialog`, dialog content `z-dialog-content`, toast `z-toast`, page loader `z-loader`
 
 ## Z-Index Quick Reference
 
-`z-[90]` mobile nav overlay / `z-[100]` navbar / `z-[110]` navbar logo / `z-[120]` BottomSheet overlay / `z-[130]` BottomSheet content / `z-[140]` PwaStatus host / `z-[150]` ConsentBanner / `z-[200]` Dialog overlay / `z-[201]` dialog content / `z-[300]` tooltip / `z-[500]` toast / `z-[9999]` page loader
+`z-sheet-overlay` mobile nav overlay / `z-nav` navbar / `z-nav-overlay` navbar logo / `z-sheet-overlay` BottomSheet overlay / `z-sheet` BottomSheet content / `z-pwa` PwaStatus host / `z-consent` ConsentBanner / `z-dialog` Dialog overlay / `z-dialog-content` dialog content / `z-tooltip` tooltip / `z-toast` toast / `z-loader` page loader
 
 ## PWA
 
@@ -185,7 +185,7 @@ h2 compact bento sections: **title only, no description**.
 - **Color tokens only**: Use `text-accent`, `text-red-400` (destructive), `text-text-muted` — never `emerald-500`, `blue-400`, `zinc-400`, `amber-400`
 - **Touch targets**: All interactive elements `min-h-[44px]` — pagination buttons, icon buttons, table action buttons
 - **i18n**: All user-facing strings through `useTranslation()` — no hardcoded English
-- **Z-index**: `z-[100]` topbar, `z-[90]` secondary navigation, `z-[200]` dialog overlays
+- **Z-index**: `z-nav` topbar, `z-rail` secondary navigation, `z-dialog` dialog overlays
 
 ## API Data Safety
 

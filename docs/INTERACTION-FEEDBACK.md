@@ -188,7 +188,7 @@ Uses Framer Motion for smooth slide-in:
   animate={{ x: 0 }}
   exit={{ x: '-100%' }}
   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-  className="fixed inset-y-0 left-0 z-[130]"
+  className="fixed inset-y-0 left-0 z-sheet"
 >
   {/* Sidebar content */}
 </motion.aside>

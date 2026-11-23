@@ -314,14 +314,14 @@ Copy button: rounded-lg border bg-bg px-2 py-1
 ### 12. Navigation System ✅
 
 **PublicNavigation:**
-- Fixed `z-[100]`, height 80px
+- Fixed `z-nav`, height 80px
 - 5 flat links (Learn, Tools, Research, Services, About)
 - NO borders on links (borders only on badges/status)
-- Logo at `z-[110]`
-- Mobile drawer at `z-[90]` overlay / `z-[95]` content
+- Logo at `z-nav-overlay`
+- Mobile drawer at `z-sheet-overlay` overlay / `z-sheet` content
 
 **StudentTopbar:**
-- Fixed `z-[110]`, height 64px
+- Fixed `z-nav`, height 64px
 - Clearance: `pt-20 md:pt-24`
 - Desktop rail: `lg:pl-[76px]` / `lg:pl-[264px]`
 

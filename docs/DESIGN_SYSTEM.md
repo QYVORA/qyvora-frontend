@@ -83,11 +83,7 @@ Do not create skeleton layouts or placeholder cards that mimic avatars, metrics,
 
 ## Scroll to Top
 
-`ScrollToTop` (`src/shared/components/ScrollToTop.tsx`) is a fixed button:
-
-- **Mobile:** `bottom-[calc(3.75rem+env(safe-area-inset-bottom))] left-4` — sits just above the fixed bottom nav, aligned with it, and clears the safe-area inset.
-- **Desktop (sm+):** `bottom-6 left-8`.
-- Z-index: `z-[9999]`.
+The fixed `ScrollToTop` button chrome is removed; do not reintroduce floating scroll-to-top controls.
 
 ## Input Fields
 
@@ -144,16 +140,16 @@ p-3 md:p-5 transition-all duration-300 hover:border-accent/30 flex flex-col text
 
 | Layer | Z-Index |
 |-------|---------|
-| Dropdowns | `z-[80]` |
-| Mobile nav | `z-[90]` |
-| Navbar | `z-[100]` |
-| BottomSheet | `z-[120]` |
-| Install banner | `z-[140]` |
-| Consent | `z-[150]` |
-| Dialog | `z-[200]` |
-| Tooltip | `z-[300]` |
-| Toast | `z-[500]` |
-| Page loader | `z-[9999]` |
+| Dropdowns | `z-menu` |
+| Mobile nav | `z-sheet-overlay` |
+| Navbar | `z-nav` |
+| BottomSheet | `z-sheet-overlay` |
+| Install banner | `z-pwa` |
+| Consent | `z-consent` |
+| Dialog | `z-dialog` |
+| Tooltip | `z-tooltip` |
+| Toast | `z-toast` |
+| Page loader | `z-loader` |
 
 ## H1 Page Titles
 

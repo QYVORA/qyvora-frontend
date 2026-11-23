@@ -102,7 +102,7 @@ Fonts: `--font-mono` JetBrains Mono (`font-mono`), `--font-display` Space Grotes
 
 **Micro-typography convention:** kickers/labels = `text-kicker font-black uppercase tracking-[0.3em] text-accent` (or `text-tiny`). Body reading text = `text-sm md:text-base text-text-secondary font-mono leading-[2] md:leading-[2.2]` — **never `leading-relaxed`**. Micro labels frequently use `text-[9px]`/`text-[10px]` during migration.
 
-**Z-index scale (authoritative):** dropdowns `z-[80]` · mobile nav `z-[90]` · navbar `z-[100]` · navbar logo `z-[110]` · BottomSheet overlay/content `z-[120]/[130]` · scroll-to-top `z-[9997]` · install banner `z-[140]` · consent `z-[150]` · tooltip `z-[300]` · dialog overlay/content `z-[200]/[201]` · stacked dialogs `z-[210]/[211]` · context menu `z-[220]` · toast `z-[500]` · page loader `z-[9999]` · spotlight tour `z-[600]`.
+**Z-index scale (authoritative):** dropdowns `z-menu` · mobile nav `z-sheet-overlay` · navbar `z-nav` · navbar logo `z-nav-overlay` · BottomSheet overlay/content `z-sheet-overlay/z-sheet` · install banner `z-pwa` · consent `z-consent` · tooltip `z-tooltip` · dialog overlay/content `z-dialog/z-dialog-content` · stacked dialogs `z-nested-dialog/z-nested-dialog-content` · context menu `z-context` · toast `z-toast` · page loader `z-loader` · spotlight tour `z-tour`.
 
 **Touch targets:** interactive elements `min-h-[48px]` (44px acceptable on mobile), enforced globally by CSS for buttons/inputs/selects/textarea/`role=button`.
 
@@ -161,7 +161,7 @@ DialogContent: extends Radix.DialogContent { title: string; description?: string
 ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLabel?; destructive?: boolean; onConfirm }
 ```
 
-**Shape:** Portal → overlay `fixed inset-0 z-[200] bg-black/70` → content `z-[201] centered terminal-card bg-bg-card border border-border rounded-2xl`, max-width dynamic (`max-w-sm`…`max-w-7xl`), sticky header `px-5 py-4 border-b backdrop-blur-md` (only navbar/menu, so use carefully) with `RadixDialog.Title` + `IconX` close (`min-h-[44px] min-w-[44px]`), scrollable body, `aria-describedby="dialog-description"`, Radix slide/zoom animations.
+**Shape:** Portal → overlay `fixed inset-0 z-dialog bg-black/70` → content `z-dialog-content centered terminal-card bg-bg-card border border-border rounded-2xl`, max-width dynamic (`max-w-sm`…`max-w-7xl`), sticky header `px-5 py-4 border-b backdrop-blur-md` (only navbar/menu, so use carefully) with `RadixDialog.Title` + `IconX` close (`min-h-[44px] min-w-[44px]`), scrollable body, `aria-describedby="dialog-description"`, Radix slide/zoom animations.
 
 **Used in:** ContactModal, ServiceRequestModal, ToolInstallModal, QuizModal, QuizGateModal, ReportIssueModal, StepJumpMenu, EditModal, UsernameChangeModal, StudentOnboardingModal, ShareProfile, admin tabs (Broadcast, Inbox).
 
@@ -170,7 +170,7 @@ ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLa
 
 **Purpose:** Mobile-only dialog. **Props:** `BottomSheetContent = { ariaLabel: string }`.
 
-**Shape:** overlay `fixed inset-0 z-[120] md:hidden bg-black/70`; content `fixed bottom-0 z-[130] md:hidden terminal-card bg-bg-card border-t rounded-t-2xl max-h-[82svh]`, slide-from-bottom, `sr-only` title = ariaLabel.
+**Shape:** overlay `fixed inset-0 z-sheet-overlay md:hidden bg-black/70`; content `fixed bottom-0 z-sheet md:hidden terminal-card bg-bg-card border-t rounded-t-2xl max-h-[82svh]`, slide-from-bottom, `sr-only` title = ariaLabel.
 
 **Used in:** `MobileNotificationsSheet` (admin + student) only.
 
@@ -195,7 +195,7 @@ ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLa
 
 **Props:** `{ content; children; side?; sideOffset?=6; delayDuration?=400; disabled?; className? }`
 
-**Shape:** Provider at app root. Content `terminal-card z-[300] px-2.5 py-1.5 rounded-lg bg-bg-card border-border/50 shadow-lg text-[11px] font-bold uppercase tracking-widest font-mono` + `Arrow fill-border`. Trigger wrapped in `<span class="inline-flex">` so disabled buttons work. `disabled` renders children bare.
+**Shape:** Provider at app root. Content `terminal-card z-tooltip px-2.5 py-1.5 rounded-lg bg-bg-card border-border/50 shadow-lg text-[11px] font-bold uppercase tracking-widest font-mono` + `Arrow fill-border`. Trigger wrapped in `<span class="inline-flex">` so disabled buttons work. `disabled` renders children bare.
 
 **Used in:** admin UsersTab; Provider mounted in `src/app/main.tsx`.
 
@@ -288,7 +288,7 @@ Location: `src/shared/components/learning/` (barrel `index.ts`).
 
 **Props:** `{ actions: {id; icon; label; onClick; active?; variant?}[]; className? }`
 
-**Shape:** Desktop → fixed right sidebar `hidden lg:flex fixed right-6 z-[90]` with `h-11 w-11` icon buttons (accent-active). Mobile → floating FAB `fixed right-4 bottom-20 z-[100]` + expandable panel (AnimatePresence). Zero actions → null. **The fullscreen toggle lives here** (via `useRoomSession`), never inline. **Used in:** BootcampRoomPage, CourseLessonPage, LabPage.
+**Shape:** Desktop → fixed right sidebar `hidden lg:flex fixed right-6 z-rail` with `h-11 w-11` icon buttons (accent-active). Mobile → floating FAB `fixed right-4 bottom-20 z-nav` + expandable panel (AnimatePresence). Zero actions → null. **The fullscreen toggle lives here** (via `useRoomSession`), never inline. **Used in:** BootcampRoomPage, CourseLessonPage, LabPage.
 
 ### 4.4 `StepRenderer` / `StepNumberHeader`
 - `StepRenderer` (default): wraps one step as `<section class="relative w-full border-t border-border/10 py-12 md:py-16">` composing `StepNumberHeader` + children + `afterContent` + optional `StepNotes` + footer. Props `{stepNumber, title, isActive?, isCompleted?, statusLabel?, badges?, backUrl?, backLabel?, onBack?, children, headerAction?, afterContent?, footer?, notesStorageKey?, className?}`. Used in StepCard, CourseLessonPage.
@@ -309,7 +309,7 @@ Generic lab page shell. **Props:** `{ title; accentWord; description?; villain?;
 ### 4.7 `TerminalWrapper`
 `.../learning/TerminalWrapper.tsx`
 
-**Props:** `{ open; onOpenChange; context?; initialCommands?; mode?: 'modal'|'inline'|'raw'; title? }`. Wraps `TerminalShell`. `modal` → Radix dialog (`z-[200]/[201]`, fullscreen `inset-2`); `inline` → `<div class="wc-terminal">`; `raw` → bare shell. **Used in:** SimulationPage, Ide, AppShell, NetworksPage, TerminalToolPage.
+**Props:** `{ open; onOpenChange; context?; initialCommands?; mode?: 'modal'|'inline'|'raw'; title? }`. Wraps `TerminalShell`. `modal` → Radix dialog (`z-dialog/z-dialog-content`, fullscreen `inset-2`); `inline` → `<div class="wc-terminal">`; `raw` → bare shell. **Used in:** SimulationPage, Ide, AppShell, NetworksPage, TerminalToolPage.
 
 ### 4.8 `LearningFilterStrip`
 `.../learning/LearningFilterStrip.tsx`
@@ -359,12 +359,12 @@ All popups coordinate through `usePopupManager` (priority queue; lower number = 
 | `ConsentBanner` | `shared/components/ConsentBanner.tsx` | `1` | cookie consent popup. |
 | `CommunityPopup` | `shared/components/CommunityPopup.tsx` | `3` | Compact WhatsApp CTA (`sm:w-[360px]`, no image panel); appears once the visitor scrolls 60% of the page or dwells 45s; public only; dismissed permanently via `qyvora_community_dismissed`/`qyvora_community_joined`. |
 | `InstallBanner` | `shared/components/layout/InstallBanner.tsx` | `5` | PWA install prompt (iOS shows share-sheet instructions); hosted by `PwaStatus`. |
-| `PwaStatus` | `shared/components/layout/PwaStatus.tsx` | — | Single fixed column (`z-[140]`) hosting the PWA notices: update-ready card, `// OFFLINE` strip and `InstallBanner`. Mounted in `PublicShell` + `AppShell`. |
+| `PwaStatus` | `shared/components/layout/PwaStatus.tsx` | — | Single fixed column (`z-pwa`) hosting the PWA notices: update-ready card, `// OFFLINE` strip and `InstallBanner`. Mounted in `PublicShell` + `AppShell`. |
 | `CelebrationModal` | `shared/components/CelebrationModal.tsx` | — | reward celebration dialog (CP/badge/CTA). Wrapped by `LabCelebration`. |
 | `ErrorBoundary` | `shared/components/ErrorBoundary.tsx` | — | Dobia mascot + Try Again / Refresh / Dashboard. |
-| `ScrollToTop` | `shared/components/ScrollToTop.tsx` | — | route-change scroll; `ArrowUp` button `bottom-4 left-4 z-[9997]` after 150px. |
-| `PageLoader` | `shared/components/PageLoader.tsx` | — | full-screen `z-[9999]`, 180ms delay via `DelayedPageLoader`. |
-| `Toast` | `core/contexts/ToastContext` | `z-[500]` | global toasts. |
+| `ScrollToTop` | `shared/components/ScrollToTop.tsx` | — | route-change scroll; floating `ArrowUp` button removed. |
+| `PageLoader` | `shared/components/PageLoader.tsx` | — | full-screen `z-loader`, 180ms delay via `DelayedPageLoader`. |
+| `Toast` | `core/contexts/ToastContext` | `z-toast` | global toasts. |
 
 ---
 
@@ -375,7 +375,7 @@ Location: `src/shared/components/layout/`.
 ### 7.1 `PublicNavigation` — default (`React.memo`)
 `src/shared/components/layout/PublicNavigation.tsx`
 
-Public navigation. `fixed inset-x-0 top-0 z-[100] h-[80px]`; inner `w-full px-3 md:px-4 lg:px-6 flex justify-between`; logo/actions `z-[110]`; mobile drawer `z-[90]` (scroll-locked, Escape closes, focus moves into panel); five flat links (Learn, Tools, Research, Services, About) — no borders on links; one contextual CTA + `LanguageSwitcher`. Skip link `#main-content`.
+Public navigation. `fixed inset-x-0 top-0 z-nav h-[80px]`; inner `w-full px-3 md:px-4 lg:px-6 flex justify-between`; logo/actions `z-nav-overlay`; mobile drawer `z-sheet-overlay` (scroll-locked, Escape closes, focus moves into panel); five flat links (Learn, Tools, Research, Services, About) — no borders on links; one contextual CTA + `LanguageSwitcher`. Skip link `#main-content`.
 
 ### 7.2 `PublicFooter` — default
 `src/shared/components/layout/PublicFooter.tsx`
@@ -490,7 +490,7 @@ Location: `src/features/student/`. Shell = `AppShell` (clearance `pt-20 md:pt-24
 
 ### 13.1 `StudentTour` + `SpotlightTour` (the onboarding/tour pair)
 - **`StudentTour`** (`features/student/components/StudentTour.tsx`): post-onboarding guided tour. Steps: welcome → nav → learning → cp → profile → done, each resolved via `[data-tour-id]` selectors on the live DOM. Auto-triggers via `usePopupManager('onboarding-tour', 2)` or the "Take a Tour" replay button (`qyvora:start-tutorial`). Completing calls `POST /profile/onboarding/complete` only for fresh users. `getTarget` maps responsive selectors (prefers on-screen elements among `tour-cp-desktop|tour-cp-dashboard|tour-cp-mobile`, etc.).
-- **`SpotlightTour`** (`shared/components/tour/SpotlightTour.tsx`): the engine. Renders via portal to body at `z-[600]`. Highlights target with `border-2 border-accent rounded-2xl` + mask `boxShadow 0 0 0 9999px rgba(0,0,0,.72)` + accent glow; tour card `bg-bg-card border border-border/50 rounded-2xl p-5 shadow-2xl`, desktop auto-placed around target (with arrow), mobile bottom sheet with grab handle; Skip/Back/Next/Finish; Escape closes; fixed-element targets scroll to top; re-measures on scroll/resize; reduced-motion respected. No target → full `bg-black/70` dim overlay. Props `{open, steps, onClose, getTarget?, labels?, zIndex?=600}`.
+- **`SpotlightTour`** (`shared/components/tour/SpotlightTour.tsx`): the engine. Renders via portal to body at `z-tour`. Highlights target with `border-2 border-accent rounded-2xl` + mask `boxShadow 0 0 0 9999px rgba(0,0,0,.72)` + accent glow; tour card `bg-bg-card border border-border/50 rounded-2xl p-5 shadow-2xl`, desktop auto-placed around target (with arrow), mobile bottom sheet with grab handle; Skip/Back/Next/Finish; Escape closes; fixed-element targets scroll to top; re-measures on scroll/resize; reduced-motion respected. No target → full `bg-black/70` dim overlay. Props `{open, steps, onClose, getTarget?, labels?, zIndex?=600}`.
 
 ### 13.2 Onboarding modal
 `StudentOnboardingModal` — 4-step Radix Dialog (Welcome → First Mission → Why Start Here → Register for Bootcamp); `usePopupManager('onboarding', 0)`; server-state authoritative (`onboardingCompletedAt`/`onboardingSkippedAt`); completion navigates to bootcamp.
@@ -505,7 +505,7 @@ Location: `src/features/student/`. Shell = `AppShell` (clearance `pt-20 md:pt-24
 
 ### 13.5 Simulations (`features/student/components/simulations/`)
 - **`SimulationContext`** exports 4 nested contexts: `SimulationProvider`, `useSimulation`, `useDiscovery` (persists `qyvora_discovered_ips`, listens `qyvora:ip-discovered`), `useNetworkProfile`, `useBrowserSim`.
-- **`SimulationPanel`** `{simulations:[{type,content,breakout?}], defaultHeight?}`: tabbed panel, expandable `fixed inset-4 z-[200]`.
+- **`SimulationPanel`** `{simulations:[{type,content,breakout?}], defaultHeight?}`: tabbed panel, expandable `fixed inset-4 z-dialog`.
 - Individual simulators (named): `BrowserSimulation`, `HttpInspector`, `EmailClient`, `PacketViewer`, `FileExplorer`, `LogViewer`, `SqlConsole`, `ApiExplorer`, `PasswordCracker`, `NetworkTopology`, `OsintDashboard`, `TimelineInvestigation`, `ProgressiveHints`. Data: `networkProfiles.ts`, `labSimulationContent.tsx`.
 
 ### 13.6 Tools (`features/student/components/tools/`)

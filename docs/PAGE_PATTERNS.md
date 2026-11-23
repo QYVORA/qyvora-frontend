@@ -10,7 +10,7 @@ new shell, header, or grid.
 |---|---|---|---|
 | `PublicShell` | marketing, tool docs, public profile | none (hero clears own space) | Owns `PublicNavigation` + `PublicFooter` + `PublicBottomNav`. Tool docs clear the navbar themselves (`pt-24 md:pt-28 lg:pt-32`). |
 | `AppShell` (`StudentTopbar` + rail) | `/dashboard/*` non-walkthrough | `pt-20 md:pt-24` on `#main-content` | Rail: `lg:pl-[76px]` collapsed / `lg:pl-[264px]` expanded. Root `bg-canvas min-h-dvh`. |
-| `AdminLayout` | `/admin/*` | `pt-20 md:pt-24` | Root `bg-bg`, forced dark `data-theme-persist="dark"`. Secondary nav `z-[90]`. |
+| `AdminLayout` | `/admin/*` | `pt-20 md:pt-24` | Root `bg-bg`, forced dark `data-theme-persist="dark"`. Secondary nav `z-rail`. |
 | `AuthFormLayout` | auth | n/a (2-col grid) | Form column `max-w-lg`. Never opaque over the globe backdrop. |
 
 Since `AppShell`/`AdminLayout` already add top clearance, **student/admin pages must

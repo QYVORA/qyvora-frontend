@@ -134,7 +134,7 @@ Routes: all public marketing, legal, services, tools index, public profiles, ver
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ PUBLIC NAVIGATION — fixed, z-[100], h-16 lg:h-20                            │
+│ PUBLIC NAVIGATION — fixed, z-nav,   h-16 lg:h-20                            │
 │                                                                              │
 │ [Logo]      Learn  Bootcamp  Tools  Research  Services  About   [FS] [Auth]  │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -228,7 +228,7 @@ MOBILE: hero stacks above / collapses; form fills width below.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ STUDENT TOPBAR — fixed, z-[100], h-24 md:h-28 + safe-area                   │
+│ STUDENT TOPBAR — fixed, z-nav,   h-24 md:h-28 + safe-area                   │
 │                                                                              │
 │ [Dashboard] [Learn] [Practice v] [Complete] [Develop v]  [FS] [Bell] [x] [●] │
 │                         ├ Bootcamps      ├ Network                           │
@@ -277,7 +277,7 @@ MOBILE: hero stacks above / collapses; form fills width below.
 ```text
 ┌──────────────────────────────────────────────┐
 │ FULL-SCREEN NAVIGATION                       │
-│ fixed inset-0, z-[111], h-dvh                │
+│ fixed inset-0, z-sheet, h-dvh                │
 │                                              │
 │ MENU                              [FS] [X]   │
 │                                              │
@@ -305,7 +305,7 @@ MOBILE: hero stacks above / collapses; form fills width below.
 │                                              │
 │ [Log Out]                                    │
 └──────────────────────────────────────────────┘
-Backdrop: fixed inset-0, z-[110]
+Backdrop: fixed inset-0, z-sheet-overlay
 ```
 
 ### 2.7 Admin shell
@@ -313,11 +313,11 @@ Backdrop: fixed inset-0, z-[110]
 ```text
 DESKTOP
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ ADMIN TOPBAR — fixed, z-[100], h-20 md:h-24                                  │
+│ ADMIN TOPBAR — fixed, z-nav,   h-20 md:h-24                                  │
 │ [mark + ADMIN]                                [Bell] [Avatar] [Logout]       │
 ├──────────────────────┬───────────────────────────────────────────────────────┤
 │ ADMIN SIDEBAR        │ ADMIN CONTENT                                         │
-│ fixed, z-[90]        │ pt-20 md:pt-24                                        │
+│ fixed, z-rail        │ pt-20 md:pt-24                                        │
 │ 264px / 76px         │                                                       │
 │                      │ KICKER: ADMIN · Admin Console                         │
 │ MANAGE               │ H1: active tab                                         │
@@ -2161,16 +2161,16 @@ MOBILE — bottom sheet
 
 | Layer | Z-index | Owner |
 |---|---|---|
-| Admin sidebar / bottom nav | `z-[90]` | Admin shell |
-| Public navbar / student topbar / admin topbar | `z-[100]` | Shell chrome |
-| Student full-screen sidebar backdrop | `z-[110]` | Student sidebar |
-| Student full-screen sidebar panel | `z-[111]` | Student sidebar |
-| Bottom sheet overlay / content | `z-[120]` / `z-[130]` | Shared bottom sheet |
-| Consent banner | `z-[150]` | Public / student |
-| Dialog overlay / content | `z-[200]` / `z-[201]` | Shared dialog |
-| Tooltip | `z-[300]` | Shared tooltip |
-| Toast | `z-[500]` | Shared toast |
-| Page loader | `z-[9999]` | `PageLoader` |
+| Admin sidebar / bottom nav | `z-rail` | Admin shell |
+| Public navbar / student topbar / admin topbar | `z-nav` | Shell chrome |
+| Student full-screen sidebar backdrop | `z-sheet-overlay` | Student sidebar |
+| Student full-screen sidebar panel | `z-sheet` | Student sidebar |
+| Bottom sheet overlay / content | `z-sheet-overlay` / `z-sheet` | Shared bottom sheet |
+| Consent banner | `z-consent` | Public / student |
+| Dialog overlay / content | `z-dialog` / `z-dialog-content` | Shared dialog |
+| Tooltip | `z-tooltip` | Shared tooltip |
+| Toast | `z-toast` | Shared toast |
+| Page loader | `z-loader` | `PageLoader` |
 
 ### 8.2 Responsive rules
 

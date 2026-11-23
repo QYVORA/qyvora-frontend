@@ -39,9 +39,9 @@ centralized page loader.
 
 ## Dialogs & sheets
 
-- `DialogContent` (desktop) handles overlay `z-[200]`, content `z-[201]`,
+- `DialogContent` (desktop) handles overlay `z-dialog`, content `z-dialog-content`,
   `aria-labelledby`, focus trap, Escape. `BottomSheet` handles mobile
-  `z-[120]` / `z-[130]`.
+  `z-sheet-overlay` / `z-sheet`.
 - Always pass `title` and `aria-describedby`. Loading inside a dialog uses
   `role="status"` / `aria-live="polite"`.
 

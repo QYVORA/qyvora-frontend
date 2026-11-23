@@ -383,7 +383,7 @@ Where content varies between slides/views, use stable internal regions:
 | Difference | Reason |
 |------------|--------|
 | `data-theme-persist="dark"` | Admin always uses dark theme regardless of user preference |
-| `z-[100]` on AdminTopbar | Matches public navbar z-index spec |
+| `z-nav` on AdminTopbar | Matches public navbar z-index spec |
 | Tab-based navigation (no sidebar) | Admin uses `?tab=` URL parameter for single-page navigation |
 | Form-heavy workflows | Admin manages users, products, bootcamp — forms are primary interaction |
 | DataTable for data management | Admin tables use shared `DataTable` component for consistency |
@@ -396,13 +396,13 @@ Where content varies between slides/views, use stable internal regions:
 - **i18n**: All user-facing strings through `useTranslation()` — no hardcoded English
 - **Form inputs**: Standard `INPUT_CLS` constant or equivalent Tailwind classes
 - **Cards**: `rounded-2xl border border-border/30 bg-bg-card` — no `shadow-lg`, no `backdrop-blur` (navbar/menu only)
-- **Z-index**: `z-[100]` topbar, `z-[90]` secondary navigation, `z-[200]` dialog overlays
+- **Z-index**: `z-nav` topbar, `z-rail` secondary navigation, `z-dialog` dialog overlays
 
 ### Admin Component Hierarchy
 
 ```
 AdminLayout
-├── AdminTopbar (z-[100], fixed top)
+├── AdminTopbar (z-nav, fixed top)
 ├── Content area (pt-20 md:pt-24)
 │   ├── Stats strip (StatCard row)
 │   ├── Tab content (one of 9 tabs)

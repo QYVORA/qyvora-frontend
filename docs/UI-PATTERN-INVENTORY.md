@@ -201,8 +201,8 @@ With accent icon: add `text-accent` on the icon span.
 ```
 
 **Visual traits**:
-- Overlay: `fixed inset-0 z-[200] bg-black/70 backdrop-blur-sm`
-- Content: `fixed left-1/2 top-1/2 z-[201] -translate-x-1/2 -translate-y-1/2`, `terminal-card bg-bg-card border border-border rounded-2xl overflow-hidden`
+- Overlay: `fixed inset-0 z-dialog bg-black/70 backdrop-blur-sm`
+- Content: `fixed left-1/2 top-1/2 z-dialog-content -translate-x-1/2 -translate-y-1/2`, `terminal-card bg-bg-card border border-border rounded-2xl overflow-hidden`
 - Header: `flex items-center justify-between px-5 py-4 border-b border-border bg-bg-card/50 backdrop-blur-md z-10`
 - Title: `text-xs sm:text-sm font-black text-text-primary uppercase tracking-widest`
 - Close button: `p-1.5 rounded-lg text-text-muted hover:text-accent`
@@ -227,8 +227,8 @@ Destructive confirmation variant with cancel/confirm buttons.
 ```
 
 **Visual traits**:
-- Overlay: `fixed inset-0 z-[120] md:hidden bg-black/70`
-- Content: `fixed bottom-0 left-0 right-0 z-[130] md:hidden terminal-card bg-bg-card border-t border-border/30 rounded-t-2xl max-h-[82svh] overflow-y-auto`
+- Overlay: `fixed inset-0 z-sheet-overlay md:hidden bg-black/70`
+- Content: `fixed bottom-0 left-0 right-0 z-sheet md:hidden terminal-card bg-bg-card border-t border-border/30 rounded-t-2xl max-h-[82svh] overflow-y-auto`
 - Slide animation: `slide-in-from-bottom` / `slide-out-to-bottom`
 - Safe area: `paddingBottom: env(safe-area-inset-bottom)`
 
@@ -289,27 +289,27 @@ Inline error display within pages/cards.
 
 **Implementation**: `src/shared/components/layout/PublicNavigation.tsx`
 
-- `React.memo`, `fixed inset-x-0 top-0 z-[100] h-[80px]`
+- `React.memo`, `fixed inset-x-0 top-0 z-nav h-[80px]`
 - Inner: `w-full px-3 md:px-4 lg:px-6 flex items-center justify-between`
-- Logo/actions: `z-[110]`
-- Mobile drawer: `z-[90]` overlay (scroll-locked, Escape closes, focus moves into panel)
+- Logo/actions: `z-nav-overlay`
+- Mobile drawer: `z-sheet-overlay` overlay (scroll-locked, Escape closes, focus moves into panel)
 - Five flat nav links (Learn, Tools, Research, Services, About) — **no borders on links**; borders stay on badges/status indicators only
 - One contextual CTA + `LanguageSwitcher`
 - Skip link: `#main-content`
 
 ### 7b. Student Topbar
 
-- Fixed, `z-[100]`, `h-24 md:h-28`; clearance `pt-[calc(6rem+env(safe-area-inset-top))] md:pt-[calc(7rem+env(safe-area-inset-top))]`
+- Fixed, `z-nav`, `h-24 md:h-28`; clearance `pt-[calc(6rem+env(safe-area-inset-top))] md:pt-[calc(7rem+env(safe-area-inset-top))]`
 - Desktop (`lg+`): horizontal primary navigation — Dashboard, Learn, Practice dropdown, Complete, Develop dropdown
 - Right utilities: fullscreen (`lg+`), notifications, streak, profile
-- Mobile/tablet (`<lg`): hamburger + notifications + streak + profile; hamburger opens `StudentSidebarRedesigned` as a full-screen `fixed inset-0 z-[111]` dialog covering the topbar
+- Mobile/tablet (`<lg`): hamburger + notifications + streak + profile; hamburger opens `StudentSidebarRedesigned` as a full-screen `fixed inset-0 z-sheet` dialog covering the topbar
 - No desktop sidebar and no student bottom navigation; learning pages use the same topbar
 - Practice dropdown: Bootcamp, Labs, Competitive. Develop dropdown: Network, Terminal
 - Skip link: `#main-content`
 
 ### 7c. Admin Topbar
 
-- Same `z-[100]`; admin height stays `h-20 md:h-24`
+- Same `z-nav`; admin height stays `h-20 md:h-24`
 - `data-theme-persist="dark"` on layout root
 - Mobile bottom nav: `pb-[calc(68px+env(safe-area-inset-bottom,0px))] md:pb-6`
 
@@ -529,25 +529,25 @@ Prefer `ScrollReveal` over this pattern.
 
 | z-index | Element |
 |---------|---------|
-| `z-[60]` | Mobile drawer backdrop |
-| `z-[70]` | Drawer content |
-| `z-[80]` | Dropdowns |
-| `z-[90]` | Mobile nav overlay |
-| `z-[100]` | Navbar / bottom nav |
-| `z-[110]` | Navbar logo/actions; student full-screen sidebar backdrop |
-| `z-[111]` | Student full-screen sidebar panel |
-| `z-[120]` | BottomSheet overlay |
-| `z-[130]` | BottomSheet content |
-| `z-[140]` | PwaStatus host (update / offline / install cards) |
-| `z-[145]` | CommunityPopup |
-| `z-[150]` | ConsentBanner |
-| `z-[200]` | Dialog overlay |
-| `z-[201]` | Dialog content |
-| `z-[210/211]` | Stacked dialogs |
-| `z-[220]` | Context menu |
-| `z-[300]` | Tooltip |
-| `z-[500]` | Toast |
-| `z-[9999]` | Page loader |
+| `z-sheet-overlay` | Mobile drawer backdrop |
+| `z-sheet` | Drawer content |
+| `z-menu` | Dropdowns |
+| `z-sheet-overlay` | Mobile nav overlay |
+| `z-nav` | Navbar / bottom nav |
+| `z-nav-overlay` | Navbar logo/actions; student full-screen sidebar backdrop |
+| `z-sheet` | Student full-screen sidebar panel |
+| `z-sheet-overlay` | BottomSheet overlay |
+| `z-sheet` | BottomSheet content |
+| `z-pwa` | PwaStatus host (update / offline / install cards) |
+| `z-community` | CommunityPopup |
+| `z-consent` | ConsentBanner |
+| `z-dialog` | Dialog overlay |
+| `z-dialog-content` | Dialog content |
+| `z-nested-dialog` / `z-nested-dialog-content` | Stacked dialogs |
+| `z-context` | Context menu |
+| `z-tooltip` | Tooltip |
+| `z-toast` | Toast |
+| `z-loader` | Page loader |
 
 ---
 
@@ -636,7 +636,7 @@ under the fixed navbar or get cut at the section bottom. Vertical centering come
 
 **Implementation**: `src/shared/components/ui/Tooltip.tsx`
 
-Radix UI Tooltip. `TooltipProvider` at app root, `Tooltip` + `TooltipTrigger` + `TooltipContent` on elements. `z-[300]`.
+Radix UI Tooltip. `TooltipProvider` at app root, `Tooltip` + `TooltipTrigger` + `TooltipContent` on elements. `z-tooltip`.
 
 ---
 
@@ -655,7 +655,7 @@ Radix UI Tooltip. `TooltipProvider` at app root, `Tooltip` + `TooltipTrigger` + 
 
 **Implementation**: `src/features/admin/components/layout/AdminTopbar/AdminTopbar.tsx`
 
-- Fixed top: `z-[100]` (matches public navbar spec)
+- Fixed top: `z-nav` (matches public navbar spec)
 - Height: `h-20 md:h-24`
 - Dropdown navigation with 4 groups (Manage, Content, Communications, Monitor)
 - Mobile bottom nav with 4 primary items + "More" button
@@ -785,7 +785,7 @@ Types `qyvora@core:~$ boot`, then a `boot complete` line, holds, and fades the
 whole overlay out (typing → completion → hold → fade). Timings: 55ms/char,
 260ms to the completion line, 700ms hold, 400ms fade. Reduced-motion: the full
 line renders immediately, no fade, and uses the accessibility-safe caret.
-Rendered at `z-[9999]`; used by the router for auth boot and route suspense.
+Rendered at `z-loader`; used by the router for auth boot and route suspense.
 
 ### 21c. Leaderboard color ladder (Phase F)
 

@@ -1076,12 +1076,12 @@ focus:border-accent outline-none font-mono text-sm
 
 **Overlay:**
 ```css
-fixed inset-0 z-[200] bg-black/70 backdrop-blur-sm
+fixed inset-0 z-dialog bg-black/70 backdrop-blur-sm
 ```
 
 **Content:**
 ```css
-fixed left-1/2 top-1/2 z-[201] 
+fixed left-1/2 top-1/2 z-dialog-content
 -translate-x-1/2 -translate-y-1/2
 terminal-card bg-bg-card border border-border rounded-2xl
 overflow-hidden
@@ -1126,12 +1126,12 @@ flex-1 overflow-y-auto min-h-0 overscroll-contain
 
 **Overlay:**
 ```css
-fixed inset-0 z-[120] md:hidden bg-black/70
+fixed inset-0 z-sheet-overlay md:hidden bg-black/70
 ```
 
 **Content:**
 ```css
-fixed bottom-0 left-0 right-0 z-[130] md:hidden
+fixed bottom-0 left-0 right-0 z-sheet md:hidden
 terminal-card bg-bg-card border-t border-border/30
 rounded-t-2xl max-h-[82svh] overflow-y-auto
 ```
@@ -1266,23 +1266,23 @@ focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50
 ## 10. Z-Index Scale
 
 ```
-z-[60]  — Mobile drawer backdrop
-z-[70]  — Drawer content
-z-[80]  — Dropdowns
-z-[90]  — Mobile nav overlay
-z-[100] — Navbar / PublicNavigation / bottom nav
-z-[110] — Navbar logo/actions, StudentTopbar, AdminTopbar
-z-[120] — BottomSheet overlay
-z-[130] — BottomSheet content
-z-[140] — PwaStatus host (update / offline / install cards)
-z-[145] — CommunityPopup
-z-[150] — ConsentBanner
-z-[200] — Dialog overlay
-z-[201] — Dialog content
-z-[220] — Context menu
-z-[300] — Tooltip
-z-[500] — Toast
-z-[9999] — Page loader (Athena boxes)
+z-sheet-overlay — Mobile drawer backdrop
+z-sheet         — Drawer content
+z-menu          — Dropdowns
+z-sheet-overlay — Mobile nav overlay
+z-nav           — Navbar / PublicNavigation / bottom nav
+z-nav-overlay   — Navbar logo/actions (StudentTopbar / AdminTopbar use z-nav)
+z-sheet-overlay — BottomSheet overlay
+z-sheet         — BottomSheet content
+z-pwa           — PwaStatus host (update / offline / install cards)
+z-community     — CommunityPopup
+z-consent       — ConsentBanner
+z-dialog        — Dialog overlay
+z-dialog-content — Dialog content
+z-context       — Context menu
+z-tooltip       — Tooltip
+z-toast         — Toast
+z-loader        — Page loader (Athena boxes)
 ```
 
 ---

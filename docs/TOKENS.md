@@ -146,9 +146,9 @@ Design matrix (`:root`): 360 (mobile) · 768 (tablet) · 1024 (desktop) · 1440
 
 ## Z-index scale
 
-Use the values from AGENTS.md / `docs/DESIGN_SYSTEM.md` (nav `z-[100]`, sheet
-`z-[130]`, consent `z-[150]`, dialog `z-[200]`/`z-[201]`, tooltip `z-[300]`,
-toast `z-[500]`, page loader `z-[9999]`, mobile overlay `z-[90]`). Corresponding
+Use the values from AGENTS.md / `docs/DESIGN_SYSTEM.md` (nav `z-nav`, sheet
+`z-sheet`, consent `z-consent`, dialog `z-dialog`/`z-dialog-content`, tooltip `z-tooltip`,
+toast `z-toast`, page loader `z-loader`, mobile overlay `z-sheet-overlay`). Corresponding
 `:root` tokens `--z-nav` etc. mirror these.
 
 ## Icon sizes
