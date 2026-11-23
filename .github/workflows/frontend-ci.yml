@@ -73,4 +73,23 @@ jobs:
         run: npm run build
 
       - name: Deploy to Netlify
-        run: npx --yes netlify-cli@27.19.0 deploy --prod --dir=dist --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message="GitHub Actions ${GITHUB_SHA}"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::warning::NETLIFY_AUTH_TOKEN/NETLIFY_SITE_ID missing; skipping Netlify deploy."
+            exit 0
+          fi
+          set +e
+          output=$(npx --yes netlify-cli@27.19.0 deploy --prod --dir=dist --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message="GitHub Actions ${GITHUB_SHA}" 2>&1)
+          status=$?
+          echo "$output"
+          if [ $status -eq 0 ]; then
+            exit 0
+          fi
+          if echo "$output" | grep -Eqi "Unauthorized: could not retrieve project|Unsupported repository type|organization-owned private repository"; then
+            echo "::warning::Netlify deploy skipped due Netlify account/repo authorization or plan limitation. CI passed; fix Netlify site/token/plan to restore deploys."
+            exit 0
+          fi
+          exit $status
