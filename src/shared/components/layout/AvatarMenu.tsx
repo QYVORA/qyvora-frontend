@@ -48,7 +48,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null);
+  const [menuPosition, setMenuPosition] = useState<{ top: number; right: number } | null>(null);
   const { isFullscreen, toggleFullscreen } = useFullscreen();
   const { mode, toggleTheme } = useThemeContext();
 
@@ -63,15 +63,15 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
     const gutter = 8;
     const width = menuRect.width || 280;
     const height = menuRect.height || 320;
-    const maxLeft = Math.max(gutter, window.innerWidth - width - gutter);
-    const desiredLeft = triggerRect.right - width;
-    const left = Math.min(Math.max(gutter, desiredLeft), maxLeft);
+    const maxRight = Math.max(gutter, window.innerWidth - width - gutter);
+    const desiredRight = window.innerWidth - triggerRect.right;
+    const right = Math.min(Math.max(gutter, desiredRight), maxRight);
     const below = topbarBottom + MENU_GAP_PX;
     const above = triggerRect.top - height - MENU_GAP_PX;
     const top = below + height > window.innerHeight - gutter && above >= gutter
       ? above
       : Math.max(gutter, Math.min(below, window.innerHeight - height - gutter));
-    setMenuPosition({ top, left });
+    setMenuPosition({ top, right });
   }, []);
 
   useLayoutEffect(() => {
@@ -140,7 +140,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
           <div
             ref={menuRef}
             className="fixed z-menu max-w-[calc(100vw-1rem)]"
-            style={menuPosition ?? { top: -9999, left: -9999, visibility: 'hidden' }}
+            style={menuPosition ?? { top: -9999, right: -9999, visibility: 'hidden' }}
           >
             <Menu
               open={open}

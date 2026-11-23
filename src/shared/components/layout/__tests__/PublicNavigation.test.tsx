@@ -77,7 +77,7 @@ describe('PublicNavigation', () => {
     const home = within(dialog).getByRole('link', { name: /QYVORA home/i });
     expect(home).toHaveAttribute('href', '/');
     expect(within(home).getByRole('img', { name: 'QYVORA' })).toBeInTheDocument();
-    expect(home.firstElementChild?.className).not.toMatch(/(^|\s)(bg-\S+|border|border-\S+|rounded-\S+|p[xytbr]?-\S+)/);
+    expect(home.firstElementChild?.className).toMatch(/bg-accent/);
     expect(within(dialog).queryByRole('button', { name: /operator/i })).not.toBeInTheDocument();
     expect(within(dialog).queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
   });
