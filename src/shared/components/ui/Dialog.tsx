@@ -40,7 +40,7 @@ const DialogOverlay = React.forwardRef<
     ref={ref}
     className={cn(
       // Base
-      'fixed inset-0 z-[200] bg-black/70',
+      'fixed inset-0 z-dialog bg-black/70',
       // Radix data-state animations
       'data-[state=open]:animate-in data-[state=closed]:animate-out',
       'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
@@ -75,7 +75,7 @@ export const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         // Position
-        'fixed left-1/2 top-1/2 z-[201] -translate-x-1/2 -translate-y-1/2',
+        'fixed left-1/2 top-1/2 z-dialog-content -translate-x-1/2 -translate-y-1/2',
         // Size
         'w-[calc(100vw-1rem)] sm:w-full',
         'max-h-[calc(100svh-2rem)] flex flex-col',

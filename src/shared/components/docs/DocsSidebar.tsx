@@ -126,7 +126,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
     <aside
       aria-label="Documentation"
       className={cn(
-        'chrome-fixed fixed inset-y-0 left-0 z-[90] hidden flex-col border-r border-border-subtle bg-canvas',
+        'chrome-fixed fixed inset-y-0 left-0 z-rail hidden flex-col border-r border-border-subtle bg-canvas',
         'transition-[width] duration-[var(--dur-base)] ease-[var(--ease-smooth)] lg:flex',
         collapsed ? 'w-[76px]' : 'w-[264px]',
       )}

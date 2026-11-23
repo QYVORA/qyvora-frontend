@@ -41,7 +41,7 @@ const DocsMobileNav: React.FC = () => {
     <>
       <header
         style={{ transform: hidden ? 'translateY(-100%)' : 'translateY(0)' }}
-        className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-[100] border-b border-border-subtle bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0 lg:hidden"
+        className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-nav border-b border-border-subtle bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0 lg:hidden"
       >
         <div className="flex h-[var(--app-topbar-h,4rem)] min-w-0 items-center gap-2 px-[var(--app-gutter,12px)]">
           <button

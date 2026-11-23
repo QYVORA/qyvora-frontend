@@ -80,22 +80,42 @@ export const PageReadySignal = () => {
   return null;
 };
 
-const PageLoader: React.FC = () => (
-  <div
-    role="status"
-    aria-live="polite"
-    className="fixed inset-0 z-[9999] flex items-center justify-center bg-bg"
-  >
-    <span className="sr-only">Loading QYVORA</span>
-    <div className="relative flex h-28 w-28 items-center justify-center">
-      <span
-        className="absolute inset-0 rounded-full border-2 border-accent/15 border-t-accent animate-spin"
-        aria-hidden="true"
-      />
-      <QyvoraMark className="h-10 w-10" aria-hidden="true" />
+const PageLoader: React.FC = () => {
+  const rawId = useId();
+  const gradientId = `qyvora-loader-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const metallicDefs = (
+    <linearGradient id={gradientId} className="loader-metallic" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="var(--color-text-primary)" stopOpacity="0" />
+      <stop offset="50%" stopColor="var(--color-text-primary)" stopOpacity="0.6" />
+      <stop offset="100%" stopColor="var(--color-text-primary)" stopOpacity="0" />
+    </linearGradient>
+  );
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-loader flex items-center justify-center bg-bg"
+    >
+      <span className="sr-only">Loading QYVORA</span>
+      <div className="relative flex h-32 w-32 items-center justify-center md:h-40 md:w-40">
+        <QyvoraMark
+          aria-hidden="true"
+          color="var(--color-accent)"
+          opacity={0.72}
+          className="h-full w-full"
+        />
+        <QyvoraMark
+          aria-hidden="true"
+          color={`url(#${gradientId})`}
+          defs={metallicDefs}
+          opacity={0.85}
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        />
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const DelayedPageLoader: React.FC = () => {
   const [show, setShow] = useState(false);

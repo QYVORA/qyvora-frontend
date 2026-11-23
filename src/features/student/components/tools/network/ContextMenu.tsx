@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Trash2, Copy, Edit3, Settings, Plus, Power, PowerOff, Eye, RefreshCw } from 'lucide-react';
 import { DEVICE_CATEGORIES, type DeviceType } from './devices';
 
@@ -24,6 +24,19 @@ interface ContextMenuProps {
 
 const ContextMenu: React.FC<ContextMenuProps> = ({ state, onClose }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState({ left: state.x, top: state.y });
+
+  useLayoutEffect(() => {
+    if (!state.open) return;
+    const element = ref.current;
+    if (!element) return;
+    const rect = element.getBoundingClientRect();
+    const gutter = 8;
+    setPosition({
+      left: Math.max(gutter, Math.min(state.x, window.innerWidth - rect.width - gutter)),
+      top: Math.max(gutter, Math.min(state.y, window.innerHeight - rect.height - gutter)),
+    });
+  }, [state.open, state.x, state.y]);
 
   useEffect(() => {
     if (!state.open) return;
@@ -48,8 +61,8 @@ const ContextMenu: React.FC<ContextMenuProps> = ({ state, onClose }) => {
   return (
     <div
       ref={ref}
-      className="fixed z-[220] min-w-[180px] rounded-xl border border-border/50 bg-bg-card shadow-2xl shadow-black/50 py-1.5 animate-in fade-in zoom-in-95 duration-100"
-      style={{ left: state.x, top: state.y }}
+      className="fixed z-context min-w-[180px] rounded-xl border border-border/50 bg-bg-card shadow-2xl shadow-black/50 py-1.5 animate-in fade-in zoom-in-95 duration-100"
+      style={{ left: position.left, top: position.top }}
     >
       {(state.items ?? []).map((item, idx) => (
         <button

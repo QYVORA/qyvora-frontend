@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
@@ -27,11 +27,6 @@ interface NavDropdownProps {
   onOpenChange: (open: boolean) => void;
 }
 
-/**
- * NavDropdown — shared topbar dropdown. One surface for the dashboard
- * Practice/Develop groups and the public Learn/Services/Tools groups.
- * Hover opens on fine pointers; click/Enter/Space/ArrowDown toggles.
- */
 const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenChange }) => {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
@@ -39,9 +34,12 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
   const id = `site-nav-${item.key}-menu`;
   const Icon = item.icon;
 
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
   const canHover = () =>
     typeof window !== 'undefined' &&
-    window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const openOnHover = () => {
     if (!canHover()) return;
@@ -51,6 +49,8 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
       onOpenChange(true);
     }, 120);
   };
+
+  const cancelClose = () => window.clearTimeout(hoverTimer.current);
 
   const closeOnHover = () => {
     if (!canHover()) return;
@@ -88,7 +88,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         <span className="flex items-center gap-1.5 whitespace-nowrap">
           {item.label}
           <ChevronDown
-            className={cn('h-3.5 w-3.5 text-accent transition-transform', open && 'rotate-180')}
+            className={cn('h-3.5 w-3.5 text-accent transition-transform duration-fast ease-smooth', open && 'rotate-180')}
             aria-hidden="true"
           />
         </span>
@@ -99,7 +99,11 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         open={open}
         onClose={() => onOpenChange(false)}
         autoFocusFirst={!openedByHover.current}
-        className="absolute left-0 top-full mt-2 min-w-[240px]"
+        portal
+        anchorRef={triggerRef}
+        align="start"
+        onPointerEnterMenu={cancelClose}
+        onPointerLeaveMenu={closeOnHover}
         labelledBy={`${id}-trigger`}
       >
         {item.children?.map((child) => {

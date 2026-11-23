@@ -17,7 +17,7 @@ interface PublicContainerProps {
  * screens.
  */
 const PublicContainer: React.FC<PublicContainerProps> = ({ children, className }) => (
-  <div className={cn('w-full overflow-x-hidden px-3 md:px-4 lg:px-6', className)}>
+  <div className={cn('w-full overflow-x-clip px-3 md:px-4 lg:px-6', className)}>
     {children}
   </div>
 );

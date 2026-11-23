@@ -604,17 +604,17 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
   if (!open) return null;
   if (standalone) return <div className="h-dvh w-screen overflow-hidden">{shell}</div>;
   if (isFullscreen) {
-    return <div className="fixed inset-0 z-[201]">{shell}</div>;
+    return <div className="fixed inset-0 z-dialog-content">{shell}</div>;
   }
 
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-[200] bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <RadixDialog.Overlay className="fixed inset-0 z-dialog bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <RadixDialog.Content
           aria-label="Network Visualizer"
           onKeyDown={(e) => { if (e.key === 'Tab') e.stopPropagation(); }}
-          className="fixed z-[201] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:w-[calc(100vw-3rem)] max-w-6xl h-[85vh] max-h-[90vh] flex flex-col overflow-hidden rounded-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-150"
+          className="fixed z-dialog-content left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:w-[calc(100vw-3rem)] max-w-6xl h-[85vh] max-h-[90vh] flex flex-col overflow-hidden rounded-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-150"
         >
           <RadixDialog.Title className="sr-only">Network Visualizer</RadixDialog.Title>
           {shell}

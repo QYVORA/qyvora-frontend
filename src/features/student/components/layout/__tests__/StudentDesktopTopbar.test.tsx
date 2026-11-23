@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import StudentDesktopTopbar from '../StudentDesktopTopbar';
@@ -105,6 +105,6 @@ describe('StudentDesktopTopbar', () => {
 
     await user.click(develop);
     expect(develop).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('menuitem', { name: /Terminal/i })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('menuitem', { name: /Terminal/i })).not.toBeInTheDocument());
   });
 });

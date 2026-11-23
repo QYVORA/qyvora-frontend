@@ -57,7 +57,7 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[200] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-accent focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-dialog focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-accent focus:outline-none"
       >
         Skip to content
       </a>
@@ -71,7 +71,7 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
           }
         }}
         style={{ transform: hidden ? 'translateY(-100%)' : 'translateY(0)' }}
-        className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-[100] border-b border-border-subtle bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0"
+        className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-nav border-b border-border-subtle bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0"
       >
         <div className="flex h-[var(--app-topbar-h,4rem)] min-w-0 items-center gap-2 px-[var(--app-gutter,12px)] md:gap-3">
           <button

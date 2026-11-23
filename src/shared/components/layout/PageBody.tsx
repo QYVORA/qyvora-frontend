@@ -21,7 +21,7 @@ interface PageBodyProps {
 const PageBody: React.FC<PageBodyProps> = ({ children, spacing = 'none', className }) => (
   <div
     className={cn(
-      'w-full overflow-x-hidden px-[var(--app-gutter,12px)] pb-16 pt-6 md:pb-20 md:pt-8 lg:pb-24',
+      'w-full overflow-x-clip px-[var(--app-gutter,12px)] pb-16 pt-6 md:pb-20 md:pt-8 lg:pb-24',
       spacing === 'sections' && 'space-y-[var(--app-gap,32px)]',
       className,
     )}

@@ -68,7 +68,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
           sideOffset={sideOffset}
           className={cn(
             // Surface
-            'z-[300] px-2.5 py-1.5 rounded-lg',
+            'z-tooltip max-w-[min(20rem,calc(100vw-1rem))] whitespace-normal break-words rounded-lg px-2.5 py-1.5',
             'bg-surface border border-border-subtle shadow-lg shadow-black/30',
             // Typography
             'text-xs font-bold text-text-primary uppercase tracking-widest font-mono',

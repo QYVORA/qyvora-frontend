@@ -48,7 +48,7 @@ const ImmersiveToolShell: React.FC<ImmersiveToolShellProps> = ({
 
   return (
     <div className="flex h-dvh w-full flex-col bg-canvas">
-      <header className="z-[100] flex min-h-[56px] items-center justify-between gap-3 border-b border-border-subtle bg-canvas px-3 py-2.5 md:px-4 lg:px-6">
+      <header className="z-nav flex min-h-[56px] items-center justify-between gap-3 border-b border-border-subtle bg-canvas px-3 py-2.5 md:px-4 lg:px-6">
         <div className="flex min-w-0 items-center gap-3">
           {exit}
           <h1 className="truncate text-sm font-black uppercase tracking-tight text-text-primary md:text-base">

@@ -100,7 +100,7 @@ const CommunityPopup: React.FC = () => {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed bottom-24 right-4 left-4 z-[145] sm:left-auto sm:w-[360px] md:bottom-10 md:right-10"
+          className="pointer-events-none fixed bottom-24 right-4 left-4 z-community sm:left-auto sm:w-[360px] md:bottom-10 md:right-10"
         >
           <div className="pointer-events-auto relative overflow-hidden rounded-2xl border border-border bg-bg-card p-5">
             <button

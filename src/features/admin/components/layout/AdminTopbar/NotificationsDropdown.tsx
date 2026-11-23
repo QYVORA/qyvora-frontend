@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useRef, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import Button from '@/shared/components/ui/Button';
 import NotificationList from '@/shared/components/notifications/NotificationList';
+import { useAnchoredPosition } from '@/shared/hooks/useAnchoredPosition';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
+import { MOTION_DURATION, MOTION_EASE } from '@/shared/lib/motion';
 import { NotificationItem } from './types';
 
 interface NotificationsDropdownProps {
@@ -11,6 +15,7 @@ interface NotificationsDropdownProps {
   notifLoading: boolean;
   notificationsPreview: NotificationItem[];
   markAllNotificationsRead: () => void;
+  anchorRef: RefObject<HTMLElement | null>;
 }
 
 const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
@@ -20,18 +25,33 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
   notifLoading,
   notificationsPreview,
   markAllNotificationsRead,
+  anchorRef,
 }) => {
-  return (
+  const panelRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const position = useAnchoredPosition(anchorRef, panelRef, {
+    align: 'end',
+    enabled: open,
+    width: 384,
+    height: 448,
+  });
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{ opacity: 0, y: -6 }}
+          ref={panelRef}
+          data-notifications-panel
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: prefersReducedMotion ? 0 : MOTION_DURATION.fast, ease: MOTION_EASE.smooth }}
+          style={position ?? undefined}
           role="dialog"
           aria-label="Notifications"
-          className="hidden md:block absolute right-0 top-full z-[80] mt-2 w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--elevation-raised)]"
+          className="fixed z-menu hidden w-96 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--elevation-raised)] md:block"
         >
           <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-3">
             <div className="min-w-0">
@@ -46,7 +66,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
               <button
                 type="button"
                 onClick={markAllNotificationsRead}
-                className="whitespace-nowrap text-xs font-bold text-accent transition-colors hover:text-accent/80"
+                className="min-h-[44px] whitespace-nowrap px-2 text-xs font-bold text-accent transition-colors duration-fast ease-smooth hover:text-accent/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Mark all read
               </button>
@@ -70,7 +90,8 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };
 

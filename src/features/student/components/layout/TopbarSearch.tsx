@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Loader2, Search } from 'lucide-react';
 import Input from '@/shared/components/ui/Input';
 import type { UnifiedLab } from '@/features/student/data/labs';
 import { cn } from '@/shared/utils/cn';
 import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
+import { useAnchoredPosition } from '@/shared/hooks/useAnchoredPosition';
 import LabSearchResultRow from './search/LabSearchResultRow';
 import { useLabSearch } from './search/useLabSearch';
 
@@ -23,6 +25,7 @@ const isDesktopViewport = () =>
 const TopbarSearch = () => {
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -60,7 +63,8 @@ const TopbarSearch = () => {
     if (!open) return;
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) close();
+      const target = event.target as Node;
+      if (!containerRef.current?.contains(target) && !panelRef.current?.contains(target)) close();
     };
 
     document.addEventListener('pointerdown', handlePointerDown);
@@ -98,6 +102,12 @@ const TopbarSearch = () => {
   const activeOptionId = results[activeIndex]
     ? `topbar-lab-option-${activeIndex}`
     : undefined;
+  const panelPosition = useAnchoredPosition(containerRef, panelRef, {
+    align: 'end',
+    enabled: open,
+    width: 544,
+    height: 420,
+  });
 
   return (
     <div
@@ -140,9 +150,11 @@ const TopbarSearch = () => {
         </button>
       )}
 
-      {open && (
+      {open && createPortal(
         <div
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-[110] w-[min(34rem,calc(100vw-1rem))] animate-slide-down overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-[var(--elevation-raised)] motion-reduce:animate-none"
+          ref={panelRef}
+          style={panelPosition ?? undefined}
+          className="fixed z-menu w-[min(34rem,calc(100vw-1rem))] animate-slide-down overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-[var(--elevation-raised)] motion-reduce:animate-none"
         >
           <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-3 py-2">
             <p className="type-meta text-text-muted" aria-live="polite">
@@ -211,7 +223,8 @@ const TopbarSearch = () => {
               <kbd className="rounded border border-border-subtle px-1 py-0.5">Esc</kbd> to close
             </span>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

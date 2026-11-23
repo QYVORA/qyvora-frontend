@@ -63,14 +63,14 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
     return (
       <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
         <RadixDialog.Portal>
-          <RadixDialog.Overlay className="fixed inset-0 z-[200] bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+          <RadixDialog.Overlay className="fixed inset-0 z-dialog bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
           <RadixDialog.Content
             aria-label="Terminal"
             onKeyDown={(e) => {
               if (e.key === 'Tab') e.stopPropagation();
             }}
             className={cn(
-              'fixed z-[201] flex flex-col overflow-hidden rounded-2xl',
+              'fixed z-dialog-content flex flex-col overflow-hidden rounded-2xl',
               'data-[state=open]:animate-in data-[state=closed]:animate-out',
               'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
               'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',

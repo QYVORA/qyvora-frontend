@@ -2,10 +2,12 @@ import React from "react";
 
 export interface QyvoraMarkProps extends React.SVGProps<SVGSVGElement> {
   color?: string;
+  defs?: React.ReactNode;
 }
 
 export const QyvoraMark: React.FC<QyvoraMarkProps> = ({
   color = "var(--color-accent)",
+  defs,
   ...props
 }) => (
   <svg
@@ -14,9 +16,10 @@ export const QyvoraMark: React.FC<QyvoraMarkProps> = ({
     role="img"
     aria-label="QYVORA"
     {...props}
-  >
-    <g
-      transform="translate(0,510) scale(0.1,-0.1)"
+    >
+      {defs}
+      <g
+        transform="translate(0,510) scale(0.1,-0.1)"
       fill={color}
       stroke="none"
     >

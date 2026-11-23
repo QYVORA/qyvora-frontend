@@ -91,7 +91,7 @@ const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
   // iOS Instructions Modal
   if (showIOSInstructions) {
     return (
-      <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+      <div className="fixed inset-0 z-dialog flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div className="relative max-w-md rounded-2xl border border-border bg-surface p-6 shadow-lg animate-in fade-in zoom-in-95 duration-200">
           <button
             onClick={() => setShowIOSInstructions(false)}

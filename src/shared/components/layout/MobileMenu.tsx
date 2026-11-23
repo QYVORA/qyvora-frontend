@@ -95,7 +95,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
 
   if (variant === 'fullscreen') {
     return (
-      <div className="fixed inset-0 z-[120] lg:hidden">
+      <div className="fixed inset-0 z-sheet-overlay lg:hidden">
         <div
           className="absolute inset-0 bg-canvas/80 backdrop-blur-sm"
           onClick={onClose}
@@ -106,7 +106,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="fixed inset-0 z-[130] flex h-dvh w-full flex-col overflow-hidden bg-canvas pt-[var(--app-safe-top,0px)] lg:hidden"
+          className="fixed inset-0 z-sheet flex h-dvh w-full flex-col overflow-hidden bg-canvas pt-[var(--app-safe-top,0px)] lg:hidden"
         >
           <div className="flex h-[120px] shrink-0 items-center justify-between px-5">
             {brand ?? <span />}
@@ -254,7 +254,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-[120] lg:hidden">
+    <div className="fixed inset-0 z-sheet-overlay lg:hidden">
       <div
         className="absolute inset-0 bg-black/70"
         onClick={onClose}

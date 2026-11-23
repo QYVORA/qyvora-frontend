@@ -72,7 +72,9 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
   useEffect(() => {
     if (!notifOpen) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (!notifRef.current || notifRef.current.contains(e.target as Node)) return;
+      const target = e.target as Node;
+      if (notifRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest('[data-notifications-panel]')) return;
       setNotifOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
@@ -111,13 +113,13 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
       {/* Skip to content */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-on-accent focus:rounded-lg focus:text-sm focus:font-bold focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-nav focus:px-4 focus:py-2 focus:bg-accent focus:text-on-accent focus:rounded-lg focus:text-sm focus:font-bold focus:outline-none"
       >
         {"Skip to main content"}
       </a>
 
       <header
-        className={`chrome-fixed chrome-fixed-overflow fixed top-0 inset-x-0 z-[100] pt-[var(--app-safe-top,0px)] transition-[left] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
+        className={`chrome-fixed chrome-fixed-overflow fixed top-0 inset-x-0 z-nav pt-[var(--app-safe-top,0px)] transition-[left] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
           railCollapsed ? 'lg:left-[76px]' : 'lg:left-[264px]'
         }`}
       >
@@ -163,6 +165,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
                 notifLoading={notifLoading}
                 notificationsPreview={notificationsPreview}
                 markAllNotificationsRead={markAllNotificationsRead}
+                anchorRef={notifRef}
               />
             </div>
 

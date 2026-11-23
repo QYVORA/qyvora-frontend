@@ -447,14 +447,14 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-[120] bg-canvas/80 backdrop-blur-sm lg:hidden"
+        className="fixed inset-0 z-sheet-overlay bg-canvas/80 backdrop-blur-sm lg:hidden"
         onClick={onMobileClose}
         aria-hidden="true"
       />
 
       {/* Full-screen sidebar — intentionally covers the topbar on mobile. */}
       <aside
-        className="fixed inset-0 z-[130] flex h-dvh w-full flex-col overflow-hidden bg-canvas pt-[var(--app-safe-top,0px)] lg:hidden"
+        className="fixed inset-0 z-sheet flex h-dvh w-full flex-col overflow-hidden bg-canvas pt-[var(--app-safe-top,0px)] lg:hidden"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"

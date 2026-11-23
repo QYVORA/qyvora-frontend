@@ -1,6 +1,12 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import type { RefObject } from 'react';
 import { cn } from '@/shared/utils/cn';
+import { useAnchoredPosition } from '@/shared/hooks/useAnchoredPosition';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
+import { MOTION_DURATION, MOTION_EASE } from '@/shared/lib/motion';
 
 interface MenuProps {
   open: boolean;
@@ -10,15 +16,43 @@ interface MenuProps {
   labelledBy?: string;
   id?: string;
   autoFocusFirst?: boolean;
+  portal?: boolean;
+  anchorRef?: RefObject<HTMLElement | null>;
+  align?: 'start' | 'end';
+  onPointerEnterMenu?: () => void;
+  onPointerLeaveMenu?: () => void;
 }
 
-/**
- * Popover menu surface. Parent owns open state + positioning (absolute).
- * Handles Escape, outside click, first-item focus and Up/Down/Home/End.
- */
 const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
-  ({ open, onClose, children, className, labelledBy, id, autoFocusFirst = true }, ref) => {
+  (
+    {
+      open,
+      onClose,
+      children,
+      className,
+      labelledBy,
+      id,
+      autoFocusFirst = true,
+      portal = false,
+      anchorRef,
+      align = 'start',
+      onPointerEnterMenu,
+      onPointerLeaveMenu,
+    },
+    ref,
+  ) => {
     const internalRef = useRef<HTMLDivElement | null>(null);
+    const prefersReducedMotion = useReducedMotion();
+    const anchoredPosition = useAnchoredPosition(
+      anchorRef ?? { current: null },
+      internalRef,
+      {
+        align,
+        enabled: portal && open && Boolean(anchorRef),
+        width: 240,
+        height: 320,
+      },
+    );
 
     useEffect(() => {
       if (!open) return;
@@ -46,16 +80,14 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
       };
     }, [open, onClose, autoFocusFirst]);
 
-    if (!open) return null;
-
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
       const items = Array.from(
         internalRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])') ?? [],
       );
-      if ((items ?? []).length === 0) return;
+      if (items.length === 0) return;
       const current = items.indexOf(document.activeElement as HTMLElement);
       const focus = (index: number) => {
-        const next = (index + (items ?? []).length) % (items ?? []).length;
+        const next = (index + items.length) % items.length;
         items[next].focus();
       };
       if (event.key === 'ArrowDown') {
@@ -69,30 +101,45 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
         focus(0);
       } else if (event.key === 'End') {
         event.preventDefault();
-        focus((items ?? []).length - 1);
+        focus(items.length - 1);
       }
     };
 
-    return (
-      <div
-        ref={(node) => {
-          internalRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }}
-        id={id}
-        role="menu"
-        aria-labelledby={labelledBy}
-        onKeyDown={onKeyDown}
-        className={cn(
-          'z-[300] min-w-[240px] rounded-2xl border border-border-subtle bg-surface-raised p-1.5 shadow-none',
-          'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95',
-          className,
-        )}
-      >
-        {children}
-      </div>
+    const menu = (
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            key="menu-panel"
+            ref={(node) => {
+              internalRef.current = node;
+              if (typeof ref === 'function') ref(node);
+              else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+            }}
+            id={id}
+            role="menu"
+            aria-labelledby={labelledBy}
+            onKeyDown={onKeyDown}
+            onPointerEnter={onPointerEnterMenu}
+            onPointerLeave={onPointerLeaveMenu}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: prefersReducedMotion ? 0 : MOTION_DURATION.fast, ease: MOTION_EASE.smooth }}
+            style={anchoredPosition ?? undefined}
+            className={cn(
+              'z-menu max-h-[min(70vh,24rem)] min-w-[240px] overflow-y-auto overscroll-contain rounded-2xl border border-border-subtle bg-surface-raised p-1.5 shadow-none',
+              portal ? 'fixed max-w-[calc(100vw-1rem)]' : 'absolute left-0 top-full mt-2',
+              className,
+            )}
+          >
+            {children}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     );
+
+    if (!portal || typeof document === 'undefined') return menu;
+    return createPortal(menu, document.body);
   },
 );
 
@@ -111,7 +158,7 @@ interface MenuItemProps {
 
 const itemClass = (danger?: boolean) =>
   cn(
-    'flex w-full min-h-[40px] items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] transition-colors',
+    'flex w-full min-h-[40px] items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-fast ease-smooth',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     danger
       ? 'text-danger hover:bg-danger/10 focus:bg-danger/10'

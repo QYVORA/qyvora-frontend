@@ -405,7 +405,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const region = (
     <div
-      className="pointer-events-none fixed left-3 right-3 top-[calc(env(safe-area-inset-top,0px)+5rem)] z-[500] flex flex-col items-stretch gap-2.5 sm:left-auto sm:right-6 sm:top-[calc(env(safe-area-inset-top,0px)+6rem)] sm:w-[22rem]"
+      className="pointer-events-none fixed left-3 right-3 top-[calc(env(safe-area-inset-top,0px)+5rem)] z-toast flex flex-col items-stretch gap-2.5 sm:left-auto sm:right-6 sm:top-[calc(env(safe-area-inset-top,0px)+6rem)] sm:w-[22rem]"
       role="region"
       aria-label="Notifications"
     >

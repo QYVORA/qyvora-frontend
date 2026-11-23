@@ -26,6 +26,32 @@
   --dur-base: 260ms;                                   /* State changes, color transitions */
   --dur-slow: 420ms;                                   /* Panels, drawers, complex animations */
 
+  --z-base: 0;
+  --z-content: 1;
+  --z-content-raised: 2;
+  --z-raised: 10;
+  --z-local: 20;
+  --z-rail: 90;
+  --z-nav: 100;
+  --z-nav-overlay: 110;
+  --z-sheet-overlay: 120;
+  --z-sheet: 130;
+  --z-pwa: 140;
+  --z-community: 145;
+  --z-consent: 150;
+  --z-menu: 160;
+  --z-tooltip: 170;
+  --z-context: 180;
+  --z-dialog: 200;
+  --z-dialog-content: 201;
+  --z-nested-dialog: 210;
+  --z-nested-dialog-content: 211;
+  --z-toast: 500;
+  --z-tour: 600;
+  --z-celebration: 700;
+  --z-loader: 9999;
+  --z-cursor: 2147483647;
+
   /* ── Micro type scale (replaces the text-xs/[9px]/[8px]/[7px] drift) ── */
   --text-kicker:    10px;
   --text-tiny:      9px;
@@ -579,6 +605,22 @@
 @keyframes glow-error {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-danger) 0%, transparent); }
   50%       { box-shadow: 0 0 16px 2px color-mix(in srgb, var(--color-danger) 18%, transparent); }
+}
+
+@keyframes loader-metallic {
+  0%, 18% { transform: translateX(-120%); }
+  62%, 100% { transform: translateX(120%); }
+}
+
+.loader-metallic {
+  animation: loader-metallic 2.6s var(--ease-smooth) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-metallic {
+    animation: none;
+    opacity: 0.16;
+  }
 }
 
 @keyframes slide-in-right {
@@ -1265,14 +1307,6 @@ html[data-animations="off"] * {
   --bp-desktop: 1024px;
   --bp-wide: 1440px;
   --bp-ultra-wide: 1920px;
-
-  /* ── Elevation layer scale (overlays) ── */
-  --z-nav: 100;
-  --z-sheet: 130;
-  --z-consent: 150;
-  --z-dialog: 200;
-  --z-toast: 500;
-  --z-loader: 9999;
 }
 
 /* ── App layout rhythm — single source for gutters and card padding ────────

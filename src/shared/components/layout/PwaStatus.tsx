@@ -93,7 +93,7 @@ const PwaStatus: React.FC = () => {
   const online = useOnlineStatus();
 
   return (
-    <div className="pointer-events-none fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:right-6 z-[140] flex flex-col items-stretch gap-3 md:w-[22rem] pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="pointer-events-none fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:right-6 z-pwa flex flex-col items-stretch gap-3 md:w-[22rem] pb-[env(safe-area-inset-bottom,0px)]">
       <AnimatePresence>
         {updateAvailable && <UpdateCard key="update" />}
         {!online && <OfflineCard key="offline" />}

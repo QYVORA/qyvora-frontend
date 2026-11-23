@@ -423,7 +423,7 @@ const BootcampRoomPage: React.FC = () => {
 
   return (
     <FadeIn>
-    <div className="w-full bg-canvas overflow-x-hidden min-h-dvh">
+    <div className="w-full bg-canvas overflow-x-clip min-h-dvh">
       <SEO
         title={roomTitle}
         description={`Complete the "${roomTitle}" room in the Hacker Protocol Bootcamp on QYVORA.`}

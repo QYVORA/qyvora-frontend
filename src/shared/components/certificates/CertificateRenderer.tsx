@@ -222,13 +222,13 @@ const CertificateRenderer: React.FC<CertificateRendererProps> = ({
 
         {/* Continuous inner frame — one hairline, clear of the edge */}
         <span
-          className="pointer-events-none absolute inset-[2.2%] z-[2] rounded-xl border"
+          className="pointer-events-none absolute inset-[2.2%] z-content-raised rounded-xl border"
           style={{ borderColor: tokens.frame }}
         />
 
         {/* ── Header band — the two required logos on charcoal ── */}
         <header
-          className="relative z-[1] flex items-center justify-between gap-6"
+          className="relative z-content flex items-center justify-between gap-6"
           style={{ background: tokens.header, padding: `${headerPadY} ${pad}` }}
         >
           {tokens.headerTexture && (
@@ -264,7 +264,7 @@ const CertificateRenderer: React.FC<CertificateRendererProps> = ({
 
         {/* ── Body — the recipient's achievement on paper ── */}
         <div
-          className="relative z-[1] flex flex-1 flex-col items-center justify-center gap-3 text-center"
+          className="relative z-content flex flex-1 flex-col items-center justify-center gap-3 text-center"
           style={{ padding: `${bodyPadY} ${pad}` }}
         >
           <p
@@ -315,7 +315,7 @@ const CertificateRenderer: React.FC<CertificateRendererProps> = ({
         {/* ── Footer — credential metadata, then a compact verification line
             pinned to the very bottom ── */}
         <footer
-          className="relative z-[1]"
+          className="relative z-content"
           style={
             tokens.footer
               ? { background: tokens.footer, padding: `${footerPadY} ${pad}` }

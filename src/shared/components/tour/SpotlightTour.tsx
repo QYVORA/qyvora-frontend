@@ -358,7 +358,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
         key={stepIndex}
         ref={cardRef}
         className={cn(
-          'pointer-events-auto fixed z-[1] bg-bg-card border border-border/50 rounded-2xl p-5 shadow-2xl animate-fade-in',
+          'pointer-events-auto fixed z-content bg-bg-card border border-border/50 rounded-2xl p-5 shadow-2xl animate-fade-in',
           isDesktop ? 'w-[min(320px,calc(100vw-24px))]' : 'inset-x-3 bottom-3 top-auto',
         )}
         style={isDesktop ? { left: desktop.left, top: desktop.top } : undefined}
