@@ -68,6 +68,7 @@ jobs:
     needs: deploy-config
     if: needs.deploy-config.outputs.enabled == 'true'
     runs-on: ubuntu-latest
+    continue-on-error: true
 
     env:
       VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
