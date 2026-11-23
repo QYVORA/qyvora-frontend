@@ -166,7 +166,6 @@ const incidentsSchema = listEnvelopeSchema;
 const cpTransactionsSchema = listEnvelopeSchema;
 const instructorCohortsSchema = listEnvelopeSchema;
 const qoseRegistrationsSchema = listEnvelopeSchema;
-const projectsSchema = listEnvelopeSchema;
 
 const landingStatsSchema = z.object({
   stats: z.object({
@@ -217,12 +216,84 @@ const authResponseSchema = z.object({
   passwordChangeToken: z.string().optional(),
 }).passthrough();
 
-const adminOverviewSchema = z.object({
-  users: record.optional(),
-  bootcamps: unknownArray.default([]),
-  revenue: record.optional(),
-  security: record.optional(),
+const safeCountSchema = z.number().finite().nonnegative().default(0);
+
+const adminOverviewSignupSchema = z.object({
+  id: z.string().default(''),
+  name: z.string().default(''),
+  email: z.string().default(''),
+  createdAt: z.string().default(''),
 }).passthrough();
+
+const adminOverviewBootcampSchema = z.object({
+  enrolled: safeCountSchema,
+  active: safeCountSchema,
+  engagementCurrentModule: safeCountSchema,
+  currentModuleId: z.union([z.string(), z.number()]).nullable().default(null),
+}).passthrough();
+
+export const adminOverviewSchema = z.object({
+  users: z.object({
+    total: safeCountSchema,
+    active24h: safeCountSchema,
+    byRole: z.record(z.string(), safeCountSchema).default({}),
+  }).passthrough().default({ total: 0, active24h: 0, byRole: {} }),
+  recentSignups: z.array(adminOverviewSignupSchema).default([]),
+  newSignupsWeek: safeCountSchema,
+  totalCpMinted: safeCountSchema,
+  bootcampEnrollmentRate: z.number().finite().min(0).max(1).default(0),
+  chainReachable: z.enum(['not_configured', 'reachable', 'unreachable']).default('not_configured'),
+  systemHealth: z.object({
+    mongodb: z.boolean().default(false),
+    incidentsOpen: safeCountSchema,
+    incidentsCriticalOpen: safeCountSchema,
+    blockedAccounts: safeCountSchema,
+    authFailures24h: safeCountSchema,
+    serverErrors24h: safeCountSchema,
+    bootcamp: adminOverviewBootcampSchema.nullable().default(null),
+  }).passthrough().default({
+    mongodb: false,
+    incidentsOpen: 0,
+    incidentsCriticalOpen: 0,
+    blockedAccounts: 0,
+    authFailures24h: 0,
+    serverErrors24h: 0,
+    bootcamp: null,
+  }),
+}).passthrough();
+
+export const adminSecuritySummarySchema = z.object({
+  events24h: safeCountSchema,
+  uniqueIps24h: safeCountSchema,
+  authFailures24h: safeCountSchema,
+  topActions: z.array(z.object({
+    action: z.string().default(''),
+    count: safeCountSchema,
+  }).passthrough()).default([]),
+  topPaths: z.array(z.object({
+    path: z.string().default(''),
+    count: safeCountSchema,
+  }).passthrough()).default([]),
+  macAddressNote: z.string().default(''),
+}).passthrough();
+
+export const adminSecurityEventsSchema = z.object({
+  items: z.array(z.object({
+    id: z.string().default(''),
+    createdAt: z.string().default(''),
+    eventType: z.string().default(''),
+    action: z.string().default(''),
+    path: z.string().default(''),
+    statusCode: z.number().finite().default(0),
+    ipAddress: z.string().default(''),
+    requestId: z.string().optional(),
+  }).passthrough()).default([]),
+  total: safeCountSchema,
+}).passthrough();
+
+export type AdminOverviewResponse = z.infer<typeof adminOverviewSchema>;
+export type AdminSecuritySummary = z.infer<typeof adminSecuritySummarySchema>;
+export type AdminSecurityEventsResponse = z.infer<typeof adminSecurityEventsSchema>;
 
 export const cpCatalogItemSchema = z.object({
   sku: z.string().min(1),
@@ -406,7 +477,8 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/admin\/overview$/, schema: adminOverviewSchema },
   { method: 'GET', pattern: /^\/admin\/users$/, schema: listEnvelopeSchema },
   { method: 'GET', pattern: /^\/admin\/cp-products$/, schema: listEnvelopeSchema },
-  { method: 'GET', pattern: /^\/admin\/security\/summary$/, schema: record },
+  { method: 'GET', pattern: /^\/admin\/security\/summary$/, schema: adminSecuritySummarySchema },
+  { method: 'GET', pattern: /^\/admin\/security\/events$/, schema: adminSecurityEventsSchema },
   { method: 'GET', pattern: /^\/admin\/incidents$/, schema: incidentsSchema },
   { method: 'GET', pattern: /^\/admin\/audit-log$/, schema: auditLogSchema },
   { method: 'GET', pattern: /^\/admin\/contact-messages$/, schema: contactMessagesSchema },
@@ -416,7 +488,6 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/admin\/instructor\/cohorts\/[^/]+$/, schema: instructorCohortsSchema },
   { method: 'GET', pattern: /^\/admin\/cp\/transactions$/, schema: cpTransactionsSchema },
   { method: 'GET', pattern: /^\/admin\/bootcamp\/control-panel$/, schema: record },
-  { method: 'GET', pattern: /^\/admin\/projects$/, schema: projectsSchema },
 ];
 
 export type StudentOverview = z.infer<typeof overviewSchema>;

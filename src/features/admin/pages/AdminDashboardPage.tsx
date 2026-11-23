@@ -20,38 +20,43 @@ import IncidentsTab from '../components/dashboard/IncidentsTab';
 import QoseTab from '../components/dashboard/QoseTab';
 import TemplatesPage from './certificates/TemplatesPage';
 import ADMIN_PATH from '@/shared/utils/adminPath';
-import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { SyncIndicator } from '@/shared/components/dashboard';
 import {
+  type AdminOverviewResponse,
+  type AdminSecurityEventsResponse,
+  type AdminSecuritySummary,
+} from '@/core/services/responseSchemas';
+import {
   type AdminTab, type AdminUser, type CPProduct,
   type SecurityEventItem,
   isUserBlocked,
 } from '../types/admin.types';
+import {
+  type AdminTranslationKey,
+  useTranslation,
+} from '../components/dashboard/useTranslation';
 
 export type SectionStatus = 'loading' | 'loaded' | 'error';
 
-export interface OverviewData {
-  users: { total: number; active24h: number; byRole: Record<string, number> };
-  recentSignups: Array<{ id: string; name: string; email: string; createdAt: string }>;
-  newSignupsWeek: number;
-  totalCpMinted: number;
-  bootcampEnrollmentRate: number;
-  chainReachable: boolean | string;
-  systemHealth?: {
-    mongodb: boolean;
-    blockedAccounts: number;
-    incidentsOpen: number;
-    incidentsCriticalOpen: number;
-    authFailures24h: number;
-    serverErrors24h: number;
-    bootcamp?: { enrolled: number; active: number; engagementCurrentModule: number; currentModuleId: number | null };
-  };
+export type OverviewData = AdminOverviewResponse;
+
+type SectionKey = 'overview' | 'users' | 'cp' | 'securitySummary' | 'securityEvents';
+
+interface ProductForm {
+  id?: string;
+  title: string;
+  description: string;
+  cpPrice: number | string;
+  type: string;
+  sortOrder: number | string;
+  isActive: boolean;
+  isFree: boolean;
 }
 
-const INITIAL_STATUSES: Record<'overview' | 'users' | 'cp' | 'securitySummary' | 'securityEvents', SectionStatus> = {
+const INITIAL_STATUSES: Record<SectionKey, SectionStatus> = {
   overview: 'loading',
   users: 'loading',
   cp: 'loading',
@@ -59,15 +64,53 @@ const INITIAL_STATUSES: Record<'overview' | 'users' | 'cp' | 'securitySummary' |
   securityEvents: 'loading',
 };
 
-// ── Main component ────────────────────────────────────────────────────────────
+const TAB_LABEL_KEYS: Record<AdminTab, AdminTranslationKey> = {
+  overview: 'admin.tabs.overview',
+  users: 'admin.tabs.users',
+  bootcamps: 'admin.tabs.bootcamps',
+  instructor: 'admin.tabs.instructor',
+  zero_day: 'admin.tabs.zero_day',
+  cp: 'admin.tabs.cp',
+  inbox: 'admin.tabs.inbox',
+  broadcast: 'admin.tabs.broadcast',
+  audit: 'admin.tabs.audit',
+  security: 'admin.tabs.security',
+  incidents: 'admin.tabs.incidents',
+  certificates: 'admin.tabs.certificates',
+  qose: 'admin.tabs.qose',
+};
+
+const isAdminTab = (value: string | null): value is AdminTab =>
+  value !== null && value in TAB_LABEL_KEYS;
+
+const errorMessage = (error: unknown, fallback: string): string => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return fallback;
+  const response = (error as { response?: { data?: { error?: unknown } } }).response;
+  const message = response?.data?.error;
+  return typeof message === 'string' && message.trim() ? message : fallback;
+};
+
+const buildOverviewData = (payload: AdminOverviewResponse): OverviewData => ({
+  ...payload,
+  users: {
+    ...payload.users,
+    byRole: { ...payload.users.byRole },
+  },
+  recentSignups: payload.recentSignups.slice(0, 5).map((signup) => ({ ...signup })),
+  systemHealth: {
+    ...payload.systemHealth,
+    bootcamp: payload.systemHealth.bootcamp ? { ...payload.systemHealth.bootcamp } : null,
+  },
+});
+
 const AdminDashboardPage: React.FC = () => {
-  const { user } = useAuth();
+  const { t } = useTranslation();
   const { addToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Tab is driven by ?tab= URL param so topbar links work
-  const activeTab = (new URLSearchParams(location.search).get('tab') as AdminTab) || 'overview';
+  const tabParam = new URLSearchParams(location.search).get('tab');
+  const activeTab: AdminTab = isAdminTab(tabParam) ? tabParam : 'overview';
   const setActiveTab = (tab: AdminTab) => navigate(`${ADMIN_PATH}/dashboard?tab=${tab}`, { replace: true });
 
   const [loading, setLoading] = useState(true);
@@ -78,7 +121,7 @@ const AdminDashboardPage: React.FC = () => {
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [products, setProducts] = useState<CPProduct[]>([]);
-  const [securitySummary, setSecuritySummary] = useState<Record<string, unknown> | null>(null);
+  const [securitySummary, setSecuritySummary] = useState<AdminSecuritySummary | null>(null);
   const [securityEvents, setSecurityEvents] = useState<SecurityEventItem[]>([]);
   const [confirmDeleteUser, setConfirmDeleteUser] = useState<AdminUser | null>(null);
   const [confirmDeleteProduct, setConfirmDeleteProduct] = useState<string | null>(null);
@@ -90,86 +133,77 @@ const AdminDashboardPage: React.FC = () => {
     setSyncError('');
     setStatuses(INITIAL_STATUSES);
 
-    // Each section tracks its own outcome — a failed request renders an
-    // explicit "data unavailable" state instead of silently becoming empty.
     const [ovRes, usersRes, productsRes, summaryRes, eventsRes] = await Promise.allSettled([
-      request.get('/admin/overview'),
+      request.get<AdminOverviewResponse>('/admin/overview'),
       request.get('/admin/users'),
       request.get<{ items?: CPProduct[] }>('/admin/cp-products'),
-      request.get('/admin/security/summary'),
-      request.get<{ items?: SecurityEventItem[] }>('/admin/security/events?limit=50'),
+      request.get<AdminSecuritySummary>('/admin/security/summary'),
+      request.get<AdminSecurityEventsResponse>('/admin/security/events?limit=50'),
     ]);
 
-    const outcomes: Record<string, SectionStatus> = {
+    const outcomes: Record<SectionKey, SectionStatus> = {
       overview: ovRes.status === 'fulfilled' ? 'loaded' : 'error',
       users: usersRes.status === 'fulfilled' ? 'loaded' : 'error',
       cp: productsRes.status === 'fulfilled' ? 'loaded' : 'error',
       securitySummary: summaryRes.status === 'fulfilled' ? 'loaded' : 'error',
       securityEvents: eventsRes.status === 'fulfilled' ? 'loaded' : 'error',
     };
-    setStatuses(outcomes as typeof INITIAL_STATUSES);
+    setStatuses(outcomes);
 
-    if (ovRes.status === 'fulfilled') {
-      const ov: any = ovRes.value?.data || {};
-      const signups: any[] = Array.isArray(ov.recentSignups) ? ov.recentSignups : [];
-      setOverview({
-        users: { total: ov.users?.total || 0, active24h: ov.users?.active24h || 0, byRole: ov.users?.byRole || {} },
-        recentSignups: signups.slice(0, 5),
-        newSignupsWeek: Number(ov.newSignupsWeek ?? 0),
-        totalCpMinted: Number(ov.totalCpMinted ?? 0),
-        bootcampEnrollmentRate: Number(ov.bootcampEnrollmentRate ?? 0),
-        chainReachable: ov.chainReachable ?? true,
-        systemHealth: ov.systemHealth,
-      });
-    }
+    if (ovRes.status === 'fulfilled') setOverview(buildOverviewData(ovRes.value.data));
 
     if (usersRes.status === 'fulfilled') {
-      setUsers(Array.isArray(usersRes.value?.data) ? (usersRes.value.data as AdminUser[]) : []);
+      setUsers(Array.isArray(usersRes.value.data) ? (usersRes.value.data as AdminUser[]) : []);
     }
 
     if (productsRes.status === 'fulfilled') {
-      setProducts(Array.isArray(productsRes.value?.data?.items) ? productsRes.value.data.items : []);
+      setProducts(Array.isArray(productsRes.value.data.items) ? productsRes.value.data.items : []);
     }
 
-    if (summaryRes.status === 'fulfilled') {
-      setSecuritySummary((summaryRes.value?.data as Record<string, unknown>) || null);
-    }
+    if (summaryRes.status === 'fulfilled') setSecuritySummary(summaryRes.value.data);
 
     if (eventsRes.status === 'fulfilled') {
-      setSecurityEvents(Array.isArray(eventsRes.value?.data?.items) ? eventsRes.value.data.items : []);
+      setSecurityEvents(eventsRes.value.data.items.map((item) => ({
+        id: item.id,
+        createdAt: item.createdAt,
+        eventType: item.eventType,
+        action: item.action,
+        path: item.path,
+        statusCode: item.statusCode,
+        ipAddress: item.ipAddress,
+        requestId: item.requestId,
+      })));
     }
 
-    if (Object.values(outcomes).some((s) => s === 'error')) setSyncError("Failed to sync. Some data may be stale.");
+    if (Object.values(outcomes).some((status) => status === 'error')) setSyncError(t('admin.syncError'));
     setLastSync(new Date().toLocaleTimeString());
     setLoading(false);
   };
 
   useEffect(() => { void loadAll(); }, []);
 
-  // ── Actions ───────────────────────────────────────────────────────────────────
-
   const patchUser = async (id: string, payload: Record<string, unknown>, msg: string) => {
     try {
       await request.patch(`/admin/users/${encodeURIComponent(id)}`, payload);
       addToast(msg, 'success');
       await loadAll();
-    } catch (e: any) { addToast(e?.response?.data?.error || "Update failed", 'error'); }
+    } catch (error) {
+      addToast(errorMessage(error, t('admin.updateFailed')), 'error');
+    }
   };
 
   const handleUserBlockToggle = async (target: AdminUser) => {
     const wasBlocked = isUserBlocked(target);
     try {
       const res = await request.patch<{ audited?: boolean }>(`/admin/users/${encodeURIComponent(target.id)}/block`, { blocked: !wasBlocked });
-      // The action succeeds even when the audit write failed — surface that
-      // as a warning instead of reporting silent success.
-      if (res?.data?.audited === false) {
-        addToast("Action applied, but its audit entry could not be written. Please verify and retry.", 'warning');
+      if (res.data.audited === false) {
+        addToast(t('admin.audit.unauditedWarning'), 'warning');
       } else {
-        addToast(wasBlocked ? "User unblocked" : "User blocked", 'success');
+        addToast(wasBlocked ? t('admin.users.unblocked') : t('admin.users.blockedToast'), 'success');
       }
       await loadAll();
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Block action failed", 'error');
+    } catch (error) {
+      addToast(errorMessage(error, t('admin.users.blockFailed')), 'error');
       await loadAll();
     }
   };
@@ -177,47 +211,59 @@ const AdminDashboardPage: React.FC = () => {
   const handleDeleteUserConfirmed = async (target: AdminUser) => {
     try {
       await request.delete(`/admin/users/${encodeURIComponent(target.id)}`);
-      addToast("User deleted", 'success');
+      addToast(t('admin.users.deletedToast'), 'success');
       await loadAll();
-    } catch (e: any) { addToast(e?.response?.data?.error || "Delete failed", 'error'); }
+    } catch (error) {
+      addToast(errorMessage(error, t('admin.users.deleteFailed')), 'error');
+    }
   };
 
-  const saveProduct = async (form: any, coverFile: File | null, productFile: File | null) => {
+  const saveProduct = async (form: ProductForm, coverFile: File | null, productFile: File | null) => {
     try {
       let coverUrl = '';
       if (coverFile) {
         const fd = new FormData(); fd.append('file', coverFile);
         const res = await request.post<{ relativeUrl?: string; url?: string }>('/admin/uploads/cp-product-images', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
-        coverUrl = String(res.data?.relativeUrl || res.data?.url || '');
+        coverUrl = String(res.data.relativeUrl || res.data.url || '');
       }
 
-      let fileMeta = null;
+      let fileMeta: { fileId: string; fileName: string; fileSize: number; fileMime: string } | null = null;
       if (productFile) {
         const fd = new FormData(); fd.append('file', productFile);
         const res = await request.post<{ fileId?: string; originalName?: string; size?: number; mime?: string }>('/admin/uploads/cp-products', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
-        fileMeta = { fileId: String(res.data?.fileId || ''), fileName: String(res.data?.originalName || ''), fileSize: Number(res.data?.size || 0), fileMime: String(res.data?.mime || '') };
+        fileMeta = {
+          fileId: String(res.data.fileId || ''),
+          fileName: String(res.data.originalName || ''),
+          fileSize: Number(res.data.size || 0),
+          fileMime: String(res.data.mime || ''),
+        };
       }
 
-      if (!form.id && !fileMeta) { addToast("Product PDF is required for new products.", 'error'); return; }
+      if (!form.id && !fileMeta) { addToast(t('admin.market.pdfRequired'), 'error'); return; }
 
       const payload: Record<string, unknown> = {
-        title: form.title, description: form.description,
+        title: form.title,
+        description: form.description,
         cpPrice: form.isFree ? 0 : Number(form.cpPrice || 0),
-        type: form.type, sortOrder: Number(form.sortOrder || 0),
-        isActive: form.isActive, isFree: form.isFree,
+        type: form.type,
+        sortOrder: Number(form.sortOrder || 0),
+        isActive: form.isActive,
+        isFree: form.isFree,
       };
       if (coverUrl) payload.coverUrl = coverUrl;
       if (fileMeta) Object.assign(payload, fileMeta);
 
       if (form.id) {
         await request.patch(`/admin/cp-products/${encodeURIComponent(form.id)}`, payload);
-        addToast("Product updated", 'success');
+        addToast(t('admin.market.productUpdated'), 'success');
       } else {
         await request.post('/admin/cp-products', payload);
-        addToast("Product created", 'success');
+        addToast(t('admin.market.productCreated'), 'success');
       }
       await loadAll();
-    } catch (e: any) { addToast(e?.response?.data?.error || "Failed to save product", 'error'); }
+    } catch (error) {
+      addToast(errorMessage(error, t('admin.market.saveFailed')), 'error');
+    }
   };
 
   const deleteProduct = async (id: string) => {
@@ -226,68 +272,56 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleDeleteProductConfirmed = async () => {
     if (!confirmDeleteProduct) return;
-    try { await request.delete(`/admin/cp-products/${encodeURIComponent(confirmDeleteProduct)}`); addToast("Product deleted", 'success'); await loadAll(); }
-    catch (e: any) { addToast(e?.response?.data?.error || "Failed to delete product", 'error'); }
-    finally { setConfirmDeleteProduct(null); }
+    try {
+      await request.delete(`/admin/cp-products/${encodeURIComponent(confirmDeleteProduct)}`);
+      addToast(t('admin.market.productDeleted'), 'success');
+      await loadAll();
+    } catch (error) {
+      addToast(errorMessage(error, t('admin.market.deleteFailed')), 'error');
+    } finally {
+      setConfirmDeleteProduct(null);
+    }
   };
 
-  // ── Tab label lookup ─────────────────────────────────────────────────────────
-  const TAB_LABELS: Record<AdminTab, string> = {
-    overview: 'Overview',
-    users: 'Users', bootcamps: 'Bootcamps', instructor: 'Instructor',
-    zero_day: 'Market', cp: 'Points',
-    inbox: 'Inbox', broadcast: 'Broadcast', audit: 'Audit',
-    security: 'Security', incidents: 'Incidents',
-    certificates: 'Certificates', qose: 'QOSE',
-  };
-  const activeLabel = TAB_LABELS[activeTab] ?? 'Overview';
+  const activeLabel = t(TAB_LABEL_KEYS[activeTab]);
 
-  // ── Render ────────────────────────────────────────────────────────────────────
   if (loading) return null;
 
   return (
     <>
-    <SEO title="Admin Dashboard" description="QYVORA administrator control panel." noindex />
-    <div className="bg-canvas text-text-primary">
-      <PageBody spacing="sections">
-
-        {/* ── Page header ─────────────────────────────────────────────── */}
-        <PageHeader
-          kicker={`${"ADMIN"} · ${"Admin Console"}`}
-          title={activeLabel}
-          description={loading ? "Synchronizing encrypted data…" : `Managing the ${activeLabel.toLowerCase()} module.`}
-          actions={
-            <div className="flex items-center gap-3 sm:gap-5 shrink-0">
-              {overview && (
-                <div className="hidden sm:flex items-center gap-5">
-                  <div className="text-right">
-                    <div className="font-mono text-sm font-black text-accent leading-none tabular-nums">{overview.users.total}</div>
-                    <div className="mt-1 text-xs font-black uppercase tracking-widest text-text-muted">{"Users"}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-mono text-sm font-black text-accent leading-none tabular-nums">{products.length}</div>
-                    <div className="mt-1 text-xs font-black uppercase tracking-widest text-text-muted">{"Market"}</div>
-                  </div>
-                </div>
-              )}
+      <SEO title={t('admin.seo.title')} description={t('admin.seo.description')} noindex />
+      <div className="bg-canvas text-text-primary">
+        <PageBody spacing="sections">
+          <PageHeader
+            kicker={`${t('admin.kicker.admin')} · ${t('admin.kicker.console')}`}
+            title={activeLabel}
+            description={t('admin.managing', { section: activeLabel.toLowerCase() })}
+            actions={
               <Button
                 variant="secondary"
                 size="sm"
                 onClick={() => void loadAll()}
-                icon={<RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />}
+                icon={<RefreshCw className="w-4 h-4" />}
               >
-                {loading ? "Synchronizing encrypted data…" : "Refresh"}
+                {t('admin.refresh')}
               </Button>
-            </div>
-          }
-        />
+            }
+          />
 
-        {/* ── MAIN CONTENT ────────────────────────────────────────────── */}
-        <div>
-            {/* ── OVERVIEW ──────────────────────────────────────────────── */}
-            {activeTab === 'overview' && <OverviewTab data={overview} status={statuses.overview} onRetry={() => void loadAll()} />}
+          <div>
+            {activeTab === 'overview' && (
+              <OverviewTab
+                data={overview}
+                status={statuses.overview}
+                onRetry={() => void loadAll()}
+                onNavigateTab={setActiveTab}
+                securitySummary={securitySummary}
+                summaryStatus={statuses.securitySummary}
+                securityEvents={securityEvents}
+                eventsStatus={statuses.securityEvents}
+              />
+            )}
 
-            {/* ── USERS ─────────────────────────────────────────────────── */}
             {activeTab === 'users' && (
               <UsersTab
                 users={users}
@@ -301,15 +335,12 @@ const AdminDashboardPage: React.FC = () => {
               />
             )}
 
-            {/* ── BOOTCAMPS ─────────────────────────────────────────────── */}
             {activeTab === 'bootcamps' && <BootcampAccessPanel addToast={addToast} />}
 
-            {/* ── QOSE REGISTRATIONS ────────────────────────────────────── */}
             {activeTab === 'qose' && <QoseTab />}
 
             {activeTab === 'instructor' && <InstructorTab />}
 
-            {/* ── ZERO-DAY MARKET ───────────────────────────────────────── */}
             {activeTab === 'zero_day' && (
               <ZeroDayMarketTab
                 products={products}
@@ -320,25 +351,18 @@ const AdminDashboardPage: React.FC = () => {
               />
             )}
 
-            {/* ── POINTS / CP ANALYTICS ────────────────────────────────── */}
             {activeTab === 'cp' && <CpAnalytics users={users} addToast={addToast} />}
 
-            {/* ── INBOX (Contacts + Service Requests) ──────────────────── */}
             {activeTab === 'inbox' && <InboxTab />}
 
-            {/* ── BROADCAST ─────────────────────────────────────────────── */}
             {activeTab === 'broadcast' && <BroadcastTab />}
 
-            {/* ── AUDIT LOG ─────────────────────────────────────────────── */}
             {activeTab === 'audit' && <AuditLogTab />}
 
-            {/* ── INCIDENTS ─────────────────────────────────────────────── */}
             {activeTab === 'incidents' && <IncidentsTab />}
 
-            {/* ── CERTIFICATES ─────────────────────────────────────────── */}
             {activeTab === 'certificates' && <TemplatesPage />}
 
-            {/* ── SECURITY ──────────────────────────────────────────────── */}
             {activeTab === 'security' && (
               <SecurityTab
                 securitySummary={securitySummary}
@@ -348,35 +372,35 @@ const AdminDashboardPage: React.FC = () => {
                 onRetry={() => void loadAll()}
               />
             )}
-        </div>
+          </div>
 
-        <div className="mt-6">
-          <SyncIndicator lastSync={lastSync} error={syncError} onRetry={() => void loadAll()} />
-        </div>
-      </PageBody>
-    </div>
+          <div className="mt-6">
+            <SyncIndicator lastSync={lastSync} error={syncError} onRetry={() => void loadAll()} />
+          </div>
+        </PageBody>
+      </div>
 
-    <ConfirmDialog
-      open={confirmDeleteUser !== null}
-      onOpenChange={(open) => { if (!open) setConfirmDeleteUser(null); }}
-      title={"Authorize User Termination"}
-      description={"Are you sure you want to permanently delete this user? This action cannot be undone."}
-      confirmLabel={"Terminate"}
-      cancelLabel={"Abort"}
-      destructive
-      onConfirm={() => { if (confirmDeleteUser) void handleDeleteUserConfirmed(confirmDeleteUser); }}
-    />
+      <ConfirmDialog
+        open={confirmDeleteUser !== null}
+        onOpenChange={(open) => { if (!open) setConfirmDeleteUser(null); }}
+        title={t('admin.confirm.deleteUserTitle')}
+        description={t('admin.confirm.deleteUserDescription')}
+        confirmLabel={t('admin.confirm.terminate')}
+        cancelLabel={t('admin.confirm.abort')}
+        destructive
+        onConfirm={() => { if (confirmDeleteUser) void handleDeleteUserConfirmed(confirmDeleteUser); }}
+      />
 
-    <ConfirmDialog
-      open={confirmDeleteProduct !== null}
-      onOpenChange={(open) => { if (!open) setConfirmDeleteProduct(null); }}
-      title={"Delete Product"}
-      description={"Are you sure you want to delete this product? This action cannot be undone."}
-      confirmLabel={"Delete"}
-      cancelLabel={"Cancel"}
-      destructive
-      onConfirm={handleDeleteProductConfirmed}
-    />
+      <ConfirmDialog
+        open={confirmDeleteProduct !== null}
+        onOpenChange={(open) => { if (!open) setConfirmDeleteProduct(null); }}
+        title={t('admin.confirm.deleteProductTitle')}
+        description={t('admin.confirm.deleteProductDescription')}
+        confirmLabel={t('admin.confirm.delete')}
+        cancelLabel={t('admin.confirm.cancel')}
+        destructive
+        onConfirm={handleDeleteProductConfirmed}
+      />
     </>
   );
 };

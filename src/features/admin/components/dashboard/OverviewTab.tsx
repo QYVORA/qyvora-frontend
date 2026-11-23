@@ -1,146 +1,352 @@
-import { Users, Activity, UserPlus, Award, BookOpen, XCircle, Server, ShieldAlert, Ban } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { IconCheck } from '@/shared/components/icons';
-import { StatCard, DataTable } from '@/shared/components/dashboard';
+import { Activity, Ban, Database, Link2, Server, ShieldAlert, UserPlus, Users } from 'lucide-react';
+import { Badge, Button, EmptyState, ErrorState, Progress, RuleHeading, SectionCard, StatStrip } from '@/shared/components/ui';
+import type { StatStripCell } from '@/shared/components/ui';
+import { DataTable } from '@/shared/components/dashboard';
 import type { Column } from '@/shared/components/dashboard';
-import { ErrorState } from '@/shared/components/ui';
+import TwoColumn from '@/shared/components/layout/TwoColumn';
+import type { AdminSecuritySummary } from '@/core/services/responseSchemas';
+import type { AdminTab, SecurityEventItem } from '../../types/admin.types';
 import type { OverviewData, SectionStatus } from '../../pages/AdminDashboardPage';
+import {
+  type AdminTranslationKey,
+  useTranslation,
+} from './useTranslation';
 
 interface OverviewTabProps {
   data: OverviewData | null;
   status: SectionStatus;
   onRetry: () => void;
+  onNavigateTab: (tab: AdminTab) => void;
+  securitySummary?: AdminSecuritySummary | null;
+  summaryStatus?: SectionStatus;
+  securityEvents?: SecurityEventItem[];
+  eventsStatus?: SectionStatus;
 }
 
-const OverviewTab = ({ data, status, onRetry }: OverviewTabProps) => {
+type HealthTone = 'ok' | 'attention' | 'neutral';
+type HealthRow = { key: string; label: string; value: string; tone: HealthTone };
+
+const CHAIN_LABEL_KEYS: Record<OverviewData['chainReachable'], AdminTranslationKey> = {
+  reachable: 'admin.chain.reachable',
+  unreachable: 'admin.chain.unreachable',
+  not_configured: 'admin.chain.not_configured',
+};
+
+const formatDate = (value: string): string => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString();
+};
+
+const formatDateTime = (value: string): string => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString();
+};
+
+const OverviewTab = ({
+  data,
+  status,
+  onRetry,
+  onNavigateTab,
+  securitySummary,
+  summaryStatus = 'loaded',
+  securityEvents = [],
+  eventsStatus = 'loaded',
+}: OverviewTabProps) => {
+  const { t } = useTranslation();
 
   if (status === 'error') {
-    return <ErrorState message={"Overview data could not be loaded."} title={"Data currently unavailable"} />;
+    return (
+      <div className="space-y-4">
+        <ErrorState
+          title={t('admin.overview.unavailableTitle')}
+          message={t('admin.overview.unavailable')}
+          severity="error"
+        />
+        <Button variant="secondary" size="sm" onClick={onRetry}>
+          {t('admin.common.retry')}
+        </Button>
+      </div>
+    );
   }
 
   if (status === 'loading' || !data) return null;
 
   const health = data.systemHealth;
+  const bootcamp = health.bootcamp;
+  const chainLabel = t(CHAIN_LABEL_KEYS[data.chainReachable]);
+  const chainVariant: 'accent' | 'danger' | 'default' =
+    data.chainReachable === 'reachable'
+      ? 'accent'
+      : data.chainReachable === 'unreachable'
+        ? 'danger'
+        : 'default';
 
-  const statCards = [
-    { icon: <Users className="w-5 h-5 text-text-muted" />, label: "Total Users", value: data.users.total, accent: false },
-    { icon: <Activity className="w-5 h-5 text-accent" />, label: "Active 24h", value: data.users.active24h, accent: true },
-    { icon: <UserPlus className="w-5 h-5 text-text-muted" />, label: "New This Week", value: data.newSignupsWeek, accent: false },
-    { icon: <Award className="w-5 h-5 text-accent" />, label: "Total CP Minted", value: Number(data.totalCpMinted).toLocaleString(), accent: true },
-    { icon: <BookOpen className="w-5 h-5 text-text-muted" />, label: "Bootcamp Enrollment", value: `${Math.round(data.bootcampEnrollmentRate * 100)}%`, accent: false },
+  const primaryStats: StatStripCell[] = [
+    { key: 'users', label: t('admin.overview.totalUsers'), value: data.users.total, icon: <Users />, accent: true },
+    { key: 'active', label: t('admin.overview.active24h'), value: data.users.active24h, icon: <Activity /> },
+    { key: 'week', label: t('admin.overview.newThisWeek'), value: data.newSignupsWeek, icon: <UserPlus /> },
+    { key: 'cp', label: t('admin.overview.totalCpMinted'), value: data.totalCpMinted.toLocaleString(), icon: <Activity /> },
     {
-      icon: data.chainReachable === 'unreachable' ? <XCircle className="w-5 h-5 text-danger" /> : data.chainReachable === true ? <IconCheck size={20} className="text-accent" /> : <Server className="w-5 h-5 text-text-muted" />,
-      label: "Chain Status",
-      value:
-        data.chainReachable === 'unreachable'
-          ? "Unreachable"
-          : data.chainReachable === 'not_configured'
-            ? "Not configured"
-            : "Reachable",
-      accent: data.chainReachable !== 'unreachable',
-    },
-  ];
-
-  const healthCards = health ? [
-    {
-      icon: <Server className={`w-5 h-5 ${health.mongodb ? 'text-accent' : 'text-danger'}`} />,
-      label: "Database",
-      value: health.mongodb ? "Connected" : "Degraded",
-      accent: health.mongodb,
-    },
-    {
-      icon: <ShieldAlert className="w-5 h-5 text-text-muted" />,
-      label: "Open incidents",
-      value: `${health.incidentsOpen}${health.incidentsCriticalOpen > 0 ? ` · ${health.incidentsCriticalOpen} ${"critical"}` : ''}`,
-      accent: false,
-    },
-    {
-      icon: <Ban className="w-5 h-5 text-text-muted" />,
-      label: "Blocked accounts",
-      value: health.blockedAccounts,
-      accent: false,
-    },
-    {
-      icon: <ShieldAlert className="w-5 h-5 text-accent" />,
-      label: "Auth failures (24h)",
-      value: health.authFailures24h,
+      key: 'enrollment',
+      label: t('admin.overview.bootcampEnrollment'),
+      value: `${Math.round(data.bootcampEnrollmentRate * 100)}%`,
+      icon: <Users />,
       accent: true,
     },
-    {
-      icon: <XCircle className={`w-5 h-5 ${health.serverErrors24h > 0 ? 'text-danger' : 'text-text-muted'}`} />,
-      label: "Server errors (24h)",
-      value: health.serverErrors24h,
-      accent: false,
-    },
-  ] : [];
-
-  const signupColumns: Column<OverviewData['recentSignups'][number]>[] = [
-    { key: 'name', header: "Name", render: (u) => <div><div className="text-sm font-bold text-text-primary">{u.name || "Unknown"}</div><div className="text-xs text-text-muted font-mono">{u.email}</div></div> },
-    { key: 'createdAt', header: "Date", render: (u) => <span className="text-xs text-text-muted font-mono">{new Date(u.createdAt).toLocaleDateString()}</span>, className: 'text-right' },
   ];
 
-  const signupMobileCard = (u: OverviewData['recentSignups'][number]) => (
-    <div className="bg-surface border border-border-subtle rounded-2xl p-4 space-y-2">
+  const roles = Object.entries(data.users.byRole)
+    .filter(([, count]) => count > 0)
+    .sort(([, left], [, right]) => right - left);
+
+  const healthRows: HealthRow[] = [
+    {
+      key: 'database',
+      label: t('admin.overview.databaseStatus'),
+      value: health.mongodb ? t('admin.overview.connected') : t('admin.overview.degraded'),
+      tone: health.mongodb ? 'ok' : 'attention',
+    },
+    {
+      key: 'chain',
+      label: t('admin.overview.chainStatus'),
+      value: chainLabel,
+      tone: data.chainReachable === 'reachable' ? 'ok' : data.chainReachable === 'unreachable' ? 'attention' : 'neutral',
+    },
+    {
+      key: 'incidents',
+      label: t('admin.overview.openIncidents'),
+      value: `${health.incidentsOpen}${health.incidentsCriticalOpen > 0 ? ` · ${t('admin.overview.critical', { count: health.incidentsCriticalOpen })}` : ''}`,
+      tone: health.incidentsOpen > 0 ? 'attention' : 'ok',
+    },
+    {
+      key: 'blocked',
+      label: t('admin.overview.blockedAccounts'),
+      value: String(health.blockedAccounts),
+      tone: health.blockedAccounts > 0 ? 'attention' : 'neutral',
+    },
+    {
+      key: 'auth',
+      label: t('admin.overview.authFailures24h'),
+      value: String(health.authFailures24h),
+      tone: health.authFailures24h > 0 ? 'attention' : 'ok',
+    },
+    {
+      key: 'server',
+      label: t('admin.overview.serverErrors24h'),
+      value: String(health.serverErrors24h),
+      tone: health.serverErrors24h > 0 ? 'attention' : 'ok',
+    },
+  ];
+
+  const topPaths = (securitySummary?.topPaths ?? []).slice(0, 3);
+  const latestEvents = securityEvents.slice(0, 3);
+
+  const signupColumns: Column<OverviewData['recentSignups'][number]>[] = [
+    {
+      key: 'name',
+      header: t('admin.table.name'),
+      render: (signup) => (
+        <div className="min-w-0">
+          <div className="truncate text-sm text-text-primary">{signup.name || t('admin.common.unknown')}</div>
+          <div className="truncate type-meta text-text-muted">{signup.email}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'createdAt',
+      header: t('admin.table.date'),
+      className: 'text-right',
+      render: (signup) => <span className="type-meta text-text-muted tabular-nums">{formatDate(signup.createdAt)}</span>,
+    },
+  ];
+
+  const signupMobileCard = (signup: OverviewData['recentSignups'][number]) => (
+    <div className="rounded-2xl border border-border-subtle bg-surface p-4">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-sm font-bold text-text-primary truncate">{u.name || "Unknown"}</div>
-          <div className="text-xs text-text-muted font-mono truncate">{u.email}</div>
+          <div className="truncate text-sm text-text-primary">{signup.name || t('admin.common.unknown')}</div>
+          <div className="truncate type-meta text-text-muted">{signup.email}</div>
         </div>
-        <span className="text-xs text-text-muted font-mono whitespace-nowrap shrink-0">{new Date(u.createdAt).toLocaleDateString()}</span>
+        <span className="shrink-0 type-meta text-text-muted tabular-nums">{formatDate(signup.createdAt)}</span>
       </div>
     </div>
   );
 
-  const StatSection = ({ title, className, children }: { title: string; className: string; children: ReactNode }) => (
-    <section>
-      <h3 className="mb-3 type-label text-accent uppercase tracking-[0.12em] font-black">{title}</h3>
-      <div className={className}>{children}</div>
-    </section>
-  );
-
   return (
-    <div className="space-y-8">
-      <StatSection title={"Platform"} className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))]">
-        {statCards.map((card) => (
-          <StatCard key={card.label} icon={card.icon} label={card.label} value={card.value} accent={card.accent} />
-        ))}
-      </StatSection>
+    <div className="space-y-6">
+      <section className="space-y-4">
+        <RuleHeading
+          action={<Badge pill variant={chainVariant}>{chainLabel}</Badge>}
+        >
+          {t('admin.sections.platform')}
+        </RuleHeading>
+        <p className="type-body-sm text-text-muted">{t('admin.overview.platformDescription')}</p>
+        <StatStrip cells={primaryStats} label={t('admin.sections.platform')} />
+      </section>
 
-      {health && healthCards.length > 0 && (
-        <StatSection title={"System health"} className="grid grid-cols-2 gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))]">
-          {healthCards.map((card) => (
-            <StatCard key={card.label} icon={card.icon} label={card.label} value={card.value} accent={card.accent} />
-          ))}
-        </StatSection>
-      )}
+      <TwoColumn split="dash">
+        <div className="min-w-0 space-y-6">
+          <SectionCard
+            title={t('admin.sections.recentSignups')}
+            icon={<UserPlus />}
+            actions={
+              <Button variant="ghost" size="sm" onClick={() => onNavigateTab('users')}>
+                {t('admin.common.viewAll')}
+              </Button>
+            }
+          >
+            <DataTable
+              data={data.recentSignups}
+              columns={signupColumns}
+              keyExtractor={(signup) => signup.id || signup.email}
+              mobileCard={signupMobileCard}
+              emptyTitle={t('admin.overview.noRecentSignups')}
+              pageSize={5}
+              minWidth="min-w-[400px]"
+            />
+          </SectionCard>
 
-      {health?.bootcamp && (
-        <StatSection title={"Bootcamp health"} className="grid grid-cols-2 gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))]">
-          <StatCard icon={<BookOpen className="w-5 h-5 text-text-muted" />} label={"Bootcamp enrolled"} value={health.bootcamp.enrolled} />
-          <StatCard icon={<Activity className="w-5 h-5 text-accent" />} label={"Bootcamp active"} value={health.bootcamp.active} accent />
-          <StatCard icon={<Users className="w-5 h-5 text-text-muted" />} label={"In current module"} value={health.bootcamp.engagementCurrentModule} />
-          <StatCard
-            icon={<BookOpen className="w-5 h-5 text-accent" />}
-            label={"Current module"}
-            value={health.bootcamp.currentModuleId != null ? String(health.bootcamp.currentModuleId).padStart(2, '0') : '-'}
-            accent
-          />
-        </StatSection>
-      )}
-
-      <StatSection title={"Recent Signups"} className="grid grid-cols-1 gap-4">
-        <div className="rounded-2xl border border-border-subtle bg-surface p-5">
-          <DataTable
-            data={data.recentSignups}
-            columns={signupColumns}
-            keyExtractor={(u) => u.id}
-            mobileCard={signupMobileCard}
-            emptyTitle={"No recent signups"}
-            pageSize={5}
-            minWidth="min-w-[400px]"
-          />
+          <SectionCard title={t('admin.sections.roles')} icon={<Users />}>
+            {roles.length === 0 ? (
+              <EmptyState icon={<Users className="h-5 w-5" />} title={t('admin.overview.noRoleData')} />
+            ) : (
+              <div className="space-y-4">
+                {roles.map(([role, count]) => (
+                  <Progress
+                    key={role}
+                    label={role}
+                    value={count}
+                    max={data.users.total}
+                    showValue
+                    size="strip"
+                  />
+                ))}
+              </div>
+            )}
+          </SectionCard>
         </div>
-      </StatSection>
+
+        <div className="min-w-0 space-y-6">
+          <SectionCard title={t('admin.sections.health')} icon={<Activity />}>
+            <dl className="space-y-3">
+              {healthRows.map((row) => (
+                <div key={row.key} className="flex items-center justify-between gap-3 border-b border-border-subtle pb-3 last:border-0 last:pb-0">
+                  <dt className="type-label text-text-secondary">{row.label}</dt>
+                  <dd>
+                    <Badge
+                      pill
+                      variant={row.tone === 'ok' ? 'accent' : row.tone === 'attention' ? 'danger' : 'default'}
+                    >
+                      {row.value}
+                    </Badge>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </SectionCard>
+
+          <SectionCard title={t('admin.sections.bootcamp')} icon={<Users />}>
+            {bootcamp ? (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="type-label text-text-secondary">{t('admin.overview.currentModule')}</span>
+                  <Badge variant="accent">
+                    {bootcamp.currentModuleId == null
+                      ? t('admin.common.notAvailable')
+                      : t('admin.overview.moduleValue', { id: String(bootcamp.currentModuleId) })}
+                  </Badge>
+                </div>
+                <Progress
+                  label={t('admin.overview.bootcampEnrolled')}
+                  value={bootcamp.enrolled}
+                  max={data.users.total}
+                  showValue
+                  size="strip"
+                />
+                <Progress
+                  label={t('admin.overview.bootcampActive')}
+                  value={bootcamp.active}
+                  max={Math.max(bootcamp.enrolled, 1)}
+                  showValue
+                  size="strip"
+                />
+                <Progress
+                  label={t('admin.overview.bootcampEngagement')}
+                  value={bootcamp.engagementCurrentModule}
+                  max={Math.max(bootcamp.active, 1)}
+                  showValue
+                  size="strip"
+                />
+              </div>
+            ) : (
+              <EmptyState icon={<Users className="h-5 w-5" />} title={t('admin.overview.noBootcampData')} />
+            )}
+          </SectionCard>
+
+          <SectionCard
+            title={t('admin.sections.security')}
+            icon={<ShieldAlert />}
+            actions={
+              <Button variant="ghost" size="sm" onClick={() => onNavigateTab('security')}>
+                {t('admin.common.viewAll')}
+              </Button>
+            }
+          >
+            <div className="space-y-5">
+              {summaryStatus === 'error' ? (
+                <ErrorState message={t('admin.overview.securityUnavailable')} severity="error" />
+              ) : securitySummary ? (
+                <StatStrip
+                  cells={[
+                    { key: 'events', label: t('admin.overview.events24h'), value: securitySummary.events24h, icon: <Activity /> },
+                    { key: 'ips', label: t('admin.overview.uniqueIps24h'), value: securitySummary.uniqueIps24h, icon: <Server /> },
+                    { key: 'auth', label: t('admin.overview.authFailures24h'), value: securitySummary.authFailures24h, icon: <Ban /> },
+                  ]}
+                  label={t('admin.sections.security')}
+                />
+              ) : (
+                <EmptyState icon={<ShieldAlert className="h-5 w-5" />} title={t('admin.overview.securityUnavailable')} />
+              )}
+
+              <div className="space-y-2">
+                <p className="type-label text-text-secondary">{t('admin.overview.topPaths')}</p>
+                {topPaths.length === 0 ? (
+                  <EmptyState icon={<Server className="h-5 w-5" />} title={t('admin.overview.noTopPaths')} />
+                ) : (
+                  topPaths.map((entry) => (
+                    <div key={entry.path} className="flex items-center justify-between gap-3">
+                      <span className="truncate type-meta text-text-primary">{entry.path}</span>
+                      <span className="shrink-0 type-meta text-text-muted tabular-nums">{entry.count}</span>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <p className="type-label text-text-secondary">{t('admin.overview.latestEvents')}</p>
+                {eventsStatus === 'error' ? (
+                  <ErrorState message={t('admin.overview.eventsUnavailable')} severity="error" />
+                ) : latestEvents.length === 0 ? (
+                  <EmptyState icon={<ShieldAlert className="h-5 w-5" />} title={t('admin.overview.noLatestEvents')} />
+                ) : (
+                  latestEvents.map((event) => (
+                    <div key={event.id} className="rounded-md border border-border-subtle bg-surface-raised px-3 py-2">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="truncate text-sm text-text-primary">{event.action || t('admin.common.unknown')}</span>
+                        <span className="shrink-0 type-meta text-text-muted tabular-nums">{formatDateTime(event.createdAt)}</span>
+                      </div>
+                      <div className="flex items-center gap-2 type-meta text-text-muted">
+                        <Link2 className="h-3 w-3 shrink-0" />
+                        <span className="truncate">{event.eventType}{event.path ? ` · ${event.path}` : ''}</span>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </SectionCard>
+        </div>
+      </TwoColumn>
     </div>
   );
 };
