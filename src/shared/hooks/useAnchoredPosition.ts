@@ -57,9 +57,11 @@ export const useAnchoredPosition = (
     measure();
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', measure, true);
+    document.addEventListener('fullscreenchange', measure);
     return () => {
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
+      document.removeEventListener('fullscreenchange', measure);
     };
   }, [enabled, measure]);
 

@@ -62,7 +62,7 @@ const ProofBlock: React.FC<ProofBlockProps> = ({ stats }) => {
                 <Link
                   key={metric.label}
                   to={metric.to}
-                  aria-label={`View CyberPoints — ${metric.label}`}
+                  aria-label={`View CyberPoints: ${metric.label}`}
                   className={`group ${cardClass} transition-colors hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
                 >
                   <Metric

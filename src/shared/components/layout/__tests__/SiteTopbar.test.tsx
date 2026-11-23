@@ -36,6 +36,24 @@ describe('SiteTopbar', () => {
     expect(mark.querySelector('g')).toHaveAttribute('fill', 'var(--color-on-accent)');
   });
 
+  it('puts the logo before the hamburger at the far left on every breakpoint', () => {
+    const onMobileMenuOpen = vi.fn();
+    render(
+      <MemoryRouter>
+        <SiteTopbar
+          items={items}
+          activeMatcher={() => false}
+          onMobileMenuOpen={onMobileMenuOpen}
+        />
+      </MemoryRouter>,
+    );
+
+    const brand = screen.getByRole('link', { name: 'QYVORA home' });
+    const hamburger = screen.getByRole('button', { name: /Open menu/i });
+    expect(brand.compareDocumentPosition(hamburger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(brand.className).not.toMatch(/(^|\s)hidden(\s|$)/);
+  });
+
   it('keeps nav links fill-free', () => {
     renderTopbar();
 

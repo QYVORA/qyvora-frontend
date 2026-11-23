@@ -74,6 +74,14 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
         className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-nav border-b border-border-subtle bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0"
       >
         <div className="flex h-[var(--app-topbar-h,4rem)] min-w-0 items-center gap-2 px-[var(--app-gutter,12px)] md:gap-3">
+          <Link
+            to={logoTo}
+            aria-label={logoLabel}
+            className="flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Logo variant="tile" size="md" />
+          </Link>
+
           <button
             type="button"
             onClick={onMobileMenuOpen}
@@ -83,14 +91,6 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
           >
             <MenuIcon className="h-6 w-6" aria-hidden="true" />
           </button>
-
-          <Link
-            to={logoTo}
-            aria-label={logoLabel}
-            className="hidden shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:flex"
-          >
-            <Logo variant="tile" size="md" />
-          </Link>
 
           <nav className="hidden min-w-0 flex-1 items-center justify-start gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
             {(items ?? []).map((item) => {
