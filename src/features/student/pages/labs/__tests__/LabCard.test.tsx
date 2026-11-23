@@ -63,4 +63,15 @@ describe('LabCard', () => {
     expect(image).toHaveAttribute('alt', 'Privilege Escalation artwork');
     expect(screen.queryByText('01')).toBeNull();
   });
+
+  it('gives the image stage a muted gradient themed to the badge accent', () => {
+    renderCard({ accentColor: '#FBBF24' });
+    const stage = screen.getByRole('link').querySelector('img')?.parentElement;
+    const style = stage?.getAttribute('style') ?? '';
+
+    const alphas = Array.from(style.matchAll(/rgba\(251, 191, 36, 0\.(\d+)\)/g), (match) => Number(match[1]));
+    expect(style).toContain('linear-gradient');
+    expect(alphas.length).toBeGreaterThan(0);
+    expect(Math.max(...alphas) / 100).toBeLessThanOrEqual(0.16);
+  });
 });

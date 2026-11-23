@@ -76,10 +76,12 @@ const hexToRgb = (hex?: string) => {
 
 const artworkStageStyle = (accentColor?: string): React.CSSProperties => {
   const rgb = hexToRgb(accentColor);
-  const glow = rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)` : 'rgba(6, 182, 111, 0.14)';
-  const glowSoft = rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)` : 'rgba(6, 182, 111, 0.06)';
+  const theme = rgb ? `${rgb.r}, ${rgb.g}, ${rgb.b}` : '6, 182, 111';
   return {
-    background: `radial-gradient(ellipse 70% 60% at 50% 35%, ${glow}, transparent 72%), linear-gradient(180deg, ${glowSoft}, rgba(0,0,0,0) 60%)`,
+    backgroundImage: [
+      `radial-gradient(ellipse 55% 50% at 50% 50%, rgba(0, 0, 0, 0.2), transparent 72%)`,
+      `linear-gradient(145deg, rgba(${theme}, 0.16) 0%, rgba(${theme}, 0.06) 50%, rgba(${theme}, 0.02) 100%)`,
+    ].join(', '),
   };
 };
 
