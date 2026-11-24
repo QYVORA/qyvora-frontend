@@ -1,0 +1,2 @@
+d6cdd9d567112e388394a5d528566cfbc130e1611c917c48bbb7c34926b8fc7d  qyvora-ai-linux-amd64
+08c3bce1170dfe67dfc6d6f5f186885621e2a815f7e533f8c5360c13efc2dc03  qyvora-ai_0.3.0_linux_amd64.tar.gz

@@ -1,2 +1,4 @@
 *
 !.gitignore
+!install-qyvora-ai.sh
+!qyvora-ai_0.3.0_checksums.txt
