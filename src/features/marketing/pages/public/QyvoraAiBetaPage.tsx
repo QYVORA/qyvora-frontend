@@ -21,8 +21,8 @@ const archiveUrl = `${downloadBase}/qyvora-ai_0.3.0_linux_amd64.tar.gz`;
 const checksumUrl = `${downloadBase}/qyvora-ai_0.3.0_checksums.txt`;
 const installScriptUrl = `${downloadBase}/install-qyvora-ai.sh`;
 
-const buildChecksum = 'd6cdd9d567112e388394a5d528566cfbc130e1611c917c48bbb7c34926b8fc7d';
-const archiveChecksum = '08c3bce1170dfe67dfc6d6f5f186885621e2a815f7e533f8c5360c13efc2dc03';
+const buildChecksum = 'e0fc08cd7ea9822194538f9ebb767f0fc9a0eece210328775a47b3fe19637f54';
+const archiveChecksum = 'c0276010ea9cc6880cff9c1b835945d4fcb73871f39be57c0bb4cc9356e71c02';
 
 const frameworks = [
   'aksum',
