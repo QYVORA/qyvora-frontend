@@ -393,3 +393,16 @@ This repository contains proprietary, closed-source QYVORA software. No
 permission is granted to copy, redistribute, modify, sublicense, or
 commercially exploit the code unless explicitly authorized in writing by
 QYVORA. This is not an open-source project. See `LICENSE`.
+
+## CI pre-push checks
+
+Run from the repository root before pushing:
+
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+node scripts/check-dependabot-dirs.mjs
+```
