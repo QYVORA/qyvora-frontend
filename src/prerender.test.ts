@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { prerender } from './prerender';
+import { SITE_CONFIG } from './features/marketing/content/siteConfig';
 
 describe('prerender — /nzinga', () => {
   it('emits prerendered body and head for the Nzinga tool route', async () => {
@@ -25,6 +26,11 @@ describe('prerender — /nzinga', () => {
       (el) => el.type === 'meta' && el.props.name === 'description',
     );
     expect(description?.props.content).toBeTruthy();
+
+    const nameMeaning = elements.find(
+      (el) => el.type === 'meta' && el.props.name === 'qyvora:name-meaning',
+    );
+    expect(nameMeaning?.props.content).toBe(SITE_CONFIG.brand.nameMeaning);
 
     const canonical = elements.find((el) => el.type === 'link' && el.props.rel === 'canonical');
     expect(canonical?.props.href).toContain('/nzinga');

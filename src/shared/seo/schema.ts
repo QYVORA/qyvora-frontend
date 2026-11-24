@@ -77,7 +77,8 @@ function organizationNode() {
       'Security Training',
       'Ethical Hacking'
     ],
-    slogan: 'Africa\'s Offensive Security Platform'
+    // Canonical expansion of the name; market positioning stays in `description`.
+    slogan: SITE_CONFIG.brand.nameMeaning
   };
 }
 

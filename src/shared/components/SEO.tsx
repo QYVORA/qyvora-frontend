@@ -174,6 +174,7 @@ const SEO: React.FC<SEOProps> = ({
 
       <meta name="author" content="QYVORA" />
       <meta name="application-name" content="QYVORA" />
+      <meta name="qyvora:name-meaning" content={SITE_CONFIG.brand.nameMeaning} />
       <meta name="apple-mobile-web-app-title" content="QYVORA" />
 
       {/* Additional social media meta tags for enhanced discovery */}

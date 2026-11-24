@@ -23,7 +23,7 @@ const Landing: React.FC = () => {
     <div className="relative w-full bg-canvas">
       <SEO
         title={"QYVORA | Africa's Offensive Security Platform"}
-        description={"Training, labs, and enterprise penetration testing. Building a strong cybersecurity ecosystem in Africa."}
+        description={"Question Your Vulnerabilities. Own Risk. Adapt. QYVORA offers training, labs, and enterprise penetration testing, building Africa's cybersecurity ecosystem."}
         schemaData={buildOrganization()}
       />
 

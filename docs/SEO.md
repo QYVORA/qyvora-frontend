@@ -9,7 +9,7 @@
 
 QYVORA is a client-side React SPA, so it uses a **two-layer SEO strategy**:
 
-1. **Static head (per route, baked at build time)** — `src/prerender.tsx` (driven by `vite-prerender-plugin`) injects `<title>`, description, canonical, Open Graph, Twitter, and JSON-LD directly into each prerendered `dist/<route>/index.html`. This is what crawlers and social scrapers see without executing JavaScript.
+1. **Static head (per route, baked at build time)** — `src/prerender.tsx` (driven by `vite-prerender-plugin`) injects `<title>`, description, canonical, Open Graph, Twitter, the QYVORA name-meaning meta tag, and JSON-LD directly into each prerendered `dist/<route>/index.html`. This is what crawlers and social scrapers see without executing JavaScript.
 2. **Dynamic head (client-side)** — `src/shared/components/SEO.tsx` manages the same tags at runtime via `react-helmet-async`, covering non-prerendered routes (auth, dashboard) and SPA navigations.
 
 `index.html` is kept intentionally thin: it contains no fallback title/description/OG/Twitter tags (they used to duplicate and override the prerendered per-page tags). It only holds charset, viewport, `theme-color`, favicon, and `og:locale`.
@@ -53,7 +53,11 @@ Do **not** add non-indexable/private routes (auth, dashboard, admin, labs/tools)
 | `breadcrumbs` | `Array<{ name, item }>?` | Renders `BreadcrumbList` JSON-LD |
 | `noindex` | `boolean?` | Sets `noindex,nofollow` robots |
 
-The component always emits: canonical, robots, OG/Twitter (title/description/image/card/site), `og:image:type: image/png`, `og:image:width/height` (1200×630), `theme-color`, and JSON-LD (WebPage + Organization/BreadcrumbList).
+The component always emits: canonical, robots, the QYVORA name-meaning meta tag, OG/Twitter (title/description/image/card/site), `og:image:type: image/png`, `og:image:width/height` (1200×630), `theme-color`, and JSON-LD (WebPage + Organization/BreadcrumbList).
+
+### Name meaning metadata
+
+The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning" content="Question Your Vulnerabilities. Own Risk. Adapt.">` in both static and client-side heads. The same value is used as `Organization.slogan` in JSON-LD. Both read `SITE_CONFIG.brand.nameMeaning`; do not hard-code the phrase in additional head tags.
 
 ## Structured data
 

@@ -47,7 +47,7 @@ contactPoint: [
 - `foundingLocation: { '@type': 'Place', 'name': 'Africa' }`
 - `areaServed: { '@type': 'Place', 'name': 'Africa' }`
 - `knowsAbout`: Array of 13 cybersecurity topics
-- `slogan: 'Africa\'s Offensive Security Platform'`
+- `slogan: SITE_CONFIG.brand.nameMeaning` (`Question Your Vulnerabilities. Own Risk. Adapt.`)
 
 ---
 
@@ -72,6 +72,13 @@ All 7 social profiles now emit `<link rel="me">` tags:
 - Medium: `@qyvorasec`
 - TikTok: `@qyvorasecurity`
 - WhatsApp Community
+
+#### **Added QYVORA Name Meaning Metadata:**
+Both static prerendered HTML and the client-side head emit:
+```html
+<meta name="qyvora:name-meaning" content="Question Your Vulnerabilities. Own Risk. Adapt.">
+```
+The same value is used as `Organization.slogan` in JSON-LD. Both are sourced from `SITE_CONFIG.brand.nameMeaning`.
 
 #### **Added Tool-Specific Metadata:**
 For all tool pages (`/anansi`, `/toha3ee`, etc.):
@@ -269,7 +276,7 @@ Each tool page includes:
     "Security Training",
     "Ethical Hacking"
   ],
-  "slogan": "Africa's Offensive Security Platform"
+  "slogan": "Question Your Vulnerabilities. Own Risk. Adapt."
 }
 ```
 

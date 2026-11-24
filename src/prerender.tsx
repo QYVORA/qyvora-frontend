@@ -40,7 +40,7 @@ const routeContent: Record<string, RouteContent> = {
     title: 'QYVORA | Africa\'s Offensive Security Platform',
     description: 'Building a strong cybersecurity ecosystem in Africa through offensive security training, penetration testing, and advanced intelligence tools.',
     h1: 'QYVORA | Africa\'s Offensive Security Platform',
-    lead: 'Train like a hacker. Build Africa\'s cyber professionals. QYVORA is Africa\'s offensive security platform: structured training, hands-on attack labs, professional penetration testing services, and open-source tooling built for operators.',
+    lead: 'Question Your Vulnerabilities. Own Risk. Adapt. QYVORA is Africa\'s offensive security platform: structured training, hands-on attack labs, professional penetration testing services, and open-source tooling built for operators. Train like a hacker. Build Africa\'s cyber professionals.',
     sections: [
       {
         heading: 'Train Like a Hacker',
@@ -1663,6 +1663,7 @@ export async function prerender(data: PrerenderArguments): Promise<PrerenderResu
         { type: 'meta', props: { property: 'og:image:height', content: '630' } },
         { type: 'meta', props: { property: 'og:image:alt', content: title } },
         { type: 'meta', props: { property: 'og:site_name', content: 'QYVORA' } },
+        { type: 'meta', props: { name: 'qyvora:name-meaning', content: SITE_CONFIG.brand.nameMeaning } },
         { type: 'meta', props: { name: 'twitter:card', content: 'summary_large_image' } },
         { type: 'meta', props: { name: 'twitter:site', content: '@qyvorasec' } },
         { type: 'meta', props: { name: 'twitter:title', content: title } },
