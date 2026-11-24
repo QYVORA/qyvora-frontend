@@ -15,14 +15,14 @@ const configuredBinaryUrl = String(
 
 const downloadBase = configuredBinaryUrl
   ? configuredBinaryUrl.replace(/\/$/, '').replace(/\/[^/]+$/, '')
-  : 'https://github.com/QYVORA/qyvora-ai-releases/releases/download/v0.3.0-beta.1';
+  : 'https://github.com/QYVORA/qyvora-ai-releases/releases/download/v0.3.0-beta.2';
 const binaryUrl = `${downloadBase}/qyvora-ai-linux-amd64`;
 const archiveUrl = `${downloadBase}/qyvora-ai_0.3.0_linux_amd64.tar.gz`;
 const checksumUrl = `${downloadBase}/qyvora-ai_0.3.0_checksums.txt`;
 const installScriptUrl = `${downloadBase}/install-qyvora-ai.sh`;
 
-const buildChecksum = 'e0fc08cd7ea9822194538f9ebb767f0fc9a0eece210328775a47b3fe19637f54';
-const archiveChecksum = 'c0276010ea9cc6880cff9c1b835945d4fcb73871f39be57c0bb4cc9356e71c02';
+const buildChecksum = '533b1826cc2bd4b74f070e2507d4c0002052a4dab42b9c3a3a39bbcbd76e7cfe';
+const archiveChecksum = '6b6ae7201ad0119c0cfa95dd00e1566b014614c46858ff97bfca4b4344455e0d';
 
 const frameworks = [
   'aksum',

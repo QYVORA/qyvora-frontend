@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-base="${QYVORA_AI_BETA_BASE_URL:-https://github.com/QYVORA/qyvora-ai-releases/releases/download/v0.3.0-beta.1}"
+base="${QYVORA_AI_BETA_BASE_URL:-https://github.com/QYVORA/qyvora-ai-releases/releases/download/v0.3.0-beta.2}"
 version="0.3.0"
 archive="qyvora-ai_${version}_linux_amd64.tar.gz"
 checksums="qyvora-ai_${version}_checksums.txt"
