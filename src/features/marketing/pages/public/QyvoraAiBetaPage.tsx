@@ -15,7 +15,7 @@ const configuredBinaryUrl = String(
 
 const downloadBase = configuredBinaryUrl
   ? configuredBinaryUrl.replace(/\/$/, '').replace(/\/[^/]+$/, '')
-  : 'https://qyvora.org/downloads';
+  : 'https://github.com/QYVORA/qyvora-ai-releases/releases/download/v0.3.0-beta.1';
 const binaryUrl = `${downloadBase}/qyvora-ai-linux-amd64`;
 const archiveUrl = `${downloadBase}/qyvora-ai_0.3.0_linux_amd64.tar.gz`;
 const checksumUrl = `${downloadBase}/qyvora-ai_0.3.0_checksums.txt`;
