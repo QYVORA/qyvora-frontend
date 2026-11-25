@@ -4,6 +4,8 @@ import { Logo } from '@/shared/components/brand';
 import { IconArrowRight, IconMail } from '@/shared/components/icons';
 import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
 import Button from '@/shared/components/ui/Button';
+import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
+import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/shared/config/routes';
 import { SOCIAL_LINKS } from './socialLinks';
 import { PUBLIC_FOOTER_COLUMNS } from './publicNav';
 import ComplianceIsoIcon from '@/shared/components/icons/ComplianceIsoIcon';
@@ -66,7 +68,7 @@ const PublicFooter: React.FC = React.memo(() => {
             </nav>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button to="/register" size="sm">
+              <Button to={AUTH_ROUTES.register} size="sm">
                 {"Join the platform"} <IconArrowRight size={14} aria-hidden="true" />
               </Button>
               <PwaInstallButton
@@ -76,17 +78,21 @@ const PublicFooter: React.FC = React.memo(() => {
                 className="justify-start"
               />
               <a
-                href="mailto:qyvorasec@gmail.com"
+                href={`mailto:${SITE_CONFIG.contact.opsEmail}`}
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-type-body text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <IconMail size={14} aria-hidden="true" />
-                {"qyvorasec@gmail.com"}
+                {SITE_CONFIG.contact.opsEmail}
               </a>
             </div>
           </div>
 
           <div className="order-1 flex flex-col items-start lg:order-2">
-            <Link to="/" aria-label="QYVORA" className="inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <Link
+              to={PUBLIC_ROUTES.home}
+              aria-label={SITE_CONFIG.brand.name}
+              className="inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <Logo size="md" />
             </Link>
             <p className="mt-4 max-w-[234px] text-body-sm">
@@ -97,7 +103,7 @@ const PublicFooter: React.FC = React.memo(() => {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link
-            to="/security#compliance"
+            to={PUBLIC_ROUTES.compliance}
             className="type-label text-text-tertiary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {"Compliance frameworks"}
@@ -106,7 +112,7 @@ const PublicFooter: React.FC = React.memo(() => {
             {COMPLIANCE_LOGOS.map(({ key, Icon, label, status }) => (
               <li key={key}>
                 <Link
-                  to="/security#compliance"
+                  to={PUBLIC_ROUTES.compliance}
                   aria-label={`${label} - ${status}`}
                   title={`${label} - ${status}`}
                   className="group inline-flex h-11 w-11 items-center justify-center rounded-md text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -145,7 +151,7 @@ const PublicFooter: React.FC = React.memo(() => {
               {"Train like a hacker, become a hacker."}
             </p>
             <Link
-              to="/sitemap"
+              to={PUBLIC_ROUTES.sitemap}
               className="type-label text-text-tertiary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {"Sitemap"}

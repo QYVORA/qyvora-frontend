@@ -20,82 +20,77 @@ import { Logo } from '@/shared/components/brand';
 import { cn } from '@/shared/utils/cn';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
+import { AUTH_ROUTES, PUBLIC_ROUTES, STUDENT_ROUTES } from '@/shared/config/routes';
 import SiteTopbar from './SiteTopbar';
 import type { NavItem } from './SiteTopbar';
 import MobileMenu from './MobileMenu';
 import AvatarMenu from './AvatarMenu';
-
-const ICONS = {
-  learn: BookOpen,
-  bootcamp: GraduationCap,
-  tools: Wrench,
-  research: FlaskConical,
-  services: ShieldCheck,
-  about: CircleUserRound,
-} as const;
+import { PUBLIC_AI_LINK } from './publicNav';
 
 const PUBLIC_ITEMS: NavItem[] = [
   {
     key: 'learn',
     label: 'Learn',
-    to: '/learn',
-    icon: ICONS.learn,
+    to: PUBLIC_ROUTES.learn,
+    icon: BookOpen,
     children: [
-      { label: 'Labs', to: '/learn?tab=labs', icon: BookOpen },
-      { label: 'Bootcamp', to: '/hpb', icon: GraduationCap },
-      { label: 'Simulations', to: '/simulations', icon: FlaskConical },
-      { label: 'CyberPoints', to: '/cp', icon: ShieldCheck },
+      { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: BookOpen },
+      { label: 'Bootcamp', to: PUBLIC_ROUTES.bootcamp, icon: GraduationCap },
+      { label: 'Simulations', to: PUBLIC_ROUTES.simulations, icon: FlaskConical },
+      { label: 'CyberPoints', to: PUBLIC_ROUTES.cyberPoints, icon: ShieldCheck },
     ],
   },
   {
     key: 'services',
     label: 'Services',
-    to: '/services',
-    icon: ICONS.services,
+    to: PUBLIC_ROUTES.services,
+    icon: ShieldCheck,
     children: [
-      { label: 'All services', to: '/services' },
-      { label: 'Basic web app pentest', to: '/services/basic-web-application-pentest' },
-      { label: 'Standard web app pentest', to: '/services/standard-web-application-pentest' },
-      { label: 'Employee bootcamp', to: '/services/employee-cybersecurity-bootcamp' },
+      { label: 'All services', to: PUBLIC_ROUTES.services },
+      { label: 'Basic web app pentest', to: PUBLIC_ROUTES.serviceBasicWebPentest },
+      { label: 'Standard web app pentest', to: PUBLIC_ROUTES.serviceStandardWebPentest },
+      { label: 'Employee bootcamp', to: PUBLIC_ROUTES.serviceEmployeeBootcamp },
     ],
   },
   {
     key: 'tools',
     label: 'Tools',
-    to: '/tools',
-    icon: ICONS.tools,
+    to: PUBLIC_ROUTES.tools,
+    icon: Wrench,
     children: [
-      { label: 'All tools', to: '/tools' },
-      { label: 'anansi', to: '/anansi' },
-      { label: 'toha3ee', to: '/toha3ee' },
-      { label: 'jabari', to: '/jabari' },
-      { label: 'nzinga', to: '/nzinga' },
-      { label: 'shaka', to: '/shaka' },
-      { label: 'imhotep', to: '/imhotep' },
+      {
+        label: PUBLIC_AI_LINK.label,
+        to: PUBLIC_AI_LINK.to,
+        icon: PUBLIC_AI_LINK.icon,
+      },
+      { label: 'All tools', to: PUBLIC_ROUTES.tools },
+      { label: 'anansi', to: PUBLIC_ROUTES.anansi },
+      { label: 'toha3ee', to: PUBLIC_ROUTES.toha3ee },
+      { label: 'jabari', to: PUBLIC_ROUTES.jabari },
+      { label: 'nzinga', to: PUBLIC_ROUTES.nzinga },
+      { label: 'shaka', to: PUBLIC_ROUTES.shaka },
+      { label: 'imhotep', to: PUBLIC_ROUTES.imhotep },
     ],
   },
-  { key: 'blogs', label: 'Blogs', to: '/blogs', icon: ICONS.research },
-  { key: 'resources', label: 'Resources', to: '/resources', icon: ICONS.bootcamp },
-  { key: 'about', label: 'About', to: '/about', icon: ICONS.about },
+  { key: 'blogs', label: 'Blogs', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
+  { key: 'resources', label: 'Resources', to: PUBLIC_ROUTES.resources, icon: GraduationCap },
+  { key: 'about', label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
 ];
 
+const routePath = (to: string): string => to.split(/[?#]/, 1)[0] ?? '';
+
 const isActive = (item: NavItem, pathname: string) => {
-  if (item.key === 'learn') {
-    return pathname === '/learn' || pathname === '/hpb' || pathname === '/simulations' || pathname === '/cp';
-  }
-  if (item.key === 'tools') {
-    return pathname.startsWith('/tools') || ['/anansi', '/toha3ee', '/jabari', '/nzinga', '/shaka', '/imhotep'].includes(pathname);
-  }
-  if (item.key === 'services') return pathname.startsWith('/services');
-  if (item.key === 'blogs') return pathname.startsWith('/blogs');
-  if (item.key === 'resources') return pathname.startsWith('/resources');
-  return pathname.startsWith(item.to ?? '');
+  const paths = [item.to, ...(item.children ?? []).map((child) => child.to)]
+    .filter((to): to is string => Boolean(to))
+    .map(routePath);
+
+  return paths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 };
 
 const MOBILE_ACCOUNT_LINKS = [
-  { key: 'dashboard', label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
-  { key: 'profile', label: 'View profile', to: '/dashboard/profile', icon: User },
-  { key: 'settings', label: 'Settings', to: '/dashboard/settings', icon: Settings },
+  { key: 'dashboard', label: 'Dashboard', to: STUDENT_ROUTES.dashboard, icon: LayoutDashboard },
+  { key: 'profile', label: 'View profile', to: STUDENT_ROUTES.profile, icon: User },
+  { key: 'settings', label: 'Settings', to: STUDENT_ROUTES.settings, icon: Settings },
 ] as const;
 
 /**
@@ -119,17 +114,17 @@ const PublicNavigation: React.FC = () => {
     clearToasts();
     addToast('Signed out successfully.', 'info');
     closeMenu();
-    navigate('/login');
+    navigate(AUTH_ROUTES.login);
   };
 
   const userDisplayName = user?.username || user?.email || 'User';
 
   const footer = user ? undefined : (
     <div className="flex flex-col gap-2">
-      <Button to="/register" className="w-full">
+      <Button to={AUTH_ROUTES.register} className="w-full">
         Get started
       </Button>
-      <Button to="/login" variant="secondary" className="w-full">
+      <Button to={AUTH_ROUTES.login} variant="secondary" className="w-full">
         Log in
       </Button>
       <PwaInstallButton variant="ghost" size="md" label="Install app" className="w-full" />
@@ -138,7 +133,7 @@ const PublicNavigation: React.FC = () => {
 
   const mobileBrand = (
     <Link
-      to="/"
+      to={PUBLIC_ROUTES.home}
       onClick={closeMenu}
       aria-label="QYVORA home"
       className="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -208,10 +203,10 @@ const PublicNavigation: React.FC = () => {
     <AvatarMenu />
   ) : (
     <>
-      <Button to="/login" variant="secondary" size="sm" className="hidden sm:inline-flex">
+      <Button to={AUTH_ROUTES.login} variant="secondary" size="sm" className="hidden sm:inline-flex">
         Log in
       </Button>
-      <Button to="/register" size="sm">
+      <Button to={AUTH_ROUTES.register} size="sm">
         Get started
       </Button>
     </>
@@ -225,7 +220,7 @@ const PublicNavigation: React.FC = () => {
         rightSlot={rightSlot}
         onMobileMenuOpen={() => setOpen(true)}
         mobileMenuOpen={open}
-        logoTo="/"
+        logoTo={PUBLIC_ROUTES.home}
         mobileMenu={
           <MobileMenu
             open={open}

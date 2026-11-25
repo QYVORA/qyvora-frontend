@@ -5,8 +5,10 @@ import {
   FlaskConical,
   GraduationCap,
   ShieldCheck,
+  Sparkles,
   Wrench,
 } from 'lucide-react';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
 export interface PublicPrimaryLink {
   key: string;
@@ -20,72 +22,88 @@ export interface PublicFooterColumn {
   links: { key: string; label: string; to: string }[];
 }
 
-/**
- * Shared public navigation data. The top nav and mobile bottom nav both read
- * from this list so the primary sections cannot drift apart.
- */
+export const PUBLIC_AI_LINK = {
+  key: 'qyvoraAi',
+  label: 'QYVORA AI beta',
+  to: PUBLIC_ROUTES.qyvoraAi,
+  icon: Sparkles,
+} as const;
+
 export const PUBLIC_PRIMARY_LINKS: PublicPrimaryLink[] = [
-  { key: 'learn', label: 'Learn', to: '/learn', icon: BookOpen },
-  { key: 'bootcamp', label: 'Bootcamp', to: '/hpb', icon: GraduationCap },
-  { key: 'tools', label: 'Tools', to: '/tools', icon: Wrench },
-  { key: 'research', label: 'Research', to: '/blogs', icon: FlaskConical },
-  { key: 'services', label: 'Services', to: '/services', icon: ShieldCheck },
-  { key: 'about', label: 'About', to: '/about', icon: CircleUserRound },
+  { key: 'learn', label: 'Learn', to: PUBLIC_ROUTES.learn, icon: BookOpen },
+  { key: 'bootcamp', label: 'Bootcamp', to: PUBLIC_ROUTES.bootcamp, icon: GraduationCap },
+  { key: 'tools', label: 'Tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
+  { key: 'research', label: 'Research', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
+  { key: 'services', label: 'Services', to: PUBLIC_ROUTES.services, icon: ShieldCheck },
+  { key: 'about', label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
 ];
 
-/**
- * Footer wayfinding only. Legal and trust pages live here rather than in the
- * top nav, which keeps the primary header focused on the six main sections.
- */
 export const PUBLIC_FOOTER_COLUMNS: PublicFooterColumn[] = [
   {
     title: 'Explore',
     links: [
-      { key: 'learn', label: 'Learn', to: '/learn' },
-      { key: 'bootcamp', label: 'HPB Bootcamp', to: '/hpb' },
-      { key: 'qose', label: 'QOSE', to: '/qose' },
-      { key: 'simulations', label: 'Simulations', to: '/simulations' },
-      { key: 'tools', label: 'All tools', to: '/tools' },
-      { key: 'services', label: 'Services', to: '/services' },
+      { key: 'learn', label: 'Learn', to: PUBLIC_ROUTES.learn },
+      { key: 'bootcamp', label: 'HPB Bootcamp', to: PUBLIC_ROUTES.bootcamp },
+      { key: 'qose', label: 'QOSE', to: PUBLIC_ROUTES.qose },
+      { key: 'simulations', label: 'Simulations', to: PUBLIC_ROUTES.simulations },
+      { key: 'tools', label: 'All tools', to: PUBLIC_ROUTES.tools },
+      { key: 'services', label: 'Services', to: PUBLIC_ROUTES.services },
     ],
   },
   {
     title: 'Company',
     links: [
-      { key: 'about', label: 'About', to: '/about' },
-      { key: 'team', label: 'Team', to: '/team' },
-      { key: 'leadership', label: 'Leadership', to: '/leadership' },
-      { key: 'contact', label: 'Contact', to: '/contact' },
-      { key: 'faq', label: 'FAQ', to: '/faq' },
+      { key: 'about', label: 'About', to: PUBLIC_ROUTES.about },
+      { key: 'team', label: 'Team', to: PUBLIC_ROUTES.team },
+      { key: 'leadership', label: 'Leadership', to: PUBLIC_ROUTES.leadership },
+      { key: 'contact', label: 'Contact', to: PUBLIC_ROUTES.contact },
+      { key: 'faq', label: 'FAQ', to: PUBLIC_ROUTES.faq },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { key: 'blogs', label: 'Blogs', to: '/blogs' },
-      { key: 'resources', label: 'Cheat sheets', to: '/resources' },
-      { key: 'changelog', label: 'Changelog', to: '/changelog' },
-      { key: 'status', label: 'System Status', to: '/status' },
-      { key: 'credentials', label: 'Credentials', to: '/credentials' },
-      { key: 'verify', label: 'Verify a Credential', to: '/verify' },
+      { key: 'qyvoraAi', label: PUBLIC_AI_LINK.label, to: PUBLIC_AI_LINK.to },
+      { key: 'blogs', label: 'Blogs', to: PUBLIC_ROUTES.blogs },
+      { key: 'resources', label: 'Cheat sheets', to: PUBLIC_ROUTES.resources },
+      { key: 'changelog', label: 'Changelog', to: PUBLIC_ROUTES.changelog },
+      { key: 'status', label: 'System Status', to: PUBLIC_ROUTES.status },
+      { key: 'credentials', label: 'Credentials', to: PUBLIC_ROUTES.credentials },
+      { key: 'verify', label: 'Verify a Credential', to: PUBLIC_ROUTES.verify },
     ],
   },
   {
     title: 'Trust & Compliance',
     links: [
-      { key: 'security', label: 'Security & Responsible Disclosure', to: '/security' },
-      { key: 'compliance', label: 'Compliance Posture', to: '/security#compliance' },
-      { key: 'privacy', label: 'Privacy Policy', to: '/privacy' },
-      { key: 'accessibility', label: 'Accessibility Statement', to: '/accessibility' },
+      {
+        key: 'security',
+        label: 'Security & Responsible Disclosure',
+        to: PUBLIC_ROUTES.security,
+      },
+      {
+        key: 'compliance',
+        label: 'Compliance Posture',
+        to: PUBLIC_ROUTES.compliance,
+      },
+      { key: 'privacy', label: 'Privacy Policy', to: PUBLIC_ROUTES.privacy },
+      {
+        key: 'accessibility',
+        label: 'Accessibility Statement',
+        to: PUBLIC_ROUTES.accessibility,
+      },
     ],
   },
   {
     title: 'Legal',
     links: [
-      { key: 'terms', label: 'Terms of Service', to: '/terms' },
-      { key: 'cookies', label: 'Cookie Policy', to: '/cookies' },
-      { key: 'refunds', label: 'Refund & Cancellation', to: '/refund-policy' },
-      { key: 'acceptable-use', label: 'Acceptable Use & Community Guidelines', to: '/acceptable-use' },
+      { key: 'terms', label: 'Terms of Service', to: PUBLIC_ROUTES.terms },
+      { key: 'cookies', label: 'Cookie Policy', to: PUBLIC_ROUTES.cookies },
+      { key: 'refunds', label: 'Refund & Cancellation', to: PUBLIC_ROUTES.refundPolicy },
+      {
+        key: 'acceptable-use',
+        label: 'Acceptable Use & Community Guidelines',
+        to: PUBLIC_ROUTES.acceptableUse,
+      },
     ],
   },
 ];
