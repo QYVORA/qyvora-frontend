@@ -70,7 +70,7 @@ export function buildCertificateFilename(
  * blank logo.
  */
 async function waitForAssets(node: HTMLElement): Promise<void> {
-  if (typeof document !== 'undefined' && document.fonts?.ready) {
+  if (typeof document !== 'undefined' && 'fonts' in document) {
     try {
       await document.fonts.ready;
     } catch {

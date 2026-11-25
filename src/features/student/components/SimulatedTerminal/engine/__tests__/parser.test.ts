@@ -66,19 +66,23 @@ describe('parser', () => {
     });
   });
 
+  function parseOrThrow(input: string) {
+    const result = parse(input);
+    if (!result) throw new Error(`Expected parse result for: ${input}`);
+    return result;
+  }
+
   describe('parse', () => {
     it('parses simple command', () => {
-      const result = parse('ls -la');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('ls');
-      expect(result!.stage.args).toEqual(['-la']);
+      const result = parseOrThrow('ls -la');
+      expect(result.stage.command).toBe('ls');
+      expect(result.stage.args).toEqual(['-la']);
     });
 
     it('parses command with no args', () => {
-      const result = parse('pwd');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('pwd');
-      expect(result!.stage.args).toEqual([]);
+      const result = parseOrThrow('pwd');
+      expect(result.stage.command).toBe('pwd');
+      expect(result.stage.args).toEqual([]);
     });
 
     it('returns null for empty input', () => {
@@ -87,74 +91,64 @@ describe('parser', () => {
     });
 
     it('parses pipe chain', () => {
-      const result = parse('cat file | grep pattern');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('cat');
-      expect(result!.stage.args).toEqual(['file']);
-      expect(result!.stage.pipeToNext).toBe(true);
-      expect(result!.next?.stage.command).toBe('grep');
-      expect(result!.next?.stage.args).toEqual(['pattern']);
+      const result = parseOrThrow('cat file | grep pattern');
+      expect(result.stage.command).toBe('cat');
+      expect(result.stage.args).toEqual(['file']);
+      expect(result.stage.pipeToNext).toBe(true);
+      expect(result.next?.stage.command).toBe('grep');
+      expect(result.next?.stage.args).toEqual(['pattern']);
     });
 
     it('parses && operator', () => {
-      const result = parse('cmd1 && cmd2');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('cmd1');
-      expect(result!.operator).toBe('&&');
-      expect(result!.next?.stage.command).toBe('cmd2');
+      const result = parseOrThrow('cmd1 && cmd2');
+      expect(result.stage.command).toBe('cmd1');
+      expect(result.operator).toBe('&&');
+      expect(result.next?.stage.command).toBe('cmd2');
     });
 
     it('parses || operator', () => {
-      const result = parse('cmd1 || cmd2');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('cmd1');
-      expect(result!.operator).toBe('||');
-      expect(result!.next?.stage.command).toBe('cmd2');
+      const result = parseOrThrow('cmd1 || cmd2');
+      expect(result.stage.command).toBe('cmd1');
+      expect(result.operator).toBe('||');
+      expect(result.next?.stage.command).toBe('cmd2');
     });
 
     it('parses ; operator', () => {
-      const result = parse('cmd1 ; cmd2');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('cmd1');
-      expect(result!.operator).toBe(';');
-      expect(result!.next?.stage.command).toBe('cmd2');
+      const result = parseOrThrow('cmd1 ; cmd2');
+      expect(result.stage.command).toBe('cmd1');
+      expect(result.operator).toBe(';');
+      expect(result.next?.stage.command).toBe('cmd2');
     });
 
     it('parses output redirect >', () => {
-      const result = parse('echo hello > file.txt');
-      expect(result).not.toBeNull();
-      expect(result!.stage.command).toBe('echo');
-      expect(result!.stage.stdoutRedirect).toEqual({ path: 'file.txt', append: false });
+      const result = parseOrThrow('echo hello > file.txt');
+      expect(result.stage.command).toBe('echo');
+      expect(result.stage.stdoutRedirect).toEqual({ path: 'file.txt', append: false });
     });
 
     it('parses output redirect >>', () => {
-      const result = parse('echo hello >> file.txt');
-      expect(result).not.toBeNull();
-      expect(result!.stage.stdoutRedirect).toEqual({ path: 'file.txt', append: true });
+      const result = parseOrThrow('echo hello >> file.txt');
+      expect(result.stage.stdoutRedirect).toEqual({ path: 'file.txt', append: true });
     });
 
     it('parses input redirect <', () => {
-      const result = parse('grep pattern < file.txt');
-      expect(result).not.toBeNull();
-      expect(result!.stage.stdinRedirect).toEqual({ path: 'file.txt' });
+      const result = parseOrThrow('grep pattern < file.txt');
+      expect(result.stage.stdinRedirect).toEqual({ path: 'file.txt' });
     });
 
     it('handles single quotes', () => {
-      const result = parse("echo 'hello world'");
-      expect(result).not.toBeNull();
-      expect(result!.stage.args).toEqual(['hello world']);
+      const result = parseOrThrow("echo 'hello world'");
+      expect(result.stage.args).toEqual(['hello world']);
     });
 
     it('handles double quotes', () => {
-      const result = parse('echo "hello world"');
-      expect(result).not.toBeNull();
-      expect(result!.stage.args).toEqual(['hello world']);
+      const result = parseOrThrow('echo "hello world"');
+      expect(result.stage.args).toEqual(['hello world']);
     });
 
     it('handles backslash escape', () => {
-      const result = parse('echo hello\\ world');
-      expect(result).not.toBeNull();
-      expect(result!.stage.args).toEqual(['hello world']);
+      const result = parseOrThrow('echo hello\\ world');
+      expect(result.stage.args).toEqual(['hello world']);
     });
   });
 

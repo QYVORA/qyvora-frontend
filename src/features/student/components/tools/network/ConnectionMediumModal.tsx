@@ -19,8 +19,8 @@ const ConnectionMediumModal: React.FC<ConnectionMediumModalProps> = ({
   const filteredGroups = compatibleMedia
     ? CONNECTION_MEDIA.map(group => ({
         ...group,
-        items: (group.items ?? []).filter(item => compatibleMedia.includes(item.id)),
-      })).filter(group => (group.items ?? []).length > 0)
+        items: (group.items).filter(item => compatibleMedia.includes(item.id)),
+      })).filter(group => (group.items).length > 0)
     : CONNECTION_MEDIA;
 
   return (
@@ -59,7 +59,7 @@ const ConnectionMediumModal: React.FC<ConnectionMediumModalProps> = ({
                     {group.category}
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    {(group.items ?? []).map((medium) => (
+                    {(group.items).map((medium) => (
                       <button
                         key={medium.id}
                         onClick={() => {

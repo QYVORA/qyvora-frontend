@@ -31,7 +31,7 @@ describe('resolvePositions', () => {
     ];
     const resolved = resolvePositions(nodes);
     expect(resolved[0].position).toEqual({ x: 0, y: 0 });
-    expect(resolved[1].position!.x).toBeGreaterThan(0);
+    expect(resolved[1].position.x).toBeGreaterThan(0);
   });
 });
 
@@ -57,8 +57,8 @@ describe('layoutBounds', () => {
 describe('stackNodes', () => {
   it('stacks every node into a single column', () => {
     const stacked = stackNodes(wideNodes);
-    expect(stacked.every((n) => n.position!.x === 0)).toBe(true);
-    const ys = stacked.map((n) => n.position!.y);
+    expect(stacked.every((n) => n.position.x === 0)).toBe(true);
+    const ys = stacked.map((n) => n.position.y);
     expect(ys).toEqual([...ys].sort((a, b) => a - b));
   });
 
@@ -77,7 +77,7 @@ describe('stackNodes', () => {
       { id: 'a', type: 'client', label: 'A', style: { height: 120 } },
       { id: 'b', type: 'server', label: 'B' },
     ]);
-    expect(stacked[1].position!.y).toBe(120 + 48);
+    expect(stacked[1].position.y).toBe(120 + 48);
   });
 });
 
@@ -107,7 +107,7 @@ describe('responsiveLayout', () => {
     const result = responsiveLayout(wideNodes, 360);
     expect(result.stacked).toBe(true);
     expect(result.fits).toBe(false);
-    expect(result.nodes.every((n) => n.position!.x === 0)).toBe(true);
+    expect(result.nodes.every((n) => n.position.x === 0)).toBe(true);
     expect(result.canvasHeight).toBeGreaterThan(260);
   });
 

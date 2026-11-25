@@ -5,7 +5,7 @@
  * 
  * Usage:
  * ```tsx
- * import { LearningContentRenderer, adaptBootcampStep } from '@/shared/learning';
+ * import { LearningContentRenderer, adaptApiBlock } from '@/shared/learning';
  * import type { LearningUnit, LearningBlock } from '@/shared/learning';
  * ```
  */

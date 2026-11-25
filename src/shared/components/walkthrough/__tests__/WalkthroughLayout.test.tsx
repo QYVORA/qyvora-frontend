@@ -73,7 +73,7 @@ function renderWalkthrough(ui: React.ReactElement) {
 /** Ids of every element scrollIntoView was called on, in order. */
 function scrolledIds(): string[] {
   const spy = Element.prototype.scrollIntoView as unknown as ReturnType<typeof vi.fn>;
-  return spy.mock.instances.map((node) => (node as Element)?.id).filter(Boolean);
+  return spy.mock.instances.map((node) => (node as Element).id).filter(Boolean);
 }
 
 describe('WalkthroughLayout task accordion', () => {

@@ -27,7 +27,7 @@ export interface SpotlightTourLabels {
 
 interface SpotlightTourProps {
   open: boolean;
-  steps: TourStep[];
+  steps?: TourStep[];
   onClose: () => void;
   getTarget?: (targetId: string) => HTMLElement | null;
   labels?: Partial<SpotlightTourLabels>;
@@ -72,7 +72,7 @@ const isInFixedElement = (el: HTMLElement): boolean => {
 
 export const SpotlightTour: React.FC<SpotlightTourProps> = ({
   open,
-  steps,
+  steps = [],
   onClose,
   getTarget,
   labels,
@@ -90,7 +90,8 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
   const getTargetRef = useRef(getTarget);
   getTargetRef.current = getTarget;
 
-  const step = steps[Math.min(stepIndex, (steps ?? []).length - 1)];
+  const readStep = (): TourStep | undefined => steps[Math.min(stepIndex, steps.length - 1)];
+  const step = readStep();
   const labelsResolved = { ...DEFAULT_LABELS, ...labels };
 
   useEffect(() => {
@@ -134,11 +135,12 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
       // intentionally highlight-less. But a step with a targetId can be null
       // transiently — async content, reveal timing, a mid-transition layout —
       // so keep polling briefly before giving up to avoid a dead black overlay.
-      if (!step?.targetId) return;
+      const targetId = step?.targetId;
+      if (!targetId) return;
       let attempts = 0;
       const retry = window.setInterval(() => {
         attempts += 1;
-        if (resolveTarget(step?.targetId)) {
+        if (resolveTarget(targetId)) {
           window.clearInterval(retry);
           measure();
         } else if (attempts >= 10) {
@@ -206,11 +208,11 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
     setCardSize({ width: el.offsetWidth, height: el.offsetHeight });
   }, [open, stepIndex, isDesktop]);
 
-  if (!open || (steps ?? []).length === 0) return null;
+  if (!open || steps.length === 0 || !step) return null;
 
-  const isLast = stepIndex === (steps ?? []).length - 1;
+  const isLast = stepIndex === steps.length - 1;
   const isFirst = stepIndex === 0;
-  const hasTarget = Boolean(step?.targetId && targetRect);
+  const hasTarget = Boolean(step.targetId && targetRect);
 
   const handleNext = () => {
     if (isLast) {
@@ -231,7 +233,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
         placement: 'bottom',
       };
     }
-    const preferred = step?.placement;
+    const preferred = step.placement;
     const order: TourPlacement[] = preferred
       ? [preferred]
       : ['bottom', 'top', 'right', 'left'];
@@ -349,7 +351,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
             // app. A step that still has a target but could not be resolved yet
             // gets a light veil instead of a dead-black screen so the app stays
             // visible behind the card.
-            step?.targetId ? 'bg-black/30' : 'bg-black/70'
+            step.targetId ? 'bg-black/30' : 'bg-black/70'
           }`}
         />
       )}
@@ -369,7 +371,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
 
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-black uppercase tracking-widest text-accent">
-            {stepIndex + 1} / {(steps ?? []).length}
+            {stepIndex + 1} / {steps.length}
           </span>
           <button
             onClick={onClose}

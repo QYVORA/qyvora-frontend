@@ -1,10 +1,10 @@
 import React from 'react';
 import { ArrowRight, FlaskConical, GraduationCap } from 'lucide-react';
-import { COURSES } from '@/features/student/data/courses';
+import { COURSES } from '@/features/student/data/courses/courseStructure';
 import { LABS } from '@/features/student/constants/labs';
 import { PHASES } from '@/features/marketing/data/learnData';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';

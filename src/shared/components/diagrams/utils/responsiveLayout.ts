@@ -17,6 +17,8 @@ import type { DiagramNode } from '../types';
 export const RESPONSIVE_BREAKPOINT = 640;
 export const DIAGRAM_CANVAS_MIN_HEIGHT = 260;
 
+type PositionedNode = DiagramNode & { position: { x: number; y: number } };
+
 const NODE_WIDTH = 180;
 const NODE_HEIGHT = 88;
 const GAP_X = 56;
@@ -34,7 +36,7 @@ export interface LayoutBounds {
 
 export interface ResponsiveLayoutResult {
   /** Nodes with resolved (and possibly remapped) positions. */
-  nodes: DiagramNode[];
+  nodes: PositionedNode[];
   /** Whether the nodes were remapped into a vertical stack. */
   stacked: boolean;
   /** Bounding box of the laid-out nodes. */
@@ -49,7 +51,7 @@ export interface ResponsiveLayoutResult {
  * Resolve a position for every node. Nodes without an authored position fall
  * back to a deterministic left-to-right row so the result is stable.
  */
-export function resolvePositions(nodes: DiagramNode[]): DiagramNode[] {
+export function resolvePositions(nodes: DiagramNode[]): PositionedNode[] {
   return nodes.map((node, index) => ({
     ...node,
     position: node.position ?? { x: index * (NODE_WIDTH + GAP_X), y: 0 },
@@ -57,7 +59,7 @@ export function resolvePositions(nodes: DiagramNode[]): DiagramNode[] {
 }
 
 export function layoutBounds(nodes: DiagramNode[]): LayoutBounds {
-  const positioned = nodes.filter((n) => n.position);
+  const positioned = nodes.filter((n): n is PositionedNode => Boolean(n.position));
   if (positioned.length === 0) {
     return { minX: 0, minY: 0, maxX: 0, maxY: 0, width: 0, height: 0 };
   }
@@ -68,7 +70,7 @@ export function layoutBounds(nodes: DiagramNode[]): LayoutBounds {
   let maxY = -Infinity;
 
   for (const node of positioned) {
-    const { x, y } = node.position!;
+    const { x, y } = node.position;
     const width = node.style?.width || NODE_WIDTH;
     const height = node.style?.height || NODE_HEIGHT;
     minX = Math.min(minX, x);
@@ -92,13 +94,13 @@ export function layoutBounds(nodes: DiagramNode[]): LayoutBounds {
  * y — so a two-column diagram stacks the left column in sequence, followed by
  * the right column.
  */
-export function stackNodes(nodes: DiagramNode[]): DiagramNode[] {
+export function stackNodes(nodes: DiagramNode[]): PositionedNode[] {
   const positioned = resolvePositions(nodes);
   const ordered = [...positioned].sort((a, b) => {
-    const ax = a.position!.x;
-    const bx = b.position!.x;
+    const ax = a.position.x;
+    const bx = b.position.x;
     if (ax !== bx) return ax - bx;
-    return a.position!.y - b.position!.y;
+    return a.position.y - b.position.y;
   });
 
   let y = 0;

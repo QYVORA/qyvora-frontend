@@ -57,14 +57,14 @@ export const CheckpointBlockComponent: React.FC<BlockRendererProps<CheckpointBlo
         if (result.correct) {
           setFlagSuccess(true);
           setFlagError('');
-          context?.onReward?.(block.id, { solved: true });
+          context.onReward?.(block.id, { solved: true });
           // Call completion callback if provided
           if (context.onComplete && context.unitId) {
             context.onComplete(context.unitId);
           }
         } else {
           setFlagError('Incorrect flag. Try again.');
-          context?.onReward?.(block.id, { solved: false });
+          context.onReward?.(block.id, { solved: false });
         }
       } catch (error) {
         setFlagError('Failed to submit flag. Please try again.');

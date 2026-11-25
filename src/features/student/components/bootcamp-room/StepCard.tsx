@@ -1,16 +1,18 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { BootcampStep } from '../../constants/bootcampConfig';
+import type { LearningStepMeta } from '../../constants/learningStructure';
 import StepRenderer from '@/shared/components/learning/StepRenderer';
-import { LearningContentRenderer, parseMarkdownToBlocks } from '@/shared/learning';
+import { LearningContentRenderer } from '@/shared/learning';
 import type { LearningBlock } from '@/shared/learning';
 import Button from '@/shared/components/ui/Button';
+import learningContentService from '@/core/services/learningContent';
 
 interface Props {
-  step: BootcampStep;
+  step: LearningStepMeta;
   stepNum: number;
   phaseId: string;
   roomId: string;
+  bootcampId?: string;
   isActive: boolean;
   isViewed: boolean;
   hideHeader?: boolean;
@@ -23,26 +25,35 @@ const StepCard: React.FC<Props> = ({
   stepNum,
   phaseId,
   roomId,
+  bootcampId,
   isActive,
   isViewed,
   hideHeader = false,
   onDeckComplete,
   continueLabel,
 }) => {
-  const blocks = useMemo<LearningBlock[]>(() => {
-    const baseId = `bootcamp-${phaseId}-${roomId}-${stepNum}`;
-    const parts = parseMarkdownToBlocks(step.instruction ?? '', baseId, { continuous: true });
-    if (step.quiz && step.quiz.length > 0) {
-      parts.push({
-        type: 'checkpoint',
-        id: `${baseId}-quiz`,
-        checkpointType: 'quiz',
-        title: 'Check your understanding',
-        quiz: { questions: step.quiz },
+  const prefix = String(bootcampId || '').trim().toLowerCase() === 'qose' ? 'qose' : 'hpb';
+  const lessonId = `${prefix}-${phaseId}-${roomId}-step-${stepNum}`;
+  const [lesson, setLesson] = useState<Awaited<ReturnType<typeof learningContentService.getLesson>> | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setLesson(null);
+    setLoadError(false);
+    learningContentService.getLesson(lessonId)
+      .then((value) => {
+        if (active) setLesson(value);
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
       });
-    }
-    return parts;
-  }, [step, phaseId, roomId, stepNum]);
+    return () => {
+      active = false;
+    };
+  }, [lessonId]);
+
+  const blocks = useMemo<LearningBlock[]>(() => lesson?.blocks ?? [], [lesson]);
 
   return (
     <StepRenderer
@@ -53,20 +64,30 @@ const StepCard: React.FC<Props> = ({
       isCompleted={isViewed && !isActive}
       statusLabel={isActive ? 'Current Focus' : undefined}
     >
-      <LearningContentRenderer
-        unit={{
-          id: `${phaseId}-${roomId}-step-${stepNum}`,
-          number: stepNum,
-          title: step.title,
-          blocks,
-          completionType: 'view',
-        }}
-        context={{
-          surface: 'bootcamp',
-          sequenceId: `${phaseId}-${roomId}`,
-          unitId: `${phaseId}-${roomId}-step-${stepNum}`,
-        }}
-      />
+      {!lesson && !loadError && (
+        <p className="text-sm text-text-muted font-mono" role="status">Loading learning content…</p>
+      )}
+      {loadError && (
+        <p className="text-sm text-danger font-mono" role="status">
+          Learning content is unavailable. Please refresh and try again.
+        </p>
+      )}
+      {lesson && (
+        <LearningContentRenderer
+          unit={{
+            id: lesson.id || lessonId,
+            number: stepNum,
+            title: lesson.title || step.title,
+            blocks,
+            completionType: 'view',
+          }}
+          context={{
+            surface: 'bootcamp',
+            sequenceId: `${phaseId}-${roomId}`,
+            unitId: lesson.id || lessonId,
+          }}
+        />
+      )}
 
       {onDeckComplete && (
         <div className="mt-6 flex justify-end border-t border-border-subtle pt-5">

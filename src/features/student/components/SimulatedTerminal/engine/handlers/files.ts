@@ -424,7 +424,7 @@ export const find: CommandHandler = (args, state) => {
     }
   }
   walk(startNode, resolvePath(startPath, state.cwd, state.home), 0);
-  return { output: (results ?? []).length > 0 ? (results ?? []).join('\n') : '', exitCode: 0 };
+  return { output: (results).length > 0 ? (results).join('\n') : '', exitCode: 0 };
 };
 
 export const sort: CommandHandler = (args, state) => {
@@ -733,7 +733,7 @@ export const zipCmd: CommandHandler = (args, state) => {
     owner: state.user, group: state.user, size: data.length, children: [],
   };
   const finalRoot = addChildToPath(state.root, parentPath, newFile, state.home);
-  const addingOutput = (entries ?? []).map(f => `  adding: ${f} (stored 0%)`).join('\n');
+  const addingOutput = (entries).map(f => `  adding: ${f} (stored 0%)`).join('\n');
   return { output: addingOutput, exitCode: 0, stateOverride: { root: finalRoot } };
 };
 export const unzip: CommandHandler = (args, state) => {

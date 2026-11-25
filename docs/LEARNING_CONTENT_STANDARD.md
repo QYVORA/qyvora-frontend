@@ -3,9 +3,9 @@
 Rules for writing lesson, lab, and bootcamp card content. The chunker in
 `markdownChunker.ts` turns this Markdown into cards — write for the learner.
 
-Canonical structured content ownership is moving to `qyvora-learning-content-api`;
-backend integration is planned / not yet wired, so local content files remain the current
-frontend rendering data. These writing rules still apply to frontend content.
+Canonical structured content is owned by `qyvora-learning-content-api`; production lesson
+and lab rendering uses API blocks proxied by the core backend. Legacy local content files
+remain transitional; these writing rules apply while they are being retired.
 
 ## One idea at a time
 

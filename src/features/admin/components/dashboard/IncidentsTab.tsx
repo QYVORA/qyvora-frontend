@@ -46,9 +46,9 @@ const IncidentsTab = () => {
       if (statusFilter) params.set('status', statusFilter);
       if (severityFilter) params.set('severity', severityFilter);
       const res = await request.get<{ items?: unknown; pages?: unknown; page?: unknown }>(`/admin/incidents?${params}`);
-      setIncidents(Array.isArray(res.data?.items) ? res.data.items : []);
-      setTotalPages(Math.max(1, Number(res.data?.pages || 1)));
-      setPage(Math.max(1, Number(res.data?.page || p)));
+      setIncidents(Array.isArray(res.data.items) ? res.data.items : []);
+      setTotalPages(Math.max(1, Number(res.data.pages || 1)));
+      setPage(Math.max(1, Number(res.data.page || p)));
     } catch {
       setError("Incidents could not be loaded.");
     } finally {
@@ -69,7 +69,7 @@ const IncidentsTab = () => {
         isPublic: form.isPublic,
         correlationId: form.correlationId.trim(),
       });
-      if (res?.data?.audited === false) {
+      if (res.data.audited === false) {
         addToast("Action applied, but its audit entry could not be written. Please verify and retry.", 'warning');
       } else {
         addToast("Incident created", 'success');
@@ -90,7 +90,7 @@ const IncidentsTab = () => {
         status: incident.status,
         isPublic: !incident.isPublic,
       });
-      if (res?.data?.audited === false) {
+      if (res.data.audited === false) {
         addToast("Action applied, but its audit entry could not be written. Please verify and retry.", 'warning');
       } else {
         addToast(incident.isPublic ? "Incident unpublished" : "Incident published", 'success');
@@ -104,7 +104,7 @@ const IncidentsTab = () => {
   const handleStatusChange = async (incident: IncidentItem, status: IncidentStatus) => {
     try {
       const res = await request.patch<{ audited?: boolean }>(`/admin/incidents/${encodeURIComponent(incident.id)}/status`, { status });
-      if (res?.data?.audited === false) {
+      if (res.data.audited === false) {
         addToast("Action applied, but its audit entry could not be written. Please verify and retry.", 'warning');
       } else {
         addToast("Incident status updated", 'success');
@@ -306,7 +306,7 @@ const IncidentsTab = () => {
         </div>
       )}
 
-      {!loading && !error && totalPages > 1 && (
+      {!error && totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 pt-2">
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}

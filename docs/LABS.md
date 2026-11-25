@@ -13,10 +13,10 @@ Find a Lab -> Open the Lab -> Learn -> Practise -> Complete
 ## Content ownership
 
 Canonical lab and curriculum definitions are owned by `qyvora-learning-content-api`;
-the core backend will be its sole authorized client. That integration is planned / not
-yet wired, so the local catalogue and simulation files referenced below are the current
-frontend rendering data, not the canonical source. The frontend never calls the content
-API directly or holds service credentials.
+the core backend is its sole authorized client for lesson/lab reads. Production lab
+instructional content is fetched through `/api/student/learning/*`; local catalogue and
+simulation files referenced below are metadata/legacy rendering helpers, not the canonical
+source. The frontend never calls the content API directly or holds service credentials.
 
 ## 1. Lab formats
 

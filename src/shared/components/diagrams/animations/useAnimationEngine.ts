@@ -219,7 +219,7 @@ export function useAnimationEngine(
     if (!shouldAnimate || !config?.stages) return;
     
     if (state.isPlaying && !state.isPaused && state.currentStageIndex >= 0) {
-      const stage = config.stages[state.currentStageIndex];
+      const stage = config.stages.at(state.currentStageIndex);
       if (stage) {
         executeStage(stage);
       }
@@ -231,7 +231,7 @@ export function useAnimationEngine(
   // Animation controls
   const controls: AnimationControls = {
     play: useCallback(() => {
-      if (!shouldAnimate || !config?.stages?.length) return;
+      if (!shouldAnimate || !config?.stages.length) return;
       
       setState((prev) => ({
         ...prev,
@@ -275,10 +275,11 @@ export function useAnimationEngine(
     }, [clearTimer, resetDiagram]),
     
     nextStage: useCallback(() => {
-      if (!config?.stages) return;
+      const stages = config?.stages;
+      if (!stages) return;
       
       setState((prev) => {
-        const nextIndex = Math.min(prev.currentStageIndex + 1, config.stages!.length - 1);
+        const nextIndex = Math.min(prev.currentStageIndex + 1, stages.length - 1);
         return {
           ...prev,
           currentStageIndex: nextIndex,
@@ -319,7 +320,7 @@ export function useAnimationEngine(
   
   // Auto-play on mount if configured
   useEffect(() => {
-    if (config?.autoPlay && shouldAnimate && config.stages?.length) {
+    if (config?.autoPlay && shouldAnimate && config.stages.length) {
       controls.play();
     }
     

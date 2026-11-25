@@ -16,6 +16,9 @@ const api = vi.hoisted(() => ({ post: vi.fn() }));
 
 vi.mock('@/core/services/api', () => ({ default: api }));
 
+const getOptional = <T,>(target: object, key: string): T | undefined =>
+  Reflect.get(target, key) as T | undefined;
+
 const originalMatchMedia = window.matchMedia;
 const originalRAF = window.requestAnimationFrame;
 const originalCAF = window.cancelAnimationFrame;
@@ -24,8 +27,7 @@ const originalGetClientRects = Element.prototype.getClientRects;
 const originalGetBoundingClientRect = Element.prototype.getBoundingClientRect;
 
 beforeAll(() => {
-  window.matchMedia =
-    window.matchMedia ||
+  if (!getOptional<typeof window.matchMedia>(window, 'matchMedia')) window.matchMedia =
     ((query: string) => ({
       matches: false,
       media: query,
@@ -36,11 +38,11 @@ beforeAll(() => {
       removeEventListener: () => {},
       dispatchEvent: () => false,
     }));
-  if (!window.requestAnimationFrame) {
+  if (!getOptional<typeof window.requestAnimationFrame>(window, 'requestAnimationFrame')) {
     window.requestAnimationFrame = (cb: FrameRequestCallback) =>
       window.setTimeout(() => cb(performance.now()), 16);
   }
-  if (!window.cancelAnimationFrame) {
+  if (!getOptional<typeof window.cancelAnimationFrame>(window, 'cancelAnimationFrame')) {
     window.cancelAnimationFrame = (handle: number) => window.clearTimeout(handle);
   }
   Element.prototype.scrollIntoView = () => {};

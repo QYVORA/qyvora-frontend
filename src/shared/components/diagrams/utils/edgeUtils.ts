@@ -116,7 +116,9 @@ export function getNodesInPath(
   const path: string[] = [];
   
   while (queue.length > 0) {
-    const currentNodeId = queue.shift()!;
+    const next = queue.shift();
+    if (!next) break;
+    const currentNodeId = next;
     
     if (visited.has(currentNodeId)) {
       continue;

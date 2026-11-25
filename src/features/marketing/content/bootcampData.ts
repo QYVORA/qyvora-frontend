@@ -24,7 +24,7 @@
 
 import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
 import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampStructure';
+import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 
 const envUrl = (value: unknown): string | undefined => {
   const trimmed = typeof value === 'string' ? value.trim() : '';
@@ -121,9 +121,9 @@ const LOGO_SIZE = { width: 1254, height: 1254 } as const;
  * (The HPB blueprint document was reconciled to the curriculum's 19 rooms on
  * 2026-10-20 — EX-PRD-005 — but the curriculum stays the source of truth here.)
  */
-const HPB_PHASES = BOOTCAMP_CONFIG.phases ?? [];
+const HPB_PHASES = BOOTCAMP_CONFIG.phases ;
 const HPB_ROOM_COUNT = HPB_PHASES.reduce(
-  (total, phase) => total + (phase.rooms?.length ?? 0),
+  (total, phase) => total + (phase.rooms.length),
   0,
 );
 

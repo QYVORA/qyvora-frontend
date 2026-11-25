@@ -100,7 +100,7 @@ export function initPWA(): void {
     if (document.visibilityState !== 'visible') return;
     if (Date.now() - lastUpdateCheck < UPDATE_CHECK_INTERVAL_MS) return;
     lastUpdateCheck = Date.now();
-    void getRegistration()?.then((registration) => registration?.update());
+    void getRegistration().then((registration) => registration?.update());
   });
 
   registrationPromise = registerWorker();
@@ -148,9 +148,10 @@ export function getRegistration(): Promise<ServiceWorkerRegistration | null> {
 export function isStandalone(): boolean {
   if (typeof window === 'undefined') return false;
   const iosStandalone = (window.navigator as Navigator & { standalone?: boolean }).standalone;
+  const matchMedia = window.matchMedia as ((query: string) => MediaQueryList) | undefined;
   return (
-    window.matchMedia?.('(display-mode: standalone)').matches === true ||
-    window.matchMedia?.('(display-mode: window-controls-overlay)').matches === true ||
+    matchMedia?.('(display-mode: standalone)').matches === true ||
+    matchMedia?.('(display-mode: window-controls-overlay)').matches === true ||
     iosStandalone === true
   );
 }
@@ -161,7 +162,7 @@ export function isIosSafari(): boolean {
   const ua = navigator.userAgent;
   const iOS = /iPad|iPhone|iPod/.test(ua);
   // iPadOS 13+ reports as Mac; touch points give it away.
-  const iPadOS = /Macintosh/.test(ua) && (navigator.maxTouchPoints ?? 0) > 1;
+  const iPadOS = /Macintosh/.test(ua) && (navigator.maxTouchPoints) > 1;
   return (iOS || iPadOS) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
 }
 
@@ -179,6 +180,11 @@ function setInstallState(next: InstallState) {
   installState = next;
   installListeners.forEach((listener) => listener(next));
 }
+
+const requestPersistentStorage = (): Promise<boolean> | undefined => {
+  const storage = Reflect.get(navigator, 'storage') as StorageManager | undefined;
+  return storage?.persist();
+};
 
 /**
  * Shows the browser install prompt.
@@ -199,7 +205,7 @@ export async function promptInstall(): Promise<InstallOutcome> {
     setInstallState({ ...installState, canPrompt: false });
     if (outcome === 'accepted') {
       // Keep the offline shell alive across evictions where the browser allows it.
-      const persist = navigator.storage?.persist?.();
+      const persist = requestPersistentStorage();
       if (persist) void persist.catch(() => false);
       setInstallState({ ...installState, isStandalone: true });
     }
@@ -290,7 +296,7 @@ export async function tryAutoSubscribePush(): Promise<void> {
   if (permission !== 'granted') return;
 
   try {
-    const { data } = await request.get<{ publicKey: string }>('/push/vapid-public-key');
+    const { data } = await request.get<{ publicKey: string } | undefined>('/push/vapid-public-key');
     if (!data?.publicKey) return;
 
     const registration = await navigator.serviceWorker.ready;

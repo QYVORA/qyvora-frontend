@@ -44,11 +44,11 @@ export function LearningTaskAccordion({
 }: LearningTaskAccordionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [internalActiveId, setInternalActiveId] = useState(
-    activeId ?? defaultActiveId ?? tasks[0]?.id ?? '',
+    activeId ?? defaultActiveId ?? tasks[0]?.id ,
   );
   const previousActiveId = useRef(activeId);
   const handledHash = useRef('');
-  const taskIdsKey = (tasks ?? []).map((task) => task.id).join('|');
+  const taskIdsKey = (tasks).map((task) => task.id).join('|');
   const openId = internalActiveId;
 
   const openTask = (id: string, options: { scroll?: boolean } = {}) => {
@@ -73,10 +73,10 @@ export function LearningTaskAccordion({
 
   useEffect(() => {
     if (!internalActiveId) return;
-    if ((tasks ?? []).some((task) => task.id === internalActiveId)) return;
+    if ((tasks).some((task) => task.id === internalActiveId)) return;
 
     const fallback =
-      defaultActiveId && (tasks ?? []).some((task) => task.id === defaultActiveId)
+      defaultActiveId && (tasks).some((task) => task.id === defaultActiveId)
         ? defaultActiveId
         : tasks[0]?.id ?? '';
     setInternalActiveId(fallback);
@@ -99,7 +99,7 @@ export function LearningTaskAccordion({
 
   return (
     <div className={cn('flex flex-col gap-3 sm:gap-4', className)}>
-      {(tasks ?? []).map((task, index) => {
+      {(tasks).map((task, index) => {
         const isOpen = !task.locked && task.id === openId;
         const panelId = `learning-task-panel-${task.id}`;
         const headerId = `learning-task-header-${task.id}`;

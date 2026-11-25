@@ -20,7 +20,7 @@ interface DocFactsProps {
  * path, Go version, license, entrypoint. Flat rows, no tiles.
  */
 const DocFacts: React.FC<DocFactsProps> = ({ items, className }) => {
-  if (!(items ?? []).length) return null;
+  if (!(items).length) return null;
 
   return (
     <dl
@@ -29,7 +29,7 @@ const DocFacts: React.FC<DocFactsProps> = ({ items, className }) => {
         className,
       )}
     >
-      {(items ?? []).map((item) => (
+      {(items).map((item) => (
         <div
           key={item.label}
           className="flex min-w-0 flex-col gap-0.5 py-3"

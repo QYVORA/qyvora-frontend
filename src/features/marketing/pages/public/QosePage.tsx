@@ -18,7 +18,7 @@ import {
   type QosePricing,
 } from '@/features/marketing/content/qosePricing';
 import { getQoseInfo } from '@/features/qose/services/qose.service';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import qoseHeaderBg from '@/assets/backgrounds/qose-header.webp';
 
 const QOSE = BOOTCAMPS.qose;

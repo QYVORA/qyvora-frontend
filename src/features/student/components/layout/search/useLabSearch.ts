@@ -30,8 +30,8 @@ export function useLabSearch(query: string, active: boolean, limit = 8) {
     setError(false);
 
     void Promise.all([
-      import('@/features/student/constants/bootcampConfig'),
-      import('@/features/student/constants/qoseBootcampConfig'),
+      import('@/features/student/constants/learningStructure'),
+      import('@/features/student/constants/learningStructure'),
     ])
       .then(([{ BOOTCAMP_CONFIG }, { QOSE_BOOTCAMP_CONFIG }]) => {
         if (requestId !== requestIdRef.current) return;

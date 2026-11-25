@@ -112,7 +112,8 @@ export function updateNodeAtPath(
   if (resolved === '/') return updater(root);
 
   const parts = resolved.split('/').filter(Boolean);
-  const targetName = parts.pop()!;
+  const targetName = parts.pop();
+  if (!targetName) return root;
 
   const target = findNode(root, path, cwd, home);
   if (!target) return root;

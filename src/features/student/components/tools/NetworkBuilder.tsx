@@ -128,8 +128,8 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
       state: 'connected',
       bandwidth: 1000,
       latency: 1,
-      sourceInterface: pendingConnection.sourceHandle as string ?? '',
-      targetInterface: pendingConnection.targetHandle as string ?? '',
+      sourceInterface: pendingConnection.sourceHandle as string ,
+      targetInterface: pendingConnection.targetHandle as string ,
       trafficLevel: 'idle',
     };
     const newEdge: Edge = {
@@ -451,7 +451,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
                   </div>
                 </div>
                 {/* Interface list */}
-                {selectedDeviceData.interfaces && selectedDeviceData.interfaces.length > 0 && (
+                {Reflect.has(selectedDeviceData, 'interfaces') && selectedDeviceData.interfaces.length > 0 && (
                   <div>
                     <label className="text-xs text-text-muted block mb-1">
                       Interfaces ({selectedDeviceData.interfaces.filter(i => i.operationalState === 'up').length}/{selectedDeviceData.interfaces.length} up)
@@ -568,7 +568,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
             <Background variant={BackgroundVariant.Cross} gap={15} size={1} color="rgba(255,255,255,0.06)" />
             <MiniMap style={minimapStyle} nodeColor={(n) => {
               const data = n.data as DeviceNodeData;
-              return data?.deviceType ? getDeviceDef(data.deviceType).color : '#666';
+              return data.deviceType ? getDeviceDef(data.deviceType).color : '#666';
             }} />
             <Controls
               position="bottom-left"

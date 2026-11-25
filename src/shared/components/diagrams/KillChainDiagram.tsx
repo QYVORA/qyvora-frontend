@@ -89,7 +89,7 @@ export function KillChainDiagramSimple({ phases, currentPhaseIndex = -1, complet
       className={className}
     >
       <div className="flex flex-wrap items-center gap-2">
-        {(phases ?? []).map((phase, idx) => {
+        {(phases).map((phase, idx) => {
           const isCompleted = completedPhaseIds.includes(phase);
           const isCurrent = idx === currentPhaseIndex;
           return (

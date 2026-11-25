@@ -158,7 +158,7 @@ export const TOPICS: Topic[] = [
 ];
 
 // ── Static Content References ─────────────────────────────────────────────────
-const COURSE_REFS: Record<string, ContentRef> = {
+const COURSE_REFS: Partial<Record<string, ContentRef>> = {
   'linux-terminal-101': { type: 'course', id: 'linux-terminal-101', title: 'Linux Terminal 101', subtitle: 'Master the command line', route: '/courses/linux-terminal-101', color: '#4ade80' },
   'windows-cmd-101': { type: 'course', id: 'windows-cmd-101', title: 'Windows CMD 101', subtitle: 'Windows command line', route: '/courses/windows-cmd-101', color: '#00bcf2' },
   'networking-101': { type: 'course', id: 'networking-101', title: 'Networking 101', subtitle: 'IP, ports, protocols', route: '/courses/networking-101', color: '#3b82f6' },
@@ -173,7 +173,7 @@ const COURSE_REFS: Record<string, ContentRef> = {
   'wireshark-101': { type: 'course', id: 'wireshark-101', title: 'Wireshark 101', subtitle: 'Packet analysis', route: '/courses/wireshark-101', color: '#3b82f6' },
 };
 
-const LAB_REFS: Record<string, ContentRef> = {
+const LAB_REFS: Partial<Record<string, ContentRef>> = {
   privesc: { type: 'lab', id: 'privesc', title: 'Privilege Escalation', subtitle: 'Escalate to root', route: '/dashboard/labs/privesc', color: '#FBBF24' },
   passwords: { type: 'lab', id: 'passwords', title: 'Password Cracking', subtitle: 'Crack password hashes', route: '/dashboard/labs/passwords', color: '#F59E0B' },
   sqli: { type: 'lab', id: 'sqli', title: 'SQL Injection', subtitle: 'Extract data via SQLi', route: '/dashboard/labs/sql-injection', color: '#06B66F' },
@@ -189,7 +189,7 @@ const LAB_REFS: Record<string, ContentRef> = {
   'attack-paths': { type: 'lab', id: 'attack-paths', title: 'Enterprise Attack Paths', subtitle: 'Kerberos & lateral movement', route: '/dashboard/labs/attack-paths', color: '#DC2626' },
 };
 
-const HPB_ROOM_REFS: Record<string, ContentRef> = {
+const HPB_ROOM_REFS: Partial<Record<string, ContentRef>> = {
   'phase1:room1': { type: 'hpb', id: 'phase1:room1', title: 'Introduction to Offensive Security', subtitle: 'Hacker Mindset', route: '/dashboard/bootcamps/hpb/phases/phase1/rooms/room1', color: '#06B66F' /* must match --color-accent */ },
   'phase1:room2': { type: 'hpb', id: 'phase1:room2', title: 'Legal & Ethical Framework', subtitle: 'Hacker Mindset', route: '/dashboard/bootcamps/hpb/phases/phase1/rooms/room2', color: '#06B66F' /* must match --color-accent */ },
   'phase1:room3': { type: 'hpb', id: 'phase1:room3', title: 'Setting Up Your Lab', subtitle: 'Hacker Mindset', route: '/dashboard/bootcamps/hpb/phases/phase1/rooms/room3', color: '#06B66F' /* must match --color-accent */ },

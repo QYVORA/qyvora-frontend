@@ -17,9 +17,10 @@ describe('cn', () => {
   });
 
   it('handles conditional classes', () => {
-    const isActive = true;
-    expect(cn('base', isActive && 'active')).toBe('base active');
-    expect(cn('base', !isActive && 'active')).toBe('base');
+    const activeClass: string | false = 'active';
+    const inactiveClass: string | false = false;
+    expect(cn('base', activeClass)).toBe('base active');
+    expect(cn('base', inactiveClass)).toBe('base');
   });
 
   it('returns empty string for no inputs', () => {

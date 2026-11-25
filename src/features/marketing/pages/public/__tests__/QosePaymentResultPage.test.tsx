@@ -133,7 +133,9 @@ describe('QosePaymentResultPage', () => {
     await act(async () => {
       const input = screen.getByLabelText('Payment reference');
       fireEvent.change(input, { target: { value: 'QOSE-RECOVER-1' } });
-      fireEvent.submit(input.closest('form')!);
+      const form = input.closest('form');
+      if (!form) throw new Error('Payment form not found');
+      fireEvent.submit(form);
     });
     await flush();
 

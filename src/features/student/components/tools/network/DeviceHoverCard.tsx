@@ -8,8 +8,8 @@ interface DeviceHoverCardProps {
 
 const DeviceHoverCard: React.FC<DeviceHoverCardProps> = ({ data }) => {
   const def = getDeviceDef(data.deviceType);
-  const upIfaces = (data.interfaces ?? []).filter(i => i.operationalState === 'up').length;
-  const totalIfaces = (data.interfaces ?? []).length;
+  const upIfaces = (data.interfaces).filter(i => i.operationalState === 'up').length;
+  const totalIfaces = (data.interfaces).length;
 
   const statusColor = data.status === 'online' ? '#22c55e' : data.status === 'warning' ? '#f59e0b' : data.status === 'degraded' ? '#f97316' : '#ef4444';
 

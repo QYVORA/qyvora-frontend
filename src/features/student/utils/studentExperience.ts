@@ -1,4 +1,4 @@
-import { getBootcampConfig } from '../constants/qoseBootcampConfig';
+import { getBootcampConfig } from '../constants/learningStructure';
 import type { StudentOverview } from '@/core/services/responseSchemas';
 
 const DATA_SAVER_KEY = 'hs_data_saver_v1';
@@ -59,7 +59,7 @@ export function getBootcampProgressMap(overview: StudentOverview | null | undefi
   if (
     overview?.bootcampStatus &&
     overview.bootcampStatus !== 'not_enrolled' &&
-    overview?.bootcampId
+    overview.bootcampId
   ) {
     const key = String(overview.bootcampId);
     if (!map.has(key)) map.set(key, { bootcampId: key, progress: 0 });
@@ -81,14 +81,14 @@ export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string
   const modules = Array.isArray(apiCourse?.modules) ? apiCourse.modules : [];
   modules.forEach((mod: any) => {
     // Find matching phase by title
-    const matchPhase = (config.phases ?? []).find(
+    const matchPhase = (config.phases).find(
       (p) => p.title.toLowerCase() === String(mod?.title || '').toLowerCase()
     );
     if (matchPhase) {
       const rooms = Array.isArray(mod?.rooms) ? mod.rooms : [];
       (rooms ?? []).forEach((apiRoom: any) => {
         if (apiRoom?.completed) {
-          const matchRoom = (matchPhase.rooms ?? []).find(
+          const matchRoom = (matchPhase.rooms).find(
             (r) => r.title.toLowerCase() === String(apiRoom?.title || '').toLowerCase()
           );
           if (matchRoom) {
@@ -110,8 +110,8 @@ export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string
   }
 
   // All rooms completed or no API data provided, return first room
-  const firstPhase = config.phases[0];
-  const first = firstPhase?.rooms[0];
+  const firstPhase = config.phases.at(0);
+  const first = firstPhase?.rooms.at(0);
   if (!firstPhase || !first) return null;
   return `/dashboard/bootcamps/${bootcampId}/phases/${firstPhase.id}/rooms/${first.id}`;
 }

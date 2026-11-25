@@ -272,12 +272,11 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                     'flex min-h-[48px] items-center rounded-xl text-text-secondary transition-colors',
                     'hover:bg-surface-raised hover:text-text-primary',
                     'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
-                    collapsed ? 'h-12 w-12 justify-center' : 'w-full gap-3 px-3',
+                    'h-12 w-12 justify-center',
                   )}
                 >
                   <Github className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                  {!collapsed && <span className="truncate text-sm">Repository</span>}
-                </a>
+                                  </a>
               </Tooltip>
             ) : (
               <a

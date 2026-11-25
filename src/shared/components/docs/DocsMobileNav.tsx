@@ -32,7 +32,7 @@ const DocsMobileNav: React.FC = () => {
       to: tool.path,
       icon: BookOpen,
     })),
-  })).filter((item) => item.children && item.children.length > 0);
+  })).filter((item) => item.children.length > 0);
 
   const isDomainActive = (item: NavItem, pathname: string) =>
     TOOLS.some((tool) => tool.domain === item.key && tool.path === pathname);

@@ -38,7 +38,7 @@ export function SqlConsole({ tables, predefinedQueries = [] }: SqlConsoleProps) 
           });
           setResult({ columns: unionCols, rows: [unionRow], timing });
         } else {
-          const rows = (table.rows ?? []).slice(0, limit);
+          const rows = (table.rows).slice(0, limit);
           setResult({ columns: table.columns, rows, timing });
         }
       } else {
@@ -84,7 +84,7 @@ export function SqlConsole({ tables, predefinedQueries = [] }: SqlConsoleProps) 
         {tables.map(t => (
           <button key={t.name} onClick={() => setQuery(`SELECT * FROM ${t.name} LIMIT 10;`)}
             className="px-2 py-0.5 rounded bg-bg-elevated text-xs font-mono text-accent hover:bg-accent/10 shrink-0">
-            {t.name} <span className="text-text-muted/50">({(t.rows ?? []).length})</span>
+            {t.name} <span className="text-text-muted/50">({(t.rows).length})</span>
           </button>
         ))}
       </div>
@@ -124,24 +124,24 @@ export function SqlConsole({ tables, predefinedQueries = [] }: SqlConsoleProps) 
           <div className="p-4 flex items-center gap-2 text-danger text-xs font-mono">
             <AlertTriangle size={12} /> {result.error}
           </div>
-        ) : result && (result.columns ?? []).length > 0 ? (
+        ) : result && (result.columns).length > 0 ? (
           <div className="p-3">
             <div className="flex items-center gap-3 mb-2 text-xs font-mono text-text-muted">
-              <span>{(result.rows ?? []).length} rows</span>
+              <span>{(result.rows).length} rows</span>
               <span className="flex items-center gap-1"><Clock size={9} /> {result.timing}ms</span>
             </div>
             <table className="w-full text-xs font-mono">
               <thead>
                 <tr>
-                  {(result.columns ?? []).map(c => (
+                  {(result.columns).map(c => (
                     <th key={c} className="text-left px-2 py-1.5 text-accent border-b border-border/50">{c}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {(result.rows ?? []).map((row, i) => (
+                {(result.rows).map((row, i) => (
                   <tr key={i} className="border-b border-border/10 hover:bg-white/5">
-                    {(result.columns ?? []).map(c => (
+                    {(result.columns).map(c => (
                       <td key={c} className="px-2 py-1.5 text-text-muted">{row[c]}</td>
                     ))}
                   </tr>

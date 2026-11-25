@@ -6,7 +6,7 @@ interface TimelineInvestigationProps {
   events: TimelineEvent[];
 }
 
-const CATEGORY_ICONS: Record<string, typeof Network> = {
+const CATEGORY_ICONS: Partial<Record<string, typeof Network>> = {
   network: Network, process: Cpu, file: FileText, auth: Key, dns: Globe, email: Mail,
 };
 

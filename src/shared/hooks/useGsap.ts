@@ -150,7 +150,7 @@ export function useGsapPathDraw<T extends HTMLElement>(
         const rx = parseFloat(path.getAttribute('rx') || '0');
         length = 2 * (w + h - 2 * rx) + (rx > 0 ? 2 * Math.PI * rx : 0);
       } else {
-        length = (path as SVGPathElement).getTotalLength?.() || 0;
+        length = (path as SVGPathElement).getTotalLength() || 0;
       }
       if (length > 0) {
         path.style.strokeDasharray = String(length);

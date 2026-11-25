@@ -50,7 +50,7 @@ const PublicProfile: React.FC = () => {
     request.get<{ activityDates?: unknown }>(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
       .then((res) => {
         if (!mounted) return;
-        const dates = asRecord(res.data?.activityDates);
+        const dates = asRecord(res.data.activityDates);
         const normalized: Record<string, number> = {};
         for (const [key, value] of Object.entries(dates)) {
           if (typeof value === 'number' && Number.isFinite(value)) normalized[key] = value;
@@ -64,7 +64,7 @@ const PublicProfile: React.FC = () => {
   const profile = useMemo<ProfileData | null>(() => {
     if (!profileApi) return null;
     const completedRooms: CompletedRoom[] = Array.isArray(profileApi.learn?.completedRooms)
-      ? profileApi.learn!.completedRooms
+      ? profileApi.learn.completedRooms
       : [];
     const progression = profileApi.xpSummary?.progression || profileApi.progression || undefined;
     return {
@@ -119,8 +119,8 @@ const PublicProfile: React.FC = () => {
     if (Object.keys(activityDates).length > 0 || profile.completedRooms.length > 0) {
       sections.push('activity');
     }
-    if ((profile.completedRooms ?? []).length > 0) sections.push('labs');
-    if (profile.labsCompleted > 0 || (profile.completedCourseIds ?? []).length > 0 || (profile.completedLabIds ?? []).length > 0) {
+    if ((profile.completedRooms).length > 0) sections.push('labs');
+    if (profile.labsCompleted > 0 || (profile.completedCourseIds).length > 0 || (profile.completedLabIds).length > 0) {
       sections.push('courses');
     }
     sections.push('trophy');

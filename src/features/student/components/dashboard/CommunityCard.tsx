@@ -49,10 +49,10 @@ const CommunityCard = () => {
       const response = await request.get<CommunityPayload>('/student/community');
       const payload = response.data;
       setData({
-        feed: asArray<NonNullable<CommunityPayload['feed']>[number]>(payload?.feed),
-        suggestions: asArray<CommunityStudent>(payload?.suggestions),
-        followingCount: Number(payload?.followingCount ?? 0),
-        followerCount: Number(payload?.followerCount ?? 0),
+        feed: asArray<NonNullable<CommunityPayload['feed']>[number]>(payload.feed),
+        suggestions: asArray<CommunityStudent>(payload.suggestions),
+        followingCount: Number(payload.followingCount ?? 0),
+        followerCount: Number(payload.followerCount ?? 0),
       });
       setError('');
     } catch {
@@ -79,7 +79,7 @@ const CommunityCard = () => {
       );
       setRelationshipItems((items) =>
         relationship === 'following'
-          ? [student, ...(items ?? []).filter((item) => item.id !== student.id)]
+          ? [student, ...(items).filter((item) => item.id !== student.id)]
           : items,
       );
       addToast(`Now following ${student.handle ? `@${student.handle}` : student.name}.`, 'success');
@@ -97,7 +97,7 @@ const CommunityCard = () => {
     }
     try {
       const response = await request.get<{ items: CommunityStudent[] }>(`/student/community/${next}`);
-      setRelationshipItems(asArray<CommunityStudent>(response.data?.items));
+      setRelationshipItems(asArray<CommunityStudent>(response.data.items));
       setRelationship(next);
     } catch {
       addToast(`Could not load ${next}.`, 'error');
@@ -107,7 +107,7 @@ const CommunityCard = () => {
   const unfollow = async (student: CommunityStudent) => {
     try {
       await request.delete(`/student/community/${encodeURIComponent(student.id)}/follow`);
-      setRelationshipItems((items) => (items ?? []).filter((item) => item.id !== student.id));
+      setRelationshipItems((items) => (items).filter((item) => item.id !== student.id));
       setFollowedIds((ids) => {
         const next = new Set(ids);
         next.delete(student.id);
@@ -197,7 +197,7 @@ const CommunityCard = () => {
             </p>
           )}
           <div className="space-y-3" aria-live="polite">
-            {(data.feed ?? []).slice(0, 3).map((activity) => (
+            {(data.feed).slice(0, 3).map((activity) => (
               <div key={activity.id} className="border-t border-border-subtle pt-3">
                 <p className="type-body-sm text-text-secondary">
                   <span className="font-bold text-text-primary">
@@ -210,20 +210,20 @@ const CommunityCard = () => {
                 </p>
               </div>
             ))}
-            {(data.feed ?? []).length === 0 && (
+            {(data.feed).length === 0 && (
               <p className="type-body-sm border-t border-border-subtle pt-3 text-text-muted">
                 New learning activity will appear here.
               </p>
             )}
           </div>
 
-          {!!(data.suggestions ?? []).length && (
+          {!!(data.suggestions).length && (
             <div className="mt-4 border-t border-border-subtle pt-4">
               <h3 className="type-label mb-3 text-text-muted">
                 Suggested operators
               </h3>
               <div className="space-y-2">
-                {(data.suggestions ?? []).slice(0, 3).map((student) => {
+                {(data.suggestions).slice(0, 3).map((student) => {
                   const followed = followedIds.has(student.id);
                   return (
                     <div key={student.id} className="flex items-center justify-between gap-3">

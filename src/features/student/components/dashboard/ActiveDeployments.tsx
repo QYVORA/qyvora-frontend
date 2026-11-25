@@ -4,7 +4,7 @@ import StudentBootcampCard from '@/features/student/components/StudentBootcampCa
 import { BookOpen } from 'lucide-react';
 
 interface ActiveDeploymentsProps {
-  bootcamps: StudentBootcampCardData[];
+  bootcamps?: StudentBootcampCardData[];
   /** Cap the number of cards so the catalogue row stays predictable. */
   limit?: number;
   className?: string;
@@ -19,8 +19,8 @@ const GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5';
  * title or "View all" link: the dashboard page owns those, so a second header
  * inside would duplicate it.
  */
-const ActiveDeployments = ({ bootcamps, limit = 3, className = '' }: ActiveDeploymentsProps) => {
-  const visible = (bootcamps ?? []).slice(0, limit);
+const ActiveDeployments = ({ bootcamps = [], limit = 3, className = '' }: ActiveDeploymentsProps) => {
+  const visible = bootcamps.slice(0, limit);
 
   if (visible.length === 0) {
     return (

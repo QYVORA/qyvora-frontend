@@ -244,7 +244,7 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
         {/* Controls */}
         {diagram.interaction?.showControls && (
           <ReactFlowControls
-            showZoom={diagram.interaction?.zoomable ?? true}
+            showZoom={diagram.interaction.zoomable ?? true}
             showFitView
             showInteractive={false}
             position="top-right"

@@ -29,7 +29,7 @@ const MarketPage = () => {
     setError('');
     request.get<{ items?: unknown }>('/public/cp-products').then((r) => {
       if (!mounted) return;
-      const items = Array.isArray(r.data?.items) ? r.data.items : [];
+      const items = Array.isArray(r.data.items) ? r.data.items : [];
       setProducts(items);
     }).catch(() => {
       if (mounted) setError('Failed to load marketplace products.');
@@ -49,7 +49,7 @@ const MarketPage = () => {
   };
 
   const filtered = products.filter(
-    (p) => !query || p.title?.toLowerCase().includes(query.toLowerCase()) || p.type?.toLowerCase().includes(query.toLowerCase())
+    (p) => !query || p.title.toLowerCase().includes(query.toLowerCase()) || p.type.toLowerCase().includes(query.toLowerCase())
   );
 
   const totalPages = Math.ceil(filtered.length / BATCH_SIZE);

@@ -7,22 +7,10 @@ interface ProfileCPBalanceProps {
   className?: string;
 }
 
-const SIZES = {
-  sm: {
-    coin: 'w-4 h-4',
-    text: 'text-base',
-    label: 'text-[10px]',
-  },
-  md: {
-    coin: 'w-5 h-5 sm:w-6 sm:h-6',
-    text: 'text-xl sm:text-2xl',
-    label: 'text-xs',
-  },
-  lg: {
-    coin: 'w-7 h-7 sm:w-8 sm:h-8',
-    text: 'text-2xl sm:text-3xl',
-    label: 'text-sm',
-  },
+const SIZES: Partial<Record<NonNullable<ProfileCPBalanceProps['size']>, { coin: string; text: string; label: string }>> = {
+  sm: { coin: 'w-4 h-4', text: 'text-base', label: 'text-[10px]' },
+  md: { coin: 'w-5 h-5 sm:w-6 sm:h-6', text: 'text-xl sm:text-2xl', label: 'text-xs' },
+  lg: { coin: 'w-7 h-7 sm:w-8 sm:h-8', text: 'text-2xl sm:text-3xl', label: 'text-sm' },
 };
 
 /**
@@ -35,7 +23,7 @@ export const ProfileCPBalance: React.FC<ProfileCPBalanceProps> = ({
   size = 'md',
   className = '',
 }) => {
-  const sizeCfg = SIZES[size] || SIZES.md;
+  const sizeCfg = SIZES[size] ?? SIZES.md ?? SIZES.sm ?? { coin: 'w-5 h-5 sm:w-6 sm:h-6', text: 'text-xl sm:text-2xl', label: 'text-xs' };
 
   return (
     <div className={`inline-flex items-center gap-2 ${className}`}>

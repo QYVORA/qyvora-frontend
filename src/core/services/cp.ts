@@ -61,13 +61,13 @@ export function getCpSpendErrorMessage(error: unknown, fallback = 'Unlock failed
   };
   const data = source.response?.data;
   const code = typeof data?.code === 'string' ? data.code : '';
-  const apiMessage = typeof data?.error === 'string' && data.error.trim() ? data.error : '';
+  const apiMessage = typeof data?.error === 'string' && data.error.trim() ? data.error : undefined;
   const fallbackMessage = typeof source.message === 'string' && source.message.trim() ? source.message : fallback;
 
   if (data?.alreadyOwned === true || code === 'already_owned' || code === 'alreadyOwned') {
     return 'You already own this unlock. No CP was spent.';
   }
-  const messages: Record<string, string> = {
+  const messages: Partial<Record<string, string>> = {
     balance_unavailable: 'CP balance is temporarily unavailable. Try again in a moment.',
     cp_sync_required: 'Your CP balance is out of sync. Refresh the page and try again.',
     invalid_lab_scenario: 'This lab unlock is not available. Refresh the lab list and try again.',

@@ -35,14 +35,14 @@ const ChangePasswordPage: React.FC = () => {
       }
       
       const res = await request.post<{ token?: string }>('/auth/change-password', { passwordChangeToken, newPassword });
-      if (res.data?.token) {
+      if (res.data.token) {
         const { setAccessToken } = await import('../../../core/services/api');
-        setAccessToken(String(res.data?.token));
+        setAccessToken(String(res.data.token));
       }
       addToast('Password changed. Session established.', 'success');
       
       const meRes = await request.get<{ role?: string }>('/auth/me').catch(() => null);
-      if (String(meRes?.data?.role || '').toLowerCase() === 'admin') {
+      if (String(meRes?.data.role || '').toLowerCase() === 'admin') {
         navigate(`${ADMIN_PATH}/dashboard`);
       } else {
         navigate('/dashboard');

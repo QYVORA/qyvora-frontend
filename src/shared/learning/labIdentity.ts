@@ -1,5 +1,5 @@
-import { BOOTCAMP_CONFIG as HPB_BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampStructure';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
+import { BOOTCAMP_CONFIG as HPB_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { LAB_BADGES } from './labBadges';
 
 export type LabKind = 'curriculum' | 'practical';

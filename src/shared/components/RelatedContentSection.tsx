@@ -31,7 +31,7 @@ interface RelatedContentSectionProps {
 
 const RelatedContentSection: React.FC<RelatedContentSectionProps> = ({ title, items }) => {
 
-  if ((items ?? []).length === 0) return null;
+  if ((items).length === 0) return null;
 
   return (
     <section aria-labelledby="related-content-heading">
@@ -39,8 +39,8 @@ const RelatedContentSection: React.FC<RelatedContentSectionProps> = ({ title, it
         <h2 id="related-content-heading" className="text-2xl md:text-3xl mb-10 font-black uppercase tracking-tight">
           {title ?? "Keep Reading"}
         </h2>
-        <div className={`grid grid-cols-1 ${(items ?? []).length > 1 ? 'md:grid-cols-2' : ''} gap-8`}>
-          {(items ?? []).map((item) => (
+        <div className={`grid grid-cols-1 ${(items).length > 1 ? 'md:grid-cols-2' : ''} gap-8`}>
+          {(items).map((item) => (
             <Link
               key={item.to + item.title}
               to={item.to}

@@ -26,7 +26,7 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
     setError('');
     try {
       const res = await request.post<{ suggestions?: unknown }>('/auth/suggest-handles', { name: fullName, email: email || '' });
-      const list = asArray<string>(res.data?.suggestions);
+      const list = asArray<string>(res.data.suggestions);
       setSuggestions(list.filter((h: string) => h !== selectedHandleRef.current).slice(0, 4));
     } catch {
       setError("Could not load suggestions.");
@@ -65,7 +65,7 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
         <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
           {"Suggested handles"}
         </span>
-        {(suggestions ?? []).length > 0 && (
+        {(suggestions).length > 0 && (
           <button
             type="button"
             onClick={() => fetchSuggestions(debouncedName)}
@@ -81,9 +81,9 @@ const HandleSuggestions = ({ name, email, onSelect, selectedHandle }: HandleSugg
       <div className="min-h-8">
         {loading ? null : error ? (
           <p className="text-xs text-danger">{error}</p>
-        ) : (suggestions ?? []).length > 0 ? (
+        ) : (suggestions).length > 0 ? (
           <div className="flex gap-2 flex-wrap">
-            {(suggestions ?? []).map((handle) => (
+            {(suggestions).map((handle) => (
               <button
                 key={handle}
                 type="button"

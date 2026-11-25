@@ -77,7 +77,7 @@ const UsernameChangeModal = () => {
                 className="text-base"
               />
               <HandleSuggestions
-                name={user?.username || user?.email?.split('@')[0] || ''}
+                name={user?.username || user?.email.split('@')[0] || ''}
                 email={user?.email || ''}
                 onSelect={(h) => { setHandle(h); setError(''); }}
                 selectedHandle={handle}

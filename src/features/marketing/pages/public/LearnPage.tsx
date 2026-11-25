@@ -2,7 +2,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Bug, ShieldCheck, Globe, Coins } from 'lucide-react';
 import { UNIFIED_LABS, LAB_FORMAT_SHORT_LABELS } from '@/features/student/data/labs';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
 import { PHASES } from '@/features/marketing/data/learnData';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';

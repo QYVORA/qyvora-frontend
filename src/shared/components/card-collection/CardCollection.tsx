@@ -41,7 +41,7 @@ const CardCollection = <T,>({
 
   return (
     <div className={`${containerClass} ${className}`}>
-      {(items ?? []).map((item, index) => (
+      {(items).map((item, index) => (
         <motion.div
           key={keyOf(item, index)}
           layout

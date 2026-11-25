@@ -28,7 +28,7 @@ export const DiagramLegend = memo<DiagramLegendProps>(({
       )}
       
       <div className="space-y-2">
-        {(legend.items ?? []).map((item, index) => (
+        {(legend.items).map((item, index) => (
           <div key={index} className="diagram-legend-item">
             {/* Visual representation */}
             <div

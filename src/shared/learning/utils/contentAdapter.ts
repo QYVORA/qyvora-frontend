@@ -15,55 +15,6 @@ import type {
   EvidenceBlock,
 } from '../types/blocks';
 import type { LearningUnit } from '../types/content';
-import type { BootcampStep } from '@/features/student/constants/bootcampStructure';
-
-// ─────────────────────────────────────────────────────────────────────────────
-// BOOTCAMP ADAPTER
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Convert legacy BootcampStep to semantic LearningUnit.
- * 
- * Strategy: For now, wrap the Markdown instruction in a TextBlock.
- * Future: Parse the Markdown and extract semantic structures.
- */
-export function adaptBootcampStep(
-  step: BootcampStep,
-  stepIndex: number,
-  roomId: string,
-  phaseId: string
-): LearningUnit {
-  const blocks: LearningBlock[] = [];
-  
-  // Main instruction as TextBlock (Markdown compatible)
-  const textBlock: TextBlock = {
-    type: 'text',
-    id: `${roomId}-${stepIndex}-text`,
-    content: step.instruction,
-  };
-  blocks.push(textBlock);
-  
-  // Optional quiz as CheckpointBlock
-  if (step.quiz && step.quiz.length > 0) {
-    const checkpointBlock: CheckpointBlock = {
-      type: 'checkpoint',
-      id: `${roomId}-${stepIndex}-quiz`,
-      checkpointType: 'quiz',
-      quiz: {
-        questions: step.quiz,
-      },
-    };
-    blocks.push(checkpointBlock);
-  }
-  
-  return {
-    id: `${phaseId}-${roomId}-step-${stepIndex}`,
-    number: stepIndex + 1,
-    title: step.title,
-    blocks,
-    completionType: 'view', // Bootcamp steps complete on view
-  };
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LAB ADAPTER

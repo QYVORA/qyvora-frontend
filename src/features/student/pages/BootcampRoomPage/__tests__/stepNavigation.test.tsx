@@ -90,7 +90,7 @@ function RoomPageLike() {
 
 function scrolledIds(): string[] {
   const spy = Element.prototype.scrollIntoView as unknown as ReturnType<typeof vi.fn>;
-  return spy.mock.instances.map((n) => (n as Element)?.id).filter(Boolean);
+  return spy.mock.instances.map((n) => (n as Element).id).filter(Boolean);
 }
 
 describe('HPB bootcamp room step navigation', () => {

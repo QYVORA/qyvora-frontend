@@ -187,7 +187,7 @@ export const kill: CommandHandler = (args, state) => {
     pidArgs = args.slice(1);
   }
   if (pidArgs.length === 0) return { output: '', error: 'kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ...', exitCode: 2 };
-  const processes: Record<number, { cmd: string; killed: boolean }> = {
+  const processes: Partial<Record<number, { cmd: string; killed: boolean }>> = {
     1: { cmd: 'init', killed: false },
     42: { cmd: 'systemd-journald', killed: false },
     89: { cmd: 'systemd-logind', killed: false },
@@ -274,7 +274,7 @@ export const crontab: CommandHandler = (args, state) => {
   return { output: 'crontab: usage: crontab [-u user] [-l | -e | -r]', exitCode: 1 };
 };
 
-const FAKE_SERVICES: Record<string, { status: string; enabled: boolean }> = {
+const FAKE_SERVICES: Partial<Record<string, { status: string; enabled: boolean }>> = {
   ssh: { status: 'active (running)', enabled: true },
   nginx: { status: 'active (running)', enabled: true },
   mysql: { status: 'active (running)', enabled: true },
@@ -319,7 +319,7 @@ export const systemctl: CommandHandler = (args, state) => {
   if (args[0] === 'list-units' || args[0] === '--type=service') {
     const header = '  UNIT                      LOAD   ACTIVE SUB     DESCRIPTION';
     const lines = Object.entries(FAKE_SERVICES).map(([name, svc]) =>
-      `● ${name}.service            loaded ${svc.status.padEnd(20)} ${name} daemon`
+      `● ${name}.service            loaded ${(svc?.status ?? 'inactive').padEnd(20)} ${name} daemon`
     );
     return { output: [header, ...lines].join('\n'), exitCode: 0 };
   }
@@ -347,41 +347,45 @@ export const umask: CommandHandler = (args, state) => {
 };
 
 let jobCounter = 0;
-const JOB_STORE: Record<number, { cmd: string; status: string }> = {};
+const JOB_STORE: Partial<Record<number, { cmd: string; status: string }>> = {};
 
 export const jobs: CommandHandler = (_args, _state) => {
   const entries = Object.entries(JOB_STORE);
-  if ((entries ?? []).length === 0) return { output: 'No jobs running.', exitCode: 0 };
+  if ((entries).length === 0) return { output: 'No jobs running.', exitCode: 0 };
   return {
-    output: (entries ?? []).map(([id, job]) => `[${id}]  ${job.status.padEnd(12)} ${job.cmd}`).join('\n'),
+    output: (entries).map(([id, job]) => `[${id}]  ${(job?.status ?? '').padEnd(12)} ${job?.cmd ?? ''}`).join('\n'),
     exitCode: 0,
   };
 };
 
 export const bg: CommandHandler = (args, _state) => {
   const jobId = args[0] ? parseInt(args[0].replace(/[%[\]]/g, '')) : null;
-  if (jobId !== null && JOB_STORE[jobId]) {
-    JOB_STORE[jobId].status = 'running';
-    return { output: `[${jobId}] ${JOB_STORE[jobId].cmd} &`, exitCode: 0 };
+  const job = jobId !== null ? JOB_STORE[jobId] : undefined;
+  if (job) {
+    job.status = 'running';
+    return { output: `[${jobId}] ${job.cmd} &`, exitCode: 0 };
   }
   const lastId = Math.max(...Object.keys(JOB_STORE).map(Number), 0);
-  if (lastId > 0) {
-    JOB_STORE[lastId].status = 'running';
-    return { output: `[${lastId}] ${JOB_STORE[lastId].cmd} &`, exitCode: 0 };
+  const lastJob = lastId > 0 ? JOB_STORE[lastId] : undefined;
+  if (lastJob) {
+    lastJob.status = 'running';
+    return { output: `[${lastId}] ${lastJob.cmd} &`, exitCode: 0 };
   }
   return { output: 'bg: no current job', exitCode: 1 };
 };
 
 export const fg: CommandHandler = (args, _state) => {
   const jobId = args[0] ? parseInt(args[0].replace(/[%[\]]/g, '')) : null;
-  if (jobId !== null && JOB_STORE[jobId]) {
-    JOB_STORE[jobId].status = 'foreground';
-    return { output: JOB_STORE[jobId].cmd, exitCode: 0 };
+  const job = jobId !== null ? JOB_STORE[jobId] : undefined;
+  if (job) {
+    job.status = 'foreground';
+    return { output: job.cmd, exitCode: 0 };
   }
   const lastId = Math.max(...Object.keys(JOB_STORE).map(Number), 0);
-  if (lastId > 0) {
-    JOB_STORE[lastId].status = 'foreground';
-    return { output: JOB_STORE[lastId].cmd, exitCode: 0 };
+  const lastJob = lastId > 0 ? JOB_STORE[lastId] : undefined;
+  if (lastJob) {
+    lastJob.status = 'foreground';
+    return { output: lastJob.cmd, exitCode: 0 };
   }
   return { output: 'fg: no current job', exitCode: 1 };
 };

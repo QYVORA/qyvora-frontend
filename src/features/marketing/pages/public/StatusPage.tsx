@@ -198,7 +198,7 @@ const StatusPage: React.FC = () => {
               </Card>
 
               <div className="mt-4 grid gap-4 md:grid-cols-3">
-                {(data.components ?? []).map((component) => (
+                {(data.components).map((component) => (
                   <Card key={component.id} className="flex flex-col gap-3 p-5">
                     <div className="flex items-center justify-between gap-3">
                       <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">

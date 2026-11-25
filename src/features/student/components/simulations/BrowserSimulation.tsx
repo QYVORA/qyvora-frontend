@@ -23,7 +23,7 @@ export function BrowserSimulation({ pages, defaultUrl }: BrowserSimProps) {
   const [showHeaders, setShowHeaders] = useState(false);
   const [showCookies, setShowCookies] = useState(false);
 
-  const currentPage = pages.find(p => p.url === browser.url) || pages[0];
+  const currentPage = pages.find(p => p.url === browser.url) ?? pages.at(0) ?? null;
 
   // Sanitize HTML before it reaches dangerouslySetInnerHTML. Simulation page
   // content is authored in-repo, but it must never bypass sanitization.

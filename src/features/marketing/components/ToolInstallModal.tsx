@@ -56,7 +56,7 @@ const ToolInstallModalHost: React.FC = () => {
   useEffect(() => {
     const handleOpen = (e: Event) => {
       const detail = (e as CustomEvent).detail;
-      if (detail?.tool && TOOL_INSTALL_CONFIG[detail.tool as ToolInstallKey]) {
+      if (detail?.tool && Reflect.has(TOOL_INSTALL_CONFIG, detail.tool as ToolInstallKey)) {
         setTool(detail.tool as ToolInstallKey);
       }
       setPlatform(detectPlatform());
@@ -81,12 +81,12 @@ const ToolInstallModalHost: React.FC = () => {
   );
   const supportsArch =
     release.status !== 'ready'
-      ? Boolean(cfg.assets[platform]?.arm64)
+      ? Boolean(cfg.assets[platform].arm64)
       : release.hasDownload(platform, 'arm64');
   const archChoices: ToolArch[] = supportsArch ? ['amd64', 'arm64'] : ['amd64'];
   const activeArch: ToolArch = supportsArch ? arch : 'amd64';
 
-  const assetTemplate = cfg.assets[platform]?.[activeArch];
+  const assetTemplate = cfg.assets[platform][activeArch];
   // Asset names embed the release version (e.g. aksum_0.9.0_linux_amd64.tar.gz).
   // Until the release is resolved the template shows the expected pattern; once
   // ready, the version makes it an exact match against the published assets.
@@ -192,7 +192,7 @@ const ToolInstallModalHost: React.FC = () => {
             </p>
             <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-bg px-4 py-3">
               <span className="min-w-0 truncate font-mono text-xs text-text-secondary">
-                {assetName ?? 'Unavailable for this platform'}
+                {assetName }
                 {assetSize ? <span className="ml-2 text-text-muted">{formatSize(assetSize)}</span> : null}
               </span>
               <button

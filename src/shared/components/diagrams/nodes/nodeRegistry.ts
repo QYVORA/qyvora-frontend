@@ -188,8 +188,10 @@ export const nodeTypeRegistry: NodeTypes = {
 /**
  * Get the component for a node type
  */
+const nodeTypeLookup: Partial<NodeTypes> = nodeTypeRegistry;
+
 export function getNodeComponent(type: NodeType) {
-  return nodeTypeRegistry[type] || BaseNode;
+  return nodeTypeLookup[type] ?? BaseNode;
 }
 
 /**

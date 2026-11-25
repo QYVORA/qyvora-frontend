@@ -36,7 +36,7 @@ const SessionPlannerCard = () => {
     setPlansLoading(true);
     try {
       const response = await request.get<{ items: SessionPlan[] }>('/student/session-plans');
-      setPlans(asArray<SessionPlan>(response.data?.items));
+      setPlans(asArray<SessionPlan>(response.data.items));
       setError('');
     } catch {
       setError('Could not load your planned sessions.');
@@ -72,7 +72,7 @@ const SessionPlannerCard = () => {
   const removePlan = async (planId: string) => {
     try {
       await request.delete(`/student/session-plans/${encodeURIComponent(planId)}`);
-      setPlans((items) => (items ?? []).filter((item) => item._id !== planId));
+      setPlans((items) => (items).filter((item) => item._id !== planId));
     } catch {
       addToast('Could not remove this session.', 'error');
     }

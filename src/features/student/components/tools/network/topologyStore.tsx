@@ -80,7 +80,7 @@ function topologyReducer(state: TopologyState, action: TopologyAction): Topology
       const nodes = new Map(state.nodes);
       const node = nodes.get(action.payload.nodeId);
       if (!node) return state;
-      const updatedIfaces = (node.data.interfaces ?? []).map(iface =>
+      const updatedIfaces = (node.data.interfaces).map(iface =>
         iface.id === action.payload.interfaceId ? { ...iface, ...action.payload.updates } : iface,
       );
       nodes.set(action.payload.nodeId, {

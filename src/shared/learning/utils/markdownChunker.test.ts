@@ -40,7 +40,7 @@ describe('splitProse', () => {
     const texts = blocks.filter((b) => b.type === 'text');
     expect(texts.length).toBeGreaterThan(1);
     for (const b of texts) {
-      if (b.type === 'text') expect(b.content.length).toBeLessThanOrEqual(MAX_PROSE_PER_CARD * 1.5);
+      expect(b.content.length).toBeLessThanOrEqual(MAX_PROSE_PER_CARD * 1.5);
     }
   });
 });

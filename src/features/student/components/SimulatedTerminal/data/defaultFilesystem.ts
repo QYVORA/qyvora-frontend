@@ -72,7 +72,8 @@ export function buildDefaultFilesystem(): VFSNode {
     createNode('dev', 'dir', { permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 0 }),
   ];
 
-  const etc = root.children.find(c => c.name === 'etc')!;
+  const etc = root.children.find(c => c.name === 'etc');
+  if (!etc) return root;
   etc.children = [
     createNode('hostname', 'file', { content: 'kali\n', permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 5 }),
     createNode('hosts', 'file', { content: '127.0.0.1\tlocalhost\n127.0.1.1\tkali\n::1\t\tlocalhost ip6-localhost ip6-loopback\n', permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 95 }),
@@ -81,7 +82,8 @@ export function buildDefaultFilesystem(): VFSNode {
     createNode('os-release', 'file', { content: 'PRETTY_NAME="Kali GNU/Linux Rolling"\nNAME="Kali GNU/Linux"\nID=kali\nVERSION_ID="2024.1"\nVERSION="2024.1"\n', permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 112 }),
   ];
 
-  const usr = root.children.find(c => c.name === 'usr')!;
+  const usr = root.children.find(c => c.name === 'usr');
+  if (!usr) return root;
   usr.children = [
     createNode('bin', 'dir', { permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 4096 }),
     createNode('share', 'dir', { permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 4096 }),

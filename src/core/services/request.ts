@@ -19,7 +19,8 @@ function validateResponse<T>(
   method: string,
   url: string,
 ): AxiosResponse<T> {
-  if (response.config?.responseType && response.config.responseType !== 'json') {
+  const config = response.config as AxiosResponse<T>['config'] | undefined;
+  if (config?.responseType && config.responseType !== 'json') {
     return response;
   }
 

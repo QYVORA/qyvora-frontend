@@ -136,7 +136,7 @@ const PlanCard = ({
 );
 
 const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
-  const stages = asArray<QoseStageLedgerEntry>(state?.stages);
+  const stages = asArray<QoseStageLedgerEntry>(state.stages);
   const overdue = stages.some((stage) => stage.status === 'overdue');
   const locked = stages.some((stage) => stage.status === 'locked');
 
@@ -223,7 +223,7 @@ const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
 };
 
 const PaymentHistory = ({ state }: { state: QoseRegistrationState }) => {
-  const payments = asArray<QosePayment>(state?.payments);
+  const payments = asArray<QosePayment>(state.payments);
   if (payments.length === 0) return null;
 
   return (
@@ -285,15 +285,15 @@ const QoseRegistrationPage = () => {
     if (!reference) return;
     verificationStarted.current = true;
 
-    let cancelled = false;
+    let isCancelled = () => false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const startedAt = Date.now();
 
     const verify = async () => {
-      if (cancelled) return;
+      if (isCancelled()) return;
       try {
         const result = await verifyQosePayment(reference);
-        if (cancelled) return;
+        if (isCancelled()) return;
         setState(result.state);
 
         if (result.verified || result.duplicate) {
@@ -302,7 +302,7 @@ const QoseRegistrationPage = () => {
           return;
         }
 
-        const status = String(result.status || result.state?.paymentStatus || '').toLowerCase();
+        const status = String(result.status || result.state.paymentStatus || '').toLowerCase();
         if (TERMINAL_CHECKOUT_STATUSES.has(status)) {
           clearCheckoutReferenceFromUrl();
           addToast('That checkout was not completed. Start a new payment when you are ready.', 'error');
@@ -316,7 +316,7 @@ const QoseRegistrationPage = () => {
 
         timer = setTimeout(() => void verify(), VERIFY_POLL_INTERVAL_MS);
       } catch (err: any) {
-        if (cancelled) return;
+        if (isCancelled()) return;
         const response = err?.response;
         const retryable = !response || response.status === 429 || Number(response.status || 0) >= 500;
         if (retryable && Date.now() - startedAt < VERIFY_POLL_TIMEOUT_MS) {
@@ -333,7 +333,7 @@ const QoseRegistrationPage = () => {
 
     void verify();
     return () => {
-      cancelled = true;
+      isCancelled = () => true;
       if (timer) clearTimeout(timer);
     };
   }, [loading, addToast, setState]);

@@ -102,7 +102,7 @@ function fetchRelease(tool: ToolInstallKey): Promise<ToolRelease> {
         assetUrl: (name) => assets.get(name)?.browser_download_url ?? '',
         assetSize: (name) => assets.get(name)?.size,
         hasDownload: (platform, arch) => {
-          const template = TOOL_INSTALL_CONFIG[tool].assets[platform]?.[arch];
+          const template = TOOL_INSTALL_CONFIG[tool].assets[platform][arch];
           return Boolean(template && assets.has(resolveAssetName(template, version)));
         },
       };

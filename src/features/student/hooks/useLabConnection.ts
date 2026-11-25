@@ -29,7 +29,7 @@ export function useLabConnection(): UseLabConnectionReturn {
       try {
         const { data } = await request.get('/student/labs/connections');
         if (cancelled) return;
-        const active = asArray<Record<string, unknown>>(asRecord(data).connections)[0];
+        const active = asArray<Record<string, unknown>>(asRecord(data).connections).at(0);
         if (active) {
           setConnection({
             connectionId: String(active.connectionId || ''),

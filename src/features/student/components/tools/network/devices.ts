@@ -139,7 +139,7 @@ export const CONNECTION_MEDIA = CONNECTION_MEDIUM;
 
 // ── Medium ↔ Interface compatibility ─────────────────────────────────────────
 
-export const MEDIUM_INTERFACE_COMPAT: Record<string, InterfaceType[]> = {
+export const MEDIUM_INTERFACE_COMPAT: Partial<Record<string, InterfaceType[]>> = {
   'ethernet':        ['ethernet', 'fast-ethernet', 'gigabit-ethernet', '10g-ethernet'],
   'rj45':            ['ethernet', 'fast-ethernet', 'gigabit-ethernet'],
   'straight-through': ['ethernet', 'fast-ethernet', 'gigabit-ethernet'],
@@ -162,7 +162,7 @@ export function isMediumCompatibleWithInterface(mediumId: string, ifaceType: Int
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 export function getDeviceDef(type: string): DeviceDefinition {
-  return DEVICE_REGISTRY[type as DeviceType] ?? DEVICE_REGISTRY.server;
+  return DEVICE_REGISTRY[type as DeviceType] ;
 }
 
 export function getIcon(type: string): LucideIcon {

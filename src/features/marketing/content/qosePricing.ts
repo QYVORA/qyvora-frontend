@@ -72,11 +72,11 @@ export const buildQosePricing = (info: QoseInfo | null | undefined): QosePricing
   const full = info.plans.find((plan) => plan.id === 'full');
   const installment = info.plans.find((plan) => plan.id === 'installment');
   const currency = full?.currency || info.bootcamp.currency || 'GHS';
-  const totalMinor = full?.amountMinor ?? info.bootcamp.totalTuitionMinor ?? FALLBACK_QOSE_PRICING.totalMinor;
+  const totalMinor = full?.amountMinor ?? info.bootcamp.totalTuitionMinor ;
 
   const instalments = (installment?.stages || [])
     .map((stage) => {
-      const copy = INSTALMENT_COPY[stage.stage];
+      const copy = Reflect.has(INSTALMENT_COPY, stage.stage) ? INSTALMENT_COPY[stage.stage] : undefined;
       if (!copy) return null;
       return {
         month: copy.month,

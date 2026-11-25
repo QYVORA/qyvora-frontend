@@ -100,9 +100,9 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   // `Achievement`, because the earned skill is derived from scenario counts.
   const earnedSkills = useMemo(
     () =>
-      (skillAchievements || []).filter(
+      skillAchievements.filter(
         (skill): skill is SkillAchievementSummary =>
-          Boolean(skill?.skill) && Boolean(skill?.label) && Number(skill?.scenariosCompleted) > 0
+          Boolean(skill.skill) && Boolean(skill.label) && Number(skill.scenariosCompleted) > 0
       ),
     [skillAchievements]
   );

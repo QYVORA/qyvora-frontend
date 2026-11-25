@@ -1,8 +1,9 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StepCard from '../StepCard';
-import type { BootcampStep } from '@/features/student/constants/bootcampStructure';
+import type { LearningStepMeta } from '@/features/student/constants/learningStructure';
+import learningContentService from '@/core/services/learningContent';
 
 vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
   EducationalMarkdownRenderer: ({ text }: { text: string }) => <div>{text}</div>,
@@ -10,22 +11,39 @@ vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
   isSafeUrl: () => true,
 }));
 
-const step: BootcampStep = {
+vi.mock('@/core/services/learningContent', () => ({
+  default: {
+    getLesson: vi.fn(),
+  },
+}));
+
+const mockedGetLesson = vi.mocked(learningContentService.getLesson);
+
+const step: LearningStepMeta = {
   title: 'Introduction',
   image: null,
-  instruction: [
-    '# Reading section',
-    'First paragraph of the lesson.',
-    'Second paragraph with more detail.',
-    '```bash',
-    'echo hello',
-    '```',
-    'Third paragraph after the command.',
-  ].join('\n\n'),
 };
 
+beforeEach(() => {
+  mockedGetLesson.mockResolvedValue({
+    id: 'hpb-phase1-room1-step-1',
+    title: 'Introduction',
+    summary: '',
+    moduleId: 'hpb-m1',
+    bootcampId: 'hpb',
+    contentVersion: 'test',
+    blocks: [
+      { id: 'heading', type: 'text', title: 'Reading section', content: '' },
+      { id: 'p1', type: 'text', content: 'First paragraph of the lesson.' },
+      { id: 'p2', type: 'text', content: 'Second paragraph with more detail.' },
+      { id: 'code', type: 'code', language: 'bash', code: 'echo hello' },
+      { id: 'p3', type: 'text', content: 'Third paragraph after the command.' },
+    ],
+  });
+});
+
 describe('StepCard reading experience', () => {
-  it('renders all step content at once without card navigation', () => {
+  it('renders all API lesson content at once without card navigation', async () => {
     render(
       <StepCard
         step={step}
@@ -40,7 +58,10 @@ describe('StepCard reading experience', () => {
       />,
     );
 
-    expect(screen.getByRole('heading', { name: 'Reading section' })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Reading section' })).toBeInTheDocument();
+    });
+    expect(mockedGetLesson).toHaveBeenCalledWith('hpb-phase1-room1-step-1');
     expect(screen.getByText('First paragraph of the lesson.')).toBeInTheDocument();
     expect(screen.getByText('Second paragraph with more detail.')).toBeInTheDocument();
     expect(screen.getByText('echo hello')).toBeInTheDocument();

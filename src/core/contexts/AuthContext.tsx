@@ -129,12 +129,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
  * All field access uses safe fallbacks so a partially formed backend response
  * never causes a runtime crash in the frontend.
  */
-const toFrontendUser = (backendUser: BackendUser): User => {
+const toFrontendUser = (backendUser: BackendUser | undefined): User => {
   const role = String(backendUser?.role || 'student');
 
   // CP balance: prefer the dedicated extractor (handles edge cases like
   // nested objects or alternate field names), fall back to cpPoints.
-  const cp = extractCpBalance(backendUser) ?? Number(backendUser?.cpPoints || 0);
+  const cp = backendUser
+    ? extractCpBalance(backendUser) ?? Number(backendUser.cpPoints || 0)
+    : 0;
 
   // Use the hacker handle as the display name. Fall back to the real name only
   // if the handle has not been set. Never display a blank string or a dash.
@@ -155,7 +157,7 @@ const toFrontendUser = (backendUser: BackendUser): User => {
     onboardingSkippedAt: backendUser?.onboardingSkippedAt || null,
     recoveryTokenAcknowledgedAt: backendUser?.recoveryTokenAcknowledgedAt || null,
     handleNeedsUpdate: !!backendUser?.handleNeedsUpdate,
-    preferences: backendUser.preferences || undefined,
+    preferences: backendUser?.preferences || undefined,
   };
 };
 
@@ -235,7 +237,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
    * Credentials are sanitised (trimmed, coerced to string) before being sent
    * to prevent accidental whitespace issues or type confusion from form inputs.
    */
-  const login = async (credentials: { email?: string; password?: string; isAdminRoute?: boolean }) => {
+  const login = async (credentials?: { email?: string; password?: string; isAdminRoute?: boolean }) => {
     const email = String(credentials?.email || '').trim();
     const password = String(credentials?.password || '');
     const isAdminRoute = !!credentials?.isAdminRoute;
@@ -247,23 +249,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       user?: BackendUser;
     }>('/auth/login', { email, password, isAdminRoute });
 
+    const data = res.data as {
+      mustChangePassword?: boolean;
+      passwordChangeToken?: string;
+      token?: string;
+      user?: BackendUser;
+    } | undefined;
+
     // The backend signals a forced password change by returning this flag.
     // We throw a typed error rather than returning a special value so the
     // calling code (LoginPage) can handle it in a catch block cleanly.
-    if (res.data?.mustChangePassword && res.data?.passwordChangeToken) {
-      throw new MustChangePasswordError(String(res.data.passwordChangeToken));
+    if (data?.mustChangePassword && data.passwordChangeToken) {
+      throw new MustChangePasswordError(String(data.passwordChangeToken));
     }
 
     // Persist the short-lived access token for subsequent API calls.
     // setAccessToken handles the storage details internally.
-    if (res.data?.token) setAccessToken(String(res.data.token));
+    if (data?.token) setAccessToken(String(data.token));
 
     // Record that a session now exists for future page loads.
     setAuthSessionHint(true);
 
     // If the login response already includes the user object, use it directly
     // to avoid an extra round-trip to /auth/me.
-    const sessionUser = res.data?.user;
+    const sessionUser = data?.user;
     if (sessionUser) {
       setUser(toFrontendUser(sessionUser));
       return;

@@ -88,7 +88,7 @@ const CertificatesPage = () => {
   const recipientName = profile?.displayName || user?.username || 'Operator';
 
   const hasHpb = useMemo(
-    () => (credentials ?? []).some((c) => credentialProgram(c.programName) === 'HPB'),
+    () => (credentials).some((c) => credentialProgram(c.programName) === 'HPB'),
     [credentials],
   );
   const canClaimHpb = user?.bootcampStatus === 'completed' && !hasHpb;
@@ -153,14 +153,14 @@ const CertificatesPage = () => {
                 <CertificateClaimCard onClaim={handleClaim} loading={claiming} />
               )}
 
-              {(credentials ?? []).length > 0 ? (
+              {(credentials).length > 0 ? (
                 <div className="space-y-4">
                   <SectionHeader
                     title="Your credentials"
                     description="Each credential carries a public verification link."
                   />
                   <div className="grid gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))] xl:grid-cols-[repeat(3,minmax(0,1fr))]">
-                    {(credentials ?? []).map((credential) => {
+                    {(credentials).map((credential) => {
                       const program = credentialProgram(credential.programName);
                       const revoked = credential.status !== 'ACTIVE';
                       return (

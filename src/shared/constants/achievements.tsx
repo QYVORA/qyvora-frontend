@@ -1,9 +1,9 @@
 import React from 'react';
-import { COURSES } from '@/features/student/data/courses/courseData';
+import { COURSES } from '@/features/student/data/courses/courseStructure';
 import { COURSE_ICON_MAP } from '@/features/student/data/courses/courseIcons';
 import { LABS } from '@/features/student/constants/labs';
 import { LAB_ICON_MAP } from '@/shared/components/icons/lab-icons';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampStructure';
+import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import HpbAvatar from '@/shared/components/HpbAvatar';
 import BootcampBadge from '@/shared/components/BootcampBadge';
 
@@ -32,7 +32,7 @@ export const COURSE_ACHIEVEMENTS: Achievement[] = COURSES.map((course) => {
     title: course.title,
     category: course.categoryId,
     description: course.description,
-    IconComponent: iconCfg?.icon || (() => null),
+    IconComponent: iconCfg?.icon ?? (() => null),
     accentColor: '#06B66F',
     cpReward: '100',
   };
@@ -59,7 +59,7 @@ export const LAB_ACHIEVEMENTS: Achievement[] = LABS.map((lab) => {
 /**
  * Bootcamp Achievements (Preserved compatibility)
  */
-export const BOOTCAMP_PHASE_ACHIEVEMENTS: Achievement[] = (BOOTCAMP_CONFIG.phases ?? []).map((phase) => ({
+export const BOOTCAMP_PHASE_ACHIEVEMENTS: Achievement[] = (BOOTCAMP_CONFIG.phases).map((phase) => ({
   id: `phase-${phase.id}`,
   type: 'bootcamp' as const,
   title: phase.title,

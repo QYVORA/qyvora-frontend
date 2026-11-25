@@ -99,7 +99,7 @@ export function getNodesBoundingBox(nodes: DiagramNode[]): {
 } | null {
   if (nodes.length === 0) return null;
   
-  const nodesWithPosition = nodes.filter((n) => n.position);
+  const nodesWithPosition = nodes.filter((n): n is DiagramNode & { position: { x: number; y: number } } => Boolean(n.position));
   if (nodesWithPosition.length === 0) return null;
   
   let minX = Infinity;
@@ -108,7 +108,7 @@ export function getNodesBoundingBox(nodes: DiagramNode[]): {
   let maxY = -Infinity;
   
   for (const node of nodesWithPosition) {
-    const { x, y } = node.position!;
+    const { x, y } = node.position;
     const width = node.style?.width || 120;
     const height = node.style?.height || 80;
     
@@ -232,7 +232,9 @@ export function layoutNodesHierarchy(
     if (!adjacency.has(edge.source)) {
       adjacency.set(edge.source, []);
     }
-    adjacency.get(edge.source)!.push(edge.target);
+    const targets = adjacency.get(edge.source) ?? [];
+    targets.push(edge.target);
+    adjacency.set(edge.source, targets);
   }
   
   // Assign levels using BFS
@@ -243,7 +245,9 @@ export function layoutNodesHierarchy(
   }));
   
   while (queue.length > 0) {
-    const { id, level } = queue.shift()!;
+    const next = queue.shift();
+    if (!next) break;
+    const { id, level } = next;
     
     if (levels.has(id)) continue;
     levels.set(id, level);
@@ -260,7 +264,9 @@ export function layoutNodesHierarchy(
     if (!nodesByLevel.has(level)) {
       nodesByLevel.set(level, []);
     }
-    nodesByLevel.get(level)!.push(nodeId);
+    const levelNodes = nodesByLevel.get(level) ?? [];
+    levelNodes.push(nodeId);
+    nodesByLevel.set(level, levelNodes);
   }
   
   // Position nodes

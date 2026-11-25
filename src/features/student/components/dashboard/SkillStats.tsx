@@ -37,14 +37,15 @@ export const computeSkillStats = (modules: OverviewModule[] = []): SkillStatsRes
   const bootcampCompleted = extractBootcampCompletedIds(modules);
   const allSkills = computeAllSkills(bootcampCompleted);
 
-  const skills = allSkills.map((s) => {
-    const def = SKILL_DEFINITIONS.find((d) => d.key === s.skillKey)!;
-    return {
+  const skills = allSkills.flatMap((s) => {
+    const def = SKILL_DEFINITIONS.find((d) => d.key === s.skillKey);
+    if (!def) return [];
+    return [{
       ...def,
       level: s.progress.percentage,
       completed: s.progress.completed,
       total: s.progress.total,
-    };
+    }];
   });
 
   const total = skills.reduce((sum, s) => sum + s.level, 0);

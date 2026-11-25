@@ -106,10 +106,7 @@ export function WalkthroughLayout({
   }, [onStepSelect, stepList, stepIdPrefix, prefersReducedMotion]);
 
   useEffect(() => {
-    const profile = getNetworkProfileForLab(labId);
-    if (profile) {
-      network.setActiveProfile(profile);
-    }
+    network.setActiveProfile(getNetworkProfileForLab(labId));
     browser.resetBrowser();
     return () => { network.setActiveProfile(null); };
   }, [labId]);

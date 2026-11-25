@@ -21,8 +21,8 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
     return null;
   }
 
-  const doneSteps = (steps ?? []).filter(s => s.completed).length;
-  const remainingCp = (steps ?? []).filter(s => !s.completed).reduce((sum, s) => sum + s.cpReward, 0);
+  const doneSteps = (steps).filter(s => s.completed).length;
+  const remainingCp = (steps).filter(s => !s.completed).reduce((sum, s) => sum + s.cpReward, 0);
 
   return (
     <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
@@ -43,7 +43,7 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
 
       <div className="mb-6">
         <div className="mb-2.5 flex items-center justify-between">
-          <span className="type-meta">{doneSteps}/{(steps ?? []).length} {"steps"}</span>
+          <span className="type-meta">{doneSteps}/{(steps).length} {"steps"}</span>
           <span className="font-mono text-xs font-bold text-accent">+{operation.cpReward} CP</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-surface-raised">
@@ -55,7 +55,7 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
       </div>
 
       <ul className="mb-6 space-y-3">
-        {(steps ?? []).map(step => (
+        {(steps).map(step => (
           <li key={step.id} className="flex items-center gap-3">
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${

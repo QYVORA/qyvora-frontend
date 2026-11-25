@@ -73,6 +73,7 @@ const Dashboard = () => {
   const [bootcampsLoading, setBootcampsLoading] = useState(true);
   const [bootcampsError, setBootcampsError] = useState(false);
   const mountedRef = useRef(true);
+  const isMounted = () => mountedRef.current;
 
   useEffect(() => {
     mountedRef.current = true;
@@ -80,23 +81,23 @@ const Dashboard = () => {
   }, []);
 
   const loadBootcamps = useCallback(async () => {
-    if (!mountedRef.current) return;
+    if (!isMounted()) return;
     setBootcampsLoading(true);
     setBootcampsError(false);
     try {
       const bcRes = await request.get<{ items?: BootcampCatalogEntry[] }>('/public/bootcamps');
-      if (!mountedRef.current) return;
-      setBootcamps(Array.isArray(bcRes.data?.items) ? bcRes.data.items : []);
+      if (!isMounted()) return;
+      setBootcamps(Array.isArray(bcRes.data.items) ? bcRes.data.items : []);
     } catch (error) {
       console.warn(
         '[Dashboard] bootcamps failed:',
         error instanceof Error ? error.message : 'Unknown error',
       );
-      if (!mountedRef.current) return;
+      if (!isMounted()) return;
       setBootcamps([]);
       setBootcampsError(true);
     } finally {
-      if (mountedRef.current) setBootcampsLoading(false);
+      if (isMounted()) setBootcampsLoading(false);
     }
   }, []);
 
@@ -110,7 +111,7 @@ const Dashboard = () => {
     return moduleProgressById.has(id) &&
       (typeof progress !== 'number' || !Number.isFinite(progress) || progress < 100);
   };
-  const myLearningBootcamps: MyLearningBootcamp[] = (bootcamps ?? []).flatMap((item) => {
+  const myLearningBootcamps: MyLearningBootcamp[] = (bootcamps).flatMap((item) => {
     const id = String(item.id ?? '').trim();
     const title = item.title?.trim();
     if (!id || !title) return [];
@@ -124,7 +125,7 @@ const Dashboard = () => {
     }];
   });
 
-  const activeBootcamp = (bootcamps ?? []).find(
+  const activeBootcamp = (bootcamps).find(
     (bc) => isBootcampActive(String(bc.id ?? '')),
   );
   const continuePath = activeBootcamp

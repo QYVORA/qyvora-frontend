@@ -67,8 +67,8 @@ export function usePreferences() {
     let mounted = true;
     request.get<{ preferences?: unknown }>('/profile/preferences')
       .then((res) => {
-        if (mounted && res.data?.preferences) {
-          setPreferences(mergePreferences(res.data?.preferences));
+        if (mounted && res.data.preferences) {
+          setPreferences(mergePreferences(res.data.preferences));
         }
       })
       .catch(() => {})
@@ -80,8 +80,8 @@ export function usePreferences() {
     setSaving(true);
     try {
       const res = await request.put<{ preferences?: unknown }>('/profile/preferences', updates);
-      if (res.data?.preferences) {
-        setPreferences(mergePreferences(res.data?.preferences));
+      if (res.data.preferences) {
+        setPreferences(mergePreferences(res.data.preferences));
       }
       return true;
     } catch {

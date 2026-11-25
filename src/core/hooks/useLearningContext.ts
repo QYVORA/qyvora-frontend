@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import type { LearningContext } from '@/shared/types/learning';
 import { buildBootcampCurriculum, buildCourseCurriculum, buildLabCurriculum } from '@/shared/utils/curriculumBuilders';
-import { getCourseById } from '@/features/student/data/courses';
+import { getCourseById } from '@/features/student/data/courses/courseStructure';
 
 /**
  * useLearningContext - Detects if the current route is a learning page

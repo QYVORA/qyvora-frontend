@@ -15,7 +15,7 @@ export function LogViewer({ sources }: LogViewerProps) {
 
   const filtered = useMemo(() => {
     if (!source) return [];
-    return (source.entries ?? []).filter(e => {
+    return (source.entries).filter(e => {
       if (levelFilter && e.level !== levelFilter) return false;
       if (search && !e.message.toLowerCase().includes(search.toLowerCase()) && !e.source.toLowerCase().includes(search.toLowerCase())) return false;
       return true;

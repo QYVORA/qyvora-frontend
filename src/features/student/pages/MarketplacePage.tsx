@@ -49,10 +49,10 @@ const Marketplace: React.FC = () => {
       request.get<{ items?: unknown[] }>('/cp/transactions?limit=100').catch(() => null),
     ]).then(([prodRes, txRes]) => {
       if (!mounted) return;
-      const items = Array.isArray(prodRes.data?.items) ? prodRes.data.items : [];
+      const items = Array.isArray(prodRes.data.items) ? prodRes.data.items : [];
       setProducts(items);
       writeStoredJson(CACHE_KEY, items);
-      const txItems = Array.isArray(txRes?.data?.items) ? txRes.data.items : [];
+      const txItems = Array.isArray(txRes?.data.items) ? txRes.data.items : [];
       setTransactions(txItems);
       const purchasedIds = new Set<string>(txItems
         .filter((tx: any) => tx.type === 'purchase')
@@ -119,7 +119,7 @@ const Marketplace: React.FC = () => {
   );
 
   const txRows = useMemo(() => {
-    return (transactions ?? []).map((tx: any, idx) => ({
+    return (transactions).map((tx: any, idx) => ({
       id: String(tx?._id || tx?.id || `TXN-${idx + 1}`),
       shortId: String(tx?._id || tx?.id || `TXN-${idx + 1}`).slice(-8).toUpperCase(),
       desc: String(tx?.note || tx?.type || 'Points transaction'),

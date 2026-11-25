@@ -224,7 +224,7 @@ export function LearningCurriculumTree({
   // Auto-expand sections that contain the active item
   const [expandedSections, setExpandedSections] = useState<Set<string>>(() => {
     const expanded = new Set<string>();
-    (items ?? []).forEach(item => {
+    (items).forEach(item => {
       if (item.type === 'section' && item.children) {
         const hasActiveChild = item.children.some(child => child.id === activeId);
         if (hasActiveChild || item.id === activeId) {
@@ -239,7 +239,7 @@ export function LearningCurriculumTree({
   useEffect(() => {
     setExpandedSections(prev => {
       const next = new Set(prev);
-      (items ?? []).forEach(item => {
+      (items).forEach(item => {
         if (item.type === 'section' && item.children) {
           const hasActiveChild = item.children.some(child => child.id === activeId);
           if (hasActiveChild || item.id === activeId) {
@@ -265,7 +265,7 @@ export function LearningCurriculumTree({
 
   return (
     <nav aria-label="Learning curriculum" className={cn('space-y-0.5', className)}>
-      {(items ?? []).map(item => {
+      {(items).map(item => {
         if (item.type === 'section') {
           return (
             <CurriculumSection

@@ -8,7 +8,7 @@ function randomDelay(base: number, jitter: number): number {
   return base + Math.random() * jitter;
 }
 
-const TIMING_PROFILES: Record<string, CommandTiming> = {
+const TIMING_PROFILES: Partial<Record<string, CommandTiming>> = {
   nmap: { startupDelay: 800, lineDelay: [150, 350] as [number, number], mode: 'line' as const },
   ping: { lineDelay: [800, 400] as [number, number], mode: 'line' as const },
   traceroute: { startupDelay: 300, lineDelay: [600, 300] as [number, number], mode: 'line' as const },
@@ -28,7 +28,7 @@ const TIMING_PROFILES: Record<string, CommandTiming> = {
   curl: { startupDelay: 100, lineDelay: [30, 60] as [number, number], mode: 'line' as const },
   dig: { startupDelay: 150, lineDelay: [50, 100] as [number, number], mode: 'line' as const },
   whois: { startupDelay: 100, lineDelay: [40, 80] as [number, number], mode: 'line' as const },
-} satisfies Record<string, CommandTiming>;
+} satisfies Partial<Record<string, CommandTiming>>;
 
 const DEFAULT_TIMING: CommandTiming = { lineDelay: 0, mode: 'instant' };
 

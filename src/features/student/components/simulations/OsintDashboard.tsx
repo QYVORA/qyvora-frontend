@@ -6,7 +6,7 @@ interface OsintDashboardProps {
   modules: OsintModule[];
 }
 
-const MODULE_ICONS: Record<string, typeof Globe> = {
+const MODULE_ICONS: Partial<Record<string, typeof Globe>> = {
   whois: Globe, dns: Database, metadata: Hash, social: User, images: Image, search: Search, timeline: Calendar,
 };
 

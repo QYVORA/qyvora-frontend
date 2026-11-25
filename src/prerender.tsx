@@ -35,7 +35,7 @@ interface RouteContent {
  * The `<h1>`, lead, sections and links below are crawler-visible text that the
  * client bundle would otherwise only produce after hydration.
  */
-const routeContent: Record<string, RouteContent> = {
+const routeContent: Partial<Record<string, RouteContent>> = {
   '/': {
     title: 'QYVORA | Africa\'s Offensive Security Platform',
     description: 'Building a strong cybersecurity ecosystem in Africa through offensive security training, penetration testing, and advanced intelligence tools.',

@@ -18,7 +18,7 @@ const CertificateClaimBanner: React.FC = () => {
   const [eligible, setEligible] = useState(false);
 
   useEffect(() => {
-    if (user?.bootcampStatus !== 'completed' || !user?.uid) {
+    if (user?.bootcampStatus !== 'completed' || !user.uid) {
       setEligible(false);
       return;
     }

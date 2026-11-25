@@ -318,7 +318,7 @@ export const UnknownRankInsignia: React.FC<{ className?: string }> = ({ classNam
   <CandidateInsignia className={className} />
 );
 
-export const RANK_INSIGNIA_MAP: Record<RankTier, React.FC<{ className?: string }>> = {
+export const RANK_INSIGNIA_MAP: Partial<Record<RankTier, React.FC<{ className?: string }>>> = {
   Candidate: CandidateInsignia,
   Contributor: ContributorInsignia,
   Specialist: SpecialistInsignia,

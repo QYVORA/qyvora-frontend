@@ -269,7 +269,7 @@ const MyLearningCard = ({
   }, [sync]);
 
   const currentItems = useMemo(() => [
-    ...(bootcamps ?? []).filter((bootcamp) => bootcamp.isActive).map(toBootcampItem),
+    ...(bootcamps).filter((bootcamp) => bootcamp.isActive).map(toBootcampItem),
     ...labs
       .filter((lab) => lab.source === 'content')
       .filter((lab) => {
@@ -281,8 +281,8 @@ const MyLearningCard = ({
 
   const itemsById = useMemo(() => {
     const map = new Map<string, LearningItem>();
-    (labs ?? []).forEach((lab) => map.set(lab.id, toLearningItem(lab, progressById[lab.id])));
-    (bootcamps ?? []).forEach((bootcamp) => map.set(`bootcamp:${bootcamp.id}`, toBootcampItem(bootcamp)));
+    (labs).forEach((lab) => map.set(lab.id, toLearningItem(lab, progressById[lab.id])));
+    (bootcamps).forEach((bootcamp) => map.set(`bootcamp:${bootcamp.id}`, toBootcampItem(bootcamp)));
     return map;
   }, [bootcamps, labs, progressById]);
 

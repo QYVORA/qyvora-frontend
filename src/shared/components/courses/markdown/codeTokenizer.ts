@@ -152,7 +152,7 @@ const LUA: LangConfig = {
   ),
 };
 
-const LANGS: Record<string, LangConfig> = {
+const LANGS: Partial<Record<string, LangConfig>> = {
   python: PYTHON,
   py: PYTHON,
   javascript: JAVASCRIPT,

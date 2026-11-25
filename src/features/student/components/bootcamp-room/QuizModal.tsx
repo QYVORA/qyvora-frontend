@@ -46,7 +46,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
     request.get<RoomQuizResponse>(`/student/quiz?${query}`)
       .then((res) => {
         if (!active) return;
-        const questions: QuizQuestion[] = res?.data?.questions ?? res?.data?.items ?? [];
+        const questions: QuizQuestion[] = Reflect.has(res.data, 'questions') ? res.data.questions : res.data.items;
         if (!questions.length) {
           setQuiz(null);
           setError('Quiz not available for this room yet.');
@@ -81,9 +81,9 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
         '/student/quiz',
         { type: 'room', moduleId, roomId, courseId, answers },
       );
-      const score = Number(res?.data?.score || 0);
-      const passed = Boolean(res?.data?.passed);
-      const reward = Number(res?.data?.reward?.points || 0);
+      const score = Number(res.data.score || 0);
+      const passed = Boolean(res.data.passed);
+      const reward = Number(res.data.reward?.points || 0);
       setResult({ score, passed, reward });
       if (passed) {
         addToast(
@@ -184,7 +184,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                       {q.text}
                     </p>
                     <div className="space-y-2">
-                      {(q.options || []).map((opt, optIdx) => {
+                      {(Reflect.has(q, 'options') ? q.options : []).map((opt, optIdx) => {
                         const selected = Number(answers[q.id]) === optIdx;
                         return (
                           <button

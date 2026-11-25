@@ -204,7 +204,7 @@ function AccessPointSvg({ color, selected, hovered }: { color: string; selected:
 
 // ── Shape Resolver ───────────────────────────────────────────────────────────
 
-const SHAPE_MAP: Record<ShapeType, React.FC<{ color: string; selected: boolean; hovered: boolean }>> = {
+const SHAPE_MAP: Partial<Record<ShapeType, React.FC<{ color: string; selected: boolean; hovered: boolean }>>> = {
   'router-appliance':   RouterSvg,
   'rack-switch':        SwitchSvg,
   'tower-server':       TowerSvg,

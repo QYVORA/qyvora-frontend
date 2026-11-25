@@ -4,7 +4,7 @@ import { findNode } from './filesystem';
 import { expandVars, applyGlobbing } from './parser';
 import { helpTexts } from './handlers/helpTexts';
 
-const commandMap: Record<string, CommandHandler> = {
+const commandMap: Partial<Record<string, CommandHandler>> = {
   ls: handlers.ls,
   cd: handlers.cd,
   pwd: handlers.pwd,

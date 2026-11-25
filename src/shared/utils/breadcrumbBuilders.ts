@@ -4,8 +4,8 @@
 
 import type { BreadcrumbItem } from '@/shared/components/ui/Breadcrumb';
 import type { LearningContext } from '@/shared/types/learning';
-import { getBootcampConfig } from '@/features/student/constants/qoseBootcampConfig';
-import { getCourseById } from '@/features/student/data/courses';
+import { getBootcampConfig } from '@/features/student/constants/learningStructure';
+import { getCourseById } from '@/features/student/data/courses/courseStructure';
 
 /**
  * Build breadcrumbs for bootcamp room pages
@@ -59,7 +59,7 @@ export function buildCourseBreadcrumbs(
     return [{ label: 'Lab' }];
   }
   
-  const currentLesson = course.lessons[currentLessonIdx];
+  const currentLesson = course.lessons.at(currentLessonIdx);
   
   const breadcrumbs: BreadcrumbItem[] = [
     {

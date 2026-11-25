@@ -48,8 +48,8 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
       if (txFilter !== 'all') params.set('type', txFilter);
       if (txSearch.trim()) params.set('search', txSearch.trim());
       const res = await request.get<{ items?: unknown; total?: unknown }>(`/admin/cp/transactions?${params}`);
-      setTxs(asArray<CpTx>(res.data?.items));
-      setTxTotal(Number(res.data?.total ?? 0));
+      setTxs(asArray<CpTx>(res.data.items));
+      setTxTotal(Number(res.data.total ?? 0));
       setTxPage(page);
     } catch {
       addToast("Failed to load CP transactions", 'error');
@@ -63,7 +63,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
   const [allTxs, setAllTxs] = useState<CpTx[]>([]);
   useEffect(() => {
     request.get<{ items?: unknown }>('/admin/cp/transactions?limit=500&page=1')
-      .then(res => setAllTxs(asArray<CpTx>(res.data?.items)))
+      .then(res => setAllTxs(asArray<CpTx>(res.data.items)))
       .catch(() => {});
   }, []);
 

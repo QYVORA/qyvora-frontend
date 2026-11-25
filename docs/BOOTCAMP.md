@@ -11,9 +11,10 @@
 ## Content ownership
 
 Canonical structured content is owned by `qyvora-learning-content-api`; the core backend
-will be its sole authorized client. That integration is planned / not yet wired, so the
-local files listed above are the current frontend rendering data, not the canonical
-source. The frontend never calls the content API directly or holds service credentials.
+is its sole authorized client for lesson/lab reads. Production room pages fetch lesson
+blocks through `/api/student/learning/*`; the local files listed above are legacy source,
+not the canonical data. The frontend never calls the content API directly or holds service
+credentials.
 
 ## Overview
 

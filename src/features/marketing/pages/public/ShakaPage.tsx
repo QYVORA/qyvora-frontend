@@ -261,7 +261,7 @@ const ShakaPage = () => {
             <h3 className="text-sm font-black uppercase tracking-widest text-accent">Build from Source</h3>
             <p className="text-xs font-mono text-text-muted">{BUILD_FROM_SOURCE.requirements}</p>
             <div className="space-y-2">
-              {(BUILD_FROM_SOURCE.steps ?? []).map((s, i) => (
+              {(BUILD_FROM_SOURCE.steps).map((s, i) => (
                 <CodeBlock key={i} code={s.cmd} lang="sh" copyable />
               ))}
             </div>

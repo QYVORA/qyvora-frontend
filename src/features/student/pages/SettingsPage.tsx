@@ -113,9 +113,9 @@ const Settings: React.FC = () => {
     request.get<{ available?: boolean; acknowledgedAt?: unknown; createdAt?: string | null }>('/profile/recovery-token')
       .then((res) => {
         if (!mounted) return;
-        setTokenAvailable(Boolean(res.data?.available));
-        setRecoveryAcked(Boolean(res.data?.acknowledgedAt));
-        setRecoveryCreatedAt(res.data?.createdAt || null);
+        setTokenAvailable(Boolean(res.data.available));
+        setRecoveryAcked(Boolean(res.data.acknowledgedAt));
+        setRecoveryCreatedAt(res.data.createdAt || null);
       })
       .catch((err) => { console.warn('[Settings] recovery token failed:', err?.response?.status || err?.message); })
       .finally(() => { if (mounted) setLoadingRecovery(false); });
@@ -125,7 +125,7 @@ const Settings: React.FC = () => {
   useEffect(() => {
     let mounted = true;
     request.get<{ sessions?: unknown[] }>('/profile/sessions')
-      .then((res) => { if (mounted) setSessions(res.data?.sessions || []); })
+      .then((res) => { if (mounted) setSessions(res.data.sessions || []); })
       .catch((err) => { console.warn('[Settings] sessions failed:', err?.response?.status || err?.message); })
       .finally(() => { if (mounted) setLoadingSessions(false); });
     return () => { mounted = false; };
@@ -176,10 +176,10 @@ const Settings: React.FC = () => {
     setConfirmRegenerate(false);
     try {
       const res = await request.post<{ token?: string; createdAt?: string }>('/profile/recovery-token/regenerate', {});
-      setLiveToken(res.data?.token || '');
+      setLiveToken(res.data.token || '');
       setTokenAvailable(true);
       setRecoveryAcked(false);
-      setRecoveryCreatedAt(res.data?.createdAt || new Date().toISOString());
+      setRecoveryCreatedAt(res.data.createdAt || new Date().toISOString());
       addToast("New recovery token generated.", 'success');
     } catch (err: any) {
       addToast(err?.response?.data?.error || "Failed to generate token.", 'error');

@@ -10,7 +10,7 @@ interface CodePlaygroundProps {
   className?: string;
 }
 
-const RUNNERS: Record<string, (code: string) => string> = {
+const RUNNERS: Partial<Record<string, (code: string) => string>> = {
   python: (code) => {
     if (code.includes('print')) {
       const match = code.match(/print\(['"](.+?)['"]\)/);

@@ -11,8 +11,8 @@
  * No changes to SkillMatrix.tsx needed when adding new content.
  */
 
-import { COURSES } from '@/features/student/data/courses';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampStructure';
+import { COURSES } from '@/features/student/data/courses/courseStructure';
+import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { courseProgressSchema, labProgressSchema } from '@/shared/utils/storageSchemas';
 import { readStoredJson } from '@/shared/utils/safeStorage';
 
@@ -158,7 +158,7 @@ export function getCompletedItemIds(): Set<string> {
   for (const course of COURSES) {
     const parsed = readStoredJson(`qyvora_course_progress_${course.id}`, courseProgressSchema.nullable(), null);
     const completedLessons = parsed?.completedLessons ?? [];
-    const totalLessons = course.lessons?.length || 0;
+    const totalLessons = course.lessons.length || 0;
     if (totalLessons > 0 && completedLessons.length >= totalLessons) {
       completed.add(`course:${course.id}`);
     }
@@ -185,7 +185,7 @@ export function computeSkillProgress(
   allCompletedIds: Set<string>,
 ): SkillProgress {
   const items = getItemsForSkill(skillKey);
-  const total = (items ?? []).length;
+  const total = (items).length;
   if (total === 0) return { total: 0, completed: 0, percentage: 0 };
 
   let completed = 0;
@@ -232,14 +232,14 @@ export function extractBootcampCompletedIds(modules: OverviewModule[]): Set<stri
   for (const mod of modules) {
     if (!mod.moduleId) continue;
     const phaseNum = mod.moduleId;
-    const phase = (BOOTCAMP_CONFIG.phases ?? []).find(
+    const phase = (BOOTCAMP_CONFIG.phases).find(
       (p) => parseInt(p.id.replace('phase', ''), 10) === phaseNum,
     );
     if (!phase) continue;
 
     const roomsCompleted = mod.roomsCompleted ?? 0;
     // Mark the first N rooms as completed (approximation)
-    for (let i = 0; i < roomsCompleted && i < (phase.rooms ?? []).length; i++) {
+    for (let i = 0; i < roomsCompleted && i < (phase.rooms).length; i++) {
       completed.add(`bootcamp:${phase.id}:${phase.rooms[i].id}`);
     }
   }

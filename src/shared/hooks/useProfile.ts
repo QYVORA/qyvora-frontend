@@ -38,31 +38,31 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
 
   // Fetch profile data
   useEffect(() => {
-    let mounted = true;
+    const mountedRef = { current: true };
     (async () => {
       try {
         const res = isOwnProfile
           ? await request.get('/profile')
           : await request.get(`/public/users/${encodeURIComponent(paramUsername || '')}`);
-        if (!mounted) return;
+        if (!mountedRef.current) return;
         setRawProfile(res.data || null);
       } catch {
         // silently fail — parent handles error state
       } finally {
-        if (mounted) setLoading(false);
+        if (mountedRef.current) setLoading(false);
       }
     })();
-    return () => { mounted = false; };
+    return () => { mountedRef.current = false; };
   }, [isOwnProfile, paramUsername, reloadKey]);
 
   // Fetch activity calendar (own profile only)
   useEffect(() => {
     if (!isOwnProfile) return;
-    let mounted = true;
+    const mountedRef = { current: true };
     (async () => {
       try {
-        const res = await request.get<{ activityDates?: unknown }>('/profile/activity-calendar?days=365');
-        if (!mounted) return;
+        const res = await request.get<{ activityDates?: unknown } | undefined>('/profile/activity-calendar?days=365');
+        if (!mountedRef.current) return;
         const dates = asRecord(res.data?.activityDates);
         const normalized: Record<string, number> = {};
         for (const [key, value] of Object.entries(dates)) {
@@ -71,7 +71,7 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
         setActivityDates(normalized);
       } catch { /* ignore */ }
     })();
-    return () => { mounted = false; };
+    return () => { mountedRef.current = false; };
   }, [isOwnProfile]);
 
   const profile = useMemo<ProfileData | null>(() => {
@@ -79,7 +79,7 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
 
     const api = rawProfile || {};
     const completedRooms: CompletedRoom[] = Array.isArray(api.learn?.completedRooms)
-      ? api.learn!.completedRooms
+      ? api.learn.completedRooms
       : [];
     const progression: ProgressionStats | undefined =
       api.xpSummary?.progression || api.progression || undefined;

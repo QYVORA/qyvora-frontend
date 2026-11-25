@@ -27,7 +27,7 @@ const LeaderboardPage = () => {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const period = (searchParams.get('period') as Period) || 'all';
+  const period = (searchParams.get('period') as Period | null) ?? 'all';
   const cohortId = searchParams.get('cohortId') || null;
 
   const { entries, loading, loadingMore, error, total, hasMore, fetchLeaderboard, loadMore } = useLeaderboard({
@@ -46,7 +46,7 @@ const LeaderboardPage = () => {
   useEffect(() => {
     if (user) {
       request.get<{ success?: boolean; cohorts?: Cohort[] }>('/student/cohorts').then(res => {
-        if (res.data?.success) setMyCohorts(res.data.cohorts || []);
+        if (res.data.success) setMyCohorts(res.data.cohorts || []);
       }).catch(() => {});
     }
   }, [user]);
@@ -67,9 +67,9 @@ const LeaderboardPage = () => {
     setSearchParams(params);
   };
 
-  const podium = (entries ?? []).slice(0, 3);
-  const rest = (entries ?? []).slice(3);
-  const remainingCount = Math.max(total - (entries ?? []).length, 0);
+  const podium = (entries).slice(0, 3);
+  const rest = (entries).slice(3);
+  const remainingCount = Math.max(total - (entries).length, 0);
 
   const podiumOrder = [podium[1], podium[0], podium[2]].filter(Boolean) as typeof podium;
 

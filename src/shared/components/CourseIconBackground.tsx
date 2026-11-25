@@ -1,5 +1,5 @@
 import React from 'react';
-import { getCourseIconConfig } from '@/features/student/data/courses';
+import { getCourseIconConfig } from '@/features/student/data/courses/courseIcons';
 
 interface CourseIconBackgroundProps {
   courseId: string;

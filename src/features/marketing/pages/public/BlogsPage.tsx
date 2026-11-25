@@ -20,7 +20,7 @@ const BlogsPage = () => {
    */
   const allTags = useMemo(() => {
     const counts = new Map<string, number>();
-    BLOG_POSTS.forEach((p) => p.tags?.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1)));
+    BLOG_POSTS.forEach((p) => p.tags.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1)));
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([tag]) => tag);
@@ -32,10 +32,10 @@ const BlogsPage = () => {
 
   const filtered = useMemo(() => {
     let result = BLOG_POSTS;
-    if (activeTag) result = result.filter((p) => p.tags?.includes(activeTag));
+    if (activeTag) result = result.filter((p) => p.tags.includes(activeTag));
     if (query) {
       const q = query.toLowerCase();
-      result = result.filter((p) => p.title?.toLowerCase().includes(q) || p.excerpt?.toLowerCase().includes(q));
+      result = result.filter((p) => p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q));
     }
     return result;
   }, [activeTag, query]);

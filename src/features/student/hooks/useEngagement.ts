@@ -15,7 +15,7 @@ const loadEngagement = async (): Promise<EngagementResponse> => {
 
   inFlightPromise = request.get<EngagementResponse>('/student/engagement')
     .then((res) => {
-      if (!res.data) throw new Error('The engagement response was empty.');
+      if (!Reflect.has(res, 'data')) throw new Error('The engagement response was empty.');
       sharedData = res.data;
       sharedTimestamp = Date.now();
       return sharedData;

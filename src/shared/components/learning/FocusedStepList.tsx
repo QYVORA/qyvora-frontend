@@ -113,7 +113,7 @@ const FocusedStepList: React.FC<FocusedStepListProps> = ({
 }) => {
   return (
     <div className={cn('space-y-4', className)}>
-      {(items ?? []).map((item) => {
+      {(items).map((item) => {
         if (item.isActive) {
           return (
             <section

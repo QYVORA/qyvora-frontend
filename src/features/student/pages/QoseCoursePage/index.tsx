@@ -13,7 +13,7 @@ import {
   LAB_MODULE_MATRIX,
   getUnifiedLabById,
 } from '@/features/student/data/labs';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
+import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import type { Course, Module } from '@/features/student/components/bootcamp-course/types';
 import { asArray } from '@/shared/utils/safeData';
 import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
@@ -100,7 +100,7 @@ const QoseCoursePage = () => {
           return {
             id: room.id,
             title: room.title,
-            overview: room.overview,
+            overview: room.overview ?? '',
             completed: Boolean(apiRoom?.completed),
             locked: Boolean(apiModule?.locked || apiRoom?.locked),
             route: `/dashboard/bootcamps/qose/phases/${phase.id}/rooms/${room.id}`,

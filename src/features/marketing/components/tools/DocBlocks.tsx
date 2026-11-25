@@ -78,7 +78,7 @@ const DocBlocks: React.FC<DocBlocksProps> = ({ blocks, tool, className }) => (
                 </p>
               )}
               <div className="space-y-2">
-                {(block.items ?? []).map((item) => (
+                {(block.items).map((item) => (
                   <DocCommand
                     key={item.command}
                     command={item.command}

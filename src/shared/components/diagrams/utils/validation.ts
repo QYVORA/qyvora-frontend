@@ -316,7 +316,7 @@ export function assertValidDiagram(diagram: unknown): asserts diagram is Diagram
  */
 export function logValidationWarnings(diagram: unknown): void {
   const result = validateDiagramDefinition(diagram);
-  const warnings = (result.errors ?? []).filter((e) => e.severity === 'warning');
+  const warnings = (result.errors).filter((e) => e.severity === 'warning');
   if (warnings.length > 0) {
     console.warn('Diagram validation warnings:');
     warnings.forEach((w) => {

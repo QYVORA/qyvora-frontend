@@ -17,11 +17,11 @@ interface DocDefinitionsProps {
  * The term column is fixed so a long list of `--flags` aligns into one column.
  */
 const DocDefinitions: React.FC<DocDefinitionsProps> = ({ items, className }) => {
-  if (!(items ?? []).length) return null;
+  if (!(items).length) return null;
 
   return (
     <dl className={cn('min-w-0 border-t border-border-subtle', className)}>
-      {(items ?? []).map((item) => (
+      {(items).map((item) => (
         <div
           key={item.term}
           className="grid grid-cols-1 gap-x-6 gap-y-1 border-b border-border-subtle py-2.5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"

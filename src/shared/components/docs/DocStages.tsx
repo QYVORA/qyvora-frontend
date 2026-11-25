@@ -21,11 +21,11 @@ interface DocStagesProps {
  * forcing the reader to scan a strip of boxes.
  */
 const DocStages: React.FC<DocStagesProps> = ({ items, className }) => {
-  if (!(items ?? []).length) return null;
+  if (!(items).length) return null;
 
   return (
     <ol className={cn('min-w-0 border-t border-border-subtle', className)}>
-      {(items ?? []).map((stage, index) => (
+      {(items).map((stage, index) => (
         <li
           key={stage.name}
           className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 border-b border-border-subtle py-3.5"

@@ -76,12 +76,12 @@ const QosePaymentResultPage = () => {
   const [linkError, setLinkError] = useState('');
 
   useEffect(() => {
-    let cancelled = false;
+    let isCancelled = () => false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const startedAt = Date.now();
 
     const scheduleNext = () => {
-      if (cancelled) return;
+      if (isCancelled()) return;
       if (Date.now() - startedAt >= POLL_TIMEOUT_MS) {
         setState('timeout');
         setMessage(
@@ -94,7 +94,7 @@ const QosePaymentResultPage = () => {
 
     if (!reference) {
       return () => {
-        cancelled = true;
+        isCancelled = () => true;
         if (timer) clearTimeout(timer);
       };
     }
@@ -103,13 +103,13 @@ const QosePaymentResultPage = () => {
     setMessage('');
 
     const verify = async () => {
-      if (cancelled) return;
+      if (isCancelled()) return;
 
       try {
         const { data } = await request.get<VerifyResponse>(
           `/qose/verify/${encodeURIComponent(reference)}`
         );
-        if (cancelled) return;
+        if (isCancelled()) return;
         setResult(data);
 
         if (data.verified) {
@@ -126,10 +126,10 @@ const QosePaymentResultPage = () => {
         setState('processing');
         scheduleNext();
       } catch (err) {
-        if (cancelled) return;
+        if (isCancelled()) return;
         const response = (err as {
           response?: { status?: number; data?: { error?: string } };
-        })?.response;
+        }).response;
         const retryable =
           !response || response.status === 429 || Number(response.status || 0) >= 500;
 
@@ -141,7 +141,7 @@ const QosePaymentResultPage = () => {
 
         setState('error');
         setMessage(
-          response?.data?.error ||
+          response.data?.error ||
             'We could not verify this payment. If you were charged, contact the QYVORA team with your reference.'
         );
       }
@@ -149,14 +149,14 @@ const QosePaymentResultPage = () => {
 
     void verify();
     return () => {
-      cancelled = true;
+      isCancelled = () => true;
       if (timer) clearTimeout(timer);
     };
   }, [reference]);
 
   const registration = result?.registration;
   const isPartial = state === 'success' && registration?.paymentStatus === 'partial';
-  const hasNextInstalment = Boolean(isPartial && registration?.nextStage && registration.nextAmountMinor > 0);
+  const hasNextInstalment = Boolean(isPartial && registration.nextStage && registration.nextAmountMinor > 0);
   const canLinkToAccount = Boolean(state === 'success' && registration && user && !user.isAdmin);
 
   const recoverReceipt = (event: FormEvent<HTMLFormElement>) => {
@@ -176,7 +176,7 @@ const QosePaymentResultPage = () => {
       navigate('/dashboard/qose');
     } catch (err) {
       setLinkError(
-        (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+        (err as { response?: { data?: { error?: string } } }).response?.data?.error ||
           'Could not link this payment to your account. Sign in with the verified email used at checkout.'
       );
     } finally {
@@ -190,7 +190,7 @@ const QosePaymentResultPage = () => {
     setContinueError('');
     try {
       const { data } = await request.post<{ authorizationUrl?: string }>('/qose/continue', { registrationId: registration.id });
-      const authorizationUrl = String(data?.authorizationUrl || '');
+      const authorizationUrl = String(data.authorizationUrl || '');
       if (!/^https:\/\//i.test(authorizationUrl)) {
         throw new Error('The payment provider did not return a valid checkout URL.');
       }
@@ -198,7 +198,7 @@ const QosePaymentResultPage = () => {
     } catch (err) {
       setContinuing(false);
       setContinueError(
-        (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+        (err as { response?: { data?: { error?: string } } }).response?.data?.error ||
           'Could not start the next instalment checkout. Please try again.'
       );
     }
@@ -272,7 +272,7 @@ const QosePaymentResultPage = () => {
                     {isPartial ? 'Instalment received' : 'Payment verified'}
                   </h1>
                   <p className="type-body mt-2 text-text-secondary">
-                    {isPartial && registration
+                    {isPartial
                       ? `We received ${money(registration.amountMinor, registration.currency)}. ${
                           hasNextInstalment
                             ? `Your next payment is ${money(registration.nextAmountMinor, registration.currency)} for ${STAGE_LABELS[registration.nextStage || ''] || registration.nextStage}.`
