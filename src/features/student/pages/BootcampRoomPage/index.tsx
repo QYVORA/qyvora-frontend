@@ -41,6 +41,18 @@ function formatTime(ms: number): string {
   return `${seconds}s`;
 }
 
+interface RequestError {
+  name?: string;
+  message?: string;
+  response?: {
+    status?: number;
+    data?: { code?: string } | null;
+  };
+}
+
+const asRequestError = (error: unknown): RequestError =>
+  error !== null && typeof error === 'object' ? error as RequestError : {};
+
 // ─────────────────────────────────────────────────────────────────────────────
 // MAIN PAGE
 // ─────────────────────────────────────────────────────────────────────────────
@@ -97,7 +109,7 @@ const BootcampRoomPage: React.FC = () => {
 
   const bootcampStatus = (() => {
     const enrolledViaStatus = overview?.bootcampStatus && overview.bootcampStatus !== 'not_enrolled' && String(overview.bootcampId || '') === String(bootcampId || '');
-    const enrolledViaModules = (Array.isArray(overview?.modules) ? overview.modules : []).some((m: any) => String(m.bootcampId || m.id || '') === String(bootcampId || ''));
+    const enrolledViaModules = (overview?.modules ?? []).some((m) => String(m.bootcampId || m.id || '') === String(bootcampId || ''));
     return enrolledViaStatus || enrolledViaModules ? 'enrolled' : 'not_enrolled';
   })();
 
@@ -154,10 +166,11 @@ const BootcampRoomPage: React.FC = () => {
       setShowCompleteOverlay(true);
       loadCourseData();
       refetchOverview();
-    } catch (err: any) {
+    } catch (err) {
+      const apiError = asRequestError(err);
       // Server enforces the quiz gate (F-04): if completion was rejected
       // because no graded quiz pass exists, route the user back to the quiz.
-      if (err?.response?.status === 403 && err?.response?.data?.code === 'quiz_required') {
+      if (apiError.response?.status === 403 && apiError.response.data?.code === 'quiz_required') {
         setQuizPassed(false);
         const phaseConfig = (config.phases).find((p) => p.id === phId);
         const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === rmId);
@@ -172,7 +185,7 @@ const BootcampRoomPage: React.FC = () => {
         });
         return;
       }
-      console.error('Failed to complete room:', err?.response?.data || err);
+      console.error('Failed to complete room:', apiError.response?.data || err);
       addToast("Failed to mark lab as complete", 'error');
     } finally {
       completingRef.current = false;
@@ -195,10 +208,11 @@ const BootcampRoomPage: React.FC = () => {
     const callSessionOpen = async () => {
       try {
         await request.post(`/student/modules/${moduleId}/rooms/${apiRoomId}/session-open`, {}, { signal: controller.signal });
-      } catch (err: any) {
-        if (err?.name === 'CanceledError' || err?.name === 'AbortError') return;
-        if (err?.response?.status === 403) return;
-        console.error('Failed to open room session:', err?.response?.data || err?.message || err);
+      } catch (err) {
+        const apiError = asRequestError(err);
+        if (apiError.name === 'CanceledError' || apiError.name === 'AbortError') return;
+        if (apiError.response?.status === 403) return;
+        console.error('Failed to open room session:', apiError.response?.data || apiError.message || err);
         addToast("Failed to open lab session", 'error');
       }
     };

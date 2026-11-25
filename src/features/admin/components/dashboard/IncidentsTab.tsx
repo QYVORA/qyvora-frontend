@@ -20,6 +20,13 @@ const SEVERITY_VARIANT: Record<IncidentSeverity, 'default' | 'accent' | 'warning
   critical: 'danger',
 };
 
+const getErrorMessage = (error: unknown, fallback: string): string => {
+  if (typeof error !== 'object' || error === null) return fallback;
+  const response = (error as { response?: { data?: { error?: unknown } } }).response;
+  const message = response?.data?.error;
+  return typeof message === 'string' && message.trim() ? message : fallback;
+};
+
 const IncidentsTab = () => {
   const navigate = useNavigate();
   const { addToast } = useToast();
@@ -77,8 +84,8 @@ const IncidentsTab = () => {
       setForm({ title: '', description: '', severity: 'medium', isPublic: false, correlationId: '' });
       setShowForm(false);
       await fetchIncidents(1);
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Could not create incident", 'error');
+    } catch (error: unknown) {
+      addToast(getErrorMessage(error, "Could not create incident"), 'error');
     } finally {
       setCreating(false);
     }
@@ -96,8 +103,8 @@ const IncidentsTab = () => {
         addToast(incident.isPublic ? "Incident unpublished" : "Incident published", 'success');
       }
       await fetchIncidents(page);
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Could not update incident visibility", 'error');
+    } catch (error: unknown) {
+      addToast(getErrorMessage(error, "Could not update incident visibility"), 'error');
     }
   };
 
@@ -110,8 +117,8 @@ const IncidentsTab = () => {
         addToast("Incident status updated", 'success');
       }
       await fetchIncidents(page);
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Could not update incident status", 'error');
+    } catch (error: unknown) {
+      addToast(getErrorMessage(error, "Could not update incident status"), 'error');
     }
   };
 

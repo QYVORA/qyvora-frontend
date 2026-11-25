@@ -103,6 +103,7 @@ describe('StudentOnboardingModal', () => {
   it('posts skip and dismisses when Skip is clicked', async () => {
     const user = userEvent.setup();
     auth.user = { onboardingCompletedAt: null, onboardingSkippedAt: null, bootcampStatus: 'not_enrolled' };
+    api.post.mockResolvedValue({ data: { ok: true }, config: {} });
     renderModal();
     await user.click(screen.getByText('Skip'));
     expect(api.post).toHaveBeenCalledWith('/profile/onboarding/skip', {});

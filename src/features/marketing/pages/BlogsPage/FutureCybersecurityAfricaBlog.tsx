@@ -1,7 +1,7 @@
 import React from 'react';
 import { Cpu, Brain, Globe, Users, TrendingUp, Zap, Lightbulb, Rocket, Cloud } from 'lucide-react';
 import { IconShield, IconWarning } from '@/shared/components/icons';
-import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, StatCard, PhaseCard, BulletList, CTA, InlineDiagram, Divider } from './shared';
+import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, PhaseCard, BulletList, CTA, InlineDiagram, Divider } from './shared';
 
 export const FutureCybersecurityAfricaBlog: React.FC = () => {
   return (
@@ -30,7 +30,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
           <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
             <div className="flex items-center gap-3 mb-4">
               <IconWarning size={20} className="text-danger" />
-              <h3 className="text-sm font-black uppercase tracking-wider text-text-primary">Attacker Advantage</h3>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Attacker Advantage</h3>
             </div>
             <ul className="space-y-3 text-sm font-mono text-text-secondary leading-relaxed">
               <li className="flex items-start gap-2">• AI-generated phishing emails with perfect grammar and context</li>
@@ -42,7 +42,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
           <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
             <div className="flex items-center gap-3 mb-4">
               <IconShield size={20} className="text-accent" />
-              <h3 className="text-sm font-black uppercase tracking-wider text-text-primary">Defender Advantage</h3>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Defender Advantage</h3>
             </div>
             <ul className="space-y-3 text-sm font-mono text-text-secondary leading-relaxed">
               <li className="flex items-start gap-2">• AI-powered SOC triage that filters 99% of false positives</li>

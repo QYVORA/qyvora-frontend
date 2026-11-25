@@ -20,7 +20,7 @@ export {
   ClientNode,
   LaptopNode,
   MobileNode,
-  DeviceNode,
+  GenericDeviceNode,
 } from './NetworkNodes';
 
 // Web & software nodes

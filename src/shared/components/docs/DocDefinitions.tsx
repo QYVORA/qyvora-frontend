@@ -1,5 +1,5 @@
 import React from 'react';
-import InlineCode from '@/shared/components/docs/InlineCode';
+import InlineCode from '@/shared/components/courses/markdown/InlineCode';
 import { cn } from '@/shared/utils/cn';
 
 export interface DocDefinition {

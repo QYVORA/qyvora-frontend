@@ -137,12 +137,12 @@ const QosePage = () => {
         <ScrollReveal>
           <section aria-labelledby="qose-tuition-title" className="mt-14 md:mt-20">
             <div className="mb-6 md:mb-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"Tuition & dates"}
               </span>
               <h2
                 id="qose-tuition-title"
-                className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+                className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
               >
                 {"Full payment or three instalments."}
               </h2>
@@ -160,7 +160,7 @@ const QosePage = () => {
                     </span>
                     <Wallet className="h-5 w-5 text-accent" aria-hidden="true" />
                   </div>
-                  <p className="text-3xl font-black tracking-tight text-text-primary">
+                  <p className="text-3xl font-bold tracking-tight text-text-primary">
                     {instalment.amount}
                   </p>
                   <p className="type-body-sm text-text-secondary">{instalment.note}</p>
@@ -168,19 +168,19 @@ const QosePage = () => {
               ))}
             </div>
 
-            <Card className="mt-4 flex flex-col gap-5 p-6 md:flex-row md:items-start md:justify-between md:p-8">
+            <Card className="mt-4 flex flex-col gap-5 p-6 md:flex-row md:items-start md:gap-8 md:p-8">
               <div className="max-w-xl">
-                <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+                <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                   {"Total tuition"}
                 </span>
-                <p className="mt-2 text-3xl font-black tracking-tight text-text-primary">
+                <p className="mt-2 text-3xl font-bold tracking-tight text-text-primary">
                   {pricing.totalLabel}
                 </p>
                 <p className="type-body-sm mt-2 text-text-secondary">
                   {"Choose full payment or the three-instalment plan in the form below. Pay securely through Paystack; your seat is confirmed once the first transaction is verified. Instalment payers can pay the next amount from the confirmation page."}
                 </p>
               </div>
-              <div className="w-full max-w-md rounded-xl border border-border-subtle bg-surface-raised p-4">
+              <div className="w-full max-w-md rounded-md border border-border-subtle bg-surface-raised p-4">
                 <div className="mb-3 flex items-center gap-2">
                   <CalendarDays className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span className="type-label uppercase tracking-[0.12em] text-text-tertiary">
@@ -206,12 +206,12 @@ const QosePage = () => {
         <ScrollReveal>
           <section aria-labelledby="qose-overview-title" className="mt-14 md:mt-20">
             <div className="mb-6 md:mb-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"What it is"}
               </span>
               <h2
                 id="qose-overview-title"
-                className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+                className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
               >
                 {"From foundation to structured assessment work"}
               </h2>
@@ -219,13 +219,13 @@ const QosePage = () => {
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               <Card className="flex flex-col gap-3 p-6 md:p-8">
-                <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+                <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                   {"Overview"}
                 </span>
                 <p className="type-body text-text-secondary">{QOSE.overview}</p>
               </Card>
               <Card className="flex flex-col gap-3 p-6 md:p-8">
-                <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+                <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                   {"Who it is for"}
                 </span>
                 <p className="type-body text-text-secondary">{QOSE.audience}</p>
@@ -233,7 +233,7 @@ const QosePage = () => {
             </div>
 
             <Card className="mt-4 flex flex-col gap-4 p-6 md:p-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"What it covers"}
               </span>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
@@ -254,12 +254,12 @@ const QosePage = () => {
         <ScrollReveal>
           <section aria-labelledby="qose-phases-title" className="mt-14 md:mt-20">
             <div className="mb-6 md:mb-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"The curriculum"}
               </span>
               <h2
                 id="qose-phases-title"
-                className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+                className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
               >
                 {"Six phases, twelve modules, forty-seven rooms"}
               </h2>
@@ -279,7 +279,7 @@ const QosePage = () => {
                     type="bootcamp"
                     onClick={scrollToRooms(`qose-rooms-${phase.id}`)}
                     badge={
-                      <span className="flex h-14 w-14 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 font-mono text-lg font-black text-accent">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-md border border-accent/20 bg-accent/10 font-mono text-lg font-bold text-accent">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                     }
@@ -298,12 +298,12 @@ const QosePage = () => {
         <ScrollReveal>
           <section aria-labelledby="qose-rooms-heading" className="mt-14 md:mt-20">
             <div className="mb-6 md:mb-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"Room index"}
               </span>
               <h2
                 id="qose-rooms-heading"
-                className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+                className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
               >
                 {"Rooms by phase"}
               </h2>
@@ -321,7 +321,7 @@ const QosePage = () => {
                       <span className="type-label shrink-0 uppercase tracking-[0.12em] text-text-tertiary">
                         {`Phase ${phase.id.replace('phase', '')}`}
                       </span>
-                      <span className="text-sm font-bold uppercase tracking-tight text-text-primary md:text-base">
+                      <span className="text-sm font-bold tracking-tight text-text-primary md:text-base">
                         {phase.title}
                       </span>
                     </span>
@@ -369,20 +369,20 @@ const QosePage = () => {
         <ScrollReveal>
           <section aria-labelledby="qose-ethics-title" className="mt-14 md:mt-20">
             <div className="mb-6 md:mb-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"Ground rules"}
               </span>
               <h2
                 id="qose-ethics-title"
-                className="type-h2 font-black uppercase tracking-tight text-text-primary"
+                className="type-h2 font-bold tracking-tight text-text-primary"
               >
                 {"Authorized work only"}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-5">
               <Card className="flex flex-col gap-4 p-6 md:p-8">
-                <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+                <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                   {"Ethics & responsibility"}
                 </span>
                 <ul className="flex flex-col gap-3">

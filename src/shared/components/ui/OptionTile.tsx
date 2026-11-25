@@ -29,7 +29,7 @@ const OptionTile: React.FC<OptionTileProps> = ({
 }) => (
   <label
     className={cn(
-      'relative flex min-h-[44px] cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors',
+      'relative flex min-h-[44px] cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-bg',
       selected
         ? 'border-accent bg-accent/[0.08]'
         : 'border-border-subtle bg-surface hover:border-text-muted/30',

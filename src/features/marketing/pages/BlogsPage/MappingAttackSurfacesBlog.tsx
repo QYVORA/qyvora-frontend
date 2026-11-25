@@ -1,7 +1,9 @@
+import StatCard from '@/shared/components/dashboard/StatCard';
+import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
 import { Server, Globe, FileCode, Zap, XCircle } from 'lucide-react';
 import { IconWarning, IconShield, IconLock, IconEye, IconCheck } from '@/shared/components/icons';
-import { Section, Heading, SubHeading, Body, Highlight, CodeBlock, StatCard, FeatureCard, PhaseCard, BulletList, CTA, InlineDiagram, Divider } from './shared';
+import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, PhaseCard, BulletList, CTA, InlineDiagram, Divider } from './shared';
 
 export const MappingAttackSurfacesBlog: React.FC = () => {
   return (
@@ -83,7 +85,7 @@ export const MappingAttackSurfacesBlog: React.FC = () => {
           During reconnaissance, we regularly discover <Highlight>exposed configuration files</Highlight> containing credentials, API keys, and infrastructure details. The most common offenders:
         </Body>
 
-        <CodeBlock code={`.env, environment variables with database credentials, API keys, and secrets
+        <IdeBlock code={`.env, environment variables with database credentials, API keys, and secrets
 .git/config, full source code repository disclosure
 .aws/credentials - AWS access keys and secret keys
 config.json / config.php, application configuration with hardcoded passwords
@@ -108,10 +110,10 @@ swagger.json / openapi.json, full API documentation including auth endpoints`} /
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-          <StatCard icon={<IconLock size={20} className="text-accent" />} label="Weak TLS Protocols" value="TLS 1.0 / 1.1 Enabled" />
-          <StatCard icon={<IconLock size={20} className="text-accent" />} label="Missing HSTS" value="No Strict Transport Security" />
-          <StatCard icon={<FileCode className="w-5 h-5 text-accent" />} label="Missing Security Headers" value="X-Frame-Options, CSP, etc." />
-          <StatCard icon={<IconWarning size={20} className="text-accent" />} label="CORS Misconfiguration" value="Permissive Cross-Origin Policy" />
+          <StatCard layout="row" icon={<IconLock size={20} className="text-accent" />} label="Weak TLS Protocols" value="TLS 1.0 / 1.1 Enabled" />
+          <StatCard layout="row" icon={<IconLock size={20} className="text-accent" />} label="Missing HSTS" value="No Strict Transport Security" />
+          <StatCard layout="row" icon={<FileCode className="w-5 h-5 text-accent" />} label="Missing Security Headers" value="X-Frame-Options, CSP, etc." />
+          <StatCard layout="row" icon={<IconWarning size={20} className="text-accent" />} label="CORS Misconfiguration" value="Permissive Cross-Origin Policy" />
         </div>
 
         <Body>
@@ -130,7 +132,7 @@ swagger.json / openapi.json, full API documentation including auth endpoints`} /
           Subdomain takeover is one of the most underrated attack vectors we encounter. It occurs when a DNS record points to a third-party service (like AWS, Heroku, GitHub Pages, or Cloudflare) that is no longer provisioned. An attacker who discovers this can claim the service and <Highlight>serve arbitrary content under your domain</Highlight>.
         </Body>
 
-        <CodeBlock code={`# Example: dangling CNAME record in DNS
+        <IdeBlock code={`# Example: dangling CNAME record in DNS
 old-blog.target.com.  CNAME  target.github.io.
 
 # If the GitHub Pages site is deleted, anyone can create

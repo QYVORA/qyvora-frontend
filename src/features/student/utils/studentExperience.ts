@@ -14,6 +14,20 @@ export type OverviewModule = {
   roomsTotal?: number;
 };
 
+interface ApiCourseRoom {
+  title?: string | number;
+  completed?: boolean;
+}
+
+interface ApiCourseModule {
+  title?: string | number;
+  rooms?: Array<ApiCourseRoom | null | undefined>;
+}
+
+interface ApiCourseData {
+  modules?: Array<ApiCourseModule | null | undefined>;
+}
+
 export function getDataSaverEnabled(): boolean {
   try {
     return localStorage.getItem(DATA_SAVER_KEY) === '1';
@@ -71,25 +85,25 @@ export function getEnrolledIds(overview: StudentOverview | null | undefined): Se
   return new Set([...getBootcampProgressMap(overview).keys()]);
 }
 
-export function resolveNextRoomPath(bootcampId: string, apiCourse?: any): string | null {
+export function resolveNextRoomPath(bootcampId: string, apiCourse?: ApiCourseData | null): string | null {
   if (!bootcampId) return null;
 
   const config = getBootcampConfig(bootcampId);
 
   // Build completed rooms set from API course data if provided
   const done = new Set<string>();
-  const modules = Array.isArray(apiCourse?.modules) ? apiCourse.modules : [];
-  modules.forEach((mod: any) => {
+  const modules = apiCourse && Array.isArray(apiCourse.modules) ? apiCourse.modules : [];
+  modules.forEach((mod) => {
     // Find matching phase by title
     const matchPhase = (config.phases).find(
       (p) => p.title.toLowerCase() === String(mod?.title || '').toLowerCase()
     );
     if (matchPhase) {
-      const rooms = Array.isArray(mod?.rooms) ? mod.rooms : [];
-      (rooms ?? []).forEach((apiRoom: any) => {
+      const rooms = mod && Array.isArray(mod.rooms) ? mod.rooms : [];
+      rooms.forEach((apiRoom) => {
         if (apiRoom?.completed) {
           const matchRoom = (matchPhase.rooms).find(
-            (r) => r.title.toLowerCase() === String(apiRoom?.title || '').toLowerCase()
+            (r) => r.title.toLowerCase() === String(apiRoom.title || '').toLowerCase()
           );
           if (matchRoom) {
             done.add(`${matchPhase.id}:${matchRoom.id}`);

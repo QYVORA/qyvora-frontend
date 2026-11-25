@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import SEO from '@/shared/components/SEO';
 import { LearningContentRenderer } from '@/shared/learning';
 import type { LearningUnit } from '@/shared/learning';
 
@@ -167,15 +168,16 @@ const demoUnit: LearningUnit = {
 export default function LearningV2Demo() {
   return (
     <div className="min-h-screen pt-20 md:pt-24 px-3 md:px-4 lg:px-6 pb-20">
+      <SEO title="Learning System V2 Demo" description="Semantic learning block demonstration." noindex />
       <div className="max-w-4xl mx-auto">
         {/* Page Header */}
         <header className="mb-8 md:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 mb-4">
-            <span className="text-xs font-black uppercase tracking-widest text-accent">
+            <span className="text-xs font-bold uppercase tracking-normal text-accent">
               V2 Architecture Demo
             </span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-black text-text-primary mb-4">
+          <h1 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             Learning System V2
           </h1>
           <p className="text-base text-text-secondary font-mono leading-relaxed">

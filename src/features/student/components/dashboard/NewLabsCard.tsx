@@ -75,7 +75,7 @@ const NewLabsCard = ({ labs = [], excludeLabIds = [] }: NewLabsCardProps) => {
           {visible.map((lab) => (
             <li
               key={lab.id}
-              className="group relative rounded-xl transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised/50 focus-within:bg-surface-raised/50"
+              className="group relative rounded-md transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised/50 focus-within:bg-surface-raised/50"
             >
               <div className="flex min-w-0 items-start gap-2 p-3 sm:gap-3 sm:p-4">
                 <Link

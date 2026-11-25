@@ -49,6 +49,7 @@ const renderPage = () =>
     <MemoryRouter initialEntries={['/qose/payment/callback?reference=QOSE-TEST-1']}>
       <Routes>
         <Route path="/qose/payment/callback" element={<QosePaymentResultPage />} />
+        <Route path="/dashboard/qose" element={<div />} />
       </Routes>
     </MemoryRouter>
   );

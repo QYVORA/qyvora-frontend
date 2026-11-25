@@ -8,6 +8,7 @@
  */
 
 import type { QuizQuestion } from '@/features/student/data/courses/types';
+import type { DiagramDefinition } from '@/shared/components/diagrams';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BASE TYPES
@@ -122,7 +123,7 @@ export interface MentalModelBlock extends BaseBlock {
 export interface DiagramBlock extends BaseBlock {
   type: 'diagram';
   title?: string;
-  content: any; // DiagramDefinition from @/shared/components/diagrams
+  content: DiagramDefinition;
   caption?: string;
 }
 

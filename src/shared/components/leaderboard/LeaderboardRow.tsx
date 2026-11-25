@@ -6,14 +6,18 @@ import { TOP_THREE_COLORS } from './types';
 import type { LeaderboardEntry } from './types';
 import { formatCompact } from '@/shared/utils/formatCompact';
 
+interface LeaderboardRowUser {
+  uid: string;
+}
+
 interface LeaderboardRowProps {
   entry: LeaderboardEntry;
-  user: any;
+  user: LeaderboardRowUser | null;
   rank?: number;
   anonymousLabel?: string;
   youLabel?: string;
   roomsLabel?: string;
-  avatarShape?: 'rounded-xl' | 'rounded-full';
+  avatarShape?: 'rounded-md' | 'rounded-full';
   normalBorderColor?: string;
 }
 

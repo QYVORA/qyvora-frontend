@@ -39,15 +39,15 @@ const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({ doc, actions, rel
             actions={actions}
             metadata={
               <span className="type-meta inline-flex flex-wrap items-center gap-x-5 gap-y-2">
-                <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+                <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
                   Effective{' '}
                   <span className="font-bold text-text-primary">{doc.effectiveDate}</span>
                 </span>
-                <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+                <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
                   Updated{' '}
                   <span className="font-bold text-text-primary">{doc.lastUpdated}</span>
                 </span>
-                <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+                <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
                   Jurisdiction{' '}
                   <span className="font-bold text-text-primary">{doc.jurisdiction}</span>
                 </span>

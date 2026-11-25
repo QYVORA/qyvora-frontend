@@ -34,10 +34,12 @@ const CommandChallengeBlockComponent: React.FC<CommandChallengeBlockProps> = ({ 
 
     setSubmitting(true);
     setFeedback(null);
+    const metadataScenarioId = context.metadata?.scenarioId;
+    const scenarioId = context.scenarioId ?? (typeof metadataScenarioId === 'string' ? metadataScenarioId : undefined);
     try {
       const result = await verifyLabCommand({
         labId,
-        scenarioId: context.scenarioId ?? context.metadata?.scenarioId,
+        scenarioId,
         challengeId: block.challengeId,
         command: value,
       });

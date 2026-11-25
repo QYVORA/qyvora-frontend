@@ -32,7 +32,7 @@ const SheetCard: React.FC<{ sheet: CheatSheet; showDocs?: boolean }> = ({
         </span>
       )}
       <div className="min-w-0">
-        <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+        <h3 className="text-sm font-bold tracking-tight text-text-primary">
           {sheet.title}
         </h3>
         <p className="type-body-sm mt-1 text-text-secondary">{sheet.description}</p>
@@ -66,7 +66,7 @@ const SectionHeading: React.FC<{ title: string; description: string }> = ({
   description,
 }) => (
   <div className="mb-4">
-    <h2 className="type-h3 font-black uppercase tracking-tight text-text-primary">{title}</h2>
+    <h2 className="type-h3 font-bold tracking-tight text-text-primary">{title}</h2>
     <p className="type-body-sm mt-1 text-text-muted">{description}</p>
   </div>
 );

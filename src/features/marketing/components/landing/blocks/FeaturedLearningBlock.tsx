@@ -58,12 +58,12 @@ const FeaturedLearningBlock: React.FC = () => {
           </div>
         </ScrollReveal>
 
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {/* Flagship — Hacker Protocol Bootcamp */}
           <Card
             to="/hpb"
             interactive
-            className="relative flex min-h-[320px] flex-col justify-between gap-6 overflow-hidden p-6 lg:col-span-2 md:p-8 bg-gradient-to-tl from-accent/20 via-accent/5 to-transparent"
+            className="relative flex min-h-[320px] flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-border-subtle bg-surface p-6 md:col-span-2 md:p-8"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
               <div className="absolute bottom-8 right-8 hidden h-48 w-48 md:block">
@@ -136,7 +136,7 @@ const FeaturedLearningBlock: React.FC = () => {
             <div className="relative z-10 flex h-full flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {COURSES.slice(0, 4).map((course) => (
-                  <span key={course.id} title={course.title} className="flex h-12 w-12 items-center justify-center overflow-hidden">
+                  <span key={course.id} title={course.title} className="flex h-14 w-14 items-center justify-center overflow-hidden">
                     <LabBadge labId={course.id} className="h-full w-full" />
                   </span>
                 ))}
@@ -164,7 +164,7 @@ const FeaturedLearningBlock: React.FC = () => {
             <div className="relative z-10 flex h-full flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {LABS.slice(0, 4).map((lab) => (
-                  <span key={lab.id} title={lab.title} className="flex h-12 w-12 items-center justify-center overflow-hidden">
+                  <span key={lab.id} title={lab.title} className="flex h-14 w-14 items-center justify-center overflow-hidden">
                     <LabBadge labId={lab.id} accentColor={lab.accentColor} className="h-full w-full" />
                   </span>
                 ))}
@@ -198,7 +198,7 @@ const FeaturedLearningBlock: React.FC = () => {
           </Card>
 
           {/* Cyber Points */}
-          <Card to="/cp" interactive className="flex min-h-[240px] flex-col gap-3 p-6">
+          <Card to="/cp" interactive className="flex min-h-[240px] flex-col gap-3 p-6 md:col-span-2">
             <span className="flex h-14 w-14 items-center justify-center">
               <CpLogo className="h-9 w-9" />
             </span>

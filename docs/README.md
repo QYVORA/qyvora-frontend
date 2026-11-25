@@ -4,7 +4,9 @@
 
 Welcome to the QYVORA Frontend documentation. This guide helps you navigate all available documentation.
 
-**Latest update (2026-11-25):** four-service boundary documented (lesson/lab content API integration implemented).
+**Latest update (2026-11-25):** four-service boundary documented (lesson/lab content API integration implemented); UI docs reconciled to App UI System v2.
+
+**Documentation precedence:** `CLAUDE_UI_AUDIT_DOC.md` defines the audit scope, [APP-UI-SYSTEM.md](APP-UI-SYSTEM.md) defines the site-wide UI contract, then [AGENTS.md](../AGENTS.md) and the component catalog define operational rules. Code wins when a doc is stale; update the doc after the code change.
 
 **Recent Updates (2026-10-07):**
 - ✅ Learning System V2 architecture documentation
@@ -36,8 +38,14 @@ Welcome to the QYVORA Frontend documentation. This guide helps you navigate all 
 - **[BOOTCAMP.md](BOOTCAMP.md)** - Hacker Protocol Bootcamp details + recent room features
 
 ### UI/UX (canonical, enforced)
+- **[APP-UI-SYSTEM.md](APP-UI-SYSTEM.md)** - Site-wide UI contract; read first
 - **[UI-PRINCIPLES.md](UI-PRINCIPLES.md)** - Enforced design rules (dark theme, accent, layout)
 - **[UI-PATTERN-INVENTORY.md](UI-PATTERN-INVENTORY.md)** - Existing pattern implementations
+- **[PUBLIC_PAGE_CONTRACT.md](PUBLIC_PAGE_CONTRACT.md)** - Public page structure and SEO parity
+- **[DASHBOARD_TREE.md](DASHBOARD_TREE.md)** - Signed-in dashboard surfaces and rules
+- **[MESSAGING_SYSTEM.md](MESSAGING_SYSTEM.md)** - Contact, inbox and broadcast rules
+- **[MARKETING_MAP.md](MARKETING_MAP.md)** - Public route groups and product message rules
+- **[NEW_FEATURE_RULE.md](NEW_FEATURE_RULE.md)** - Pre-write checklist for new features
 - **[DASHBOARD_UI_AUDIT_AND_REDESIGN_PLAN.md](DASHBOARD_UI_AUDIT_AND_REDESIGN_PLAN.md)** - Student dashboard audit and implementation roadmap
 - **[TOKENS.md](TOKENS.md)** - Design token single source of truth (colors, spacing, radius, motion, z-index)
 - **[TYPOGRAPHY.md](TYPOGRAPHY.md)** - Heading scale source of truth

@@ -98,6 +98,14 @@ const TARGET_FILES = [
   'src/shared/components/ui/Textarea.tsx',
   'src/shared/components/ui/Toggle.tsx',
   'src/shared/components/ui/UnderlineTabs.tsx',
+  'src/shared/components/layout/PwaStatus.tsx',
+  'src/shared/components/ConsentBanner.tsx',
+  'src/shared/components/CommunityPopup.tsx',
+  'src/shared/components/ui/Dialog.tsx',
+  'src/shared/components/ui/PwaInstallButton.tsx',
+  'src/shared/components/tour/SpotlightTour.tsx',
+  'src/features/marketing/pages/public/QyvoraAiBetaPage.tsx',
+  'src/features/student/components/tools/network/ConnectionMediumModal.tsx',
   'src/shared/components/walkthrough/StepParts.tsx',
   'src/shared/components/walkthrough/WalkthroughLayout.tsx',
   'src/shared/components/walkthrough/WalkthroughStep.tsx',
@@ -106,7 +114,13 @@ const TARGET_FILES = [
   'src/shared/learning/blocks/TerminalExerciseBlock.tsx',
 ];
 
-const LEGACY_STYLE = /\b(?:font-display|font-black|tracking-widest|shadow-lg|shadow-2xl|rounded-3xl)\b/g;
+const LEGACY_STYLE =
+  /\b(?:font-display|font-black|tracking-widest|shadow-lg|shadow-2xl|rounded-3xl|rounded-xl|backdrop-blur(?:-[a-z]+)?)\b/g;
+
+// Raw colors bypass the single accent and the one border set. Pure black
+// backgrounds are allowed; every other surface must be a token utility.
+const RAW_COLOR =
+  /\b(?:bg|border|divide)-\[(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\()|\b(?:bg|border|divide)-(?:white|gray-|zinc-|slate-|neutral-)/g;
 
 module.exports = {
   meta: {
@@ -128,6 +142,9 @@ module.exports = {
     messages: {
       legacyStyle:
         'Legacy App UI v1 class `{{ token }}` in a migrated file. Use the v2 type scale and flat surfaces (see docs/APP-UI-SYSTEM.md).',
+      rawColor:
+        'Raw color `{{ token }}` in a migrated file. Use the token utilities from docs/APP-UI-SYSTEM.md.',
+      hardRule: 'Remove the `<hr>` element. Use spacing or the subtle border token.',
     },
   },
 
@@ -149,6 +166,18 @@ module.exports = {
               data: { token: hit.matched.trim() },
             });
           }
+          for (const hit of findTokens(text, RAW_COLOR)) {
+            context.report({
+              loc: { line, column: 0 },
+              messageId: 'rawColor',
+              data: { token: hit.matched.trim() },
+            });
+          }
+        }
+      },
+      JSXOpeningElement(node) {
+        if (node.name && node.name.name === 'hr') {
+          context.report({ node, messageId: 'hardRule' });
         }
       },
     };

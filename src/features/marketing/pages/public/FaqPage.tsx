@@ -33,7 +33,7 @@ const FaqPage: React.FC = () => {
             <a
               key={group.id}
               href={`#${group.id}`}
-              className="inline-flex min-h-[44px] items-center rounded-full border border-border-subtle bg-surface-raised px-4 text-xs font-black uppercase tracking-widest text-text-secondary transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-border-subtle bg-surface-raised px-4 text-xs font-bold uppercase tracking-widest text-text-secondary transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {group.title}
             </a>
@@ -51,7 +51,7 @@ const FaqPage: React.FC = () => {
               <div className="mb-4">
                 <h2
                   id={`${group.id}-title`}
-                  className="type-h2 font-black uppercase tracking-tight text-text-primary"
+                  className="type-h2 font-bold tracking-tight text-text-primary"
                 >
                   {group.title}
                 </h2>
@@ -96,7 +96,7 @@ const FaqPage: React.FC = () => {
             <p className="type-label uppercase tracking-[0.12em] text-accent">
               {"Still stuck?"}
             </p>
-            <h2 className="type-h3 mt-1 font-black uppercase tracking-tight text-text-primary">
+            <h2 className="type-h3 mt-1 font-bold tracking-tight text-text-primary">
               {"Talk to the operations desk"}
             </h2>
             <p className="type-body-sm mt-1 max-w-xl text-text-secondary">

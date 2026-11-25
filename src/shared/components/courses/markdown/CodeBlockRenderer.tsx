@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Element, ElementContent } from 'hast';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
@@ -10,10 +11,10 @@ import { normalizeProse } from './normalizeProse';
 
 // Extract the raw text of a Markdown node (used to read code content before we
 // replace it with our own rendering).
-function nodeText(node: any): string {
+function nodeText(node: ElementContent | Element | null | undefined): string {
   if (!node) return '';
   if (node.type === 'text') return node.value;
-  if (Array.isArray(node.children)) {
+  if ('children' in node && Array.isArray(node.children)) {
     return node.children.map(nodeText).join('');
   }
   return '';
@@ -49,7 +50,7 @@ const CodeBlockRenderer: React.FC<{ text: string }> = ({ text }) => {
           if (lang) {
             return <FencedCodeBlock code={String(children).replace(/\n$/, '')} lang={lang} />;
           }
-          return <InlineCode code={String(children)} />;
+          return <InlineCode code={String(children)} copyable />;
         },
         h1: ({ children }) => <Heading level={1}>{children}</Heading>,
         h2: ({ children }) => <Heading level={2}>{children}</Heading>,
@@ -66,7 +67,7 @@ const CodeBlockRenderer: React.FC<{ text: string }> = ({ text }) => {
             {children}
           </blockquote>
         ),
-        hr: () => <hr className="my-10 md:my-12 border-border/30" />,
+        hr: () => <div className="my-10 md:my-12" data-role="divider" aria-hidden="true" />,
         table: ({ children }) => (
           <div className="wc-table my-6 overflow-x-auto rounded-xl border border-border/50 bg-bg-card md:my-8">
             <table className="w-full min-w-[520px] border-collapse text-left font-mono text-sm sm:text-[15px]">

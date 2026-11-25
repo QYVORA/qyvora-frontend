@@ -1,7 +1,8 @@
+import StatCard from '@/shared/components/dashboard/StatCard';
 import React from 'react';
 import { Users, TrendingUp, GraduationCap, Globe, Zap, DollarSign, BookOpen } from 'lucide-react';
 import { IconShield, IconTarget, IconCheck } from '@/shared/components/icons';
-import { Section, Heading, SubHeading, Body, Highlight, StatCard, FeatureCard, CodeBlock, BulletList, CTA, InlineDiagram, Divider } from './shared';
+import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, BulletList, CTA, InlineDiagram, Divider } from './shared';
 
 export const AfricaNeedsCybersecurityProfessionalsBlog: React.FC = () => {
   return (
@@ -27,9 +28,9 @@ export const AfricaNeedsCybersecurityProfessionalsBlog: React.FC = () => {
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
-          <StatCard icon={<Globe className="w-5 h-5 text-accent" />} label="Global Workforce Gap" value="4 Million" />
-          <StatCard icon={<Users className="w-5 h-5 text-accent" />} label="Africa's Share" value="Disproportionate" />
-          <StatCard icon={<TrendingUp className="w-5 h-5 text-accent" />} label="Annual Digital Growth" value="40%+ YoY" />
+          <StatCard layout="row" icon={<Globe className="w-5 h-5 text-accent" />} label="Global Workforce Gap" value="4 Million" />
+          <StatCard layout="row" icon={<Users className="w-5 h-5 text-accent" />} label="Africa's Share" value="Disproportionate" />
+          <StatCard layout="row" icon={<TrendingUp className="w-5 h-5 text-accent" />} label="Annual Digital Growth" value="40%+ YoY" />
         </div>
 
         <Body>

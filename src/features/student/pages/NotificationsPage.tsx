@@ -20,7 +20,7 @@ interface Notification {
   message: string;
   read: boolean;
   createdAt: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 const PAGE_SIZE = 15;
@@ -99,7 +99,7 @@ const Notifications: React.FC = () => {
   if (fetchError) {
     return (
       <div className="min-h-full bg-canvas">
-        <SEO title={"Notifications"} description={"System alerts, mission updates, and activity notifications on QYVORA."} />
+        <SEO title={"Notifications"} description={"System alerts, mission updates, and activity notifications on QYVORA."} noindex />
         <PageBody>
           <PageHeader title={"Notifications"} hideText />
           <div className="mt-8">

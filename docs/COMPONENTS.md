@@ -96,6 +96,7 @@ Fonts: `--font-mono` JetBrains Mono (`font-mono`), `--font-display` Space Grotes
 | `.glass-effect` | `backdrop-blur-md` (navbar/menu only) |
 | `.snap-section` | `scroll-snap-align:start` (desktop); content uses `min-h-dvh` |
 | `.wc-prose` | `max-width:64rem` |
+| `.wc-cta` | `max-width:64rem` |
 | `.wc-code` / `.wc-terminal` / `.wc-table` | `max-width:56rem` |
 | `.wc-diagram` / `.wc-interactive` | `max-width:52rem` |
 | `.wc-media` | `max-width:40rem` |

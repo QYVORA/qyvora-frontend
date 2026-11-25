@@ -21,7 +21,7 @@ import {
   ClientNode,
   LaptopNode,
   MobileNode,
-  DeviceNode,
+  GenericDeviceNode,
 } from './NetworkNodes';
 
 // Web & software nodes
@@ -100,7 +100,7 @@ export const nodeTypeRegistry: NodeTypes = {
   'workstation': ClientNode,
   'laptop': LaptopNode,
   'mobile': MobileNode,
-  'iot-device': DeviceNode,
+  'iot-device': GenericDeviceNode,
   
   // Web & Software
   'web-server': WebServerNode,

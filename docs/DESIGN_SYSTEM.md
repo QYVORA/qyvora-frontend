@@ -1,6 +1,6 @@
 # Design System
 
-> **App surfaces:** the signed-in app (`AppShell`, `AdminLayout`, profiles, learning, settings) uses [App UI System v2](APP-UI-SYSTEM.md). That document overrides this page for app files; public marketing UI follows this page.
+> **Source of truth:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. Where this summary differs, v2 wins.
 
 
 > **Status:** ✅ IMPLEMENTED  
@@ -17,19 +17,20 @@
 
 ## Typography
 
-**Font:** JetBrains Mono (monospace throughout)
+**UI font:** Ubuntu 400/500/700 for body text, labels and headings.
 
-- No `font-sans` override exists
-- Applied globally via `--font-mono` CSS variable
+- JetBrains Mono is reserved for code, paths, IPs, tokens and terminal output
+- Headings are weight 700 and sentence case
+- Never add `font-display` manually
 
 ## Border Radius
 
 | Element | Radius | Class |
 |---------|--------|-------|
-| Cards / modals / panels | 16px | `rounded-2xl` |
-| Buttons / inputs | 12px | `rounded-xl` |
-| Badges / pills | 8px / full | `rounded-lg` / `rounded-full` |
-| Small icon buttons | 8px | `rounded-lg` |
+| Cards / modals / panels | 8px | `rounded-2xl` |
+| Inputs / buttons / rows | 6px | `rounded-md` |
+| Badges / pills | 6px / full | `rounded-md` / `rounded-full` |
+| Small icon buttons | 6px | `rounded-md` |
 
 Never mix radius scales within the same component.
 
@@ -43,7 +44,7 @@ Three tiers defined in `src/styles/index.css`:
 | `btn-secondary` | Secondary action | Bordered, transparent |
 | `btn-danger` | Destructive action | Red bg |
 
-All buttons: `!rounded-xl`, `font-black`, `uppercase`, `tracking-[0.08em]`.
+All buttons: `rounded-md`, `font-medium`, sentence case, `tracking-tight`.
 
 ## Shared Components
 

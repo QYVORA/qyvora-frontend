@@ -40,7 +40,7 @@ const SegmentedTabs: React.FC<SegmentedTabsProps> = ({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn('inline-flex items-center gap-1 rounded-xl bg-canvas p-1', className)}
+      className={cn('inline-flex items-center gap-1 rounded-md bg-canvas p-1', className)}
     >
       {tabs.map((tab, index) => {
         const active = tab.value === value;

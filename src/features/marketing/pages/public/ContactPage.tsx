@@ -5,7 +5,7 @@ import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import Input from '@/shared/components/ui/Input';
+import { InlineAlert, Input, Textarea } from '@/shared/components/ui';
 import { Card } from '@/shared/components/ui/Card';
 import CallRequestForm from '@/features/marketing/components/CallRequestForm';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
@@ -100,7 +100,7 @@ const ContactPage: React.FC = () => {
                     <span className="type-meta">{channel.label}</span>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <h3 className="text-base font-black uppercase tracking-tight text-text-primary">
+                    <h3 className="text-base font-bold tracking-tight text-text-primary">
                       {channel.title}
                     </h3>
                     <p className="text-sm text-text-secondary">{channel.desc}</p>
@@ -127,7 +127,7 @@ const ContactPage: React.FC = () => {
                           <IconArrowRight size={14} aria-hidden="true" />
                         </a>
                         {channel.key === 'ops' && (
-                          <span className="ml-auto inline-flex items-center gap-1.5 text-tiny font-black uppercase tracking-widest text-text-muted">
+                          <span className="ml-auto inline-flex items-center gap-1.5 text-tiny font-bold uppercase tracking-widest text-text-muted">
                             <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                             {`Replies ${SITE_CONFIG.contact.responseTime}`}
                           </span>
@@ -144,8 +144,8 @@ const ContactPage: React.FC = () => {
           <Card className="flex h-fit flex-col gap-5 p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">{"Secure message form"}</p>
-              <h2 className="text-xl font-black uppercase tracking-tight text-text-primary md:text-2xl">
-                {"Send a transmission"}
+              <h2 className="text-xl font-bold text-text-primary md:text-2xl">
+                {"Send a message"}
               </h2>
               <p className="text-sm text-text-secondary">
                 {"A member of the operations desk will get back to you within 24 hours."}
@@ -157,8 +157,8 @@ const ContactPage: React.FC = () => {
                 <div className="flex h-14 w-14 items-center justify-center">
                   <Mail className="h-6 w-6 text-accent" aria-hidden="true" />
                 </div>
-                <h3 className="text-base font-black uppercase tracking-tight text-text-primary">
-                  {"Transmission received"}
+                <h3 className="text-base font-bold text-text-primary">
+                  {"Message received"}
                 </h3>
                 <p className="text-sm text-text-muted">
                   {"Thank you for reaching out. We'll get back to you within 24-48 hours."}
@@ -206,20 +206,19 @@ const ContactPage: React.FC = () => {
                   <label htmlFor="contact-message" className="type-label block uppercase tracking-[0.12em] text-text-tertiary">
                     {"Message"}
                   </label>
-                  <textarea
+                  <Textarea
                     id="contact-message"
                     name="message"
                     rows={5}
                     required
                     placeholder={SITE_CONFIG.contactPage.placeholders.message}
-                    className="w-full min-h-[44px] bg-surface border border-border-subtle rounded-lg py-3 px-4 text-body-sm text-text-primary placeholder:text-text-tertiary outline-none transition-[border-color,box-shadow] focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent resize-none"
                   />
                 </div>
 
                 {status === 'error' && (
-                  <p className="text-xs text-danger font-mono">
-                    {"Transmission failed. Try emailing us directly at "}{SITE_CONFIG.contact.opsEmail}
-                  </p>
+                  <InlineAlert variant="danger">
+                    {"Message failed. Try emailing us directly at "}{SITE_CONFIG.contact.opsEmail}
+                  </InlineAlert>
                 )}
 
                 <Button type="submit" size="lg" loading={status === 'sending'} className="w-full">
@@ -236,7 +235,7 @@ const ContactPage: React.FC = () => {
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 {"Request a call"}
               </p>
-              <h2 className="text-xl font-black uppercase tracking-tight text-text-primary md:text-2xl">
+              <h2 className="text-xl font-bold text-text-primary md:text-2xl">
                 {"Book a conversation with the desk"}
               </h2>
               <p className="type-body-sm max-w-2xl text-text-secondary">

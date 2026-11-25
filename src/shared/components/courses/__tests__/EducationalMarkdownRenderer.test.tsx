@@ -50,11 +50,11 @@ describe('EducationalMarkdownRenderer', () => {
     expect(screen.getByText('two')).toBeTruthy();
   });
 
-  it('renders blockquote and horizontal rule', () => {
+  it('renders blockquote and divider', () => {
     const { container } = renderMd('> quoted insight\n\n---');
     expect(screen.getByText('quoted insight')).toBeTruthy();
     expect(container.querySelector('blockquote')).toBeTruthy();
-    expect(container.querySelector('hr')).toBeTruthy();
+    expect(container.querySelector('[data-role="divider"]')).toBeTruthy();
   });
 
   it('renders safe http links with target blank', () => {

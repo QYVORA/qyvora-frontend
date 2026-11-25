@@ -27,7 +27,7 @@ const ErrorState = ({ message, title, icon, className = '', severity = 'warning'
     );
   }
   return (
-    <div className={`flex items-start gap-3 p-4 rounded-2xl border border-danger/30 bg-danger/5 ${className}`}>
+    <div role="status" aria-live="polite" className={`flex items-start gap-3 p-4 rounded-2xl border border-danger/30 bg-danger/5 ${className}`}>
       <div className="shrink-0 mt-0.5">{icon ?? <Dobia expression={severity === 'error' ? 'angry' : 'confused'} size="lg" />}</div>
       <div>
         {title && <p className="text-sm font-bold text-danger">{title}</p>}

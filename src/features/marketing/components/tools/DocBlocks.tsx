@@ -45,7 +45,7 @@ const DocBlocks: React.FC<DocBlocksProps> = ({ blocks, tool, className }) => (
           return (
             <h3
               key={index}
-              className="pt-3 text-xl font-black uppercase tracking-tight text-accent md:text-2xl"
+              className="pt-3 text-xl font-bold tracking-tight text-accent md:text-2xl"
             >
               {block.text}
             </h3>
@@ -73,7 +73,7 @@ const DocBlocks: React.FC<DocBlocksProps> = ({ blocks, tool, className }) => (
           return (
             <div key={index} className="space-y-2">
               {block.title && (
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-text-muted">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-text-muted">
                   {block.title}
                 </p>
               )}

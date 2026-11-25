@@ -1266,6 +1266,33 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       { label: 'toha3ee', href: '/toha3ee' },
     ],
   },
+  '/amina': {
+    h1: 'amina',
+    lead: 'Operational security and host exposure assessment: identity disclosure, remote-access exposure, software provenance, credential material and OS hardening.',
+    sections: [
+      {
+        heading: 'Local-host assessment',
+        body: 'amina examines the machine it is already running on. It is read-only by construction and reports what an unprivileged local account can observe without printing secret values.',
+      },
+      {
+        heading: 'Deterministic findings',
+        bullets: [
+          'Collect identity, network, remote-access, software, credential, filesystem, developer, cloud, metadata, persistence and OS-hardening evidence',
+          'Correlate identities and findings across collectors',
+          'Score risk with a deterministic rule catalogue',
+          'Render terminal, JSON, YAML, Markdown or HTML reports',
+        ],
+      },
+      {
+        heading: 'Install',
+        body: 'curl -fsSL https://raw.githubusercontent.com/QYVORA/qyvora-amina/main/install.sh | bash',
+      },
+    ],
+    links: [
+      { label: 'anansi', href: '/anansi' },
+      { label: 'qyvora-common', href: '/qyvora-common' },
+    ],
+  },
   '/cp': {
     title: 'CyberPoints (CP) | QYVORA',
     description: 'CyberPoints (CP) are QYVORA’s spendable learning rewards. Earn CP for verified labs and milestones, then use it for private unlocks, hints and resources.',
@@ -1348,20 +1375,6 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     description: 'Top offensive security operators ranked by CP earnings.',
     h1: 'Operator Leaderboard',
     lead: 'Top offensive security operators ranked by CP earnings.',
-    sections: [
-      {
-        heading: 'How it works',
-        body: 'Operators earn CP through bootcamp phases, content labs, attack labs, and competitive events. The leaderboard ranks them by total CP earned.',
-      },
-    ],
-    links: [{ label: 'Zero Day Market', href: '/zero-day-market' }],
-  },
-  '/leaderboard/all': {
-    title: 'Leaderboard | QYVORA',
-    description: 'Top offensive security operators ranked by CP earnings.',
-    h1: 'Operator Leaderboard',
-    lead: 'Top offensive security operators ranked by CP earnings.',
-    canonical: '/leaderboard',
     sections: [
       {
         heading: 'How it works',

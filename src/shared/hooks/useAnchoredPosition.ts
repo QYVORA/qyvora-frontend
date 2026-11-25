@@ -33,9 +33,8 @@ export const useAnchoredPosition = (
     if (!anchor) return;
 
     const anchorRect = anchor.getBoundingClientRect();
-    const panelRect = panelRef.current?.getBoundingClientRect();
-    const panelWidth = panelRect?.width || width;
-    const panelHeight = panelRect?.height || height;
+    const panelWidth = panelRef.current?.offsetWidth || width;
+    const panelHeight = panelRef.current?.offsetHeight || height;
     const maxLeft = Math.max(VIEWPORT_GUTTER, window.innerWidth - panelWidth - VIEWPORT_GUTTER);
     const desiredLeft = align === 'end' ? anchorRect.right - panelWidth : anchorRect.left;
     const left = Math.min(Math.max(VIEWPORT_GUTTER, desiredLeft), maxLeft);
@@ -56,14 +55,25 @@ export const useAnchoredPosition = (
 
     measure();
     window.addEventListener('resize', measure);
-    window.addEventListener('scroll', measure, true);
+    const onScroll = (event: Event) => {
+      const panel = panelRef.current;
+      const target = event.target;
+      if (panel && target instanceof Node && panel.contains(target)) return;
+      measure();
+    };
+    window.addEventListener('scroll', onScroll, true);
     document.addEventListener('fullscreenchange', measure);
+    const resizeObserver = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(measure);
+    if (resizeObserver && panelRef.current) resizeObserver.observe(panelRef.current);
     return () => {
       window.removeEventListener('resize', measure);
-      window.removeEventListener('scroll', measure, true);
+      window.removeEventListener('scroll', onScroll, true);
       document.removeEventListener('fullscreenchange', measure);
+      resizeObserver?.disconnect();
     };
-  }, [enabled, measure]);
+  }, [enabled, measure, panelRef]);
 
   return position;
 };

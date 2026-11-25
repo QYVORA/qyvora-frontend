@@ -208,7 +208,7 @@ const QosePaymentResultPage = () => {
     <div className="w-full bg-canvas">
       <SEO title="QOSE payment result | QYVORA" description="QOSE payment verification." noindex />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <div className="mx-auto max-w-2xl">
+        <div className="w-full">
           <Card className="flex flex-col items-start gap-5 p-6 md:p-8">
             {state === 'idle' && (
               <>
@@ -283,11 +283,11 @@ const QosePaymentResultPage = () => {
                 </div>
 
                 {hasNextInstalment && registration && (
-                  <div className="w-full rounded-xl border border-accent/30 bg-accent/5 p-4">
+                  <div className="w-full rounded-md border border-accent/30 bg-accent/5 p-4">
                     <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">
                       Next instalment
                     </p>
-                    <p className="mt-1 text-2xl font-black tracking-tight text-text-primary">
+                    <p className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
                       {money(registration.nextAmountMinor, registration.currency)}
                     </p>
                     <p className="mt-1 type-body-sm text-text-secondary">
@@ -313,7 +313,7 @@ const QosePaymentResultPage = () => {
                   </div>
                 )}
 
-                <div className="w-full rounded-xl border border-border-subtle bg-surface-raised p-4">
+                <div className="w-full rounded-md border border-border-subtle bg-surface-raised p-4">
                   <p className="text-sm font-bold text-text-primary">Keep proof of registration</p>
                   <p className="type-body-sm mt-1 text-text-secondary">
                     Save this reference. {canLinkToAccount
@@ -394,7 +394,7 @@ const QosePaymentResultPage = () => {
             )}
 
             {reference && (
-              <dl className="grid w-full gap-3 rounded-xl border border-border-subtle bg-surface-raised p-4 type-body-sm sm:grid-cols-2">
+              <dl className="grid w-full gap-3 rounded-md border border-border-subtle bg-surface-raised p-4 type-body-sm sm:grid-cols-2">
                 <div>
                   <dt className="type-label uppercase tracking-[0.12em] text-text-tertiary">Reference</dt>
                   <dd className="mt-1 flex flex-wrap items-center gap-2">

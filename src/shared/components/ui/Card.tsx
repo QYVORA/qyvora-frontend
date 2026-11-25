@@ -46,7 +46,7 @@ export const CardBase: React.FC<CardBaseProps> = ({
 }) => {
   const linkTarget = to || href;
   const base = [
-    'terminal-card group relative flex flex-col overflow-hidden rounded-2xl border bg-bg-card transition-[border-color,box-shadow,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)]',
+    'terminal-card group relative flex flex-col overflow-hidden rounded-2xl border bg-bg-card transition-[border-color,box-shadow,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
     active  ? 'border-accent/60'                         : 'border-accent/50',
     muted   ? 'opacity-60 cursor-default'                : 'hover:border-accent/60',
     className,
@@ -62,10 +62,15 @@ export const CardBase: React.FC<CardBaseProps> = ({
   }
   if (onClick) {
     return (
-      <div role="button" tabIndex={0} onClick={onClick} aria-label={ariaLabel}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onClick())}
-        className={base} style={style}
-      >
+        <div role="button" tabIndex={0} onClick={onClick} aria-label={ariaLabel}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            if (e.target instanceof Element && e.target.closest('button, a, input, textarea, select, [role="button"], label, [contenteditable="true"]')) return;
+            e.preventDefault();
+            onClick();
+          }}
+          className={base} style={style}
+        >
         {children}
       </div>
     );
@@ -187,7 +192,7 @@ export const CardStat: React.FC<CardStatProps> = ({
   const inner = (
     <div className={`flex items-center gap-4 p-5 md:p-4 ${className}`}>
       {icon && (
-        <div className={`flex h-12 w-12 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl ${
+        <div className={`flex h-12 w-12 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-md ${
           accent ? 'bg-accent-dim text-accent' : 'bg-bg text-text-muted'
         }`}>
           {React.isValidElement(icon) ? React.cloneElement(icon as React.ReactElement<{ className?: string }>, { className: 'w-6 h-6 md:w-5 md:h-5' }) : icon}

@@ -98,7 +98,7 @@ const ToolsIndexPage: React.FC = () => {
             <button
               onClick={() => chooseCategory('')}
               aria-pressed={!activeCategory}
-              className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-3 text-xs font-black uppercase tracking-widest transition-colors ${
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
                 !activeCategory ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
               }`}
             >
@@ -109,7 +109,7 @@ const ToolsIndexPage: React.FC = () => {
                 key={category}
                 onClick={() => chooseCategory(category)}
                 aria-pressed={activeCategory === category}
-                className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-3 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
                   activeCategory === category ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
                 }`}
               >
@@ -152,7 +152,7 @@ const ToolsIndexPage: React.FC = () => {
                   )}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-lg font-black uppercase tracking-tight text-text-primary">
+                  <h3 className="text-lg font-bold tracking-tight text-text-primary">
                     {tool.title}
                   </h3>
                   <span className="type-meta text-text-tertiary">{tool.name}</span>

@@ -60,7 +60,7 @@ module.exports = {
   plugins: ['@typescript-eslint', 'qyvora-local'],
   extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended'],
   rules: {
-    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/no-unused-vars': 'off',
     'prefer-const': 'off',
     'no-empty': ['error', { allowEmptyCatch: true }],
@@ -73,6 +73,14 @@ module.exports = {
     '@typescript-eslint/no-non-null-assertion': 'warn',
   },
   overrides: [
+    {
+      files: ['eslint-plugins/**/*.cjs'],
+      rules: {
+        '@typescript-eslint/no-require-imports': 'off',
+        'qyvora-local/no-arbitrary-color': 'off',
+        'qyvora-local/no-status-palette': 'off',
+      },
+    },
     {
       files: ['src/**/*.ts', 'src/**/*.tsx'],
       parserOptions: {

@@ -3,6 +3,31 @@ import request from '../../../core/services/request';
 import type { LabConnectionState } from '../data/simulations';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 
+interface ApiErrorDetails {
+  status?: unknown;
+  apiMessage?: string;
+}
+
+const getApiErrorDetails = (error: unknown): ApiErrorDetails => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return {};
+  const response = error.response;
+  if (typeof response !== 'object' || response === null) return {};
+
+  const details: ApiErrorDetails = {};
+  if ('status' in response) details.status = response.status;
+  if (!('data' in response)) return details;
+  const data = response.data;
+  if (
+    typeof data === 'object' &&
+    data !== null &&
+    'error' in data &&
+    typeof data.error === 'string'
+  ) {
+    details.apiMessage = data.error;
+  }
+  return details;
+};
+
 interface UseLabConnectionReturn {
   connection: LabConnectionState | null;
   isConnected: boolean;
@@ -62,8 +87,8 @@ export function useLabConnection(): UseLabConnectionReturn {
         chaptersCompleted: [],
         currentChapterId: '',
       });
-    } catch (err: any) {
-      setError(err?.response?.data?.error || 'Failed to connect');
+    } catch (err: unknown) {
+      setError(getApiErrorDetails(err).apiMessage || 'Failed to connect');
     } finally {
       setIsLoading(false);
     }
@@ -79,13 +104,13 @@ export function useLabConnection(): UseLabConnectionReturn {
         connectionId: conn.connectionId,
       });
       setConnection(null);
-    } catch (err: any) {
-      const status = err?.response?.status;
+    } catch (err: unknown) {
+      const { status, apiMessage } = getApiErrorDetails(err);
       if (status === 404 || status === 410) {
         setConnection(null);
         return;
       }
-      setError(err?.response?.data?.error || 'Failed to disconnect');
+      setError(apiMessage || 'Failed to disconnect');
     } finally {
       setIsLoading(false);
     }
@@ -112,8 +137,8 @@ export function useLabConnection(): UseLabConnectionReturn {
               }
             : prev
         );
-      } catch (err: any) {
-        const status = err?.response?.status;
+      } catch (err: unknown) {
+        const { status } = getApiErrorDetails(err);
         if (status === 404 || status === 410) {
           setConnection(null);
         }

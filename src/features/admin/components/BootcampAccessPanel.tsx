@@ -11,8 +11,36 @@ interface Props {
   addToast: (msg: string, type: ToastType) => void;
 }
 
+interface BootcampModuleInfo {
+  moduleId?: number;
+  title?: string;
+  roomCount?: number;
+}
+
+interface BootcampPanel {
+  bootcampStarted?: unknown;
+  unlockedModules?: number[];
+  enrolledStudents?: unknown;
+  activeStudents?: unknown;
+  currentModule?: BootcampModuleInfo | null;
+  nextModule?: BootcampModuleInfo | null;
+  engagement?: { studentsInCurrentModule?: unknown };
+}
+
+interface BootcampPanelResponse extends BootcampPanel {
+  controlPanel?: Partial<BootcampPanel>;
+  access?: { started?: boolean; unlockedModules?: number[] };
+}
+
+const getErrorMessage = (error: unknown, fallback: string): string => {
+  if (typeof error !== 'object' || error === null) return fallback;
+  const response = (error as { response?: { data?: { error?: unknown } } }).response;
+  const message = response?.data?.error;
+  return typeof message === 'string' && message.trim() ? message : fallback;
+};
+
 const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
-  const [panel, setPanel] = React.useState<any>(null);
+  const [panel, setPanel] = React.useState<BootcampPanel | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
@@ -20,7 +48,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
   const load = () => {
     setLoading(true);
     setError(false);
-    request.get<{ controlPanel?: Record<string, unknown>; access?: { started?: boolean; unlockedModules?: unknown } }>(`/admin/bootcamp/control-panel?bootcampId=${HACKER_PROTOCOL_ID}`)
+    request.get<BootcampPanelResponse>(`/admin/bootcamp/control-panel?bootcampId=${HACKER_PROTOCOL_ID}`)
       .then(res => setPanel(Reflect.has(res, 'data') ? res.data : null))
       .catch(() => setError(true))
       .finally(() => setLoading(false));
@@ -31,16 +59,16 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
   const patch = async (body: Record<string, unknown>, msg: string) => {
     setSaving(true);
     try {
-      const res = await request.patch<{ controlPanel?: Record<string, unknown>; access?: { started?: boolean; unlockedModules?: unknown } }>('/admin/bootcamp/access', { bootcampId: HACKER_PROTOCOL_ID, ...body });
-      setPanel((p: any) => ({
+      const res = await request.patch<BootcampPanelResponse>('/admin/bootcamp/access', { bootcampId: HACKER_PROTOCOL_ID, ...body });
+      setPanel((p) => ({
         ...p,
         ...res.data.controlPanel,
         bootcampStarted: res.data.access?.started,
         unlockedModules: res.data.access?.unlockedModules,
       }));
       addToast(msg, 'success');
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Failed to load", 'error');
+    } catch (error: unknown) {
+      addToast(getErrorMessage(error, "Failed to load"), 'error');
     } finally {
       setSaving(false);
     }
@@ -54,13 +82,13 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
 
   if (!panel) return null;
 
-  const started = Boolean(panel?.bootcampStarted);
-  const unlockedModules: number[] = Array.isArray(panel?.unlockedModules) ? panel.unlockedModules : [];
-  const enrolledStudents = Number(panel?.enrolledStudents || 0);
-  const activeStudents = Number(panel?.activeStudents || 0);
-  const currentModule = panel?.currentModule || null;
-  const nextModule = panel?.nextModule || null;
-  const engagement = Number(panel?.engagement?.studentsInCurrentModule || 0);
+  const started = Boolean(panel.bootcampStarted);
+  const unlockedModules: number[] = Array.isArray(panel.unlockedModules) ? panel.unlockedModules : [];
+  const enrolledStudents = Number(panel.enrolledStudents || 0);
+  const activeStudents = Number(panel.activeStudents || 0);
+  const currentModule = panel.currentModule || null;
+  const nextModule = panel.nextModule || null;
+  const engagement = Number(panel.engagement?.studentsInCurrentModule || 0);
 
   return (
     <div className="w-full space-y-8">

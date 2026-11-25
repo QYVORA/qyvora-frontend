@@ -88,9 +88,9 @@ const BootcampCourse: React.FC = () => {
   const totalModules = course?.modules?.length || 0;
   const totalRooms = (course?.modules || []).reduce((acc, m) => acc + (m.rooms?.length || 0), 0);
 
-  const ovModules: any[] = Array.isArray(overview?.modules) ? overview.modules : [];
-  const doneModules = ovModules.filter((m: any) => Number(m.progress || 0) === 100).length;
-  const doneRooms = ovModules.reduce((acc: number, m: any) => acc + Number(m.roomsCompleted || 0), 0);
+  const ovModules = overview?.modules ?? [];
+  const doneModules = ovModules.filter((m) => Number(m.progress || 0) === 100).length;
+  const doneRooms = ovModules.reduce((acc, m) => acc + Number(m.roomsCompleted || 0), 0);
   const progressNum = totalRooms > 0 ? Math.round((doneRooms / totalRooms) * 100) : 0;
 
   const nextRoomPath = resolveNextRoomPath(String(bootcampId || ''), course);
@@ -146,7 +146,7 @@ const BootcampCourse: React.FC = () => {
           subtitle: `${configPhase?.codename || `Phase ${originalIdx + 1}`} · ${mod.title}`,
           description: configRoom?.overview || room.overview || '',
           meta: (
-            <span className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-text-tertiary">
+            <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-normal text-text-tertiary">
               {steps > 0 && <span>{steps} steps</span>}
               {locked && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
             </span>

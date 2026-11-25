@@ -86,7 +86,7 @@ const QoseRegistrationForm: React.FC<QoseRegistrationFormProps> = ({
   const busy = status === 'sending' || status === 'redirecting';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="w-full space-y-4" noValidate>
       <fieldset className="space-y-2">
         <legend className={fieldLabel}>Payment plan</legend>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -116,7 +116,7 @@ const QoseRegistrationForm: React.FC<QoseRegistrationFormProps> = ({
                   </span>
                   <span className={`h-3 w-3 rounded-full border ${selected ? 'border-accent bg-accent' : 'border-text-tertiary'}`} aria-hidden="true" />
                 </span>
-                <span className="mt-2 block text-xl font-black tracking-tight text-text-primary">
+                <span className="mt-2 block text-xl font-bold tracking-tight text-text-primary">
                   {option.amount}
                 </span>
                 <span className="mt-1 block type-body-sm text-text-secondary">

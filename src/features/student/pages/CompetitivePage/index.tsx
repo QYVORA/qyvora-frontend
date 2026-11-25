@@ -7,6 +7,7 @@ import { LeaderboardRow, useLeaderboard, PERIODS } from '@/shared/components/lea
 import SEO from '@/shared/components/SEO';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import PageHeader from '@/shared/components/ui/PageHeader';
+import PageBody from '@/shared/components/layout/PageBody';
 import Button from '@/shared/components/ui/Button';
 import FadeIn from '@/shared/components/ui/FadeIn';
 import type { Period } from '@/shared/components/leaderboard';
@@ -40,7 +41,7 @@ const CompetitivePage = () => {
     <div className="min-h-full bg-canvas">
       <SEO title={"Competitive Leaderboard"} description={"Operator leaderboard ranked by CP earned."} noindex />
 
-      <div className="w-full px-3 pb-16 pt-6 md:px-4 md:pb-20 md:pt-8 lg:px-6 lg:pb-24">
+      <PageBody>
         <PageHeader
           hideText
           kicker={"QYVORA · Battle"}
@@ -70,7 +71,7 @@ const CompetitivePage = () => {
               key={p.key}
               onClick={() => handlePeriodChange(p.key)}
               aria-pressed={period === p.key}
-              className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-[background-color,color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
+              className={`px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider transition-[background-color,color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
                 period === p.key
                   ? 'bg-accent text-on-accent'
                   : 'bg-surface border border-border-subtle text-text-muted hover:border-accent/40 hover:text-accent'
@@ -96,7 +97,7 @@ const CompetitivePage = () => {
         ) : (
           <div>
             {/* Desktop header row */}
-            <div className="hidden md:grid grid-cols-[48px_minmax(0,1fr)_140px_100px_80px] gap-4 px-6 py-3 text-xs font-black uppercase tracking-widest text-text-muted/50 border-b border-border-subtle">
+            <div className="hidden md:grid grid-cols-[48px_minmax(0,1fr)_140px_100px_80px] gap-4 px-6 py-3 text-xs font-bold uppercase tracking-normal text-text-muted/50 border-b border-border-subtle">
               <span>{"#"}</span>
               <span>{"Operator"}</span>
               <span>{"Rank"}</span>
@@ -115,7 +116,7 @@ const CompetitivePage = () => {
                     anonymousLabel={"Anonymous"}
                     youLabel={"You"}
                     roomsLabel={"rooms"}
-                    avatarShape="rounded-xl"
+                    avatarShape="rounded-md"
                     normalBorderColor="border-border-subtle"
                   />
                 </ScrollReveal>
@@ -127,7 +128,7 @@ const CompetitivePage = () => {
                 <button
                   onClick={() => loadMore(period)}
                   disabled={loadingMore}
-                  className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border border-border-subtle bg-surface text-text-muted hover:border-accent/40 hover:text-accent transition-[border-color,color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-md text-xs font-bold uppercase tracking-normal border border-border-subtle bg-surface text-text-muted hover:border-accent/40 hover:text-accent transition-[border-color,color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] disabled:opacity-50"
                 >
                   {loadingMore ? "Loading…" : "Show more"}
                 </button>
@@ -135,14 +136,14 @@ const CompetitivePage = () => {
             )}
 
             {/* Chain verification badge */}
-            <div className="flex items-center justify-center gap-2 pt-4 text-xs font-bold uppercase tracking-widest text-text-muted/40">
+            <div className="flex items-center justify-center gap-2 pt-4 text-xs font-bold uppercase tracking-normal text-text-muted/40">
               <Shield className="w-3 h-3 text-accent" />
               {`CP balances verified on QYVORA Chain · ${total} operators`}
             </div>
           </div>
         )}
       </div>
-      </div>
+      </PageBody>
     </div>
     </FadeIn>
   );

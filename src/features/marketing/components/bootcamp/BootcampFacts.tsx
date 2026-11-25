@@ -7,7 +7,7 @@ import type { Bootcamp, BootcampFact } from '@/features/marketing/content/bootca
  * decorative copy.
  */
 const BootcampFacts = ({ facts }: { facts: BootcampFact[] }) => (
-  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-subtle bg-border-subtle md:grid-cols-[repeat(3,minmax(0,1fr))] lg:grid-cols-[repeat(5,minmax(0,1fr))]">
+  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-subtle bg-border-subtle md:grid-cols-3 lg:grid-cols-6">
     {facts.map((fact) => (
       <div key={fact.label} className="flex min-w-0 flex-col gap-2 bg-surface px-4 py-5">
         <dt className="truncate type-label uppercase tracking-[0.12em] text-accent">{fact.label}</dt>

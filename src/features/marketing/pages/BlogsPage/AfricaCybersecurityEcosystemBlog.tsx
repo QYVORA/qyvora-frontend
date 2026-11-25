@@ -1,7 +1,8 @@
+import StatCard from '@/shared/components/dashboard/StatCard';
 import React from 'react';
 import { Globe, Users, TrendingUp, Lightbulb, Zap, BookOpen } from 'lucide-react';
 import { IconShield, IconTarget } from '@/shared/components/icons';
-import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, StatCard, BulletList, CTA, InlineDiagram } from './shared';
+import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, BulletList, CTA, InlineDiagram } from './shared';
 
 export const AfricaCybersecurityEcosystemBlog: React.FC = () => {
   return (
@@ -27,10 +28,10 @@ export const AfricaCybersecurityEcosystemBlog: React.FC = () => {
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-          <StatCard icon={<Globe className="w-5 h-5 text-accent" />} label="Digital Adoption" value="Fastest Growing" />
-          <StatCard icon={<IconShield size={20} className="text-accent" />} label="With Security Coverage" value="Less than 15%" />
-          <StatCard icon={<Users className="w-5 h-5 text-accent" />} label="Cybersecurity Professionals" value="Critically Low" />
-          <StatCard icon={<TrendingUp className="w-5 h-5 text-accent" />} label="Annual Cyber Losses" value="$4B+" />
+          <StatCard layout="row" icon={<Globe className="w-5 h-5 text-accent" />} label="Digital Adoption" value="Fastest Growing" />
+          <StatCard layout="row" icon={<IconShield size={20} className="text-accent" />} label="With Security Coverage" value="Less than 15%" />
+          <StatCard layout="row" icon={<Users className="w-5 h-5 text-accent" />} label="Cybersecurity Professionals" value="Critically Low" />
+          <StatCard layout="row" icon={<TrendingUp className="w-5 h-5 text-accent" />} label="Annual Cyber Losses" value="$4B+" />
         </div>
 
         <Body>

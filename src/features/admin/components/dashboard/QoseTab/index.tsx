@@ -67,6 +67,13 @@ const formatDate = (value: string | null): string => {
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 };
 
+const getErrorMessage = (error: unknown, fallback: string): string => {
+  if (typeof error !== 'object' || error === null) return fallback;
+  const response = (error as { response?: { data?: { error?: unknown } } }).response;
+  const message = response?.data?.error;
+  return typeof message === 'string' && message.trim() ? message : fallback;
+};
+
 const QoseTab = () => {
   const [items, setItems] = useState<QoseAdminRegistration[]>([]);
   const [loading, setLoading] = useState(true);
@@ -82,8 +89,8 @@ const QoseTab = () => {
       if (nextStatus) query.set('paymentStatus', nextStatus);
       const res = await request.get<{ items?: unknown }>(`/admin/qose/registrations?${query.toString()}`);
       setItems(Array.isArray(res.data.items) ? res.data.items : []);
-    } catch (err: any) {
-      setError(err?.response?.data?.error || 'Could not load QOSE registrations.');
+    } catch (error: unknown) {
+      setError(getErrorMessage(error, 'Could not load QOSE registrations.'));
     } finally {
       setLoading(false);
     }

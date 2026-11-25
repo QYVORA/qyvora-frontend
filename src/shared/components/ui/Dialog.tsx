@@ -20,7 +20,7 @@
  *   </Dialog>
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { IconX } from '../icons';
 import { cn } from '../../utils/cn';
@@ -107,8 +107,8 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       {/* Header — Fixed at top */}
-      <div className="flex-none flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-surface/60 backdrop-blur-md z-10">
-        <RadixDialog.Title className="text-xs sm:text-sm font-black text-text-primary uppercase tracking-widest">
+      <div className="flex-none flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-surface z-10">
+        <RadixDialog.Title className="text-xs sm:text-sm font-bold text-text-primary uppercase tracking-normal">
           {title}
         </RadixDialog.Title>
         {!hideClose && (
@@ -149,7 +149,7 @@ interface ConfirmDialogProps {
   confirmLabel?: string;
   cancelLabel?: string;
   destructive?: boolean;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<unknown>;
 }
 
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
@@ -163,21 +163,37 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
     destructive = false,
     onConfirm,
   } = props;
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleConfirm = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await onConfirm();
+      onOpenChange(false);
+    } catch {
+      return;
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent title={title} maxWidth="max-w-lg">
-      <p className="text-sm text-text-secondary mb-6 -mt-1">{description}</p>
+    <DialogContent title={title} description={description} maxWidth="max-w-lg">
       <div className="flex gap-3">
         <DialogClose asChild>
-          <Button variant="secondary" size="md" className="flex-1 !py-2.5 !rounded-xl text-xs">
+          <Button variant="secondary" size="md" className="flex-1 !py-2.5 !rounded-md text-xs">
             {cancelLabel}
           </Button>
         </DialogClose>
         <Button
           variant={destructive ? 'danger' : 'primary'}
           size="md"
-          className="flex-1 !py-2.5 !rounded-xl text-xs"
-          onClick={() => { onConfirm(); onOpenChange(false); }}
+          loading={submitting}
+          disabled={submitting}
+          className="flex-1 !py-2.5 !rounded-md text-xs"
+          onClick={() => { void handleConfirm(); }}
         >
           {confirmLabel}
         </Button>

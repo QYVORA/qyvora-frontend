@@ -49,13 +49,13 @@ const ServiceCard: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         {svc.featured && (
-          <span className="rounded-lg border border-accent/40 bg-accent/15 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-accent">
+          <span className="rounded-lg border border-accent/40 bg-accent/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-accent">
             {svc.badge}
           </span>
         )}
       </div>
 
-      <h3 className="type-h3 font-black uppercase tracking-tight text-text-primary">
+      <h3 className="type-h3 font-bold tracking-tight text-text-primary">
         {svc.title}
       </h3>
 
@@ -63,7 +63,7 @@ const ServiceCard: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
 
       <div className="space-y-2 border-t border-border-subtle pt-3">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="text-base font-black text-text-primary">{svc.price}</span>
+          <span className="text-base font-bold text-text-primary">{svc.price}</span>
           <span className="font-mono text-xs text-text-muted">{svc.priceLocal}</span>
         </div>
         <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">

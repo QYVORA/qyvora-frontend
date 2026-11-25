@@ -2,12 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ShoppingBag, Search, Loader2, Download, BookOpen, Zap, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import request from '@/core/services/request';
-import { getAccessToken } from '@/core/services/api';
-import { API_BASE_URL } from '@/core/services/apiBase';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import CpLogo from '@/shared/components/CpLogo';
-import { AuthImage } from '@/shared/components/ui';
+import { AuthImage, Input } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
@@ -24,10 +22,39 @@ import useCpWallet from '@/features/student/hooks/useCpWallet';
 const CACHE_KEY = 'qyvora_marketplace_cache_v2';
 const PAGE_SIZE = 10;
 
+interface MarketplaceProduct {
+  id?: string | number;
+  title?: string;
+  coverUrl?: string;
+  description?: string;
+  cpPrice?: number;
+  isFree?: boolean;
+  fileName?: string;
+  type?: string;
+}
+
+interface ProductTransaction {
+  _id?: string;
+  id?: string;
+  type?: string;
+  productId?: string;
+  metadata?: { productId?: string };
+  note?: string;
+  createdAt?: string;
+  points?: number | string;
+}
+
+interface RequestError {
+  response?: { data?: { error?: string } };
+}
+
+const asRequestError = (error: unknown): RequestError =>
+  error !== null && typeof error === 'object' ? error as RequestError : {};
+
 const Marketplace: React.FC = () => {
   const { addToast } = useToast();
   const wallet = useCpWallet();
-  const [products, setProducts] = useState<any[]>([]);
+  const [products, setProducts] = useState<MarketplaceProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [purchasing, setPurchasing] = useState<string | null>(null);
   const purchasingRef = useRef<string | null>(null);
@@ -36,7 +63,7 @@ const Marketplace: React.FC = () => {
   const [shakePurchase, setShakePurchase] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<'market' | 'history'>('market');
-  const [transactions, setTransactions] = useState<any[]>([]);
+  const [transactions, setTransactions] = useState<Array<ProductTransaction | null | undefined>>([]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
@@ -49,14 +76,14 @@ const Marketplace: React.FC = () => {
       request.get<{ items?: unknown[] }>('/cp/transactions?limit=100').catch(() => null),
     ]).then(([prodRes, txRes]) => {
       if (!mounted) return;
-      const items = Array.isArray(prodRes.data.items) ? prodRes.data.items : [];
+      const items = Array.isArray(prodRes.data.items) ? prodRes.data.items as MarketplaceProduct[] : [];
       setProducts(items);
       writeStoredJson(CACHE_KEY, items);
-      const txItems = Array.isArray(txRes?.data.items) ? txRes.data.items : [];
+      const txItems = txRes && Array.isArray(txRes.data.items) ? txRes.data.items as ProductTransaction[] : [];
       setTransactions(txItems);
       const purchasedIds = new Set<string>(txItems
-        .filter((tx: any) => tx.type === 'purchase')
-        .map((tx: any) => String(tx.productId || tx.metadata?.productId || ''))
+        .filter((tx) => tx.type === 'purchase')
+        .map((tx) => String(tx.productId || tx.metadata?.productId || ''))
         .filter(Boolean));
       setPurchased(purchasedIds);
     }).catch(() => {
@@ -67,7 +94,7 @@ const Marketplace: React.FC = () => {
     return () => { mounted = false; };
   }, []);
 
-  const handlePurchase = async (product: any) => {
+  const handlePurchase = async (product: MarketplaceProduct) => {
     const id = String(product.id || '');
     if (!id || purchasingRef.current || purchased.has(id)) return;
     purchasingRef.current = id;
@@ -79,11 +106,11 @@ const Marketplace: React.FC = () => {
       await Promise.all([
         wallet.refresh(),
         request.get<{ items?: unknown[] }>('/cp/transactions?limit=100')
-          .then((txRes) => setTransactions(asArray<unknown>(txRes.data.items)))
+          .then((txRes) => setTransactions(asArray<ProductTransaction>(txRes.data.items)))
           .catch(() => setTransactions([])),
       ]);
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || "Purchase failed.", 'error');
+    } catch (err) {
+      addToast(asRequestError(err).response?.data?.error || "Purchase failed.", 'error');
       setShakePurchase(id);
     } finally {
       purchasingRef.current = null;
@@ -91,18 +118,12 @@ const Marketplace: React.FC = () => {
     }
   };
 
-  const handleDownload = async (product: any) => {
+  const handleDownload = async (product: MarketplaceProduct) => {
     const id = String(product.id || '');
     setDownloading(id);
     try {
-      const base = API_BASE_URL;
-      const token = getAccessToken();
-      const res = await fetch(`${base}/cp/products/${id}/download`, {
-        credentials: 'include',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      if (!res.ok) { addToast("Download failed.", 'error'); return; }
-      const blob = await res.blob();
+      const res = await request.get<Blob>(`/cp/products/${id}/download`, { responseType: 'blob' });
+      const blob = res.data;
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = product.fileName || `${product.title || 'product'}.pdf`;
@@ -119,7 +140,7 @@ const Marketplace: React.FC = () => {
   );
 
   const txRows = useMemo(() => {
-    return (transactions).map((tx: any, idx) => ({
+    return (transactions).map((tx, idx) => ({
       id: String(tx?._id || tx?.id || `TXN-${idx + 1}`),
       shortId: String(tx?._id || tx?.id || `TXN-${idx + 1}`).slice(-8).toUpperCase(),
       desc: String(tx?.note || tx?.type || 'Points transaction'),
@@ -188,10 +209,16 @@ const Marketplace: React.FC = () => {
         <div className="space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {tab === 'market' && (
-              <div className="relative w-full sm:w-72">
-                <input id="marketplace-search" type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={"Search items…"} className="w-full rounded-xl border border-border-subtle bg-surface py-3 pl-11 pr-4 text-sm text-text-primary transition-colors outline-none focus:border-accent" />
+              <div className="w-full sm:w-72">
+                <Input
+                  id="marketplace-search"
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={"Search items…"}
+                  icon={<Search className="h-4 w-4" aria-hidden="true" />}
+                />
                 <label htmlFor="marketplace-search" className="sr-only">{"Search items…"}</label>
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
               </div>
             )}
 
@@ -199,7 +226,7 @@ const Marketplace: React.FC = () => {
               <button
                 onClick={() => setTab('market')}
                 aria-pressed={tab === 'market'}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-4 text-xs font-bold uppercase tracking-normal transition-colors ${
                   tab === 'market'
                     ? 'bg-accent text-on-accent'
                     : 'text-text-muted hover:text-text-primary border border-border-subtle'
@@ -211,7 +238,7 @@ const Marketplace: React.FC = () => {
               <button
                 onClick={() => setTab('history')}
                 aria-pressed={tab === 'history'}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-4 text-xs font-bold uppercase tracking-normal transition-colors ${
                   tab === 'history'
                     ? 'bg-accent text-on-accent'
                     : 'text-text-muted hover:text-text-primary border border-border-subtle'
@@ -252,10 +279,10 @@ const Marketplace: React.FC = () => {
                             <span className="type-meta inline-flex items-center gap-1 rounded-md border border-accent/20 bg-accent/10 px-2 py-1 text-accent">
                               <ShoppingBag className="h-3 w-3" /> {"Intelligence Asset"}
                             </span>
-                            {hasPurchased && <span className="type-meta rounded-md bg-accent px-2 py-1 font-bold uppercase tracking-widest text-on-accent">{"Owned"}</span>}
-                            {prod.isFree && !hasPurchased && <span className="type-meta rounded-md bg-accent px-2 py-1 font-bold uppercase tracking-widest text-on-accent">{"Public"}</span>}
+                            {hasPurchased && <span className="type-meta rounded-md bg-accent px-2 py-1 font-bold uppercase tracking-normal text-on-accent">{"Owned"}</span>}
+                            {prod.isFree && !hasPurchased && <span className="type-meta rounded-md bg-accent px-2 py-1 font-bold uppercase tracking-normal text-on-accent">{"Public"}</span>}
                           </div>
-                          <h3 className="text-sm font-black leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent sm:text-base lg:text-lg">
+                          <h3 className="text-sm font-bold leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent sm:text-base lg:text-lg">
                             {prod.title}
                           </h3>
                           <p className="flex-1 text-xs leading-relaxed text-text-muted line-clamp-3 sm:text-sm">
@@ -264,11 +291,11 @@ const Marketplace: React.FC = () => {
                           <div className="mt-auto flex items-center justify-between gap-3 pt-2">
                             <div className="flex items-center gap-1.5">
                               {prod.isFree ? (
-                                <span className="type-meta font-bold uppercase tracking-widest text-accent">{"Free Access"}</span>
+                                <span className="type-meta font-bold uppercase tracking-normal text-accent">{"Free Access"}</span>
                               ) : (
                                 <>
                                   <CpLogo className="h-4 w-4" />
-                                  <span className="type-code font-black text-text-primary">{Number(prod.cpPrice || 0).toLocaleString()}</span>
+                                  <span className="type-code font-bold text-text-primary">{Number(prod.cpPrice || 0).toLocaleString()}</span>
                                 </>
                               )}
                             </div>
@@ -276,7 +303,7 @@ const Marketplace: React.FC = () => {
                               <button
                                 onClick={() => handleDownload(prod)}
                                 disabled={downloading === id}
-                                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-accent px-4 text-xs font-black uppercase tracking-widest text-on-accent transition-transform disabled:opacity-50 active:scale-95"
+                                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-bold uppercase tracking-normal text-on-accent transition-transform disabled:opacity-50 active:scale-95"
                               >
                                 {downloading === id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
                                 {"Download"}
@@ -286,7 +313,7 @@ const Marketplace: React.FC = () => {
                                 onClick={() => handlePurchase(prod)}
                                 disabled={purchasing === id}
                                 onAnimationEnd={() => setShakePurchase(null)}
-                                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-accent px-4 text-xs font-black uppercase tracking-widest text-on-accent transition-transform disabled:opacity-50 active:scale-95 ${shakePurchase === id ? 'animate-shake-x' : ''}`}
+                                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-bold uppercase tracking-normal text-on-accent transition-transform disabled:opacity-50 active:scale-95 ${shakePurchase === id ? 'animate-shake-x' : ''}`}
                               >
                                 {purchasing === id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <><ShoppingBag className="h-3.5 w-3.5" /> {"Unlock"}</>}
                               </button>
@@ -304,7 +331,7 @@ const Marketplace: React.FC = () => {
               <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
                 <div className="flex items-center gap-2 border-b border-border-subtle px-5 py-4">
                   <Zap className="h-5 w-5 shrink-0 text-accent" />
-                  <h3 className="type-h3 font-black uppercase tracking-tight text-text-primary">{"Market"}</h3>
+                  <h3 className="type-h3 font-bold uppercase tracking-tight text-text-primary">{"Market"}</h3>
                 </div>
 
                 {txRows.length === 0 ? (
@@ -339,7 +366,7 @@ const Marketplace: React.FC = () => {
                       <div className="flex justify-center px-5 py-4">
                         <button
                           onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                          className="min-h-[44px] rounded-xl border border-border-subtle bg-surface px-4 text-xs font-bold text-text-primary transition-colors hover:border-accent/40"
+                          className="min-h-[44px] rounded-md border border-border-subtle bg-surface px-4 text-xs font-bold text-text-primary transition-colors hover:border-accent/40"
                         >
                           {`Load more (${txRows.length - visibleCount} remaining)`}
                         </button>

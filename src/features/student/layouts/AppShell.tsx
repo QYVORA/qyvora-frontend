@@ -24,8 +24,8 @@ import { recordRecentLearningPath } from '@/features/student/utils/savedLabs';
  * - Hamburger menu opens full-screen mobile sidebar
  * - Sidebar has collapsible sections for Practice, Compete, Develop
  * 
- * Learning pages use the same topbar on every viewport; the learning content
- * itself is a single centered column with no second navigation rail.
+ * Learning pages use the same topbar on every viewport; no second desktop rail
+ * or bottom navigation is mounted here.
  *
  * Shell behaviours: SimulationProvider, terminal/IDE/network window-event
  * triggers, Ctrl+` toggle, PWA status host and push subscription.

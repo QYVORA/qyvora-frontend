@@ -48,7 +48,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'qy-button inline-flex items-center justify-center gap-2 rounded-xl cursor-pointer select-none whitespace-nowrap ' +
+  'qy-button inline-flex items-center justify-center gap-2 rounded-md cursor-pointer select-none whitespace-nowrap ' +
   'min-h-[44px] ' +
   'transition-[filter,transform,background-color,color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ' +
   'active:scale-[0.97] ' +

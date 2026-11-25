@@ -1,31 +1,37 @@
-export function extractCpBalance(payload: any): number | null {
+export function extractCpBalance(payload: unknown): number | null {
   if (!payload || typeof payload !== 'object') return null;
 
+  const root = payload as Record<string, unknown>;
+  const wallet = root.wallet as Record<string, unknown> | null | undefined;
+  const data = root.data as Record<string, unknown> | null | undefined;
+  const balances = root.balances as Record<string, unknown> | null | undefined;
+  const account = root.account as Record<string, unknown> | null | undefined;
+
   const candidates = [
-    payload.totalXp,
-    payload.totalCp,
-    payload.xp,
-    payload.cp,
-    payload.balance,
-    payload.cpBalance,
-    payload.cpPoints,
-    payload.tokenBalance,
-    payload.cpTokenBalance,
-    payload.availableBalance,
-    payload.wallet?.totalXp,
-    payload.wallet?.totalCp,
-    payload.wallet?.balance,
-    payload.wallet?.cpBalance,
-    payload.wallet?.tokenBalance,
-    payload.data?.totalXp,
-    payload.data?.totalCp,
-    payload.data?.balance,
-    payload.data?.cpBalance,
-    payload.data?.cpPoints,
-    payload.data?.tokenBalance,
-    payload.balances?.cp,
-    payload.balances?.token,
-    payload.account?.balance,
+    root.totalXp,
+    root.totalCp,
+    root.xp,
+    root.cp,
+    root.balance,
+    root.cpBalance,
+    root.cpPoints,
+    root.tokenBalance,
+    root.cpTokenBalance,
+    root.availableBalance,
+    wallet?.totalXp,
+    wallet?.totalCp,
+    wallet?.balance,
+    wallet?.cpBalance,
+    wallet?.tokenBalance,
+    data?.totalXp,
+    data?.totalCp,
+    data?.balance,
+    data?.cpBalance,
+    data?.cpPoints,
+    data?.tokenBalance,
+    balances?.cp,
+    balances?.token,
+    account?.balance,
   ];
 
   for (const value of candidates) {

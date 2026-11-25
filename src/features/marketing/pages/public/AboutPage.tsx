@@ -39,7 +39,7 @@ const AboutPage: React.FC = () => {
               <span className="flex h-11 w-11 items-center justify-center text-accent">
                 {tile.icon}
               </span>
-              <h3 className="type-h3 font-black uppercase tracking-tight text-text-primary">
+              <h3 className="type-h3 font-bold tracking-tight text-text-primary">
                 {tile.title}
               </h3>
               <p className="type-body-sm flex-1">{tile.desc}</p>

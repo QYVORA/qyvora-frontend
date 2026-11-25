@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 
 /**
  * ScrollToTop — resets window scroll to the top on every route change.
- * (The floating scroll-to-top button was intentionally removed — the fixed
- * student sidebar is the only persistent dashboard chrome.)
+ * (Floating navigation controls are intentionally removed — the shared topbar
+ * and full-screen mobile sidebar are the only dashboard navigation.)
  */
 const ScrollToTop = () => {
   const { pathname } = useLocation();

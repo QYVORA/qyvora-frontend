@@ -120,7 +120,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
               description: scenario.description,
               difficulty: scenario.difficulty,
               meta: (
-                <span className="text-xs font-black uppercase tracking-widest text-accent">
+                <span className="text-xs font-bold uppercase tracking-normal text-accent">
                   {locked
                     ? loadError || !cpCost
                       ? 'Unlock unavailable'
@@ -185,7 +185,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
 
             <div className="rounded-2xl border border-border/50 bg-bg-card p-4 mb-2">
               <p className="text-sm font-mono text-text-muted">
-                <span className="text-accent font-black">Endpoint:</span> {activeScenario.endpoint}
+                <span className="text-accent font-bold">Endpoint:</span> {activeScenario.endpoint}
               </p>
             </div>
 

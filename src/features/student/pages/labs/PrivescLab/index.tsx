@@ -108,7 +108,7 @@ const PrivescLab = () => {
               description: scenario.description,
               difficulty: scenario.difficulty,
               meta: (
-                <span className="text-xs font-black uppercase tracking-widest text-accent">
+                <span className="text-xs font-bold uppercase tracking-normal text-accent">
                   {locked
                     ? loadError || !cpCost
                       ? 'Unlock unavailable'

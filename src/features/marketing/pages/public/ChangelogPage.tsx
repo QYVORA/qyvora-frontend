@@ -60,7 +60,7 @@ const ChangelogPage: React.FC = () => (
         <div className="mb-4">
           <h2
             id="release-tracker-title"
-            className="type-h3 font-black uppercase tracking-tight text-text-primary"
+            className="type-h3 font-bold tracking-tight text-text-primary"
           >
             {"Release tracker"}
           </h2>
@@ -91,7 +91,7 @@ const ChangelogPage: React.FC = () => (
                   </span>
                 )}
                 <div className="min-w-0">
-                  <p className="text-sm font-black uppercase tracking-tight text-text-primary">
+                  <p className="text-sm font-bold tracking-tight text-text-primary">
                     {release.tool.displayName}
                   </p>
                   <p className="type-meta text-text-muted">{release.tool.summary}</p>
@@ -131,7 +131,7 @@ const ChangelogPage: React.FC = () => (
         <div className="mb-4">
           <h2
             id="recent-changes-title"
-            className="type-h3 font-black uppercase tracking-tight text-text-primary"
+            className="type-h3 font-bold tracking-tight text-text-primary"
           >
             {"Recent changes"}
           </h2>
@@ -157,7 +157,7 @@ const ChangelogPage: React.FC = () => (
                       />
                     </span>
                   )}
-                  <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                  <h3 className="text-sm font-bold tracking-tight text-text-primary">
                     {release.tool.displayName}
                   </h3>
                 </div>

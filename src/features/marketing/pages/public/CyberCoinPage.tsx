@@ -54,7 +54,7 @@ const CyberCoinPage: React.FC = () => {
               <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
                 {"How It Works"}
               </p>
-              <h2 className="type-h2 text-3xl font-black uppercase tracking-tight text-text-primary md:text-5xl">
+              <h2 className="type-h2 text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
                 {"Earn CP Through Real Work"}
               </h2>
               <p className="type-body mt-3 text-text-secondary">
@@ -91,7 +91,7 @@ const CyberCoinPage: React.FC = () => {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center text-accent">
                   {step.icon}
                 </div>
-                <h3 className="type-h3 mb-2 text-xl font-black uppercase tracking-tight text-text-primary">
+                <h3 className="type-h3 mb-2 text-xl font-bold tracking-tight text-text-primary">
                   {step.title}
                 </h3>
                 <p className="type-body-sm text-text-secondary">
@@ -110,7 +110,7 @@ const CyberCoinPage: React.FC = () => {
             <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
               {"Spend CP"}
             </p>
-            <h2 className="type-h2 text-3xl font-black uppercase tracking-tight text-text-primary md:text-5xl">
+            <h2 className="type-h2 text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
               {"Optional Upgrades, Earned Not Bought"}
             </h2>
             <p className="type-body mt-3 text-text-secondary">
@@ -142,7 +142,7 @@ const CyberCoinPage: React.FC = () => {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center text-accent">
                   {item.icon}
                 </div>
-                <h3 className="type-h3 mb-2 text-xl font-black uppercase tracking-tight text-text-primary">
+                <h3 className="type-h3 mb-2 text-xl font-bold tracking-tight text-text-primary">
                   {item.title}
                 </h3>
                 <p className="type-body-sm text-text-secondary">
@@ -172,7 +172,7 @@ const CyberCoinPage: React.FC = () => {
               <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
                 {"Why CP Matters"}
               </p>
-              <h2 className="type-h2 mb-4 text-3xl font-black uppercase tracking-tight text-text-primary md:text-5xl">
+              <h2 className="type-h2 mb-4 text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
                 {"Skills Over Certificates"}
               </h2>
               <p className="type-body mb-6 text-text-secondary">
@@ -195,7 +195,7 @@ const CyberCoinPage: React.FC = () => {
                     <Users className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="type-h4 mb-1 font-black uppercase tracking-tight text-text-primary">
+                    <h3 className="type-h4 mb-1 font-bold tracking-tight text-text-primary">
                       {"Public Profiles"}
                     </h3>
                     <p className="type-body-sm text-text-secondary">
@@ -208,7 +208,7 @@ const CyberCoinPage: React.FC = () => {
                     <Trophy className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="type-h4 mb-1 font-black uppercase tracking-tight text-text-primary">
+                    <h3 className="type-h4 mb-1 font-bold tracking-tight text-text-primary">
                       {"Competitive Rankings"}
                     </h3>
                     <p className="type-body-sm text-text-secondary">
@@ -221,7 +221,7 @@ const CyberCoinPage: React.FC = () => {
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="type-h4 mb-1 font-black uppercase tracking-tight text-text-primary">
+                    <h3 className="type-h4 mb-1 font-bold tracking-tight text-text-primary">
                       {"Verifiable Progress"}
                     </h3>
                     <p className="type-body-sm text-text-secondary">

@@ -10,7 +10,7 @@ import { getContentLabProgress } from '@/features/student/utils/savedLabs';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import type { StudentOverview } from '@/core/services/responseSchemas';
 import useEngagement from '@/features/student/hooks/useEngagement';
-import { Button, Card, FadeIn } from '@/shared/components/ui';
+import { Button, Card, FadeIn, PageHeader } from '@/shared/components/ui';
 import PageBody from '@/shared/components/layout/PageBody';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
 import { usePageDataReady } from '@/shared/components/PageLoader';
@@ -175,6 +175,7 @@ const Dashboard = () => {
         <StudentTour cpBalance={cpBalance} username={user?.username ?? ''} />
 
         <PageBody spacing="sections">
+          <PageHeader title="Dashboard" hideText />
           {overviewError && (
             <div role="alert">
               <Card className="flex flex-wrap items-center justify-between gap-3 p-4">

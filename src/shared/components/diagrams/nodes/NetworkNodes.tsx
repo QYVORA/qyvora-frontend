@@ -106,7 +106,7 @@ MobileNode.displayName = 'MobileNode';
 /**
  * Generic Device Node
  */
-export const DeviceNode = memo<NodeProps<BaseNodeType>>((props) => {
+export const GenericDeviceNode = memo<NodeProps<BaseNodeType>>((props) => {
   return <BaseNode {...props} icon={<Box size={28} strokeWidth={2.5} />} />;
 });
-DeviceNode.displayName = 'DeviceNode';
+GenericDeviceNode.displayName = 'GenericDeviceNode';

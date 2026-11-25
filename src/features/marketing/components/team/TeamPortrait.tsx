@@ -24,8 +24,8 @@ const TeamPortrait = ({ name, image, width = 560, height = 560 }: TeamPortraitPr
         aria-label={`${name} profile silhouette`}
         className="flex h-full w-full items-center justify-center"
       >
-        <span className="flex h-24 w-24 items-center justify-center rounded-full bg-surface text-text-muted md:h-28 md:w-28">
-          <UserRound className="h-12 w-12 md:h-14 md:w-14" strokeWidth={1.5} aria-hidden="true" />
+        <span className="flex h-20 w-20 items-center justify-center rounded-full bg-surface text-text-muted md:h-24 md:w-24">
+          <UserRound className="h-10 w-10 md:h-12 md:w-12" strokeWidth={1.5} aria-hidden="true" />
         </span>
       </div>
     )}

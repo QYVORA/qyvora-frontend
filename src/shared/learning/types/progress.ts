@@ -72,7 +72,7 @@ export interface ProgressEvent {
   unitId: string;
   blockId?: string;
   timestamp: number;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@ export interface SubmitCheckpointAction {
   sequenceId: string;
   unitId: string;
   blockId: string;
-  answer: any; // Quiz answer, flag value, etc.
+  answer: unknown;
 }
 
 export interface CompleteUnitAction {

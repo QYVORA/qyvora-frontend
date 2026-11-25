@@ -15,7 +15,7 @@
 
 @theme {
   --font-mono: 'JetBrains Mono', monospace;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-display: 'Ubuntu', system-ui, sans-serif;
   
   /* ── Motion System ── */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);      /* Standard ease-out for most transitions */
@@ -98,15 +98,20 @@
   --color-text-primary:   #EEF0EE;
   --color-text-secondary: rgba(238, 240, 238, 0.70);
   --color-text-muted:     rgba(238, 240, 238, 0.40);
-  --color-border:         rgba(255, 255, 255, 0.20);
-  --color-border-strong:  rgba(6, 182, 111, 0.26);
-  --dot-color:            rgba(6, 182, 111, 0.05);
-  --color-hero-right-bg:  #000e08;
-  --color-hero-glow:      rgba(6, 182, 111, 0.15);
+  /* One border set. All three are dark neutral greys close to black. */
+  --border-default:       rgba(255, 255, 255, 0.14);
+  --border-strong:        rgba(255, 255, 255, 0.28);
+  --border-subtle:        rgba(255, 255, 255, 0.08);
+  --color-border:         var(--border-default);
+  --color-border-strong:  var(--border-strong);
+  --color-border-subtle:  var(--border-subtle);
+  --dot-color:            transparent;
+  --color-hero-right-bg:  #000000;
+  --color-hero-glow:      transparent;
   --color-hero-dots:      #06B66F;
 
   /* ── Code highlighting ── */
-  --color-code-bg:              #0d0d0d;
+  --color-code-bg:              #000000;
   --color-code-keyword:         #06B66F;
   --color-code-string:          #34d399; /* emerald-400 */
   --color-code-number:          #fbbf24; /* amber-400 */
@@ -158,7 +163,7 @@
   }
 
   body {
-    @apply bg-canvas text-text-primary font-mono selection:bg-accent selection:text-on-accent;
+    @apply bg-canvas text-text-primary font-sans selection:bg-accent selection:text-on-accent;
     overflow-x: clip;
     overscroll-behavior-x: none;
     min-height: 100%;
@@ -191,7 +196,7 @@
 
   h1, h2, h3, h4, h5, h6, pre[role="heading"] {
     color: var(--color-text-primary);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
   }
 
   h1 *, h2 *, h3 *, h4 *, h5 *, h6 *, pre[role="heading"] * {
@@ -208,14 +213,9 @@
     --tap-target-min: 48px;
   }
 
-  .dot-grid {
-    background-image: radial-gradient(var(--dot-color, var(--color-accent-dim)) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
+  .dot-grid,
   .line-grid {
-    background-image: repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255, 255, 255, 0.05) 39px, rgba(255, 255, 255, 0.05) 40px);
-    background-size: 40px 40px;
+    background-image: none;
   }
 
   .border-beam {
@@ -432,9 +432,18 @@
   a:focus-visible,
   input:focus-visible,
   textarea:focus-visible,
-  select:focus-visible {
+  select:focus-visible,
+  [role="switch"]:focus-visible,
+  [role="button"]:focus-visible,
+  [role="menuitem"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+
+  [role="menuitem"] {
+    min-height: 44px;
   }
 
   @media (max-width: 767px) {
@@ -938,15 +947,7 @@
   }
   .card-qyvora::after,
   .terminal-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-    background-size: 24px 24px;
-    opacity: 0.15;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    display: none;
   }
   .card-qyvora > *,
   .terminal-card > * {
@@ -1012,6 +1013,7 @@
      from wider horizontal space for commands, explanations, and context.
   ────────────────────────────────────────────────────────────────────────────── */
   .wc-prose       { max-width: 64rem; margin-inline: auto; }
+  .wc-cta         { max-width: 64rem; margin-inline: auto; }
   .wc-code        { max-width: 56rem; }
   .wc-terminal    { max-width: 56rem; }
   .wc-diagram     { max-width: 52rem; }
@@ -1021,6 +1023,7 @@
 
   @media (max-width: 767px) {
     .wc-prose,
+    .wc-cta,
     .wc-code,
     .wc-terminal,
     .wc-diagram,
@@ -1184,14 +1187,12 @@ html[data-animations="off"] * {
   --color-text-primary: #EEF0EE;
   --color-text-secondary: rgba(238, 240, 238, 0.70);
   --color-text-muted: rgba(238, 240, 238, 0.40);
-  --color-border: rgba(163, 178, 197, 0.20);
-  --color-border-strong: rgba(6, 182, 111, 0.26);
-  --dot-color: rgba(6, 182, 111, 0.05);
-  --color-hero-right-bg: #000e08;
-  --color-hero-glow: rgba(6, 182, 111, 0.15);
+  --dot-color: transparent;
+  --color-hero-right-bg: #000000;
+  --color-hero-glow: transparent;
   --color-on-accent: #000000;
   --color-hero-dots: #06B66F;
-  --color-code-bg: #0d0d0d;
+  --color-code-bg: #000000;
   --color-code-keyword: #06B66F;
   --color-code-string: #34d399;
   --color-code-number: #fbbf24;
@@ -1216,7 +1217,6 @@ html[data-animations="off"] * {
   --color-canvas:            #000000;
   --color-surface:           #000000;
   --color-surface-raised:    #000000;
-  --color-border-subtle:     rgba(255, 255, 255, 0.16);
   --color-text-tertiary:     rgba(238, 240, 238, 0.55);
   --elevation-raised:        0 8px 24px rgba(0, 0, 0, 0.45);
   --color-semantic-danger:   #f87171;
@@ -1239,13 +1239,12 @@ html[data-animations="off"] * {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  --font-sans: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Ubuntu', system-ui, sans-serif;
 
   /* ── Surfaces & borders ── */
   --color-canvas:             #000000;          /* page background */
   --color-surface:            #000000;          /* cards, form fields, static panels */
   --color-surface-raised:     #000000;          /* menus, sheets, active utility panels */
-  --color-border-subtle:      rgba(163, 178, 197, 0.16);
   --color-text-tertiary:      rgba(238, 240, 238, 0.55);
 
   /* ── Semantic states (paired with text/icon, never colour alone) ── */
@@ -1254,28 +1253,12 @@ html[data-animations="off"] * {
   --color-semantic-info:      #38bdf8;
   --color-semantic-success:   #06b66f;
 
-  /* ── Featured gradients (quiet accent mixes; light theme resolves via surfaces) ── */
-  --gradient-feature: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)) 0%,
-    var(--color-surface) 60%
-  );
-  --gradient-hero: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--color-accent) 22%, var(--color-surface-raised)) 0%,
-    color-mix(in srgb, var(--color-accent) 6%, var(--color-surface)) 55%,
-    var(--color-surface) 100%
-  );
-  --gradient-strip: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)) 0%,
-    var(--color-surface) 70%
-  );
-  --gradient-header: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-accent) 14%, var(--color-surface-raised)) 0%,
-    var(--color-surface-raised) 100%
-  );
+  /* Surfaces are pure black. Gradients resolve to black; use borders and
+     spacing to separate cards instead of accent washes. */
+  --gradient-feature: linear-gradient(#000000, #000000);
+  --gradient-hero: linear-gradient(#000000, #000000);
+  --gradient-strip: linear-gradient(#000000, #000000);
+  --gradient-header: linear-gradient(#000000, #000000);
 
   --background-image-gradient-feature: var(--gradient-feature);
   --background-image-gradient-hero: var(--gradient-hero);
@@ -1391,28 +1374,28 @@ html[data-animations="off"] * {
      .type-meta      small metadata, timestamps (mono)
      .type-code      commands, code, IDs, technical values (mono)      */
   .type-display {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: clamp(2.25rem, 2rem + 2vw, 3.5rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
   .type-h1 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.01em;
   }
   .type-h2 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: clamp(1.25rem, 1.125rem + 0.75vw, 1.75rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.005em;
   }
   .type-h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.3;
@@ -1618,10 +1601,6 @@ html.qyvora-cursor .cursor-help {
   /* Weights — no 900 in the app. */
   --font-weight-extrabold: 700;
   --font-weight-black: 700;
-
-  /* Fonts — Ubuntu for UI; mono stays only where a component asks for it. */
-  --font-display: 'Ubuntu', system-ui, sans-serif;
-  --font-sans: 'Ubuntu', system-ui, sans-serif;
 
   /* Micro text never below 12px in the app. */
   --text-kicker: 12px;

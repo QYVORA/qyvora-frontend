@@ -127,7 +127,7 @@ const VerifyPage: React.FC = () => {
           <Card className="flex h-fit flex-col gap-5 p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">Lookup</p>
-              <h2 className="text-xl font-black uppercase tracking-tight text-text-primary md:text-2xl">
+              <h2 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
                 Check an ID
               </h2>
             </div>
@@ -168,7 +168,7 @@ const VerifyPage: React.FC = () => {
           <Card className="flex h-fit flex-col gap-5 p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">Process</p>
-              <h2 className="text-xl font-black uppercase tracking-tight text-text-primary md:text-2xl">
+              <h2 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
                 How verification works
               </h2>
             </div>
@@ -215,7 +215,7 @@ const VerifyPage: React.FC = () => {
             <Card className="flex flex-col gap-3 p-5 md:p-6">
               <div className="flex items-center gap-3">
                 <ShieldAlert className="h-6 w-6 shrink-0 text-semantic-warning" aria-hidden="true" />
-                <h2 className="text-lg font-black uppercase tracking-tight text-text-primary md:text-xl">
+                <h2 className="text-lg font-bold tracking-tight text-text-primary md:text-xl">
                   Credential not found
                 </h2>
               </div>
@@ -232,7 +232,7 @@ const VerifyPage: React.FC = () => {
             <Card className="flex flex-col gap-4 p-5 md:p-6">
               <div className="flex items-center gap-3">
                 <ShieldX className="h-6 w-6 shrink-0 text-semantic-danger" aria-hidden="true" />
-                <h2 className="text-lg font-black uppercase tracking-tight text-text-primary md:text-xl">
+                <h2 className="text-lg font-bold tracking-tight text-text-primary md:text-xl">
                   Credential revoked
                 </h2>
               </div>
@@ -265,7 +265,7 @@ const VerifyPage: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
                     <div>
-                      <h2 className="text-lg font-black uppercase tracking-tight text-text-primary md:text-xl">
+                      <h2 className="text-lg font-bold tracking-tight text-text-primary md:text-xl">
                         Credential verified
                       </h2>
                       <p className="type-meta text-text-tertiary">

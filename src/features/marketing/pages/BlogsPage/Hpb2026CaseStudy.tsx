@@ -1,8 +1,9 @@
+import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Globe, Users, Map, Flag } from 'lucide-react';
 import { IconShield, IconTerminal, IconNetwork, IconTarget, IconSearch, IconLeaderboard } from '@/shared/components/icons';
-import { Section, Heading, Body, Highlight, CodeBlock } from './shared';
+import { Section, Heading, Body, Highlight } from './shared';
 import sopt4Img from '@/assets/team/sopt4.webp';
 import img01 from '@/assets/blog/01-hpb-2026-online-class-screenshot.webp';
 import img02 from '@/assets/blog/02-hpb-2026-online-class-screenshot.webp';
@@ -16,8 +17,8 @@ const StatRow = ({ icon, label, value }: { icon: React.ReactNode; label: string;
       {icon}
     </div>
     <div className="min-w-0">
-      <div className="text-xs font-black uppercase tracking-widest text-text-muted">{label}</div>
-      <div className="text-base md:text-lg font-black text-text-primary break-words">{value}</div>
+      <div className="text-xs font-bold uppercase tracking-widest text-text-muted">{label}</div>
+      <div className="text-base md:text-lg font-bold text-text-primary break-words">{value}</div>
     </div>
   </div>
 );
@@ -103,21 +104,21 @@ export const Hpb2026CaseStudy: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
           <div className="p-5 rounded-xl border border-accent/10 bg-accent/5">
             <Map className="w-6 h-6 text-accent mb-3" />
-            <h3 className="text-sm font-black uppercase tracking-wider mb-2 break-words">IP Geolocation</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-2 break-words">IP Geolocation</h3>
             <p className="text-xs font-mono text-text-secondary leading-[2] break-words">
               Participants learned to trace IP addresses to physical locations, analyse ISP ownership, and correlate geolocation data with threat intelligence feeds.
             </p>
           </div>
           <div className="p-5 rounded-xl border border-accent/10 bg-accent/5">
             <IconSearch size={24} className="text-accent mb-3" />
-            <h3 className="text-sm font-black uppercase tracking-wider mb-2 break-words">Shodan</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-2 break-words">Shodan</h3>
             <p className="text-xs font-mono text-text-secondary leading-[2] break-words">
               Deep dive into Shodan for internet-wide device discovery, identifying exposed industrial control systems, open databases, and misconfigured servers.
             </p>
           </div>
           <div className="p-5 rounded-xl border border-accent/10 bg-accent/5">
             <Flag className="w-6 h-6 text-accent mb-3" />
-            <h3 className="text-sm font-black uppercase tracking-wider mb-2 break-words">CTF Competition</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-2 break-words">CTF Competition</h3>
             <p className="text-xs font-mono text-text-secondary leading-[2] break-words">
               A capture-the-flag competition where participants applied everything they learned in a timed, competitive environment with real attack scenarios.
             </p>
@@ -152,7 +153,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
               className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shrink-0"
             />
             <div className="min-w-0">
-              <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">sopt4. Our COO</h3>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">sopt4. Our COO</h3>
               <p className="text-sm font-mono text-text-secondary leading-[2]">
                 Among the participants, one stood out not just for technical ability but for <Highlight>leadership, discipline, and vision</Highlight>. <Highlight>sopt4</Highlight> demonstrated an exceptional understanding of offensive security concepts and the operational maturity to lead. After the bootcamp, we recruited sopt4 as QYVORA's <Highlight>Chief Operating Officer (COO)</Highlight>, a testament to the calibre of talent the HPB pipeline can identify and develop.
               </p>
@@ -162,7 +163,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
           <div className="p-6 rounded-xl border border-accent/10 bg-accent/5 flex flex-col md:flex-row items-start gap-4 md:gap-6">
             <IconLeaderboard size={32} className="text-accent shrink-0" />
             <div className="min-w-0">
-              <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">Verifiable Credentials</h3>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Verifiable Credentials</h3>
               <p className="text-sm font-mono text-text-secondary leading-[2]">
                 Every participant who completed rooms earned <Highlight>CyberPoints (CP)</Highlight> recorded on QYVORA's Proof-of-Authority blockchain. These are not certificates, they are <Highlight>tamper-proof, independently verifiable on-chain credentials</Highlight> that participants can present to employers as proof of capability.
               </p>
@@ -186,7 +187,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
         <Body>
           Each room completion triggered a <Highlight>blockchain transaction</Highlight> on our Proof-of-Authority chain:
         </Body>
-        <CodeBlock code={`Student → Complete Room → Solve Quiz
+        <IdeBlock code={`Student → Complete Room → Solve Quiz
                             ↓
                  Proof-of-Authority Validator
                             ↓
@@ -221,7 +222,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
       {/* ── CTA ── */}
       <Section>
         <div className="p-8 md:p-12 rounded-2xl border border-accent/20 bg-accent/5">
-          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
             Ready for the Next Cohort?
           </h2>
           <p className="text-base md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed mb-8">
@@ -229,7 +230,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
           </p>
           <Link
             to="/hpb"
-            className="inline-flex items-center gap-3 bg-accent text-on-accent font-black uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
+            className="inline-flex items-center gap-3 bg-accent text-on-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
           >
             <IconTarget size={20} /> Begin Phase 01
           </Link>

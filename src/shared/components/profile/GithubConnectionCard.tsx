@@ -18,6 +18,14 @@ interface GithubConnectionCardProps {
   onChanged: () => void;
 }
 
+interface DisconnectErrorResponse {
+  response?: {
+    data?: {
+      code?: unknown;
+    };
+  };
+}
+
 const DISCONNECT_ERRORS: Record<string, string> = {
   no_alternative_login:
     'GitHub is your only sign-in method. Set a password before disconnecting GitHub.',
@@ -60,9 +68,10 @@ const GithubConnectionCard: React.FC<GithubConnectionCardProps> = ({
       await request.post('/auth/github/disconnect', {});
       addToast('GitHub disconnected.', 'success');
       onChanged();
-    } catch (err: any) {
-      const code = err?.response?.data?.code;
-      addToast(DISCONNECT_ERRORS[code] || 'Could not disconnect GitHub.', 'error');
+    } catch (err: unknown) {
+      const code = (err as DisconnectErrorResponse | null | undefined)?.response?.data?.code;
+      const message = typeof code === 'string' ? DISCONNECT_ERRORS[code] : undefined;
+      addToast(message || 'Could not disconnect GitHub.', 'error');
     } finally {
       setBusy(false);
     }

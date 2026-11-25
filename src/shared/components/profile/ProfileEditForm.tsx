@@ -4,7 +4,7 @@ import request from '@/core/services/request';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import Button from '@/shared/components/ui/Button';
 import HandleSuggestions from '@/shared/components/HandleSuggestions';
-import { sanitizePortfolioUrl } from './PortfolioLink';
+import { sanitizePortfolioUrl } from '@/shared/components/profile/PortfolioLink';
 
 export interface ProfileEditInitialValues {
   name: string;
@@ -22,7 +22,20 @@ interface ProfileEditFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   initial: ProfileEditInitialValues;
-  onSaved: (data: any) => void;
+  onSaved: (data: ProfileUpdateResponse) => void;
+}
+
+interface ProfileUpdateResponse {
+  success?: boolean;
+  [key: string]: unknown;
+}
+
+interface ProfileErrorResponse {
+  response?: {
+    data?: {
+      error?: unknown;
+    };
+  };
 }
 
 const normalizeUrlInput = (value: string): string => {
@@ -78,7 +91,7 @@ export const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
         cleanWebsite = validated;
       }
 
-      const res = await request.put('/profile', {
+      const res = await request.put<ProfileUpdateResponse>('/profile', {
         name: form.name.trim(),
         hackerHandle: form.hackerHandle.trim(),
         bio: form.bio.trim(),
@@ -93,8 +106,9 @@ export const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       onSaved(res.data);
       addToast('Profile updated successfully.', 'success');
       onOpenChange(false);
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || 'Failed to update profile.', 'error');
+    } catch (err: unknown) {
+      const message = (err as ProfileErrorResponse | null | undefined)?.response?.data?.error;
+      addToast(typeof message === 'string' ? message : 'Failed to update profile.', 'error');
     } finally {
       setSaving(false);
     }

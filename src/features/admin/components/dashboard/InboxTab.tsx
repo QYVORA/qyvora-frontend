@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Mail } from 'lucide-react';
-import { IconShield, IconSearch } from '@/shared/components/icons';
+import { IconSearch, IconShield } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import type { ContactMessage, ServiceRequestItem } from '../../types/admin.types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
-import { ErrorState, EmptyState } from '@/shared/components/ui';
+import { Badge, Button, EmptyState, ErrorState, Input } from '@/shared/components/ui';
 import { Dialog, DialogContent, ConfirmDialog } from '@/shared/components/ui/Dialog';
+import { useTranslation } from './useTranslation';
 
 type InboxItem = {
   type: 'contact' | 'service';
@@ -15,6 +16,7 @@ type InboxItem = {
 
 const InboxTab = () => {
   const { addToast } = useToast();
+  const { t } = useTranslation();
   const [items, setItems] = useState<InboxItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -64,7 +66,7 @@ const InboxTab = () => {
       setTotal(merged.length);
     } catch {
       setError(true);
-      addToast("Failed to load inbox", 'error');
+      addToast(t('admin.inbox.loadFailed'), 'error');
     } finally {
       setLoading(false);
     }
@@ -75,17 +77,17 @@ const InboxTab = () => {
   const updateContactStatus = async (id: string, status: string) => {
     try {
       await request.patch(`/admin/contact-messages/${id}`, { status });
-      addToast("Inbox updated", 'success');
+      addToast(t('admin.inbox.updated'), 'success');
       fetchAll(page);
-    } catch { addToast("Failed to update", 'error'); }
+    } catch { addToast(t('admin.inbox.updateFailed'), 'error'); }
   };
 
   const updateServiceStatus = async (id: string, status: string) => {
     try {
       await request.patch(`/admin/service-requests/${id}`, { status });
-      addToast("Inbox updated", 'success');
+      addToast(t('admin.inbox.updated'), 'success');
       fetchAll(page);
-    } catch { addToast("Failed to update", 'error'); }
+    } catch { addToast(t('admin.inbox.updateFailed'), 'error'); }
   };
 
   const handleDeleteConfirm = async () => {
@@ -94,9 +96,9 @@ const InboxTab = () => {
     const endpoint = confirmDelete.type === 'contact' ? 'contact-messages' : 'service-requests';
     try {
       await request.delete(`/admin/${endpoint}/${id}`);
-      addToast("Deleted", 'success');
+      addToast(t('admin.inbox.deleted'), 'success');
       fetchAll(page);
-    } catch { addToast("Failed to delete", 'error'); }
+    } catch { addToast(t('admin.inbox.deleteFailed'), 'error'); }
     finally { setConfirmDelete(null); }
   };
 
@@ -114,70 +116,72 @@ const InboxTab = () => {
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
           {(['all', 'contact', 'service'] as const).map((f) => (
-            <button
+            <Button
               key={f}
+              size="sm"
+              variant={filter === f ? 'primary' : 'secondary'}
               onClick={() => { setFilter(f); setPage(1); }}
-              className={`px-3 py-1.5 transition-colors ${
-                filter === f ? 'btn-primary' : 'btn-secondary'
-              }`}
             >
-              {f === 'all' ? "All" : f === 'contact' ? "Contact" : "Service"}
-            </button>
+              {f === 'all'
+                ? t('admin.inbox.all')
+                : f === 'contact'
+                  ? t('admin.inbox.contact')
+                  : t('admin.inbox.service')}
+            </Button>
           ))}
         </div>
-        <div className="relative flex-1 max-w-xs">
-          <IconSearch size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
-          <input
-            type="text"
+        <div className="flex-1 max-w-xs">
+          <Input
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={"Search by name or email..."}
-            className="w-full bg-surface border border-border-subtle rounded-xl pl-9 pr-3 py-2 text-xs text-text-primary focus:border-accent outline-none transition-colors"
+            aria-label={t('admin.inbox.search')}
+            placeholder={t('admin.inbox.search')}
+            icon={<IconSearch size={14} />}
           />
         </div>
-        <span className="text-xs text-text-muted font-mono">{`${total} items`}</span>
+        <span className="type-meta text-text-muted">{t('admin.inbox.items', { count: total })}</span>
       </div>
 
       {error ? (
-        <ErrorState message={"Failed to load inbox"} title={"Inbox could not be loaded."} />
+        <ErrorState message={t('admin.inbox.loadFailed')} title={t('admin.inbox.loadFailedTitle')} />
       ) : (items).length === 0 ? (
-        <EmptyState icon={<Mail className="w-10 h-10 text-text-muted" />} title={"No messages yet"} />
+        <EmptyState icon={<Mail className="w-10 h-10 text-text-muted" />} title={t('admin.inbox.empty')} />
       ) : (
         <div className="space-y-2">
           {(items).map((item) => {
             const isContact = item.type === 'contact';
             const d = item.data;
             return (
-              <div
+              <button
+                type="button"
                 key={`${item.type}-${d.id}`}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border-subtle bg-surface hover:border-accent/20 transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] cursor-pointer"
+                className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3 text-left transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] hover:border-accent/40"
+                aria-label={`${d.name}, ${isContact ? t('admin.inbox.contact') : t('admin.inbox.service')}`}
                 onClick={() => setSelectedItem(item)}
               >
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isContact ? 'bg-accent/10' : 'bg-surface-raised'}`}>
-                  {isContact ? <Mail className="w-4 h-4 text-accent" /> : <IconShield size={16} className="text-accent" />}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-sm font-bold text-text-primary truncate flex-1 min-w-0">{d.name}</span>
-                    <span className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-widest shrink-0 whitespace-nowrap ${
-                      isContact ? 'bg-surface-raised text-text-muted' : 'bg-accent/10 text-accent'
-                    }`}>
-                      {isContact ? "Contact" : "Service"}
-                    </span>
-                    <span className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-widest shrink-0 whitespace-nowrap ${
-                      d.status === 'new' ? 'bg-accent/10 text-accent' :
-                      d.status === 'archived' ? 'bg-surface-raised text-text-muted' :
-                      'bg-accent/5 text-accent/70'
-                    }`}>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${isContact ? 'bg-accent/10' : 'bg-surface-raised'}`}>
+                  {isContact ? <Mail className="h-4 w-4 text-accent" /> : <IconShield size={16} className="text-accent" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="flex-1 truncate text-sm font-bold text-text-primary">{d.name}</span>
+                    <Badge size="sm" variant={isContact ? 'default' : 'accent'}>
+                      {isContact ? t('admin.inbox.contact') : t('admin.inbox.service')}
+                    </Badge>
+                    <Badge
+                      size="sm"
+                      variant={d.status === 'new' ? 'accent' : d.status === 'archived' ? 'default' : 'warning'}
+                    >
                       {d.status}
-                    </span>
-                  </div>
-                  <div className="text-xs text-text-muted font-mono truncate mt-0.5">{d.email}</div>
-                </div>
-                <div className="text-xs text-text-muted font-mono shrink-0">
+                    </Badge>
+                  </span>
+                  <span className="mt-0.5 block truncate font-mono text-xs text-text-muted">{d.email}</span>
+                </span>
+                <span className="shrink-0 font-mono text-xs text-text-muted">
                   {new Date(d.createdAt || '').toLocaleDateString()}
-                </div>
-              </div>
+                </span>
+              </button>
             );
           })}
         </div>
@@ -185,97 +189,99 @@ const InboxTab = () => {
 
       {/* Detail dialog */}
       <Dialog open={selectedItem !== null} onOpenChange={(o) => { if (!o) setSelectedItem(null); }}>
-        <DialogContent title={selectedItem?.data.name || ''} maxWidth="max-w-2xl">
+        <DialogContent
+          title={selectedItem?.data.name || ''}
+          description={t('admin.inbox.detailDescription')}
+          maxWidth="max-w-2xl"
+        >
           {selectedItem && (() => {
             const isContact = selectedItem.type === 'contact';
             const d = selectedItem.data;
             return (
               <div className="space-y-5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className={`px-2 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${
-                    isContact ? 'bg-surface-raised text-text-muted' : 'bg-accent/10 text-accent'
-                  }`}>
-                      {isContact ? "Contact Message" : "Service Inquiry"}
-                  </span>
-                  <span className={`px-2 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${
-                    d.status === 'new' ? 'bg-accent/10 text-accent' :
-                    d.status === 'archived' ? 'bg-surface-raised text-text-muted' :
-                    'bg-accent/5 text-accent/70'
-                  }`}>
+                  <Badge size="sm" variant={isContact ? 'default' : 'accent'}>
+                    {isContact ? t('admin.inbox.contactMessage') : t('admin.inbox.serviceInquiry')}
+                  </Badge>
+                  <Badge
+                    size="sm"
+                    variant={d.status === 'new' ? 'accent' : d.status === 'archived' ? 'default' : 'warning'}
+                  >
                     {d.status}
-                  </span>
+                  </Badge>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Name"}</span>
+                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.name')}</span>
                     <span className="font-bold text-text-primary">{d.name}</span>
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Email"}</span>
+                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.email')}</span>
                     <span className="font-mono text-text-primary">{d.email}</span>
                   </div>
                   {!isContact && (
                     <>
                       <div>
-                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Business"}</span>
+                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.business')}</span>
                         <span className="text-text-primary">{String(asRecord(d).businessName || '-') || '-'}</span>
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Phone"}</span>
+                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.phone')}</span>
                         <span className="text-text-primary">{String(asRecord(d).phone || '-') || '-'}</span>
                       </div>
                       <div className="col-span-2">
-                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Website"}</span>
+                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.website')}</span>
                         <span className="text-text-primary font-mono text-xs">{String(asRecord(d).websiteUrl || '-') || '-'}</span>
                       </div>
                       <div className="col-span-2">
-                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Package / Service Type"}</span>
+                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.serviceType')}</span>
                         <span className="text-text-primary">{String(asRecord(d).packageTier || asRecord(d).serviceType || '-') || '-'}</span>
                       </div>
                     </>
                   )}
                   {isContact && (
                     <div className="col-span-2">
-                      <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{"Subject"}</span>
+                      <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">{t('admin.inbox.subject')}</span>
                       <span className="text-text-primary">{String(asRecord(d).subject || '-') || '-'}</span>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-2">{"Message"}</span>
-                  <div className="rounded-xl border border-border-subtle bg-surface p-4 text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">
-                    {d.message || "No message"}
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-2">{t('admin.inbox.message')}</span>
+                  <div className="rounded-2xl border border-border-subtle bg-surface p-4 text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">
+                    {d.message || t('admin.inbox.noMessage')}
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap pt-2">
-                  <span className="text-xs font-bold text-text-muted uppercase tracking-wider">{"Update Status:"}:</span>
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-wider">{t('admin.inbox.updateStatus')}:</span>
                   {(isContact ? statusOptions.contact : statusOptions.service).map((s) => (
-                    <button
+                    <Button
                       key={s}
+                      size="sm"
+                      variant={d.status === s ? 'primary' : 'secondary'}
                       onClick={() => {
                         if (isContact) updateContactStatus(d.id, s);
                         else updateServiceStatus(d.id, s);
                         setSelectedItem(null);
                       }}
-                      className={`px-2.5 py-1 transition-colors ${
-                        d.status === s ? 'btn-primary' : 'btn-secondary'
-                      }`}
                     >
                       {s}
-                    </button>
+                    </Button>
                   ))}
-                    <button
-                      onClick={() => {
-                        requestDelete(selectedItem);
-                        setSelectedItem(null);
-                      }}
-                      className="ml-auto px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border border-danger/30 text-danger hover:bg-danger/10 transition-colors"
-                    >
-                      {"Delete"}
-                    </button>
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    className="ml-auto"
+                    onClick={() => {
+                      requestDelete(selectedItem);
+                      setSelectedItem(null);
+                    }}
+                  >
+                    {t('admin.inbox.delete')}
+                  </Button>
                 </div>
               </div>
             );
@@ -286,10 +292,10 @@ const InboxTab = () => {
       <ConfirmDialog
         open={confirmDelete !== null}
         onOpenChange={(o) => { if (!o) setConfirmDelete(null); }}
-        title={"Delete Inquiry"}
-        description={"This action cannot be undone."}
-        confirmLabel={"Delete"}
-        cancelLabel={"Cancel"}
+        title={t('admin.inbox.deleteTitle')}
+        description={t('admin.inbox.deleteDescription')}
+        confirmLabel={t('admin.inbox.delete')}
+        cancelLabel={t('admin.confirm.cancel')}
         destructive
         onConfirm={handleDeleteConfirm}
       />

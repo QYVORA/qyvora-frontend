@@ -133,7 +133,7 @@ const ToolInstallModalHost: React.FC = () => {
           )}
 
           <div className="space-y-3">
-            <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+            <p className="text-xs font-bold uppercase tracking-widest text-text-muted">
               Operating System
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -146,7 +146,7 @@ const ToolInstallModalHost: React.FC = () => {
                     onClick={() => setPlatform(p.key)}
                     disabled={!enabled}
                     title={enabled ? undefined : 'No build published for this operating system'}
-                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2.5 text-xs font-black uppercase tracking-widest transition-colors ${
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors ${
                       platform === p.key
                         ? 'border-accent/50 bg-accent/10 text-accent'
                         : enabled
@@ -164,7 +164,7 @@ const ToolInstallModalHost: React.FC = () => {
 
           {supportsArch && (
             <div className="space-y-3">
-              <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+              <p className="text-xs font-bold uppercase tracking-widest text-text-muted">
                 Architecture
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -173,7 +173,7 @@ const ToolInstallModalHost: React.FC = () => {
                     key={a}
                     type="button"
                     onClick={() => setArch(a)}
-                    className={`rounded-xl border px-2 py-2.5 text-xs font-black uppercase tracking-widest transition-colors ${
+                    className={`rounded-xl border px-2 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors ${
                       activeArch === a
                         ? 'border-accent/50 bg-accent/10 text-accent'
                         : 'border-border/50 text-text-muted hover:border-accent/40 hover:text-accent'
@@ -187,7 +187,7 @@ const ToolInstallModalHost: React.FC = () => {
           )}
 
           <div className="space-y-3">
-            <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+            <p className="text-xs font-bold uppercase tracking-widest text-text-muted">
               Binary
             </p>
             <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-bg px-4 py-3">
@@ -207,7 +207,7 @@ const ToolInstallModalHost: React.FC = () => {
                   anchor.click();
                   document.body.removeChild(anchor);
                 }}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-black uppercase tracking-widest text-accent transition-colors hover:bg-accent/10 disabled:opacity-50"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-bold uppercase tracking-widest text-accent transition-colors hover:bg-accent/10 disabled:opacity-50"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download
@@ -216,7 +216,7 @@ const ToolInstallModalHost: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+            <p className="text-xs font-bold uppercase tracking-widest text-text-muted">
               Or install from the terminal
             </p>
             <CodeBlock code={command} lang="sh" copyable />

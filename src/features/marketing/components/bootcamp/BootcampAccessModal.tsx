@@ -70,7 +70,7 @@ const BootcampAccessModalHost: React.FC = () => {
               />
             </div>
             <div className="min-w-0">
-              <p className="text-base font-black uppercase tracking-tight text-text-primary">
+              <p className="text-base font-bold tracking-tight text-text-primary">
                 {bootcamp.name}
               </p>
               <Badge

@@ -429,6 +429,111 @@ export const examAnswerResponseSchema = z.object({
   completed: z.boolean().default(false),
 }).passthrough();
 
+const publicStatusSchema = z.object({
+  status: z.string().default('operational'),
+  services: unknownArray.default([]),
+  incidents: unknownArray.default([]),
+}).passthrough();
+
+const recoveryTokenStatusSchema = z.object({
+  available: z.boolean().default(false),
+  acknowledgedAt: z.unknown().nullish(),
+  createdAt: z.string().nullable().default(null),
+  token: z.string().nullish(),
+  recoveryToken: z.string().nullish(),
+}).passthrough();
+
+const recoveryTokenCreateSchema = z.object({
+  token: z.string().default(''),
+  createdAt: z.string().default(''),
+}).passthrough();
+
+const vapidKeySchema = z.object({
+  publicKey: z.string().default(''),
+}).passthrough();
+
+const qoseRegistrationStateSchema = z.object({
+  registered: z.boolean().default(false),
+  registrationId: z.string().optional(),
+  bootcampId: z.string().default(''),
+  totalTuitionMinor: safeCountSchema,
+  amountPaidMinor: safeCountSchema,
+  remainingMinor: safeCountSchema,
+  currency: z.string().default(''),
+  paymentPlan: z.string().nullable().default(null),
+  status: z.string().default(''),
+  paymentStatus: z.string().nullable().default(null),
+  currentStage: z.string().nullable().default(null),
+  nextStage: z.string().nullable().default(null),
+  nextAmountMinor: safeCountSchema,
+  progressPercent: z.number().finite().default(0),
+  payments: unknownArray.default([]),
+  stages: unknownArray.default([]),
+}).passthrough();
+
+const qoseCheckoutSchema = z.object({
+  success: z.boolean().default(false),
+  reference: z.string().default(''),
+  authorizationUrl: z.string().default(''),
+  accessCode: z.string().default(''),
+  amountMinor: safeCountSchema,
+  currency: z.string().default(''),
+  stage: z.string().default(''),
+  plan: z.string().default(''),
+}).passthrough();
+
+const qoseVerificationSchema = z.object({
+  verified: z.boolean().default(false),
+  duplicate: z.boolean().optional(),
+  status: z.string().optional(),
+  state: qoseRegistrationStateSchema.nullish(),
+}).passthrough();
+
+const sessionPlansSchema = z.object({
+  plans: unknownArray.default([]),
+  items: unknownArray.default([]),
+}).passthrough();
+
+const communityRelationshipSchema = z.object({
+  followers: unknownArray.default([]),
+  following: unknownArray.default([]),
+  connections: unknownArray.default([]),
+}).passthrough();
+
+const labFlagSchema = z.object({
+  success: z.boolean().default(false),
+  completed: z.boolean().default(false),
+  message: z.string().optional(),
+}).passthrough();
+
+const roomCompletionSchema = z.object({
+  success: z.boolean().default(false),
+  completed: z.boolean().default(false),
+  nextRoom: record.nullish(),
+}).passthrough();
+
+const roomSessionSchema = z.object({
+  success: z.boolean().default(false),
+  sessionId: z.string().default(''),
+  expiresAt: z.string().default(''),
+}).passthrough();
+
+const adminUploadSchema = z.object({
+  url: z.string().default(''),
+  imageUrl: z.string().default(''),
+  id: z.string().default(''),
+}).passthrough();
+
+const adminMutationSchema = z.object({
+  success: z.boolean().default(false),
+  id: z.string().default(''),
+  user: record.nullish(),
+  incident: record.nullish(),
+  product: record.nullish(),
+  escalation: record.nullish(),
+  escalations: unknownArray.default([]),
+}).passthrough();
+
 export type CpCatalogItem = z.infer<typeof cpCatalogItemSchema>;
 export type CpEntitlement = z.infer<typeof cpEntitlementSchema>;
 export type CpReceipt = z.infer<typeof cpReceiptSchema>;
@@ -457,7 +562,7 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/profile\/activity-calendar$/, schema: z.object({ activityDates: record.default({}) }).passthrough() },
   { method: 'GET', pattern: /^\/public\/users\/[^/]+\/activity-calendar$/, schema: z.object({ activityDates: record.default({}) }).passthrough() },
   { method: 'GET', pattern: /^\/profile\/sessions$/, schema: sessionsSchema },
-  { method: 'GET', pattern: /^\/profile\/recovery-token$/, schema: z.object({ token: z.string().nullish(), recoveryToken: z.string().nullish() }).passthrough() },
+  { method: 'GET', pattern: /^\/profile\/recovery-token$/, schema: recoveryTokenStatusSchema },
   { method: 'GET', pattern: /^\/student\/engagement$/, schema: engagementSchema },
   { method: 'GET', pattern: /^\/student\/overview$/, schema: overviewSchema },
   { method: 'GET', pattern: /^\/student\/community$/, schema: communitySchema },
@@ -518,9 +623,61 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/admin\/instructor\/cohorts\/[^/]+$/, schema: instructorCohortsSchema },
   { method: 'GET', pattern: /^\/admin\/cp\/transactions$/, schema: cpTransactionsSchema },
   { method: 'GET', pattern: /^\/admin\/bootcamp\/control-panel$/, schema: record },
+  { method: 'POST', pattern: /^\/auth\/logout$/, schema: ackSchema },
+  { method: 'GET', pattern: /^\/public\/status$/, schema: publicStatusSchema },
+  { method: 'POST', pattern: /^\/public\/(contact|service-request)$/, schema: ackSchema },
+  { method: 'GET', pattern: /^\/push\/vapid-public-key$/, schema: vapidKeySchema },
+  { method: 'POST', pattern: /^\/push\/subscribe$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/qose\/registration$/, schema: qoseRegistrationStateSchema },
+  { method: 'POST', pattern: /^\/qose\/payments\/initialize$/, schema: qoseCheckoutSchema },
+  { method: 'POST', pattern: /^\/qose\/payments\/verify$/, schema: qoseVerificationSchema },
+  { method: 'GET', pattern: /^\/qose\/verify\/[^/]+$/, schema: qoseVerificationSchema },
+  { method: 'PUT', pattern: /^\/profile\/password$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/profile\/recovery-token\/ack$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/profile\/recovery-token\/regenerate$/, schema: recoveryTokenCreateSchema },
+  { method: 'POST', pattern: /^\/profile\/sessions\/[^/]+\/revoke$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/profile\/sessions\/revoke-all$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/profile\/onboarding\/(complete|skip)$/, schema: ackSchema },
+  { method: 'DELETE', pattern: /^\/profile\/account$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/student\/labs\/(verify-flag|disconnect)$/, schema: labFlagSchema },
+  { method: 'GET', pattern: /^\/student\/session-plans$/, schema: sessionPlansSchema },
+  { method: 'POST', pattern: /^\/student\/session-plans$/, schema: sessionPlansSchema },
+  { method: 'DELETE', pattern: /^\/student\/session-plans\/[^/]+$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/student\/community\/[^/]+\/follow$/, schema: ackSchema },
+  { method: 'DELETE', pattern: /^\/student\/community\/[^/]+\/follow$/, schema: ackSchema },
+  { method: 'GET', pattern: /^\/student\/community\/(followers|following|connections)$/, schema: communityRelationshipSchema },
+  { method: 'POST', pattern: /^\/notifications\/[^/]+\/read$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/cp\/purchase$/, schema: ackSchema },
+  { method: 'GET', pattern: /^\/cp\/products\/[^/]+\/download$/, schema: passthroughObjectSchema },
+  { method: 'POST', pattern: /^\/student\/modules\/[^/]+\/rooms\/[^/]+\/complete$/, schema: roomCompletionSchema },
+  { method: 'POST', pattern: /^\/student\/modules\/[^/]+\/rooms\/[^/]+\/session-open$/, schema: roomSessionSchema },
+  { method: 'POST', pattern: /^\/admin\/cp\/(grant|deduct|set)$/, schema: ackSchema },
+  { method: 'PATCH', pattern: /^\/admin\/bootcamp\/access$/, schema: ackSchema },
+  { method: 'PATCH', pattern: /^\/admin\/(contact-messages|service-requests)\/[^/]+$/, schema: ackSchema },
+  { method: 'DELETE', pattern: /^\/admin\/(contact-messages|service-requests)\/[^/]+$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/admin\/announcements$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/admin\/incidents$/, schema: adminMutationSchema },
+  { method: 'PATCH', pattern: /^\/admin\/incidents\/[^/]+\/status$/, schema: adminMutationSchema },
+  { method: 'POST', pattern: /^\/admin\/instructor\/cohorts\/[^/]+\/students\/[^/]+\/escalate$/, schema: adminMutationSchema },
+  { method: 'PATCH', pattern: /^\/admin\/instructor\/escalations\/[^/]+$/, schema: adminMutationSchema },
+  { method: 'PATCH', pattern: /^\/admin\/users\/[^/]+$/, schema: adminMutationSchema },
+  { method: 'PATCH', pattern: /^\/admin\/users\/[^/]+\/block$/, schema: adminMutationSchema },
+  { method: 'DELETE', pattern: /^\/admin\/users\/[^/]+$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/admin\/uploads\/(cp-product-images|cp-products)$/, schema: adminUploadSchema },
+  { method: 'POST', pattern: /^\/admin\/cp-products$/, schema: adminMutationSchema },
+  { method: 'PATCH', pattern: /^\/admin\/cp-products\/[^/]+$/, schema: adminMutationSchema },
+  { method: 'DELETE', pattern: /^\/admin\/cp-products\/[^/]+$/, schema: ackSchema },
 ];
 
 export type StudentOverview = z.infer<typeof overviewSchema>;
+
+export function hasExplicitResponseSchema(method: string, url: string): boolean {
+  const path = url.split('?')[0];
+  const normalizedMethod = method.toUpperCase();
+  return entries.some(
+    (item) => (!item.method || item.method === normalizedMethod) && item.pattern.test(path),
+  );
+}
 
 export function getResponseSchema(method: string, url: string): z.ZodType<unknown> {
   const path = url.split('?')[0];

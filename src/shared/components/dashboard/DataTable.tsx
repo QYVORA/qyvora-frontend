@@ -46,9 +46,9 @@ function DataTable<T>({
 
   const sorted = useMemo(() => {
     if (!sortKey) return filtered;
-    return [...filtered].sort((a: any, b: any) => {
-      const va = a[sortKey];
-      const vb = b[sortKey];
+    return [...filtered].sort((a, b) => {
+      const va = (a as unknown as Record<string, string | number | null | undefined>)[sortKey];
+      const vb = (b as unknown as Record<string, string | number | null | undefined>)[sortKey];
       if (va == null) return 1;
       if (vb == null) return -1;
       const cmp = va < vb ? -1 : va > vb ? 1 : 0;

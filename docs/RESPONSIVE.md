@@ -9,7 +9,7 @@ breakpoints: `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280 · `2xl` 1536.
 - **No `max-w-*` on page-level containers.** Content fills the viewport.
 - Gutter: `px-3 md:px-4 lg:px-6` on every page container (both inside shells and
   on public pages).
-- Width-constrained content uses `wc-*` classes (`wc-prose`, `wc-code`,
+- Width-constrained content uses `wc-*` classes (`wc-prose`, `wc-cta`, `wc-code`,
   `wc-terminal`, `wc-diagram`, `wc-table`, `wc-media`, `wc-interactive`), never
   ad-hoc `max-w-*`. Exception: `wc-prose` must NOT constrain walkthrough reading
   text (walkthrough fills the viewport like blog pages).

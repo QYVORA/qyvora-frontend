@@ -83,7 +83,7 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent title="Install QYVORA AI beta" maxWidth="max-w-lg">
         <div className="space-y-5">
-          <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/5 px-4 py-3">
+          <div className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning/5 px-4 py-3">
             <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
             <p className="text-xs leading-relaxed text-text-secondary">
               Internal beta only. The guided installer verifies SHA-256 before placing the binary
@@ -92,7 +92,7 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+            <p className="text-xs font-bold uppercase tracking-normal text-text-muted">
               Operating system
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -103,7 +103,7 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
                   disabled={!item.enabled}
                   onClick={() => setPlatform(item.key)}
                   title={item.enabled ? undefined : 'Not available in this beta'}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2.5 text-xs font-black uppercase tracking-widest transition-colors ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-2 py-2.5 text-xs font-bold uppercase tracking-normal transition-colors ${
                     platform === item.key
                       ? 'border-accent/50 bg-accent/10 text-accent'
                       : item.enabled
@@ -120,7 +120,7 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
 
           {platform === 'linux' ? (
             <>
-              <div className="flex items-center justify-between rounded-xl border border-border bg-accent/5 px-4 py-2.5">
+              <div className="flex items-center justify-between rounded-md border border-border bg-accent/5 px-4 py-2.5">
                 <div className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
                   <p className="text-xs text-text-secondary">Linux amd64 beta build available</p>
@@ -129,30 +129,30 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+                <p className="text-xs font-bold uppercase tracking-normal text-text-muted">
                   Binary assets
                 </p>
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-bg px-4 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-md border border-border/50 bg-bg px-4 py-3">
                   <span className="min-w-0 truncate font-mono text-xs text-text-secondary">
                     qyvora-ai-linux-amd64
                   </span>
                   <button
                     type="button"
                     onClick={() => triggerDownload(binaryUrl, 'qyvora-ai-linux-amd64')}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-black uppercase tracking-widest text-accent transition-colors hover:bg-accent/10"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-bold uppercase tracking-normal text-accent transition-colors hover:bg-accent/10"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     Binary
                   </button>
                 </div>
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-bg px-4 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-md border border-border/50 bg-bg px-4 py-3">
                   <span className="min-w-0 truncate font-mono text-xs text-text-secondary">
                     qyvora-ai_0.3.0_linux_amd64.tar.gz
                   </span>
                   <button
                     type="button"
                     onClick={() => triggerDownload(archiveUrl, 'qyvora-ai_0.3.0_linux_amd64.tar.gz')}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-black uppercase tracking-widest text-accent transition-colors hover:bg-accent/10"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-bold uppercase tracking-normal text-accent transition-colors hover:bg-accent/10"
                   >
                     <FileArchive className="h-3.5 w-3.5" aria-hidden="true" />
                     Archive
@@ -161,21 +161,21 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+                <p className="text-xs font-bold uppercase tracking-normal text-text-muted">
                   Or install from the terminal
                 </p>
                 <CodeBlock code={installCommand} lang="sh" copyable />
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-black uppercase tracking-widest text-text-muted">
+                <p className="text-xs font-bold uppercase tracking-normal text-text-muted">
                   Verify manually
                 </p>
                 <CodeBlock code={verifyCommand} lang="sh" copyable />
               </div>
             </>
           ) : (
-            <div className="flex items-start gap-2 rounded-xl border border-border/50 bg-bg-alt px-4 py-3">
+            <div className="flex items-start gap-2 rounded-md border border-border/50 bg-bg-alt px-4 py-3">
               <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
               <p className="text-xs leading-relaxed text-text-secondary">
                 This operating system is not part of the internal beta yet. Select Linux to download
@@ -237,7 +237,7 @@ const QyvoraAiBetaPage: React.FC = () => {
             }
           />
 
-          <Card className="dot-grid relative flex min-h-[280px] items-center justify-center overflow-hidden p-8">
+          <Card className="relative flex min-h-[240px] items-center justify-center overflow-hidden p-6">
             <span className="absolute left-4 top-4">
               <Badge variant="accent" pill>
                 QYVORA AI
@@ -248,9 +248,9 @@ const QyvoraAiBetaPage: React.FC = () => {
               <img
                 src="/images/qyvora-ai-main-logo.png"
                 alt="QYVORA AI logo"
-                width={260}
-                height={260}
-                className="h-auto w-full max-w-[260px] object-contain drop-shadow-[0_0_28px_rgba(6,182,111,0.18)]"
+                width={200}
+                height={200}
+                className="h-auto w-full max-w-[200px] object-contain"
               />
             </picture>
           </Card>
@@ -258,7 +258,7 @@ const QyvoraAiBetaPage: React.FC = () => {
 
         <Card className="mt-8 flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-warning/30 bg-warning/10 text-warning">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-warning/30 bg-warning/10 text-warning">
               <TriangleAlert className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -279,7 +279,7 @@ const QyvoraAiBetaPage: React.FC = () => {
             <div>
               <h2
                 id="beta-download-title"
-                className="type-h3 font-black uppercase tracking-tight text-text-primary"
+                className="type-h3 font-bold tracking-tight text-text-primary"
               >
                 Multiple download methods
               </h2>
@@ -293,10 +293,10 @@ const QyvoraAiBetaPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setInstallOpen(true)}
-                className="rounded-xl border border-accent/40 bg-accent/10 p-4 text-left transition-colors hover:bg-accent/15"
+                className="rounded-md border border-accent/40 bg-accent/10 p-4 text-left transition-colors hover:bg-accent/15"
               >
                 <Download className="h-5 w-5 text-accent" aria-hidden="true" />
-                <p className="mt-3 text-sm font-black uppercase tracking-tight text-text-primary">
+                <p className="mt-3 text-sm font-bold tracking-tight text-text-primary">
                   Guided installer
                 </p>
                 <p className="type-meta mt-1 text-text-muted">OS-aware, checksum verified</p>
@@ -309,7 +309,7 @@ const QyvoraAiBetaPage: React.FC = () => {
               >
                 <span>
                   <Terminal className="h-5 w-5 text-accent" aria-hidden="true" />
-                  <span className="mt-3 block text-sm font-black uppercase tracking-tight text-text-primary">
+                  <span className="mt-3 block text-sm font-bold tracking-tight text-text-primary">
                     Raw binary
                   </span>
                   <span className="type-meta mt-1 block text-text-muted">Linux amd64 static</span>
@@ -323,7 +323,7 @@ const QyvoraAiBetaPage: React.FC = () => {
               >
                 <span>
                   <FileArchive className="h-5 w-5 text-accent" aria-hidden="true" />
-                  <span className="mt-3 block text-sm font-black uppercase tracking-tight text-text-primary">
+                  <span className="mt-3 block text-sm font-bold tracking-tight text-text-primary">
                     Archive
                   </span>
                   <span className="type-meta mt-1 block text-text-muted">Binary plus checksum</span>
@@ -335,7 +335,7 @@ const QyvoraAiBetaPage: React.FC = () => {
           <Card className="flex h-full flex-col gap-4 p-6 md:p-8">
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-accent" aria-hidden="true" />
-              <h2 className="type-h3 font-black uppercase tracking-tight text-text-primary">
+              <h2 className="type-h3 font-bold tracking-tight text-text-primary">
                 Build details
               </h2>
             </div>
@@ -369,7 +369,7 @@ const QyvoraAiBetaPage: React.FC = () => {
             <Terminal className="h-5 w-5 text-accent" aria-hidden="true" />
             <h2
               id="beta-quickstart-title"
-              className="type-h3 font-black uppercase tracking-tight text-text-primary"
+              className="type-h3 font-bold tracking-tight text-text-primary"
             >
               Quick start
             </h2>
@@ -387,7 +387,7 @@ qyvora-ai assess --target example.com --plan-only`}</code>
           <div className="mb-4">
             <h2
               id="beta-bundle-title"
-              className="type-h3 font-black uppercase tracking-tight text-text-primary"
+              className="type-h3 font-bold tracking-tight text-text-primary"
             >
               Embedded framework bundle
             </h2>
@@ -409,7 +409,7 @@ qyvora-ai assess --target example.com --plan-only`}</code>
             <div>
               <h2
                 id="beta-feedback-title"
-                className="type-h3 font-black uppercase tracking-tight text-text-primary"
+                className="type-h3 font-bold tracking-tight text-text-primary"
               >
                 Test focus
               </h2>

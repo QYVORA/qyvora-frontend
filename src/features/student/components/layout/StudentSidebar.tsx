@@ -145,7 +145,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
         <Link
           to="/dashboard"
           aria-label="QYVORA — Home"
-          className="group rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="group rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {collapsed ? (
             <QyvoraMark
@@ -219,7 +219,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
                       <NavLink
                         to={item.to}
                         data-tour-id={item.key === 'profile' ? 'tour-profile-sidebar' : undefined}
-                        className={`group relative flex min-h-[48px] items-center rounded-xl py-2 text-sm transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
+                        className={`group relative flex min-h-[48px] items-center rounded-md py-2 text-sm transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
                           collapsed ? 'h-12 w-12 justify-center px-0' : 'gap-3 px-3'
                         } ${
                           active ? 'bg-accent/10 font-medium text-accent' : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary'
@@ -266,18 +266,18 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
           </p>
         )}
         <div
-          className={`mb-2 flex items-center justify-center gap-1.5 rounded-xl bg-surface-raised p-1.5 ${
+          className={`mb-2 flex items-center justify-center gap-1.5 rounded-md bg-surface-raised p-1.5 ${
             collapsed ? 'flex-col' : ''
           }`}
         >
           <TooltipProvider>
             <Tooltip content={"Terminal"}>
-              <button type="button" onClick={openTerminal} aria-label={"Terminal"} className={`flex min-h-[48px] min-w-[48px] ${collapsed ? 'w-full' : 'flex-1'} items-center justify-center rounded-xl border border-transparent text-text-secondary transition-colors hover:border-border-subtle hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent`}>
+              <button type="button" onClick={openTerminal} aria-label={"Terminal"} className={`flex min-h-[48px] min-w-[48px] ${collapsed ? 'w-full' : 'flex-1'} items-center justify-center rounded-md border border-transparent text-text-secondary transition-colors hover:border-border-subtle hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent`}>
                 <TerminalIcon className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </Tooltip>
             <Tooltip content={"Network Lab"}>
-              <button type="button" onClick={openNetwork} aria-label={"Network Lab"} className={`flex min-h-[48px] min-w-[48px] ${collapsed ? 'w-full' : 'flex-1'} items-center justify-center rounded-xl border border-transparent text-text-secondary transition-colors hover:border-border-subtle hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent`}>
+              <button type="button" onClick={openNetwork} aria-label={"Network Lab"} className={`flex min-h-[48px] min-w-[48px] ${collapsed ? 'w-full' : 'flex-1'} items-center justify-center rounded-md border border-transparent text-text-secondary transition-colors hover:border-border-subtle hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent`}>
                 <Network className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </Tooltip>
@@ -289,7 +289,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
           onClick={onToggleCollapse}
           aria-expanded={!collapsed}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className={`flex min-h-[48px] w-full items-center rounded-xl py-2 text-sm text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
+          className={`flex min-h-[48px] w-full items-center rounded-md py-2 text-sm text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
             collapsed ? 'justify-center px-0' : 'gap-3 px-3'
           }`}
         >
@@ -306,7 +306,7 @@ const StudentSidebar: React.FC<{ collapsed?: boolean; onToggleCollapse?: () => v
           onClick={handleLogout}
           title="Log out"
           aria-label="Log out"
-          className={`flex min-h-[48px] w-full items-center rounded-xl border border-semantic-danger/25 bg-semantic-danger/10 py-2 text-sm font-bold text-semantic-danger transition-colors hover:bg-semantic-danger/15 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-semantic-danger ${
+          className={`flex min-h-[48px] w-full items-center rounded-md border border-semantic-danger/25 bg-semantic-danger/10 py-2 text-sm font-bold text-semantic-danger transition-colors hover:bg-semantic-danger/15 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-semantic-danger ${
             collapsed ? 'justify-center px-0' : 'gap-3 px-3'
           }`}
         >

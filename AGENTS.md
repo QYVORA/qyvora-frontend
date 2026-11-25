@@ -2,9 +2,9 @@
 
 Operational rules for AI coding agents. Before writing any UI, read `src/styles/index.css` and look at existing implementations. Mirror what is already there — do not invent new patterns, tokens, or effects.
 
-## Signed-in App UI System v2 (read first)
+## UI System v2 — whole site (read first)
 
-The signed-in app (`AppShell`, `AdminLayout`, `PublicProfilePage`) uses **App UI System v2** — read **[docs/APP-UI-SYSTEM.md](docs/APP-UI-SYSTEM.md)** before touching those surfaces. It overrides the legacy rules below for app files only:
+Every surface (`AppShell`, `AdminLayout`, public marketing, auth, admin, and profile pages) uses **App UI System v2** — read **[docs/APP-UI-SYSTEM.md](docs/APP-UI-SYSTEM.md)** before touching any UI. It overrides the legacy rules below everywhere:
 
 - One global rule set in `:root` (`src/styles/index.css`) governs public and app surfaces; there is no per-surface scope hook.
 - UI text is **Ubuntu** 400/500/700; JetBrains Mono is reserved for code, paths, IPs, tokens and terminal output.
@@ -13,7 +13,6 @@ The signed-in app (`AppShell`, `AdminLayout`, `PublicProfilePage`) uses **App UI
 - Use the v2 primitives (`Button`, `Card`, `SectionCard`, `StatStrip`, `Input`/`Field`/`Select`/`Textarea`, `Switch`/`Toggle`, `Badge`, `Menu`, `Avatar`, tabs, `OptionTile`) and `--app-*` layout vars; no page `max-w-*`.
 - Flat surfaces only: no glow, gradient washes, hover scale, `backdrop-blur` panels, or `shadow-lg`/`shadow-2xl`.
 - `qyvora-local/no-legacy-app-style` fails migrated files that reintroduce the legacy display type/chrome. Add each newly migrated file to its target list.
-- Public marketing pages share the same system; do not reintroduce terminal-only chrome.
 
 ## Before You Start
 
@@ -24,10 +23,10 @@ The signed-in app (`AppShell`, `AdminLayout`, `PublicProfilePage`) uses **App UI
 
 ## Design Rules
 
-- **Dark theme, terminal-born**: near-black bg (#000000), surfaces lift in steps (bg -> bg-alt #080808 -> bg-card #050505 -> bg-elevated #0b0b0b)
+- **Dark theme, pure black**: canvas, surface, card, and elevated layers are all `#000000`; separate them with 1px subtle borders
 - **Single accent**: `#06B66F` only. Never `#66B870`, never another green. On accent surfaces use `on-accent` (#000000)
-- **Typography**: JetBrains Mono body (global), Space Grotesk headings (automatic). Never add `font-display`. Headings always `font-black` (900)
-- **Never add**: purple/indigo gradients, emoji as icons, drop-shadow-on-everything, `shadow-lg`-heavy cards, `max-w-*` page containers, `backdrop-blur` panels (navbar/menu only), rounded-full gradient buttons
+- **Typography**: UI text is Ubuntu 400/500/700; JetBrains Mono is reserved for code, paths, IPs, tokens, and terminal output. Headings are 700 sentence case. Never add `font-display`, `font-black`, or `tracking-widest`
+- **Never add**: purple/indigo gradients, emoji as icons, drop-shadow-on-everything, `shadow-lg`-heavy cards, `max-w-*` page containers, `backdrop-blur` panels, rounded-full gradient buttons
 - **If not in codebase**: if an effect isn't in `index.css` or existing components, don't introduce it
 
 ## Token Usage
@@ -54,27 +53,28 @@ h2 compact bento sections: **title only, no description**.
 - **Navbar clearance**: public sections `pt-24 md:pt-28 lg:pt-32`; student topbar layouts `pt-[calc(6rem+env(safe-area-inset-top))] md:pt-[calc(7rem+env(safe-area-inset-top))]`; admin topbar layouts `pt-20 md:pt-24`; sidebar sections `py-12 sm:py-10 md:py-16 lg:py-20`
 - **Content grows**: never `h-dvh` on content sections, always `min-h-dvh`. Center short content with an inner `my-auto` wrapper (collapses to top-align on overflow)
 - **No strip-like sections**: every content section is a filled composition — header paired with substantive content (split layout, grid, or panel stack). Never ship a lone small card/banner centered in an otherwise empty viewport; if a section would be sparse, merge its content into an adjacent section or pair it with a complementary card
-- **Width constraints**: use `wc-*` classes (`wc-prose`, `wc-code`, `wc-terminal`, `wc-diagram`, `wc-table`, `wc-media`, `wc-interactive`), never ad-hoc `max-w-*`
+- **Width constraints**: use `wc-*` classes (`wc-prose`, `wc-cta`, `wc-code`, `wc-terminal`, `wc-diagram`, `wc-table`, `wc-media`, `wc-interactive`), never ad-hoc `max-w-*`
 - **Kickers/eyebrows**: tiny uppercase accent text — use the type tokens (`text-kicker` / `text-tiny`, see `docs/TYPOGRAPHY.md`); legacy `text-[10px]`/`text-[9px]` accepted during migration. Never small headings (`h3`/`h4`).
 - **No content into navbar**: split-screen sections on desktop must not let content bleed upward into the navbar clearance zone. If the left column has sparse content (e.g. kicker + title only), use `items-center` on the grid row so content vertically centers rather than stretching thin at the top with empty space above. This applies to all desktop split-screen sections — never `lg:items-start` when one column has sparse content
 - **No content into adjacent sections**: on desktop, a split-screen section must not overflow downward into the next section. If content is tall, split into multiple sections rather than letting one section grow past expectations
 
 ## Component Rules
 
+- **Search before creating**: before adding any new component, hook, or visual primitive, search `src/shared/components` and `docs/COMPONENT_CATALOG.md`. Reuse an approved shared component or extend it in place. Never add a local duplicate of a catalogued primitive.
 - **Cards**: always `rounded-2xl`. Never mix radius scales. Product cards: `aspect-[16/9]`, never `aspect-square`. Use canonical card primitives: `CardBase`, `CardMedia`, `CardStat`, `LearningCard` (`@/shared/components/ui/Card` or `@/shared/components/learning/LearningCard`).
 - **Learning Cards**: all learning items (labs, courses, bootcamp phases, lessons, related items) MUST use the canonical `LearningCard` component derived from the preferred Lab Card visual reference.
 - **Buttons**: always use `<Button>` component for CTAs. Raw buttons need `.btn-primary`/`.btn-secondary`/`.btn-danger` classes (or a documented exception — see `docs/UI-PATTERN-INVENTORY.md` §2b-i: sim/tool/walkthrough interactives, canvas controls, input adornments, `role="switch"`/segmented controls, row-level action links, admin table actions). Never add ad-hoc glow drop-shadows to buttons.
-- **Inputs**: always use `<Input>` component (`@/shared/components/ui/Input`). Standard style: `bg-bg-card border border-border rounded-xl py-3 px-4 text-text-primary focus:border-accent outline-none font-mono text-sm`.
+- **Inputs**: always use `<Input>` component (`@/shared/components/ui/Input`). Standard style: `bg-bg-card border border-border rounded-md py-3 px-4 text-text-primary focus:border-accent outline-none font-mono text-sm`.
 - **Loading**: page initialization uses the centralized `PageLoader` via `PageLoadingProvider`, `PageRouteReady`, and `usePageDataReady`; never create skeleton layouts or page-specific loading placeholders. Independent operations keep their own small spinner/status indicator. See `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
 - **Dialogs**: desktop use `DialogContent` (Radix), mobile use `BottomSheet`. Always pass `title`, always have `aria-describedby`
 - **Icons**: `lucide-react` only. Named imports. No emoji as icons
 - **i18n**: all user-facing strings through `useTranslation()`
 - **Walkthrough floating controls — removed**: fullscreen `LearningToolbar`, `WalkthroughScrollControls`, the scroll-to-top button, the walkthrough terminal launcher, and the floating Dobia widget are intentionally removed from all walkthrough pages. Do not reintroduce any floating toolbar/control chrome over walkthrough content. The fixed student sidebar is the single dashboard navigation component on every student page. Never mount `WalkthroughToolbar` in `StudentLayout`.
 - **Walkthrough text styling**: all walkthrough/learning page text must match the blog page text styling. Body text: `text-sm md:text-base text-text-secondary font-mono leading-[2] md:leading-[2.2] mb-6 md:mb-8`. The walkthrough is inspired by the blog styling — clean, bold, well-spaced monospaced text. Never use `leading-relaxed` on walkthrough text — always `leading-[2] md:leading-[2.2]`. **Headings in walkthrough narrative text** (via `CodeBlockRenderer` markdown) must match blog heading components exactly:
-  - h2 (blog `Heading`): `text-2xl md:text-4xl font-black uppercase tracking-tight mb-6 md:mb-8 text-text-primary`
-  - h3 (blog `SubHeading`): `text-xl md:text-2xl font-black uppercase tracking-tight mb-5 md:mb-6 text-accent`
-  - h4: `text-base md:text-lg font-black uppercase tracking-tight mb-4 mt-4 text-text-primary`
-  - All walkthrough headings: `font-black uppercase tracking-tight`, no `leading-snug`, no `max-w-none` on headings
+  - h2 (blog `Heading`): `text-2xl md:text-4xl font-bold tracking-tight mb-6 md:mb-8 text-text-primary`
+  - h3 (blog `SubHeading`): `text-xl md:text-2xl font-bold tracking-tight mb-5 md:mb-6 text-accent`
+  - h4: `text-base md:text-lg font-bold tracking-tight mb-4 mt-4 text-text-primary`
+  - All walkthrough headings: weight 700 and sentence case, as `docs/APP-UI-SYSTEM.md` requires. No `font-black`, no `font-display`, no `tracking-widest`, no uppercase, no `leading-snug`, no `max-w-none` on headings
   - Learning block renderers own the compact typography of their individual prose, code, and terminal blocks; do not wrap expanded step content in a nested card deck or artificial reading surface.
 - **Walkthroughs are continuous reading experiences**: an expanded step renders its full content in document order with `LearningContentRenderer`. Do not add next/previous card navigation, one-card-at-a-time reveals, card progress indicators, or extra clicks between paragraphs and sections.
 - **Steps remain expandable**: courses, bootcamp rooms, and labs use `LearningTaskAccordion` for step navigation. Keep step headings, completion state, lesson navigation, checkpoints, command copy, and lab instruments; only the embedded card-presentation layer was removed.
@@ -167,7 +167,7 @@ h2 compact bento sections: **title only, no description**.
 - **Carousels**: must maintain a stable viewport while slides change. Different slide content lengths must not cause the page or surrounding sections to jump. Use `relative w-full min-h-dvh flex flex-col` on carousel sections.
 - **Full-section carousels** (Courses, Labs): `my-auto` on the padded wrapper, `overflow-x-clip` around the AnimatePresence slide region, and `line-clamp-*` on variable-length text where slides must not change section height.
 - **Course/lab visuals**: treat SVG/course icons as first-class section visuals, not card content. They must have their own dedicated visual region with sufficient scale, preserved aspect ratio, and stable responsive geometry.
-- **Split-screen heading pattern**: on desktop split-screen sections where the left column has sparse content (kicker + title + optional short description), use `items-center` on the grid row and `lg:justify-center` on the content column so the heading vertically centers against the right column. Reference: `ServiceDetailPage.tsx` — kicker as `<span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">`, title as `<h2 className="text-3xl md:text-5xl lg:text-7xl font-black ...">`, description as `<p className="text-base sm:text-lg ...">`. Never use `lg:items-start` with sparse left columns — it wastes vertical space and breaks visual balance.
+- **Split-screen heading pattern**: on desktop split-screen sections where the left column has sparse content (kicker + title + optional short description), use `items-center` on the grid row and `lg:justify-center` on the content column so the heading vertically centers against the right column. Reference: `ServiceDetailPage.tsx` — kicker as `<span className="text-tiny font-bold uppercase tracking-[0.12em] text-accent">`, title as `<h2 className="text-3xl md:text-5xl lg:text-7xl font-bold ...">`, description as `<p className="text-base sm:text-lg ...">`. Never use `lg:items-start` with sparse left columns — it wastes vertical space and breaks visual balance.
 - **Carousel full-bleed**: DragMarquee carousels inside padded sections must break out of parent padding using negative margins (`-mx-3 md:-mx-4 lg:-mx-6`) on a wrapper div. Never let carousel cards get clipped at section edges. Landing section carousels already follow this pattern — public page carousels must match.
 - **Section carousel pattern**: when replacing a `CoursesCarousel` or similar built carousel with a shared `Carousel` + inline card, use the blog-carousel card pattern: `Link` wrapping a card with `flex flex-col md:flex-row`, text left, visual right, `min-h-[340px] md:min-h-[280px]` for stable height, `line-clamp-*` on variable text. This keeps the section height predictable across different content lengths.
 

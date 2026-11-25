@@ -1,5 +1,8 @@
 import React from 'react';
-import { BrandGithubIcon, BrandLinkedinIcon, BrandXIcon } from '@/shared/components/icons';
+import {
+  BrandGithubIcon, BrandInstagramIcon, BrandLinkedinIcon, BrandMediumIcon,
+  BrandXIcon, BrandYoutubeIcon,
+} from '@/shared/components/icons';
 import PortfolioLink, { sanitizePortfolioUrl } from './PortfolioLink';
 
 interface SocialLinksProps {
@@ -11,8 +14,20 @@ interface SocialLinksProps {
   twitter?: string;
   linkedin?: string;
   website?: string;
+  links?: object;
+  name?: string;
   className?: string;
 }
+
+const SOCIAL_ICONS: Record<string, React.ElementType> = {
+  github: BrandGithubIcon,
+  linkedin: BrandLinkedinIcon,
+  twitter: BrandXIcon,
+  x: BrandXIcon,
+  youtube: BrandYoutubeIcon,
+  medium: BrandMediumIcon,
+  instagram: BrandInstagramIcon,
+};
 
 const normalizeSocialUrl = (value: string, platform: 'github' | 'twitter' | 'linkedin'): string => {
   const trimmed = value.trim();
@@ -33,6 +48,8 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
   twitter,
   linkedin,
   website,
+  links,
+  name,
   className = '',
 }) => {
   // Resolve GitHub URL:
@@ -48,7 +65,10 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
   const resolvedLinkedinUrl = linkedin ? normalizeSocialUrl(linkedin, 'linkedin') : null;
   const safePortfolio = website ? sanitizePortfolioUrl(website) : null;
 
-  const hasAny = resolvedGithubUrl || resolvedTwitterUrl || resolvedLinkedinUrl || safePortfolio;
+  const extraLinks = Object.entries(links ?? {}).filter(
+    ([platform, url]) => typeof url === 'string' && url.length > 0 && SOCIAL_ICONS[platform],
+  ) as [string, string][];
+  const hasAny = resolvedGithubUrl || resolvedTwitterUrl || resolvedLinkedinUrl || safePortfolio || extraLinks.length > 0;
   if (!hasAny) return null;
 
   return (
@@ -90,6 +110,22 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
       )}
 
       {safePortfolio && <PortfolioLink url={safePortfolio} />}
+
+      {extraLinks.map(([platform, url]) => {
+        const Icon = SOCIAL_ICONS[platform];
+        return (
+          <a
+            key={platform}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name ?? 'Team member'} on ${platform}`}
+            className="inline-flex h-10 w-10 items-center justify-center text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Icon className="h-4 w-4 text-text-primary" />
+          </a>
+        );
+      })}
     </div>
   );
 };

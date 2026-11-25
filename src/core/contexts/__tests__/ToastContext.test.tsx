@@ -205,8 +205,10 @@ describe('ToastContext', () => {
     });
 
     const dismiss = screen.getByLabelText('Dismiss notification');
-    dismiss.focus();
-    fireEvent.keyDown(dismiss, { key: 'Escape' });
+    await act(async () => {
+      dismiss.focus();
+      fireEvent.keyDown(dismiss, { key: 'Escape' });
+    });
 
     await waitFor(() => {
       expect(screen.queryByText('It worked')).not.toBeInTheDocument();

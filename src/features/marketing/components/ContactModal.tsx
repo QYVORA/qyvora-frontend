@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Send, MessageSquare, AlertCircle, User } from 'lucide-react';
+import { Mail, Send, MessageSquare, User } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import request from '../../../core/services/request';
-import { Dialog, DialogContent } from '../../../shared/components/ui/Dialog';
-import Button from '../../../shared/components/ui/Button';
-import { cn } from '../../../shared/utils/cn';
+import request from '@/core/services/request';
+import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import Button from '@/shared/components/ui/Button';
+import { Field, InlineAlert, Input, Textarea } from '@/shared/components/ui';
+import { cn } from '@/shared/utils/cn';
 import { SITE_CONFIG } from '../content/siteConfig';
 
 const CONTACT_MODAL_EVENT = 'qyvora:open-contact-modal';
@@ -105,6 +106,7 @@ const ContactModalHost: React.FC = () => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         title={"Contact"}
+        description={"Send a message to the QYVORA operations desk."}
         maxWidth="max-w-xl"
         className="max-h-[calc(100svh-2rem)] overflow-y-auto"
       >
@@ -113,110 +115,104 @@ const ContactModalHost: React.FC = () => {
             <div className="flex h-16 w-16 items-center justify-center">
               <IconCheck size={32} className="text-accent" />
             </div>
-            <h3 className="text-xl font-black text-text-primary uppercase tracking-wide">{"Message Sent!"}</h3>
+            <h3 className="text-xl font-bold text-text-primary">{"Message sent"}</h3>
             <p className="text-sm text-text-muted max-w-md leading-relaxed break-words">
               {"Thank you for reaching out. We'll get back to you within 24-48 hours."}
             </p>
-            <button
-              type="button"
-              onClick={() => setStatus('idle')}
-              className="bg-accent text-on-accent font-bold uppercase tracking-[0.08em] rounded-xl px-8 py-3 transition-[filter,transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-smooth)] hover:brightness-110 active:scale-95 hover:shadow-[0_0_20px_var(--color-accent-glow)] text-sm mt-2"
-            >
-              {"Send Another"}
-            </button>
+            <Button type="button" variant="primary" onClick={() => setStatus('idle')} className="mt-2">
+              {"Send another"}
+            </Button>
           </div>
         ) : (
           <form className="space-y-6" onSubmit={handleSubmit}>
             
             {/* Contact Type Toggle */}
-            <div className="flex items-center justify-between pb-4">
-              <span className="text-xs font-black text-text-muted uppercase tracking-[0.25em]">
-                {"Category"}
-              </span>
-              <div className="flex bg-bg/50 border border-border p-1 rounded-xl w-full md:w-60">
-                <button
+            <div className="flex items-center justify-between gap-3 pb-4">
+              <span className="type-label text-text-muted">{"Category"}</span>
+              <div className="flex w-full gap-2 md:w-60">
+                <Button
                   type="button"
+                  size="sm"
+                  variant={contactType === 'student' ? 'primary' : 'secondary'}
+                  aria-pressed={contactType === 'student'}
+                  className="flex-1"
                   onClick={() => setContactType('student')}
-                  className={cn(
-                    'flex-1 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-[background-color,color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
-                    contactType === 'student'
-                      ? 'bg-accent text-on-accent font-black'
-                      : 'text-text-muted hover:text-text-primary'
-                  )}
                 >
                   {"Student"}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  size="sm"
+                  variant={contactType === 'business' ? 'primary' : 'secondary'}
+                  aria-pressed={contactType === 'business'}
+                  className="flex-1"
                   onClick={() => setContactType('business')}
-                  className={cn(
-                    'flex-1 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-[background-color,color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
-                    contactType === 'business'
-                      ? 'bg-accent text-on-accent font-black'
-                      : 'text-text-muted hover:text-text-primary'
-                  )}
                 >
                   {"Business"}
-                </button>
+                </Button>
               </div>
             </div>
 
             {/* Name Field */}
-            <div className="space-y-2">
-              <label className="text-xs font-black text-text-muted uppercase tracking-[0.25em] flex items-center gap-2">
-                <User className="w-3 h-3" />
-                {"Your Name"}
-              </label>
-              <input
+            <Field
+              label={
+                <span className="inline-flex items-center gap-2">
+                  <User className="h-3 w-3" />
+                  {"Your Name"}
+                </span>
+              }
+            >
+              <Input
                 name="name"
                 type="text"
                 required
                 minLength={2}
                 placeholder="John Doe"
-                className="w-full bg-bg border border-border rounded-xl py-3.5 px-5 text-text-primary focus:border-accent hover:border-border/80 outline-none font-mono text-sm transition-colors"
               />
-            </div>
+            </Field>
 
             {/* Email Field */}
-            <div className="space-y-2">
-              <label className="text-xs font-black text-text-muted uppercase tracking-[0.25em] flex items-center gap-2">
-                <Mail className="w-3 h-3" />
-                {"Your Email"}
-              </label>
-              <input
+            <Field
+              label={
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="h-3 w-3" />
+                  {"Your Email"}
+                </span>
+              }
+            >
+              <Input
                 name="email"
                 type="email"
                 required
                 placeholder="your.email@example.com"
-                className="w-full bg-bg border border-border rounded-xl py-3.5 px-5 text-text-primary focus:border-accent hover:border-border/80 outline-none font-mono text-sm transition-colors"
               />
-            </div>
+            </Field>
 
             {/* Message Field */}
-            <div className="space-y-2">
-              <label className="text-xs font-black text-text-muted uppercase tracking-[0.25em] flex items-center gap-2">
-                <MessageSquare className="w-3 h-3" />
-                {"Message"}
-              </label>
-              <textarea
+            <Field
+              label={
+                <span className="inline-flex items-center gap-2">
+                  <MessageSquare className="h-3 w-3" />
+                  {"Message"}
+                </span>
+              }
+            >
+              <Textarea
                 name="message"
                 rows={6}
                 required
                 placeholder={contactType === 'student' 
                   ? "Describe your question or issue. Include any relevant details like bootcamp name, challenge ID, or error messages..."
                   : "Tell us about your security needs. Include information about your organization, services you're interested in, and any specific requirements..."}
-                className="w-full bg-bg border border-border rounded-xl py-3.5 px-5 text-text-primary focus:border-accent hover:border-border/80 outline-none font-mono text-sm resize-none transition-colors"
               />
-            </div>
+            </Field>
 
             {/* Error Message */}
             {status === 'error' && (
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-danger/10 border border-danger/30">
-                <AlertCircle className="w-5 h-5 text-danger flex-shrink-0" />
-                <p className="text-xs text-danger font-mono">
-                  Failed to send message. Please try again or email us directly at {SITE_CONFIG.contact.opsEmail}
-                </p>
-              </div>
+              <InlineAlert variant="danger">
+                {"Failed to send message. Please try again or email us directly at "}
+                {SITE_CONFIG.contact.opsEmail}
+              </InlineAlert>
             )}
 
             {/* Submit Button */}

@@ -60,7 +60,7 @@ function executeStage(
   const globbedArgs = applyGlobbing(stage.args, currentState, currentState.cwd, currentState.home);
   stage = { ...stage, args: globbedArgs };
 
-  const result = executeCommandInternal(stage, currentState) as ReturnType<typeof executeCommandInternal> & { _stateOverride?: any };
+  const result = executeCommandInternal(stage, currentState);
 
   let newState = currentState;
   if (result._stateOverride) {
@@ -139,7 +139,7 @@ export function processInput(
   let finalOutput = '';
   let finalError = '';
   let finalExitCode = 0;
-  let lastStageResult: any = null;
+  let lastStageResult: ReturnType<typeof executeCommandInternal> | null = null;
   let allStreamLines: string[] | undefined;
 
   let seqPtr: typeof parsed | undefined = parsed;

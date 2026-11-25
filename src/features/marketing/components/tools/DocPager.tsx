@@ -60,10 +60,10 @@ const DocPager: React.FC<DocPagerProps> = ({ slug }) => {
           />
           <PagerMark tool={previous} />
           <span className="min-w-0">
-            <span className="block font-mono text-[11px] font-black uppercase tracking-[0.16em] text-text-muted">
+            <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-text-muted">
               Previous
             </span>
-            <span className="block truncate text-sm font-black text-text-primary transition-colors group-hover:text-accent">
+            <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
               {previous.displayName}
             </span>
           </span>
@@ -79,10 +79,10 @@ const DocPager: React.FC<DocPagerProps> = ({ slug }) => {
           className="group flex min-h-[64px] items-center justify-end gap-3 rounded-2xl border border-border/40 px-4 py-3 text-right transition-colors hover:border-accent/50 hover:bg-bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="min-w-0">
-            <span className="block font-mono text-[11px] font-black uppercase tracking-[0.16em] text-text-muted">
+            <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-text-muted">
               Next
             </span>
-            <span className="block truncate text-sm font-black text-text-primary transition-colors group-hover:text-accent">
+            <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
               {next.displayName}
             </span>
           </span>

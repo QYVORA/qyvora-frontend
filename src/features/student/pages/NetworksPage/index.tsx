@@ -11,6 +11,7 @@ import {
 } from '@/features/student/data/fakeNetwork';
 import { useSimulation } from '@/features/student/components/simulations';
 import PageHeader from '@/shared/components/ui/PageHeader';
+import PageBody from '@/shared/components/layout/PageBody';
 import Button from '@/shared/components/ui/Button';
 
 const SubnetBadge = () => (
@@ -26,7 +27,7 @@ const InfoCard = ({ icon, label, value }: { icon: React.ReactNode; label: string
       {icon}
     </div>
     <div className="min-w-0">
-      <p className="text-xs font-black uppercase tracking-widest text-text-muted">{label}</p>
+      <p className="text-xs font-bold uppercase tracking-normal text-text-muted">{label}</p>
       <p className="text-sm font-mono font-bold text-text-primary truncate">{value}</p>
     </div>
   </div>
@@ -70,7 +71,7 @@ const NetworksPage = () => {
     <div className="min-h-full bg-canvas">
       <SEO title="Network Lab" description="Simulated corporate network environment for terminal practice." noindex />
 
-      <div className="w-full px-3 pb-16 pt-6 md:px-4 md:pb-20 md:pt-8 lg:px-6 lg:pb-24">
+      <PageBody>
         <PageHeader
           hideText
           kicker="QYVORA · Practice"
@@ -117,19 +118,19 @@ const NetworksPage = () => {
         <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
           <div className="flex items-center gap-2 mb-4">
             <Monitor className="w-4 h-4 text-accent" />
-            <span className="text-xs font-black uppercase tracking-widest text-accent">Your Machine (Kali)</span>
+            <span className="text-xs font-bold uppercase tracking-normal text-accent">Your Machine (Kali)</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-text-muted block">IP Address</span>
+              <span className="text-xs font-bold uppercase tracking-normal text-text-muted block">IP Address</span>
               <span className="font-mono font-bold text-text-primary">{STUDENT_IP}</span>
             </div>
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-text-muted block">MAC</span>
+              <span className="text-xs font-bold uppercase tracking-normal text-text-muted block">MAC</span>
               <span className="font-mono font-bold text-text-primary">{STUDENT_MAC}</span>
             </div>
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-text-muted block">Hostname</span>
+              <span className="text-xs font-bold uppercase tracking-normal text-text-muted block">Hostname</span>
               <span className="font-mono font-bold text-text-primary">{STUDENT_HOSTNAME}</span>
             </div>
           </div>
@@ -154,7 +155,7 @@ const NetworksPage = () => {
         </div>
 
         {/* Device list header */}
-        <div className="hidden md:grid grid-cols-[24px_1fr_140px] gap-4 px-4 py-3 text-xs font-black uppercase tracking-widest text-text-muted/50 border-b border-border-subtle">
+        <div className="hidden md:grid grid-cols-[24px_1fr_140px] gap-4 px-4 py-3 text-xs font-bold uppercase tracking-normal text-text-muted/50 border-b border-border-subtle">
           <span>#</span>
           <span>Hostname</span>
           <span className="text-right">IP</span>
@@ -175,7 +176,7 @@ const NetworksPage = () => {
           )}
           {/* Show placeholders for undiscovered */}
           {discoveredCount > 0 && discoveredCount < knownDevices.length && (
-            <div className="px-4 py-3 text-center text-xs text-text-muted/50 font-mono border border-dashed border-border-subtle rounded-xl">
+            <div className="px-4 py-3 text-center text-xs text-text-muted/50 font-mono border border-dashed border-border-subtle rounded-md">
               {knownDevices.length - discoveredCount} more device(s) to discover
             </div>
           )}
@@ -186,7 +187,7 @@ const NetworksPage = () => {
           <div className="flex items-start gap-3">
             <Terminal className="w-5 h-5 text-accent shrink-0 mt-0.5" />
             <div>
-              <p className="text-xs font-black uppercase tracking-widest text-accent mb-2">Try it yourself</p>
+              <p className="text-xs font-bold uppercase tracking-normal text-accent mb-2">Try it yourself</p>
               <p className="text-xs text-text-muted font-mono leading-relaxed">
                 Open the terminal and practice network scanning techniques:
               </p>
@@ -202,7 +203,7 @@ const NetworksPage = () => {
           </div>
         </div>
       </div>
-      </div>
+      </PageBody>
 
       {/* Simulated Terminal */}
       <TerminalWrapper

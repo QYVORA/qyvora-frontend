@@ -22,7 +22,7 @@ const DocFooterNav: React.FC<DocFooterNavProps> = ({ currentPath }) => {
       <div className="flex flex-col gap-12 px-3 md:px-4 md:gap-16 lg:px-6">
         <div>
           <div className="mb-5">
-            <p className="text-micro font-black uppercase tracking-[0.3em] text-text-muted">
+            <p className="text-micro font-bold uppercase tracking-[0.3em] text-text-muted">
               Continue reading
             </p>
           </div>
@@ -38,10 +38,10 @@ const DocFooterNav: React.FC<DocFooterNavProps> = ({ currentPath }) => {
                   className="shrink-0 text-accent transition-transform duration-200 group-hover:-translate-x-0.5"
                 />
                 <span className="min-w-0">
-                  <span className="block text-micro font-black uppercase tracking-widest text-text-muted">
+                  <span className="block text-micro font-bold uppercase tracking-widest text-text-muted">
                     Previous
                   </span>
-                  <span className="block truncate text-sm font-black text-text-primary transition-colors group-hover:text-accent">
+                  <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
                     {prev.title}
                   </span>
                 </span>
@@ -56,10 +56,10 @@ const DocFooterNav: React.FC<DocFooterNavProps> = ({ currentPath }) => {
                 className="group flex min-h-[56px] items-center justify-end gap-3 rounded-2xl border border-border/40 bg-bg-card px-4 py-3 text-right transition-colors hover:border-accent/40 hover:bg-bg-elevated"
               >
                 <span className="min-w-0">
-                  <span className="block text-micro font-black uppercase tracking-widest text-text-muted">
+                  <span className="block text-micro font-bold uppercase tracking-widest text-text-muted">
                     Next
                   </span>
-                  <span className="block truncate text-sm font-black text-text-primary transition-colors group-hover:text-accent">
+                  <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
                     {next.title}
                   </span>
                 </span>
@@ -77,12 +77,12 @@ const DocFooterNav: React.FC<DocFooterNavProps> = ({ currentPath }) => {
         {related.length > 0 && (
           <div>
             <div className="mb-5 flex items-center justify-between gap-4">
-              <p className="text-micro font-black uppercase tracking-[0.3em] text-text-muted">
+              <p className="text-micro font-bold uppercase tracking-[0.3em] text-text-muted">
                 More from the toolkit
               </p>
               <Link
                 to="/tools"
-                className="flex min-h-[44px] items-center gap-1.5 text-xs font-black uppercase tracking-widest text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {"All tools"} <IconArrowRight size={12} aria-hidden="true" />
               </Link>
@@ -105,7 +105,7 @@ className="group flex min-h-[56px] items-center gap-3 rounded-2xl border border-
                     />
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-black text-text-primary transition-colors group-hover:text-accent">
+                    <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
                       {tool.title}
                     </span>
                     <span className="block truncate text-xs font-mono text-text-muted">

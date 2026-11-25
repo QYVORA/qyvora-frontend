@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WalkthroughStep, ProgressiveHintLevel } from './WalkthroughStep';
 
@@ -71,8 +71,10 @@ beforeEach(() => {
 });
 
 describe('WalkthroughStep — content rendering', () => {
-  it('renders mission, objectives, narrative, evidence and reflection', () => {
-    renderStep();
+  it('renders mission, objectives, narrative, evidence and reflection', async () => {
+    await act(async () => {
+      renderStep();
+    });
     expect(screen.getByText('Find the open port.')).toBeInTheDocument();
     expect(screen.getByText('Scan the target')).toBeInTheDocument();
     expect(screen.getByText('Identify the service')).toBeInTheDocument();
@@ -124,13 +126,17 @@ describe('WalkthroughStep — flag feedback', () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 
-  it('hides the flag input when skipFlag is set', () => {
-    renderStep({ skipFlag: true } as never);
+  it('hides the flag input when skipFlag is set', async () => {
+    await act(async () => {
+      renderStep({ skipFlag: true } as never);
+    });
     expect(screen.queryByLabelText('Submit flag')).not.toBeInTheDocument();
   });
 
-  it('hides the flag input on an already-completed step', () => {
-    renderStep({ isCompleted: true } as never);
+  it('hides the flag input on an already-completed step', async () => {
+    await act(async () => {
+      renderStep({ isCompleted: true } as never);
+    });
     expect(screen.queryByLabelText('Submit flag')).not.toBeInTheDocument();
   });
 });

@@ -15,8 +15,8 @@ const ToolSectionHeader: React.FC<ToolSectionHeaderProps> = ({
   description,
 }) => (
   <div className="space-y-4">
-    <p className="text-kicker font-black uppercase tracking-[0.3em] text-accent">{kicker}</p>
-    <h2 className="text-2xl font-black uppercase tracking-tight text-text-primary md:text-4xl">
+    <p className="text-kicker font-bold uppercase tracking-[0.3em] text-accent">{kicker}</p>
+    <h2 className="text-2xl font-bold tracking-tight text-text-primary md:text-4xl">
       {title} <span className="text-accent">{accent}</span>
     </h2>
     {description && (

@@ -41,6 +41,17 @@ const formatLastActivity = (learner: InstructorLearner) => {
   return `${learner.daysSinceActivity} days ago`;
 };
 
+const getApiError = (error: unknown): { message?: string; status?: number } => {
+  if (typeof error !== 'object' || error === null) return {};
+  const response = (error as { response?: { data?: { error?: unknown }; status?: unknown } }).response;
+  const message = response?.data?.error;
+  const status = response?.status;
+  return {
+    message: typeof message === 'string' && message.trim() ? message : undefined,
+    status: typeof status === 'number' ? status : undefined,
+  };
+};
+
 const Stat = ({ label, value, tone = 'default' }: { label: string; value: string | number; tone?: 'default' | 'danger' | 'accent' }) => (
   <div className="min-w-[92px]">
     <div className={`font-mono text-lg font-black leading-none tabular-nums ${
@@ -124,9 +135,10 @@ const InstructorTab = () => {
       setTarget(null);
       setNote('');
       await Promise.all([loadDetail(selectedId), loadCohorts()]);
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || 'Failed to record escalation', 'error');
-      if (e?.response?.status === 409) {
+    } catch (error: unknown) {
+      const { message, status } = getApiError(error);
+      addToast(message || 'Failed to record escalation', 'error');
+      if (status === 409) {
         setTarget(null);
         await loadDetail(selectedId);
       }

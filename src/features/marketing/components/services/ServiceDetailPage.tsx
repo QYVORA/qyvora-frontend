@@ -86,12 +86,12 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                   {svc.price && (
                     <div className="border-t border-border-subtle pt-6">
                       <div className="mb-2 flex items-center gap-2">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-text-muted">
+                        <span className="text-[9px] font-bold uppercase tracking-widest text-text-muted">
                           Pricing
                         </span>
                       </div>
                       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                        <span className={`font-black leading-none ${
+                        <span className={`font-bold leading-none ${
                           svc.featured ? 'text-3xl text-accent md:text-4xl' : 'text-2xl text-text-primary md:text-3xl'
                         }`}>
                           {svc.price}
@@ -182,7 +182,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                         {idx + 1}
                       </div>
                       <div className="flex-1">
-                        <h3 className="mb-2 text-sm font-black uppercase tracking-tight text-text-primary">
+                        <h3 className="mb-2 text-sm font-bold tracking-tight text-text-primary">
                           {step.title}
                         </h3>
                         <p className="text-sm leading-relaxed text-text-secondary">
@@ -259,7 +259,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                         <FileText className="h-4 w-4 text-accent" />
                       </div>
                       <div className="flex-1">
-                        <h3 className="mb-1.5 text-xs font-black uppercase tracking-widest text-text-primary">
+                        <h3 className="mb-1.5 text-xs font-bold uppercase tracking-widest text-text-primary">
                           {deliverable.label}
                         </h3>
                         <p className="text-sm leading-relaxed text-text-secondary">
@@ -280,10 +280,10 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
             <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-accent/40 bg-accent/5 px-6 py-14 md:px-12 md:py-16">
               <DottedMapOverlay className="rounded-2xl" />
               <div className="relative flex flex-col items-start gap-6 text-left md:items-center md:text-center">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">
                   {PENTEST_PHILOSOPHY.heading}
                 </span>
-                <h3 className="text-3xl font-black uppercase tracking-tight text-text-primary md:text-4xl">
+                <h3 className="text-3xl font-bold tracking-tight text-text-primary md:text-4xl">
                   Ready to get started?
                 </h3>
                 <p className="max-w-xl font-mono text-base leading-relaxed text-text-secondary">

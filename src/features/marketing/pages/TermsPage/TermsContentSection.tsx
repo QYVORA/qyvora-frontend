@@ -26,11 +26,11 @@ const TermsContentSection: React.FC = () => {
           }
           metadata={
             <span className="type-meta inline-flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+              <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
                 Effective{' '}
                 <span className="font-bold text-text-primary">{termsData.effectiveDate}</span>
               </span>
-              <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+              <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
                 Jurisdiction{' '}
                 <span className="font-bold text-text-primary">{termsData.jurisdiction}</span>
               </span>

@@ -4,7 +4,7 @@
  * High-level structures for organizing learning blocks into units and sequences.
  */
 
-import type { LearningBlock } from './blocks';
+import type { LearningBlock } from '@/shared/learning/types/blocks';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LEARNING UNIT — A single focused learning experience
@@ -81,16 +81,18 @@ export interface CourseLessonContent extends LearningSequence {
   lessonIndex: number;
 }
 
+export interface LabSimulationSettings {
+  type: 'terminal' | 'browser' | 'network';
+  config: unknown;
+}
+
 /** Attack Lab */
 export interface LabContent extends LearningSequence {
   surfaceType: 'lab';
   labId: string;
   
   /** Lab-specific settings */
-  simulation?: {
-    type: 'terminal' | 'browser' | 'network';
-    config: any;
-  };
+  simulation?: LabSimulationSettings;
 }
 
 export type SurfaceContent = BootcampRoomContent | CourseLessonContent | LabContent;

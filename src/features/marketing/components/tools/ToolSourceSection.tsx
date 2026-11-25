@@ -39,7 +39,7 @@ const ToolSourceSection: React.FC<ToolSourceSectionProps> = ({
           <div className="flex flex-col gap-6 md:gap-8">
             {examples.map((example) => (
               <div key={example.id} className="space-y-2.5">
-                <p className="text-xs font-black uppercase tracking-widest text-accent">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent">
                   {example.label}
                 </p>
                 <p className="max-w-2xl text-xs font-mono leading-relaxed text-text-muted">

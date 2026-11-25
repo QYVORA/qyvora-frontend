@@ -5,13 +5,17 @@
  * This allows dynamic block rendering based on block type.
  */
 
-import type { LearningBlock, BlockType } from '../types/blocks';
-import type { ComponentType } from 'react';
+import type { LearningBlock, BlockType } from '@/shared/learning/types/blocks';
+import type { ReactNode } from 'react';
 
 export interface BlockRendererProps<T extends LearningBlock = LearningBlock> {
   block: T;
   context?: BlockRenderContext;
 }
+
+type BlockRendererComponent = {
+  bivarianceHack(props: BlockRendererProps<LearningBlock>): ReactNode | Promise<ReactNode>;
+}['bivarianceHack'];
 
 export interface BlockRenderContext {
   /** Surface type (bootcamp, course, lab) */
@@ -22,7 +26,7 @@ export interface BlockRenderContext {
   unitId: string;
   
   /** Progress callbacks */
-  onCheckpointSubmit?: (blockId: string, answer: any) => Promise<{ correct: boolean }>;
+  onCheckpointSubmit?: (blockId: string, answer: unknown) => Promise<{ correct: boolean }>;
   onComplete?: (unitId: string) => void;
 
   /** Gamification signal — fired when a block resolves validation (quiz/flag/think). */
@@ -35,12 +39,12 @@ export interface BlockRenderContext {
   onOpenTerminal?: (options?: { initialCommands?: string[] }) => void;
 
   /** Additional surface-specific context */
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 interface BlockRegistryEntry {
   type: BlockType;
-  component: ComponentType<BlockRendererProps<any>>;
+  component: BlockRendererComponent;
   description: string;
 }
 
@@ -54,7 +58,7 @@ class BlockRegistry {
     this.registry.set(entry.type, entry);
   }
   
-  getRenderer(type: BlockType): ComponentType<BlockRendererProps<any>> | null {
+  getRenderer(type: BlockType): BlockRendererComponent | null {
     const entry = this.registry.get(type);
     return entry?.component ?? null;
   }

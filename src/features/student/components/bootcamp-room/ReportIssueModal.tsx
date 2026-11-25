@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Flag, Loader2 } from 'lucide-react';
-import request from '../../../../core/services/request';
-import { useToast } from '../../../../core/contexts/ToastContext';
-import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
+import { Flag } from 'lucide-react';
+import request from '@/core/services/request';
+import { useToast } from '@/core/contexts/ToastContext';
+import { asRecord } from '@/shared/utils/safeData';
+import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import { Button, Field, Textarea } from '@/shared/components/ui';
 
 interface Props {
   phaseId: string;
@@ -33,8 +35,15 @@ const ReportIssueModal: React.FC<Props> = ({ phaseId, roomId, stepIdx, onClose }
       });
       addToast("Issue reported, thank you!", 'success');
       onClose();
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || "Could not submit report", 'error');
+    } catch (error) {
+      const errorRecord = asRecord(error);
+      const responseRecord = asRecord(errorRecord.response);
+      const dataRecord = asRecord(responseRecord.data);
+      const apiMessage = dataRecord.error;
+      addToast(
+        typeof apiMessage === 'string' && apiMessage ? apiMessage : "Could not submit report",
+        'error',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -42,35 +51,42 @@ const ReportIssueModal: React.FC<Props> = ({ phaseId, roomId, stepIdx, onClose }
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent title={"Report Issue"} maxWidth="max-w-xl" className="shadow-none">
+      <DialogContent
+        title={"Report issue"}
+        description={"Send feedback about this room to the QYVORA team."}
+        maxWidth="max-w-xl"
+        className="shadow-none"
+      >
         <div className="flex items-center gap-2 mb-4">
           <Flag className="h-4 w-4 text-accent" />
-          <h3 className="text-sm font-black uppercase tracking-widest text-text-primary">{"Room Feedback"}</h3>
+          <span className="text-sm font-bold text-text-primary">{"Room feedback"}</span>
         </div>
         <p className="text-sm text-text-muted mb-4">
           {"Found a typo, broken image, or unclear instruction? Let us know and we'll fix it."}
         </p>
-        <textarea
-          value={issueText}
-          onChange={(e) => setIssueText(e.target.value)}
-          placeholder={"Describe the issue…"}
-          aria-label={"Room Feedback"}
-          className="w-full h-32 px-4 py-3 rounded-xl border border-border bg-bg-card text-text-primary text-sm resize-none focus:border-accent outline-none"
-          autoFocus
-        />
+        <Field label={"Room feedback"}>
+          <Textarea
+            value={issueText}
+            onChange={(e) => setIssueText(e.target.value)}
+            placeholder={"Describe the issue…"}
+            rows={5}
+            autoFocus
+          />
+        </Field>
         <div className="flex gap-3 mt-4">
-          <button
-            onClick={submit}
+          <Button
+            type="button"
+            variant="primary"
+            loading={submitting}
             disabled={submitting || !issueText.trim()}
-            className="btn-primary flex-1 py-2.5 text-sm disabled:opacity-50"
+            className="flex-1"
+            onClick={() => { void submit(); }}
           >
-            {submitting
-              ? <><Loader2 className="h-3.5 w-3.5 animate-spin inline mr-2" />{"Submitting…"}</>
-              : "Submit Report"}
-          </button>
-          <button onClick={onClose} className="btn-secondary px-4 py-2.5 text-sm">
+            {"Submit report"}
+          </Button>
+          <Button type="button" variant="secondary" onClick={onClose}>
             {"Cancel"}
-          </button>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

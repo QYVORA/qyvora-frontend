@@ -69,7 +69,7 @@ const ProgrammeHeroCard: React.FC<ProgrammeHeroCardProps> = ({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
           {mark}
           <div className="flex min-w-0 flex-col gap-2">
-            <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+            <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
               {kicker}
             </span>
             {status && (

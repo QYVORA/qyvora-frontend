@@ -4,6 +4,12 @@ import { findNode } from './filesystem';
 import { expandVars, applyGlobbing } from './parser';
 import { helpTexts } from './handlers/helpTexts';
 
+interface InternalExecutionResult extends CommandResult {
+  clearLine?: boolean;
+  exit?: boolean;
+  _stateOverride?: InternalCommandResult['stateOverride'];
+}
+
 const commandMap: Partial<Record<string, CommandHandler>> = {
   ls: handlers.ls,
   cd: handlers.cd,
@@ -170,7 +176,7 @@ const commandMap: Partial<Record<string, CommandHandler>> = {
 export function executeCommandInternal(
   inputOrStage: string | PipelineStage,
   state: TerminalState,
-): any {
+): InternalExecutionResult {
   let cmd: string;
   let args: string[];
   let stdin: string | undefined;
@@ -235,13 +241,13 @@ export function executeCommand(input: string, state: TerminalState): CommandResu
   const result = executeCommandInternal(
     { command: parts[0], args: globbedArgs },
     state,
-  ) as InternalCommandResult;
+  );
   return {
     output: result.output,
     error: result.error,
     exitCode: result.exitCode,
     _clearLine: result.clearLine,
     _exit: result.exit,
-    _stateOverride: result.stateOverride,
+    _stateOverride: result._stateOverride,
   };
 }

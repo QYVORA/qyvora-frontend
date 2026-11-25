@@ -74,7 +74,7 @@ Public routes are prerendered to static `dist/<route>/index.html` files by `vite
 - `src/prerender.tsx` → exports `prerender()` — injects per-route `<title>`, description, canonical, OG/Twitter, JSON-LD, and a `<noscript>` shell into each route's HTML.
 
 **Rules:**
-- Keep `additionalPrerenderRoutes` (vite.config.ts), `routeMetadata` (prerender.tsx), and `public/sitemap.xml` in sync.
+- Keep `additionalPrerenderRoutes` (vite.config.ts), `routeContent` (prerender.tsx), and `public/sitemap.xml` in sync.
 - Only prerender indexable public pages — never auth/dashboard/admin routes.
 - JSON-LD scripts must use the `children` field, not `props.innerHTML` (the plugin serializes props as literal attributes).
 - `index.html` must stay thin — no fallback title/description/OG/Twitter (they duplicate the prerendered head and win as "first" tags).

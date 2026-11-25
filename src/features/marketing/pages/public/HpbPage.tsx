@@ -27,7 +27,7 @@ const HpbPage = () => {
     <div className="w-full bg-canvas">
       <SEO
         title={"Hacker Protocol Bootcamp | QYVORA"}
-        description={"Train as an offensive security operator across 5 phases: hacker mindset, Linux foundations, networking, web & backend, and social engineering."}
+        description={"Learn offensive security techniques with the Hacker Protocol Bootcamp - comprehensive training for cybersecurity professionals."}
         breadcrumbName="HPB"
       />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
@@ -69,12 +69,12 @@ const HpbPage = () => {
         {/* ── What it is · Who it is for ─────────────────────────────────── */}
         <section aria-labelledby="hpb-overview-title" className="mt-14 md:mt-20">
           <div className="mb-6 md:mb-8">
-            <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+            <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
               {"The programme"}
             </span>
             <h2
               id="hpb-overview-title"
-              className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+              className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
             >
               {"Understand systems before tools"}
             </h2>
@@ -82,13 +82,13 @@ const HpbPage = () => {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
             <Card className="flex flex-col gap-3 p-6 md:p-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"What it is"}
               </span>
               <p className="type-body text-text-secondary">{HPB.overview}</p>
             </Card>
             <Card className="flex flex-col gap-3 p-6 md:p-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"Who it is for"}
               </span>
               <p className="type-body text-text-secondary">{HPB.audience}</p>
@@ -96,7 +96,7 @@ const HpbPage = () => {
           </div>
 
           <Card className="mt-4 flex flex-col gap-4 p-6 md:p-8">
-            <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+            <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
               {"What it covers"}
             </span>
             <ul className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
@@ -116,12 +116,12 @@ const HpbPage = () => {
         {/* ── Curriculum ──────────────────────────────────────────────────── */}
         <section className="mt-14 md:mt-20" aria-labelledby="hpb-phases-heading">
           <div className="mb-6 md:mb-8">
-            <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+            <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
               {"The curriculum"}
             </span>
             <h2
               id="hpb-phases-heading"
-              className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+              className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
             >
               {"Five phases, nineteen rooms"}
             </h2>
@@ -130,7 +130,7 @@ const HpbPage = () => {
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {(phases).map((phase) => {
               const phaseNumber = Number(phase.id.replace('phase', '').padStart(2, '0'));
               const rooms = Reflect.has(phase, 'rooms') ? phase.rooms : [];
@@ -164,12 +164,12 @@ const HpbPage = () => {
         {/* ── Rooms by phase ──────────────────────────────────────────────── */}
         <section className="mt-14 md:mt-20" aria-labelledby="hpb-rooms-heading">
           <div className="mb-6 md:mb-8">
-            <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+            <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
               {"Room index"}
             </span>
             <h2
               id="hpb-rooms-heading"
-              className="type-h2 mt-2 font-black uppercase tracking-tight text-text-primary"
+              className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
             >
               {"Rooms by phase"}
             </h2>
@@ -187,7 +187,7 @@ const HpbPage = () => {
                     <span className="type-label shrink-0 uppercase tracking-[0.12em] text-text-tertiary">
                       {`Phase ${phase.id.replace('phase', '')}`}
                     </span>
-                    <span className="text-sm font-black uppercase tracking-tight text-text-primary md:text-base">
+                    <span className="text-sm font-bold tracking-tight text-text-primary md:text-base">
                       {phase.title}
                     </span>
                   </span>
@@ -230,12 +230,12 @@ const HpbPage = () => {
         <section aria-labelledby="hpb-ethics-title" className="mt-14 md:mt-20">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
             <Card className="flex flex-col gap-4 p-6 md:p-8">
-              <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+              <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
                 {"Ethics & responsibility"}
               </span>
               <h2
                 id="hpb-ethics-title"
-                className="type-h3 font-black uppercase tracking-tight text-text-primary"
+                className="type-h3 font-bold tracking-tight text-text-primary"
               >
                 {"Learn responsibly"}
               </h2>

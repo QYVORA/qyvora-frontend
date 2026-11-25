@@ -8,6 +8,15 @@ import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
 import type { RoomQuizResponse } from '@/core/services/responseSchemas';
 import type { RoomQuiz, QuizQuestion } from './types';
 
+const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return undefined;
+  const response = error.response;
+  if (typeof response !== 'object' || response === null || !('data' in response)) return undefined;
+  const data = response.data;
+  if (typeof data !== 'object' || data === null || !('error' in data)) return undefined;
+  return typeof data.error === 'string' ? data.error : undefined;
+};
+
 interface QuizModalProps {
   moduleId: string;
   roomId: string;
@@ -95,8 +104,8 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
       } else {
         addToast(`Score: ${score}% · need 70% to pass`, 'info');
       }
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || 'Could not submit quiz.', 'error');
+    } catch (err: unknown) {
+      addToast(getApiErrorMessage(err) || 'Could not submit quiz.', 'error');
     } finally {
       submittingRef.current = false;
       setSubmitting(false);

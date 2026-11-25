@@ -6,9 +6,10 @@ import type { SectionStatus } from '../../pages/AdminDashboardPage';
 import { StatCard, DataTable } from '@/shared/components/dashboard';
 import type { Column } from '@/shared/components/dashboard';
 import { ErrorState } from '@/shared/components/ui';
+import type { AdminSecuritySummary } from '@/core/services/responseSchemas';
 
 interface SecurityTabProps {
-  securitySummary: any;
+  securitySummary: AdminSecuritySummary | null;
   securityEvents: SecurityEventItem[];
   summaryStatus?: SectionStatus;
   eventsStatus?: SectionStatus;

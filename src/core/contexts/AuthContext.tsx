@@ -54,7 +54,7 @@ interface User {
   onboardingSkippedAt: string | null;
    recoveryTokenAcknowledgedAt: string | null;
    handleNeedsUpdate: boolean;
-   preferences?: Record<string, any>;
+    preferences?: Record<string, unknown>;
 }
 
 /**
@@ -103,7 +103,7 @@ interface BackendUser {
   onboardingSkippedAt?: string;
   recoveryTokenAcknowledgedAt?: string;
   handleNeedsUpdate?: boolean;
-  preferences?: Record<string, any>;
+  preferences?: Record<string, unknown>;
 }
 
 // ─── Context creation ─────────────────────────────────────────────────────────

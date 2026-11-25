@@ -102,7 +102,7 @@ const LeaderboardPage = () => {
                 key={p.key}
                 onClick={() => handlePeriodChange(p.key)}
                 aria-pressed={period === p.key}
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
                   period === p.key
                     ? 'bg-accent text-on-accent'
                     : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
@@ -118,7 +118,7 @@ const LeaderboardPage = () => {
               <button
                 onClick={() => handleCohortChange(null)}
                 aria-pressed={!cohortId}
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
                   !cohortId
                     ? 'bg-accent text-on-accent'
                     : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
@@ -132,7 +132,7 @@ const LeaderboardPage = () => {
                   key={cohort.id}
                   onClick={() => handleCohortChange(cohort.id)}
                   aria-pressed={cohortId === cohort.id}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-black uppercase tracking-widest transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
                     cohortId === cohort.id
                       ? 'bg-accent text-on-accent'
                       : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
@@ -221,7 +221,7 @@ const LeaderboardRestSection: React.FC<LeaderboardRestSectionProps> = ({
   onLoadMore,
 }) => (
   <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
-    <div className="hidden md:grid grid-cols-[48px_1fr_140px_100px_80px] gap-4 px-6 py-3 border-b border-border-subtle type-meta font-black uppercase tracking-widest text-text-muted/50">
+    <div className="hidden md:grid grid-cols-[48px_1fr_140px_100px_80px] gap-4 px-6 py-3 border-b border-border-subtle type-meta font-bold uppercase tracking-widest text-text-muted/50">
       <span>{"#"}</span>
       <span>{"Operator"}</span>
       <span>{"Rank"}</span>
@@ -246,7 +246,7 @@ const LeaderboardRestSection: React.FC<LeaderboardRestSectionProps> = ({
               anonymousLabel={"Operators"}
               youLabel="You"
               roomsLabel={"rooms"}
-              avatarShape="rounded-xl"
+              avatarShape="rounded-md"
               normalBorderColor="border-border-subtle"
             />
           </motion.div>

@@ -3,13 +3,20 @@ import { IconLock } from '@/shared/components/icons';
 import ScrollReveal from '../../../../shared/components/ScrollReveal';
 import RoomCard from './RoomCard';
 import PhaseHeroSection from './PhaseHeroSection';
-import { BOOTCAMP_CONFIG } from '../../constants/learningStructure';
+import { BOOTCAMP_CONFIG, type BootcampPhase } from '@/features/student/constants/learningStructure';
+import type { Module, Room } from '@/features/student/components/bootcamp-course/types';
+
+interface ModuleProgress {
+  progress?: number;
+  roomsCompleted?: number;
+  roomsTotal?: number;
+}
 
 interface PhaseSectionProps {
   bootcampId: string;
-  mod: any;
+  mod: Module;
   modIdx: number;
-  moduleProgressMap: Map<number, any>;
+  moduleProgressMap: Map<number, ModuleProgress>;
 }
 
 const PhaseSection: React.FC<PhaseSectionProps> = ({
@@ -25,7 +32,7 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
   const isLocked = mod.locked;
   const isComplete = progress === 100;
 
-  const configPhase = (BOOTCAMP_CONFIG.phases).find(
+  const configPhase: BootcampPhase = (BOOTCAMP_CONFIG.phases).find(
     (p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase()
   ) || BOOTCAMP_CONFIG.phases[modIdx];
 
@@ -59,7 +66,7 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-              {(mod.rooms || []).map((room: any, roomIdx: number) => {
+              {(mod.rooms || []).map((room: Room, roomIdx: number) => {
                 const configRoom = (configPhase.rooms).find(
                   (r) => r.title.toLowerCase() === String(room.title || '').toLowerCase()
                 ) || configPhase.rooms[roomIdx];

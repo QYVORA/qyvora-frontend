@@ -36,7 +36,7 @@ const NotFoundPage = () => {
           >
             404
           </span>
-          <h1 className="mt-4 text-2xl font-black uppercase tracking-tight text-text-primary md:text-3xl">
+          <h1 className="mt-4 text-3xl font-bold text-text-primary md:text-4xl lg:text-5xl">
             {"Lost in the Network?"}
           </h1>
           <p className="mx-auto mt-4 max-w-md font-mono text-sm leading-relaxed text-text-secondary md:text-base">

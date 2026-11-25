@@ -9,6 +9,15 @@ import Input from '@/shared/components/ui/Input';
 
 const HANDLE_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}[a-zA-Z0-9]$/;
 
+const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return undefined;
+  const response = error.response;
+  if (typeof response !== 'object' || response === null || !('data' in response)) return undefined;
+  const data = response.data;
+  if (typeof data !== 'object' || data === null || !('error' in data)) return undefined;
+  return typeof data.error === 'string' ? data.error : undefined;
+};
+
 const UsernameChangeModal = () => {
   const { user, refreshMe } = useAuth();
   const [open, setOpen] = useState(false);
@@ -36,8 +45,8 @@ const UsernameChangeModal = () => {
       await request.post('/auth/update-handle', { handle: clean });
       await refreshMe();
       setOpen(false);
-    } catch (err: any) {
-      setError(err?.response?.data?.error || "Failed to update handle. Try again.");
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err) || "Failed to update handle. Try again.");
     } finally {
       setSaving(false);
     }

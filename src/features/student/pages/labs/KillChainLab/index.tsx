@@ -156,7 +156,7 @@ const KillChainLab = () => {
               description: s.description,
               difficulty: s.difficulty,
               meta: (
-                <span className="text-xs font-black uppercase tracking-widest text-accent">
+                <span className="text-xs font-bold uppercase tracking-normal text-accent">
                   {locked
                     ? loadError || !cpCost
                       ? 'Unlock unavailable'
@@ -221,7 +221,7 @@ const KillChainLab = () => {
               <div className="rounded-2xl border border-border/50 bg-bg-card p-4 md:p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <Target className="w-4 h-4 text-accent" />
-                  <span className="text-xs font-black uppercase tracking-widest text-accent">Kill Chain Progress</span>
+                  <span className="text-xs font-bold uppercase tracking-normal text-accent">Kill Chain Progress</span>
                 </div>
                 <KillChainDiagramSimple
                   phases={(activeScenario.phases).map((p) => p.name)}

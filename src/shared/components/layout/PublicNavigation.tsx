@@ -148,13 +148,13 @@ const PublicNavigation: React.FC = () => {
   );
 
   const mobileAccount = user ? (
-    <div className="rounded-xl border border-border-subtle bg-surface p-2">
+    <div className="rounded-md border border-border-subtle bg-surface p-2">
       <button
         type="button"
         onClick={() => setAccountOpen((current) => !current)}
         aria-expanded={accountOpen}
         aria-controls="public-mobile-account-panel"
-        className="flex min-h-[60px] w-full items-center gap-[14px] rounded-xl px-2 text-left transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+        className="flex min-h-[60px] w-full items-center gap-[14px] rounded-md px-2 text-left transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
       >
         <Avatar name={userDisplayName} size={60} shape="square" />
         <span className="min-w-0 flex-1">
@@ -183,7 +183,7 @@ const PublicNavigation: React.FC = () => {
                 key={item.key}
                 to={item.to}
                 onClick={closeMenu}
-                className="flex min-h-[56px] items-center gap-5 rounded-xl px-2 text-[18px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                className="flex min-h-[56px] items-center gap-5 rounded-md px-2 text-[18px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
               >
                 <Icon className="h-[24px] w-[24px] shrink-0 text-text-muted" strokeWidth={1.8} aria-hidden="true" />
                 <span className="flex-1 truncate">{item.label}</span>
@@ -194,7 +194,7 @@ const PublicNavigation: React.FC = () => {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex min-h-[56px] w-full items-center gap-5 rounded-xl px-2 text-left text-[18px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+            className="flex min-h-[56px] w-full items-center gap-5 rounded-md px-2 text-left text-[18px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
           >
             <LogOut className="h-[24px] w-[24px] shrink-0 text-text-muted" strokeWidth={1.8} aria-hidden="true" />
             <span className="flex-1 truncate">Log out</span>

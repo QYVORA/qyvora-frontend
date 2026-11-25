@@ -1,7 +1,8 @@
+import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
 import { Globe, Radio, Server, GitBranch } from 'lucide-react';
 import { IconSearch, IconWarning, IconEye, IconShield } from '@/shared/components/icons';
-import { Section, Heading, SubHeading, Body, Highlight, CodeBlock, TerminalBlock, PhaseCard, FeatureCard, StatCard, BulletList, CTA, InlineDiagram } from './shared';
+import { Section, Heading, SubHeading, Body, Highlight, TerminalBlock, PhaseCard, FeatureCard, BulletList, CTA, InlineDiagram } from './shared';
 
 export const AttackersDiscoverCompaniesBlog: React.FC = () => {
   return (
@@ -139,7 +140,7 @@ vpn.target.com`} />
           This is where reconnaissance becomes dangerous. Attackers scan for <Highlight>exposed paths</Highlight>, common files and directories that should never be publicly accessible but often are:
         </Body>
 
-        <CodeBlock code={`/.env                # Environment variables. API keys, DB credentials, secrets
+        <IdeBlock code={`/.env                # Environment variables. API keys, DB credentials, secrets
 /.git/config         # Git repository disclosure, full source code leak
 /admin               # Admin panel, often default credentials
 /backup              # Backup archives, entire database dumps

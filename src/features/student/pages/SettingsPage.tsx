@@ -17,6 +17,21 @@ import { usePreferences } from '../../../shared/hooks/usePreferences';
 import { useThemeContext, LIGHT_THEME_ENABLED } from '../../../core/contexts/ThemeContext';
 import { SETTINGS_SECTIONS, type SettingsSectionId } from '../constants/settingsSections';
 
+interface UserSession {
+  id: string;
+  userAgent?: string;
+  isCurrent?: boolean;
+  ipAddress?: string;
+  createdAt: string;
+}
+
+interface RequestError {
+  response?: { data?: { error?: string } };
+}
+
+const asRequestError = (error: unknown): RequestError =>
+  error !== null && typeof error === 'object' ? error as RequestError : {};
+
 const INPUT_CLS = 'w-full rounded-md border border-border bg-canvas px-4 py-3 text-sm text-text-primary placeholder:text-text-muted outline-none transition-colors focus:border-accent';
 
 const LABEL_CLS = 'mb-1.5 block text-[13px] font-medium text-text-muted';
@@ -36,10 +51,6 @@ const PasswordField: React.FC<{ name: string; placeholder?: string; label: strin
     </div>
   );
 };
-
-const Toggle: React.FC<{ label: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }> = ({ label, checked, onChange, disabled }) => (
-  <Switch checked={checked} onCheckedChange={onChange} label={label} disabled={disabled} />
-);
 
 const SettingsRow: React.FC<{ label: string; description?: string; children: React.ReactNode }> = ({ label, description, children }) => (
   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6 py-4">
@@ -92,7 +103,7 @@ const Settings: React.FC = () => {
   const [regenerating, setRegenerating] = useState(false);
   const [confirmRegenerate, setConfirmRegenerate] = useState(false);
   const [dataSaver, setDataSaver] = useState(getDataSaverEnabled());
-  const [sessions, setSessions] = useState<any[]>([]);
+  const [sessions, setSessions] = useState<UserSession[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -125,7 +136,7 @@ const Settings: React.FC = () => {
   useEffect(() => {
     let mounted = true;
     request.get<{ sessions?: unknown[] }>('/profile/sessions')
-      .then((res) => { if (mounted) setSessions(res.data.sessions || []); })
+      .then((res) => { if (mounted) setSessions((res.data.sessions as UserSession[] | undefined) || []); })
       .catch((err) => { console.warn('[Settings] sessions failed:', err?.response?.status || err?.message); })
       .finally(() => { if (mounted) setLoadingSessions(false); });
     return () => { mounted = false; };
@@ -145,9 +156,9 @@ const Settings: React.FC = () => {
       await request.put('/profile/password', { currentPassword, newPassword });
       addToast("Password updated successfully.", 'success');
       form.reset();
-    } catch (err: any) {
+    } catch (err) {
       setShakeCurrentPwd(true);
-      addToast(err?.response?.data?.error || "Password change failed.", 'error');
+      addToast(asRequestError(err).response?.data?.error || "Password change failed.", 'error');
     } finally { setChangingPwd(false); }
   };
 
@@ -181,8 +192,8 @@ const Settings: React.FC = () => {
       setRecoveryAcked(false);
       setRecoveryCreatedAt(res.data.createdAt || new Date().toISOString());
       addToast("New recovery token generated.", 'success');
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || "Failed to generate token.", 'error');
+    } catch (err) {
+      addToast(asRequestError(err).response?.data?.error || "Failed to generate token.", 'error');
     } finally { setRegenerating(false); }
   };
 
@@ -209,8 +220,8 @@ const Settings: React.FC = () => {
       await request.delete('/profile/account');
       addToast("Account deleted successfully.", 'success');
       window.location.href = '/';
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || "Failed to delete account.", 'error');
+    } catch (err) {
+      addToast(asRequestError(err).response?.data?.error || "Failed to delete account.", 'error');
     } finally { setDeleting(false); setConfirmDelete(false); }
   };
 
@@ -298,10 +309,10 @@ const Settings: React.FC = () => {
                   </SettingsRow>
                 )}
                 <SettingsRow label={"Compact Mode"} description={"Reduce spacing and padding throughout the interface"}>
-                  <Toggle label={"Compact Mode"} checked={preferences.display.compactMode} onChange={(v) => updateDisplay('compactMode', v)} disabled={prefsSaving} />
+                  <Switch label={"Compact Mode"} checked={preferences.display.compactMode} onCheckedChange={(v) => updateDisplay('compactMode', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Animations"} description={"Enable motion and transition effects"}>
-                  <Toggle label={"Animations"} checked={preferences.display.showAnimations} onChange={(v) => updateDisplay('showAnimations', v)} disabled={prefsSaving} />
+                  <Switch label={"Animations"} checked={preferences.display.showAnimations} onCheckedChange={(v) => updateDisplay('showAnimations', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Font Size"}>
                   <SelectField id="settings-font-size" ariaLabel={"Font Size"} value={preferences.display.fontSize} onChange={(v) => updateDisplay('fontSize', v)}>
@@ -311,7 +322,7 @@ const Settings: React.FC = () => {
                   </SelectField>
                 </SettingsRow>
                 <SettingsRow label={"Data Saver"} description={"Limit API responses to reduce bandwidth usage"}>
-                  <Toggle label={"Data Saver"} checked={dataSaver} onChange={handleDataSaverToggle} />
+                  <Switch label={"Data Saver"} checked={dataSaver} onCheckedChange={handleDataSaverToggle} />
                 </SettingsRow>
               </div>
             </div>
@@ -322,22 +333,22 @@ const Settings: React.FC = () => {
             <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
               <div>
                 <SettingsRow label={"Email notifications"} description={"Receive email notifications"}>
-                  <Toggle label={"Email notifications"} checked={preferences.notifications.email} onChange={(v) => updateNotification('email', v)} disabled={prefsSaving} />
+                  <Switch label={"Email notifications"} checked={preferences.notifications.email} onCheckedChange={(v) => updateNotification('email', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Push notifications"} description={"Receive push notifications"}>
-                  <Toggle label={"Push notifications"} checked={preferences.notifications.push} onChange={(v) => updateNotification('push', v)} disabled={prefsSaving} />
+                  <Switch label={"Push notifications"} checked={preferences.notifications.push} onCheckedChange={(v) => updateNotification('push', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Mission updates"} description={"Lab and mission updates"}>
-                  <Toggle label={"Mission updates"} checked={preferences.notifications.courseUpdates} onChange={(v) => updateNotification('courseUpdates', v)} disabled={prefsSaving} />
+                  <Switch label={"Mission updates"} checked={preferences.notifications.courseUpdates} onCheckedChange={(v) => updateNotification('courseUpdates', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"CP alerts"} description={"CyberPoints alerts"}>
-                  <Toggle label={"CP alerts"} checked={preferences.notifications.competitiveEvents} onChange={(v) => updateNotification('competitiveEvents', v)} disabled={prefsSaving} />
+                  <Switch label={"CP alerts"} checked={preferences.notifications.competitiveEvents} onCheckedChange={(v) => updateNotification('competitiveEvents', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Marketing emails"} description={"Product and service updates"}>
-                  <Toggle label={"Marketing emails"} checked={preferences.notifications.newBlogs} onChange={(v) => updateNotification('newBlogs', v)} disabled={prefsSaving} />
+                  <Switch label={"Marketing emails"} checked={preferences.notifications.newBlogs} onCheckedChange={(v) => updateNotification('newBlogs', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"System updates"} description={"Platform and system notifications"}>
-                  <Toggle label={"System updates"} checked={preferences.notifications.systemUpdates} onChange={(v) => updateNotification('systemUpdates', v)} disabled={prefsSaving} />
+                  <Switch label={"System updates"} checked={preferences.notifications.systemUpdates} onCheckedChange={(v) => updateNotification('systemUpdates', v)} disabled={prefsSaving} />
                 </SettingsRow>
               </div>
             </div>
@@ -361,13 +372,13 @@ const Settings: React.FC = () => {
                     className="w-24 rounded-md border border-border bg-canvas px-3 py-2.5 text-center text-sm font-medium tabular-nums text-text-primary outline-none focus:border-accent" />
                 </SettingsRow>
                 <SettingsRow label={"Show Hints"} description={"Display hints and suggestions during learning"}>
-                  <Toggle label={"Show Hints"} checked={preferences.learning.showHints} onChange={(v) => updateLearning('showHints', v)} disabled={prefsSaving} />
+                  <Switch label={"Show Hints"} checked={preferences.learning.showHints} onCheckedChange={(v) => updateLearning('showHints', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Auto-play Videos"} description={"Automatically play video content"}>
-                  <Toggle label={"Auto-play Videos"} checked={preferences.learning.autoPlayVideos} onChange={(v) => updateLearning('autoPlayVideos', v)} disabled={prefsSaving} />
+                  <Switch label={"Auto-play Videos"} checked={preferences.learning.autoPlayVideos} onCheckedChange={(v) => updateLearning('autoPlayVideos', v)} disabled={prefsSaving} />
                 </SettingsRow>
                 <SettingsRow label={"Show Code Examples"} description={"Display code examples alongside explanations"}>
-                  <Toggle label={"Show Code Examples"} checked={preferences.learning.showCodeExamples} onChange={(v) => updateLearning('showCodeExamples', v)} disabled={prefsSaving} />
+                  <Switch label={"Show Code Examples"} checked={preferences.learning.showCodeExamples} onCheckedChange={(v) => updateLearning('showCodeExamples', v)} disabled={prefsSaving} />
                 </SettingsRow>
               </div>
             </div>

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Send, Building2, Globe, Phone, User as UserIcon } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
-import request from '../../../core/services/request';
-import { Dialog, DialogContent } from '../../../shared/components/ui/Dialog';
-import Button from '../../../shared/components/ui/Button';
-import Input from '../../../shared/components/ui/Input';
+import request from '@/core/services/request';
+import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import Button from '@/shared/components/ui/Button';
+import { Field, InlineAlert, Input, Textarea } from '@/shared/components/ui';
 
 const SERVICE_REQUEST_MODAL_EVENT = 'qyvora:open-service-request-modal';
 
@@ -67,7 +67,7 @@ const ServiceRequestModalHost: React.FC = () => {
             <div className="flex h-14 w-14 items-center justify-center">
               <IconCheck size={28} className="text-accent" />
             </div>
-            <h3 className="type-h3 font-black uppercase tracking-tight text-text-primary">{"Request Received"}</h3>
+            <h3 className="text-lg font-bold text-text-primary">{"Request received"}</h3>
             <p className="text-sm text-text-muted">
               {"Your request has been received. We'll contact you shortly."}
             </p>
@@ -84,7 +84,7 @@ const ServiceRequestModalHost: React.FC = () => {
             <div className="rounded-lg border border-border-subtle bg-surface-raised px-4 py-3">
               <p className="text-xs font-mono leading-relaxed text-text-secondary">
                 {packageTier
-                  ? <>{"Assessment requested for "}<span className="font-black text-accent">{packageTier}</span>{"."}</>
+                  ? <>{"Assessment requested for "}<span className="font-bold text-accent">{packageTier}</span>{"."}</>
                   : "Describe your needs and we'll get back to you."}
               </p>
             </div>
@@ -171,23 +171,19 @@ const ServiceRequestModalHost: React.FC = () => {
               </div>
 
               {/* Message / Notes */}
-              <div className="space-y-2">
-                <label htmlFor="sr-message" className="type-label block uppercase tracking-[0.12em] text-text-tertiary">
-                  {"Optional Notes / Message"}
-                </label>
-                <textarea
+              <Field label={"Optional notes / message"}>
+                <Textarea
                   id="sr-message"
                   name="message"
                   rows={4}
                   placeholder="Describe your project scope, timeline, or any specific security concerns..."
-                  className="w-full min-h-[44px] bg-surface border border-border-subtle rounded-xl py-3 px-4 text-body-sm text-text-primary placeholder:text-text-tertiary outline-none transition-[border-color,box-shadow] focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent resize-none"
                 />
-              </div>
+              </Field>
 
               {status === 'error' && (
-                <p className="text-xs text-danger font-mono">
+                <InlineAlert variant="danger">
                   {"Failed to send request. Please try again."}
-                </p>
+                </InlineAlert>
               )}
 
               <Button

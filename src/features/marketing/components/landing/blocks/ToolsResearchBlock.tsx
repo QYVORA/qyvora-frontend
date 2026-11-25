@@ -13,13 +13,13 @@ const ToolsResearchBlock: React.FC = () => {
     {
       key: 'tools',
       to: '/tools',
-      icon: <Wrench className="h-5 w-5" aria-hidden="true" />,
+      icon: <Wrench className="h-6 w-6" aria-hidden="true" />,
       cta: 'Browse the tools',
     },
     {
       key: 'research',
       to: '/blogs',
-      icon: <FlaskConical className="h-5 w-5" aria-hidden="true" />,
+      icon: <FlaskConical className="h-6 w-6" aria-hidden="true" />,
       cta: 'Read the research',
     },
   ];
@@ -41,8 +41,8 @@ const ToolsResearchBlock: React.FC = () => {
 
         <div className="grid gap-4 md:grid-cols-2">
           {tiles.map((tile) => (
-            <Card key={tile.key} to={tile.to} interactive className="flex min-h-[120px] items-center gap-4 p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center text-accent">
+            <Card key={tile.key} to={tile.to} interactive className="flex min-h-[160px] items-center gap-4 p-8">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center text-accent">
                 {tile.icon}
               </span>
               <span className="flex flex-1 items-center justify-between gap-3">

@@ -47,7 +47,7 @@ const ChangePasswordPage: React.FC = () => {
       } else {
         navigate('/dashboard');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       const msg = sanitizeError(err, 'password');
       addToast(msg, 'error');
     } finally {

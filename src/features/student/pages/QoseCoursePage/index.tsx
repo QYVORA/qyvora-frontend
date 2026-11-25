@@ -3,9 +3,9 @@ import { ArrowRight, CheckCircle2, Lock } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
-import { Card } from '@/shared/components/ui/Card';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
+import { LearningCard } from '@/shared/components/learning/LearningCard';
 import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import { usePageDataReady } from '@/shared/components/PageLoader';
@@ -209,23 +209,18 @@ const QoseCoursePage = () => {
       >
         <div className="space-y-6">
           {phaseViews.map((phase) => (
-            <Card key={phase.id} className="flex flex-col gap-5 p-5 md:p-6">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">
-                    {phase.codename}
-                  </p>
-                  <h2 className="mt-1 text-lg font-bold text-text-primary">{phase.title}</h2>
-                </div>
-                {phase.completed ? (
-                  <Badge variant="success" size="sm">
-                    <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
-                    Complete
-                  </Badge>
-                ) : (
-                  <Badge variant="accent" size="sm">{phase.progress}%</Badge>
-                )}
-              </div>
+            <div key={phase.id} className="space-y-5">
+              <LearningCard
+                type="bootcamp"
+                title={phase.title}
+                description={phase.codename}
+                image={qoseLogo}
+                imageAlt="QOSE badge"
+                view="expanded"
+                progress={phase.progress}
+                badgeText={phase.completed ? 'Complete' : 'In progress'}
+                showAction={false}
+              />
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 {phase.modules.map((module) => (
@@ -284,7 +279,7 @@ const QoseCoursePage = () => {
                   </div>
                 ))}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </LearningWorkspaceShell>

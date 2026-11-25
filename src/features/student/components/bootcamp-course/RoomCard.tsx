@@ -2,13 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { IconCheck, IconLock, IconArrowRight } from '@/shared/components/icons';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
+import type { Room } from '@/features/student/components/bootcamp-course/types';
+import type { BootcampPhase, LearningRoomMeta } from '@/features/student/constants/learningStructure';
 
 interface RoomCardProps {
   bootcampId: string;
-  room: any;
+  room: Room;
   roomIdx: number;
-  configPhase: any;
-  configRoom: any;
+  configPhase?: BootcampPhase;
+  configRoom?: Partial<LearningRoomMeta>;
 }
 
 const RoomCard: React.FC<RoomCardProps> = ({

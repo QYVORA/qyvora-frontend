@@ -172,7 +172,7 @@ const CertificatesPage = () => {
                               className="h-14 w-14 shrink-0 object-contain"
                             />
                             <span
-                              className={`rounded-md px-2 py-0.5 text-[10px] font-black uppercase tracking-widest ${
+                              className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-normal ${
                                 revoked
                                   ? 'bg-danger/10 text-danger'
                                   : 'bg-accent/10 text-accent'
@@ -183,7 +183,7 @@ const CertificatesPage = () => {
                           </div>
 
                           <div className="min-w-0">
-                            <p className="text-sm font-black uppercase tracking-tight text-text-primary">
+                            <p className="text-sm font-bold uppercase tracking-tight text-text-primary">
                               {credential.programName || 'QYVORA program'}
                             </p>
                             <p className="mt-1 text-xs text-text-muted">
@@ -193,7 +193,7 @@ const CertificatesPage = () => {
                           </div>
 
                           <div className="min-w-0">
-                            <p className="text-[10px] font-black uppercase tracking-widest text-text-tertiary">
+                            <p className="text-[10px] font-bold uppercase tracking-normal text-text-tertiary">
                               Credential ID
                             </p>
                             <p className="truncate font-mono text-xs text-text-secondary">

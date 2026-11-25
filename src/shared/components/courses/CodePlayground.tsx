@@ -66,8 +66,9 @@ const CodePlayground: React.FC<CodePlaygroundProps> = ({
       } else if (expectedOutput !== undefined) {
         setOutput(`${result}\n\n${"✓ Output matches expected!"}`);
       }
-    } catch (e: any) {
-      setError(e.message || "Execution error");
+    } catch (e) {
+      const error = e as { message?: string };
+      setError(error.message || "Execution error");
     }
   };
 

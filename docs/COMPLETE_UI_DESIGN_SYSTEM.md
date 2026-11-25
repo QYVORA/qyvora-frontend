@@ -1,12 +1,12 @@
 # QYVORA Frontend — Complete UI Design System Specification
 
-> **App surfaces:** the signed-in app (`AppShell`, `AdminLayout`, profiles, learning, settings) uses [App UI System v2](APP-UI-SYSTEM.md). That document overrides this page for app files; public marketing UI follows this page.
+> **Source of truth:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. Legacy examples below are historical reference only.
 
 
 **Version:** 1.0  
 **Last Updated:** 2024  
-**Status:** ✅ Production Implementation  
-**Source of Truth:** This document + `src/styles/index.css` + existing component implementations
+**Status:** Historical reference only — do not use for new UI
+**Source of Truth:** [App UI System v2](APP-UI-SYSTEM.md) + `src/styles/index.css` + existing component implementations
 
 ---
 
@@ -35,7 +35,7 @@ This document is the **complete, measurable, implementation-aware specification*
 
 **QYVORA is:**
 - **Dark, terminal-born** — Near-black backgrounds (#000000), surfaces lift in tiny steps
-- **Monospaced typography** — JetBrains Mono everywhere, Space Grotesk for headings only
+- **Unified typography** — Ubuntu for UI text and headings, JetBrains Mono for code and terminal output
 - **Single green accent** — #06B66F exclusively, never another green
 - **Minimal decoration** — No purple gradients, no emoji icons, no heavy drop shadows
 - **Technical precision** — Exact measurements, consistent patterns, predictable behavior
@@ -203,10 +203,10 @@ Everywhere else: **USE TAILWIND UTILITIES**
 ```
 
 **Critical Rules:**
-- Body text is ALWAYS `font-mono` (JetBrains Mono)
-- Headings are ALWAYS `font-display` (Space Grotesk) — applied automatically via base CSS
-- **NEVER add `font-display` class manually** — it's already on all heading elements
-- All headings are ALWAYS `font-black` (900 weight), NEVER `font-bold`
+- UI text is Ubuntu 400/500/700
+- JetBrains Mono is only for code, paths, IPs, tokens and terminal output
+- **NEVER add `font-display` class manually**
+- All headings are weight 700 (`font-bold`) and sentence case
 
 ### Micro Type Scale (Tokens)
 
@@ -227,7 +227,7 @@ Everywhere else: **USE TAILWIND UTILITIES**
 
 ### Heading Scale — Canonical Variants
 
-All headings: `font-black` (900), `font-display` (Space Grotesk — automatic), never use `font-bold`
+All headings: weight 700 (`font-bold`), sentence case, Ubuntu (automatic), never use `font-display`
 
 #### h1 (Page Titles)
 
@@ -262,7 +262,7 @@ text-2xl md:text-3xl lg:text-4xl
 
 **Canonical Pattern:**
 ```css
-text-kicker font-black uppercase tracking-[0.3em] text-accent
+text-kicker uppercase tracking-[0.3em] text-accent
 ```
 
 Alternative (narrower 3-way label): `text-tiny` acceptable
@@ -280,11 +280,11 @@ leading-[2] md:leading-[2.2] mb-6 md:mb-8
 **Critical:** Never `leading-relaxed` on walkthrough text — always `leading-[2] md:leading-[2.2]`
 
 **Walkthrough Headings** (via `CodeBlockRenderer` markdown — must match blog heading components):
-- **h2:** `text-2xl md:text-4xl font-black uppercase tracking-tight mb-6 md:mb-8 text-text-primary`
-- **h3:** `text-xl md:text-2xl font-black uppercase tracking-tight mb-5 md:mb-6 text-accent`
-- **h4:** `text-base md:text-lg font-black uppercase tracking-tight mb-4 mt-4 text-text-primary`
+- **h2:** `text-2xl md:text-4xl font-bold tracking-tight mb-6 md:mb-8 text-text-primary`
+- **h3:** `text-xl md:text-2xl font-bold tracking-tight mb-5 md:mb-6 text-accent`
+- **h4:** `text-base md:text-lg font-bold tracking-tight mb-4 mt-4 text-text-primary`
 
-All: `font-black uppercase tracking-tight`, no `leading-snug`, no `max-w-none` on headings
+All: `font-bold` sentence case, no `leading-snug`, no `max-w-none` on headings
 
 ### Code / Terminal Text
 
@@ -465,6 +465,7 @@ Use `wc-*` classes, NEVER ad-hoc `max-w-*`:
 | Class | Max Width | Usage |
 |-------|-----------|-------|
 | `.wc-prose` | `64rem` | Narrative text (technical reading width) |
+| `.wc-cta` | `64rem` | Final CTA and programme conversion cards |
 | `.wc-code` | `56rem` | Code blocks |
 | `.wc-terminal` | `56rem` | Terminal displays |
 | `.wc-diagram` | `52rem` | Flow diagrams |

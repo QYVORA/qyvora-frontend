@@ -130,7 +130,7 @@ const OsintLab = () => {
               description: challenge.description,
               difficulty: challenge.difficulty,
               meta: (
-                <span className="text-xs font-black uppercase tracking-widest text-accent">
+                <span className="text-xs font-bold uppercase tracking-normal text-accent">
                   {locked
                     ? loadError || !cpCost
                       ? 'Unlock unavailable'
@@ -194,7 +194,7 @@ const OsintLab = () => {
             />
 
             <div className="rounded-2xl border border-border/50 bg-bg-card p-4 mb-2">
-              <p className="text-sm font-black text-text-primary mb-1">Target: {activeChallenge.targetName}</p>
+              <p className="text-sm font-bold text-text-primary mb-1">Target: {activeChallenge.targetName}</p>
               <p className="text-sm text-text-muted font-mono">{activeChallenge.targetDescription}</p>
             </div>
 

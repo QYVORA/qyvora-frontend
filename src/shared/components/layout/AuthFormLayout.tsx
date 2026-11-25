@@ -18,7 +18,7 @@ const AuthFormLayout: React.FC<AuthFormLayoutProps> = ({ children }) => {
 
   return (
     <div
-      className="relative h-dvh w-full overflow-hidden bg-canvas md:grid md:grid-cols-2"
+      className="relative min-h-dvh w-full overflow-hidden bg-canvas md:grid md:grid-cols-2"
       data-theme-persist="dark"
     >
       <AuthHero />

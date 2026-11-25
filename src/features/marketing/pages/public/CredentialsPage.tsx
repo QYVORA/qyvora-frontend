@@ -88,7 +88,7 @@ const CredentialsPage: React.FC = () => {
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 What is recorded
               </p>
-              <h2 className="mt-1 text-xl font-black uppercase tracking-tight text-text-primary md:text-2xl">
+              <h2 className="mt-1 text-xl font-bold tracking-tight text-text-primary md:text-2xl">
                 The public record
               </h2>
               <p className="type-body-sm mt-2 text-text-secondary">
@@ -113,7 +113,7 @@ const CredentialsPage: React.FC = () => {
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 Why it matters
               </p>
-              <h2 className="mt-1 text-xl font-black uppercase tracking-tight text-text-primary md:text-2xl">
+              <h2 className="mt-1 text-xl font-bold tracking-tight text-text-primary md:text-2xl">
                 The file is not the proof
               </h2>
             </div>
@@ -144,7 +144,7 @@ const CredentialsPage: React.FC = () => {
           <div className="mb-4">
             <h2
               id="verification-title"
-              className="type-h3 font-black uppercase tracking-tight text-text-primary"
+              className="type-h3 font-bold tracking-tight text-text-primary"
             >
               How verification works
             </h2>
@@ -162,7 +162,7 @@ const CredentialsPage: React.FC = () => {
                   </span>
                   <span className="type-meta font-mono text-text-muted">{`0${index + 1}`}</span>
                 </div>
-                <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                <h3 className="text-sm font-bold tracking-tight text-text-primary">
                   {step.title}
                 </h3>
                 <p className="type-body-sm text-text-secondary">{step.body}</p>
@@ -175,7 +175,7 @@ const CredentialsPage: React.FC = () => {
           <div className="mb-4">
             <h2
               id="statuses-title"
-              className="type-h3 font-black uppercase tracking-tight text-text-primary"
+              className="type-h3 font-bold tracking-tight text-text-primary"
             >
               What a result means
             </h2>
@@ -184,7 +184,7 @@ const CredentialsPage: React.FC = () => {
             {STATUSES.map(({ icon: Icon, title, body, tone }) => (
               <Card key={title} className="flex flex-col gap-3 p-5">
                 <Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />
-                <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                <h3 className="text-sm font-bold tracking-tight text-text-primary">
                   {title}
                 </h3>
                 <p className="type-body-sm text-text-secondary">{body}</p>

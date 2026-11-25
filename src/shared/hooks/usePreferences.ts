@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import request from '../../core/services/request';
-import { asRecord } from '../utils/safeData';
+import request from '@/core/services/request';
+import { asRecord } from '@/shared/utils/safeData';
 import { safeParse } from '@/core/services/safeParse';
 import { preferencesResponseSchema } from './schemas';
 
@@ -95,12 +95,22 @@ export function usePreferences() {
     return updatePreferences({ notifications: { ...preferences.notifications, [key]: value } });
   }, [preferences.notifications, updatePreferences]);
 
-  const updateLearning = useCallback(async (key: keyof UserPreferences['learning'], value: any) => {
-    return updatePreferences({ learning: { ...preferences.learning, [key]: value } });
+  const updateLearning = useCallback(async <K extends keyof UserPreferences['learning']>(
+    key: K,
+    value: string | UserPreferences['learning'][K]
+  ) => {
+    return updatePreferences({
+      learning: { ...preferences.learning, [key]: value } as UserPreferences['learning'],
+    });
   }, [preferences.learning, updatePreferences]);
 
-  const updateDisplay = useCallback(async (key: keyof UserPreferences['display'], value: any) => {
-    return updatePreferences({ display: { ...preferences.display, [key]: value } });
+  const updateDisplay = useCallback(async <K extends keyof UserPreferences['display']>(
+    key: K,
+    value: string | UserPreferences['display'][K]
+  ) => {
+    return updatePreferences({
+      display: { ...preferences.display, [key]: value } as UserPreferences['display'],
+    });
   }, [preferences.display, updatePreferences]);
 
   return {

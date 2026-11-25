@@ -11,7 +11,7 @@ interface BlogCardProps {
 const Tags: React.FC<{ post: BlogPost }> = ({ post }) => (
   <div className="flex items-center gap-2 flex-wrap">
     {post.tags.slice(0, 2).map((tag) => (
-      <span key={tag} className="px-2 py-0.5 rounded-lg bg-accent/10 text-xs font-black uppercase tracking-widest text-accent border border-accent/20">
+      <span key={tag} className="px-2 py-0.5 rounded-lg bg-accent/10 text-xs font-bold uppercase tracking-normal text-accent border border-accent/20">
         {tag}
       </span>
     ))}
@@ -38,7 +38,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => (
     <div className="flex flex-col gap-2 p-4 md:p-5 flex-1 justify-between">
       <div>
         <Tags post={post} />
-        <h3 className="mt-2 text-sm sm:text-base font-black text-text-primary group-hover:text-accent transition-colors leading-snug line-clamp-2">
+        <h3 className="mt-2 text-sm sm:text-base font-bold text-text-primary group-hover:text-accent transition-colors leading-snug line-clamp-2">
           {post.title}
         </h3>
         <p className="text-xs text-text-muted leading-relaxed line-clamp-2 mt-1">

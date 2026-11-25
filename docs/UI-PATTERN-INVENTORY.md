@@ -3,6 +3,8 @@
 Canonical reference for every recurring UI pattern in the codebase.
 Source of truth: the code. Mirror existing implementations — never invent new patterns.
 
+> **Current UI contract:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. Example snippets below may show old display typography and must be read through that contract.
+
 ---
 
 ## 1. Card Surfaces
@@ -411,6 +413,7 @@ Applied as className on component root or inner wrapper. Never ad-hoc `max-w-*` 
 | Class | Max-width | Usage |
 |-------|-----------|-------|
 | `.wc-prose` | `42rem` | Narrative text, lesson body |
+| `.wc-cta` | `64rem` | Final CTA and programme conversion cards |
 | `.wc-code` | `52rem` | Code blocks, fenced code |
 | `.wc-terminal` | `56rem` | Terminal/CLI displays |
 | `.wc-diagram` | `52rem` | Flow diagrams, kill-chain |

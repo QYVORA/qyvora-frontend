@@ -6,6 +6,15 @@ import {
   type QoseRegistrationState,
 } from '../services/qose.service';
 
+const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return undefined;
+  const response = error.response;
+  if (typeof response !== 'object' || response === null || !('data' in response)) return undefined;
+  const data = response.data;
+  if (typeof data !== 'object' || data === null || !('error' in data)) return undefined;
+  return typeof data.error === 'string' ? data.error : undefined;
+};
+
 /**
  * Loads the QOSE catalogue copy and the signed-in user's registration in one
  * pass. The catalogue is public-to-auth users and cached for the page lifetime;
@@ -33,9 +42,9 @@ const useQoseRegistration = () => {
       if (!mounted.current) return;
       setInfo(nextInfo);
       setState(nextState);
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (!mounted.current) return;
-      setError(err?.response?.data?.error || 'Could not load your QOSE registration.');
+      setError(getApiErrorMessage(err) || 'Could not load your QOSE registration.');
     } finally {
       if (mounted.current) setLoading(false);
     }

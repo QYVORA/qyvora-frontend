@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, Copy } from 'lucide-react';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
-import InlineCode from '@/shared/components/docs/InlineCode';
+import InlineCode from '@/shared/components/courses/markdown/InlineCode';
 import { cn } from '@/shared/utils/cn';
 
 interface DocCommandProps {

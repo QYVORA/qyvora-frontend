@@ -27,6 +27,14 @@ const DISCONNECT_ERRORS: Record<string, string> = {
   not_connected: 'No GitHub account is connected.',
 };
 
+interface DisconnectErrorResponse {
+  response?: {
+    data?: {
+      code?: unknown;
+    };
+  };
+}
+
 export const SocialAccountConnection: React.FC<SocialAccountConnectionProps> = ({
   githubConnected,
   githubUsername,
@@ -65,9 +73,10 @@ export const SocialAccountConnection: React.FC<SocialAccountConnectionProps> = (
       await request.post('/auth/github/disconnect', {});
       addToast('GitHub disconnected.', 'success');
       onChanged();
-    } catch (err: any) {
-      const code = err?.response?.data?.code;
-      addToast(DISCONNECT_ERRORS[code] || 'Could not disconnect GitHub.', 'error');
+    } catch (err: unknown) {
+      const code = (err as DisconnectErrorResponse | null | undefined)?.response?.data?.code;
+      const message = typeof code === 'string' ? DISCONNECT_ERRORS[code] : undefined;
+      addToast(message || 'Could not disconnect GitHub.', 'error');
     } finally {
       setBusy(false);
     }

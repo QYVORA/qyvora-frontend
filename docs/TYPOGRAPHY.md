@@ -1,6 +1,6 @@
 # Typography — QYVORA (source of truth)
 
-> **App surfaces:** the signed-in app (`AppShell`, `AdminLayout`, profiles, learning, settings) uses [App UI System v2](APP-UI-SYSTEM.md). That document overrides this page for app files; public marketing UI follows this page.
+> **Source of truth:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. This page keeps the canonical size scale only.
 
 
 Single reference for type tokens, heading scale, and reading-text rules. Supersedes
@@ -23,8 +23,9 @@ Above the micro scale use the standard Tailwind scale (`text-xs` 12px, `text-sm`
 
 ## Heading scale (canonical variants)
 
-All headings: `font-black` (900), never bold/`font-bold`. Heading font-family is
-applied globally (Space Grotesk) — never add a `font-display` class.
+All headings are weight 700 (`font-bold`) and sentence case. UI text uses Ubuntu;
+JetBrains Mono is reserved for code, paths, IPs, tokens and terminal output. Never
+add a `font-display` class.
 
 | Heading | Variant | Classes | Reference |
 |---|---|---|---|
@@ -42,7 +43,7 @@ Minimum sizes (never smaller): `h1` `text-3xl`, `h2` `text-lg` (compact) /
 
 ## Kickers / eyebrows
 
-Canonical: `text-kicker font-black uppercase tracking-[0.3em] text-accent`.
+Canonical: `text-kicker uppercase tracking-[0.3em] text-accent`.
 `text-tiny` is acceptable for the narrower 3-way label variant. Never a small
 heading (`h3`/`h4`) as a kicker.
 
@@ -50,10 +51,10 @@ heading (`h3`/`h4`) as a kicker.
 
 - Body: `text-sm md:text-base text-text-secondary font-mono leading-[2] md:leading-[2.2] mb-6 md:mb-8` — **never `leading-relaxed`** on narrative text.
 - Walkthrough headings (via `CodeBlockRenderer` markdown) match blog heading classes exactly:
-  - h2: `text-2xl md:text-4xl font-black uppercase tracking-tight mb-6 md:mb-8 text-text-primary`
-  - h3: `text-xl md:text-2xl font-black uppercase tracking-tight mb-5 md:mb-6 text-accent`
-  - h4: `text-base md:text-lg font-black uppercase tracking-tight mb-4 mt-4 text-text-primary`
-  - all: `font-black uppercase tracking-tight`, no `leading-snug`, no `max-w-none` on headings.
+  - h2: `text-2xl md:text-4xl font-bold tracking-tight mb-6 md:mb-8 text-text-primary`
+  - h3: `text-xl md:text-2xl font-bold tracking-tight mb-5 md:mb-6 text-accent`
+  - h4: `text-base md:text-lg font-bold tracking-tight mb-4 mt-4 text-text-primary`
+  - all: `font-bold` sentence case, no `leading-snug`, no `max-w-none` on headings.
 - Walkthrough reading width: full viewport (like blog), **not** `wc-prose`.
 
 ## Migration status

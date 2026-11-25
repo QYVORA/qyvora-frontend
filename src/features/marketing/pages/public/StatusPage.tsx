@@ -164,7 +164,7 @@ const StatusPage: React.FC = () => {
           ) : error ? (
             <Card className="flex flex-col items-start gap-3 p-6 md:p-8">
               <AlertCircle className="h-6 w-6 text-semantic-danger" aria-hidden="true" />
-              <h2 className="type-h3 font-black uppercase tracking-tight text-text-primary">
+              <h2 className="type-h3 font-bold tracking-tight text-text-primary">
                 {"Status unavailable"}
               </h2>
               <p className="type-body-sm max-w-xl text-text-secondary">{error}</p>
@@ -183,7 +183,7 @@ const StatusPage: React.FC = () => {
                     <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">
                       {"Current status"}
                     </p>
-                    <h2 className="mt-1 text-2xl font-black uppercase tracking-tight text-text-primary">
+                    <h2 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
                       {LEVEL_LABEL[data.status]}
                     </h2>
                     <p className="type-body-sm mt-1 flex items-center gap-1.5 text-text-muted">
@@ -201,7 +201,7 @@ const StatusPage: React.FC = () => {
                 {(data.components).map((component) => (
                   <Card key={component.id} className="flex flex-col gap-3 p-5">
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                      <h3 className="text-sm font-bold tracking-tight text-text-primary">
                         {component.name}
                       </h3>
                       <Badge variant={LEVEL_VARIANT[component.status]} size="sm">
@@ -220,7 +220,7 @@ const StatusPage: React.FC = () => {
           <div className="mb-4">
             <h2
               id="active-incidents-title"
-              className="type-h3 font-black uppercase tracking-tight text-text-primary"
+              className="type-h3 font-bold tracking-tight text-text-primary"
             >
               {"Active incidents"}
             </h2>
@@ -247,7 +247,7 @@ const StatusPage: React.FC = () => {
                     <Badge variant={INCIDENT_VARIANT[incident.status]} size="sm">
                       {incident.status}
                     </Badge>
-                    <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                    <h3 className="text-sm font-bold tracking-tight text-text-primary">
                       {incident.title}
                     </h3>
                     <span className="type-meta ml-auto text-text-muted">
@@ -268,7 +268,7 @@ const StatusPage: React.FC = () => {
             <div className="mb-4">
               <h2
                 id="resolved-incidents-title"
-                className="type-h3 font-black uppercase tracking-tight text-text-primary"
+                className="type-h3 font-bold tracking-tight text-text-primary"
               >
                 {"Recently resolved"}
               </h2>
@@ -280,7 +280,7 @@ const StatusPage: React.FC = () => {
                     <Badge variant={INCIDENT_VARIANT[incident.status]} size="sm">
                       {incident.status}
                     </Badge>
-                    <h3 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                    <h3 className="text-sm font-bold tracking-tight text-text-primary">
                       {incident.title}
                     </h3>
                     <span className="type-meta ml-auto text-text-muted">

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -128,6 +128,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
   const [unread, setUnread] = useState(0);
   const [accountOpen, setAccountOpen] = useState(false);
   const [expandedRows, setExpandedRows] = useState<Set<string>>(() => new Set());
+  const sidebarRef = useRef<HTMLElement>(null);
 
   const { data: overview } = useStudentOverview();
 
@@ -184,6 +185,46 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
   }, [isMobileOpen, onMobileClose]);
+
+  useEffect(() => {
+    if (!isMobileOpen) return undefined;
+    const panel = sidebarRef.current;
+    if (!panel) return undefined;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const getFocusableElements = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+
+    getFocusableElements()[0]?.focus();
+
+    const handleTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleTab);
+    return () => {
+      window.removeEventListener('keydown', handleTab);
+      previouslyFocused?.focus();
+    };
+  }, [isMobileOpen]);
 
   const handleLogout = async () => {
     await logout();
@@ -245,7 +286,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
       onClick={() => setAccountOpen((open) => !open)}
       aria-expanded={accountOpen}
       aria-controls="mobile-account-panel"
-      className="flex min-h-[60px] w-full items-center gap-[14px] rounded-xl px-2 text-left transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+      className="flex min-h-[60px] w-full items-center gap-[14px] rounded-md px-2 text-left transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
     >
       <Avatar name={userDisplayName} size={60} shape="square" />
       <span className="min-w-0 flex-1">
@@ -272,7 +313,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
     const hasChildren = Boolean(row.children?.length);
     const expanded = expandedRows.has(row.key);
     const rowClass = cn(
-      'flex min-h-[64px] w-full items-center gap-5 rounded-xl px-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+      'flex min-h-[64px] w-full items-center gap-5 rounded-md px-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
       active ? 'bg-accent/10 text-accent' : 'text-text-primary hover:bg-surface-raised',
     );
     const labelClass = 'flex-1 truncate text-[20px] font-semibold';
@@ -322,7 +363,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
                     to={child.to}
                     onClick={handleNavClick}
                     className={cn(
-                      'flex min-h-[56px] items-center gap-3 rounded-xl pl-[46px] pr-3 text-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                      'flex min-h-[56px] items-center gap-3 rounded-md pl-[46px] pr-3 text-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
                       childActive
                         ? 'bg-accent/10 font-medium text-accent'
                         : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary',
@@ -346,7 +387,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
 
   const renderAccountPanel = () => (
     <div className="px-5 pb-1 pt-2">
-      <div className="rounded-xl border border-border-subtle bg-surface p-2">
+      <div className="rounded-md border border-border-subtle bg-surface p-2">
         {ACCOUNT_ITEMS.map((item) => {
           const Icon = item.icon;
           return (
@@ -356,7 +397,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
               onClick={handleNavClick}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-[64px] items-center gap-5 rounded-xl px-2 text-[20px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                  'flex min-h-[64px] items-center gap-5 rounded-md px-2 text-[20px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
                   isActive ? 'text-accent' : 'text-text-primary hover:bg-surface-raised',
                 )
               }
@@ -370,7 +411,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex min-h-[64px] w-full items-center gap-5 rounded-xl px-2 text-left text-[20px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+          className="flex min-h-[64px] w-full items-center gap-5 rounded-md px-2 text-left text-[20px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
         >
           <LogOut className="h-[26px] w-[26px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
           <span className="flex-1 truncate">Log Out</span>
@@ -447,17 +488,19 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-sheet-overlay bg-canvas/80 backdrop-blur-sm lg:hidden"
+        className="fixed inset-0 z-sheet-overlay bg-canvas/80 lg:hidden"
         onClick={onMobileClose}
         aria-hidden="true"
       />
 
       {/* Full-screen sidebar — intentionally covers the topbar on mobile. */}
       <aside
+        ref={sidebarRef}
         className="fixed inset-0 z-sheet flex h-dvh w-full flex-col overflow-hidden bg-canvas pt-[var(--app-safe-top,0px)] lg:hidden"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
+        tabIndex={-1}
       >
         {renderSidebarContent()}
       </aside>

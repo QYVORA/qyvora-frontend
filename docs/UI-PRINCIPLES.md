@@ -1,6 +1,6 @@
 # QYVORA UI Principles
 
-> **App surfaces:** the signed-in app (`AppShell`, `AdminLayout`, profiles, learning, settings) uses [App UI System v2](APP-UI-SYSTEM.md). That document overrides this page for app files; public marketing UI follows this page.
+> **Source of truth:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces. This page is a supporting rules summary; where it differs, v2 wins.
 
 
 Rules governing every UI decision in this codebase. These are enforced conventions, not suggestions.
@@ -18,7 +18,7 @@ Source of truth: the code. Before writing UI, read `src/styles/index.css` and ex
 | Background | Near-black `#000000`. Surfaces lift in tiny steps: `bg-bg` -> `bg-bg-alt` (`#080808`) -> `bg-bg-card` (`#050505`) -> `bg-bg-elevated` (`#0b0b0b`) |
 | Text | Near-white `#EEF0EE` primary, 70% secondary, 40% muted. **Never invent new greys.** |
 | Accent | `#06B66F` everywhere. **Never** `#66B870`, never another green. On accent surfaces: `on-accent` (`#000000`) |
-| Typography | JetBrains Mono (body). Space Grotesk on headings (automatic via base layer). **Never add `font-display` class.** |
+| Typography | Ubuntu 400/500/700 for UI text and headings. JetBrains Mono only for code, paths, IPs, tokens and terminal output. **Never add `font-display` class.** |
 | No AI slop | **Do not add**: purple/indigo gradients, emoji as icons, drop-shadow-on-everything, `shadow-lg`-heavy cards, `max-w-*` page containers, arbitrary `@keyframes`, `backdrop-blur` panels (navbar/menu only), rounded-full gradient buttons, stock section copy |
 | If not in codebase | If an effect isn't already in `index.css` or an existing component, **do not introduce it** |
 
@@ -58,40 +58,40 @@ Defined in `src/styles/index.css` `@theme` block. **Use Tailwind utilities, neve
 
 ## 3. Typography
 
-**Rule: Headings are always `font-black` (900). Body is always `font-mono`.**
+**Rule:** UI text uses Ubuntu 400/500/700. Headings are weight 700 and sentence case. JetBrains Mono is reserved for code, paths, IPs, tokens and terminal output.
 
 ### h1 (Page titles)
 
 | Context | Classes |
 |---------|---------|
-| Landing hero | `font-black text-text-primary leading-[1.08] tracking-tight` + inner `uppercase text-[2rem]...xl:text-[3rem]` |
-| Student dashboard | `text-4xl md:text-6xl` |
-| Phase hero | `text-3xl sm:text-4xl lg:text-5xl` |
-| Auth form | `text-3xl` |
+| Landing hero | `text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary` |
+| Student dashboard | `text-4xl md:text-6xl font-bold tracking-tight` |
+| Phase hero | `text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight` |
+| Auth form | `text-3xl font-bold tracking-tight` |
 
-**Never go below `text-3xl` for an h1.** The hero inner span is `uppercase`.
+**Never go below `text-3xl` for an h1.** Do not use uppercase headings.
 
 ### h2 (Section headings)
 
 | Tier | Classes | Used by |
 |------|---------|---------|
-| Hero-adjacent | `text-3xl md:text-5xl lg:text-6xl` | Market, Blogs |
-| Standard | `text-2xl md:text-4xl lg:text-5xl` | Team, Leaderboard, OpenSourceTools, ActDivider |
-| Compact section (`SimpleHeading` `compact`) | `text-3xl md:text-4xl lg:text-5xl` | ServicesPage, ServiceDetailPage, `/cp` |
-| Compact bento | `text-lg md:text-xl lg:text-2xl` | Courses, Labs, Bootcamp (shrink-0 header row) |
+| Hero-adjacent | `text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight` | Market, Blogs |
+| Standard | `text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight` | Team, Leaderboard, OpenSourceTools, ActDivider |
+| Compact section (`SimpleHeading` `compact`) | `text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight` | ServicesPage, ServiceDetailPage, `/cp` |
+| Compact bento | `text-lg md:text-xl lg:text-2xl font-bold tracking-tight` | Courses, Labs, Bootcamp (shrink-0 header row) |
 
-All h2: `font-black text-text-primary tracking-tighter leading-none`. Accent word inside h2:
+All h2: `font-bold` sentence case with `text-text-primary`. Accent word inside h2:
 `<span className="text-accent">`. Compact sections are **title only - no description**.
 
 ### h3 (Sub-headings)
 
-`text-2xl md:text-3xl lg:text-4xl font-black text-text-primary tracking-tighter leading-none mb-3`.
+`text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-text-primary mb-3`.
 
 ### Meta text / Labels
 
-- Badges: `px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest` (`text-[10px]` ok).
-- Description copy: `text-xs md:text-sm text-text-muted leading-relaxed max-w-xl`.
-- Hero description: `text-text-secondary text-base sm:text-lg lg:text-base xl:text-lg leading-relaxed max-w-xl font-mono` - ONE sentence.
+- Badges: use the `Badge` primitive; overlines may be uppercase only at 12px or smaller.
+- Description copy: `text-sm md:text-base text-text-secondary leading-[2] md:leading-[2.2]`.
+- Hero description: `text-base sm:text-lg text-text-secondary font-mono leading-[2] md:leading-[2.2]` - ONE sentence.
 
 ---
 
@@ -107,7 +107,7 @@ All h2: `font-black text-text-primary tracking-tighter leading-none`. Accent wor
 | `.btn-secondary` | `bg-bg-elevated text-accent`, 1px border, `hover:bg-bg-card` |
 | `.btn-danger` | `bg-red-500/10 text-red-400 border-red-500/40`, `hover:bg-red-500/20` |
 
-All: `font-black uppercase tracking-[0.08em] rounded-xl px-7 py-3`.
+All: `font-medium tracking-tight rounded-md px-7 py-3` with sentence-case labels.
 Sizes: `sm` (`px-4 py-2 text-[10px]`), `md` (`px-7 py-3 text-[10px]`), `lg` (`px-8 py-3.5 text-xs`).
 
 ### Cards
@@ -195,6 +195,7 @@ snipped content" bug).
 | Class | Max-width | Usage |
 |-------|-----------|-------|
 | `.wc-prose` | `42rem` | Narrative text, lesson body |
+| `.wc-cta` | `64rem` | Final CTA and programme conversion cards |
 | `.wc-code` | `52rem` | Code blocks, fenced code |
 | `.wc-terminal` | `56rem` | Terminal/CLI displays |
 | `.wc-diagram` | `52rem` | Flow diagrams, kill-chain |

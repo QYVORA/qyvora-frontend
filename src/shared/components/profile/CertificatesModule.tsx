@@ -41,7 +41,7 @@ const CredentialRow: React.FC<{ credential: LearnerCredential; index: number; re
       initial={reduced ? false : { opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: reduced ? 0 : 0.3, delay: reduced ? 0 : index * 0.05 }}
-      className="flex min-w-0 flex-col gap-3 rounded-xl border border-border-subtle bg-surface-raised/60 p-3 sm:flex-row sm:items-center sm:justify-between"
+      className="flex min-w-0 flex-col gap-3 rounded-md border border-border-subtle bg-surface-raised/60 p-3 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex min-w-0 items-center gap-3">
         <img

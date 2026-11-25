@@ -37,7 +37,7 @@ const StudentBootcampCard: React.FC<Props> = ({ data, index = 0, onEnroll, onLoc
 
   // Matches the catalogue row geometry used by LearningCard so bootcamp, course
   // and lab cards share one height inside the same grid.
-  const cardClasses = `relative h-full min-h-[220px] rounded-2xl border border-border-subtle bg-surface p-4 md:p-5 transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left ${
+  const cardClasses = `relative h-full min-h-[220px] rounded-2xl border border-border-subtle bg-surface p-4 md:p-5 transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${
     isLocked
       ? 'opacity-40 cursor-default'
       : 'hover:border-accent/40'
@@ -151,7 +151,12 @@ const StudentBootcampCard: React.FC<Props> = ({ data, index = 0, onEnroll, onLoc
           role="button"
           tabIndex={0}
           aria-label={`${title} (locked)`}
-          onKeyDown={(e) => { if (e.key === 'Enter') onLocked(data); if (e.key === ' ') { e.preventDefault(); onLocked(data); } }}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            if (e.target instanceof Element && e.target.closest('button, a, input, textarea, select, [role="button"], label, [contenteditable="true"]')) return;
+            e.preventDefault();
+            onLocked(data);
+          }}
         >
           {inner}
         </div>

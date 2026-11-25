@@ -5,6 +5,16 @@ import request from '../../../../core/services/request';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
 import Button from '../../../../shared/components/ui/Button';
 import HandleSuggestions from '../../../../shared/components/HandleSuggestions';
+import type { ProfileApiResponse } from '@/shared/types/profile';
+
+const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return undefined;
+  const response = error.response;
+  if (typeof response !== 'object' || response === null || !('data' in response)) return undefined;
+  const data = response.data;
+  if (typeof data !== 'object' || data === null || !('error' in data)) return undefined;
+  return typeof data.error === 'string' ? data.error : undefined;
+};
 
 interface EditModalProps {
   open: boolean;
@@ -20,7 +30,7 @@ interface EditModalProps {
     twitter?: string;
     country?: string;
   };
-  onSaved: (data: any) => void;
+  onSaved: (data: ProfileApiResponse) => void;
 }
 
 const SOCIAL_HINTS: Record<string, string> = {
@@ -53,7 +63,7 @@ const EditModal: React.FC<EditModalProps> = ({ open, onOpenChange, initial, onSa
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await request.put('/profile', {
+      const res = await request.put<ProfileApiResponse>('/profile', {
         name: form.name.trim(),
         hackerHandle: form.hackerHandle.trim(),
         bio: form.bio.trim(),
@@ -67,8 +77,8 @@ const EditModal: React.FC<EditModalProps> = ({ open, onOpenChange, initial, onSa
       onSaved(res.data);
       addToast("Profile updated!", 'success');
       onOpenChange(false);
-    } catch (err: any) {
-      addToast(err?.response?.data?.error || "Failed to update profile.", 'error');
+    } catch (err: unknown) {
+      addToast(getApiErrorMessage(err) || "Failed to update profile.", 'error');
     } finally {
       setSaving(false);
     }

@@ -22,9 +22,9 @@ interface MobileMenuProps {
 }
 
 const FULLSCREEN_ROW_CLASS =
-  'flex min-h-[64px] w-full items-center gap-5 rounded-xl px-3 text-left text-[20px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+  'flex min-h-[64px] w-full items-center gap-5 rounded-md px-3 text-left text-[20px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
 const FULLSCREEN_CHILD_CLASS =
-  'flex min-h-[56px] items-center gap-3 rounded-xl pl-[46px] pr-3 text-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+  'flex min-h-[56px] items-center gap-3 rounded-md pl-[46px] pr-3 text-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
 
 /**
  * MobileMenu — the one hamburger drawer for public and app shells.
@@ -97,7 +97,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
     return (
       <div className="fixed inset-0 z-sheet-overlay lg:hidden">
         <div
-          className="absolute inset-0 bg-canvas/80 backdrop-blur-sm"
+          className="absolute inset-0 bg-canvas/80"
           onClick={onClose}
           aria-hidden="true"
         />

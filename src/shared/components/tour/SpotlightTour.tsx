@@ -31,7 +31,7 @@ interface SpotlightTourProps {
   onClose: () => void;
   getTarget?: (targetId: string) => HTMLElement | null;
   labels?: Partial<SpotlightTourLabels>;
-  zIndex?: number;
+  zIndex?: string | number;
 }
 
 const DEFAULT_LABELS: SpotlightTourLabels = {
@@ -48,7 +48,7 @@ interface TargetRect {
   height: number;
 }
 
-const DEFAULT_Z = 600;
+const DEFAULT_Z = 'var(--z-tour)';
 
 const pad = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 
@@ -360,7 +360,7 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
         key={stepIndex}
         ref={cardRef}
         className={cn(
-          'pointer-events-auto fixed z-content bg-bg-card border border-border/50 rounded-2xl p-5 shadow-2xl animate-fade-in',
+          'pointer-events-auto fixed z-content bg-bg-card border border-border/50 rounded-2xl p-5',
           isDesktop ? 'w-[min(320px,calc(100vw-24px))]' : 'inset-x-3 bottom-3 top-auto',
         )}
         style={isDesktop ? { left: desktop.left, top: desktop.top } : undefined}
@@ -370,18 +370,18 @@ export const SpotlightTour: React.FC<SpotlightTourProps> = ({
         )}
 
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-black uppercase tracking-widest text-accent">
+          <span className="text-xs font-bold uppercase tracking-normal text-accent">
             {stepIndex + 1} / {steps.length}
           </span>
           <button
             onClick={onClose}
-            className="text-xs font-black uppercase tracking-widest text-text-muted hover:text-accent transition-colors"
+            className="text-xs font-bold uppercase tracking-normal text-text-muted hover:text-accent transition-colors"
           >
             {labelsResolved.skip}
           </button>
         </div>
 
-        <h3 className="text-sm md:text-base font-black text-text-primary leading-tight mb-1.5">
+        <h3 className="text-sm md:text-base font-bold text-text-primary leading-tight mb-1.5">
           {step.title}
         </h3>
         <div className="text-xs text-text-muted font-mono leading-relaxed">{step.body}</div>

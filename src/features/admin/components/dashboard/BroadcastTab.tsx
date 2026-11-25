@@ -3,11 +3,14 @@ import { Send, Megaphone, Users } from 'lucide-react';
 import { IconWarning } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
+import { asRecord } from '@/shared/utils/safeData';
+import { Button, Field, Input, Select, Textarea } from '@/shared/components/ui';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
-import { INPUT_CLS, BTN_CLS } from '../../types/admin.types';
+import { useTranslation } from './useTranslation';
 
 const BroadcastTab = () => {
   const { addToast } = useToast();
+  const { t } = useTranslation();
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
   const [targetFilter, setTargetFilter] = useState<'all' | 'bootcamp_enrolled' | 'by_role'>('all');
@@ -21,19 +24,33 @@ const BroadcastTab = () => {
     try {
       const payload: Record<string, unknown> = { title: title.trim(), message: message.trim(), targetFilter };
       if (targetFilter === 'by_role') payload.role = role;
-      const res = await request.post('/admin/announcements', payload);
-      addToast("Broadcast sent", 'success');
+      await request.post('/admin/announcements', payload);
+      addToast(t('admin.broadcast.sent'), 'success');
       setTitle('');
       setMessage('');
       setTargetFilter('all');
       setRole('');
-    } catch (e: any) {
-      addToast(e?.response?.data?.error || "Failed to send broadcast", 'error');
+    } catch (error) {
+      const errorRecord = asRecord(error);
+      const responseRecord = asRecord(errorRecord.response);
+      const dataRecord = asRecord(responseRecord.data);
+      const apiMessage = dataRecord.error;
+      addToast(
+        typeof apiMessage === 'string' && apiMessage ? apiMessage : t('admin.broadcast.sendFailed'),
+        'error',
+      );
+      throw error;
     } finally {
       setSending(false);
-      setShowConfirm(false);
     }
   };
+
+  const confirmDescription =
+    targetFilter === 'all'
+      ? t('admin.broadcast.confirmAll')
+      : targetFilter === 'bootcamp_enrolled'
+        ? t('admin.broadcast.confirmBootcamp')
+        : t('admin.broadcast.confirmRole', { role: role || t('admin.broadcast.selectRole') });
 
   return (
     <div className="space-y-6">
@@ -43,100 +60,100 @@ const BroadcastTab = () => {
             <Megaphone className="w-5 h-5 text-accent" />
           </div>
           <div>
-            <h3 className="type-h2 font-black uppercase tracking-tight text-text-primary">{"New Announcement"}</h3>
-            <p className="type-meta mt-1">{"Send a broadcast notification to platform users"}</p>
+            <h3 className="text-lg font-bold text-text-primary">{t('admin.broadcast.title')}</h3>
+            <p className="type-meta mt-1">{t('admin.broadcast.description')}</p>
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <label className="type-label text-text-muted font-bold uppercase tracking-widest">{"Title"}</label>
-          <input
+        <Field label={t('admin.broadcast.formTitle')}>
+          <Input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder={"e.g., Platform Maintenance Tomorrow"}
-            className={INPUT_CLS}
+            placeholder={t('admin.broadcast.formTitlePlaceholder')}
             maxLength={200}
           />
-        </div>
+        </Field>
 
-        <div className="space-y-1.5">
-          <label className="type-label text-text-muted font-bold uppercase tracking-widest">{"Message"}</label>
-          <textarea
+        <Field label={t('admin.broadcast.message')}>
+          <Textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={"Write your announcement message..."}
-            className={`${INPUT_CLS} min-h-[120px] resize-none`}
+            placeholder={t('admin.broadcast.messagePlaceholder')}
             maxLength={5000}
+            rows={6}
           />
-        </div>
+        </Field>
 
-        <div className="space-y-1.5">
-          <label className="type-label text-text-muted font-bold uppercase tracking-widest">{"Target Audience"}</label>
-          <div className="flex flex-wrap gap-2">
-            {([
-              { value: 'all', label: "All Users", icon: Users },
-              { value: 'bootcamp_enrolled', label: "Bootcamp Enrolled", icon: Users },
-              { value: 'by_role', label: "By Role", icon: IconWarning },
-            ] as const).map((opt) => {
-              const Icon = opt.icon;
-              return (
-                <button
-                  key={opt.value}
-                  onClick={() => setTargetFilter(opt.value)}
-                  className={`flex items-center gap-2 px-3 py-2 transition-colors ${
-                    targetFilter === opt.value
-                      ? 'btn-primary'
-                      : 'btn-secondary'
-                  }`}
-                >
-                  <Icon size={14} /> {opt.label}
-                </button>
-              );
-            })}
-          </div>
-          {targetFilter === 'by_role' && (
-            <div className="mt-2">
-              <select
+        <Field label={t('admin.broadcast.audience')}>
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-2">
+              {([
+                { value: 'all', label: t('admin.broadcast.allUsers'), icon: Users },
+                { value: 'bootcamp_enrolled', label: t('admin.broadcast.bootcampEnrolled'), icon: Users },
+                { value: 'by_role', label: t('admin.broadcast.byRole'), icon: IconWarning },
+              ] as const).map((opt) => {
+                const Icon = opt.icon;
+                return (
+                  <Button
+                    key={opt.value}
+                    type="button"
+                    size="sm"
+                    variant={targetFilter === opt.value ? 'primary' : 'secondary'}
+                    aria-pressed={targetFilter === opt.value}
+                    onClick={() => setTargetFilter(opt.value)}
+                  >
+                    <Icon size={14} />
+                    {opt.label}
+                  </Button>
+                );
+              })}
+            </div>
+            {targetFilter === 'by_role' && (
+              <Select
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className={INPUT_CLS}
-              >
-                <option value="">{"Select role..."}</option>
-                <option value="student">{"Student"}</option>
-                <option value="admin">{"Admin"}</option>
-              </select>
-            </div>
-          )}
-        </div>
+                aria-label={t('admin.broadcast.selectRole')}
+                options={[
+                  { value: '', label: t('admin.broadcast.selectRole') },
+                  { value: 'student', label: t('admin.broadcast.student') },
+                  { value: 'admin', label: t('admin.broadcast.admin') },
+                ]}
+              />
+            )}
+          </div>
+        </Field>
 
-        {/* Preview */}
         {title.trim() && (
-          <div className="rounded-xl border border-border-subtle bg-surface-raised p-4 space-y-2">
-            <div className="type-label text-text-muted font-bold uppercase tracking-widest">{"Preview"}</div>
-            <div className="rounded-lg border border-accent/20 bg-accent-dim/5 p-3 space-y-1">
+          <div className="rounded-2xl border border-border-subtle bg-surface-raised p-4 space-y-2">
+            <div className="type-label text-text-muted">{t('admin.broadcast.preview')}</div>
+            <div className="rounded-md border border-accent/20 bg-accent-dim/5 p-3 space-y-1">
               <div className="text-sm font-bold text-text-primary">{title}</div>
               {message.trim() && <div className="text-xs text-text-secondary leading-relaxed">{message}</div>}
             </div>
           </div>
         )}
 
-        <button
+        <Button
+          type="button"
+          variant="primary"
+          loading={sending}
+          disabled={!title.trim() || !message.trim() || sending}
+          className="w-full"
           onClick={() => setShowConfirm(true)}
-          disabled={!title.trim() || !message.trim()}
-          className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Send className="w-4 h-4" /> {"Send"}
-        </button>
+          <Send className="h-4 w-4" />
+          {t('admin.broadcast.send')}
+        </Button>
       </div>
 
       <ConfirmDialog
         open={showConfirm}
         onOpenChange={setShowConfirm}
-        title={"Confirm Broadcast"}
-        description={targetFilter === 'all' ? "Are you sure you want to send this broadcast to all users?" : targetFilter === 'bootcamp_enrolled' ? "Are you sure you want to send this broadcast to bootcamp enrolled users?" : `Are you sure you want to send this broadcast to ${role} users?`}
-        confirmLabel={sending ? "Sending..." : "Send"}
-        cancelLabel={"Cancel"}
+        title={t('admin.broadcast.confirmTitle')}
+        description={confirmDescription}
+        confirmLabel={sending ? t('admin.broadcast.sending') : t('admin.broadcast.send')}
+        cancelLabel={t('admin.confirm.cancel')}
         onConfirm={handleSend}
       />
     </div>

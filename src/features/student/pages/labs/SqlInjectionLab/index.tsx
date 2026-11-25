@@ -113,7 +113,7 @@ const SqlInjectionLab = () => {
               description: target.description,
               difficulty: target.difficulty,
               meta: (
-                <span className="text-xs font-black uppercase tracking-widest text-accent">
+                <span className="text-xs font-bold uppercase tracking-normal text-accent">
                   {locked
                     ? loadError || !cpCost
                       ? 'Unlock unavailable'
@@ -177,7 +177,7 @@ const SqlInjectionLab = () => {
 
             <div className="rounded-2xl border border-border/50 bg-bg-card p-4 mb-2">
               <p className="text-sm font-mono text-text-muted">
-                <span className="text-accent font-black">Target:</span> {activeTarget.url}
+                <span className="text-accent font-bold">Target:</span> {activeTarget.url}
               </p>
             </div>
 

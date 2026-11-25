@@ -30,15 +30,15 @@ const formatNumber = (value: number): string => {
 const ProofBlock: React.FC<ProofBlockProps> = ({ stats }) => {
   const s = stats?.stats;
   const metrics: { label: string; value: string; icon: React.ReactNode; accent?: boolean; to?: string }[] = [
-    { label: "Students enrolled", value: formatNumber(s?.studentsCount ?? 0), icon: <GraduationCap className="h-4 w-4" aria-hidden="true" />, accent: true },
-    { label: "Professionals trained", value: formatNumber(s?.learnersTrained ?? 0), icon: <Users className="h-4 w-4" aria-hidden="true" /> },
-    { label: "Bootcamp launches", value: formatNumber(s?.bootcampsCount ?? 0), icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" /> },
-    { label: "Zero-day products", value: formatNumber(s?.zeroDayProductsCount ?? 0), icon: <Box className="h-4 w-4" aria-hidden="true" /> },
-    { label: "Vulnerabilities identified", value: formatNumber(s?.vulnerabilitiesIdentified ?? 0), icon: <Bug className="h-4 w-4" aria-hidden="true" /> },
-    { label: "CP in circulation", value: formatNumber(s?.cpPoolSize ?? 0), icon: <CpLogo className="h-4 w-4" aria-hidden="true" />, to: '/cp' },
+    { label: "Students enrolled", value: formatNumber(s?.studentsCount ?? 0), icon: <GraduationCap className="h-6 w-6" aria-hidden="true" />, accent: true },
+    { label: "Professionals trained", value: formatNumber(s?.learnersTrained ?? 0), icon: <Users className="h-6 w-6" aria-hidden="true" /> },
+    { label: "Bootcamp launches", value: formatNumber(s?.bootcampsCount ?? 0), icon: <ShieldCheck className="h-6 w-6" aria-hidden="true" /> },
+    { label: "Zero-day products", value: formatNumber(s?.zeroDayProductsCount ?? 0), icon: <Box className="h-6 w-6" aria-hidden="true" /> },
+    { label: "Vulnerabilities identified", value: formatNumber(s?.vulnerabilitiesIdentified ?? 0), icon: <Bug className="h-6 w-6" aria-hidden="true" /> },
+    { label: "CP in circulation", value: formatNumber(s?.cpPoolSize ?? 0), icon: <CpLogo className="h-6 w-6" aria-hidden="true" />, to: '/cp' },
   ];
 
-  const cardClass = 'relative rounded-xl border border-border-subtle bg-canvas p-6';
+  const cardClass = 'relative rounded-md border border-border-subtle bg-canvas p-6';
 
   return (
     <section className="w-full bg-surface">

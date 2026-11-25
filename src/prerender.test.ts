@@ -41,3 +41,55 @@ describe('prerender — /nzinga', () => {
     expect(config).toContain("'/nzinga'");
   });
 });
+
+const readPrerenderRoutes = (): string[] => {
+  const config = readFileSync(resolve(process.cwd(), 'vite.config.ts'), 'utf8');
+  return Array.from(config.matchAll(/^\s*'(\/[^']*)',$/gm), (match) => match[1]);
+};
+
+const readRouteContentRoutes = (): string[] => {
+  const source = readFileSync(resolve(process.cwd(), 'src/prerender.tsx'), 'utf8');
+  return Array.from(source.matchAll(/^ {2}'(\/[^']*)': \{/gm), (match) => match[1]);
+};
+
+const readToolRoutes = (): string[] => {
+  const registry = readFileSync(
+    resolve(process.cwd(), 'src/features/marketing/data/tools/registry.ts'),
+    'utf8',
+  );
+  return Array.from(registry.matchAll(/path: '(\/[^']*)'/g), (match) => match[1]);
+};
+
+const readSitemapRoutes = (): string[] => {
+  const sitemap = readFileSync(resolve(process.cwd(), 'public/sitemap.xml'), 'utf8');
+  return Array.from(
+    sitemap.matchAll(/<loc>https:\/\/qyvora\.org(\/[^<]*)<\/loc>/g),
+    (match) => match[1].replace(/\/$/, '') || '/',
+  );
+};
+
+describe('prerender route parity', () => {
+  it('keeps prerender routes, route content, and sitemap in sync', () => {
+    const prerenderRoutes = readPrerenderRoutes();
+    const contentRoutes = readRouteContentRoutes();
+    const toolRoutes = readToolRoutes();
+    const sitemapRoutes = readSitemapRoutes();
+
+    expect([...new Set(prerenderRoutes)].sort()).toEqual([...new Set(sitemapRoutes)].sort());
+    expect(contentRoutes.filter((route) => !prerenderRoutes.includes(route))).toEqual([]);
+    expect(
+      prerenderRoutes.filter(
+        (route) => !contentRoutes.includes(route) && !toolRoutes.includes(route),
+      ),
+    ).toEqual([]);
+  });
+
+  it('excludes legacy redirects from indexable routes', () => {
+    const prerenderRoutes = readPrerenderRoutes();
+    const sitemapRoutes = readSitemapRoutes();
+
+    expect(prerenderRoutes).not.toContain('/leaderboard/all');
+    expect(sitemapRoutes).not.toContain('/leaderboard/all');
+    expect(sitemapRoutes.filter((route) => route.startsWith('/courses/'))).toEqual([]);
+  });
+});

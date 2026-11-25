@@ -36,7 +36,7 @@ const ProgrammeCtaCard: React.FC<ProgrammeCtaCardProps> = ({
   <div
     data-theme-persist="dark"
     className={cn(
-      'relative overflow-hidden rounded-2xl border border-accent/40',
+      'wc-cta relative w-full overflow-hidden rounded-2xl border border-accent/40',
       className,
     )}
   >
@@ -47,10 +47,10 @@ const ProgrammeCtaCard: React.FC<ProgrammeCtaCardProps> = ({
       className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
     />
     <div className="relative flex min-h-[320px] flex-col items-start justify-center gap-5 px-6 py-12 md:items-center md:px-10 md:py-14 md:text-center">
-      <p className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+      <p className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
         {kicker}
       </p>
-      <h2 className="type-h2 max-w-2xl text-2xl font-black uppercase tracking-tight text-text-primary md:text-3xl">
+      <h2 className="type-h2 max-w-2xl text-2xl font-bold tracking-tight text-text-primary md:text-3xl">
         {title}
       </h2>
       <p className="type-body max-w-xl">{description}</p>

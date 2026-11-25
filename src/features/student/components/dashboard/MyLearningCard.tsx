@@ -10,7 +10,7 @@ import {
   Play,
   Sparkles,
 } from 'lucide-react';
-import { Card } from '@/shared/components/ui';
+import { Card, EmptyState } from '@/shared/components/ui';
 import FilterTabs from '@/shared/components/ui/FilterTabs';
 import Button from '@/shared/components/ui/Button';
 import CourseBadge from '@/shared/components/CourseBadge';
@@ -216,29 +216,6 @@ const GroupHeading = ({
       {title}
     </h3>
     <ProgressInline value={progress} label={`${title} completion`} />
-  </div>
-);
-
-const EmptyState = ({
-  title,
-  description,
-  action = 'Browse learning',
-}: {
-  title: string;
-  description: string;
-  action?: string;
-}) => (
-  <div className="py-4">
-    <div className="flex items-start gap-3">
-      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-      <div>
-        <p className="text-sm font-bold text-text-primary">{title}</p>
-        <p className="mt-1 type-body-sm text-text-secondary">{description}</p>
-        <Button to="/dashboard/labs" variant="secondary" size="sm" className="mt-3">
-          {action}
-        </Button>
-      </div>
-    </div>
   </div>
 );
 

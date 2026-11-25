@@ -14,6 +14,7 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLElement> {
   value: ReactNode;
   trend?: TrendData;
   accent?: boolean;
+  layout?: 'stack' | 'row';
   onClick?: () => void;
   href?: string;
 }
@@ -30,12 +31,35 @@ const TrendIcon = ({ direction }: { direction: TrendData['direction'] }) => {
 };
 
 const StatCard = ({
-  icon, label, value, trend, accent, className, onClick, href,
+  icon, label, value, trend, accent, layout = 'stack', className, onClick, href,
   ...rest
 }: StatCardProps) => {
   const Tag = href ? 'a' : onClick ? 'button' : 'div';
   const hrefProps = href ? { href } : {};
   const clickProps = onClick ? { onClick, type: 'button' as const } : {};
+
+  if (layout === 'row') {
+    return (
+      <Tag
+        className={`flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 md:p-5 ${accent ? 'border-accent/55' : ''} ${onClick || href ? 'cursor-pointer hover:border-accent/40' : ''} ${className ?? ''}`}
+        {...hrefProps}
+        {...clickProps}
+        {...rest}
+      >
+        {icon && (
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-bg-card">
+            {icon}
+          </div>
+        )}
+        <div className="min-w-0">
+          <div className="text-kicker truncate text-text-muted">{label}</div>
+          <div className={`truncate text-base font-bold text-text-primary md:text-lg ${accent ? 'text-accent' : ''}`}>
+            {value}
+          </div>
+        </div>
+      </Tag>
+    );
+  }
 
   return (
     <Tag

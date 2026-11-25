@@ -3,7 +3,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * Canonical dynamic section heading. Encodes the "fluid, fill-the-section"
  * heading used across public + landing split-screen sections: a huge
- * `font-black` title with an accent-word split, never a small static strip.
+ * `font-bold` title with an accent-word split, never a small static strip.
  * Optionally renders a kicker (eyebrow) above and a description below, so it
  * can be used as a complete split-screen section header block.
  *
@@ -80,7 +80,7 @@ const SimpleHeading: React.FC<SimpleHeadingProps> = ({
   const title = (
     <h2
       className={cn(
-        'font-black tracking-tight leading-[1.06]',
+        'font-bold tracking-tight leading-[1.06]',
         sizeClass,
         alignClass,
         className
@@ -123,7 +123,7 @@ const SimpleHeading: React.FC<SimpleHeadingProps> = ({
   return (
     <div className="space-y-4">
       {kicker && (
-        <span className="block text-kicker font-black uppercase tracking-[0.3em] text-accent">
+        <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
           {kicker}
         </span>
       )}

@@ -9,18 +9,29 @@ import CpLogo from '@/shared/components/CpLogo';
 import { DataTable } from '@/shared/components/dashboard';
 import type { Column } from '@/shared/components/dashboard';
 
+interface ProductFormInput {
+  id: string;
+  title: string;
+  description: string;
+  cpPrice: number;
+  type: string;
+  sortOrder: number;
+  isActive: boolean;
+  isFree: boolean;
+}
+
 interface ZeroDayMarketTabProps {
   products: CPProduct[];
   status?: SectionStatus;
   onRetry?: () => void;
-  saveProduct: (product: any, coverFile: File | null, productFile: File | null) => Promise<void>;
+  saveProduct: (product: ProductFormInput, coverFile: File | null, productFile: File | null) => Promise<void>;
   deleteProduct: (id: string) => Promise<void>;
 }
 
 const ZeroDayMarketTab: React.FC<ZeroDayMarketTabProps> = ({
   products, status = 'loaded', onRetry, saveProduct, deleteProduct,
 }) => {
-  const [productForm, setProductForm] = useState({ id: '', title: '', description: '', cpPrice: 0, type: 'book', sortOrder: 0, isActive: true, isFree: false });
+  const [productForm, setProductForm] = useState<ProductFormInput>({ id: '', title: '', description: '', cpPrice: 0, type: 'book', sortOrder: 0, isActive: true, isFree: false });
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [productFile, setProductFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);

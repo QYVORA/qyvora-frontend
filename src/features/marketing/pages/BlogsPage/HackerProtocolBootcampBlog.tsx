@@ -1,9 +1,10 @@
+import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Globe, Users, Lightbulb, TrendingUp } from 'lucide-react';
 import { IconShield, IconTerminal, IconNetwork, IconTarget } from '@/shared/components/icons';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
-import { Section, Heading, Body, Highlight, CodeBlock } from './shared';
+import { Section, Heading, Body, Highlight } from './shared';
 
 const StatRow = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
   <div className="flex items-center gap-4 p-4">
@@ -11,8 +12,8 @@ const StatRow = ({ icon, label, value }: { icon: React.ReactNode; label: string;
       {icon}
     </div>
     <div className="min-w-0">
-      <div className="text-xs font-black uppercase tracking-widest text-text-muted">{label}</div>
-      <div className="text-base md:text-lg font-black text-text-primary break-words">{value}</div>
+      <div className="text-xs font-bold uppercase tracking-widest text-text-muted">{label}</div>
+      <div className="text-base md:text-lg font-bold text-text-primary break-words">{value}</div>
     </div>
   </div>
 );
@@ -171,15 +172,15 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-3 mb-2 flex-wrap">
-                  <span className="text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                  <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg border border-accent/20 bg-accent/10 text-accent">
                     Phase {p.phase}
                   </span>
-                  <span className="text-xs font-black uppercase tracking-widest text-text-muted">
+                  <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
                     {p.rooms} rooms
                   </span>
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: p.color }} aria-hidden="true" />
                 </div>
-                <h3 className="text-lg md:text-xl font-black uppercase tracking-tight text-text-primary mb-3">
+                <h3 className="text-lg md:text-xl font-bold tracking-tight text-text-primary mb-3">
                   {p.title}
                 </h3>
                 <p className="text-xs md:text-sm font-mono text-text-secondary leading-[2] md:leading-[2.2] break-words">
@@ -231,7 +232,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
         <Body>
           The architecture is straightforward:
         </Body>
-        <CodeBlock code={`Student → Bootcamp Room → Solve Challenge
+        <IdeBlock code={`Student → Bootcamp Room → Solve Challenge
                            ↓
                 Proof-of-Authority Chain
                            ↓
@@ -254,7 +255,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
             <div className="flex items-start gap-4">
               <IconTarget size={24} className="text-accent mt-1 shrink-0" />
               <div className="min-w-0">
-                <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">Signal Over Noise</h3>
+                <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Signal Over Noise</h3>
                 <p className="text-sm font-mono text-text-secondary leading-[2]">
                   Every room teaches exactly one concept. No fluff, no filler, no "watch this 45-minute video." You learn by doing, and you prove it by solving.
                 </p>
@@ -265,7 +266,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
             <div className="flex items-start gap-4">
               <TrendingUp className="w-6 h-6 text-accent mt-1 shrink-0" />
               <div className="min-w-0">
-                <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">Progressive Complexity</h3>
+                <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Progressive Complexity</h3>
                 <p className="text-sm font-mono text-text-secondary leading-[2]">
                   Each phase gates behind the previous one. You can't skip ahead because understanding the foundation is non-negotiable. Mastery is the only shortcut.
                 </p>
@@ -276,7 +277,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
             <div className="flex items-start gap-4">
               <Lightbulb className="w-6 h-6 text-accent mt-1 shrink-0" />
               <div className="min-w-0">
-                <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">Real-World Relevance</h3>
+                <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Real-World Relevance</h3>
                 <p className="text-sm font-mono text-text-secondary leading-[2]">
                   Every room is based on a real vulnerability class or attack technique. You're not solving abstract puzzles, you're learning skills that map directly to bug bounties, pentest engagements, and red team operations.
                 </p>
@@ -289,7 +290,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
       {/* ── CTA ── */}
       <Section>
         <div className="p-8 md:p-12 rounded-2xl border border-accent/20 bg-accent/5">
-          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
             Ready for the 2026 Cohort?
           </h2>
           <p className="text-base md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed mb-8">
@@ -297,7 +298,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
           </p>
           <Link
             to="/hpb"
-            className="inline-flex items-center gap-3 bg-accent text-on-accent font-black uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
+            className="inline-flex items-center gap-3 bg-accent text-on-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
           >
             <IconTarget size={20} /> Begin Phase 01
           </Link>

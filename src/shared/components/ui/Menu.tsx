@@ -127,7 +127,7 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
             transition={{ duration: prefersReducedMotion ? 0 : MOTION_DURATION.fast, ease: MOTION_EASE.smooth }}
             style={anchoredPosition ?? undefined}
             className={cn(
-              'z-menu max-h-[min(70vh,24rem)] min-w-[240px] overflow-y-auto overscroll-contain rounded-2xl border border-border-subtle bg-surface-raised p-1.5 shadow-none',
+              'z-menu max-h-[min(70svh,24rem)] min-w-[240px] overflow-y-auto overscroll-contain rounded-2xl border border-border-subtle bg-surface-raised p-1.5 shadow-none',
               portal ? 'fixed max-w-[calc(100vw-1rem)]' : 'absolute left-0 top-full mt-2',
               className,
             )}

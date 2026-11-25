@@ -109,7 +109,7 @@ const LoginPage: React.FC = () => {
 
       setFormMessage('Login successful.');
       navigate(postLoginRedirect);
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err instanceof MustChangePasswordError) {
         setIsLoading(false);
       }
@@ -152,7 +152,7 @@ const LoginPage: React.FC = () => {
       addToast('Account created successfully.', 'success');
       setFormMessage('Account created successfully.');
       navigate(postLoginRedirect);
-    } catch (err: any) {
+    } catch (err: unknown) {
       const msg = sanitizeError(err, 'register');
       setFormMessage(msg);
       clearToasts();

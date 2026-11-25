@@ -1,3 +1,4 @@
+import { AxiosHeaders, type AxiosResponse } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import api from '@/core/services/api';
 import {
@@ -18,6 +19,14 @@ vi.mock('@/core/services/api', () => ({
 const getMock = vi.mocked(api.get);
 const postMock = vi.mocked(api.post);
 
+const asResponse = (data: unknown): AxiosResponse<unknown> => ({
+  data,
+  status: 200,
+  statusText: 'OK',
+  headers: {},
+  config: { headers: new AxiosHeaders() },
+});
+
 describe('qose.service', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -25,8 +34,8 @@ describe('qose.service', () => {
   });
 
   it('loads QOSE info and registration from the authenticated endpoints', async () => {
-    getMock.mockResolvedValueOnce({ data: { bootcamp: { id: 'bc_qose' } } } as any);
-    getMock.mockResolvedValueOnce({ data: { registered: false, bootcampId: 'bc_qose' } } as any);
+    getMock.mockResolvedValueOnce(asResponse({ bootcamp: { id: 'bc_qose' } }));
+    getMock.mockResolvedValueOnce(asResponse({ registered: false, bootcampId: 'bc_qose' }));
 
     await expect(getQoseInfo()).resolves.toEqual({ bootcamp: { id: 'bc_qose' } });
     await expect(getQoseRegistration()).resolves.toEqual({ registered: false, bootcampId: 'bc_qose' });
@@ -36,25 +45,25 @@ describe('qose.service', () => {
   });
 
   it('sends only the selected plan when locking a registration', async () => {
-    postMock.mockResolvedValueOnce({ data: { registered: true, paymentPlan: 'installment' } } as any);
+    postMock.mockResolvedValueOnce(asResponse({ registered: true, paymentPlan: 'installment' }));
 
     await expect(selectQosePlan('installment')).resolves.toMatchObject({ paymentPlan: 'installment' });
     expect(postMock).toHaveBeenCalledWith('/qose/registration', { plan: 'installment' });
   });
 
   it('never sends an amount when initializing checkout', async () => {
-    postMock.mockResolvedValueOnce({ data: { reference: 'ref_1' } } as any);
+    postMock.mockResolvedValueOnce(asResponse({ reference: 'ref_1' }));
 
     await expect(initializeQosePayment('month2')).resolves.toMatchObject({ reference: 'ref_1' });
     expect(postMock).toHaveBeenCalledWith('/qose/payments/initialize', { stage: 'month2' });
 
-    postMock.mockResolvedValueOnce({ data: { reference: 'ref_2' } } as any);
+    postMock.mockResolvedValueOnce(asResponse({ reference: 'ref_2' }));
     await initializeQosePayment();
     expect(postMock).toHaveBeenLastCalledWith('/qose/payments/initialize', {});
   });
 
   it('verifies checkout using the Paystack reference', async () => {
-    postMock.mockResolvedValueOnce({ data: { verified: true } } as any);
+    postMock.mockResolvedValueOnce(asResponse({ verified: true }));
 
     await expect(verifyQosePayment('ref_123')).resolves.toMatchObject({ verified: true });
     expect(postMock).toHaveBeenCalledWith('/qose/payments/verify', { reference: 'ref_123' });

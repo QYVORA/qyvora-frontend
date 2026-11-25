@@ -1,8 +1,9 @@
+import OutputBlock from '@/shared/components/blog/OutputBlock';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Globe, FileCode, Download, Zap } from 'lucide-react';
 import { IconSearch, IconLock, IconShield, IconWarning, IconCheck } from '@/shared/components/icons';
-import { Section, Body, CodeBlock, TerminalBlock, Heading, Highlight, PhaseCard, OutputBlock } from './shared';
+import { Section, Body, TerminalBlock, Heading, Highlight, PhaseCard } from './shared';
 
 export const AnansiCliBlog: React.FC = () => {
   return (
@@ -29,19 +30,19 @@ export const AnansiCliBlog: React.FC = () => {
 
         <div className="space-y-6 my-8">
           <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
-            <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">1. Single Binary, Zero Friction</h3>
+            <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">1. Single Binary, Zero Friction</h3>
             <p className="text-sm font-mono text-text-secondary leading-[2]">
               You should not need a package manager, a runtime, or a cloud account to run recon. Download one binary, chmod it, and run it. That's it. Go makes this possible. Anansi is compiled to a static binary with <Highlight>zero runtime dependencies</Highlight>.
             </p>
           </div>
           <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
-            <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">2. Signal Over Noise</h3>
+            <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">2. Signal Over Noise</h3>
             <p className="text-sm font-mono text-text-secondary leading-[2]">
               Most recon tools dump everything at you and let you figure out what matters. Anansi flips that: by default, it <Highlight>only shows what it finds</Highlight>. If a subdomain is dead, it's hidden. If a path returns 404, it's suppressed. You get a clean terminal with <Highlight>actionable intelligence</Highlight> and nothing else.
             </p>
           </div>
           <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
-            <h3 className="text-base md:text-lg font-black uppercase tracking-wider mb-2 text-text-primary break-words">3. Pipeline, Not Point Tool</h3>
+            <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">3. Pipeline, Not Point Tool</h3>
             <p className="text-sm font-mono text-text-secondary leading-[2]">
               Recon is not a single step, it's a <Highlight>pipeline</Highlight>. You discover subdomains, probe for live hosts, check TLS configs, audit headers, find exposed paths, and check for takeovers. Anansi runs this entire pipeline in one command, passing data between phases automatically.
             </p>
@@ -202,7 +203,7 @@ anansi target.com`} />
       {/* ── CTA ── */}
       <Section>
         <div className="p-8 md:p-12 rounded-2xl border border-accent/20 bg-accent/5">
-          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
             Own the Perimeter
           </h2>
           <p className="text-base md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed mb-8">
@@ -213,13 +214,13 @@ anansi target.com`} />
               href="https://github.com/QYVORA/qyvora-anansi"
               target="_blank"
                rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-accent text-on-accent font-black uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
+              className="inline-flex items-center gap-3 bg-accent text-on-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
             >
               <Download className="w-5 h-5" /> Download Now
             </a>
             <Link
               to="/anansi"
-              className="inline-flex items-center gap-3 border border-accent/30 text-accent font-black uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:bg-accent/5 active:scale-95 transition-[background-color,transform] duration-[var(--dur-base)]"
+              className="inline-flex items-center gap-3 border border-accent/30 text-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:bg-accent/5 active:scale-95 transition-[background-color,transform] duration-[var(--dur-base)]"
             >
               Learn More <Zap className="w-5 h-5" />
             </Link>

@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import {
   Activity, Award, BookOpen, CheckCircle2, ChevronRight, Compass,
-  Flag, Flame, LogOut, Search, Settings, Shield, Target, User,
+  Flag, Flame, Info, LogOut, Search, Settings, Shield, Target, Trash2, User,
 } from 'lucide-react';
 import {
-  Avatar, Badge, Breadcrumb, Button, Field, FieldGrid, Input, Menu, MenuItem,
-  MenuLabel, MenuSeparator, OptionTile, Progress, RuleHeading, SectionCard,
-  SegmentedTabs, Select, StatStrip, Switch, Textarea, Toggle, UnderlineTabs,
+  Avatar, Badge, BatchPagination, BottomSheet, BottomSheetClose, BottomSheetContent,
+  Breadcrumb, Button, Checkbox, ConfirmDialog, Dialog, DialogClose, DialogContent,
+  EmptyState, ErrorState, Field, FieldGrid, FilterTabs, IconButton, InlineAlert, Input,
+  Menu, MenuItem, MenuLabel, MenuSeparator, OptionTile, Progress, RuleHeading, SectionCard,
+  SegmentedTabs, Select, StatCounter, StatStrip, StatusIndicator, Switch, Textarea, TextLink,
+  Toggle, Tooltip, UnderlineTabs,
 } from '@/shared/components/ui';
 import { Card } from '@/shared/components/ui/Card';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
@@ -21,6 +24,12 @@ const Page: React.FC = () => {
   const [level, setLevel] = useState('beginner');
   const [goal, setGoal] = useState('pentest');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [filter, setFilter] = useState('all');
+  const [page, setPage] = useState(0);
   const heroBadge = getLabBadgeAsset('privesc');
 
   return (
@@ -281,6 +290,105 @@ const Page: React.FC = () => {
             </Card>
           ))}
         </div>
+      </SectionCard>
+
+      <SectionCard title="Small controls" icon={<CheckCircle2 />}>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="space-y-4">
+            <Checkbox
+              label="Remember this choice"
+              description="Uses the shared 44px hit area."
+              checked={checked}
+              onChange={(event) => setChecked(event.target.checked)}
+            />
+            <div className="flex items-center gap-3">
+              <IconButton label="Copy link" icon={<Info className="h-4 w-4" />} />
+              <Tooltip content="Shared tooltip primitive">
+                <Button variant="ghost" size="sm">Hover or focus</Button>
+              </Tooltip>
+            </div>
+            <p className="type-body-sm text-text-secondary">
+              Counts up in view: <StatCounter end={128} suffix=" labs" />
+            </p>
+          </div>
+          <div className="space-y-4">
+            <FilterTabs
+              ariaLabel="Filter examples"
+              activeKey={filter}
+              onChange={setFilter}
+              tabs={[
+                { key: 'all', label: 'All', count: 12 },
+                { key: 'labs', label: 'Labs', count: 8 },
+                { key: 'courses', label: 'Courses' },
+              ]}
+            />
+            <BatchPagination page={page} totalPages={4} onPageChange={setPage} />
+            <div className="flex flex-wrap gap-3">
+              <TextLink to="/dashboard">Dashboard link</TextLink>
+              <TextLink href="https://qyvora.io" external>External link</TextLink>
+            </div>
+          </div>
+        </div>
+      </SectionCard>
+
+      <SectionCard title="Status and feedback" icon={<Info />}>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="space-y-3">
+            <InlineAlert variant="info" title="Information">A quiet status message.</InlineAlert>
+            <InlineAlert variant="success" title="Saved">The change is complete.</InlineAlert>
+            <InlineAlert variant="warning" title="Check">Review before continuing.</InlineAlert>
+            <InlineAlert variant="danger" title="Failed">The request did not complete.</InlineAlert>
+          </div>
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-4">
+              {(['idle', 'running', 'success', 'warning', 'error', 'locked'] as const).map((status) => (
+                <StatusIndicator key={status} status={status} label={status} />
+              ))}
+            </div>
+            <EmptyState
+              title="No saved items"
+              description="Items you save will appear here."
+              action={<Button size="sm">Add item</Button>}
+            />
+            <ErrorState title="Could not load" message="Try again in a moment." />
+          </div>
+        </div>
+      </SectionCard>
+
+      <SectionCard title="Overlays" icon={<Shield />} description="Desktop dialog, mobile sheet and destructive confirmation.">
+        <div className="flex flex-wrap gap-3">
+          <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
+          <Button variant="secondary" onClick={() => setSheetOpen(true)}>Open sheet</Button>
+          <Button variant="danger-outline" onClick={() => setConfirmOpen(true)}>Confirm removal</Button>
+        </div>
+        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <DialogContent title="Example dialog" description="DialogContent always renders a description for assistive technology.">
+            <p className="type-body-sm text-text-secondary">Use this primitive for desktop overlays.</p>
+            <DialogClose asChild>
+              <Button className="mt-5">Close</Button>
+            </DialogClose>
+          </DialogContent>
+        </Dialog>
+        <ConfirmDialog
+          open={confirmOpen}
+          onOpenChange={setConfirmOpen}
+          title="Remove this item?"
+          description="This action cannot be undone."
+          confirmLabel="Remove"
+          destructive
+          onConfirm={() => undefined}
+        />
+        <BottomSheet open={sheetOpen} onOpenChange={setSheetOpen}>
+          <BottomSheetContent ariaLabel="Example sheet">
+            <div className="space-y-4 p-5">
+              <p className="type-h3 text-text-primary">Example sheet</p>
+              <p className="type-body-sm text-text-secondary">Use this primitive for mobile overlays.</p>
+              <BottomSheetClose asChild>
+                <Button variant="secondary">Close</Button>
+              </BottomSheetClose>
+            </div>
+          </BottomSheetContent>
+        </BottomSheet>
       </SectionCard>
     </div>
   );

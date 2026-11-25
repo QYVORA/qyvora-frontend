@@ -63,6 +63,40 @@ const PAYMENT_STATUS_BADGE: Record<
   unpaid: { label: 'Unpaid', variant: 'default' },
 };
 
+interface ApiErrorDetails {
+  hasResponse: boolean;
+  status?: unknown;
+  message?: string;
+  apiMessage?: string;
+}
+
+const getApiErrorDetails = (error: unknown): ApiErrorDetails => {
+  if (typeof error !== 'object' || error === null) return { hasResponse: false };
+
+  const details: ApiErrorDetails = { hasResponse: false };
+  if ('message' in error && typeof error.message === 'string') {
+    details.message = error.message;
+  }
+  if (!('response' in error)) return details;
+
+  const response = error.response;
+  details.hasResponse = Boolean(response);
+  if (typeof response !== 'object' || response === null) return details;
+
+  if ('status' in response) details.status = response.status;
+  if (!('data' in response)) return details;
+  const data = response.data;
+  if (
+    typeof data === 'object' &&
+    data !== null &&
+    'error' in data &&
+    typeof data.error === 'string'
+  ) {
+    details.apiMessage = data.error;
+  }
+  return details;
+};
+
 const formatDate = (value: string | null | undefined): string => {
   if (!value) return '—';
   const date = new Date(value);
@@ -106,7 +140,7 @@ const PlanCard = ({
     <div className="flex items-start justify-between gap-3">
       <div>
         <p className="type-kicker uppercase tracking-[0.12em] text-accent">{plan.label}</p>
-        <p className="mt-2 text-3xl font-black tracking-tight text-text-primary">
+        <p className="mt-2 text-3xl font-bold tracking-tight text-text-primary">
           {planAmountLabel(plan)}
         </p>
       </div>
@@ -168,7 +202,7 @@ const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
           return (
             <li
               key={stage.stage}
-              className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${
+              className={`flex items-center gap-3 rounded-md border px-4 py-3 ${
                 isLocked
                   ? 'border-semantic-danger/30 bg-semantic-danger/5'
                   : isOverdue
@@ -181,7 +215,7 @@ const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
               }`}
             >
               <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                   paid
                     ? 'bg-accent text-on-accent'
                     : isLocked
@@ -233,7 +267,7 @@ const PaymentHistory = ({ state }: { state: QoseRegistrationState }) => {
         {payments.map((payment) => (
           <li
             key={payment.id || payment.reference}
-            className="flex flex-col gap-2 rounded-xl border border-border-subtle bg-surface-raised px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-2 rounded-md border border-border-subtle bg-surface-raised px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0">
               <p className="text-sm font-bold text-text-primary">
@@ -315,16 +349,16 @@ const QoseRegistrationPage = () => {
         }
 
         timer = setTimeout(() => void verify(), VERIFY_POLL_INTERVAL_MS);
-      } catch (err: any) {
+      } catch (err: unknown) {
         if (isCancelled()) return;
-        const response = err?.response;
-        const retryable = !response || response.status === 429 || Number(response.status || 0) >= 500;
+        const { hasResponse, status, apiMessage } = getApiErrorDetails(err);
+        const retryable = !hasResponse || status === 429 || Number(status || 0) >= 500;
         if (retryable && Date.now() - startedAt < VERIFY_POLL_TIMEOUT_MS) {
           timer = setTimeout(() => void verify(), VERIFY_POLL_INTERVAL_MS);
           return;
         }
         addToast(
-          err?.response?.data?.error ||
+          apiMessage ||
             'Could not verify the payment. Contact the QYVORA team if you were charged.',
           'error'
         );
@@ -345,8 +379,9 @@ const QoseRegistrationPage = () => {
       const next = await selectQosePlan(plan);
       setState(next);
       addToast(plan === 'full' ? 'Full payment plan selected.' : 'Instalment plan selected.', 'success');
-    } catch (err: any) {
-      setActionError(err?.response?.data?.error || 'Could not save your plan.');
+    } catch (err: unknown) {
+      const { apiMessage } = getApiErrorDetails(err);
+      setActionError(apiMessage || 'Could not save your plan.');
     } finally {
       setChoosingPlan(null);
     }
@@ -363,10 +398,11 @@ const QoseRegistrationPage = () => {
         throw new Error('The payment provider did not return a valid checkout URL.');
       }
       window.location.assign(authorizationUrl);
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const { apiMessage, message } = getApiErrorDetails(err);
       setActionError(
-        err?.response?.data?.error ||
-          err?.message ||
+        apiMessage ||
+          message ||
           'Could not start the Paystack checkout.'
       );
       setStartingPayment(false);
@@ -494,7 +530,7 @@ const QoseRegistrationPage = () => {
                     </p>
                     {statusBadge && <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>}
                   </div>
-                  <p className="mt-2 text-2xl font-black uppercase tracking-tight text-text-primary">
+                  <p className="mt-2 text-2xl font-bold uppercase tracking-tight text-text-primary">
                     {planLabel}
                   </p>
                   <p className="type-body-sm mt-1 text-text-secondary">
@@ -525,21 +561,21 @@ const QoseRegistrationPage = () => {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-border-subtle bg-surface-raised p-4">
+                <div className="rounded-md border border-border-subtle bg-surface-raised p-4">
                   <p className="type-meta">Total tuition</p>
-                  <p className="mt-1 font-mono text-lg font-black text-text-primary">
+                  <p className="mt-1 font-mono text-lg font-bold text-text-primary">
                     {formatGhs(registration?.totalTuitionMinor || info.bootcamp.totalTuitionMinor, currency)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-border-subtle bg-surface-raised p-4">
+                <div className="rounded-md border border-border-subtle bg-surface-raised p-4">
                   <p className="type-meta">Paid</p>
-                  <p className="mt-1 font-mono text-lg font-black text-accent">
+                  <p className="mt-1 font-mono text-lg font-bold text-accent">
                     {formatGhs(registration?.amountPaidMinor || 0, currency)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-border-subtle bg-surface-raised p-4">
+                <div className="rounded-md border border-border-subtle bg-surface-raised p-4">
                   <p className="type-meta">Remaining</p>
-                  <p className="mt-1 font-mono text-lg font-black text-text-primary">
+                  <p className="mt-1 font-mono text-lg font-bold text-text-primary">
                     {formatGhs(registration?.remainingMinor || 0, currency)}
                   </p>
                 </div>

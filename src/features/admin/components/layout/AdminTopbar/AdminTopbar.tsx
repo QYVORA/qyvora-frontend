@@ -15,6 +15,7 @@ import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
 import type { NavItem } from '@/shared/components/layout/NavDropdown';
 import MobileNotificationsSheet from './MobileNotificationsSheet';
 import type { NotificationItem } from './types';
+import { asRecord } from '@/shared/utils/safeData';
 
 const NOTIF_PREVIEW_LIMIT = 6;
 
@@ -35,18 +36,21 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
   const loadNotificationsSnapshot = async () => {
     setNotifLoading(true);
     try {
-      const res = await request.get('/notifications');
-      const items = Array.isArray(res.data) ? res.data : [];
-      setUnreadCount((items).filter((n: any) => !n.read).length);
+      const res = await request.get<unknown>('/notifications');
+      const items: unknown[] = Array.isArray(res.data) ? res.data : [];
+      setUnreadCount(items.filter((item) => !asRecord(item).read).length);
       setNotificationsPreview(
-        (items).slice(0, NOTIF_PREVIEW_LIMIT).map((item: any) => ({
-          id: String(item?.id || ''),
-          title: String(item?.title || 'Notification'),
-          message: String(item?.message || ''),
-          read: Boolean(item?.read),
-          createdAt: String(item?.createdAt || ''),
-          type: item?.type ? String(item.type) : undefined,
-        }))
+        items.slice(0, NOTIF_PREVIEW_LIMIT).map((item) => {
+          const record = asRecord(item);
+          return {
+            id: String(record.id || ''),
+            title: String(record.title || 'Notification'),
+            message: String(record.message || ''),
+            read: Boolean(record.read),
+            createdAt: String(record.createdAt || ''),
+            type: record.type ? String(record.type) : undefined,
+          };
+        })
       );
     } catch {
       setNotificationsPreview([]);

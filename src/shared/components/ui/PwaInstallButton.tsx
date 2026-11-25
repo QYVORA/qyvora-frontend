@@ -91,8 +91,8 @@ const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
   // iOS Instructions Modal
   if (showIOSInstructions) {
     return (
-      <div className="fixed inset-0 z-dialog flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div className="relative max-w-md rounded-2xl border border-border bg-surface p-6 shadow-lg animate-in fade-in zoom-in-95 duration-200">
+      <div className="fixed inset-0 z-dialog flex items-center justify-center bg-black/80  p-4">
+        <div className="relative max-w-md rounded-2xl border border-border bg-surface p-6 animate-in fade-in zoom-in-95 duration-200">
           <button
             onClick={() => setShowIOSInstructions(false)}
             className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface-raised hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
@@ -104,7 +104,7 @@ const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Smartphone className="h-8 w-8 text-accent" aria-hidden="true" />
-              <h3 className="text-lg font-black text-text-primary">Install QYVORA</h3>
+              <h3 className="text-lg font-bold text-text-primary">Install QYVORA</h3>
             </div>
             
             <p className="text-sm text-text-secondary leading-relaxed">

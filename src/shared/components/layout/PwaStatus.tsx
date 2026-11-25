@@ -71,7 +71,7 @@ const OfflineCard: React.FC = () => {
     >
       <IconWifiOff size={16} className="text-warning shrink-0" />
       <p className="text-xs text-text-secondary">
-        <span className="font-black uppercase tracking-widest text-warning mr-2">{"// OFFLINE"}</span>
+        <span className="font-bold uppercase tracking-normal text-warning mr-2">{"// OFFLINE"}</span>
         {"Cached rooms keep working — progress syncs when you reconnect."}
       </p>
     </motion.div>

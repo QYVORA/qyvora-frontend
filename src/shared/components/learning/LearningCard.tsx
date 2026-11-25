@@ -127,6 +127,9 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   const badgeAsset = id ? getLabBadgeAsset(id) : undefined;
   const artworkSrc = image || badgeAsset?.image;
   const artworkAlt = imageAlt || (artworkSrc ? `${title} artwork` : '');
+  const isInteractiveEventTarget = (target: EventTarget | null) =>
+    target instanceof Element &&
+    Boolean(target.closest('button, a, input, textarea, select, [role="button"], label, [contenteditable="true"]'));
 
   const hasMeta =
     cpReward !== undefined ||
@@ -136,7 +139,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     (price !== undefined && !isFree);
 
   const containerClasses = [
-    'group/card relative rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left overflow-hidden',
+    'group/card relative rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
     active ? 'border-accent/60' : '',
     isExpanded ? 'p-4 md:p-5 gap-3' : 'h-full min-h-[220px]',
     muted ? 'opacity-60 cursor-default' : 'hover:border-accent/40',
@@ -236,7 +239,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
         <div className="flex items-start gap-4">
           {hasArtwork && (
             <div
-              className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-surface-raised sm:h-24 sm:w-24"
+              className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-surface-raised sm:h-24 sm:w-24"
               style={artworkStageStyle(accentColor)}
             >
               {renderArtwork(true)}
@@ -318,7 +321,12 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     }
     if (onClick) {
       return (
-        <div role="button" tabIndex={0} onClick={onClick} aria-label={title} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onClick()} className={containerClasses}>
+        <div role="button" tabIndex={0} onClick={onClick} aria-label={title} onKeyDown={(e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (isInteractiveEventTarget(e.target)) return;
+          e.preventDefault();
+          onClick();
+        }} className={containerClasses}>
           {expandedContent}
         </div>
       );
@@ -427,7 +435,12 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   }
   if (onClick) {
     return (
-      <div role="button" tabIndex={0} onClick={onClick} aria-label={title} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onClick()} className={containerClasses}>
+      <div role="button" tabIndex={0} onClick={onClick} aria-label={title} onKeyDown={(e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (isInteractiveEventTarget(e.target)) return;
+          e.preventDefault();
+          onClick();
+        }} className={containerClasses}>
         {gridContent}
       </div>
     );

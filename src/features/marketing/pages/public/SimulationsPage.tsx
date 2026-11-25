@@ -40,7 +40,7 @@ const SimulationsPage = () => {
             role="status"
             className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border-subtle px-6 py-16 text-center"
           >
-            <p className="type-h3 font-black uppercase tracking-tight text-text-primary">
+            <p className="type-h3 font-bold tracking-tight text-text-primary">
               {"No simulations published yet"}
             </p>
             <p className="type-body-sm max-w-md text-text-muted">
@@ -65,7 +65,7 @@ const SimulationsPage = () => {
                   <span className="flex h-10 w-10 items-center justify-center text-accent">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h2 className="type-h3 font-black uppercase tracking-tight text-text-primary">
+                  <h2 className="type-h3 font-bold tracking-tight text-text-primary">
                     {sim.title}
                   </h2>
                   <p className="type-body-sm flex-1">{sim.description}</p>

@@ -116,7 +116,7 @@ const CommunityPopup: React.FC = () => {
                 <QyvoraMark aria-label="Community" className="h-6 w-6" />
               </span>
               <div className="min-w-0">
-                <h4 className="text-sm font-black uppercase tracking-tight text-text-primary">
+                <h4 className="text-sm font-bold uppercase tracking-tight text-text-primary">
                   {"Hacker Community"}
                 </h4>
                 <span className="type-meta inline-flex items-center gap-2 text-text-muted">
@@ -146,14 +146,14 @@ const CommunityPopup: React.FC = () => {
                   }
                   managerDismiss();
                 }}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-on-accent bg-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-on-accent transition-[filter] hover:brightness-110"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md border-2 border-on-accent bg-accent px-4 py-2 text-xs font-bold uppercase tracking-normal text-on-accent transition-[filter] hover:brightness-110"
               >
                 <BrandWhatsAppIcon className="h-4 w-4" />
                 {"Join Now"}
               </a>
               <button
                 onClick={handleClose}
-                className="min-h-[44px] rounded-xl border border-border px-4 py-2 text-xs font-black uppercase tracking-widest text-text-muted transition-[color,border-color] hover:border-accent/50 hover:text-accent"
+                className="min-h-[44px] rounded-md border border-border px-4 py-2 text-xs font-bold uppercase tracking-normal text-text-muted transition-[color,border-color] hover:border-accent/50 hover:text-accent"
               >
                 {"Dismiss"}
               </button>

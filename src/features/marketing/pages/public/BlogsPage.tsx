@@ -47,7 +47,7 @@ const BlogsPage = () => {
 
   return (
     <div className="min-h-full w-full bg-canvas">
-      <SEO title="Blogs - QYVORA" description="Security research, tutorials, and updates from the QYVORA team." />
+      <SEO title="Blog | QYVORA" description="Latest insights on cybersecurity, ethical hacking, and offensive security in Africa." />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
           kicker={"QYVORA · Intelligence"}
@@ -68,7 +68,7 @@ const BlogsPage = () => {
               <button
                 onClick={() => chooseTag('')}
                 aria-pressed={!activeTag}
-                className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-3 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
                   !activeTag ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
                 }`}
               >
@@ -79,7 +79,7 @@ const BlogsPage = () => {
                   key={tag}
                   onClick={() => chooseTag(tag)}
                   aria-pressed={activeTag === tag}
-                  className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-3 text-xs font-black uppercase tracking-widest transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
                     activeTag === tag ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
                   }`}
                 >
@@ -90,7 +90,7 @@ const BlogsPage = () => {
                 <button
                   onClick={() => setShowAllTags((v) => !v)}
                   aria-expanded={showAllTags}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-black uppercase tracking-widest text-text-muted transition-colors hover:text-accent"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold uppercase tracking-widest text-text-muted transition-colors hover:text-accent"
                 >
                   {showAllTags ? 'Fewer tags' : `+${hiddenTagCount} more`}
                   <ChevronDown
