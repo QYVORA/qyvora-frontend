@@ -4,50 +4,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { useSwipeNav } from '@/core/hooks/useSwipeNav';
-
-interface PathDef {
-  key: 'learn' | 'practice' | 'work';
-  to: string;
-  title: string;
-  desc: string;
-  cta: string;
-  category: string;
-  artwork: string;
-  artworkAlt: string;
-}
-
-const PATHS: PathDef[] = [
-  {
-    key: 'learn',
-    to: '/learn',
-    title: 'Learn',
-    desc: 'Master foundations with self-paced labs covering Linux, networking, web security, and exploitation, one skill at a time.',
-    cta: 'Browse learning',
-    category: 'Foundations',
-    artwork: '/assets/images/illustrations/learning.svg',
-    artworkAlt: 'Illustration representing cybersecurity learning',
-  },
-  {
-    key: 'practice',
-    to: '/learn?tab=labs',
-    title: 'Practice',
-    desc: 'Execute real exploits in simulated attack labs. Capture flags and chain vulnerabilities in production-mirror environments.',
-    cta: 'Browse labs',
-    category: 'Attack labs',
-    artwork: '/assets/images/illustrations/online-security.svg',
-    artworkAlt: 'Illustration representing security practice and defense',
-  },
-  {
-    key: 'work',
-    to: '/services',
-    title: 'Work with us',
-    desc: 'Penetration testing, red team exercises, and security awareness training for African organizations, scoped to your stack.',
-    cta: 'Start an engagement',
-    category: 'Professional services',
-    artwork: '/assets/images/illustrations/teamwork.svg',
-    artworkAlt: 'Illustration representing security team collaboration',
-  },
-];
+import {
+  LANDING_PATHS_COPY,
+  LANDING_PATHWAYS,
+} from '@/features/marketing/content/landingContent';
 
 const slideVariants = {
   enter: (dir: number) => ({ x: dir > 0 ? 48 : -48, opacity: 0 }),
@@ -60,7 +20,7 @@ const PathBlock: React.FC = () => {
   const [direction, setDirection] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const regionId = useId();
-  const total = PATHS.length;
+  const total = LANDING_PATHWAYS.length;
 
   const goTo = useCallback((index: number) => {
     const nextIndex = (index + total) % total;
@@ -90,7 +50,7 @@ const PathBlock: React.FC = () => {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [next, prev]);
 
-  const active = PATHS[current];
+  const active = LANDING_PATHWAYS[current];
   const slideId = `${regionId}-slide-${active.key}`;
 
   return (
@@ -100,12 +60,12 @@ const PathBlock: React.FC = () => {
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mb-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">
-                {"Choose your path"}
+                {LANDING_PATHS_COPY.kicker}
               </p>
               <h2 className="text-3xl font-bold text-text-primary md:text-5xl">
-                {"Learn. Practice. Prove."}
+                {LANDING_PATHS_COPY.title}
               </h2>
-              <p className="mt-2 max-w-prose text-sm text-text-secondary md:text-base">{"Three ways in. Your journey through the platform depends on what you want out of it."}</p>
+              <p className="mt-2 max-w-prose text-sm text-text-secondary md:text-base">{LANDING_PATHS_COPY.description}</p>
             </div>
             <p className="type-meta tabular-nums text-text-tertiary" aria-hidden="true">
               {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
@@ -170,7 +130,7 @@ const PathBlock: React.FC = () => {
 
                   <div>
                     <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">
-                      {"Pathway"}
+                      {LANDING_PATHS_COPY.categoryLabel}
                     </p>
                     <h3 className="text-3xl font-bold text-text-primary md:text-4xl">
                       {active.title}
@@ -193,7 +153,7 @@ const PathBlock: React.FC = () => {
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle">
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
-                      {"Explore"}
+                      {LANDING_PATHS_COPY.exploreLabel}
                     </span>
                   </div>
                 </div>
@@ -224,7 +184,7 @@ const PathBlock: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2" role="tablist" aria-label="Pathway slides">
-              {PATHS.map((path, index) => {
+              {LANDING_PATHWAYS.map((path, index) => {
                 const isActive = index === current;
                 return (
                   <button

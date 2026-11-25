@@ -16,7 +16,7 @@ const EXCLUDED_FILES = new Set([
 ]);
 const RUNTIME_BYPASS_RULES: Record<string, string[] | undefined> = {
   'src/features/marketing/hooks/useToolRelease.ts': ['safeParse(', 'githubReleaseSchema'],
-  'src/features/marketing/hooks/landingCache.ts': ['caches.open(', 'imageCache.put('],
+  'src/features/marketing/utils/landingCache.ts': ['caches.open(', 'imageCache.put('],
 };
 
 function walk(dir: string): string[] {

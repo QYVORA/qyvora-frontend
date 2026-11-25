@@ -15,6 +15,7 @@ import CpLogo from '@/shared/components/CpLogo';
 import Button from '@/shared/components/ui/Button';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import featuredLearningBand from '@/assets/backgrounds/featured-learning-band.webp';
+import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/content/landingContent';
 
 const QOSE_PHASES = QOSE_BOOTCAMP_CONFIG.phases;
 const QOSE_ROOM_COUNT = QOSE_PHASES.reduce((total, phase) => total + phase.rooms.length, 0);
@@ -42,17 +43,17 @@ const FeaturedLearningBlock: React.FC = () => {
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
-                {"The learning protocol"}
+                {LANDING_FEATURED_LEARNING_COPY.kicker}
               </p>
               <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
-                {"Train. Practice. Prove."}
+                {LANDING_FEATURED_LEARNING_COPY.title}
               </h2>
               <p className="type-body mt-2 max-w-prose">
-                {"Attack labs, bootcamps, simulations, and Cyber Points earned for every skill you verify."}
+                {LANDING_FEATURED_LEARNING_COPY.description}
               </p>
             </div>
             <Button to="/learn" variant="ghost" className="shrink-0">
-              {"Browse all learning"}
+              {LANDING_FEATURED_LEARNING_COPY.browseAll}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
@@ -74,17 +75,17 @@ const FeaturedLearningBlock: React.FC = () => {
             <div className="relative flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 py-1 text-[12px] font-medium text-accent">
                 <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                {"Featured bootcamp"}
+                {LANDING_FEATURED_LEARNING_COPY.featuredBadge}
               </span>
-              <span className="type-meta">{PHASES.length} {"phases"}</span>
+              <span className="type-meta">{PHASES.length} {LANDING_FEATURED_LEARNING_COPY.phasesLabel}</span>
             </div>
 
             <div className="relative flex flex-col gap-3">
               <h3 className="type-h2 max-w-xl font-bold text-text-primary">
-                {"Hacker Protocol Bootcamp"}
+                {LANDING_FEATURED_LEARNING_COPY.bootcampTitle}
               </h3>
               <p className="type-body max-w-lg">
-                {"A guided path from first terminal to first exploit: mindset, Linux, networking, web, and social engineering."}
+                {LANDING_FEATURED_LEARNING_COPY.bootcampDescription}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {PHASES.map((phase) => (
@@ -97,7 +98,7 @@ const FeaturedLearningBlock: React.FC = () => {
                   </span>
                 ))}
                 <span className="ml-1 flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
-                  {"Enter the bootcamp"}
+                  {LANDING_FEATURED_LEARNING_COPY.enterBootcamp}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
@@ -106,8 +107,8 @@ const FeaturedLearningBlock: React.FC = () => {
 
           <LearningCard
             type="bootcamp"
-            title={'QOSE Bootcamp'}
-            description={`Twelve weeks of offensive security engineering: ${QOSE_PHASES.length} phases, ${QOSE_ROOM_COUNT} rooms and a capstone.`}
+            title={LANDING_FEATURED_LEARNING_COPY.qoseTitle}
+            description={LANDING_FEATURED_LEARNING_COPY.qoseDescription(QOSE_PHASES.length, QOSE_ROOM_COUNT)}
             to={BOOTCAMPS.qose.path}
             badge={
               <img
@@ -119,10 +120,10 @@ const FeaturedLearningBlock: React.FC = () => {
               />
             }
             badgeText={BOOTCAMPS.qose.statusLabel}
-            duration={'12 weeks'}
+            duration={LANDING_FEATURED_LEARNING_COPY.qoseDuration}
             lessonsCount={QOSE_ROOM_COUNT}
             modulesCount={QOSE_PHASES.length}
-            actionLabel={'Explore QOSE'}
+            actionLabel={LANDING_FEATURED_LEARNING_COPY.exploreQose}
           />
 
           {/* Labs */}
@@ -141,14 +142,14 @@ const FeaturedLearningBlock: React.FC = () => {
                   </span>
                 ))}
               </div>
-              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Labs"}</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.labsLabel}</p>
               <h3 className="text-xl font-bold text-text-primary md:text-2xl">
-                {"Self-paced foundations"}
+                {LANDING_FEATURED_LEARNING_COPY.foundationsTitle}
               </h3>
-              <p className="flex-1 text-sm text-text-secondary md:text-base">{COURSES.length} {"hands-on labs across the core security stack."}</p>
+              <p className="flex-1 text-sm text-text-secondary md:text-base">{LANDING_FEATURED_LEARNING_COPY.foundationsDescription(COURSES.length)}</p>
               <div className="flex items-center justify-between">
-                <span className="type-meta">{COURSES.length} {"labs"}</span>
-                <span className="type-meta text-accent">{`up to 150 CP`}</span>
+                <span className="type-meta">{COURSES.length} {LANDING_FEATURED_LEARNING_COPY.labsCountLabel}</span>
+                <span className="type-meta text-accent">{LANDING_FEATURED_LEARNING_COPY.foundationsReward}</span>
               </div>
             </div>
           </Card>
@@ -169,13 +170,13 @@ const FeaturedLearningBlock: React.FC = () => {
                   </span>
                 ))}
               </div>
-              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Labs"}</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.labsLabel}</p>
               <h3 className="text-xl font-bold text-text-primary md:text-2xl">
-                {"Attack labs"}
+                {LANDING_FEATURED_LEARNING_COPY.attackTitle}
               </h3>
-              <p className="flex-1 text-sm text-text-secondary md:text-base">{"Realistic exploitation scenarios with live simulated targets."}</p>
+              <p className="flex-1 text-sm text-text-secondary md:text-base">{LANDING_FEATURED_LEARNING_COPY.attackDescription}</p>
               <div className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
-                {"Explore labs"}
+                {LANDING_FEATURED_LEARNING_COPY.exploreLabs}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </div>
             </div>
@@ -186,14 +187,14 @@ const FeaturedLearningBlock: React.FC = () => {
             <span className="flex h-11 w-11 items-center justify-center text-accent">
               <FlaskConical className="h-5 w-5" aria-hidden="true" />
             </span>
-            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Simulations"}</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.simulationsLabel}</p>
             <h3 className="type-h3 font-bold text-text-primary">
-              {"Live tool demos"}
+              {LANDING_FEATURED_LEARNING_COPY.simulationsTitle}
             </h3>
-            <p className="type-body-sm flex-1">{"Interactive browser-based reproductions of offensive workflows."}</p>
+            <p className="type-body-sm flex-1">{LANDING_FEATURED_LEARNING_COPY.simulationsDescription}</p>
             <div className="flex items-center justify-between">
-              <span className="type-meta">{SIMULATIONS.length} {"simulations"}</span>
-              <span className="type-meta text-accent">{"run instantly"}</span>
+              <span className="type-meta">{SIMULATIONS.length} {LANDING_FEATURED_LEARNING_COPY.simulationsCountLabel}</span>
+              <span className="type-meta text-accent">{LANDING_FEATURED_LEARNING_COPY.simulationsAvailability}</span>
             </div>
           </Card>
 
@@ -202,15 +203,15 @@ const FeaturedLearningBlock: React.FC = () => {
             <span className="flex h-14 w-14 items-center justify-center">
               <CpLogo className="h-9 w-9" />
             </span>
-            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{"Cyber Points"}</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.cyberPointsLabel}</p>
             <h3 className="type-h3 font-bold text-text-primary">
-              {"Prove it on-chain"}
+              {LANDING_FEATURED_LEARNING_COPY.cyberPointsTitle}
             </h3>
-            <p className="type-body-sm flex-1">{"Every verified achievement earns CP, a verifiable record of your skill."}</p>
+            <p className="type-body-sm flex-1">{LANDING_FEATURED_LEARNING_COPY.cyberPointsDescription}</p>
             <div className="flex items-center justify-between">
-              <span className="type-meta">{"earned everywhere"}</span>
+              <span className="type-meta">{LANDING_FEATURED_LEARNING_COPY.cyberPointsAvailability}</span>
               <span className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
-                {"Explore CP"}
+                {LANDING_FEATURED_LEARNING_COPY.exploreCp}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
@@ -219,7 +220,7 @@ const FeaturedLearningBlock: React.FC = () => {
 
         <div className="mt-8">
           <Button to="/learn" variant="ghost">
-            {"Browse learning"}
+            {LANDING_FEATURED_LEARNING_COPY.browseLearning}
           </Button>
         </div>
       </div>

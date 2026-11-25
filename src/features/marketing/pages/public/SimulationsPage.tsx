@@ -5,6 +5,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
 import { SIMULATIONS } from '@/features/marketing/data/simulationsData';
+import { SIMULATIONS_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
 /**
  * Re-exported for backwards compatibility: LearnPage imports the catalogue
@@ -17,19 +18,15 @@ const SimulationsPage = () => {
   return (
     <div className="w-full bg-canvas">
       <SEO
-        title={"Simulations - QYVORA"}
-        description={`Try QYVORA's simulation tools live in your browser: ${SIMULATIONS
-          .map((sim) => sim.title.toLowerCase())
-          .join(' and a ')}. No account required.`}
+        title={SIMULATIONS_PAGE_COPY.seo.title}
+        description={SIMULATIONS_PAGE_COPY.seo.description(SIMULATIONS.map((sim) => sim.title.toLowerCase()))}
       />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
-          kicker={"QYVORA · Tools"}
-          title={"Simulations"}
-          description={"Try the tools before you commit. Every simulation runs live in your browser, with no account and no setup."}
+          {...SIMULATIONS_PAGE_COPY.header}
           actions={
             <Button to="/register">
-              {"Start Training"}
+              {SIMULATIONS_PAGE_COPY.trainingAction}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           }
@@ -41,13 +38,13 @@ const SimulationsPage = () => {
             className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border-subtle px-6 py-16 text-center"
           >
             <p className="type-h3 font-bold tracking-tight text-text-primary">
-              {"No simulations published yet"}
+              {SIMULATIONS_PAGE_COPY.emptyState.title}
             </p>
             <p className="type-body-sm max-w-md text-text-muted">
-              {"The catalogue is empty. Check back shortly, or browse the full tool list in the meantime."}
+              {SIMULATIONS_PAGE_COPY.emptyState.description}
             </p>
             <Button to="/tools" variant="secondary" size="sm">
-              {"Browse all tools"}
+              {SIMULATIONS_PAGE_COPY.emptyState.action}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
@@ -78,9 +75,9 @@ const SimulationsPage = () => {
                     ))}
                   </ul>
                   <div className="mt-auto flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
-                    <span className="type-meta text-accent">{"No account required"}</span>
+                    <span className="type-meta text-accent">{SIMULATIONS_PAGE_COPY.simulationLabels.noAccount}</span>
                     <span className="inline-flex items-center gap-2 text-sm font-bold text-accent">
-                      {"Open simulation"}
+                      {SIMULATIONS_PAGE_COPY.simulationLabels.open}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>

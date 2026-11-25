@@ -7,28 +7,24 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
 import { FAQ_GROUPS } from '@/features/marketing/content/faqData';
+import { FAQ_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
 const FaqPage: React.FC = () => {
   return (
     <div className="w-full bg-canvas">
-      <SEO
-        title="Frequently Asked Questions | QYVORA"
-        description="Answers about QYVORA bootcamps, QOSE dates and tuition, security services, credential verification, tools and support."
-      />
+      <SEO {...FAQ_PAGE_COPY.seo} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
-          kicker={"QYVORA · FAQ"}
-          title={"Questions, answered"}
-          description={"Programmes, pricing, services, credentials and support — the answers people ask for most, with links to the full detail."}
+          {...FAQ_PAGE_COPY.header}
           actions={
             <Button to="/contact" size="lg">
-              Ask the desk
+              {FAQ_PAGE_COPY.headerAction}
               <MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />
             </Button>
           }
         />
 
-        <nav aria-label="FAQ categories" className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label={FAQ_PAGE_COPY.categoryNavLabel} className="mt-8 flex flex-wrap gap-2">
           {FAQ_GROUPS.map((group) => (
             <a
               key={group.id}
@@ -94,21 +90,21 @@ const FaqPage: React.FC = () => {
         <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div>
             <p className="type-label uppercase tracking-[0.12em] text-accent">
-              {"Still stuck?"}
+              {FAQ_PAGE_COPY.support.kicker}
             </p>
             <h2 className="type-h3 mt-1 font-bold tracking-tight text-text-primary">
-              {"Talk to the operations desk"}
+              {FAQ_PAGE_COPY.support.title}
             </h2>
             <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-              {"Send a message or request a call and we will get back to you within 24 hours."}
+              {FAQ_PAGE_COPY.support.description}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Button to="/contact" size="lg">
-              Contact us
+              {FAQ_PAGE_COPY.support.primaryCta}
             </Button>
             <Button to="/contact#book-a-call" variant="secondary" size="lg">
-              Book a call
+              {FAQ_PAGE_COPY.support.secondaryCta}
             </Button>
           </div>
         </Card>

@@ -6,6 +6,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { teamData, type TeamMember } from '@/features/marketing/content/teamData';
 import TeamPortrait from '@/features/marketing/components/team/TeamPortrait';
 import SocialLinks from '@/shared/components/profile/SocialLinks';
+import { LEADERSHIP_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
 const LeaderCard = ({ member }: { member: TeamMember }) => (
   <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface">
@@ -56,7 +57,7 @@ const LeaderCard = ({ member }: { member: TeamMember }) => (
               to={`/@${member.handle}`}
               className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent transition-colors hover:text-text-primary"
             >
-              View profile <ArrowUpRight className="h-3.5 w-3.5" />
+              {LEADERSHIP_PAGE_COPY.profileAction} <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           ) : (
             <span />
@@ -78,26 +79,20 @@ const LeaderCard = ({ member }: { member: TeamMember }) => (
 const LeadershipPage = () => {
   return (
     <div className="min-h-dvh bg-canvas">
-      <SEO
-        title="Leadership - QYVORA"
-        description="QYVORA's founding and executive leadership team | the five core positions driving the company's vision and operations."
-        breadcrumbName="Leadership"
-      />
+      <SEO {...LEADERSHIP_PAGE_COPY.seo} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
-          kicker="QYVORA · Leadership"
-          title="Founding & Executive Team"
-          description="The five founding and executive leaders steering QYVORA — responsible for the company's strategic direction, operational excellence, and organizational growth across Africa's cybersecurity landscape."
+          {...LEADERSHIP_PAGE_COPY.header}
           metadata={
             <span className="type-meta inline-flex items-center gap-2">
               <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               <span className="font-bold text-text-primary">{teamData.length}</span>
-              Leadership positions
+              {LEADERSHIP_PAGE_COPY.metadataLabel}
             </span>
           }
         />
 
-        <section aria-label="Leadership team" className="mt-12 md:mt-16">
+        <section aria-label={LEADERSHIP_PAGE_COPY.teamSectionLabel} className="mt-12 md:mt-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {teamData.map((member) => (
               <LeaderCard key={member.id} member={member} />
@@ -111,17 +106,17 @@ const LeadershipPage = () => {
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="flex-1">
                 <h2 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
-                  Meet the complete team
+                  {LEADERSHIP_PAGE_COPY.completeTeam.title}
                 </h2>
                 <p className="mt-2 type-body text-text-secondary">
-                  Explore the full QYVORA team directory, including our security operators and engineering teams building the platform.
+                  {LEADERSHIP_PAGE_COPY.completeTeam.description}
                 </p>
               </div>
               <Link
                 to="/team"
                 className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface-raised px-6 py-3 text-sm font-bold uppercase tracking-widest text-text-primary transition-colors hover:border-accent/40 hover:text-accent"
               >
-                View full team
+                {LEADERSHIP_PAGE_COPY.completeTeam.action}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

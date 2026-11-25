@@ -12,6 +12,7 @@ import ProgrammeCtaCard from '@/features/marketing/components/programmes/Program
 import { openBootcampAccessModal } from '@/features/marketing/components/bootcamp/BootcampAccessModal';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
+import { HPB_PAGE_COPY } from '@/features/marketing/content/seoContent';
 import hpbHeaderBg from '@/assets/backgrounds/hpb-header.webp';
 
 const HPB = BOOTCAMPS.hpb;
@@ -25,17 +26,13 @@ const HpbPage = () => {
 
   return (
     <div className="w-full bg-canvas">
-      <SEO
-        title={"Hacker Protocol Bootcamp | QYVORA"}
-        description={"Learn offensive security techniques with the Hacker Protocol Bootcamp - comprehensive training for cybersecurity professionals."}
-        breadcrumbName="HPB"
-      />
+      <SEO {...HPB_PAGE_COPY.seo} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <ProgrammeHeroCard
           headingId="hpb-hero-title"
           background={hpbHeaderBg}
           mark={<BootcampLogo bootcamp={HPB} size="sm" />}
-          kicker={"QYVORA · Bootcamp"}
+          kicker={HPB_PAGE_COPY.heroKicker}
           status={
             <>
               <Badge variant="success" size="md">
@@ -49,14 +46,14 @@ const HpbPage = () => {
           actions={
             <>
               <Button to="/register">
-                {"Enroll now"}
+                {HPB_PAGE_COPY.enrollAction}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="secondary"
                 onClick={() => openBootcampAccessModal('hpb')}
               >
-                {"Join the HPB group"}
+                {HPB_PAGE_COPY.joinHpbGroupAction}
               </Button>
             </>
           }
@@ -70,26 +67,26 @@ const HpbPage = () => {
         <section aria-labelledby="hpb-overview-title" className="mt-14 md:mt-20">
           <div className="mb-6 md:mb-8">
             <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-              {"The programme"}
+              {HPB_PAGE_COPY.overview.kicker}
             </span>
             <h2
               id="hpb-overview-title"
               className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
             >
-              {"Understand systems before tools"}
+              {HPB_PAGE_COPY.overview.title}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
             <Card className="flex flex-col gap-3 p-6 md:p-8">
               <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-                {"What it is"}
+                {HPB_PAGE_COPY.overview.whatItIs}
               </span>
               <p className="type-body text-text-secondary">{HPB.overview}</p>
             </Card>
             <Card className="flex flex-col gap-3 p-6 md:p-8">
               <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-                {"Who it is for"}
+                {HPB_PAGE_COPY.overview.whoItIsFor}
               </span>
               <p className="type-body text-text-secondary">{HPB.audience}</p>
             </Card>
@@ -97,7 +94,7 @@ const HpbPage = () => {
 
           <Card className="mt-4 flex flex-col gap-4 p-6 md:p-8">
             <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-              {"What it covers"}
+              {HPB_PAGE_COPY.overview.whatItCovers}
             </span>
             <ul className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
               {HPB.covers.map((item) => (
@@ -117,16 +114,16 @@ const HpbPage = () => {
         <section className="mt-14 md:mt-20" aria-labelledby="hpb-phases-heading">
           <div className="mb-6 md:mb-8">
             <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-              {"The curriculum"}
+              {HPB_PAGE_COPY.curriculum.kicker}
             </span>
             <h2
               id="hpb-phases-heading"
               className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
             >
-              {"Five phases, nineteen rooms"}
+              {HPB_PAGE_COPY.curriculum.title}
             </h2>
             <p className="type-body mt-3 max-w-2xl text-text-secondary">
-              {"Pick a phase to jump straight to its rooms below."}
+              {HPB_PAGE_COPY.curriculum.description}
             </p>
           </div>
 
@@ -153,7 +150,7 @@ const HpbPage = () => {
                   title={phase.title}
                   duration={`${hours}h`}
                   lessonsCount={(rooms).length}
-                  actionLabel={"Rooms"}
+                  actionLabel={HPB_PAGE_COPY.curriculum.action}
                   className="min-h-[240px]"
                 />
               );
@@ -165,13 +162,13 @@ const HpbPage = () => {
         <section className="mt-14 md:mt-20" aria-labelledby="hpb-rooms-heading">
           <div className="mb-6 md:mb-8">
             <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-              {"Room index"}
+              {HPB_PAGE_COPY.rooms.kicker}
             </span>
             <h2
               id="hpb-rooms-heading"
               className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
             >
-              {"Rooms by phase"}
+              {HPB_PAGE_COPY.rooms.title}
             </h2>
           </div>
 
@@ -231,13 +228,13 @@ const HpbPage = () => {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
             <Card className="flex flex-col gap-4 p-6 md:p-8">
               <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">
-                {"Ethics & responsibility"}
+                {HPB_PAGE_COPY.ethics.kicker}
               </span>
               <h2
                 id="hpb-ethics-title"
                 className="type-h3 font-bold tracking-tight text-text-primary"
               >
-                {"Learn responsibly"}
+                {HPB_PAGE_COPY.ethics.title}
               </h2>
               <ul className="flex flex-col gap-3">
                 {HPB.ethics.map((item) => (
@@ -253,21 +250,19 @@ const HpbPage = () => {
             </Card>
 
             <ProgrammeCtaCard
-              kicker={"Next level"}
-              title={"Ready for the next level?"}
-              description={
-                "QOSE is the 3-month offensive security engineer bootcamp built on top of HPB. Cohort 1 registration is open in a grace period after the published deadline; classes began 1 December 2026."
-              }
+              kicker={HPB_PAGE_COPY.nextLevel.kicker}
+              title={HPB_PAGE_COPY.nextLevel.title}
+              description={HPB_PAGE_COPY.nextLevel.description}
             >
               <Button to="/qose" size="lg">
-                {"Explore QOSE"}
+                {HPB_PAGE_COPY.nextLevel.exploreAction}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="secondary"
                 onClick={() => openBootcampAccessModal('qose')}
               >
-                {"Join the QOSE group"}
+                {HPB_PAGE_COPY.nextLevel.joinQoseGroupAction}
               </Button>
             </ProgrammeCtaCard>
           </div>

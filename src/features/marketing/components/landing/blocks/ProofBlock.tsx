@@ -5,6 +5,11 @@ import { Metric } from '@/shared/components/ui/Card';
 import CpLogo from '@/shared/components/CpLogo';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import type { BackendStats } from '@/features/marketing/components/landing/types';
+import {
+  LANDING_PROOF_CP_PATH,
+  LANDING_PROOF_COPY,
+  LANDING_PROOF_METRIC_LABELS,
+} from '@/features/marketing/content/landingContent';
 
 interface ProofBlockProps {
   stats: BackendStats | null;
@@ -30,12 +35,12 @@ const formatNumber = (value: number): string => {
 const ProofBlock: React.FC<ProofBlockProps> = ({ stats }) => {
   const s = stats?.stats;
   const metrics: { label: string; value: string; icon: React.ReactNode; accent?: boolean; to?: string }[] = [
-    { label: "Students enrolled", value: formatNumber(s?.studentsCount ?? 0), icon: <GraduationCap className="h-6 w-6" aria-hidden="true" />, accent: true },
-    { label: "Professionals trained", value: formatNumber(s?.learnersTrained ?? 0), icon: <Users className="h-6 w-6" aria-hidden="true" /> },
-    { label: "Bootcamp launches", value: formatNumber(s?.bootcampsCount ?? 0), icon: <ShieldCheck className="h-6 w-6" aria-hidden="true" /> },
-    { label: "Zero-day products", value: formatNumber(s?.zeroDayProductsCount ?? 0), icon: <Box className="h-6 w-6" aria-hidden="true" /> },
-    { label: "Vulnerabilities identified", value: formatNumber(s?.vulnerabilitiesIdentified ?? 0), icon: <Bug className="h-6 w-6" aria-hidden="true" /> },
-    { label: "CP in circulation", value: formatNumber(s?.cpPoolSize ?? 0), icon: <CpLogo className="h-6 w-6" aria-hidden="true" />, to: '/cp' },
+    { label: LANDING_PROOF_METRIC_LABELS.studentsEnrolled, value: formatNumber(s?.studentsCount ?? 0), icon: <GraduationCap className="h-6 w-6" aria-hidden="true" />, accent: true },
+    { label: LANDING_PROOF_METRIC_LABELS.professionalsTrained, value: formatNumber(s?.learnersTrained ?? 0), icon: <Users className="h-6 w-6" aria-hidden="true" /> },
+    { label: LANDING_PROOF_METRIC_LABELS.bootcampLaunches, value: formatNumber(s?.bootcampsCount ?? 0), icon: <ShieldCheck className="h-6 w-6" aria-hidden="true" /> },
+    { label: LANDING_PROOF_METRIC_LABELS.zeroDayProducts, value: formatNumber(s?.zeroDayProductsCount ?? 0), icon: <Box className="h-6 w-6" aria-hidden="true" /> },
+    { label: LANDING_PROOF_METRIC_LABELS.vulnerabilitiesIdentified, value: formatNumber(s?.vulnerabilitiesIdentified ?? 0), icon: <Bug className="h-6 w-6" aria-hidden="true" /> },
+    { label: LANDING_PROOF_METRIC_LABELS.cpPoolSize, value: formatNumber(s?.cpPoolSize ?? 0), icon: <CpLogo className="h-6 w-6" aria-hidden="true" />, to: LANDING_PROOF_CP_PATH },
   ];
 
   const cardClass = 'relative rounded-md border border-border-subtle bg-canvas p-6';
@@ -46,12 +51,12 @@ const ProofBlock: React.FC<ProofBlockProps> = ({ stats }) => {
         <ScrollReveal>
           <div className="mb-10 max-w-2xl">
             <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
-              {"Proof, not promises"}
+              {LANDING_PROOF_COPY.kicker}
             </p>
             <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
-              {"Built in Africa, for real defenders."}
+              {LANDING_PROOF_COPY.title}
             </h2>
-            <p className="type-body mt-2">{"Every number below is earned by learners on the platform, not marketing filler."}</p>
+            <p className="type-body mt-2">{LANDING_PROOF_COPY.description}</p>
           </div>
         </ScrollReveal>
 

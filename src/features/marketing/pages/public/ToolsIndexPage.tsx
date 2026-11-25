@@ -11,6 +11,7 @@ import {
   TOOL_DOMAIN_ORDER,
   type ToolDomain,
 } from '@/features/marketing/data/tools/registry';
+import { TOOLS_INDEX_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
 interface ToolCard {
   path: string;
@@ -76,19 +77,16 @@ const ToolsIndexPage: React.FC = () => {
 
   return (
     <div className="w-full bg-canvas">
-      <SEO
-        title={"Tools | QYVORA"}
-        description={"Open-source offensive security tools, documented for operators."}
-      />
+      <SEO {...TOOLS_INDEX_PAGE_COPY.seo} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
-          kicker={"Open-source tooling"}
-          title={"Combat-ready tools, documented end to end."}
+          kicker={TOOLS_INDEX_PAGE_COPY.header.kicker}
+          title={TOOLS_INDEX_PAGE_COPY.header.title}
 
-          description={`${TOOLS.length} open-source offensive security tools, built and documented for operators. Each tool has full documentation, install guides, and walkthroughs.`}
+          description={TOOLS_INDEX_PAGE_COPY.header.description(TOOLS.length)}
           actions={
             <Button to="/changelog" variant="secondary" size="lg">
-              Release changelog
+              {TOOLS_INDEX_PAGE_COPY.changelogAction}
             </Button>
           }
         />
@@ -102,7 +100,7 @@ const ToolsIndexPage: React.FC = () => {
                 !activeCategory ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
               }`}
             >
-              All
+              {TOOLS_INDEX_PAGE_COPY.allCategoryLabel}
             </button>
             {allCategories.map((category) => (
               <button
@@ -123,8 +121,8 @@ const ToolsIndexPage: React.FC = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search tools..."
-              aria-label="Search tools"
+              placeholder={TOOLS_INDEX_PAGE_COPY.searchPlaceholder}
+              aria-label={TOOLS_INDEX_PAGE_COPY.searchAriaLabel}
               className="w-full rounded-xl border border-border-subtle bg-surface py-3 pl-10 pr-3 text-sm text-text-primary transition-colors outline-none focus:border-accent"
             />
           </div>
@@ -162,7 +160,7 @@ const ToolsIndexPage: React.FC = () => {
               <p className="type-body-sm flex-1 line-clamp-3">{tool.desc}</p>
 
               <span className="flex items-center gap-1.5 pt-1 text-sm font-bold text-accent">
-                {"Read the docs"}
+                {TOOLS_INDEX_PAGE_COPY.docsAction}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Card>

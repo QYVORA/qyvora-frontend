@@ -5,39 +5,33 @@ import { Card } from '@/shared/components/ui/Card';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import SEO from '@/shared/components/SEO';
+import { ABOUT_TILES, ABOUT_TRUST_COPY } from '@/features/marketing/content/aboutPageData';
+import { ABOUT_PAGE_HEADER, ABOUT_PAGE_SEO } from '@/features/marketing/content/seoContent';
+
+const aboutTileIcons = {
+  team: <Users className="h-5 w-5" aria-hidden="true" />,
+  leadership: <Shield className="h-5 w-5" aria-hidden="true" />,
+  contact: <PhoneCall className="h-5 w-5" aria-hidden="true" />,
+  security: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
+  legal: <ScrollText className="h-5 w-5" aria-hidden="true" />,
+};
 
 /**
  * AboutPage — calm discovery hub for the team, the research collective,
  * contact, and legal. One tile per destination, all within the public shell.
  */
 const AboutPage: React.FC = () => {
-
-  const tiles = [
-    { key: 'team', to: '/team', icon: <Users className="h-5 w-5" aria-hidden="true" />, title: 'The team', desc: 'Discover everyone working at QYVORA across leadership, security, and engineering.', cta: 'Meet the team' },
-    { key: 'leadership', to: '/leadership', icon: <Shield className="h-5 w-5" aria-hidden="true" />, title: 'Leadership', desc: 'The five founding and executive leaders steering QYVORA\'s mission and operations.', cta: 'Meet the leadership' },
-    { key: 'contact', to: '/contact', icon: <PhoneCall className="h-5 w-5" aria-hidden="true" />, title: 'Contact', desc: 'Reach the desk directly: partnerships, services, and research inquiries.', cta: 'Contact the desk' },
-    { key: 'security', to: '/security', icon: <ShieldCheck className="h-5 w-5" aria-hidden="true" />, title: 'Security & compliance', desc: 'Responsible disclosure, our privacy commitments, and the standards we are evaluating.', cta: 'Review our posture' },
-    { key: 'legal', to: '/terms', icon: <ScrollText className="h-5 w-5" aria-hidden="true" />, title: 'Legal', desc: 'Terms of service governing use of the platform.', cta: 'Read the terms' },
-  ];
-
   return (
     <div className="w-full bg-canvas">
-      <SEO
-        title={"About | QYVORA"}
-        description={"The team, research collective, security practices, and mission behind QYVORA."}
-      />
+      <SEO {...ABOUT_PAGE_SEO} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={"About QYVORA"}
-          title={"Built in Africa, for African defenders."}
-          description={"QYVORA is an offensive security training platform and services team. Get to know the people and mission driving it."}
-        />
+        <PageHeader {...ABOUT_PAGE_HEADER} />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {tiles.map((tile) => (
+          {ABOUT_TILES.map((tile) => (
             <Card key={tile.key} to={tile.to} interactive className="flex h-full min-h-[160px] flex-col gap-3 p-6">
               <span className="flex h-11 w-11 items-center justify-center text-accent">
-                {tile.icon}
+                {aboutTileIcons[tile.key]}
               </span>
               <h3 className="type-h3 font-bold tracking-tight text-text-primary">
                 {tile.title}
@@ -58,52 +52,43 @@ const AboutPage: React.FC = () => {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-start">
             <div>
               <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">
-                Security, privacy & responsible technology
+                {ABOUT_TRUST_COPY.kicker}
               </p>
               <h2
                 id="about-trust-heading"
                 className="text-3xl font-bold tracking-tight text-text-primary md:text-4xl"
               >
-                We publish our posture, not badges.
+                {ABOUT_TRUST_COPY.title}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-text-secondary">
-                QYVORA trains defenders and sells security work, so we hold our own platform
-                to the same standard. We are still building our formal security and privacy
-                programme. Until certifications are earned, we describe our status plainly
-                instead of implying assurance we cannot prove.
+                {ABOUT_TRUST_COPY.description}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Link
                   to="/security#compliance"
                   className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Read our compliance posture
+                  {ABOUT_TRUST_COPY.complianceLink}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/privacy"
                   className="inline-flex min-h-[44px] items-center text-sm font-bold text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Privacy Policy
+                  {ABOUT_TRUST_COPY.privacyLink}
                 </Link>
               </div>
             </div>
 
             <Card as="div" className="p-6">
-              <h3 className="text-lg font-bold text-text-primary">What that means in practice</h3>
+              <h3 className="text-lg font-bold text-text-primary">{ABOUT_TRUST_COPY.practiceTitle}</h3>
               <ul className="mt-4 space-y-3">
-                <li className="flex items-start gap-3 text-sm leading-relaxed text-text-secondary">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  Security reports are handled through our responsible disclosure process.
-                </li>
-                <li className="flex items-start gap-3 text-sm leading-relaxed text-text-secondary">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  Personal data is handled under our Privacy Policy and applicable data-protection law.
-                </li>
-                <li className="flex items-start gap-3 text-sm leading-relaxed text-text-secondary">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  Framework status is published on our Security page, with no unverified certification claims.
-                </li>
+                {ABOUT_TRUST_COPY.practices.map((practice) => (
+                  <li key={practice} className="flex items-start gap-3 text-sm leading-relaxed text-text-secondary">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    {practice}
+                  </li>
+                ))}
               </ul>
             </Card>
           </div>

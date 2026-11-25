@@ -1,6 +1,6 @@
 /**
  * landingCache.ts
- * Location: src/features/marketing/hooks/landingCache.ts
+ * Location: src/features/marketing/utils/landingCache.ts
  *
  * Handles all caching concerns for the public landing page data.
  *

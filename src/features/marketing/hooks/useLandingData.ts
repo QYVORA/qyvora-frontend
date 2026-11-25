@@ -34,7 +34,7 @@ import {
   warmLandingImageCache,
   writeLandingSnapshot,
   type LandingSnapshot,
-} from './landingCache';
+} from '../utils/landingCache';
 
 export const useLandingData = () => {
   // ── State ────────────────────────────────────────────────────────────────

@@ -7,18 +7,17 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
 import { SERVICES, REQUEST_ASSESSMENT_LABEL, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
+import { SERVICES_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
 const ServicesPage = () => {
   return (
     <div className="min-h-dvh w-full bg-canvas">
-      <SEO title="Services - QYVORA" description="Enterprise-grade penetration testing, security assessments, and offensive security training." />
+      <SEO {...SERVICES_PAGE_COPY.seo} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader
-          kicker="QYVORA · Services"
-          title="Security Services"
-          description="Enterprise penetration testing, vulnerability assessments, and custom security training for your organization."
+          {...SERVICES_PAGE_COPY.header}
           actions={
-            <Button onClick={() => openServiceRequestModal('Security Services')} size="lg">
+            <Button onClick={() => openServiceRequestModal(SERVICES_PAGE_COPY.assessmentSource)} size="lg">
               {REQUEST_ASSESSMENT_LABEL}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
@@ -67,7 +66,7 @@ const ServiceCard: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
           <span className="font-mono text-xs text-text-muted">{svc.priceLocal}</span>
         </div>
         <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">
-          View Details
+          {SERVICES_PAGE_COPY.cardAction}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>

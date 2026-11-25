@@ -10,6 +10,7 @@ import FinalCtaBlock from '@/features/marketing/components/landing/blocks/FinalC
 
 import SEO from '@/shared/components/SEO';
 import { buildOrganization } from '@/shared/seo/schema';
+import { LANDING_PAGE_SEO } from '@/features/marketing/content/seoContent';
 
 /**
  * Landing — the calm six-block landing: hero, choose-your-path, featured
@@ -22,8 +23,7 @@ const Landing: React.FC = () => {
   return (
     <div className="relative w-full bg-canvas">
       <SEO
-        title={"QYVORA | Africa's Offensive Security Platform"}
-        description={"Building a strong cybersecurity ecosystem in Africa through offensive security training, penetration testing, and advanced intelligence tools."}
+        {...LANDING_PAGE_SEO}
         schemaData={buildOrganization()}
       />
 
