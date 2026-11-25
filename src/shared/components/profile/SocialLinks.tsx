@@ -21,8 +21,7 @@ const normalizeSocialUrl = (value: string, platform: 'github' | 'twitter' | 'lin
   const clean = trimmed.replace(/^@/, '');
   if (platform === 'github') return `https://github.com/${clean}`;
   if (platform === 'twitter') return `https://x.com/${clean}`;
-  if (platform === 'linkedin') return `https://linkedin.com/in/${clean}`;
-  return `https://${trimmed}`;
+  return `https://linkedin.com/in/${clean}`;
 };
 
 export const SocialLinks: React.FC<SocialLinksProps> = ({

@@ -12,7 +12,7 @@ const DeviceLeds: React.FC<DeviceLedsProps> = ({ status, traffic = 'idle', compa
   const gap = compact ? 1.5 : 2;
 
   const powerColor = status === 'offline' ? '#333' : '#22c55e';
-  const statusColor = status === 'online' ? '#22c55e' : status === 'warning' ? '#f59e0b' : status === 'degraded' ? '#f97316' : status === 'offline' ? '#333' : '#ef4444';
+  const statusColor = status === 'online' ? '#22c55e' : status === 'warning' ? '#f59e0b' : status === 'degraded' ? '#f97316' : '#333';
   const activityColor = traffic !== 'idle' ? '#22c55e' : '#333';
 
   return (

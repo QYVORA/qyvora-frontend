@@ -90,7 +90,7 @@ function eventIcon(event: ActivityEvent, profile: ProfileData): React.ReactNode 
     return <BootcampBadge completed className="h-8 w-8 shrink-0" />;
   }
   if (event.type === 'course_completed') {
-    const courseId = profile.completedCourseIds?.[0];
+    const courseId = profile.completedCourseIds[0];
     return courseId ? (
       <CourseBadge courseId={courseId} className="h-8 w-8 shrink-0" />
     ) : (

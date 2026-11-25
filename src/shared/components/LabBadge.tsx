@@ -122,10 +122,10 @@ const KillChainIllustration: React.FC = () => (
 );
 
 /* ── Lab badge registry ──────────────────────────────────────────────────── */
-const LAB_BADGE_CONFIG: Record<string, {
+const LAB_BADGE_CONFIG: Partial<Record<string, {
   ringColor: string;
   illustration: React.FC;
-}> = {
+}>> = {
   privesc:    { ringColor: '#FBBF24', illustration: PrivescIllustration },
   passwords:  { ringColor: '#F59E0B', illustration: PasswordsIllustration },
   sqli:       { ringColor: '#06B66F', illustration: SqlInjectionIllustration },

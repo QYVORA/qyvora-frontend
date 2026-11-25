@@ -60,7 +60,7 @@ let refreshPromise: Promise<string | null> | null = null;
 // when available so only one tab performs the network refresh at a time.
 const REFRESH_LOCK_NAME = 'qyvora_auth_refresh_v1';
 const hasWebLocks = () =>
-  typeof navigator !== 'undefined' && typeof navigator.locks?.request === 'function';
+  typeof navigator !== 'undefined' && typeof navigator.locks.request === 'function';
 
 // Seeded from localStorage on module load. True if the user has previously
 // authenticated in this browser. Used to skip unnecessary refresh attempts
@@ -177,7 +177,7 @@ const maybeUpdateAuthArtifacts = (payload: unknown, headers?: Record<string, unk
  * instance in interceptors — this normalises it so we can safely call .set().
  */
 const ensureHeaders = (config: InternalAxiosRequestConfig): AxiosHeaders => {
-  if (!config.headers) config.headers = new AxiosHeaders();
+  if (!Reflect.has(config, 'headers')) config.headers = new AxiosHeaders();
   return config.headers as AxiosHeaders;
 };
 

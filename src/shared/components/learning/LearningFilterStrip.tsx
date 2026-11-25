@@ -7,17 +7,17 @@ export interface LearningFilter {
 }
 
 interface LearningFilterStripProps {
-  filters: LearningFilter[];
+  filters?: LearningFilter[];
   activeFilter: string;
   onFilterChange: (filterId: string) => void;
 }
 
 const LearningFilterStrip: React.FC<LearningFilterStripProps> = ({
-  filters,
+  filters = [],
   activeFilter,
   onFilterChange,
 }) => {
-  if (!filters || filters.length === 0) return null;
+  if (filters.length === 0) return null;
 
   return (
     <div className="border border-border-subtle rounded-md bg-surface p-1.5 flex flex-wrap items-stretch gap-1">

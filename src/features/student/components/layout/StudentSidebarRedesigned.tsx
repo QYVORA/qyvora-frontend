@@ -137,7 +137,7 @@ const StudentSidebarRedesigned: React.FC<StudentSidebarRedesignedProps> = ({
       .then((res) => {
         if (!mounted) return;
         const items = Array.isArray(res.data) ? res.data : [];
-        setUnread((items ?? []).filter((n: { read?: boolean }) => !n.read).length);
+        setUnread((items).filter((n: { read?: boolean }) => !n.read).length);
       })
       .catch(() => undefined);
     return () => {

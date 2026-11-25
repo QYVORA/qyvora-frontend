@@ -31,7 +31,7 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { results, isLoading, error, retry, isStale } = useLabSearch(query, open, 6);
-  const waiting = (isLoading || isStale) && (results ?? []).length === 0;
+  const waiting = (isLoading || isStale) && (results).length === 0;
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -56,10 +56,10 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
   }, [query]);
 
   useEffect(() => {
-    if (activeIndex > (results ?? []).length - 1) {
-      setActiveIndex(Math.max(0, (results ?? []).length - 1));
+    if (activeIndex > (results).length - 1) {
+      setActiveIndex(Math.max(0, (results).length - 1));
     }
-  }, [activeIndex, (results ?? []).length]);
+  }, [activeIndex, (results).length]);
 
   const selectResult = (lab: UnifiedLab) => {
     onOpenChange(false);
@@ -69,7 +69,7 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setActiveIndex((index) => Math.min(index + 1, Math.max((results ?? []).length - 1, 0)));
+      setActiveIndex((index) => Math.min(index + 1, Math.max((results).length - 1, 0)));
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       setActiveIndex((index) => Math.max(index - 1, 0));
@@ -113,7 +113,7 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
           <div className="flex items-center justify-between gap-3">
             <p className="type-meta text-text-muted" aria-live="polite">
               {query.trim()
-                ? `${(results ?? []).length} Lab${(results ?? []).length === 1 ? '' : 's'}`
+                ? `${(results).length} Lab${(results).length === 1 ? '' : 's'}`
                 : 'Suggested Labs'}
             </p>
             {(isLoading || isStale) && (
@@ -140,7 +140,7 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
             </div>
           )}
 
-          {waiting ? null : (results ?? []).length === 0 ? (
+          {waiting ? null : (results).length === 0 ? (
             <div className="rounded-xl border border-border-subtle bg-surface-raised px-4 py-8 text-center">
               <Search className="mx-auto h-5 w-5 text-text-tertiary" aria-hidden="true" />
               <p className="mt-2 text-sm font-medium text-text-primary">No Labs found</p>
@@ -155,7 +155,7 @@ const StudentSearchDialog: React.FC<StudentSearchDialogProps> = ({ open, onOpenC
               aria-label="Labs"
               className="max-h-[min(65vh,32rem)] space-y-1 overflow-y-auto overscroll-contain"
             >
-              {(results ?? []).map((lab, index) => (
+              {(results).map((lab, index) => (
                 <li key={lab.id} role="presentation">
                   <LabSearchResultRow
                     lab={lab}

@@ -51,7 +51,7 @@ export function buildCandles(txs: CpTx[], days: number): Candle[] {
   }
   let runningNet = 0;
   return keys.map(key => {
-    const b = buckets.get(key)!;
+    const b = buckets.get(key) ?? { issued: 0, burned: 0, txCount: 0 };
     const dayNet = b.issued - b.burned;
     const open = runningNet;
     const close = runningNet + dayNet;

@@ -15,7 +15,7 @@ export function PasswordCracker({ hashes, wordlist }: PasswordCrackerProps) {
   const [progress, setProgress] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const hash = hashes[selectedHash];
+  const hash = hashes.at(selectedHash);
 
   const stop = useCallback(() => {
     setIsRunning(false);

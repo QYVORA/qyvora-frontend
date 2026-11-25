@@ -119,7 +119,7 @@ export function injectBootcampContent(
   let projectsNode = homeDir.children.find(c => c.name === 'Projects');
   if (!projectsNode) return state;
 
-  const roomFiles = (phaseId && roomId && ROOM_FILE_MAP[phaseId]?.[roomId]) || getDefaultFiles(bootcampId, phaseId, roomId);
+  const roomFiles = (phaseId && roomId && ROOM_FILE_MAP[phaseId][roomId]) || getDefaultFiles(bootcampId, phaseId, roomId);
 
   const bootcampDir: VFSNode = {
     name: 'hpb-targets',

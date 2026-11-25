@@ -18,7 +18,7 @@ export function useFullscreen() {
       document.exitFullscreen().catch(() => {});
       return;
     }
-    document.documentElement.requestFullscreen?.().catch(() => {});
+    document.documentElement.requestFullscreen().catch(() => {});
   }, []);
 
   return { isFullscreen, toggleFullscreen };

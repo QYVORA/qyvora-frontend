@@ -8,7 +8,7 @@ import {
 import LinkStateIndicator from './LinkStateIndicator';
 import { toNetworkLinkData, type LinkState } from './types';
 
-const STATE_STYLES: Record<LinkState, React.CSSProperties> = {
+const STATE_STYLES: Partial<Record<LinkState, React.CSSProperties>> = {
   connected:    { stroke: '#334155', strokeWidth: 1.5, opacity: 0.6 },
   disconnected: { stroke: '#334155', strokeWidth: 1, opacity: 0.25, strokeDasharray: '6 4' },
   negotiating:  { stroke: '#f59e0b', strokeWidth: 1.5, opacity: 0.5, strokeDasharray: '4 4' },

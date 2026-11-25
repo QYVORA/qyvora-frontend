@@ -32,11 +32,11 @@ const AuditLogTab = () => {
       if (dateTo) params.set('dateTo', dateTo);
       if (correlationFilter.trim()) params.set('correlationId', correlationFilter.trim());
       const res = await request.get<{ items?: unknown; total?: unknown; pages?: unknown; page?: unknown; availableActions?: unknown }>(`/admin/audit-log?${params}`);
-      setEntries(asArray<AuditLogEntry>(res.data?.items));
-      setTotal(Number(res.data?.total || 0));
-      setTotalPages(Math.max(1, Number(res.data?.pages || 1)));
-      setPage(Math.max(1, Number(res.data?.page || p)));
-      if (res.data?.availableActions) setAvailableActions(asArray<string>(res.data.availableActions));
+      setEntries(asArray<AuditLogEntry>(res.data.items));
+      setTotal(Number(res.data.total || 0));
+      setTotalPages(Math.max(1, Number(res.data.pages || 1)));
+      setPage(Math.max(1, Number(res.data.page || p)));
+      if (res.data.availableActions) setAvailableActions(asArray<string>(res.data.availableActions));
     } catch {
       setError("Audit log could not be loaded.");
     } finally {
@@ -98,14 +98,14 @@ const AuditLogTab = () => {
 
       {error ? (
         <ErrorState message={error} title={"Audit log unavailable"} />
-      ) : (entries ?? []).length === 0 ? (
+      ) : (entries).length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-border py-12 text-center">
           <IconClock size={40} className="mx-auto mb-3 text-text-muted opacity-30" />
           <p className="text-sm text-text-muted font-bold">{"No audit log entries"}</p>
         </div>
       ) : (
         <div className="space-y-1">
-          {(entries ?? []).map((entry) => (
+          {(entries).map((entry) => (
             <div key={entry.id} className="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-border-subtle bg-surface text-xs">
               <div className="w-2 h-2 rounded-full bg-accent/60 shrink-0" />
               <div className="flex-1 min-w-0 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 items-center sm:grid-cols-[120px_100px_minmax(0,1fr)_auto] sm:gap-y-0">
@@ -114,13 +114,13 @@ const AuditLogTab = () => {
                 <span className="text-text-secondary truncate col-start-1 min-w-0 row-start-2 sm:col-start-3 sm:row-start-auto">
                   <span className="font-bold text-accent">{entry.action.replace(/_/g, ' ')}</span>
                   <span className="text-text-muted/60 mx-1">→</span>
-                  <span className="font-mono">{entry.targetType}:{entry.targetId?.slice(0, 20)}</span>
+                  <span className="font-mono">{entry.targetType}:{entry.targetId.slice(0, 20)}</span>
                 </span>
                 <span className="flex flex-col items-end gap-0.5 col-start-2 row-start-2 sm:col-start-4 sm:row-start-auto">
                   <span className="text-xs font-mono text-text-muted/60">{entry.ipAddress}</span>
                   {entry.correlationId ? (
                     <button
-                      onClick={() => navigate(`?tab=security&requestId=${encodeURIComponent(entry.correlationId!)}`)}
+                      onClick={() => navigate(`?tab=security&requestId=${encodeURIComponent(String(entry.correlationId))}`)}
                       title={"View related security events"}
                       aria-label={"View related security events"}
                       className="inline-flex items-center gap-1 text-xs font-mono text-accent/80 hover:text-accent transition-colors min-h-[44px]"
@@ -138,7 +138,7 @@ const AuditLogTab = () => {
         </div>
       )}
 
-      {!loading && !error && totalPages > 1 && (
+      {!error && totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 pt-2">
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}

@@ -21,7 +21,7 @@ interface DocTableProps {
  * rather than as a stack of panels.
  */
 const DocTable: React.FC<DocTableProps> = ({ columns, rows, caption, className }) => {
-  if (!(rows ?? []).length) return null;
+  if (!(rows).length) return null;
 
   return (
     <div className={cn('min-w-0', className)}>
@@ -42,7 +42,7 @@ const DocTable: React.FC<DocTableProps> = ({ columns, rows, caption, className }
             </tr>
           </thead>
           <tbody>
-            {(rows ?? []).map((row, index) => (
+            {(rows).map((row, index) => (
               <tr key={index} className="border-b border-border/20 align-top">
                 {columns.map((column, columnIndex) => (
                   <td

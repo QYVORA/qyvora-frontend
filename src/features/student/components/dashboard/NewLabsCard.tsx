@@ -15,16 +15,16 @@ import {
 import { LearningBookmarkButton } from './MyLearningCard';
 
 interface NewLabsCardProps {
-  labs: UnifiedLab[];
+  labs?: UnifiedLab[];
   excludeLabIds?: string[];
 }
 
 type TabKey = 'recommended' | 'new';
 
-const NewLabsCard = ({ labs, excludeLabIds = [] }: NewLabsCardProps) => {
+const NewLabsCard = ({ labs = [], excludeLabIds = [] }: NewLabsCardProps) => {
   const [tab, setTab] = useState<TabKey>('recommended');
   const [recentIds, setRecentIds] = useState<string[]>(() => getRecentLabIds());
-  const labList = labs ?? [];
+  const labList = labs;
 
   useEffect(() => {
     const syncRecent = () => setRecentIds(getRecentLabIds());

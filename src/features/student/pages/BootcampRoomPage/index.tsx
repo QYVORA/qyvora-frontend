@@ -8,7 +8,7 @@ import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
-import { getBootcampConfig } from '@/features/student/constants/qoseBootcampConfig';
+import { getLearningStructure } from '@/features/student/constants/learningStructure';
 import StepCard from '@/features/student/components/bootcamp-room/StepCard';
 import QuizModal from '@/features/student/components/bootcamp-room/QuizModal';
 import RoomCompletionCelebration from '@/features/student/components/bootcamp-room/RoomCompletionCelebration';
@@ -55,7 +55,7 @@ const BootcampRoomPage: React.FC = () => {
 
   const phaseId = phaseIdParam || (moduleId ? `phase${moduleId}` : undefined);
   const isQose = String(bootcampId || '').trim().toLowerCase() === 'qose';
-  const config = getBootcampConfig(bootcampId);
+  const config = getLearningStructure(bootcampId);
   const backTo = isQose ? `/dashboard/bootcamps/${bootcampId || 'qose'}` : '/dashboard/labs';
   const bootcampLogo = isQose ? qoseLogo : hpbLogo;
   const navigate = useNavigate();
@@ -96,7 +96,7 @@ const BootcampRoomPage: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const bootcampStatus = (() => {
-    const enrolledViaStatus = overview?.bootcampStatus && overview.bootcampStatus !== 'not_enrolled' && String(overview?.bootcampId || '') === String(bootcampId || '');
+    const enrolledViaStatus = overview?.bootcampStatus && overview.bootcampStatus !== 'not_enrolled' && String(overview.bootcampId || '') === String(bootcampId || '');
     const enrolledViaModules = (Array.isArray(overview?.modules) ? overview.modules : []).some((m: any) => String(m.bootcampId || m.id || '') === String(bootcampId || ''));
     return enrolledViaStatus || enrolledViaModules ? 'enrolled' : 'not_enrolled';
   })();
@@ -113,7 +113,7 @@ const BootcampRoomPage: React.FC = () => {
         title: String(payload.title || ''),
         modules: asArray<ApiModule>(payload.modules).map((mod) => ({
           ...mod,
-          rooms: asArray<ApiRoom>(mod?.rooms),
+          rooms: asArray<ApiRoom>(mod.rooms),
         })),
       } : null);
     } catch {
@@ -150,7 +150,7 @@ const BootcampRoomPage: React.FC = () => {
       const roomNum = context?.apiRoom.roomId
         ?? phaseNum * 100 + (config.phases.find((item) => item.id === phId)?.rooms.findIndex((item) => item.id === rmId) ?? 0) + 1;
       const response = await request.post<{ reward?: { points?: number } }>(`/student/modules/${phaseNum}/rooms/${roomNum}/complete`, {});
-      if (response.data?.reward?.points) setCompletionCpEarned(response.data.reward.points);
+      if (response.data.reward?.points) setCompletionCpEarned(response.data.reward.points);
       setShowCompleteOverlay(true);
       loadCourseData();
       refetchOverview();
@@ -159,9 +159,9 @@ const BootcampRoomPage: React.FC = () => {
       // because no graded quiz pass exists, route the user back to the quiz.
       if (err?.response?.status === 403 && err?.response?.data?.code === 'quiz_required') {
         setQuizPassed(false);
-        const phaseConfig = (config.phases ?? []).find((p) => p.id === phId);
+        const phaseConfig = (config.phases).find((p) => p.id === phId);
         const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === rmId);
-        const checkpointIdx = (roomConfig?.steps ?? []).length ?? 0;
+        const checkpointIdx = (roomConfig?.steps ?? []).length ;
         setCurrentStepIdx(checkpointIdx);
         setSearchParams((prev) => {
           prev.set('step', String(checkpointIdx));
@@ -230,9 +230,9 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (apiLoading || !phaseId || !roomId) return;
-    const phaseConfig = (config.phases ?? []).find((p) => p.id === phaseId);
+    const phaseConfig = (config.phases).find((p) => p.id === phaseId);
     const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === roomId);
-    if (!roomConfig || currentStepIdx >= (roomConfig.steps ?? []).length) return;
+    if (!roomConfig || currentStepIdx >= (roomConfig.steps).length) return;
 
     setViewedSteps((prev) => {
       if (prev.has(currentStepIdx)) return prev;
@@ -245,23 +245,23 @@ const BootcampRoomPage: React.FC = () => {
 
   useEffect(() => {
     if (apiLoading || !phaseId || !roomId) return;
-    const phaseConfig = (config.phases ?? []).find((p) => p.id === phaseId);
+    const phaseConfig = (config.phases).find((p) => p.id === phaseId);
     const roomConfig = (phaseConfig?.rooms ?? []).find((r) => r.id === roomId);
-    const targetId = roomConfig && currentStepIdx >= (roomConfig.steps ?? []).length
+    const targetId = roomConfig && currentStepIdx >= (roomConfig.steps).length
       ? 'room-final-quiz'
       : `${phaseId}-${roomId}-step-${currentStepIdx + 1}`;
     scrollToStepId(targetId, prefersReducedMotion ? 'auto' : 'smooth');
   }, [apiLoading, phaseId, roomId, currentStepIdx, prefersReducedMotion]);
 
   const completedRooms = new Set<string>();
-  (config.phases ?? []).forEach((phaseConfig) => {
-    (phaseConfig.rooms ?? []).forEach((configRoom) => {
+  (config.phases).forEach((phaseConfig) => {
+    (phaseConfig.rooms).forEach((configRoom) => {
       const context = findRoomContext(phaseConfig.id, configRoom.id);
       if (context?.apiRoom.completed) completedRooms.add(`${phaseConfig.id}:${configRoom.id}`);
     });
   });
 
-  const phase = (config.phases ?? []).find((p) => p.id === phaseId);
+  const phase = (config.phases).find((p) => p.id === phaseId);
   const room = (phase?.rooms ?? []).find((r) => r.id === roomId);
   const roomSteps = room?.steps ?? [];
   const context = findRoomContext(phaseId, roomId);
@@ -301,7 +301,7 @@ const BootcampRoomPage: React.FC = () => {
         return;
       }
       if (!quizPassed && quizModuleId) {
-        goToStep((room?.steps ?? []).length ?? 0);
+        goToStep((room?.steps ?? []).length);
         return;
       }
       if (phaseId && roomId) await markRoomComplete(phaseId, roomId); else setShowCompleteOverlay(true);
@@ -369,6 +369,7 @@ const BootcampRoomPage: React.FC = () => {
         stepNum={index + 1}
         phaseId={phaseId || ''}
         roomId={roomId || ''}
+        bootcampId={bootcampId}
         isActive={index === currentStepIdx}
         isViewed={viewedSteps.has(index)}
         hideHeader

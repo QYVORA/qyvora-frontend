@@ -98,7 +98,7 @@ export function clearTerminalStorage() {
 function collectTabMatches(root: VFSNode, lastPart: string): string[] {
   const matches: string[] = [];
   function walk(node: VFSNode) {
-    if (node.children) {
+    if (Reflect.has(node, 'children')) {
       node.children.forEach((child: VFSNode) => {
         if (child.name.startsWith(lastPart)) {
           matches.push(child.name + (child.type === 'dir' ? '/' : ''));
@@ -291,8 +291,8 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
 
     stateRef.current = result.newState;
 
-    if ((result.newState?.discoveredIps ?? []).length > (prevDiscoveredIps ?? []).length) {
-      const newIps = (result.newState?.discoveredIps ?? []).filter(ip => !(prevDiscoveredIps ?? []).includes(ip));
+    if ((result.newState.discoveredIps).length > (prevDiscoveredIps).length) {
+      const newIps = (result.newState.discoveredIps).filter(ip => !(prevDiscoveredIps).includes(ip));
       if (newIps.length > 0) {
         const hostnames: Record<string, string> = {};
         newIps.forEach(ip => {
@@ -423,8 +423,8 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       } else {
         const idx = reverseSearchIdx;
         const results = reverseSearchResults;
-        if ((results ?? []).length > 0) {
-          const nextIdx = (idx - 1 + (results ?? []).length) % (results ?? []).length;
+        if ((results).length > 0) {
+          const nextIdx = (idx - 1 + (results).length) % (results).length;
           setReverseSearchIdx(nextIdx);
           setInput(stateRef.current.history[results[nextIdx]]);
         }
@@ -463,9 +463,9 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
             .filter(({ cmd }) => cmd.includes(newQuery))
             .map(({ i }) => i);
           setReverseSearchResults(results);
-          if ((results ?? []).length > 0) {
-            setReverseSearchIdx((results ?? []).length - 1);
-            setInput(stateRef.current.history[results[(results ?? []).length - 1]]);
+          if ((results).length > 0) {
+            setReverseSearchIdx((results).length - 1);
+            setInput(stateRef.current.history[results[(results).length - 1]]);
           } else {
             setReverseSearchIdx(-1);
           }
@@ -485,9 +485,9 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
           .filter(({ cmd }) => cmd.includes(newQuery))
           .map(({ i }) => i);
         setReverseSearchResults(results);
-        if ((results ?? []).length > 0) {
-          setReverseSearchIdx((results ?? []).length - 1);
-          setInput(stateRef.current.history[results[(results ?? []).length - 1]]);
+        if ((results).length > 0) {
+          setReverseSearchIdx((results).length - 1);
+          setInput(stateRef.current.history[results[(results).length - 1]]);
         } else {
           setReverseSearchIdx(-1);
         }
@@ -642,7 +642,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
           if (line.type === 'error') color = KALI_ERROR;
           else if (line.type === 'prompt') color = KALI_GREEN;
           else if (line.type === 'system') color = KALI_SYSTEM;
-          else if (line.type !== 'input') color = KALI_OUTPUT;
+          else color = KALI_OUTPUT;
           return (
             <div
               key={i}

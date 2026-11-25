@@ -26,7 +26,7 @@ function writeAll(data: Record<string, LabProgressEntry>): void {
 
 export function markLabCompleted(scenarioId: string, hintsUsed = 0): void {
   const data = readAll();
-  const existing = data[scenarioId];
+  const existing = data[scenarioId] as LabProgressEntry | undefined;
   if (existing?.completed) return; // already completed
   data[scenarioId] = {
     completed: true,
@@ -53,7 +53,8 @@ export function markStepCompleted(scenarioId: string, stepId: string): void {
     quizzes: {},
     completedCommands: [],
   };
-  const steps = new Set(entry.steps ?? []);
+  const storedSteps = entry.steps as string[] | undefined;
+  const steps = new Set(storedSteps ?? []);
   if (steps.has(stepId)) return;
   steps.add(stepId);
   data[scenarioId] = { ...entry, steps: [...steps] };
@@ -61,8 +62,9 @@ export function markStepCompleted(scenarioId: string, stepId: string): void {
 }
 
 export function getCompletedSteps(scenarioId: string): Set<string> {
-  const entry = readAll()[scenarioId];
-  return new Set(entry?.steps ?? []);
+  const entry = readAll()[scenarioId] as LabProgressEntry | undefined;
+  const storedSteps = entry?.steps as string[] | undefined;
+  return new Set(storedSteps ?? []);
 }
 
 export function getLabProgress(scenarioId: string): LabProgressEntry | null {
@@ -85,7 +87,7 @@ export function recordQuizAttempt(
     quizzes: {},
     completedCommands: [],
   };
-  const previous: LabQuizAttempt | undefined = entry.quizzes[quizId];
+  const previous = Reflect.get(entry.quizzes, quizId) as LabQuizAttempt | undefined;
   data[scenarioId] = {
     ...entry,
     quizzes: {
@@ -138,7 +140,8 @@ export function getAllCompletedLabIds(): Set<string> {
 
 export function isLabCompleted(scenarioId: string): boolean {
   const data = readAll();
-  return !!data[scenarioId]?.completed;
+  const entry = data[scenarioId] as LabProgressEntry | undefined;
+  return !!entry?.completed;
 }
 
 export function getResumeLabScenario<T>(

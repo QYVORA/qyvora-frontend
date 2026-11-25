@@ -123,7 +123,7 @@ export const KillChainLabIcon: React.FC<{ className?: string }> = ({ className =
   </svg>
 );
 
-export const LAB_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
+export const LAB_ICON_MAP: Partial<Record<string, React.FC<{ className?: string }>>> = {
   privesc: PrivescLabIcon,
   passwords: PasswordsLabIcon,
   sqli: SqlInjectionLabIcon,

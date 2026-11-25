@@ -40,7 +40,7 @@ export type NodeShapeKind =
   | 'note'
   | 'fallback';
 
-export const NODE_SHAPE_MAP: Record<NodeType, NodeShapeKind> = {
+export const NODE_SHAPE_MAP: Partial<Record<NodeType, NodeShapeKind>> = {
   // Networking
   'router': 'router',
   'switch': 'switch',

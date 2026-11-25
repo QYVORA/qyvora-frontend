@@ -36,11 +36,11 @@ const InboxTab = () => {
         request.get<{ items?: unknown }>(`/admin/service-requests?limit=${limit}&page=${p}`),
       ]);
 
-      const contacts = asArray<ContactMessage>(contactsRes.data?.items).map((d) => ({
+      const contacts = asArray<ContactMessage>(contactsRes.data.items).map((d) => ({
         type: 'contact' as const,
         data: d,
       }));
-      const services = asArray<ServiceRequestItem>(servicesRes.data?.items).map((d) => ({
+      const services = asArray<ServiceRequestItem>(servicesRes.data.items).map((d) => ({
         type: 'service' as const,
         data: d,
       }));
@@ -55,8 +55,8 @@ const InboxTab = () => {
         const q = search.toLowerCase();
         merged = merged.filter(
           (i) =>
-            i.data.name?.toLowerCase().includes(q) ||
-            i.data.email?.toLowerCase().includes(q)
+            i.data.name.toLowerCase().includes(q) ||
+            i.data.email.toLowerCase().includes(q)
         );
       }
 
@@ -140,11 +140,11 @@ const InboxTab = () => {
 
       {error ? (
         <ErrorState message={"Failed to load inbox"} title={"Inbox could not be loaded."} />
-      ) : (items ?? []).length === 0 ? (
+      ) : (items).length === 0 ? (
         <EmptyState icon={<Mail className="w-10 h-10 text-text-muted" />} title={"No messages yet"} />
       ) : (
         <div className="space-y-2">
-          {(items ?? []).map((item) => {
+          {(items).map((item) => {
             const isContact = item.type === 'contact';
             const d = item.data;
             return (
@@ -269,7 +269,7 @@ const InboxTab = () => {
                   ))}
                     <button
                       onClick={() => {
-                        requestDelete(selectedItem!);
+                        requestDelete(selectedItem);
                         setSelectedItem(null);
                       }}
                       className="ml-auto px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border border-danger/30 text-danger hover:bg-danger/10 transition-colors"

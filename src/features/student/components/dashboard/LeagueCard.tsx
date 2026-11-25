@@ -21,9 +21,9 @@ interface LeagueCardProps {
  * action links to the existing competitive leaderboard.
  */
 const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) => {
-  const safeCp = Number(cp ?? 0);
+  const safeCp = Number(cp);
   const safeRankName = rankName || 'Unranked';
-  const safeStreakDays = Number(streakDays ?? 0);
+  const safeStreakDays = Number(streakDays);
   const progress = Math.max(0, Math.min(100, Math.round(Number(progression?.progress ?? 0))));
   const nextName = progression?.next?.name;
   const pointsToNext = Number(progression?.pointsToNext ?? 0);

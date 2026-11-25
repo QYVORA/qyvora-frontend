@@ -12,7 +12,7 @@ interface RelatedContentProps {
   title?: string;
 }
 
-const TYPE_CONFIG: Record<string, { label: string; icon: React.ElementType }> = {
+const TYPE_CONFIG: Partial<Record<string, { label: string; icon: React.ElementType }>> = {
   course: { label: 'Lab', icon: BookOpen },
   lab: { label: 'Lab', icon: IconLabs },
   hpb: { label: 'HPB Room', icon: Swords },
@@ -35,7 +35,7 @@ export function RelatedContent({ courses = [], labs = [], hpbRooms = [], title }
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {allItems.map((item) => {
-          const cfg = TYPE_CONFIG[item.type] || TYPE_CONFIG.course;
+          const cfg = TYPE_CONFIG[item.type] ?? TYPE_CONFIG.course ?? { label: 'Content', icon: BookOpen };
           const Icon = cfg.icon;
           return (
             <ScrollReveal key={`${item.type}-${item.id}`} direction="up" amount={0.1}>

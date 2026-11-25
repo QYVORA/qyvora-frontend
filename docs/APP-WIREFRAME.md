@@ -152,7 +152,7 @@ Routes: all public marketing, legal, services, tools index, public profiles, ver
 │ │ [Download App]       │            │          │          │                │ │
 │ │ social icons         │            │          │          │                │ │
 │ └──────────────────────┴────────────┴──────────┴──────────┴────────────────┘ │
-│ QYVORA · GHANA, TAMALE · 2026            “Train like a hacker...”   Sitemap │
+│ QYVORA · GHANA, TAMALE · 2026  “Question Your Vulnerabilities...”  Sitemap │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ PUBLIC BOTTOM NAV — mobile only                                              │
 └──────────────────────────────────────────────────────────────────────────────┘

@@ -42,15 +42,17 @@ initPWA();
   Finds the <div id="root"> element in index.html and hands it to React as the
   mount point for the entire component tree.
 
-  The non-null assertion (!) tells TypeScript we are certain the element exists.
-  If it were ever missing (e.g. index.html is modified incorrectly), React would
-  throw a clear error at startup rather than failing silently later.
+  A runtime guard below confirms the element exists. If it were ever missing
+  (e.g. index.html is modified incorrectly), React would throw a clear error at
+  startup rather than failing silently later.
 
   createRoot() is the React 18+ concurrent-mode API. It enables features like
   automatic batching, concurrent rendering, and Suspense-based data fetching.
   The older ReactDOM.render() is deprecated and should not be used.
 */
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root');
+if (!rootElement) throw new Error('Root element not found');
+createRoot(rootElement).render(
 
   /*
     StrictMode

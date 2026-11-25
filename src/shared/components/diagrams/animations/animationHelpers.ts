@@ -423,7 +423,9 @@ export function findPath(
   ];
   
   while (queue.length > 0) {
-    const { nodeId, path, edges: edgePath } = queue.shift()!;
+    const next = queue.shift();
+    if (!next) break;
+    const { nodeId, path, edges: edgePath } = next;
     
     if (nodeId === endNodeId) {
       return { nodeIds: path, edgeIds: edgePath };

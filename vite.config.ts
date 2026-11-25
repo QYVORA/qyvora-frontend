@@ -96,9 +96,19 @@ export default defineConfig(() => ({
 
   build: {
     // Raise the warning threshold — some data-heavy chunks are intentionally large
-    chunkSizeWarningLimit: 1600,
+    chunkSizeWarningLimit: 1800,
 
     rollupOptions: {
+      onwarn(warning, defaultHandler) {
+        const message = String(warning.message ?? '');
+        if (
+          /annotation that Rollup cannot interpret/.test(message) &&
+          /node_modules[\\/]zod[\\/]v4[\\/]core[\\/](?:regexes|util)\.js/.test(message)
+        ) {
+          return;
+        }
+        defaultHandler(warning);
+      },
       output: {
         // Manual chunk splitting — keeps the initial bundle small
         manualChunks(id) {

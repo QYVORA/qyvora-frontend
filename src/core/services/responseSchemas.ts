@@ -8,6 +8,33 @@ const record = z.record(z.string(), z.unknown());
 const unknownArray = z.array(z.unknown());
 const stringList = z.array(z.string()).default([]);
 
+export const apiLearningBlockSchema = z.object({
+  id: z.string(),
+  type: z.string(),
+  order: z.number().int().nonnegative().optional(),
+}).passthrough();
+
+export type ApiLearningBlock = z.infer<typeof apiLearningBlockSchema>;
+
+const learningLessonResponseSchema = z.object({
+  id: z.string().default(''),
+  title: z.string().default(''),
+  summary: z.string().optional(),
+  moduleId: z.string().default(''),
+  bootcampId: z.string().default(''),
+  contentVersion: z.string().optional(),
+  blocks: z.array(apiLearningBlockSchema).default([]),
+}).passthrough();
+
+const learningLabResponseSchema = learningLessonResponseSchema;
+
+const learningLessonListResponseSchema = z.object({
+  moduleId: z.string().default(''),
+  bootcampId: z.string().default(''),
+  contentVersion: z.string().optional(),
+  lessons: z.array(learningLessonResponseSchema.passthrough()).default([]),
+}).passthrough();
+
 const ackSchema = z.object({
   success: z.boolean().optional(),
 }).passthrough();
@@ -456,6 +483,9 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/student\/quiz$/, schema: roomQuizResponseSchema },
   { method: 'GET', pattern: /^\/student\/exams\/[^/]+$/, schema: examQuestionsResponseSchema },
   { method: 'POST', pattern: /^\/student\/exams\/[^/]+\/answer$/, schema: examAnswerResponseSchema },
+  { method: 'GET', pattern: /^\/student\/learning\/lessons\/[^/]+$/, schema: learningLessonResponseSchema },
+  { method: 'GET', pattern: /^\/student\/learning\/labs\/[^/]+$/, schema: learningLabResponseSchema },
+  { method: 'GET', pattern: /^\/student\/learning\/modules\/[^/]+\/lessons$/, schema: learningLessonListResponseSchema },
   { method: 'GET', pattern: /^\/student\/course$/, schema: courseSchema },
   { method: 'POST', pattern: /^\/student\/quiz$/, schema: roomQuizSubmitResponseSchema },
   { method: 'POST', pattern: /^\/student\/report-issue$/, schema: ackSchema },

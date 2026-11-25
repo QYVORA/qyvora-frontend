@@ -268,7 +268,7 @@ const VIRT_HOST_INTERFACES: InterfaceTemplate[] = [
 
 // ── Lookup Table ─────────────────────────────────────────────────────────────
 
-const INTERFACE_MAP: Record<string, InterfaceTemplate[]> = {
+const INTERFACE_MAP: Partial<Record<string, InterfaceTemplate[]>> = {
   'router':                ROUTER_INTERFACES,
   'switch':                SWITCH_24_INTERFACES,
   'layer3-switch':         L3_SWITCH_INTERFACES,
@@ -313,7 +313,7 @@ const INTERFACE_MAP: Record<string, InterfaceTemplate[]> = {
 let ifaceCounter = 0;
 
 export function createDefaultInterfaces(deviceType: string): import('./types').NetworkInterface[] {
-  const templates = INTERFACE_MAP[deviceType] || INTERFACE_MAP['server'];
+  const templates = INTERFACE_MAP[deviceType] ?? INTERFACE_MAP['server'] ?? [];
   return templates.map((t) => ({
     id: `iface-${++ifaceCounter}`,
     name: t.name,
@@ -327,7 +327,7 @@ export function createDefaultInterfaces(deviceType: string): import('./types').N
 }
 
 export function getDefaultInterfaceTemplates(deviceType: string): InterfaceTemplate[] {
-  return INTERFACE_MAP[deviceType] || INTERFACE_MAP['server'];
+  return INTERFACE_MAP[deviceType] ?? INTERFACE_MAP['server'] ?? [];
 }
 
 export function resetInterfaceCounter(): void {

@@ -10,7 +10,7 @@ interface BlogCardProps {
 
 const Tags: React.FC<{ post: BlogPost }> = ({ post }) => (
   <div className="flex items-center gap-2 flex-wrap">
-    {post.tags?.slice(0, 2).map((tag) => (
+    {post.tags.slice(0, 2).map((tag) => (
       <span key={tag} className="px-2 py-0.5 rounded-lg bg-accent/10 text-xs font-black uppercase tracking-widest text-accent border border-accent/20">
         {tag}
       </span>
@@ -47,7 +47,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => (
       </div>
       <div className="flex items-center justify-between pt-2 text-xs text-text-muted font-mono">
         <span className="flex items-center gap-1 truncate">
-          <User className="w-3 h-3" /> {post.author?.name}
+          <User className="w-3 h-3" /> {post.author.name}
         </span>
         <span className="flex items-center gap-1 shrink-0">
           <IconClock className="w-3 h-3" /> {post.readTime}

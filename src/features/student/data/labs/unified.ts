@@ -14,9 +14,9 @@
  * The catalogue only unifies discovery, navigation and terminology.
  */
 import { LABS, type LabDef } from '@/features/student/constants/labs';
-import type { BootcampConfig } from '@/features/student/constants/bootcampStructure';
-import { COURSES } from '@/features/student/data/courses';
-import type { Course } from '@/features/student/data/courses/types';
+import type { BootcampConfig } from '@/features/student/constants/learningStructure';
+import { COURSES } from '@/features/student/data/courses/courseStructure';
+import type { Course } from '@/features/student/data/courses/courseStructure';
 import { LAB_CATALOGUE } from './lab-module-matrix';
 export { HACKER_PROTOCOL_BOOTCAMP_ID } from '@/features/student/constants/bootcampIds';
 
@@ -162,14 +162,14 @@ export const buildBootcampRoomLabs = (
     ? 'QOSE registration required'
     : 'Bootcamp enrollment required';
 
-  return (config.phases ?? []).flatMap((phase, phaseIndex) => {
+  return (config.phases).flatMap((phase, phaseIndex) => {
     const modules = Array.isArray(course?.modules) ? course.modules : [];
 
-    return (phase.rooms ?? []).map((room) => {
+    return (phase.rooms).map((room) => {
       const moduleId = room.moduleId ?? phaseIndex + 1;
       const module = modules.find((item) => item.moduleId === moduleId);
       const rooms = Array.isArray(module?.rooms) ? module.rooms : [];
-      const apiRoom = (rooms ?? []).find(
+      const apiRoom = (rooms).find(
         (item) => item.title.trim().toLowerCase() === room.title.trim().toLowerCase(),
       );
       const isLocked = !module || !apiRoom || Boolean(module.locked || apiRoom.locked);
@@ -177,12 +177,12 @@ export const buildBootcampRoomLabs = (
       return {
         id: `${config.id}:${phase.id}:${room.id}`,
         title: room.title,
-        description: room.overview,
+        description: room.overview ?? '',
         format: 'hybrid',
         route: `/dashboard/bootcamps/${bootcampId}/phases/${phase.id}/rooms/${room.id}`,
         cpReward: apiRoom?.cpReward === undefined ? undefined : String(apiRoom.cpReward),
         estimatedMinutes: room.estimatedMinutes,
-        lessonsCount: (room.steps ?? []).length,
+        lessonsCount: (room.steps).length,
         source: 'bootcamp',
         tags: [association.label, phase.codename, phase.title].filter(Boolean),
         associations: [association],

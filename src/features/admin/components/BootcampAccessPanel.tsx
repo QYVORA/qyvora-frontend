@@ -21,7 +21,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
     setLoading(true);
     setError(false);
     request.get<{ controlPanel?: Record<string, unknown>; access?: { started?: boolean; unlockedModules?: unknown } }>(`/admin/bootcamp/control-panel?bootcampId=${HACKER_PROTOCOL_ID}`)
-      .then(res => setPanel(res.data || null))
+      .then(res => setPanel(Reflect.has(res, 'data') ? res.data : null))
       .catch(() => setError(true))
       .finally(() => setLoading(false));
   };
@@ -34,9 +34,9 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
       const res = await request.patch<{ controlPanel?: Record<string, unknown>; access?: { started?: boolean; unlockedModules?: unknown } }>('/admin/bootcamp/access', { bootcampId: HACKER_PROTOCOL_ID, ...body });
       setPanel((p: any) => ({
         ...p,
-        ...res.data?.controlPanel,
-        bootcampStarted: res.data?.access?.started,
-        unlockedModules: res.data?.access?.unlockedModules,
+        ...res.data.controlPanel,
+        bootcampStarted: res.data.access?.started,
+        unlockedModules: res.data.access?.unlockedModules,
       }));
       addToast(msg, 'success');
     } catch (e: any) {

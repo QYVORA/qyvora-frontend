@@ -93,7 +93,7 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
           </button>
 
           <nav className="hidden min-w-0 flex-1 items-center justify-start gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
-            {(items ?? []).map((item) => {
+            {(items).map((item) => {
               const active = activeMatcher(item, pathname);
               if (item.children?.length) {
                 return (

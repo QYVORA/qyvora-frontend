@@ -198,7 +198,8 @@ export const nmap: CommandHandler = (args, state) => {
     lines.push('');
 
     discoverable.forEach(ip => {
-      const device = getDeviceByIp(ip)!;
+      const device = getDeviceByIp(ip);
+      if (!device) return;
       lines.push(`  ${ip.padEnd(16)} ${device.hostname.padEnd(20)} ${device.vendor}`);
     });
 
@@ -340,7 +341,7 @@ export const netstat: CommandHandler = (args, state) => {
   const header = 'Active Internet connections (only servers)';
   const subHeader = 'Proto Recv-Q Send-Q Local Address           Foreign Address         State';
   const connections: { proto: string; recv: number; send: number; local: string; foreign: string; state: string }[] = [];
-  if (tcp || (!tcp && !udp)) {
+  if (tcp || !udp) {
     connections.push(
       { proto: 'tcp', recv: 0, send: 0, local: `${numeric ? '0.0.0.0' : 'localhost'}:22`, foreign: '0.0.0.0:*', state: listening ? 'LISTEN' : 'ESTABLISHED' },
       { proto: 'tcp', recv: 0, send: 0, local: `${numeric ? '0.0.0.0' : 'localhost'}:80`, foreign: '0.0.0.0:*', state: listening ? 'LISTEN' : 'ESTABLISHED' },
@@ -349,7 +350,7 @@ export const netstat: CommandHandler = (args, state) => {
       { proto: 'tcp6', recv: 0, send: 0, local: `[::]:80`, foreign: '[::]:*', state: listening ? 'LISTEN' : 'ESTABLISHED' },
     );
   }
-  if (udp || (!tcp && !udp)) {
+  if (udp || !tcp) {
     connections.push(
       { proto: 'udp', recv: 0, send: 0, local: '0.0.0.0:68', foreign: '0.0.0.0:*', state: '' },
       { proto: 'udp', recv: 0, send: 0, local: '0.0.0.0:5353', foreign: '0.0.0.0:*', state: '' },
@@ -414,7 +415,7 @@ export const ss: CommandHandler = (args, state) => {
   const all = args.includes('-a');
   const lines: string[] = ['State        Recv-Q        Send-Q               Local Address:Port               Peer Address:Port        Process'];
   const states = listening ? ['LISTEN'] : (all ? ['LISTEN', 'ESTAB', 'TIME-WAIT'] : ['ESTAB']);
-  if (tcp || (!tcp && !udp)) {
+  if (tcp || !udp) {
     states.forEach(s => {
       lines.push(`${s.padEnd(12)} 0             0                      ${numeric ? '0.0.0.0' : 'localhost'}:22               ${numeric ? '0.0.0.0' : 'localhost'}:*              users:(("sshd",pid=203,fd=3))`);
       lines.push(`${s.padEnd(12)} 0             0                      ${numeric ? '0.0.0.0' : 'localhost'}:80               ${numeric ? '0.0.0.0' : 'localhost'}:*              users:(("nginx",pid=156,fd=6))`);

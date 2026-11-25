@@ -11,7 +11,7 @@ const DeviceNode: React.FC<NodeProps> = ({ data, selected, id }) => {
   const def = getDeviceDef(deviceType);
   const [hovered, setHovered] = useState(false);
 
-  const presentInterfaces = ifaces?.filter(i => i.operationalState !== 'not-present') ?? [];
+  const presentInterfaces = ifaces.filter(i => i.operationalState !== 'not-present') ;
 
   return (
     <div

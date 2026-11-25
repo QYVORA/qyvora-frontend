@@ -15,7 +15,7 @@ const CompetitivePage = () => {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const period = (searchParams.get('period') as Period) || 'all';
+  const period = (searchParams.get('period') as Period | null) ?? 'all';
 
   const { entries, loading, loadingMore, error, total, hasMore, fetchLeaderboard, loadMore } = useLeaderboard({
     limit: 50,
@@ -87,7 +87,7 @@ const CompetitivePage = () => {
           </div>
         )}
 
-        {loading ? null : (entries ?? []).length === 0 ? (
+        {loading ? null : (entries).length === 0 ? (
           <div className="rounded-2xl border-2 border-dashed border-border py-16 text-center">
             <Trophy className="mx-auto mb-4 h-14 w-14 text-text-muted opacity-30" />
             <p className="text-lg text-text-muted font-bold">{"No operators ranked yet"}</p>
@@ -106,7 +106,7 @@ const CompetitivePage = () => {
 
             {/* Entries */}
             <div className="space-y-2 py-2">
-              {(entries ?? []).map((entry) => (
+              {(entries).map((entry) => (
                 <ScrollReveal key={entry.userId} amount={0.05}>
                   <LeaderboardRow
                     entry={entry}

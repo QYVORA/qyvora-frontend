@@ -21,7 +21,7 @@ interface CourseIconConfig {
   label: string;
 }
 
-export const COURSE_ICON_MAP: Record<string, CourseIconConfig> = {
+export const COURSE_ICON_MAP: Partial<Record<string, CourseIconConfig>> = {
   'linux-terminal-101':      { icon: LinuxTerminal101Icon, label: '101' },
   'windows-cmd-101':         { icon: WindowsCmd101Icon, label: 'CMD' },
   'networking-101':          { icon: Networking101Icon, label: '101' },

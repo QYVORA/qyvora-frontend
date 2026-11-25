@@ -29,22 +29,22 @@ export function useUserCredentials(userId: string | undefined): UseUserCredentia
       setLoading(false);
       return;
     }
-    let mounted = true;
+    const mountedRef = { current: true };
     setLoading(true);
     setError(false);
     (async () => {
       try {
         const result = await getUserCredentials(userId);
-        if (!mounted) return;
+        if (!mountedRef.current) return;
         setCredentials(result);
       } catch {
-        if (!mounted) return;
+        if (!mountedRef.current) return;
         setError(true);
       } finally {
-        if (mounted) setLoading(false);
+        if (mountedRef.current) setLoading(false);
       }
     })();
-    return () => { mounted = false; };
+    return () => { mountedRef.current = false; };
   }, [userId, reloadKey]);
 
   const refetch = useCallback(() => setReloadKey((k) => k + 1), []);

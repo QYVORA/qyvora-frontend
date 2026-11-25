@@ -101,8 +101,8 @@ const Profile: React.FC = () => {
     if (Object.keys(activityDates).length > 0 || profile.completedRooms.length > 0) {
       sections.push('activity');
     }
-    if ((profile.completedRooms ?? []).length > 0) sections.push('labs');
-    if (profile.labsCompleted > 0 || (profile.completedCourseIds ?? []).length > 0 || (profile.completedLabIds ?? []).length > 0) {
+    if ((profile.completedRooms).length > 0) sections.push('labs');
+    if (profile.labsCompleted > 0 || (profile.completedCourseIds).length > 0 || (profile.completedLabIds).length > 0) {
       sections.push('courses');
     }
     if (isOwnProfile) sections.push('credentials');
@@ -117,7 +117,7 @@ const Profile: React.FC = () => {
     <div className="min-h-full bg-canvas">
       <SEO
         title={`@${profile.username}'s Profile`}
-        description={`View the operator profile, rank, and accomplishments of @${profile.username} on QYVORA. - ${profile.rank} | ${(profile.cp ?? 0).toLocaleString()} CP earned.`}
+        description={`View the operator profile, rank, and accomplishments of @${profile.username} on QYVORA. - ${profile.rank} | ${(profile.cp).toLocaleString()} CP earned.`}
         noindex
       />
 

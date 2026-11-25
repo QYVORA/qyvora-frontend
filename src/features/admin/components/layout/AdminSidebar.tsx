@@ -53,7 +53,7 @@ const AdminSidebar = ({ collapsed = false, onToggleCollapse }: AdminSidebarProps
               </h3>
             )}
             <ul className="space-y-0.5">
-              {(group.items ?? []).map((item) => {
+              {(group.items).map((item) => {
                 const Icon = item.icon;
                 const active = item.tab === currentTab;
                 return (

@@ -1,75 +1,102 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { FadeIn, EmptyState } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
-import { getCourseById, getCategoryById } from '@/features/student/data/courses';
-import { LearningContentRenderer, parseMarkdownToBlocks } from '@/shared/learning';
+import {
+  getCourseMetaById,
+  getCategoryMetaById,
+  type CourseLessonMeta,
+} from '@/features/student/data/courses/courseStructure';
+import { LearningContentRenderer } from '@/shared/learning';
 import type { LearningBlock } from '@/shared/learning';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import { LearningTaskAccordion } from '@/shared/components/learning/LearningTaskAccordion';
 import type { LearningTask } from '@/shared/components/learning/LearningTaskAccordion';
 import request from '@/core/services/request';
+import learningContentService from '@/core/services/learningContent';
 import { useToast } from '@/core/contexts/ToastContext';
 import CelebrationModal from '@/shared/components/CelebrationModal';
 import { useCelebrationTrigger } from '@/shared/hooks/useCelebrationTrigger';
 import Button from '@/shared/components/ui/Button';
-import type { Lesson } from '@/features/student/data/courses';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
 import { courseProgressSchema } from '@/shared/utils/storageSchemas';
 
 const STORAGE_KEY = 'qyvora_course_progress';
 
-function buildLessonBlocks(lesson: Lesson, courseId?: string): LearningBlock[] {
-  const parts: LearningBlock[] = parseMarkdownToBlocks(
-    lesson.instruction ?? '',
-    `course-${courseId}-lesson-${lesson.id}`,
-    { continuous: true },
-  );
-
-  if (lesson.hasTerminal && lesson.terminalCommands && lesson.terminalCommands.length > 0) {
-    lesson.terminalCommands.forEach((cmd, ci) => {
-      parts.push({ type: 'command', id: `${lesson.id}-cmd-${ci}`, command: cmd });
-    });
-  }
-
-  if (lesson.hasCodePlayground) {
-    parts.push({
-      type: 'playground',
-      id: `${lesson.id}-playground`,
-      language: lesson.codePlaygroundLanguage || 'python',
-      initialCode: lesson.codePlaygroundInitial || '',
-      expectedOutput: lesson.codePlaygroundExpectedOutput,
-      title: lesson.title,
-    });
-  }
-
-  if (lesson.hasQuiz && lesson.quiz && lesson.quiz.length > 0) {
-    parts.push({
-      type: 'checkpoint',
-      id: `${lesson.id}-checkpoint`,
-      checkpointType: 'quiz',
-      title: `Checkpoint: ${lesson.title}`,
-      quiz: { questions: lesson.quiz },
-    });
-  }
-
-  return parts;
+interface CourseLessonContentProps {
+  lesson: CourseLessonMeta;
+  index: number;
+  hasQuiz: boolean;
+  onComplete: () => void;
 }
+
+const CourseLessonContent: React.FC<CourseLessonContentProps> = ({ lesson, index, hasQuiz, onComplete }) => {
+  const [content, setContent] = useState<Awaited<ReturnType<typeof learningContentService.getLesson>> | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setContent(null);
+    setLoadError(false);
+    learningContentService.getLesson(lesson.id)
+      .then((value) => {
+        if (active) setContent(value);
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [lesson.id]);
+
+  if (!content && !loadError) {
+    return <p className="text-sm text-text-muted font-mono" role="status">Loading learning content…</p>;
+  }
+
+  if (loadError) {
+    return (
+      <p className="text-sm text-danger font-mono" role="status">
+        Learning content is unavailable. Please refresh and try again.
+      </p>
+    );
+  }
+
+  const blocks: LearningBlock[] = content?.blocks ?? [];
+
+  return (
+    <LearningContentRenderer
+      unit={{
+        id: lesson.id,
+        number: index + 1,
+        title: content?.title || lesson.title,
+        blocks,
+        completionType: hasQuiz ? 'checkpoint' : 'view',
+      }}
+      context={{
+        surface: 'course',
+        sequenceId: lesson.id,
+        unitId: lesson.id,
+        onComplete,
+      }}
+    />
+  );
+};
 
 const CourseLessonPage: React.FC = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const { addToast } = useToast();
-  const course = getCourseById(courseId || '');
+  const course = getCourseMetaById(courseId || '');
   const badge = getLabBadgeAsset(courseId || '');
 
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const [resumeIdx, setResumeIdx] = useState<number | null>(null);
   const [completionAwarded, setCompletionAwarded] = useState(false);
 
-  const totalLessons = (course?.lessons ?? []).length ?? 0;
+  const totalLessons = (course?.lessons ?? []).length;
 
   useEffect(() => {
     if (!courseId) return;
@@ -91,14 +118,6 @@ const CourseLessonPage: React.FC = () => {
       : 0;
 
   const currentLesson = course?.lessons[currentLessonIdx];
-
-  const lessonBlocksById = useMemo(() => {
-    const entries = (course?.lessons ?? []).map((lesson) => [
-      lesson.id,
-      buildLessonBlocks(lesson, courseId),
-    ] as const);
-    return new Map(entries);
-  }, [course, courseId]);
 
   const completedCount = completedLessons.size;
   const progress = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
@@ -124,7 +143,7 @@ const CourseLessonPage: React.FC = () => {
     });
   }, [courseId]);
 
-  const markLessonComplete = useCallback((lesson: Lesson, idx: number) => {
+  const markLessonComplete = useCallback((lesson: CourseLessonMeta, idx: number) => {
     const next = new Set([...completedLessons, lesson.id]);
     setCompletedLessons(next);
     saveProgress(next, idx);
@@ -162,11 +181,10 @@ const CourseLessonPage: React.FC = () => {
     );
   }
 
-  const category = getCategoryById(course.categoryId);
+  const category = getCategoryMetaById(course.categoryId);
 
   const tasks: LearningTask[] = course.lessons.map((lesson, index) => {
     const isCompleted = completedLessons.has(lesson.id);
-    const blocks = lessonBlocksById.get(lesson.id) ?? [];
 
     return {
       id: `lesson-${lesson.id}`,
@@ -189,20 +207,11 @@ const CourseLessonPage: React.FC = () => {
       ),
       content: (
         <div className="space-y-8">
-          <LearningContentRenderer
-            unit={{
-              id: lesson.id,
-              number: index + 1,
-              title: lesson.title,
-              blocks,
-              completionType: lesson.hasQuiz ? 'checkpoint' : 'view',
-            }}
-            context={{
-              surface: 'course',
-              sequenceId: lesson.id,
-              unitId: lesson.id,
-              onComplete: () => markLessonComplete(lesson, index),
-            }}
+          <CourseLessonContent
+            lesson={lesson}
+            index={index}
+            hasQuiz={Boolean(lesson.hasQuiz)}
+            onComplete={() => markLessonComplete(lesson, index)}
           />
 
           <div className="flex flex-wrap items-center gap-3 border-t border-border-subtle pt-6">

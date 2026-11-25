@@ -7,7 +7,7 @@ interface LabFiles {
   permissions?: string;
 }
 
-const LAB_FILE_MAP: Record<string, LabFiles[]> = {
+const LAB_FILE_MAP: Partial<Record<string, LabFiles[]>> = {
   privesc: [
     { name: 'privesc-notes.txt', content: '# Privilege Escalation Checklist\n\n## Enumeration\nfind / -perm -4000 2>/dev/null    # SUID binaries\nsudo -l                           # Sudo permissions\ncat /etc/crontab                  # Cron jobs\nls -la /etc/passwd                # Writable passwd\nuname -a                          # Kernel version\nid                                # Current user/groups\n\n## Techniques\n- SUID binary abuse\n- Sudo misconfiguration (GTFOBins)\n- Cron job hijacking\n- Writable /etc/passwd\n- Kernel exploit\n- Capabilities abuse\n- PATH hijacking\n- Docker group escape\n- NFS no_root_squash\n- Sticky bit race condition' },
     { name: 'target.conf', content: '# Service Configuration\n# This file is owned by root but writable by the service group\n[service]\nuser = www-data\ngroup = service\nexec_start = /opt/service/start.sh\n# TODO: restrict write permissions' },

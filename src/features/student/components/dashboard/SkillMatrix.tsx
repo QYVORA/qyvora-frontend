@@ -26,14 +26,15 @@ const SkillMatrix = ({ modules = [] }: SkillMatrixProps) => {
     const bootcampCompleted = extractBootcampCompletedIds(modules);
     const allSkills = computeAllSkills(bootcampCompleted);
 
-    return allSkills.map((s) => {
-      const def = SKILL_DEFINITIONS.find((d) => d.key === s.skillKey)!;
-      return {
+    return allSkills.flatMap((s) => {
+      const def = SKILL_DEFINITIONS.find((d) => d.key === s.skillKey);
+      if (!def) return [];
+      return [{
         axis: def.shortLabel,
         label: def.label,
         value: s.progress.percentage,
         color: def.color,
-      };
+      }];
     });
   }, [modules]);
 

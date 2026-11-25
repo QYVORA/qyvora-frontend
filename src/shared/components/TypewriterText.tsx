@@ -52,7 +52,7 @@ const TypewriterText: React.FC<TypewriterTextProps> = ({
       }
     } else if (phase === 'holding') {
       handle = window.setTimeout(() => setPhase('deleting'), holdDuration);
-    } else if (phase === 'deleting') {
+    } else {
       if (text.length > 0) {
         handle = window.setTimeout(() => setText(word.slice(0, text.length - 1)), deletingSpeed);
       } else {

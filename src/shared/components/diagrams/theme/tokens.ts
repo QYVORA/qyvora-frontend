@@ -181,7 +181,7 @@ export interface EdgeStyleConfig {
   animated?: boolean;
 }
 
-export const EdgeTypeStyles: Record<EdgeType, EdgeStyleConfig> = {
+export const EdgeTypeStyles: Partial<Record<EdgeType, EdgeStyleConfig>> = {
   'physical-link': {
     color: DiagramColors.network,
     width: 2,
@@ -414,7 +414,7 @@ export function getNodeBackgroundColor(type: NodeType): string {
  * Get edge style configuration
  */
 export function getEdgeStyle(type: EdgeType, state?: EdgeState): EdgeStyleConfig {
-  const baseStyle = EdgeTypeStyles[type] || EdgeTypeStyles.relationship;
+  const baseStyle = EdgeTypeStyles[type] ?? EdgeTypeStyles.relationship ?? { color: DiagramColors.network, width: 1.5 };
   
   if (state && state !== 'normal') {
     return {

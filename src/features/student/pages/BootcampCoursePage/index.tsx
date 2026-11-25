@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Lock, Loader2 } from 'lucide-react';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
+import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { resolveNextRoomPath, setLastSyncNow } from '@/features/student/utils/studentExperience';
@@ -66,7 +66,7 @@ const BootcampCourse: React.FC = () => {
         title: String(payload.title || ''),
         modules: asArray<Module>(payload.modules).map((mod) => ({
           ...mod,
-          rooms: asArray<Room>(mod?.rooms),
+          rooms: asArray<Room>(mod.rooms),
         })),
       } : null);
       setLastSyncNow('bootcamp-course');
@@ -115,22 +115,27 @@ const BootcampCourse: React.FC = () => {
       ? courseModules
       : courseModules.filter((mod) => String(mod.moduleId) === activePhase);
 
+    type ConfigPhase = (typeof BOOTCAMP_CONFIG.phases)[number];
+    const readPhases = (): ConfigPhase[] | undefined => BOOTCAMP_CONFIG.phases;
+    const phases = readPhases();
+
     return modules.flatMap((mod, modIdx) => {
       const originalIdx = courseModules.indexOf(mod);
-      const configPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
+      const configPhase: ConfigPhase | undefined = (phases ?? []).find(
         (phase) => phase.title.toLowerCase() === String(mod.title || '').toLowerCase(),
-      ) || BOOTCAMP_CONFIG.phases[originalIdx] || BOOTCAMP_CONFIG.phases[modIdx];
+      ) || phases?.[originalIdx] || phases?.[modIdx];
 
       return (mod.rooms || []).map((room, roomIdx) => {
-        const configRoom = (configPhase?.rooms ?? []).find(
+        const phaseRooms: ConfigPhase['rooms'] | undefined = configPhase?.rooms;
+        const configRoom: ConfigPhase['rooms'][number] | undefined = (phaseRooms ?? []).find(
           (candidate) => candidate.title.toLowerCase() === String(room.title || '').toLowerCase(),
-        ) || configPhase?.rooms[roomIdx];
+        ) || phaseRooms?.[roomIdx];
 
         const phaseId = configPhase?.id;
         const roomId = configRoom?.id;
         const locked = Boolean(mod.locked || room.locked);
         const completed = Boolean(room.completed);
-        const steps = (configRoom?.steps ?? []).length ?? 0;
+        const steps = (configRoom?.steps ?? []).length;
         const path = phaseId && roomId
           ? `/dashboard/bootcamps/${bootcampId}/phases/${phaseId}/rooms/${roomId}`
           : null;

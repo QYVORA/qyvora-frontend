@@ -126,7 +126,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
                         </span>
                       </td>
                       <td className="px-4 py-3 text-xs font-mono text-text-secondary">
-                        {tx.balanceAfter != null ? fmt(Number(tx.balanceAfter)) : '-'}
+                        {Reflect.has(tx, 'balanceAfter') ? fmt(Number(tx.balanceAfter)) : '-'}
                       </td>
                       <td className="px-4 py-3 text-xs text-text-muted max-w-[180px] truncate">{tx.note || '-'}</td>
                       <td className="px-4 py-3 text-xs font-mono text-text-muted whitespace-nowrap">

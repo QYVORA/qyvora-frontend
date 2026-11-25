@@ -55,8 +55,10 @@ export const edgeTypeRegistry: EdgeTypes = {
 /**
  * Get the component for an edge type
  */
+const edgeTypeLookup: Partial<EdgeTypes> = edgeTypeRegistry;
+
 export function getEdgeComponent(type: EdgeType) {
-  return edgeTypeRegistry[type] || BaseEdge;
+  return edgeTypeLookup[type] ?? BaseEdge;
 }
 
 /**

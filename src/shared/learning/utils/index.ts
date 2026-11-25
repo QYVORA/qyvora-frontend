@@ -6,7 +6,6 @@ export { blockRegistry, assertBlockRegistered } from './blockRegistry';
 export type { BlockRendererProps, BlockRenderContext } from './blockRegistry';
 
 export {
-  adaptBootcampStep,
   adaptLabStep,
   parseMarkdownToBlocks,
   validateLearningUnit,
@@ -21,5 +20,8 @@ export {
   MAX_PROSE_PER_CARD,
 } from './markdownChunker';
 export type { MarkdownToBlocksOptions } from './markdownChunker';
+
+export { adaptApiBlock, adaptApiBlocks } from './apiBlockAdapter';
+export type { ApiLearningBlock } from './apiBlockAdapter';
 
 export { shortDescription } from './shortDescription';

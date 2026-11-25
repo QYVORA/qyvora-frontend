@@ -4,8 +4,8 @@
  */
 
 import type { CurriculumItem, LearningItemStatus } from '@/shared/types/learning';
-import { getBootcampConfig } from '@/features/student/constants/qoseBootcampConfig';
-import { getCourseById } from '@/features/student/data/courses';
+import { getBootcampConfig } from '@/features/student/constants/learningStructure';
+import { getCourseById } from '@/features/student/data/courses/courseStructure';
 import { courseProgressSchema } from '@/shared/utils/storageSchemas';
 import { readStoredJson } from '@/shared/utils/safeStorage';
 

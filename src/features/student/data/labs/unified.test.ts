@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { BootcampConfig } from '@/features/student/constants/bootcampStructure';
+import {
+  BOOTCAMP_CONFIG,
+  QOSE_BOOTCAMP_CONFIG,
+  type BootcampConfig,
+} from '@/features/student/constants/learningStructure';
 import { HACKER_PROTOCOL_BOOTCAMP_ID } from '@/features/student/constants/bootcampIds';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampConfig';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/qoseBootcampConfig';
 import { PRACTICAL_LABS, buildBootcampRoomLabs } from './unified';
 
 const config: BootcampConfig = {
@@ -19,14 +21,14 @@ const config: BootcampConfig = {
           title: 'Intro to Security',
           overview: 'Learn the fundamentals.',
           estimatedMinutes: 20,
-          steps: [{ title: 'Start', instruction: 'Begin here.', image: null }],
+          steps: [{ title: 'Start', image: null }],
         },
         {
           id: 'room2',
           title: 'Ethics',
           overview: 'Work responsibly.',
           estimatedMinutes: 15,
-          steps: [{ title: 'Rules', instruction: 'Stay in scope.', image: null }],
+          steps: [{ title: 'Rules', image: null }],
         },
       ],
     },

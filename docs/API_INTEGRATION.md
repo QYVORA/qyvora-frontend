@@ -9,9 +9,10 @@
 The frontend calls the core backend only. `qyvora-learning-content-api` is a separate
 service that owns curriculum definitions, validation, version metadata and content
 delivery; the core backend is its sole authorized client. Backend -> content API is
-**planned / not yet wired** (no backend client/config exists yet). The frontend has no
-content API references, no content API env vars and no service credentials.
-Local content files remain the current rendering source.
+implemented for lesson/lab reads. The frontend has no content API references, no
+content API env vars and no service credentials. Production learning routes render
+structured blocks returned by the backend; legacy local content files remain only
+where older non-learning routes still import them.
 
 **Data calls:** use the validated `request` wrapper from `src/core/services/request.ts`
 for all API reads (see AGENTS.md "API Data Safety"); `api.ts` is the transport and
@@ -34,6 +35,18 @@ graph LR
     K --> L[Retry Request]
     G -->|Other| M[Reject Promise]
 ```
+
+## Learning Content Reads
+
+`src/core/services/learningContent.ts` calls the backend learning proxy only:
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| `getLesson(lessonId)` | `GET /student/learning/lessons/:lessonId` | Structured lesson blocks for `LearningContentRenderer` |
+| `getLab(labId)` | `GET /student/learning/labs/:labId` | Structured lab blocks |
+| `listModuleLessons(moduleId)` | `GET /student/learning/modules/:moduleId/lessons` | Metadata-only lesson list |
+
+Responses are validated by zod schemas in `src/core/services/responseSchemas.ts`. `apiBlockAdapter.ts` maps API block shapes to frontend `LearningBlock` types. The frontend never requests `x-include-answers` or calls the content API directly.
 
 ## Axios Instances
 

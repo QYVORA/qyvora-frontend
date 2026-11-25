@@ -43,7 +43,7 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
 
   const filters = useMemo(() => {
     const associationCounts = new Map<string, number>();
-    (items ?? []).forEach((item) => {
+    (items).forEach((item) => {
       (item.tags ?? []).forEach((tag) => {
         if (['Independent', 'HPB', 'QOSE'].includes(tag)) {
           associationCounts.set(tag, (associationCounts.get(tag) ?? 0) + 1);
@@ -65,14 +65,14 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
         {
           id: 'all',
           label: filterLabel?.('all') ?? 'All Labs',
-          count: (items ?? []).length,
+          count: (items).length,
         },
         ...associationFilters,
       ];
     }
 
-    const counts: Record<string, number> = { all: (items ?? []).length };
-    (items ?? []).forEach((item) => {
+    const counts: Record<string, number> = { all: (items).length };
+    (items).forEach((item) => {
       const level = baseDifficulty(item.difficulty);
       if (DIFFICULTIES.includes(level as (typeof DIFFICULTIES)[number])) {
         counts[level] = (counts[level] ?? 0) + 1;
@@ -108,7 +108,7 @@ const LearningCatalogue: React.FC<LearningCatalogueProps> = ({
       const q = searchQuery.trim().toLowerCase();
       result = result.filter(
         (item) =>
-          item.title?.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
           item.description?.toLowerCase().includes(q) ||
           (item.tags ?? []).some((tag) => tag.toLowerCase().includes(q)),
       );

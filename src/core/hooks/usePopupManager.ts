@@ -32,7 +32,8 @@ function notifyDismiss() {
 function tryActivateNext() {
   if (activePopupId || pendingPopups.length === 0) return;
   pendingPopups.sort((a, b) => a.priority - b.priority);
-  const next = pendingPopups.shift()!;
+  const next = pendingPopups.shift();
+  if (!next) return;
   activePopupId = next.id;
   activePriority = next.priority;
   if (document.activeElement instanceof HTMLElement) {

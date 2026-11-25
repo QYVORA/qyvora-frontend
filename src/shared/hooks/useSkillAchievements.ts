@@ -28,7 +28,7 @@ export function useSkillAchievements(): UseSkillAchievementsResult {
     setError('');
     try {
       const res = await request.get<{ success?: boolean }>('/student/skill-achievements');
-      if (res.data?.success) {
+      if (res.data.success) {
         const parsed = safeParse(
           skillAchievementsResponseSchema,
           res.data,

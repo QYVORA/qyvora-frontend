@@ -219,14 +219,14 @@ export const searchsploit: CommandHandler = (args, state) => {
     { eid: '49887', title: 'OpenSSH 8.4p1 - User Enumeration', type: 'remote', platform: 'linux', date: '2023-09-12' },
     { eid: '49500', title: 'sudo 1.8.31 - Privilege Escalation', type: 'local', platform: 'linux', date: '2023-07-28' },
   ].filter(r => r.title.toLowerCase().includes(query.toLowerCase()) || r.platform.includes(query));
-  if ((results ?? []).length === 0) return { output: `searchsploit: No results found for '${query}'`, exitCode: 1 };
+  if ((results).length === 0) return { output: `searchsploit: No results found for '${query}'`, exitCode: 1 };
   const lines: string[] = [
     '----------------------------------------------------------------------------------------------',
     ' Exploit Title                                                                 |  E-ID  |  Type  ',
     '----------------------------------------------------------------------------------------------',
-    ...(results ?? []).map(r => ` ${r.title.padEnd(60)} | ${r.eid} | ${r.type.padEnd(6)}`),
+    ...(results).map(r => ` ${r.title.padEnd(60)} | ${r.eid} | ${r.type.padEnd(6)}`),
     '----------------------------------------------------------------------------------------------',
-    `Shellcodes: ${(results ?? []).length} results`,
+    `Shellcodes: ${(results).length} results`,
     `Papers: 0 results`,
   ];
   return { output: lines.join('\n'), exitCode: 0 };

@@ -7,7 +7,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { teamData, type TeamMember } from '@/features/marketing/content/teamData';
 import TeamPortrait from '@/features/marketing/components/team/TeamPortrait';
 
-const SOCIAL_ICONS: Record<string, React.ElementType> = {
+const SOCIAL_ICONS: Partial<Record<string, React.ElementType>> = {
   github: BrandGithubIcon,
   linkedin: BrandLinkedinIcon,
   twitter: BrandXIcon,
@@ -17,7 +17,7 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 };
 
 const SocialLinks = ({ member }: { member: TeamMember }) => {
-  const socials = member.socials || {};
+  const socials = Reflect.has(member, 'socials') ? member.socials : {};
   return (
     <div className="flex items-center gap-2">
       {Object.entries(socials).map(([platform, url]) => {

@@ -12,7 +12,7 @@ interface SimulationPanelProps {
 }
 
 export function SimulationPanel({ simulations, defaultHeight = 'h-[50vh] md:h-[60vh] max-h-[80vh]' }: SimulationPanelProps) {
-  const [activeTab, setActiveTab] = useState<SimulationType | null>(simulations[0]?.type || null);
+  const [activeTab, setActiveTab] = useState<SimulationType | null>(simulations.at(0)?.type ?? null);
   const [expanded, setExpanded] = useState(false);
 
   if (simulations.length === 0) return null;

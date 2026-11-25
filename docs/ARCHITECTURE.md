@@ -25,13 +25,13 @@
 
 ## 1. Purpose
 
-QYVORA is an African offensive security training platform. The platform consists of four independently deployable services that together deliver a bootcamp-based learning experience with a CP (Cyber Points) token economy on an immutable ledger. The fourth service, `qyvora-learning-content-api`, owns curriculum definition, validation, version metadata and content delivery; the backend-to-content-API link is planned / not yet wired.
+QYVORA is an African offensive security training platform. The platform consists of four independently deployable services that together deliver a bootcamp-based learning experience with a CP (Cyber Points) token economy on an immutable ledger. The fourth service, `qyvora-learning-content-api`, owns curriculum definition, validation, version metadata and content delivery; the backend-to-content-API link is implemented for lesson/lab reads.
 
 This document defines the intended architecture of all four services, documents where the current implementation deviates, and provides enforceable rules for future development.
 
 **Related documents:**
 - `ARCHITECTURE_BOUNDARIES.md` — Hardening status, service boundary rules, and accepted exclusions
-- `DATA_FLOW.md` — Mermaid diagram of request/response flow across all four services (content API link planned / not yet wired)
+- `DATA_FLOW.md` — Mermaid diagram of request/response flow across all four services (content API link implemented for learning content)
 - `QYVORA_ENGINEERING_ARCHITECTURE_SECURITY_REVIEW.md` — Full security and architecture review with scores
 
 ---
@@ -49,7 +49,7 @@ This document defines the intended architecture of all four services, documents 
 │  Vite 6      │               │  Mongoose    │               │  SHA-256     │
 └──────────────┘               └──┬────┬──────┘               └──────────────┘
                                   │    │
-                     Mongoose ▼    │    ▼ HTTP — PLANNED / NOT IMPLEMENTED
+                      Mongoose ▼    │    ▼ HTTP — service auth + signed student grant
                            ┌──────────┐  ┌────────────────────────────┐
                            │ MongoDB  │  │ qyvora-learning-content-   │
                            └──────────┘  │ api                        │
@@ -58,8 +58,9 @@ This document defines the intended architecture of all four services, documents 
 ```
 
 The frontend has no content API client and no service credentials. The backend is the
-sole authorized client of the content API; that integration is planned / not yet wired,
-so local frontend content files remain the current rendering source.
+sole authorized client of the content API; lesson/lab content is fetched through
+`/api/student/learning/*` and rendered from API blocks. Local frontend content files are
+legacy/transitional and are not imported by production learning routes.
 
 ### 2.2 Service Responsibilities
 
@@ -72,15 +73,15 @@ so local frontend content files remain the current rendering source.
 
 Ownership rules: the content API does **not** own auth, enrollment, progress, XP/CP or
 blockchain. Frontend -> core backend -> content API is the only valid chain; the backend
-client for that last hop is planned / not yet wired (no client/config exists yet). Local
-content constants are legacy/transitional rendering data until integration lands.
+client for that last hop is implemented for lesson/lab/meta reads. Local content constants
+are legacy/transitional and must not be imported by production learning routes.
 
 ### 2.3 Source of Truth
 
 - **CP balances:** The chain is the source of truth. MongoDB is a read cache. All CP write operations must go through the outbox to the chain. Backend CP operations (credit, debit, set) write to MongoDB for fast reads but must always reconcile with the chain.
 - **User data:** MongoDB is the source of truth. Chain records reference userId but does not store user profiles.
 - **Bootcamp progress:** MongoDB tracks progress, room completion status, quiz scores. Chain records immutable completion events.
-- **Learning content:** canonical structured content is owned by `qyvora-learning-content-api`; local frontend content files remain the current rendering source until backend integration (planned / not yet wired).
+- **Learning content:** canonical structured content is owned by `qyvora-learning-content-api`; production lesson/lab rendering uses API blocks proxied by the core backend.
 
 ### 2.4 Deployment
 
@@ -145,9 +146,9 @@ and retrieval, and content metadata. Independent repo:
 - Accept direct frontend traffic — the core backend is the sole authorized client
 - Hold or issue frontend service credentials
 
-**Current state:** backend -> content API integration is planned / not yet wired;
-the backend has no content API client/config yet. The frontend has no references to
-the content API and no service credentials.
+**Current state:** backend -> content API integration is implemented for lesson/lab/meta
+reads. The frontend has no direct content API references and no service credentials;
+`learningContent.ts` calls only the core backend proxy.
 
 ---
 
@@ -191,7 +192,7 @@ See `DATA_FLOW.md` for the complete flow diagram.
 
 5. **Security events must be logged for all non-GET requests that return >= 400.** The `securityEventLogger` middleware handles this in the backend.
 
-6. **The frontend must never call the Learning Content API or hold service credentials.** Only the core backend is authorized to call it; that link is planned / not yet wired, so local frontend content files remain the current rendering source.
+6. **The frontend must never call the Learning Content API or hold service credentials.** Only the core backend is authorized to call it; lesson/lab content is rendered from API blocks proxied through the core backend.
 
 ---
 
@@ -888,17 +889,17 @@ From `admin.controller.ts`:
 **Files:**
 - `qyvora-backend/src/modules/student/controllers/student.controller.ts`
 
-**Classification:** Technical debt. Content changes require code deployment. Quiz/exercise definitions are now owned by `qyvora-learning-content-api`; backend wiring to it is planned / not yet wired, so the controller copy remains until integration lands.
+**Classification:** Technical debt. Quiz submission content changes still require code deployment. Quiz/exercise definitions are owned by `qyvora-learning-content-api`; submission migration to API-backed content remains outstanding.
 
 ### 9.8 Large Static Content in Source
 
-**Current:** `bootcampConfig.ts` (~5999 lines) and `lessons.ts` (~2630 lines) live in frontend source, inflating JS bundles and coupling content changes to code deploys.
+**Current:** Legacy `bootcampConfig.ts` and `lessons.ts` remain in frontend source, but production learning routes use metadata-only structures (`learningStructure.ts`, `courseStructure.ts`) and fetch instructional blocks from the backend content proxy. Legacy files are absent from production learning bundles.
 
 **Files:**
 - `qyvora-frontend/src/features/student/constants/bootcampConfig.ts`
 - `qyvora-frontend/src/features/student/data/courses/lessons.ts`
 
-**Classification:** Technical debt. Canonical structured content ownership is moving to `qyvora-learning-content-api`; backend integration is planned / not yet wired, so these local files remain the current rendering source.
+**Classification:** Technical debt. Canonical structured content is owned by `qyvora-learning-content-api`; remaining legacy source files should be removed after older non-learning imports are migrated.
 
 ### 9.9 Chain Balance O(n) Computation
 
@@ -922,12 +923,12 @@ From `admin.controller.ts`:
 | **P0** | Chain balance O(n) computation | Scalability bottleneck | Weeks | Open |
 | **P1** | Repository layer for Progress, Quiz, Notifications | Inconsistent data rules | Days | Open |
 | **P1** | Shared API contracts | Silent contract drift | Days | Open |
-| **P1** | Backend → content API client | Target service exists; no integration or env wiring in backend | Days | Planned / NOT IMPLEMENTED |
-| **P1** | Hard-coded quiz answers | Content changes require deploy; target service exists, migration outstanding | Days | Open |
+| **P1** | Backend → content API client | Lesson/lab/meta proxy implemented; add caching/version persistence | Days | Partially done |
+| **P1** | Hard-coded quiz answers | Quiz content changes require deploy; API-backed quiz submission migration outstanding | Days | Open |
 | **P2** | Direct frontend→chain calls | Bypasses backend auth | Hours | Resolved (§9.4) |
 | **P2** | Process-local cache | Not horizontally scalable | Hours | Open |
 | **P2** | No frontend tests | High regression likelihood | — | Resolved (128 test files in `src/`) |
-| **P3** | Large static content in source | Bundle noise, deploy friction; content API is the target owner, migration outstanding | Weeks | Open |
+| **P3** | Large static content in source | Legacy files remain but are absent from production learning bundles; remove after remaining imports are migrated | Weeks | Open |
 | **P3** | Missing chain README routes | Documentation debt | Hours | Resolved in chain repo |
 
 ### 10.2 Items Already Fixed
@@ -987,9 +988,9 @@ The following must be addressed before running multiple backend replicas:
 
 ### 11.6 Content Management
 
-- `qyvora-learning-content-api` now owns curriculum definitions, validation, version metadata and content delivery. Connect the core backend to it as sole authorized client (planned / not yet wired); local files remain the current rendering source until then
+- `qyvora-learning-content-api` owns curriculum definitions, validation, version metadata and content delivery. The core backend is connected as sole authorized client for lesson/lab/meta reads; remove remaining legacy local imports and add content-version persistence
 - Make bootcamp enrollment policy configurable (remove hard-coded bootcamp ID) — enrollment stays in the backend
-- Move quiz answer keys out of controller code into content owned by the content API; this wiring is also planned / not yet wired
+- Move quiz answer keys out of controller code into content owned by the content API; submission migration is still outstanding
 
 ---
 

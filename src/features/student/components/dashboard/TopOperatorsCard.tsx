@@ -27,7 +27,7 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
     request.get<{ entries?: unknown }>('/public/leaderboard?period=week&limit=5')
       .then((res) => {
         if (!mounted) return;
-        setEntries(Array.isArray(res.data?.entries) ? res.data.entries : []);
+        setEntries(Array.isArray(res.data.entries) ? res.data.entries : []);
         setError(false);
       })
       .catch(() => {
@@ -58,21 +58,21 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
         </Button>
       </div>
 
-      {!loading && error && (
+      {error && (
         <p className="type-body-sm text-text-secondary">
           Community activity is unavailable right now. Open the leaderboard to try again.
         </p>
       )}
 
-      {!loading && !error && (entries ?? []).length === 0 && (
+      {!error && (entries).length === 0 && (
         <p className="type-body-sm text-text-secondary">
           No operators are ranked this week yet. Complete a Lab to appear on the board.
         </p>
       )}
 
-      {!loading && !error && (entries ?? []).length > 0 && (
+      {!error && (entries).length > 0 && (
         <ul>
-          {(entries ?? []).map((entry) => {
+          {(entries).map((entry) => {
             const handle = entry.hackerHandle || entry.name || 'operator';
             const isYou = currentUserId && entry.userId === currentUserId;
             return (

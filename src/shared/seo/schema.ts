@@ -1,6 +1,6 @@
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
 import type { ServiceConfig } from '@/features/marketing/content/servicesConfig';
-import type { Course } from '@/features/student/data/courses';
+import type { Course } from '@/features/student/data/courses/courseStructure';
 
 /**
  * Centralized JSON-LD structured data builders for QYVORA.
@@ -77,7 +77,8 @@ function organizationNode() {
       'Security Training',
       'Ethical Hacking'
     ],
-    slogan: 'Africa\'s Offensive Security Platform'
+    // Canonical expansion of the name; market positioning stays in `description`.
+    slogan: SITE_CONFIG.brand.nameMeaning
   };
 }
 
@@ -263,10 +264,10 @@ export function buildCourse(course: Course) {
     },
   };
 
-  const lessonCount = course.lessons?.length ?? course.lessonCount;
+  const lessonCount = course.lessons.length ;
   if (lessonCount) schema.numberOfLessons = lessonCount;
 
-  if (course.learningObjectives?.length) {
+  if (course.learningObjectives.length) {
     schema.teaches = course.learningObjectives.map((objective) => ({
       '@type': 'DefinedTerm',
       name: objective,

@@ -28,10 +28,10 @@ const THEME_STORAGE_KEY = 'qyvora_theme';
  * NOTE: mirrored by value in the first-paint bootstrap script in index.html
  * (search LIGHT_THEME_ENABLED), which cannot import this module.
  */
-export const LIGHT_THEME_ENABLED = false;
+export const LIGHT_THEME_ENABLED = Boolean(false);
 
 function getSystemTheme(): Theme {
-  if (typeof window !== 'undefined' && window.matchMedia) {
+  if (typeof window !== 'undefined' && 'matchMedia' in window) {
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
   return 'dark';

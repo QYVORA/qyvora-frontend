@@ -203,7 +203,7 @@ const NotificationList: React.FC<NotificationListProps> = ({
 }) => {
   if (loading) return null;
 
-  if ((items ?? []).length === 0) {
+  if ((items).length === 0) {
     return (
       <EmptyState
         icon={<Bell className="h-5 w-5" />}
@@ -216,7 +216,7 @@ const NotificationList: React.FC<NotificationListProps> = ({
 
   return (
     <div className={cn('space-y-2', className)} role="list">
-      {(items ?? []).map((item) => (
+      {(items).map((item) => (
         <div key={item.id} role="listitem">
           <NotificationRow notification={item} onMarkRead={onMarkRead} dense={dense} />
         </div>

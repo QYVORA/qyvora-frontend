@@ -3,7 +3,7 @@ import { IconLock } from '@/shared/components/icons';
 import ScrollReveal from '../../../../shared/components/ScrollReveal';
 import RoomCard from './RoomCard';
 import PhaseHeroSection from './PhaseHeroSection';
-import { BOOTCAMP_CONFIG } from '../../constants/bootcampStructure';
+import { BOOTCAMP_CONFIG } from '../../constants/learningStructure';
 
 interface PhaseSectionProps {
   bootcampId: string;
@@ -25,7 +25,7 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
   const isLocked = mod.locked;
   const isComplete = progress === 100;
 
-  const configPhase = (BOOTCAMP_CONFIG.phases ?? []).find(
+  const configPhase = (BOOTCAMP_CONFIG.phases).find(
     (p) => p.title.toLowerCase() === String(mod.title || '').toLowerCase()
   ) || BOOTCAMP_CONFIG.phases[modIdx];
 
@@ -33,9 +33,9 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
     <ScrollReveal delay={modIdx * 0.04}>
       <div className="w-full bg-transparent">
         <PhaseHeroSection
-          phaseId={configPhase?.id || `phase${modIdx + 1}`}
+          phaseId={configPhase.id || `phase${modIdx + 1}`}
           phaseNumber={modIdx + 1}
-          codename={configPhase?.codename || `Phase ${modIdx + 1}`}
+          codename={configPhase.codename || `Phase ${modIdx + 1}`}
           title={mod.title}
           description={mod.description}
           roomsDone={roomsDone}
@@ -60,9 +60,9 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {(mod.rooms || []).map((room: any, roomIdx: number) => {
-                const configRoom = (configPhase?.rooms ?? []).find(
+                const configRoom = (configPhase.rooms).find(
                   (r) => r.title.toLowerCase() === String(room.title || '').toLowerCase()
-                ) || configPhase?.rooms[roomIdx];
+                ) || configPhase.rooms[roomIdx];
                 return (
                   <div key={room.roomId} className="aspect-square">
                     <RoomCard

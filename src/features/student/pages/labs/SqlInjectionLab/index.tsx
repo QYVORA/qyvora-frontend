@@ -32,7 +32,7 @@ const SqlInjectionLab = () => {
     useLabScenario<SqlInjectionTarget>({
       labId: 'sql-injection',
       getScenarioId: (t) => t.id,
-      getStepIds: (t) => (t.steps ?? []).map((_, i) => `${t.id}-step-${i}`),
+      getStepIds: (t) => (t.steps).map((_, i) => `${t.id}-step-${i}`),
       initialScenario: loading
         ? null
         : getResumeLabScenario(
@@ -43,7 +43,7 @@ const SqlInjectionLab = () => {
 
   const [viewStepIdx, setViewStepIdx] = useState<number | null>(null);
 
-  const stepCount = (activeTarget?.steps ?? []).length ?? 0;
+  const stepCount = (activeTarget?.steps ?? []).length ;
   const firstIncomplete = activeTarget?.steps.findIndex((_, i) => !getStepState(i).isCompleted) ?? -1;
   const defaultActiveIndex = firstIncomplete === -1 ? stepCount + 2 : firstIncomplete + 2;
   const activeIndex = viewStepIdx ?? defaultActiveIndex;
@@ -64,7 +64,7 @@ const SqlInjectionLab = () => {
           isActive: activeIndex === 1,
           isCompleted: true,
         },
-        ...(activeTarget.steps ?? []).map((step, i) => {
+        ...(activeTarget.steps).map((step, i) => {
           const state = getStepState(i);
           return {
             index: i + 2,
@@ -149,7 +149,7 @@ const SqlInjectionLab = () => {
             scenarioId={activeTarget.id}
             onBack={exitScenario}
             completedCount={completedSteps.size + 1 + (allDone ? 1 : 0)}
-            totalSteps={(activeTarget.steps ?? []).length + 2}
+            totalSteps={(activeTarget.steps).length + 2}
             stepList={stepItems}
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
@@ -181,7 +181,7 @@ const SqlInjectionLab = () => {
               </p>
             </div>
 
-            {(activeTarget.steps ?? []).map((step, index) => {
+            {(activeTarget.steps).map((step, index) => {
               const { isLocked, isCompleted, isActive } = getStepState(index);
               const stepId = `${activeTarget.id}-step-${index}`;
 
@@ -219,7 +219,7 @@ const SqlInjectionLab = () => {
             })}
 
             <WalkthroughStep
-              stepIndex={(activeTarget.steps ?? []).length + 1}
+              stepIndex={(activeTarget.steps).length + 1}
               title="Mission Debrief"
               narrative={`## Attack Complete\n\nYou successfully exploited the **${activeTarget.injectionType}** vulnerability on ${activeTarget.name}.\n\n### Key Takeaways\n\n- **${activeTarget.injectionType}** injection allows data extraction through crafted queries\n- Always validate and sanitize user input\n- Use parameterized queries to prevent SQL injection\n- The ${activeTarget.dbms} database was vulnerable to this technique\n\n### What to Remember\n\nSQL injection remains one of the most common web vulnerabilities. Understanding the attack vector is essential for building secure applications.`}
               reflection={`What did you learn about ${activeTarget.injectionType} injection? How would you secure this application against this attack?`}

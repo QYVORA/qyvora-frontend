@@ -14,7 +14,7 @@ export interface QuizQuestion {
 }
 
 interface InlineQuizProps {
-  questions: QuizQuestion[];
+  questions?: QuizQuestion[];
   title?: string;
   passThreshold?: number;
   onComplete?: (passed: boolean, score: number) => void;
@@ -22,7 +22,7 @@ interface InlineQuizProps {
 }
 
 const InlineQuiz: React.FC<InlineQuizProps> = ({
-  questions,
+  questions = [],
   title,
   passThreshold = 70,
   onComplete,
@@ -35,7 +35,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
   const [showResults, setShowResults] = useState(false);
   const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
 
-  if (!questions || questions.length === 0) {
+  if (questions.length === 0) {
     return (
       <div className={cn('wc-interactive rounded-2xl border border-border bg-bg-card p-6 text-center', className)}>
         <p className="text-sm text-text-muted">No questions available.</p>
@@ -44,7 +44,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
   }
 
   const question = questions[currentQ];
-  const selectedIdx = answers[question?.id] ?? -1;
+  const selectedIdx = answers[question.id] ?? -1;
   const totalAnswered = Object.keys(answers).length;
   const allAnswered = totalAnswered === questions.length;
 

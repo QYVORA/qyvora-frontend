@@ -1,4 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
+
+function firstDiv(container: HTMLElement): HTMLDivElement {
+  const div = container.querySelector('div');
+  if (!div) throw new Error('Expected a div');
+  return div;
+}
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { CardCollection, ViewToggle, type ViewMode } from '..';
@@ -58,7 +64,7 @@ describe('CardCollection', () => {
         view={view}
       />,
     );
-    expect(container.querySelector('div')!.className).toMatch(/grid grid-cols-1/);
+    expect(firstDiv(container).className).toMatch(/grid grid-cols-1/);
 
     rerender(
       <CardCollection
@@ -68,7 +74,7 @@ describe('CardCollection', () => {
         view="expanded"
       />,
     );
-    expect(container.querySelector('div')!.className).toMatch(/flex flex-col/);
+    expect(firstDiv(container).className).toMatch(/flex flex-col/);
   });
 
   it('honours custom grid and expanded class overrides', () => {
@@ -82,7 +88,7 @@ describe('CardCollection', () => {
         gridClassName="custom-grid"
       />,
     );
-    expect(container.querySelector('div')!.className).toContain('custom-grid');
+    expect(firstDiv(container).className).toContain('custom-grid');
 
     rerender(
       <CardCollection
@@ -93,6 +99,6 @@ describe('CardCollection', () => {
         expandedClassName="custom-expanded"
       />,
     );
-    expect(container.querySelector('div')!.className).toContain('custom-expanded');
+    expect(firstDiv(container).className).toContain('custom-expanded');
   });
 });

@@ -24,7 +24,7 @@ const RISK_META: Record<InstructorRisk, { label: string; className: string }> = 
   completed: { label: 'Completed', className: 'bg-surface-raised text-text-muted border-border-subtle' },
 };
 
-const REASON_LABELS: Record<InstructorEscalationReason, string> = {
+const REASON_LABELS: Partial<Record<InstructorEscalationReason, string>> = {
   blocked_access: 'Access blocked',
   no_progress: 'No progress',
   missed_sessions: 'Missed sessions',
@@ -70,7 +70,7 @@ const InstructorTab = () => {
     setError(false);
     try {
       const response = await request.get<{ cohorts?: unknown }>('/admin/instructor/cohorts');
-      const next = asArray<InstructorCohortSummary>(response.data?.cohorts);
+      const next = asArray<InstructorCohortSummary>(response.data.cohorts);
       setCohorts(next);
       setSelectedId((current) => {
         if (current && next.some((cohort) => cohort.id === current)) return current;
@@ -88,7 +88,7 @@ const InstructorTab = () => {
     setDetailLoading(true);
     try {
       const response = await request.get<{ cohort?: unknown }>(`/admin/instructor/cohorts/${cohortId}`);
-      setDetail((response.data?.cohort || null) as InstructorCohortDetail | null);
+      setDetail((response.data.cohort || null) as InstructorCohortDetail | null);
     } catch {
       setDetail(null);
       addToast('Failed to load cohort progress', 'error');
@@ -302,8 +302,8 @@ const InstructorTab = () => {
                                 ) : (
                                   <AlertTriangle className="h-3.5 w-3.5 text-danger" />
                                 )}
-                                <span className="font-black uppercase tracking-widest text-text-muted">{escalation.status ?? ''}</span>
-                                <span className="text-text-secondary">{REASON_LABELS[escalation.reason] ?? escalation.reason ?? ''}</span>
+                                <span className="font-black uppercase tracking-widest text-text-muted">{escalation.status }</span>
+                                <span className="text-text-secondary">{REASON_LABELS[escalation.reason] ?? escalation.reason }</span>
                                 {escalation.note && (
                                   <span className="min-w-0 flex-1 truncate text-text-muted">{escalation.note}</span>
                                 )}

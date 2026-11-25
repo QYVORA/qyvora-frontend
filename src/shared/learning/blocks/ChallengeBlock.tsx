@@ -39,7 +39,7 @@ export const ChallengeBlockComponent: React.FC<BlockRendererProps<ChallengeBlock
         </div>
       )}
 
-      {block.successCriteria && block.successCriteria.length > 0 && (
+      {Reflect.has(block, 'successCriteria') && block.successCriteria.length > 0 && (
         <div className="mb-4 rounded-xl border border-warning/20 bg-bg-card px-4 py-3">
           <div className="mb-2 flex items-center gap-2">
             <ListChecks className="w-3 h-3 text-warning" aria-hidden="true" />

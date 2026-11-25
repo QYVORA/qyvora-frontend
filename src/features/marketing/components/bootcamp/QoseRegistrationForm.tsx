@@ -28,7 +28,7 @@ const fieldLabel =
   'type-label block uppercase tracking-[0.12em] text-text-tertiary';
 
 const getErrorMessage = (err: unknown): string => {
-  const message = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
+  const message = (err as { response?: { data?: { error?: string } } }).response?.data?.error;
   return message || 'Could not start the secure checkout. Please try again.';
 };
 
@@ -70,7 +70,7 @@ const QoseRegistrationForm: React.FC<QoseRegistrationFormProps> = ({
         companyWebsite: formData.get('companyWebsite'),
       });
 
-      const authorizationUrl = String(data?.authorizationUrl || '');
+      const authorizationUrl = String(data.authorizationUrl || '');
       if (!/^https:\/\//i.test(authorizationUrl)) {
         throw new Error('The payment provider did not return a valid checkout URL.');
       }

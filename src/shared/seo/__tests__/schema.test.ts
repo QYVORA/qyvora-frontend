@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { ServiceConfig } from '@/features/marketing/content/servicesConfig';
+import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
 import {
   buildAutoBreadcrumbs,
   buildBlogPosting,
@@ -62,6 +63,7 @@ describe('buildOrganization', () => {
   it('excludes non-profile social links from sameAs', () => {
     const schema = buildOrganization();
     expect(schema['@type']).toBe('Organization');
+    expect(schema.slogan).toBe(SITE_CONFIG.brand.nameMeaning);
     expect(schema.sameAs).toContain('https://x.com/qyvorasec');
     expect(schema.sameAs).toContain('https://github.com/QYVORA');
     expect(schema.sameAs).toContain('https://www.tiktok.com/@qyvorasecurity');

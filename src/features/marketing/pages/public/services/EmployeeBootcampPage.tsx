@@ -3,7 +3,7 @@ import ServiceDetailPage from '@/features/marketing/components/services/ServiceD
 import { SERVICES } from '@/features/marketing/content/servicesConfig';
 
 const EmployeeBootcampPage: React.FC = () => {
-  const svc = SERVICES.find((s) => s.id === 'bootcamp')!;
+  const svc = SERVICES.find((s) => s.id === 'bootcamp') ?? SERVICES[0];
   return <ServiceDetailPage svc={svc} />;
 };
 

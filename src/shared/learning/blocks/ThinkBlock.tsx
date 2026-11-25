@@ -46,7 +46,7 @@ export const ThinkBlockComponent: React.FC<BlockRendererProps<ThinkBlock>> = ({ 
       {/* Options (if provided) */}
       {hasOptions && !isOpenEnded && (
         <div className="space-y-2 mb-4" role="radiogroup" aria-label="Answer options">
-          {block.options!.map((option, index) => {
+          {block.options?.map((option, index) => {
             const isSelected = selectedOption === index;
             const showResult = revealed && isSelected;
             const isThisCorrect = index === block.correctIndex;

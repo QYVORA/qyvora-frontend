@@ -18,7 +18,7 @@ function fetchOverview(): Promise<StudentOverview | null> {
 
   inFlightPromise = request.get<StudentOverview>('/student/overview')
     .then((res) => {
-      sharedData = res.data || null;
+      sharedData = Reflect.has(res, 'data') ? res.data : null;
       sharedTimestamp = Date.now();
       return sharedData;
     })

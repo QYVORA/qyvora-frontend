@@ -54,7 +54,7 @@ function TrophyVisual({ id, profile }: { id: string; profile: ProfileData }) {
   }
   if (id === 'hpb-graduate') return <BootcampBadge completed className="w-12 h-12" />;
   if (id.startsWith(RANK_TROPHY_ID_PREFIX)) return <CpLogo className="w-8 h-8" />;
-  if (COURSE_TROPHY_IDS.has(id) && profile.completedCourseIds?.[0]) {
+  if (COURSE_TROPHY_IDS.has(id) && profile.completedCourseIds[0]) {
     return <CourseBadge courseId={profile.completedCourseIds[0]} className="w-10 h-10" />;
   }
   return <Trophy className="w-8 h-8" />;

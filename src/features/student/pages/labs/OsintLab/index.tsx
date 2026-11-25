@@ -48,7 +48,7 @@ const OsintLab = () => {
     useLabScenario<OsintChallenge>({
       labId: 'osint',
       getScenarioId: (c) => c.id,
-      getStepIds: (c) => (c.steps ?? []).map((_, i) => `${c.id}-step-${i}`),
+      getStepIds: (c) => (c.steps).map((_, i) => `${c.id}-step-${i}`),
       initialScenario: loading
         ? null
         : getResumeLabScenario(
@@ -59,7 +59,7 @@ const OsintLab = () => {
 
   const [viewStepIdx, setViewStepIdx] = useState<number | null>(null);
 
-  const stepCount = (activeChallenge?.steps ?? []).length ?? 0;
+  const stepCount = (activeChallenge?.steps ?? []).length ;
   const firstIncomplete = activeChallenge?.steps.findIndex((_, i) => !getStepState(i).isCompleted) ?? -1;
   const defaultActiveIndex = firstIncomplete === -1 ? stepCount + 2 : firstIncomplete + 2;
   const activeIndex = viewStepIdx ?? defaultActiveIndex;
@@ -80,7 +80,7 @@ const OsintLab = () => {
           isActive: activeIndex === 1,
           isCompleted: true,
         },
-        ...(activeChallenge.steps ?? []).map((step, i) => {
+        ...(activeChallenge.steps).map((step, i) => {
           const state = getStepState(i);
           return {
             index: i + 2,
@@ -166,7 +166,7 @@ const OsintLab = () => {
             scenarioId={activeChallenge.id}
             onBack={exitScenario}
             completedCount={completedSteps.size + 1 + (allDone ? 1 : 0)}
-            totalSteps={(activeChallenge.steps ?? []).length + 2}
+            totalSteps={(activeChallenge.steps).length + 2}
             stepList={stepItems}
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
@@ -198,7 +198,7 @@ const OsintLab = () => {
               <p className="text-sm text-text-muted font-mono">{activeChallenge.targetDescription}</p>
             </div>
 
-            {(activeChallenge.steps ?? []).map((step, index) => {
+            {(activeChallenge.steps).map((step, index) => {
               const { isLocked, isCompleted, isActive } = getStepState(index);
 
               const narrative = index === 0 && activeChallenge.narrative
@@ -229,7 +229,7 @@ const OsintLab = () => {
             })}
 
             <WalkthroughStep
-              stepIndex={(activeChallenge.steps ?? []).length + 1}
+              stepIndex={(activeChallenge.steps).length + 1}
               title="Mission Debrief"
               narrative={`## Mission Complete\n\nYou successfully gathered open-source intelligence on **${activeChallenge.targetName}**.\n\n### Key Takeaways\n\n- OSINT tools provide powerful reconnaissance capabilities\n- Public data can reveal sensitive information\n- Understanding OSINT is essential for both offense and defense\n- Always consider what your digital footprint reveals\n\n### What to Remember\n\nOSINT is a critical skill for security professionals. The same techniques used for reconnaissance can be used for defensive intelligence gathering.`}
               reflection={`What did you learn about OSINT reconnaissance? How could you use these techniques to improve an organization's security posture?`}

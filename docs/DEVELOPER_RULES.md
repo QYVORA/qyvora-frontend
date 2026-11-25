@@ -67,8 +67,8 @@ The development-facing checklist distilled from the platform audit. Read this
 - Learning content ownership follows the four-service boundary: canonical
   structured content is owned by `qyvora-learning-content-api`. Frontend calls
   the core backend only, never the content API and never with service
-  credentials; backend-to-content-API integration is planned / not yet wired,
-  so local content files remain the current rendering data.
+  credentials; production learning routes render API blocks proxied by the
+  backend, and local content files are legacy/transitional.
 
 ### What NOT to do
 - Do not reintroduce anything in AGENTS.md "Do Not Reintroduce" (legacy layouts,

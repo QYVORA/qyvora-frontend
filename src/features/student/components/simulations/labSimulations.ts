@@ -1,6 +1,6 @@
 import type { SimulationType } from './types';
 
-export const LAB_SIMULATIONS: Record<string, SimulationType[]> = {
+export const LAB_SIMULATIONS: Partial<Record<string, SimulationType[]>> = {
   'sql-injection':    ['terminal'],
   'privesc':          ['terminal'],
   'password':         ['terminal'],

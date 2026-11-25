@@ -91,7 +91,7 @@ const PasswordLab = () => {
     useLabScenario<PasswordExercise>({
       labId: 'passwords',
       getScenarioId: (s) => s.id,
-      getStepIds: (s) => (s.steps ?? []).map((_, i) => `${s.id}-step-${i}`),
+      getStepIds: (s) => (s.steps).map((_, i) => `${s.id}-step-${i}`),
       initialScenario: loading
         ? null
         : getResumeLabScenario(
@@ -102,7 +102,7 @@ const PasswordLab = () => {
 
   const [viewStepIdx, setViewStepIdx] = useState<number | null>(null);
 
-  const stepCount = (activeScenario?.steps ?? []).length ?? 0;
+  const stepCount = (activeScenario?.steps ?? []).length ;
   const firstIncomplete = activeScenario?.steps.findIndex((_, i) => !getStepState(i).isCompleted) ?? -1;
   const defaultActiveIndex = firstIncomplete === -1 ? stepCount + 1 : firstIncomplete + 1;
   const activeIndex = viewStepIdx ?? defaultActiveIndex;
@@ -116,7 +116,7 @@ const PasswordLab = () => {
           isActive: activeIndex === 0,
           isCompleted: true,
         },
-        ...(activeScenario.steps ?? []).map((_, i) => {
+        ...(activeScenario.steps).map((_, i) => {
           const state = getStepState(i);
           return {
             index: i + 1,
@@ -202,7 +202,7 @@ const PasswordLab = () => {
             scenarioId={activeScenario.id}
             onBack={exitScenario}
             completedCount={completedSteps.size + 1 + (allDone ? 1 : 0)}
-            totalSteps={(activeScenario.steps ?? []).length + 2}
+            totalSteps={(activeScenario.steps).length + 2}
             stepList={stepItems}
             activeStepIndex={activeIndex}
             onStepSelect={setViewStepIdx}
@@ -229,7 +229,7 @@ const PasswordLab = () => {
               skipFlag
             />
 
-            {(activeScenario.steps ?? []).map((step, index) => {
+            {(activeScenario.steps).map((step, index) => {
               const { isLocked, isCompleted, isActive } = getStepState(index);
 
               const narratives = [
@@ -287,7 +287,7 @@ Execute the final command to complete the exercise.`,
             })}
 
             <WalkthroughStep
-              stepIndex={(activeScenario.steps ?? []).length + 1}
+              stepIndex={(activeScenario.steps).length + 1}
               title="Mission Debrief"
               narrative={`## Exercise Complete\n\nYou successfully cracked the **${activeScenario.hashType}** hash and recovered the plaintext password.\n\n### Key Takeaways\n\n- **${activeScenario.hashType}** hashes are vulnerable to dictionary and rule-based attacks\n- Weak passwords fall quickly to modern cracking tools\n- Password complexity and length are critical for defense\n- Organizations should enforce strong password policies\n\n### What to Remember\n\nPassword cracking is a fundamental skill for penetration testers and security auditors. Understanding the attack helps build better defenses.`}
               reflection={`What did you learn about ${activeScenario.hashType} hash cracking? How would you improve password security in an organization?`}

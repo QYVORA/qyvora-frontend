@@ -81,8 +81,9 @@ describe('selectImageAsset', () => {
     const first = selectImageAsset({ category: 'people' });
     expect(first).not.toBeNull();
 
-    const next = selectImageAsset({ category: 'people', excludeIds: [first!.id] });
-    expect(next?.id).not.toBe(first?.id);
+    if (!first) throw new Error('Expected a first image');
+    const next = selectImageAsset({ category: 'people', excludeIds: [first.id] });
+    expect(next?.id).not.toBe(first.id);
   });
 
   it('returns a stable ranked list', () => {

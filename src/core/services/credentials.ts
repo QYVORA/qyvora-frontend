@@ -102,7 +102,7 @@ function toLearnerCredential(raw: unknown): LearnerCredential | null {
  */
 export async function getUserCredentials(userId: string): Promise<LearnerCredential[]> {
   const { data } = await request.get(`/credentials/user/${encodeURIComponent(userId)}`);
-  const payload = data as { credentials?: unknown };
+  const payload = data as { credentials?: unknown } | undefined;
   if (!Array.isArray(payload?.credentials)) return [];
   return payload.credentials
     .map(toLearnerCredential)
@@ -124,7 +124,7 @@ export async function claimCredentials(
   program?: CredentialProgram,
 ): Promise<LearnerCredential[]> {
   const { data } = await request.post('/credentials/claim', program ? { program } : {});
-  const payload = data as { credentials?: unknown; credential?: unknown };
+  const payload = data as { credentials?: unknown; credential?: unknown } | undefined;
 
   const rawList = Array.isArray(payload?.credentials)
     ? payload.credentials

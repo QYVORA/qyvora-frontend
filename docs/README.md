@@ -1,10 +1,10 @@
 # QYVORA Frontend Documentation
 
-> **Last Updated:** 2026-11-23
+> **Last Updated:** 2026-11-25
 
 Welcome to the QYVORA Frontend documentation. This guide helps you navigate all available documentation.
 
-**Latest update (2026-11-23):** four-service boundary documented (content API integration planned / not yet wired).
+**Latest update (2026-11-25):** four-service boundary documented (lesson/lab content API integration implemented).
 
 **Recent Updates (2026-10-07):**
 - ✅ Learning System V2 architecture documentation
@@ -19,8 +19,8 @@ Welcome to the QYVORA Frontend documentation. This guide helps you navigate all 
 
 ### Getting Started
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** - Complete system architecture overview (start here); includes the four-service topology and cross-repo ownership rules
-- **[API_INTEGRATION.md](API_INTEGRATION.md)** - Frontend -> core backend boundary; backend -> `qyvora-learning-content-api` planned / not yet wired
-- **Cross-repo boundary:** `qyvora-learning-content-api` owns curriculum and content; the frontend never calls it or holds service credentials, and local content files remain the current rendering data
+- **[API_INTEGRATION.md](API_INTEGRATION.md)** - Frontend -> core backend boundary; backend -> `qyvora-learning-content-api` implemented for lesson/lab reads
+- **Cross-repo boundary:** `qyvora-learning-content-api` owns curriculum and content; the frontend never calls it or holds service credentials, and production learning routes render API blocks proxied by the core backend
 
 ### Core Systems
 - **[AUTHENTICATION.md](AUTHENTICATION.md)** - JWT auth, CSRF, session management

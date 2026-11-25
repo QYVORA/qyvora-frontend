@@ -10,14 +10,14 @@ import BootcampFacts, { BootcampLogo } from '@/features/marketing/components/boo
 import ProgrammeHeroCard from '@/features/marketing/components/programmes/ProgrammeHeroCard';
 import ProgrammeCtaCard from '@/features/marketing/components/programmes/ProgrammeCtaCard';
 import { openBootcampAccessModal } from '@/features/marketing/components/bootcamp/BootcampAccessModal';
-import { BOOTCAMP_CONFIG } from '@/features/student/constants/bootcampStructure';
+import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
 import hpbHeaderBg from '@/assets/backgrounds/hpb-header.webp';
 
 const HPB = BOOTCAMPS.hpb;
 
 const HpbPage = () => {
-  const phases = BOOTCAMP_CONFIG.phases || [];
+  const phases = Reflect.has(BOOTCAMP_CONFIG, 'phases') ? BOOTCAMP_CONFIG.phases : [];
 
   const scrollToRooms = (anchorId: string) => () => {
     document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -131,10 +131,10 @@ const HpbPage = () => {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {(phases ?? []).map((phase) => {
+            {(phases).map((phase) => {
               const phaseNumber = Number(phase.id.replace('phase', '').padStart(2, '0'));
-              const rooms = phase.rooms || [];
-              const minutes = (rooms ?? []).reduce((sum, room) => sum + (room.estimatedMinutes || 0), 0);
+              const rooms = Reflect.has(phase, 'rooms') ? phase.rooms : [];
+              const minutes = (rooms).reduce((sum, room) => sum + (room.estimatedMinutes || 0), 0);
               const hours = Math.max(1, Math.round((minutes / 60) * 10) / 10);
               const anchorId = `rooms-${phase.id}`;
               return (
@@ -152,7 +152,7 @@ const HpbPage = () => {
                   }
                   title={phase.title}
                   duration={`${hours}h`}
-                  lessonsCount={(rooms ?? []).length}
+                  lessonsCount={(rooms).length}
                   actionLabel={"Rooms"}
                   className="min-h-[240px]"
                 />
@@ -176,7 +176,7 @@ const HpbPage = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            {(phases ?? []).map((phase) => (
+            {(phases).map((phase) => (
               <Card
                 key={phase.id}
                 id={`rooms-${phase.id}`}
@@ -192,12 +192,12 @@ const HpbPage = () => {
                     </span>
                   </span>
                   <span className="type-meta shrink-0">
-                    {`${phase.rooms?.length || 0} rooms`}
+                    {`${phase.rooms.length || 0} rooms`}
                   </span>
                 </div>
 
                 <ul className="border-t border-border-subtle">
-                  {(phase.rooms || []).map((room) => (
+                  {(Reflect.has(phase, 'rooms') ? phase.rooms : []).map((room) => (
                     <li
                       key={room.id}
                       className="flex flex-col gap-1 border-b border-border-subtle px-5 py-4 last:border-b-0 md:flex-row md:items-baseline md:gap-6 md:px-7"

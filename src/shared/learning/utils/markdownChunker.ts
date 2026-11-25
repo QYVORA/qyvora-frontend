@@ -175,7 +175,9 @@ function tokenize(markdown: string): Segment[] {
       flushPara(); flushQuote();
       const ordered = Boolean(oMatch);
       if (inList && ordered !== listOrdered) flushList();
-      const item = (oMatch ? oMatch[1] : uMatch![1]).replace(/\s+/g, ' ').trim();
+      const match = oMatch ?? uMatch;
+      if (!match) continue;
+      const item = match[1].replace(/\s+/g, ' ').trim();
       if (!inList) {
         listOrdered = ordered;
         inList = true;
@@ -227,18 +229,18 @@ function isInstructionalList(
 ): boolean {
   if (sectionTitle && INSTRUCTIONAL_HINT.test(sectionTitle)) return true;
   if (lastParagraph && INSTRUCTIONAL_HINT.test(lastParagraph)) return true;
-  const actions = (items ?? []).filter((item) => {
+  const actions = (items).filter((item) => {
     const plain = item.replace(/^[*_\s]+/, '');
     return IMPERATIVE.test(plain) || /`[^`]+`/.test(item);
   }).length;
-  return actions > (items ?? []).length / 2;
+  return actions > (items).length / 2;
 }
 
 /** Most items are `**Term**` + separator → a glossary, not a task list. */
 function isDefinitionList(items: string[]): boolean {
-  if ((items ?? []).length === 0) return false;
-  const defs = (items ?? []).filter((item) => DEFINITION_ITEM.test(item.trim())).length;
-  return defs > (items ?? []).length / 2;
+  if ((items).length === 0) return false;
+  const defs = (items).filter((item) => DEFINITION_ITEM.test(item.trim())).length;
+  return defs > (items).length / 2;
 }
 
 function cleanHeading(text: string): string {
@@ -363,7 +365,7 @@ export interface ParsedBreakdownPart {
 }
 
 function devWarn(message: string, detail?: unknown): void {
-  if (import.meta.env?.DEV) console.warn(`[markdownChunker] ${message}`, detail ?? '');
+  if (import.meta.env.DEV) console.warn(`[markdownChunker] ${message}`, detail ?? '');
 }
 
 /**
@@ -535,7 +537,7 @@ export function markdownToBlocks(
 
         // A `breakdown` fence annotates the code fence immediately before it.
         if (lang.trim().toLowerCase() === 'breakdown') {
-          const prev = blocks[blocks.length - 1];
+          const prev = blocks.at(-1);
           if (prev && prev.type === 'code') {
             const totalLines = prev.code.split('\n').length;
             const parts = parseBreakdownParts(segment.code, prev.id, totalLines);
@@ -610,7 +612,7 @@ export function markdownToBlocks(
       case 'list': {
         // Keep inline Markdown so bold, italics, and inline code survive inside
         // Recall/Do items; the block renderers use the rich prose component.
-        const items = (segment.items ?? []).map((s) => s.trim());
+        const items = (segment.items).map((s) => s.trim());
         const instructional = isInstructionalList(items, sectionTitle, lastParagraph);
         const definition = !instructional && isDefinitionList(items);
         if (segment.ordered && instructional) {
@@ -625,7 +627,7 @@ export function markdownToBlocks(
           const recall: RecallBlock = {
             type: 'recall',
             id: nextId('recall'),
-            title: sectionTitle ?? (/remember|key|takeaway/i.test(sectionTitle ?? '') ? 'Remember' : 'Key Points'),
+            title: sectionTitle ?? (/remember|key|takeaway/i.test('') ? 'Remember' : 'Key Points'),
             points: items,
             ordered: segment.ordered,
             variant: definition ? 'definition' : 'default',
