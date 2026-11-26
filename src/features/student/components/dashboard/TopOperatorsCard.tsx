@@ -81,7 +81,7 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
                   to={`/@${entry.hackerHandle}`}
                   className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black [&_svg]:h-full [&_svg]:w-full">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-accent bg-black [&_svg]:h-full [&_svg]:w-full">
                     <Identicon value={handle} size={36} />
                   </span>
                   <span className="min-w-0 flex-1">

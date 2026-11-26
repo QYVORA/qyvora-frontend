@@ -38,11 +38,11 @@ describe('AvatarMenu', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders the account avatar without a decorative border or ring', () => {
+  it('renders the account avatar with an accent border', () => {
     renderMenu();
 
     const avatar = screen.getByRole('img', { name: 'Avatar for operator' });
-    expect(avatar.className).not.toMatch(/(^|\s)(border|border-\S+|ring-\S+)/);
+    expect(avatar).toHaveClass('border', 'border-accent');
   });
 
   it('floats the menu below the trigger and repositions when the viewport changes', async () => {

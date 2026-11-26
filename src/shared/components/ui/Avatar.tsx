@@ -41,7 +41,7 @@ const Avatar: React.FC<AvatarProps> = ({
   return (
     <span
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-surface-raised',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-accent bg-surface-raised',
         shape === 'square' ? 'rounded-lg' : 'rounded-full',
         SIZE_CLASS[size],
         className,

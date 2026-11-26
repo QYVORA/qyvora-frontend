@@ -28,7 +28,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden ${shape === 'circle' ? 'rounded-full' : 'rounded-2xl'} bg-bg-card ${sizeCls} ${className}`}
+      className={`relative shrink-0 overflow-hidden border border-accent ${shape === 'circle' ? 'rounded-full' : 'rounded-2xl'} bg-bg-card ${sizeCls} ${className}`}
       role="img"
       aria-label={`Avatar for @${handle}`}
     >

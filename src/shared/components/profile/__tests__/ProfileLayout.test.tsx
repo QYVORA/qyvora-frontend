@@ -6,7 +6,7 @@ import ProfileIdentityBlock from '../ProfileIdentityBlock';
 import ProfileMetricsStrip from '../ProfileMetricsStrip';
 
 describe('profile composition (Phase J)', () => {
-  it('renders the banner with a half-overlapping avatar and reserves room for it', () => {
+  it('renders the banner with a half-overlapping accent-bordered avatar and reserves room for it', () => {
     const { container } = render(<ProfileBanner handle="neo" />);
     const banner = screen.getByTestId('profile-banner');
     expect(banner).toHaveClass('profile-banner');
@@ -14,7 +14,7 @@ describe('profile composition (Phase J)', () => {
     expect(avatar).toBeInTheDocument();
     expect(avatar?.parentElement).toHaveClass('translate-y-1/2');
     expect(avatar).toHaveClass('rounded-full');
-    expect(avatar?.className).not.toMatch(/(^|\s)(border|border-\S+)/);
+    expect(avatar).toHaveClass('border', 'border-accent');
   });
 
   it('keeps the identity block borderless and avatar-free', () => {
