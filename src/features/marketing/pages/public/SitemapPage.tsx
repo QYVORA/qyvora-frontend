@@ -4,80 +4,10 @@ import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { Card } from '@/shared/components/ui/Card';
+import { SITEMAP_GROUPS } from '@/features/marketing/content/sitemapData';
+import { PUBLIC_ROUTES, toolRoute } from '@/shared/config/routes';
 import { TOOLS } from '@/features/marketing/data/tools/registry';
 import { BLOG_POSTS } from '@/features/marketing/pages/BlogsPage/blogContent';
-
-interface SitemapLink {
-  label: string;
-  to: string;
-}
-
-interface SitemapGroup {
-  title: string;
-  links: SitemapLink[];
-}
-
-const GROUPS: SitemapGroup[] = [
-  {
-    title: 'Start here',
-    links: [
-      { label: 'Home', to: '/' },
-      { label: 'Learn', to: '/learn' },
-      { label: 'Hacker Protocol Bootcamp', to: '/hpb' },
-      { label: 'QOSE', to: '/qose' },
-      { label: 'Simulations', to: '/simulations' },
-      { label: 'Tools', to: '/tools' },
-      { label: 'Cheat sheets', to: '/resources' },
-      { label: 'Changelog', to: '/changelog' },
-    ],
-  },
-  {
-    title: 'Platform',
-    links: [
-      { label: 'Leaderboard', to: '/leaderboard' },
-      { label: 'CyberPoints', to: '/cp' },
-      { label: 'Zero-Day Market', to: '/zero-day-market' },
-      { label: 'Community guidelines', to: '/acceptable-use' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About', to: '/about' },
-      { label: 'Team', to: '/team' },
-      { label: 'Leadership', to: '/leadership' },
-      { label: 'Services', to: '/services' },
-      { label: 'Basic web application pentest', to: '/services/basic-web-application-pentest' },
-      { label: 'Standard web application pentest', to: '/services/standard-web-application-pentest' },
-      { label: 'Employee cybersecurity bootcamp', to: '/services/employee-cybersecurity-bootcamp' },
-      { label: 'Contact', to: '/contact' },
-      { label: 'FAQ', to: '/faq' },
-    ],
-  },
-  {
-    title: 'Trust and credentials',
-    links: [
-      { label: 'Credentials', to: '/credentials' },
-      { label: 'Verify a credential', to: '/verify' },
-      { label: 'System status', to: '/status' },
-      { label: 'Security & responsible disclosure', to: '/security' },
-      { label: 'Compliance posture', to: '/security#compliance' },
-      { label: 'Accessibility', to: '/accessibility' },
-    ],
-  },
-  {
-    title: 'Legal',
-    links: [
-      { label: 'Terms of Service', to: '/terms' },
-      { label: 'Privacy Policy', to: '/privacy' },
-      { label: 'Cookie Policy', to: '/cookies' },
-      { label: 'Refund and cancellation', to: '/refund-policy' },
-      { label: 'Acceptable use', to: '/acceptable-use' },
-      { label: 'Security policy', to: '/security' },
-      { label: 'Accessibility statement', to: '/accessibility' },
-    ],
-  },
-];
 
 const SitemapPage: React.FC = () => {
   return (
@@ -94,7 +24,7 @@ const SitemapPage: React.FC = () => {
         />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {GROUPS.map((group) => (
+          {SITEMAP_GROUPS.map((group) => (
             <Card key={group.title} as="section" className="flex flex-col gap-4 p-6">
               <h2 className="type-label uppercase tracking-[0.12em] text-accent">{group.title}</h2>
               <ul className="flex flex-col gap-2">
@@ -117,7 +47,7 @@ const SitemapPage: React.FC = () => {
             <ul className="flex flex-col gap-2">
               <li>
                 <Link
-                  to="/blogs"
+                  to={PUBLIC_ROUTES.blogs}
                   className="text-sm font-bold text-text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   All articles
@@ -126,7 +56,7 @@ const SitemapPage: React.FC = () => {
               {BLOG_POSTS.map((post) => (
                 <li key={post.slug}>
                   <Link
-                    to={`/blogs/${post.slug}`}
+                    to={`${PUBLIC_ROUTES.blogs}/${post.slug}`}
                     className="text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {post.title}
@@ -142,7 +72,7 @@ const SitemapPage: React.FC = () => {
               {TOOLS.map((tool) => (
                 <li key={tool.slug}>
                   <Link
-                    to={`/${tool.slug}`}
+                    to={toolRoute(tool.slug)}
                     className="text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {tool.name}

@@ -15,9 +15,6 @@ Disallow: /change-password
 # Student dashboard (covers every /dashboard/* route)
 Disallow: /dashboard
 
-# Internal beta pages
-Disallow: /beta
-
 # Legacy redirects that land inside the dashboard
 Disallow: /bootcamps
 Disallow: /marketplace

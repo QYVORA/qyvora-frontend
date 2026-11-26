@@ -37,6 +37,7 @@ export default defineConfig(() => ({
         '/simulations/terminal',
         '/simulations/network-visualizer',
         '/tools',
+        '/beta/qyvora-ai',
         '/about',
         '/contact',
         '/services',

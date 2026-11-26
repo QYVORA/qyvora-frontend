@@ -8,38 +8,26 @@ import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import CodeBlock from '@/shared/components/CodeBlock';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
+import {
+  QYVORA_AI_BETA_CHECKSUMS,
+  QYVORA_AI_BETA_COPY,
+  QYVORA_AI_BETA_FRAMEWORKS,
+  QYVORA_AI_BETA_SEO,
+  QYVORA_AI_BETA_VERSION,
+  resolveQyvoraAiBetaDownloadUrls,
+} from '@/features/marketing/content/qyvoraAiBetaData';
 
 const configuredBinaryUrl = String(
   import.meta.env.VITE_QYVORA_AI_BETA_DOWNLOAD_URL || '',
 ).trim();
 
-const downloadBase = configuredBinaryUrl
-  ? configuredBinaryUrl.replace(/\/$/, '').replace(/\/[^/]+$/, '')
-  : 'https://github.com/QYVORA/qyvora-ai-releases/releases/download/v0.3.0-beta.2';
-const binaryUrl = `${downloadBase}/qyvora-ai-linux-amd64`;
-const archiveUrl = `${downloadBase}/qyvora-ai_0.3.0_linux_amd64.tar.gz`;
-const checksumUrl = `${downloadBase}/qyvora-ai_0.3.0_checksums.txt`;
-const installScriptUrl = `${downloadBase}/install-qyvora-ai.sh`;
+const { binaryUrl, archiveUrl, checksumUrl, installScriptUrl } =
+  resolveQyvoraAiBetaDownloadUrls(configuredBinaryUrl);
 
-const buildChecksum = '533b1826cc2bd4b74f070e2507d4c0002052a4dab42b9c3a3a39bbcbd76e7cfe';
-const archiveChecksum = '6b6ae7201ad0119c0cfa95dd00e1566b014614c46858ff97bfca4b4344455e0d';
-
-const frameworks = [
-  'aksum',
-  'amanirenas',
-  'amina',
-  'anansi',
-  'imhotep',
-  'jabari',
-  'kush',
-  'mansa',
-  'nzinga',
-  'sekhmet',
-  'shaka',
-  'sundiata',
-  'timbuktu',
-  'toha3ee',
-];
+const buildChecksum = QYVORA_AI_BETA_CHECKSUMS.binary;
+const archiveChecksum = QYVORA_AI_BETA_CHECKSUMS.archive;
+const frameworks = QYVORA_AI_BETA_FRAMEWORKS;
 
 type PlatformKey = 'linux' | 'darwin' | 'windows';
 
@@ -77,17 +65,20 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
   }, [open]);
 
   const installCommand = `curl -fsSL ${installScriptUrl} | bash`;
-  const verifyCommand = `curl -fsSL ${binaryUrl} -o qyvora-ai-linux-amd64\ncurl -fsSL ${checksumUrl} -o qyvora-ai_0.3.0_checksums.txt\ngrep "  qyvora-ai-linux-amd64$" qyvora-ai_0.3.0_checksums.txt | sha256sum -c -`;
+  const verifyCommand = `curl -fsSL ${binaryUrl} -o qyvora-ai-linux-amd64\ncurl -fsSL ${checksumUrl} -o qyvora-ai_${QYVORA_AI_BETA_VERSION}_checksums.txt\ngrep "  qyvora-ai-linux-amd64$" qyvora-ai_${QYVORA_AI_BETA_VERSION}_checksums.txt | sha256sum -c -`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent title="Install QYVORA AI beta" maxWidth="max-w-lg">
+      <DialogContent title={QYVORA_AI_BETA_COPY.dialog.title} maxWidth="max-w-lg">
         <div className="space-y-5">
           <div className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning/5 px-4 py-3">
             <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
             <p className="text-xs leading-relaxed text-text-secondary">
-              Internal beta only. The guided installer verifies SHA-256 before placing the binary
-              in <span className="font-mono text-text-primary">~/.local/bin</span>.
+              {QYVORA_AI_BETA_COPY.dialog.notice[0]}
+              <span className="font-mono text-text-primary">
+                {QYVORA_AI_BETA_COPY.dialog.notice[1]}
+              </span>
+              {QYVORA_AI_BETA_COPY.dialog.notice[2]}
             </p>
           </div>
 
@@ -102,7 +93,7 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
                   type="button"
                   disabled={!item.enabled}
                   onClick={() => setPlatform(item.key)}
-                  title={item.enabled ? undefined : 'Not available in this beta'}
+                  title={item.enabled ? undefined : QYVORA_AI_BETA_COPY.dialog.unavailable}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-2 py-2.5 text-xs font-bold uppercase tracking-normal transition-colors ${
                     platform === item.key
                       ? 'border-accent/50 bg-accent/10 text-accent'
@@ -123,9 +114,13 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
               <div className="flex items-center justify-between rounded-md border border-border bg-accent/5 px-4 py-2.5">
                 <div className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-                  <p className="text-xs text-text-secondary">Linux amd64 beta build available</p>
+                  <p className="text-xs text-text-secondary">
+                    {QYVORA_AI_BETA_COPY.dialog.binaryAvailable}
+                  </p>
                 </div>
-                <span className="ml-3 shrink-0 font-mono text-xs font-bold text-accent">0.3.0</span>
+                <span className="ml-3 shrink-0 font-mono text-xs font-bold text-accent">
+                  {QYVORA_AI_BETA_VERSION}
+                </span>
               </div>
 
               <div className="space-y-3">
@@ -147,11 +142,13 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
                 </div>
                 <div className="flex items-center justify-between gap-3 rounded-md border border-border/50 bg-bg px-4 py-3">
                   <span className="min-w-0 truncate font-mono text-xs text-text-secondary">
-                    qyvora-ai_0.3.0_linux_amd64.tar.gz
+                    qyvora-ai_{QYVORA_AI_BETA_VERSION}_linux_amd64.tar.gz
                   </span>
                   <button
                     type="button"
-                    onClick={() => triggerDownload(archiveUrl, 'qyvora-ai_0.3.0_linux_amd64.tar.gz')}
+                    onClick={() =>
+                      triggerDownload(archiveUrl, `qyvora-ai_${QYVORA_AI_BETA_VERSION}_linux_amd64.tar.gz`)
+                    }
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/40 px-3 py-2 text-xs font-bold uppercase tracking-normal text-accent transition-colors hover:bg-accent/10"
                   >
                     <FileArchive className="h-3.5 w-3.5" aria-hidden="true" />
@@ -178,8 +175,7 @@ const InstallDialog: React.FC<InstallDialogProps> = ({ open, onOpenChange }) => 
             <div className="flex items-start gap-2 rounded-md border border-border/50 bg-bg-alt px-4 py-3">
               <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
               <p className="text-xs leading-relaxed text-text-secondary">
-                This operating system is not part of the internal beta yet. Select Linux to download
-                the available amd64 build.
+                {QYVORA_AI_BETA_COPY.dialog.unavailable}
               </p>
             </div>
           )}
@@ -194,26 +190,24 @@ const QyvoraAiBetaPage: React.FC = () => {
 
   return (
     <div className="w-full bg-canvas">
-      <SEO
-        noindex
-        title="QYVORA AI Internal Beta | QYVORA"
-        description="Internal test build of the single-binary QYVORA AI assistant with embedded QYVORA frameworks. Not a public release."
-      />
+      <SEO title={QYVORA_AI_BETA_SEO.title} description={QYVORA_AI_BETA_SEO.description} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:items-center">
           <PageHeader
-            kicker="QYVORA · Internal beta"
-            title="QYVORA AI test build"
-            description="A single Linux binary with the QYVORA frameworks embedded for internal validation of planning, triage, suggestions, and the terminal chat experience."
+            kicker={QYVORA_AI_BETA_COPY.kicker}
+            title={QYVORA_AI_BETA_COPY.title}
+            description={QYVORA_AI_BETA_COPY.description}
             metadata={
               <>
-                <Badge variant="warning" pill>
-                  Not a public release
+                <Badge variant="accent" pill>
+                  {QYVORA_AI_BETA_COPY.badges.status}
                 </Badge>
                 <Badge variant="accent" pill>
-                  Linux amd64
+                  {QYVORA_AI_BETA_COPY.badges.platform}
                 </Badge>
-                <span className="type-meta text-text-muted">Build 0.3.0</span>
+                <span className="type-meta text-text-muted">
+                  {QYVORA_AI_BETA_COPY.badges.build}
+                </span>
               </>
             }
             actions={
@@ -223,7 +217,7 @@ const QyvoraAiBetaPage: React.FC = () => {
                   icon={<Download className="h-4 w-4" aria-hidden="true" />}
                   size="lg"
                 >
-                  Choose install method
+                  {QYVORA_AI_BETA_COPY.actions.install}
                 </Button>
                 <Button
                   href={binaryUrl}
@@ -231,7 +225,7 @@ const QyvoraAiBetaPage: React.FC = () => {
                   variant="secondary"
                   size="lg"
                 >
-                  Direct binary
+                  {QYVORA_AI_BETA_COPY.actions.binary}
                 </Button>
               </>
             }
@@ -263,15 +257,16 @@ const QyvoraAiBetaPage: React.FC = () => {
             </span>
             <div>
               <p className="type-label uppercase tracking-[0.12em] text-accent">
-                Internal testing only
+                {QYVORA_AI_BETA_COPY.notice.kicker}
               </p>
               <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-                Use this build only on systems and targets you are authorised to assess. This page
-                is not linked from public navigation and no public release has been published.
+                {QYVORA_AI_BETA_COPY.notice.body}
               </p>
             </div>
           </div>
-          <span className="type-meta shrink-0 text-text-muted">Direct-link beta</span>
+          <span className="type-meta shrink-0 text-text-muted">
+            {QYVORA_AI_BETA_COPY.notice.label}
+          </span>
         </Card>
 
         <section aria-labelledby="beta-download-title" className="mt-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
@@ -281,12 +276,10 @@ const QyvoraAiBetaPage: React.FC = () => {
                 id="beta-download-title"
                 className="type-h3 font-bold tracking-tight text-text-primary"
               >
-                Multiple download methods
+                {QYVORA_AI_BETA_COPY.downloads.title}
               </h2>
               <p className="type-body-sm mt-2 max-w-xl text-text-secondary">
-                Choose the same guided install experience used for the 14 QYVORA frameworks, or grab
-                the raw binary and archive directly. Every method points at the same signed-off beta
-                build.
+                {QYVORA_AI_BETA_COPY.downloads.description}
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -297,9 +290,11 @@ const QyvoraAiBetaPage: React.FC = () => {
               >
                 <Download className="h-5 w-5 text-accent" aria-hidden="true" />
                 <p className="mt-3 text-sm font-bold tracking-tight text-text-primary">
-                  Guided installer
+                  {QYVORA_AI_BETA_COPY.downloads.guided.title}
                 </p>
-                <p className="type-meta mt-1 text-text-muted">OS-aware, checksum verified</p>
+                <p className="type-meta mt-1 text-text-muted">
+                  {QYVORA_AI_BETA_COPY.downloads.guided.meta}
+                </p>
               </button>
               <Button
                 href={binaryUrl}
@@ -310,23 +305,27 @@ const QyvoraAiBetaPage: React.FC = () => {
                 <span>
                   <Terminal className="h-5 w-5 text-accent" aria-hidden="true" />
                   <span className="mt-3 block text-sm font-bold tracking-tight text-text-primary">
-                    Raw binary
+                    {QYVORA_AI_BETA_COPY.downloads.binary.title}
                   </span>
-                  <span className="type-meta mt-1 block text-text-muted">Linux amd64 static</span>
+                  <span className="type-meta mt-1 block text-text-muted">
+                    {QYVORA_AI_BETA_COPY.downloads.binary.meta}
+                  </span>
                 </span>
               </Button>
               <Button
                 href={archiveUrl}
-                download="qyvora-ai_0.3.0_linux_amd64.tar.gz"
+                download={`qyvora-ai_${QYVORA_AI_BETA_VERSION}_linux_amd64.tar.gz`}
                 variant="secondary"
                 className="h-full items-start justify-start p-4 text-left"
               >
                 <span>
                   <FileArchive className="h-5 w-5 text-accent" aria-hidden="true" />
                   <span className="mt-3 block text-sm font-bold tracking-tight text-text-primary">
-                    Archive
+                    {QYVORA_AI_BETA_COPY.downloads.archive.title}
                   </span>
-                  <span className="type-meta mt-1 block text-text-muted">Binary plus checksum</span>
+                  <span className="type-meta mt-1 block text-text-muted">
+                    {QYVORA_AI_BETA_COPY.downloads.archive.meta}
+                  </span>
                 </span>
               </Button>
             </div>
@@ -336,28 +335,30 @@ const QyvoraAiBetaPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-accent" aria-hidden="true" />
               <h2 className="type-h3 font-bold tracking-tight text-text-primary">
-                Build details
+                {QYVORA_AI_BETA_COPY.details.title}
               </h2>
             </div>
             <dl className="grid gap-3 type-body-sm">
               <div>
-                <dt className="text-text-muted">Version</dt>
-                <dd className="font-mono text-text-primary">0.3.0</dd>
+                <dt className="text-text-muted">{QYVORA_AI_BETA_COPY.details.version}</dt>
+                <dd className="font-mono text-text-primary">{QYVORA_AI_BETA_VERSION}</dd>
               </div>
               <div>
-                <dt className="text-text-muted">Execution mode</dt>
-                <dd className="text-text-primary">Recon-only until explicitly approved</dd>
+                <dt className="text-text-muted">{QYVORA_AI_BETA_COPY.details.executionMode}</dt>
+                <dd className="text-text-primary">{QYVORA_AI_BETA_COPY.details.executionValue}</dd>
               </div>
               <div>
-                <dt className="text-text-muted">Embedded frameworks</dt>
+                <dt className="text-text-muted">
+                  {QYVORA_AI_BETA_COPY.details.embeddedFrameworks}
+                </dt>
                 <dd className="font-mono text-text-primary">{frameworks.length}</dd>
               </div>
               <div>
-                <dt className="text-text-muted">Binary SHA-256</dt>
+                <dt className="text-text-muted">{QYVORA_AI_BETA_COPY.details.binaryChecksum}</dt>
                 <dd className="break-all font-mono text-xs text-text-primary">{buildChecksum}</dd>
               </div>
               <div>
-                <dt className="text-text-muted">Archive SHA-256</dt>
+                <dt className="text-text-muted">{QYVORA_AI_BETA_COPY.details.archiveChecksum}</dt>
                 <dd className="break-all font-mono text-xs text-text-primary">{archiveChecksum}</dd>
               </div>
             </dl>
@@ -371,14 +372,12 @@ const QyvoraAiBetaPage: React.FC = () => {
               id="beta-quickstart-title"
               className="type-h3 font-bold tracking-tight text-text-primary"
             >
-              Quick start
+              {QYVORA_AI_BETA_COPY.quickStart.title}
             </h2>
           </div>
           <Card className="overflow-hidden">
             <pre className="overflow-x-auto bg-code-bg p-5 font-mono text-sm leading-7 text-text-primary md:p-6">
-              <code>{`qyvora-ai version
-qyvora-ai tui --session beta-check
-qyvora-ai assess --target example.com --plan-only`}</code>
+              <code>{QYVORA_AI_BETA_COPY.quickStart.commands}</code>
             </pre>
           </Card>
         </section>
@@ -389,10 +388,10 @@ qyvora-ai assess --target example.com --plan-only`}</code>
               id="beta-bundle-title"
               className="type-h3 font-bold tracking-tight text-text-primary"
             >
-              Embedded framework bundle
+              {QYVORA_AI_BETA_COPY.bundle.title}
             </h2>
             <p className="type-body-sm mt-1 text-text-muted">
-              Bundled framework binaries are verified and unpacked into the user cache on first run.
+              {QYVORA_AI_BETA_COPY.bundle.description}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -411,15 +410,18 @@ qyvora-ai assess --target example.com --plan-only`}</code>
                 id="beta-feedback-title"
                 className="type-h3 font-bold tracking-tight text-text-primary"
               >
-                Test focus
+                {QYVORA_AI_BETA_COPY.feedback.title}
               </h2>
               <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-                Validate theme consistency, first-run extraction, canonical command planning,
-                approval gates, triage, and session recovery. Report findings through the internal
-                test channel.
+                {QYVORA_AI_BETA_COPY.feedback.description}
               </p>
             </div>
-            <ShieldCheck className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+            <div className="flex shrink-0 items-center gap-3">
+              <ShieldCheck className="h-6 w-6 text-accent" aria-hidden="true" />
+              <Button to={PUBLIC_ROUTES.contact} variant="secondary">
+                {QYVORA_AI_BETA_COPY.feedback.action}
+              </Button>
+            </div>
           </Card>
         </section>
       </PublicContainer>

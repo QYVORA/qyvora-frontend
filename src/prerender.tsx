@@ -3,6 +3,7 @@ import { buildOrganization } from '@/shared/seo/schema';
 import { canonicalUrl } from '@/shared/seo/metadata';
 import { loadToolSeoByPath } from '@/shared/seo/toolSeoForPrerender';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
+import { QYVORA_AI_BETA_PRERENDER } from '@/features/marketing/content/qyvoraAiBetaData';
 import { TOOLS } from '@/features/marketing/data/tools/registry';
 
 const SITE_URL = canonicalUrl('/');
@@ -390,6 +391,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       { label: 'Simulations', href: '/simulations' },
       { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
     ],
+  },
+  '/beta/qyvora-ai': {
+    ...QYVORA_AI_BETA_PRERENDER,
   },
   '/about': {
     title: 'About | QYVORA',

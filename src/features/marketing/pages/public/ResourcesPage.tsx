@@ -12,6 +12,8 @@ import {
   QYVORA_CHEATSHEETS,
   type CheatSheet,
 } from '@/features/marketing/content/resourcesData';
+import { QYVORA_AI_BETA_COPY } from '@/features/marketing/content/qyvoraAiBetaData';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
 const SheetCard: React.FC<{ sheet: CheatSheet; showDocs?: boolean }> = ({
   sheet,
@@ -133,6 +135,21 @@ const ResourcesPage: React.FC = () => (
           </section>
         ))}
       </div>
+
+      <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+        <div>
+          <p className="type-label uppercase tracking-[0.12em] text-accent">
+            {QYVORA_AI_BETA_COPY.resourceLabel}
+          </p>
+          <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
+            {QYVORA_AI_BETA_COPY.resourceDescription}
+          </p>
+        </div>
+        <Button to={PUBLIC_ROUTES.qyvoraAi} size="lg">
+          {QYVORA_AI_BETA_COPY.linkLabel}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Button>
+      </Card>
 
       <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
         <div>

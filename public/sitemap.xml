@@ -37,6 +37,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://qyvora.org/beta/qyvora-ai</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://qyvora.org/simulations</loc>
     <lastmod>2026-08-04</lastmod>
     <changefreq>weekly</changefreq>
