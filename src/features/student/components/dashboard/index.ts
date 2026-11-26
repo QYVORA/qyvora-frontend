@@ -9,7 +9,7 @@ export { default as CommunityCard } from './CommunityCard';
 export { default as SessionPlannerCard } from './SessionPlannerCard';
 export { default as LeagueCard } from './LeagueCard';
 export { default as MyLearningCard } from './MyLearningCard';
-export { default as NewLabsCard } from './NewLabsCard';
+export { default as DiscoverLabsCard } from './DiscoverLabsCard';
 export { default as TopOperatorsCard } from './TopOperatorsCard';
 export { default as WeeklyMissionCard } from './WeeklyMissionCard';
 export { default as WeeklyBonusCard } from './WeeklyBonusCard';

@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import {
   EducationalMarkdownRenderer,
   isSafeUrl,
-} from '@/shared/components/courses/CodeBlockRenderer';
+} from '@/shared/components/courses/markdown/CodeBlockRenderer';
 
 const renderMd = (text: string) =>
   render(<EducationalMarkdownRenderer text={text} />);

@@ -21,7 +21,7 @@ import {
   CommunityCard,
   DashboardPromoRow,
   MyLearningCard,
-  NewLabsCard,
+  DiscoverLabsCard,
   SessionPlannerCard,
   TopOperatorsCard,
   WeeklyBonusCard,
@@ -215,7 +215,7 @@ const Dashboard = () => {
               </ScrollReveal>
 
               <ScrollReveal>
-                <NewLabsCard labs={UNIFIED_LABS} excludeLabIds={activeContentLabIds} />
+                <DiscoverLabsCard labs={UNIFIED_LABS} excludeLabIds={activeContentLabIds} />
               </ScrollReveal>
 
               <ScrollReveal>

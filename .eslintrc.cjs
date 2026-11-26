@@ -23,7 +23,6 @@ const QYVORA_COLOR_EXCEPTIONS = [
   'src/features/student/components/tools/network/LinkStateIndicator.tsx',
   'src/features/student/components/tools/NetworkBuilder.tsx',
   'src/features/admin/components/cp-analytics/CpAnalytics.tsx',
-  'src/features/admin/components/CpAnalytics.tsx',
 
   // AGENTS.md documented hex exception
   'src/shared/constants/topicMap.ts',

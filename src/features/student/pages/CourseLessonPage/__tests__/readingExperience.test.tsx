@@ -40,7 +40,7 @@ vi.mock('@/shared/components/learning/LearningWorkspaceShell', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
-vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
+vi.mock('@/shared/components/courses/markdown/CodeBlockRenderer', () => ({
   EducationalMarkdownRenderer: ({ text }: { text: string }) => <div>{text}</div>,
   default: ({ text }: { text: string }) => <div>{text}</div>,
   isSafeUrl: () => true,

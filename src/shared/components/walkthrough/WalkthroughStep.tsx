@@ -6,7 +6,7 @@ import Button from '@/shared/components/ui/Button';
 import InlineQuiz, { QuizQuestion } from '@/shared/components/courses/InlineQuiz';
 import { CommandBlock, FlagInput, StepComplete } from './StepParts';
 import { StepNumberHeader } from '@/shared/components/learning/StepNumberHeader';
-import { EducationalMarkdownRenderer } from '@/shared/components/courses/CodeBlockRenderer';
+import { EducationalMarkdownRenderer } from '@/shared/components/courses/markdown/CodeBlockRenderer';
 import { LearningContentRenderer } from '@/shared/learning';
 import type {
   CommandChallengeConfig,

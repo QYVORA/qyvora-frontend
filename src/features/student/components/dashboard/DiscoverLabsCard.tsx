@@ -14,14 +14,14 @@ import {
 } from '@/features/student/utils/savedLabs';
 import { LearningBookmarkButton } from './MyLearningCard';
 
-interface NewLabsCardProps {
+interface DiscoverLabsCardProps {
   labs?: UnifiedLab[];
   excludeLabIds?: string[];
 }
 
 type TabKey = 'recommended' | 'new';
 
-const NewLabsCard = ({ labs = [], excludeLabIds = [] }: NewLabsCardProps) => {
+const DiscoverLabsCard = ({ labs = [], excludeLabIds = [] }: DiscoverLabsCardProps) => {
   const [tab, setTab] = useState<TabKey>('recommended');
   const [recentIds, setRecentIds] = useState<string[]>(() => getRecentLabIds());
   const labList = labs;
@@ -153,4 +153,4 @@ const NewLabsCard = ({ labs = [], excludeLabIds = [] }: NewLabsCardProps) => {
   );
 };
 
-export default NewLabsCard;
+export default DiscoverLabsCard;

@@ -5,7 +5,7 @@
 
 import { useCallback, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import AdminTopbar from '@/features/admin/components/layout/AdminTopbar';
+import AdminTopbar from '@/features/admin/components/layout/AdminTopbar/AdminTopbar';
 import AdminSidebar from '@/features/admin/components/layout/AdminSidebar';
 
 const TOPBAR_H = 'pt-20 md:pt-24';

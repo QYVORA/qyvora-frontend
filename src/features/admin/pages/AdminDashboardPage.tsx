@@ -6,7 +6,7 @@ import { Button, PageHeader } from '@/shared/components/ui';
 import PageBody from '@/shared/components/layout/PageBody';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 
-import CpAnalytics from '../components/CpAnalytics';
+import CpAnalytics from '../components/cp-analytics/CpAnalytics';
 import BootcampAccessPanel from '../components/BootcampAccessPanel';
 import InstructorTab from '../components/dashboard/InstructorTab';
 import UsersTab from '../components/dashboard/UsersTab';

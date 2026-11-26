@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { waitFor } from '@testing-library/react';
-import NewLabsCard from '../NewLabsCard';
+import DiscoverLabsCard from '../DiscoverLabsCard';
 import { renderDashboard } from './renderDashboard';
 
 vi.mock('@/core/contexts/ToastContext', () => ({
@@ -28,9 +28,9 @@ vi.mock('@/core/services/api', () => ({
   clearAuthSessionHint: vi.fn(),
 }));
 
-describe('NewLabsCard', () => {
+describe('DiscoverLabsCard', () => {
   it('renders without API data', async () => {
-    const { container } = renderDashboard(<NewLabsCard {...(({} as Parameters<typeof NewLabsCard>[0]))} />);
+    const { container } = renderDashboard(<DiscoverLabsCard {...(({} as Parameters<typeof DiscoverLabsCard>[0]))} />);
     await waitFor(() => expect(container).toBeInTheDocument());
   });
 });

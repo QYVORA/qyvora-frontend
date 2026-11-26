@@ -125,8 +125,8 @@ const WlanSecurityLab   = lazy(() => import('../features/student/pages/labs/Wlan
 const AdEnumLab         = lazy(() => import('../features/student/pages/labs/AdEnumLab'));
 const AttackPathsLab    = lazy(() => import('../features/student/pages/labs/AttackPathsLab'));
 
-// Learning V2 Demo
-const LearningV2Demo    = lazy(() => import('../features/student/pages/LearningV2Demo'));
+// Learning Blocks Demo
+const LearningBlocksDemoPage = lazy(() => import('../features/student/pages/LearningBlocksDemoPage'));
 // DEV-only App UI System reference page
 const UiKitPage         = lazy(() => import('../features/student/pages/UiKitPage'));
 
@@ -360,8 +360,10 @@ export const AppRouter = () => {
           <Route path="/dashboard" element={<Wrap scope="Dashboard"><StudentOnly><DashboardPage /></StudentOnly></Wrap>} />
           <Route path="/dashboard/qose" element={<Wrap scope="QOSE Registration"><StudentOnly><QoseRegistrationPage /></StudentOnly></Wrap>} />
           
-          {/* Learning V2 Demo - Architecture showcase */}
-          <Route path="/dashboard/learning-v2-demo" element={<Wrap scope="Learning V2 Demo"><StudentOnly><LearningV2Demo /></StudentOnly></Wrap>} />
+          {/* Learning Blocks Demo - Architecture showcase */}
+          {import.meta.env.DEV && (
+            <Route path="/dashboard/learning-blocks-demo" element={<Wrap scope="Learning Blocks Demo"><StudentOnly><LearningBlocksDemoPage /></StudentOnly></Wrap>} />
+          )}
           {import.meta.env.DEV && (
             <Route path="/dashboard/ui-kit" element={<Wrap scope="UI Kit"><StudentOnly><UiKitPage /></StudentOnly></Wrap>} />
           )}

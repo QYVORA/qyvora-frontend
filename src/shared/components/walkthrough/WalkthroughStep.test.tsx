@@ -25,7 +25,7 @@ vi.mock('@/core/services/cp', () => ({
   spendCp: mockSpendCp,
 }));
 
-vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
+vi.mock('@/shared/components/courses/markdown/CodeBlockRenderer', () => ({
   EducationalMarkdownRenderer: ({ text }: { text: string }) => (
     <div data-testid="narrative">{text}</div>
   ),

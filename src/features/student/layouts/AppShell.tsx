@@ -1,7 +1,7 @@
 import { useCallback, useState, useEffect } from 'react';
 import { Outlet, useLocation, useMatch } from 'react-router-dom';
 import StudentDesktopTopbar from '@/features/student/components/layout/StudentDesktopTopbar';
-import StudentSidebarRedesigned from '@/features/student/components/layout/StudentSidebarRedesigned';
+import StudentSidebar from '@/features/student/components/layout/StudentSidebar';
 import UsernameChangeModal from '@/features/student/components/UsernameChangeModal';
 import ConsentBanner from '@/shared/components/ConsentBanner';
 import { TerminalWrapper } from '@/shared/components/learning/TerminalWrapper';
@@ -95,7 +95,7 @@ const AppShell = () => {
         />
         
         {/* Mobile Sidebar - Only visible when open on mobile (<lg) */}
-        <StudentSidebarRedesigned
+        <StudentSidebar
           isMobileOpen={mobileSidebarOpen}
           onMobileClose={() => setMobileSidebarOpen(false)}
         />

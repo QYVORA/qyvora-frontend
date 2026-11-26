@@ -5,7 +5,7 @@ import StepCard from '../StepCard';
 import type { LearningStepMeta } from '@/features/student/constants/learningStructure';
 import learningContentService from '@/core/services/learningContent';
 
-vi.mock('@/shared/components/courses/CodeBlockRenderer', () => ({
+vi.mock('@/shared/components/courses/markdown/CodeBlockRenderer', () => ({
   EducationalMarkdownRenderer: ({ text }: { text: string }) => <div>{text}</div>,
   default: ({ text }: { text: string }) => <div>{text}</div>,
   isSafeUrl: () => true,

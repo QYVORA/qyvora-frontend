@@ -2,7 +2,7 @@
  * LEARNING V2 DEMO PAGE
  * =====================
  * Demo page to showcase all implemented learning blocks.
- * Route: /dashboard/learning-v2-demo
+ * Route: /dashboard/learning-blocks-demo
  */
 
 import React from 'react';
@@ -165,7 +165,7 @@ const demoUnit: LearningUnit = {
   completionType: 'view',
 };
 
-export default function LearningV2Demo() {
+export default function LearningBlocksDemoPage() {
   return (
     <div className="min-h-screen pt-20 md:pt-24 px-3 md:px-4 lg:px-6 pb-20">
       <SEO title="Learning System V2 Demo" description="Semantic learning block demonstration." noindex />
