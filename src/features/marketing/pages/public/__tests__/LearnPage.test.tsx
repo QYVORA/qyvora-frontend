@@ -42,6 +42,27 @@ describe('LearnPage lab cards', () => {
     }
   });
 
+  it('uses the official CP logo for lab CP rewards', () => {
+    renderLearn('labs');
+
+    const rewardLogos = screen.getAllByRole('img', { name: 'CyberPoints' });
+    expect(rewardLogos.length).toBeGreaterThan(0);
+    for (const logo of rewardLogos) {
+      expect(logo.getAttribute('src')).toContain('cyber-points-logo');
+    }
+  });
+
+  it('uses the official CP logo in the CP tab and CP panel', () => {
+    renderLearn('cp');
+
+    const logos = screen.getAllByRole('img', { name: 'CyberPoints logo' });
+    expect(logos.length).toBeGreaterThanOrEqual(2);
+    for (const logo of logos) {
+      expect(logo.getAttribute('src')).toContain('cyber-points-logo');
+    }
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'learn-tab-cp');
+  });
+
   it('shows the current QOSE phases and links the bootcamp CTA to QOSE', () => {
     renderLearn('bootcamp');
 

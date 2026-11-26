@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Loader2 } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
+import CpLogo from '@/shared/components/CpLogo';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 import type { ViewMode } from '@/shared/components/card-collection';
 
@@ -288,7 +289,8 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
             <div className="flex items-center gap-3 text-[12px] tabular-nums text-text-muted">
               {cpReward !== undefined && (
-                <span className="font-medium text-accent">
+                <span className="inline-flex items-center gap-1 font-medium text-accent">
+                  <CpLogo className="h-3.5 w-3.5" alt="CyberPoints" />
                   {cpReward} CP
                 </span>
               )}
@@ -401,7 +403,8 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           <div className={`flex items-center justify-between pt-3 border-t border-border-subtle ${typeof progress === 'number' ? '' : 'mt-auto'}`}>
             <div className="flex items-center gap-2 text-[12px] tabular-nums text-text-muted min-w-0">
               {cpReward !== undefined && (
-                <span className="font-medium text-accent">
+                <span className="inline-flex items-center gap-1 font-medium text-accent">
+                  <CpLogo className="h-3.5 w-3.5" alt="CyberPoints" />
                   {cpReward} CP
                 </span>
               )}

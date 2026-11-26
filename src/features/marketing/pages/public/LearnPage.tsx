@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRight, Bug, ShieldCheck, Globe, Coins } from 'lucide-react';
+import { ArrowRight, Bug, ShieldCheck, Globe } from 'lucide-react';
 import { UNIFIED_LABS, LAB_FORMAT_SHORT_LABELS } from '@/features/student/data/labs';
 import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
@@ -16,6 +16,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import SEO from '@/shared/components/SEO';
 import Button from '@/shared/components/ui/Button';
+import CpLogo from '@/shared/components/CpLogo';
 
 type TabId = 'labs' | 'bootcamp' | 'simulations' | 'cp';
 
@@ -23,7 +24,7 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
   { id: 'labs', label: 'Labs', icon: <Bug className="h-4 w-4" aria-hidden="true" /> },
   { id: 'bootcamp', label: 'Bootcamp', icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" /> },
   { id: 'simulations', label: 'Simulations', icon: <Globe className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'cp', label: 'CyberPoints', icon: <Coins className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'cp', label: 'CyberPoints', icon: <CpLogo className="h-4 w-4" alt="CyberPoints logo" /> },
 ];
 
 const TAB_CTA_LABELS: Record<TabId, string> = {
@@ -146,7 +147,8 @@ const LearnPage: React.FC = () => {
           value={active}
           onChange={(value) => setActive(value as TabId)}
           ariaLabel="Learn sections"
-          className="mb-8 mt-10"
+          idPrefix="learn"
+          className="mb-8 mt-8 sm:mt-10"
         />
 
         {(['labs', 'bootcamp'] as TabId[]).includes(active) && (
@@ -197,10 +199,12 @@ const LearnPage: React.FC = () => {
             role="tabpanel"
             id="learn-panel-cp"
             aria-labelledby="learn-tab-cp"
-            
           >
             <ScrollReveal>
               <Card to="/cp" interactive className="flex min-h-[160px] flex-col gap-3 p-6">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center">
+                  <CpLogo className="h-9 w-9" alt="CyberPoints logo" />
+                </span>
                 <h3 className="text-base font-bold text-text-primary">
                   {"Earn CyberPoints on-chain."}
                 </h3>
