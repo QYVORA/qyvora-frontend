@@ -37,7 +37,7 @@ router.tsx (/dashboard)
             │  │  CommunityCard, MyLearningCard, LeagueCard
             │  └─ right stack: WeeklyMissionCard / fallback,
             │     YourStatsCard, SessionPlannerCard, TopOperatorsCard,
-            │     NewLabsCard, WeekActivity (conditional), CpEarnHint
+            │     DiscoverLabsCard, WeekActivity (conditional), CpEarnHint
             └─ SkillMatrix (full width, after both stacks)
 ```
 
@@ -56,7 +56,7 @@ router.tsx (/dashboard)
 | `LeagueCard` | Same CP balance, rank tier and streak as `YourStatsCard`, with progression-to-next-rank and a competitive-page link. |
 | `SessionPlannerCard` | `/student/session-plans` read/create/delete operations; upcoming study plans. |
 | `TopOperatorsCard` | `/public/leaderboard?period=week&limit=5`; weekly top-five standings. |
-| `NewLabsCard` | Recommendations and “new” Labs derived from the frontend `UNIFIED_LABS`/catalog matrix, not a personalized recommendation API. |
+| `DiscoverLabsCard` | Recommendations and “new” Labs derived from the frontend `UNIFIED_LABS`/catalog matrix, not a personalized recommendation API. |
 | `WeekActivity` | `visitDates` and `visitDurations` from `/student/overview`'s `xpSummary`; when a visit date has no duration, it displays a one-minute fallback. |
 | `CpEarnHint` | A second CTA derived from the same daily/weekly engagement response shown by `WeeklyMissionCard`. |
 | `CertificateClaimBanner` | Conditional credential lookup for legacy HPB completers; shown only when a claim is needed. |
@@ -73,7 +73,7 @@ router.tsx (/dashboard)
   - [`MyLearningCard.tsx`](../src/features/student/components/dashboard/MyLearningCard.tsx) wraps each bootcamp in a rounded bordered surface while the Labs already use divider rows; the no-current and no-saved messages also get separate dashed boxes.
   - [`YourStatsCard.tsx`](../src/features/student/components/dashboard/YourStatsCard.tsx) puts each `StatTile` in its own bordered `bg-surface-raised/40` tile.
   - [`LeagueCard.tsx`](../src/features/student/components/dashboard/LeagueCard.tsx) puts CP/rank/streak in another bordered rounded panel.
-  - [`NewLabsCard.tsx`](../src/features/student/components/dashboard/NewLabsCard.tsx) and [`TopOperatorsCard.tsx`](../src/features/student/components/dashboard/TopOperatorsCard.tsx) each put every list item in a bordered, raised row.
+  - [`DiscoverLabsCard.tsx`](../src/features/student/components/dashboard/DiscoverLabsCard.tsx) and [`TopOperatorsCard.tsx`](../src/features/student/components/dashboard/TopOperatorsCard.tsx) each put every list item in a bordered, raised row.
 - `YourStatsCard` and `LeagueCard` duplicate CP balance, rank tier and streak. The duplication is especially visible because both are separate cards in different columns.
 - `SkillMatrix` has a section heading and two more full bordered surfaces, each with a 420px minimum height and a 480px desktop grid height. This creates a large, visually separate dashboard ending after the main widgets.
 - `CardBase` should not be changed globally for this redesign: it is a shared primitive. Prefer the existing calm `Card` surface for dashboard containers and reserve accent borders for active/interactive states.
@@ -91,10 +91,10 @@ router.tsx (/dashboard)
 
 - The three requested tabs already exist in [`MyLearningCard.tsx`](../src/features/student/components/dashboard/MyLearningCard.tsx), but their completeness differs:
   - **Current:** bootcamps are matched from public bootcamp catalog data to overview progress; in-progress content Labs are filtered from `CONTENT_LABS`.
-  - **Recent:** IDs are read from `qyvora_recent_labs` in local storage. The only `markLabRecent` call found is in `NewLabsCard`; opening an item from `MyLearningCard` does not record it. If there are no recent IDs, `recentLabs` becomes the first three recommended content Labs and displays them under “Recent”.
-  - **Saved:** IDs are read from `qyvora_saved_labs` in local storage. `MyLearningCard` receives `CONTENT_LABS`, so saved/recent lists in this card cannot resolve practical Labs from `UNIFIED_LABS`. The bookmark control is only rendered on these content-Lab rows; `NewLabsCard` has no save action.
+  - **Recent:** IDs are read from `qyvora_recent_labs` in local storage. The only `markLabRecent` call found is in `DiscoverLabsCard`; opening an item from `MyLearningCard` does not record it. If there are no recent IDs, `recentLabs` becomes the first three recommended content Labs and displays them under “Recent”.
+  - **Saved:** IDs are read from `qyvora_saved_labs` in local storage. `MyLearningCard` receives `CONTENT_LABS`, so saved/recent lists in this card cannot resolve practical Labs from `UNIFIED_LABS`. The bookmark control is only rendered on these content-Lab rows; `DiscoverLabsCard` has no save action.
 - Lesson progress is computed in [`savedLabs.ts`](../src/features/student/utils/savedLabs.ts) from `qyvora_course_progress_<id>` written by [`CourseLessonPage`](../src/features/student/pages/CourseLessonPage/index.tsx); it is browser-local and derives a percentage from completed lesson count. It is not in `/student/overview` and is not cross-device. Bootcamp progress is derived from the overview. The dashboard does not supply practical-Lab progress to `MyLearningCard`.
-- Learning rows currently use a generic `BookOpen` icon for all Labs and `GraduationCap` for bootcamps. By contrast, `NewLabsCard` already uses the official `LabBadge`; existing `CourseBadge` and badge asset mappings are available. The desired official item identity can be reused rather than introducing new artwork.
+- Learning rows currently use a generic `BookOpen` icon for all Labs and `GraduationCap` for bootcamps. By contrast, `DiscoverLabsCard` already uses the official `LabBadge`; existing `CourseBadge` and badge asset mappings are available. The desired official item identity can be reused rather than introducing new artwork.
 - A progress bar and number render only when `progress > 0`; unknown progress and a known 0% are indistinguishable. The icon never transitions into a percentage indicator. Lab description, format label, action label and bookmark control make each row relatively tall.
 - Current empty behavior recommends content Labs inside the “Current” panel. That is a useful start CTA, but it should be explicitly an empty-state recommendation, not represented as current learning. “Recent” must have a true empty state rather than a recommendation fallback.
 
@@ -110,7 +110,7 @@ router.tsx (/dashboard)
 ### E. Supporting widgets and state behavior
 
 - Community suggestions/follow counts and the weekly top-five leaderboard are genuinely different data and can both remain if the dashboard has room. There is no current dashboard announcement feed or invitation inbox; `CommunityCard` shows activity and suggested users.
-- `NewLabsCard` is catalogue-driven and not personalized. It overlaps with the first-three recommended content Labs used in `MyLearningCard`'s empty Current state and the false Recent fallback.
+- `DiscoverLabsCard` is catalogue-driven and not personalized. It overlaps with the first-three recommended content Labs used in `MyLearningCard`'s empty Current state and the false Recent fallback.
 - `SessionPlannerCard` has real API-backed CRUD and useful empty/error states. It is a utility, not a primary learning task; its creation form makes it taller than a compact upcoming-session preview.
 - [`useEngagement.ts`](../src/features/student/hooks/useEngagement.ts) converts request failure to `null` without exposing an error. The page renders a “No weekly mission is active” fallback when `engagement` is null, including while its request is still loading, so a failed/unresolved request can look like a genuine empty state; the `WeeklyMissionCard` loading branch is bypassed in this path.
 - [`useStudentOverview.ts`](../src/features/student/hooks/useStudentOverview.ts) exposes an `error`, but [`DashboardPage/index.tsx`](../src/features/student/pages/DashboardPage/index.tsx) does not read it. The page's `syncError` is separate; the bootcamp request catches its own failure and returns `null`, so that failure does not reach the outer error handler. Distinguish loading, empty and failed states in the redesign rather than showing zero/default metrics as if they were populated.
@@ -204,7 +204,7 @@ Use one outer surface for each major widget. Inside surfaces, use headings, alig
 | `CommunityCard` | Keep / Refactor | Keep real feed and follow functionality as a secondary widget; compact its header and make initial loading distinct from zero counts. Do not describe it as invitations. |
 | `SessionPlannerCard` | Keep / Refactor | Preserve API-backed scheduling, but show upcoming plans compactly and make creation a clear secondary action so the form does not dominate the support column. |
 | `TopOperatorsCard` | Keep / Refactor | Retain the public top-five preview if it remains useful; keep it distinct from the current user's progression tier and do not imply it is the user's league position. |
-| `NewLabsCard` | Refactor | Keep catalog discovery as a lightweight list; avoid duplicating My Learning's recommended empty state and “Recent” fallback. |
+| `DiscoverLabsCard` | Refactor | Keep catalog discovery as a lightweight list; avoid duplicating My Learning's recommended empty state and “Recent” fallback. |
 | `WeekActivity` | Keep | It is a compact optional activity summary from overview visits; keep it only if it adds information not already present in the streak metric. |
 | `QoseDashboardCard` | Keep | Its state is context-specific and API-backed; keep conditional, but position it so it does not interrupt the primary learning flow. |
 | `CertificateClaimBanner` | Keep | It is an eligibility-gated action notice, not a general dashboard card. |
@@ -214,7 +214,7 @@ Use one outer surface for each major widget. Inside surfaces, use headings, alig
 | `DailyMissionCard`, `WeeklyOperationCard`, `ActiveDeployments` | Keep for now; verify consumers before cleanup | They are exported but not mounted by this dashboard. They should not be added alongside the current combined mission/catalog widgets. |
 | `Card` / `CardBase` shared primitives | Keep | Reuse existing primitives; do not change global surface behavior for a dashboard-only redesign. Prefer the calmer `Card` for dashboard surfaces. |
 | `FilterTabs` | Keep; audit semantics when refactoring tabs | It already provides the established visual pattern and selected state. Ensure the My Learning tab panel has complete keyboard and assistive-technology behavior without causing regressions to other consumers. |
-| `StudentDesktopTopbar` / `StudentSidebarRedesigned` | Keep | Existing responsive student navigation is owned by `AppShell`, not the dashboard page. |
+| `StudentDesktopTopbar` / `StudentSidebar` | Keep | Existing responsive student navigation is owned by `AppShell`, not the dashboard page. |
 
 ## 6. Data and backend requirements
 
@@ -308,7 +308,7 @@ This sequence is planning only; each phase is independently verifiable. Do not s
 
 ### Phase 4 — Consolidate stats and supporting widgets
 
-- **Files/components:** `YourStatsCard.tsx`, `LeagueCard.tsx`, `WeeklyMissionCard.tsx`, `CpEarnHint.tsx`, `CommunityCard.tsx`, `SessionPlannerCard.tsx`, `TopOperatorsCard.tsx`, `NewLabsCard.tsx`, `WeekActivity.tsx`.
+- **Files/components:** `YourStatsCard.tsx`, `LeagueCard.tsx`, `WeeklyMissionCard.tsx`, `CpEarnHint.tsx`, `CommunityCard.tsx`, `SessionPlannerCard.tsx`, `TopOperatorsCard.tsx`, `DiscoverLabsCard.tsx`, `WeekActivity.tsx`.
 - **Outcome:** One coherent identity/stats card, one non-duplicative mission widget, and appropriately compact supporting widgets.
 - **Dependencies:** Confirmed metrics from Phase 1; Phase 2 placements. A badge-count or user-rank backend field is conditional, not a prerequisite to layout completion.
 - **Acceptance criteria:** CP/rank/streak are not repeated across separate cards; the stats labels match the data contract; no unsupported badges or league positions appear; no separate CP hint repeats mission CTA; widget empty/error states remain honest; discovery is not duplicated as Current/Recent content.

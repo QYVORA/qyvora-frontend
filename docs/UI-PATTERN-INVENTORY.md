@@ -304,7 +304,7 @@ Inline error display within pages/cards.
 - Fixed, `z-nav`, `h-24 md:h-28`; clearance `pt-[calc(6rem+env(safe-area-inset-top))] md:pt-[calc(7rem+env(safe-area-inset-top))]`
 - Desktop (`lg+`): horizontal primary navigation — Dashboard, Learn, Practice dropdown, Complete, Develop dropdown
 - Right utilities: fullscreen (`lg+`), notifications, streak, profile
-- Mobile/tablet (`<lg`): hamburger + notifications + streak + profile; hamburger opens `StudentSidebarRedesigned` as a full-screen `fixed inset-0 z-sheet` dialog covering the topbar
+- Mobile/tablet (`<lg`): hamburger + notifications + streak + profile; hamburger opens `StudentSidebar` as a full-screen `fixed inset-0 z-sheet` dialog covering the topbar
 - No desktop sidebar and no student bottom navigation; learning pages use the same topbar
 - Practice dropdown: Bootcamp, Labs, Competitive. Develop dropdown: Network, Terminal
 - Skip link: `#main-content`

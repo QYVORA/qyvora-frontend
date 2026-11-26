@@ -103,7 +103,7 @@ Executed in `qyvora-frontend`:
 - `npm run typecheck` — passed.
 - `npm run lint` — 0 errors, 768 pre-existing warnings.
 - `npm test -- --reporter=dot` — 124 test files passed, 713 tests passed, 1 skipped.
-- `npm run build` — passed; 56 pages prerendered; no skeleton chunks emitted.
+- `npm run build` — passed; 57 pages prerendered; no skeleton chunks emitted.
 - `npx vitest run src/shared/components/__tests__/PageLoader.test.tsx` — 2 tests passed.
 
 Static checks:

@@ -14,6 +14,7 @@ This document maps public marketing surfaces to the shared UI contract.
 - Company: `/about`, `/team`, `/contact`, `/faq`, `/resources`, `/status`, `/changelog`
 - Blog: `/blogs` plus post routes
 - Legal: `/terms`, `/privacy`, `/cookies`, `/security`, `/refund-policy`, `/accessibility`, `/acceptable-use`
+- Releases: `/beta/qyvora-ai`
 
 ## Visual contract
 
@@ -23,6 +24,7 @@ This document maps public marketing surfaces to the shared UI contract.
 - Cards use `rounded-2xl`; controls use `rounded-md`.
 - Sections are filled compositions, not lone small banners.
 - Use `LearningCard` for all learning items.
+- Static copy lives in `src/features/marketing/content`; navigation paths live in `src/shared/config/routes.ts`.
 
 ## Product message rules
 

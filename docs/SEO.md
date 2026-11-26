@@ -37,7 +37,7 @@ To give a new public page a correct static head (title, description, canonical, 
 3. Add the URL to `public/sitemap.xml` (with `lastmod`, `changefreq`, `priority`).
 4. Render `<SEO title description … />` in the page component (drives the client-side head and, on re-deploy, can be mirrored in `routeMetadata`).
 
-Do **not** add non-indexable/private routes (auth, dashboard, admin, labs/tools) to any of the above.
+Do **not** add non-indexable/private routes (auth, dashboard, admin, or private lab/tool surfaces) to any of the above. Public releases such as `/beta/qyvora-ai` are indexable and must also be linked from public navigation and the human sitemap.
 
 ## SEO component (`src/shared/components/SEO.tsx`)
 
@@ -91,7 +91,7 @@ The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning
 
 ## sitemap.xml and robots.txt
 
-- `public/sitemap.xml` lists the 56 indexable public routes: home, HPB, QOSE, Learn, public utility and trust pages, Tools index + all 15 tool doc pages, Services + 3 detail pages, Simulations + 2 labs, Blog + 8 posts, Zero Day Market, Cyber Coin, Team, Leadership, About, Contact, Leaderboard and Terms. **Dashboard routes, auth routes, legacy redirects (`/courses/:courseId`, `/leaderboard/all`, `/bootcamps`, `/marketplace`, …) and user profile handles (`/:handle`) are excluded.**
+- `public/sitemap.xml` lists the 57 indexable public routes: home, HPB, QOSE, Learn, public utility and trust pages, Tools index + all 15 tool doc pages, QYVORA AI public beta, Services + 3 detail pages, Simulations + 2 labs, Blog + 8 posts, Zero Day Market, Cyber Coin, Team, Leadership, About, Contact, Leaderboard and Terms. **Dashboard routes, auth routes, legacy redirects (`/courses/:courseId`, `/leaderboard/all`, `/bootcamps`, `/marketplace`, …) and user profile handles (`/:handle`) are excluded.**
 - `public/robots.txt` allows crawlers, disallows private sections, and declares `Sitemap: https://qyvora.org/sitemap.xml`.
 - Keep the sitemap in sync with `additionalPrerenderRoutes` (`vite.config.ts`) and `routeContent` (`src/prerender.tsx`).
 - Tool pages derive their title, description, canonical URL and `SoftwareApplication` JSON-LD in `src/shared/seo/toolSeoCore.ts` from the tool registry plus the tool's own doc file. Both the prerendered head and the client head call the same builder, so they cannot drift. Adding a tool to `data/tools/registry.ts` plus its doc file is all that is required — no per-tool SEO edits.

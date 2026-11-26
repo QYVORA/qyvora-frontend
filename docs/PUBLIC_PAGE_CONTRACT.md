@@ -18,10 +18,11 @@ Public pages use `PublicShell`. The shell owns `PublicNavigation` and `PublicFoo
 6. Use `Button` for CTAs, `Card` or `SectionCard` for surfaces, and `Link` for internal destinations.
 7. Use `text-kicker` for overline text. Overlines may be uppercase only at 12px or smaller.
 8. Headings are weight 700 and sentence case.
+9. Static page copy lives in `src/features/marketing/content`; UI components render that data instead of hard-coding marketing text.
 
 ## Product rules
 
-- QYVORA AI is **BETA download only**. Do not show prices, plans, subscriptions, checkout or enterprise offers.
+- QYVORA AI is an indexable **public beta download**; link it from public navigation and the human sitemap. Do not show prices, plans, subscriptions, checkout or enterprise offers.
 - QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.
 - Use the single accent green. Do not introduce another accent color.
 
@@ -29,10 +30,12 @@ Public pages use `PublicShell`. The shell owns `PublicNavigation` and `PublicFoo
 
 When adding a public route, update all of these in the same change:
 
+- `src/shared/config/routes.ts`
 - `src/app/router.tsx`
 - `vite.config.ts` prerender routes
 - `src/prerender.tsx` route content
 - `public/sitemap.xml`
+- Public navigation, footer and human sitemap data
 - `docs/SEO.md` if the route count changes
 
 ## Validation

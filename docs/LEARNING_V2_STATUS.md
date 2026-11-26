@@ -314,7 +314,7 @@ src/shared/learning/
 
 ### Internal
 
-- `@/shared/components/courses/CodeBlockRenderer` — Markdown renderer
+- `@/shared/components/courses/markdown/CodeBlockRenderer` — Markdown renderer
 - `@/shared/components/learning/FocusedStepList` — Step progression
 - `@/shared/components/learning/LearningNav` — Navigation
 - `@/features/student/data/courses/types` — Quiz types
