@@ -18,14 +18,40 @@ import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
 import { Avatar } from '@/shared/components/ui';
 import { Logo } from '@/shared/components/brand';
 import { cn } from '@/shared/utils/cn';
+import { TOOLS } from '@/features/marketing/data/tools/registry';
+import { getToolReadiness } from '@/features/marketing/data/products/registry';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import { AUTH_ROUTES, PUBLIC_ROUTES, STUDENT_ROUTES } from '@/shared/config/routes';
 import SiteTopbar from './SiteTopbar';
-import type { NavItem } from './SiteTopbar';
+import type { NavChild, NavItem } from './SiteTopbar';
 import MobileMenu from './MobileMenu';
 import AvatarMenu from './AvatarMenu';
-import { PUBLIC_AI_LINK } from './publicNav';
+import { PUBLIC_AI_LINK, PUBLIC_BETA_LINK } from './publicNav';
+
+const TOOL_CHILDREN: NavChild[] = [
+  {
+    label: PUBLIC_BETA_LINK.label,
+    to: PUBLIC_BETA_LINK.to,
+    icon: PUBLIC_BETA_LINK.icon,
+    description: 'Explore products approved for public use or testing.',
+  },
+  {
+    label: PUBLIC_AI_LINK.label,
+    to: PUBLIC_AI_LINK.to,
+    icon: PUBLIC_AI_LINK.icon,
+    description: 'Download the public QYVORA AI beta.',
+  },
+  { label: 'All tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
+  ...TOOLS.filter((tool) => getToolReadiness(tool.slug) !== 'INTERNAL').map((tool) => ({
+    label: tool.name,
+    to: tool.path,
+    description: tool.summary,
+    image: tool.logo,
+    imageAlt: `${tool.name} logo`,
+    icon: Wrench,
+  })),
+];
 
 const PUBLIC_ITEMS: NavItem[] = [
   {
@@ -57,20 +83,13 @@ const PUBLIC_ITEMS: NavItem[] = [
     label: 'Tools',
     to: PUBLIC_ROUTES.tools,
     icon: Wrench,
-    children: [
-      {
-        label: PUBLIC_AI_LINK.label,
-        to: PUBLIC_AI_LINK.to,
-        icon: PUBLIC_AI_LINK.icon,
-      },
-      { label: 'All tools', to: PUBLIC_ROUTES.tools },
-      { label: 'anansi', to: PUBLIC_ROUTES.anansi },
-      { label: 'toha3ee', to: PUBLIC_ROUTES.toha3ee },
-      { label: 'jabari', to: PUBLIC_ROUTES.jabari },
-      { label: 'nzinga', to: PUBLIC_ROUTES.nzinga },
-      { label: 'shaka', to: PUBLIC_ROUTES.shaka },
-      { label: 'imhotep', to: PUBLIC_ROUTES.imhotep },
-    ],
+    children: TOOL_CHILDREN,
+  },
+  {
+    key: PUBLIC_BETA_LINK.key,
+    label: PUBLIC_BETA_LINK.label,
+    to: PUBLIC_BETA_LINK.to,
+    icon: PUBLIC_BETA_LINK.icon,
   },
   { key: 'blogs', label: 'Blogs', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
   { key: 'resources', label: 'Resources', to: PUBLIC_ROUTES.resources, icon: GraduationCap },
@@ -138,7 +157,7 @@ const PublicNavigation: React.FC = () => {
       aria-label="QYVORA home"
       className="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      <Logo variant="tile" size="md" />
+      <Logo variant="tile" size="sm" />
     </Link>
   );
 
@@ -221,6 +240,8 @@ const PublicNavigation: React.FC = () => {
         onMobileMenuOpen={() => setOpen(true)}
         mobileMenuOpen={open}
         logoTo={PUBLIC_ROUTES.home}
+        logoSize="sm"
+        mobileMenuButtonPosition="end"
         mobileMenu={
           <MobileMenu
             open={open}

@@ -1,13 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu as MenuIcon } from 'lucide-react';
-import { Logo } from '@/shared/components/brand';
+import { Logo, type LogoSize } from '@/shared/components/brand';
 import { useScrollDirection } from '@/shared/hooks/useScrollDirection';
 import NavDropdown from './NavDropdown';
 import type { NavItem } from './NavDropdown';
 import { topbarNavIconClass, topbarNavItemClass, topbarTileClass } from './topbarStyles';
 
 export type { NavItem, NavChild } from './NavDropdown';
+
+const desktopTileOverrides: Partial<Record<LogoSize, string>> = {
+  sm: 'lg:h-14 lg:w-14 lg:p-1',
+};
 
 interface SiteTopbarProps {
   items: NavItem[];
@@ -18,6 +22,8 @@ interface SiteTopbarProps {
   mobileMenuOpen?: boolean;
   logoTo?: string;
   logoLabel?: string;
+  logoSize?: LogoSize;
+  mobileMenuButtonPosition?: 'after-logo' | 'end';
 }
 
 /**
@@ -36,6 +42,8 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
   mobileMenuOpen = false,
   logoTo = '/',
   logoLabel = 'QYVORA home',
+  logoSize = 'md',
+  mobileMenuButtonPosition = 'after-logo',
 }) => {
   const { pathname } = useLocation();
   const headerRef = useRef<HTMLElement | null>(null);
@@ -52,6 +60,18 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
     forceVisible: focusWithin || openKey !== null || mobileMenuOpen,
     resetKey: pathname,
   });
+
+  const mobileMenuButton = (
+    <button
+      type="button"
+      onClick={onMobileMenuOpen}
+      aria-label="Open menu"
+      aria-expanded={mobileMenuOpen}
+      className={`${topbarTileClass} lg:hidden`}
+    >
+      <MenuIcon className="h-6 w-6" aria-hidden="true" />
+    </button>
+  );
 
   return (
     <>
@@ -79,18 +99,14 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
             aria-label={logoLabel}
             className="flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <Logo variant="tile" size="md" />
+            <Logo
+              variant="tile"
+              size={logoSize}
+              className={desktopTileOverrides[logoSize] ?? ''}
+            />
           </Link>
 
-          <button
-            type="button"
-            onClick={onMobileMenuOpen}
-            aria-label="Open menu"
-            aria-expanded={mobileMenuOpen}
-            className={`${topbarTileClass} lg:hidden`}
-          >
-            <MenuIcon className="h-6 w-6" aria-hidden="true" />
-          </button>
+          {mobileMenuButtonPosition === 'after-logo' && mobileMenuButton}
 
           <nav className="hidden min-w-0 flex-1 items-center justify-start gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
             {(items).map((item) => {
@@ -128,6 +144,8 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
           <div className="flex flex-1 justify-end lg:flex-none">
             <div className="flex shrink-0 items-center gap-2">{rightSlot}</div>
           </div>
+
+          {mobileMenuButtonPosition === 'end' && mobileMenuButton}
         </div>
       </header>
 

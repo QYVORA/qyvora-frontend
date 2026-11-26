@@ -5,6 +5,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
+import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
 import { Card } from '@/shared/components/ui/Card';
 import CodeBlock from '@/shared/components/CodeBlock';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
@@ -17,6 +18,10 @@ import {
   QYVORA_AI_BETA_VERSION,
   resolveQyvoraAiBetaDownloadUrls,
 } from '@/features/marketing/content/qyvoraAiBetaData';
+import {
+  getBetaFrameworkProduct,
+  type PublicProductEntry,
+} from '@/features/marketing/data/products/registry';
 
 const configuredBinaryUrl = String(
   import.meta.env.VITE_QYVORA_AI_BETA_DOWNLOAD_URL || '',
@@ -28,6 +33,9 @@ const { binaryUrl, archiveUrl, checksumUrl, installScriptUrl } =
 const buildChecksum = QYVORA_AI_BETA_CHECKSUMS.binary;
 const archiveChecksum = QYVORA_AI_BETA_CHECKSUMS.archive;
 const frameworks = QYVORA_AI_BETA_FRAMEWORKS;
+const embeddedFrameworkProducts = frameworks
+  .map((slug) => getBetaFrameworkProduct(slug))
+  .filter((product): product is PublicProductEntry => Boolean(product));
 
 type PlatformKey = 'linux' | 'darwin' | 'windows';
 
@@ -199,9 +207,7 @@ const QyvoraAiBetaPage: React.FC = () => {
             description={QYVORA_AI_BETA_COPY.description}
             metadata={
               <>
-                <Badge variant="accent" pill>
-                  {QYVORA_AI_BETA_COPY.badges.status}
-                </Badge>
+                <ReadinessBadge status="BETA" />
                 <Badge variant="accent" pill>
                   {QYVORA_AI_BETA_COPY.badges.platform}
                 </Badge>
@@ -394,11 +400,19 @@ const QyvoraAiBetaPage: React.FC = () => {
               {QYVORA_AI_BETA_COPY.bundle.description}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {frameworks.map((framework) => (
-              <Badge key={framework} variant="default" className="font-mono">
-                {framework}
-              </Badge>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {embeddedFrameworkProducts.map((product) => (
+              <Card
+                key={product.slug}
+                to={product.route}
+                interactive
+                className="flex items-center justify-between gap-3 p-3"
+              >
+                <span className="min-w-0 truncate font-mono text-sm text-text-primary">
+                  {product.name}
+                </span>
+                <ReadinessBadge status={product.status} className="shrink-0" />
+              </Card>
             ))}
           </div>
         </section>

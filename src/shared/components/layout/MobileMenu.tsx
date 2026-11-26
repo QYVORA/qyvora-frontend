@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, X } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { useScrollLock } from '@/core/hooks/useScrollLock';
-import type { NavItem } from './NavDropdown';
+import { NavChildVisual, type NavItem } from './NavDropdown';
 
 type MobileMenuVariant = 'drawer' | 'fullscreen';
 
@@ -183,7 +183,6 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                             </li>
                           )}
                           {item.children.map((child) => {
-                            const ChildIcon = child.icon;
                             const childActive = pathname === child.to.split('?')[0];
                             return (
                               <li key={child.to}>
@@ -197,13 +196,15 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                                       : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary',
                                   )}
                                 >
-                                  {ChildIcon && (
-                                    <ChildIcon
-                                      className="h-5 w-5 shrink-0 text-text-muted"
-                                      aria-hidden="true"
-                                    />
-                                  )}
-                                  <span className="flex-1 truncate">{child.label}</span>
+                                  <NavChildVisual child={child} className="h-7 w-7" />
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block truncate">{child.label}</span>
+                                    {child.description && (
+                                      <span className="mt-0.5 block truncate text-[14px] text-text-muted">
+                                        {child.description}
+                                      </span>
+                                    )}
+                                  </span>
                                 </Link>
                               </li>
                             );
@@ -316,19 +317,23 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                           All {item.label}
                         </NavLink>
                       )}
-                      {item.children.map((child) => {
-                        const ChildIcon = child.icon;
-                        return (
-                          <Link
-                            key={child.to}
-                            to={child.to}
-                            className="flex min-h-[44px] items-center gap-2 rounded-md px-3 text-[15px] text-text-secondary hover:bg-surface-raised hover:text-text-primary"
-                          >
-                            {ChildIcon && <ChildIcon className="h-4 w-4 text-text-muted" aria-hidden="true" />}
-                            {child.label}
-                          </Link>
-                        );
-                      })}
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.to}
+                          to={child.to}
+                          className="flex min-h-[44px] items-center gap-2 rounded-md px-3 text-[15px] text-text-secondary hover:bg-surface-raised hover:text-text-primary"
+                        >
+                          <NavChildVisual child={child} className="h-6 w-6" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate">{child.label}</span>
+                            {child.description && (
+                              <span className="mt-0.5 block truncate text-[13px] text-text-muted">
+                                {child.description}
+                              </span>
+                            )}
+                          </span>
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>

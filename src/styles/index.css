@@ -642,22 +642,6 @@
   50%       { box-shadow: 0 0 16px 2px color-mix(in srgb, var(--color-danger) 18%, transparent); }
 }
 
-@keyframes loader-metallic {
-  0%, 18% { transform: translateX(-120%); }
-  62%, 100% { transform: translateX(120%); }
-}
-
-.loader-metallic {
-  animation: loader-metallic 2.6s var(--ease-smooth) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loader-metallic {
-    animation: none;
-    opacity: 0.16;
-  }
-}
-
 @keyframes slide-in-right {
   from { transform: translateX(100%); }
   to   { transform: translateX(0); }

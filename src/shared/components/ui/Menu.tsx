@@ -158,7 +158,7 @@ interface MenuItemProps {
 
 const itemClass = (danger?: boolean) =>
   cn(
-    'flex w-full min-h-[40px] items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-fast ease-smooth',
+    'flex w-full min-h-[48px] items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-fast ease-smooth',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     danger
       ? 'text-danger hover:bg-danger/10 focus:bg-danger/10'
@@ -177,7 +177,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
 }) => {
   const content = (
     <>
-      {icon && <span className={cn('[&_svg]:h-4 [&_svg]:w-4', danger ? 'text-danger' : 'text-text-muted')}>{icon}</span>}
+      {icon && <span className={cn('shrink-0 [&_svg]:h-4 [&_svg]:w-4', danger ? 'text-danger' : 'text-text-muted')}>{icon}</span>}
       <span className="flex-1 truncate">{children}</span>
       {trailing && <span className="shrink-0 text-sm text-text-muted">{trailing}</span>}
     </>

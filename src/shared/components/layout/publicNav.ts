@@ -22,6 +22,13 @@ export interface PublicFooterColumn {
   links: { key: string; label: string; to: string }[];
 }
 
+export const PUBLIC_BETA_LINK = {
+  key: 'beta',
+  label: 'Beta',
+  to: PUBLIC_ROUTES.beta,
+  icon: Sparkles,
+} as const;
+
 export const PUBLIC_AI_LINK = {
   key: 'qyvoraAi',
   label: 'QYVORA AI beta',
@@ -33,6 +40,7 @@ export const PUBLIC_PRIMARY_LINKS: PublicPrimaryLink[] = [
   { key: 'learn', label: 'Learn', to: PUBLIC_ROUTES.learn, icon: BookOpen },
   { key: 'bootcamp', label: 'Bootcamp', to: PUBLIC_ROUTES.bootcamp, icon: GraduationCap },
   { key: 'tools', label: 'Tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
+  { ...PUBLIC_BETA_LINK },
   { key: 'research', label: 'Research', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
   { key: 'services', label: 'Services', to: PUBLIC_ROUTES.services, icon: ShieldCheck },
   { key: 'about', label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
@@ -63,6 +71,7 @@ export const PUBLIC_FOOTER_COLUMNS: PublicFooterColumn[] = [
   {
     title: 'Resources',
     links: [
+      { key: 'beta', label: PUBLIC_BETA_LINK.label, to: PUBLIC_BETA_LINK.to },
       { key: 'qyvoraAi', label: PUBLIC_AI_LINK.label, to: PUBLIC_AI_LINK.to },
       { key: 'blogs', label: 'Blogs', to: PUBLIC_ROUTES.blogs },
       { key: 'resources', label: 'Cheat sheets', to: PUBLIC_ROUTES.resources },

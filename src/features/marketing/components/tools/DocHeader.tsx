@@ -1,10 +1,12 @@
 import React from 'react';
 import { Download, Github, Library } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
+import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
 import DocFacts, { type DocFact } from '@/shared/components/docs/DocFacts';
 import { openToolInstall, type ToolInstallKey } from '@/features/marketing/components/ToolInstallModal';
 import { TOOL_INSTALL_CONFIG } from '@/features/marketing/data/toolInstallConfig';
 import { TOOL_DOMAIN_LABELS, type ToolEntry } from '@/features/marketing/data/tools/registry';
+import { getToolReadiness } from '@/features/marketing/data/products/registry';
 
 interface DocHeaderProps {
   tool: ToolEntry;
@@ -58,6 +60,10 @@ const DocHeader: React.FC<DocHeaderProps> = ({ tool, summary, facts }) => {
         <h1 className="min-w-0 text-3xl font-semibold tracking-tight text-text-primary md:text-4xl">
           {tool.displayName}
         </h1>
+      </div>
+
+      <div className="mt-3">
+        <ReadinessBadge status={getToolReadiness(tool.slug)} />
       </div>
 
       <p className="mt-4 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">

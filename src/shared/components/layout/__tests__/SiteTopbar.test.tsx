@@ -36,6 +36,27 @@ describe('SiteTopbar', () => {
     expect(mark.querySelector('g')).toHaveAttribute('fill', 'var(--color-on-accent)');
   });
 
+  it('uses a small mobile brand tile that matches desktop nav controls', () => {
+    render(
+      <MemoryRouter>
+        <SiteTopbar
+          items={items}
+          activeMatcher={() => false}
+          logoSize="sm"
+        />
+      </MemoryRouter>,
+    );
+
+    const brand = screen.getByRole('link', { name: 'QYVORA home' });
+    expect(brand.firstElementChild).toHaveClass(
+      'h-10',
+      'w-10',
+      'lg:h-14',
+      'lg:w-14',
+      'lg:p-1',
+    );
+  });
+
   it('puts the logo before the hamburger at the far left on every breakpoint', () => {
     const onMobileMenuOpen = vi.fn();
     render(
@@ -52,6 +73,25 @@ describe('SiteTopbar', () => {
     const hamburger = screen.getByRole('button', { name: /Open menu/i });
     expect(brand.compareDocumentPosition(hamburger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(brand.className).not.toMatch(/(^|\s)hidden(\s|$)/);
+  });
+
+  it('can place the hamburger after the right slot for public navigation', () => {
+    const onMobileMenuOpen = vi.fn();
+    render(
+      <MemoryRouter>
+        <SiteTopbar
+          items={items}
+          activeMatcher={() => false}
+          rightSlot={<a href="/register">Get started</a>}
+          onMobileMenuOpen={onMobileMenuOpen}
+          mobileMenuButtonPosition="end"
+        />
+      </MemoryRouter>,
+    );
+
+    const cta = screen.getByRole('link', { name: 'Get started' });
+    const hamburger = screen.getByRole('button', { name: /Open menu/i });
+    expect(cta.compareDocumentPosition(hamburger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('keeps nav links fill-free', () => {

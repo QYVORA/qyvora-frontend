@@ -56,6 +56,7 @@ const AcceptableUsePage = lazy(() => import('../features/marketing/pages/legal/A
 const BlogPostPage      = lazy(() => import('../features/marketing/pages/BlogsPage/BlogPostPage'));
 
 // Public marketing pages
+const BetaPage          = lazy(() => import('../features/marketing/pages/public/BetaPage'));
 const HpbPage           = lazy(() => import('../features/marketing/pages/public/HpbPage'));
 const QosePage          = lazy(() => import('../features/marketing/pages/public/QosePage'));
 const QosePaymentResultPage = lazy(() => import('../features/marketing/pages/public/QosePaymentResultPage'));
@@ -311,6 +312,7 @@ export const AppRouter = () => {
           <Route path="/credentials" element={<Wrap scope="Credentials"><CredentialsPage /></Wrap>} />
           <Route path="/status" element={<Wrap scope="System Status"><StatusPage /></Wrap>} />
           <Route path="/sitemap" element={<Wrap scope="Sitemap"><SitemapPage /></Wrap>} />
+          <Route path="/beta" element={<Wrap scope="Beta"><BetaPage /></Wrap>} />
           <Route path="/beta/qyvora-ai" element={<Wrap scope="QYVORA AI Beta"><QyvoraAiBetaPage /></Wrap>} />
           <Route path="/verify" element={<Wrap scope="Credential Verification"><VerifyPage /></Wrap>} />
           <Route path="/verify/:credentialId" element={<Wrap scope="Credential Verification"><VerifyPage /></Wrap>} />

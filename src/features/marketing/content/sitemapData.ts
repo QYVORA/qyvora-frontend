@@ -1,3 +1,4 @@
+import { BETA_PAGE_COPY } from '@/features/marketing/content/betaData';
 import { QYVORA_AI_BETA_COPY } from '@/features/marketing/content/qyvoraAiBetaData';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
@@ -21,6 +22,7 @@ export const SITEMAP_GROUPS: SitemapGroup[] = [
       { label: 'QOSE', to: PUBLIC_ROUTES.qose },
       { label: 'Simulations', to: PUBLIC_ROUTES.simulations },
       { label: 'Tools', to: PUBLIC_ROUTES.tools },
+      { label: BETA_PAGE_COPY.linkLabel, to: PUBLIC_ROUTES.beta },
       { label: QYVORA_AI_BETA_COPY.linkLabel, to: PUBLIC_ROUTES.qyvoraAi },
       { label: 'Cheat sheets', to: PUBLIC_ROUTES.resources },
       { label: 'Changelog', to: PUBLIC_ROUTES.changelog },

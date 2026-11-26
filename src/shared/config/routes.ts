@@ -52,6 +52,7 @@ export const PUBLIC_ROUTES = {
   refundPolicy: '/refund-policy',
   acceptableUse: '/acceptable-use',
   sitemap: '/sitemap',
+  beta: '/beta',
   qyvoraAi: '/beta/qyvora-ai',
 } as const;
 

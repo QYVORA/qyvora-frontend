@@ -14,7 +14,7 @@ This document maps public marketing surfaces to the shared UI contract.
 - Company: `/about`, `/team`, `/contact`, `/faq`, `/resources`, `/status`, `/changelog`
 - Blog: `/blogs` plus post routes
 - Legal: `/terms`, `/privacy`, `/cookies`, `/security`, `/refund-policy`, `/accessibility`, `/acceptable-use`
-- Releases: `/beta/qyvora-ai`
+- Releases: `/beta`, `/beta/qyvora-ai`
 
 ## Visual contract
 

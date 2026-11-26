@@ -145,9 +145,6 @@ const PublicFooter: React.FC = React.memo(() => {
               {"QYVORA · GHANA, TAMALE · "}{CURRENT_YEAR}
             </p>
             <p className="type-label text-text-tertiary">
-              {"Question Your Vulnerabilities. Own Risk. Adapt."}
-            </p>
-            <p className="type-label text-text-tertiary">
               {"Train like a hacker, become a hacker."}
             </p>
             <Link

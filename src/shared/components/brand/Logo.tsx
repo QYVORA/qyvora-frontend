@@ -31,7 +31,7 @@ const markSizes: Record<LogoSize, string> = {
 };
 
 const tileSizes: Record<LogoSize, string> = {
-  sm: 'h-10 w-10 p-1',
+  sm: 'h-10 w-10 p-0.5',
   md: 'h-14 w-14 p-1',
   lg: 'h-16 w-16 p-1.5',
   xl: 'h-20 w-20 p-2',

@@ -1,4 +1,5 @@
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
+import { getBetaFrameworkProduct } from '@/features/marketing/data/products/registry';
 
 export const QYVORA_AI_BETA_VERSION = '0.3.0';
 
@@ -46,6 +47,11 @@ export const QYVORA_AI_BETA_FRAMEWORKS = [
   'timbuktu',
   'toha3ee',
 ] as const;
+
+const betaFrameworkNames = QYVORA_AI_BETA_FRAMEWORKS.flatMap((slug) => {
+  const product = getBetaFrameworkProduct(slug);
+  return product ? [product.name] : [];
+});
 
 export const QYVORA_AI_BETA_SEO = {
   title: 'QYVORA AI Beta | QYVORA',
@@ -143,11 +149,11 @@ export const QYVORA_AI_BETA_PRERENDER = {
     },
     {
       heading: QYVORA_AI_BETA_COPY.details.title,
-      body: `Version ${QYVORA_AI_BETA_VERSION}. Linux amd64. ${QYVORA_AI_BETA_FRAMEWORKS.length} embedded QYVORA frameworks. Recon-only until explicitly approved.`,
+      body: `Version ${QYVORA_AI_BETA_VERSION}. Linux amd64. ${QYVORA_AI_BETA_FRAMEWORKS.length} embedded QYVORA framework binaries. Recon-only until explicitly approved.`,
     },
     {
       heading: QYVORA_AI_BETA_COPY.bundle.title,
-      body: `${QYVORA_AI_BETA_COPY.bundle.description} Frameworks: ${QYVORA_AI_BETA_FRAMEWORKS.join(', ')}.`,
+      body: `${QYVORA_AI_BETA_COPY.bundle.description} Beta framework cards: ${betaFrameworkNames.join(', ')}.`,
     },
   ],
   links: [

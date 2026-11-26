@@ -37,6 +37,38 @@ describe('PublicNavigation', () => {
     expect(screen.queryByRole('button', { name: /Dashboard/i })).not.toBeInTheDocument();
   });
 
+  it('places get started immediately before the hamburger on mobile widths', () => {
+    renderNav();
+
+    const logo = screen.getByRole('link', { name: 'QYVORA home' });
+    expect(logo.firstElementChild).toHaveClass('h-10', 'w-10', 'lg:h-14', 'lg:w-14');
+    const cta = screen.getByRole('link', { name: 'Get started' });
+    const hamburger = screen.getByRole('button', { name: /Open menu/i });
+
+    expect(logo.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cta.compareDocumentPosition(hamburger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('renders tool registry logos in the tools dropdown', async () => {
+    const user = userEvent.setup();
+    renderNav();
+
+    await user.click(screen.getByRole('button', { name: /Tools/i }));
+
+    const toolItem = await screen.findByRole('menuitem', { name: /anansi/i });
+    expect(within(toolItem).getByRole('img', { name: 'anansi logo' })).toHaveAttribute('src');
+  });
+
+  it('omits internal products from the tools dropdown', async () => {
+    const user = userEvent.setup();
+    renderNav();
+
+    await user.click(screen.getByRole('button', { name: /Tools/i }));
+
+    expect(await screen.findByRole('menuitem', { name: /anansi/i })).toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /qyvora-common/i })).not.toBeInTheDocument();
+  });
+
   it('shows the avatar menu for logged-in visitors', async () => {
     auth.user = { username: 'operator', email: 'operator@example.com', cp: 420, rank: 'Operator' };
     const user = userEvent.setup();
@@ -80,6 +112,17 @@ describe('PublicNavigation', () => {
     expect(home.firstElementChild?.className).toMatch(/bg-accent/);
     expect(within(dialog).queryByRole('button', { name: /operator/i })).not.toBeInTheDocument();
     expect(within(dialog).queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
+  });
+
+  it('renders tool registry logos in the public mobile dropdown', async () => {
+    const user = userEvent.setup();
+    renderNav('/');
+
+    await user.click(screen.getByRole('button', { name: /Open menu/i }));
+    const dialog = screen.getByRole('dialog', { name: 'Menu' });
+    await user.click(within(dialog).getByRole('button', { name: /Tools/i }));
+
+    expect(within(dialog).getByRole('img', { name: 'anansi logo' })).toHaveAttribute('src');
   });
 
   it('omits the dashboard item when already inside the dashboard', async () => {

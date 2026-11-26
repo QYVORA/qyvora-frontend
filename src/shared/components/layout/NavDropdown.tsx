@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
@@ -10,6 +10,8 @@ export interface NavChild {
   to: string;
   description?: string;
   icon?: LucideIcon;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface NavItem {
@@ -26,6 +28,38 @@ interface NavDropdownProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
+
+interface NavChildVisualProps {
+  child: NavChild;
+  className?: string;
+}
+
+export const NavChildVisual: React.FC<NavChildVisualProps> = ({ child, className }) => {
+  const [imageFailed, setImageFailed] = useState(false);
+  const Icon = child.icon;
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [child.image]);
+
+  if (child.image && !imageFailed) {
+    return (
+      <img
+        src={child.image}
+        alt={child.imageAlt ?? `${child.label} logo`}
+        loading="lazy"
+        onError={() => setImageFailed(true)}
+        className={cn('h-7 w-7 shrink-0 rounded-md object-contain', className)}
+      />
+    );
+  }
+
+  if (Icon) {
+    return <Icon className={cn('h-5 w-5 shrink-0 text-accent', className)} aria-hidden="true" />;
+  }
+
+  return <span className={cn('h-7 w-7 shrink-0 rounded-md bg-surface', className)} aria-hidden="true" />;
+};
 
 const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenChange }) => {
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -105,27 +139,25 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         onPointerEnterMenu={cancelClose}
         onPointerLeaveMenu={closeOnHover}
         labelledBy={`${id}-trigger`}
+        className="w-[320px] max-w-[calc(100vw-1rem)]"
       >
-        {item.children?.map((child) => {
-          const ChildIcon = child.icon;
-          return (
-            <MenuItem
-              key={child.to}
-              to={child.to}
-              icon={ChildIcon ? <ChildIcon /> : undefined}
-              onClick={() => onOpenChange(false)}
-            >
-              <span className="block">
-                <span className="block">{child.label}</span>
-                {child.description && (
-                  <span className="mt-0.5 block text-xs font-normal text-text-muted">
-                    {child.description}
-                  </span>
-                )}
-              </span>
-            </MenuItem>
-          );
-        })}
+        {item.children?.map((child) => (
+          <MenuItem
+            key={child.to}
+            to={child.to}
+            icon={<NavChildVisual child={child} />}
+            onClick={() => onOpenChange(false)}
+          >
+            <span className="block min-w-0">
+              <span className="block truncate font-medium">{child.label}</span>
+              {child.description && (
+                <span className="mt-0.5 block text-xs font-normal text-text-muted">
+                  {child.description}
+                </span>
+              )}
+            </span>
+          </MenuItem>
+        ))}
       </Menu>
     </div>
   );

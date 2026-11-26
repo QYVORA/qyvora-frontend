@@ -2,6 +2,8 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Library, Search } from 'lucide-react';
 import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
+import Input from '@/shared/components/ui/Input';
+import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import SEO from '@/shared/components/SEO';
@@ -12,9 +14,11 @@ import {
   type ToolDomain,
 } from '@/features/marketing/data/tools/registry';
 import { TOOLS_INDEX_PAGE_COPY } from '@/features/marketing/content/seoContent';
+import { getToolReadiness } from '@/features/marketing/data/products/registry';
 
 interface ToolCard {
   path: string;
+  slug: string;
   name: string;
   logo?: string;
   title: string;
@@ -34,6 +38,7 @@ interface ToolCard {
  */
 const TOOLS: ToolCard[] = TOOL_REGISTRY.map((tool) => ({
   path: tool.path,
+  slug: tool.slug,
   name: tool.name,
   logo: tool.logo,
   title: tool.displayName,
@@ -96,7 +101,7 @@ const ToolsIndexPage: React.FC = () => {
             <button
               onClick={() => chooseCategory('')}
               aria-pressed={!activeCategory}
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-3 text-xs font-bold uppercase tracking-normal transition-colors ${
                 !activeCategory ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
               }`}
             >
@@ -107,7 +112,7 @@ const ToolsIndexPage: React.FC = () => {
                 key={category}
                 onClick={() => chooseCategory(category)}
                 aria-pressed={activeCategory === category}
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-3 text-xs font-bold uppercase tracking-normal transition-colors ${
                   activeCategory === category ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
                 }`}
               >
@@ -115,15 +120,14 @@ const ToolsIndexPage: React.FC = () => {
               </button>
             ))}
           </div>
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
-            <input
+          <div className="w-full sm:w-64">
+            <Input
               type="text"
+              icon={<Search className="h-4 w-4" aria-hidden="true" />}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={TOOLS_INDEX_PAGE_COPY.searchPlaceholder}
               aria-label={TOOLS_INDEX_PAGE_COPY.searchAriaLabel}
-              className="w-full rounded-xl border border-border-subtle bg-surface py-3 pl-10 pr-3 text-sm text-text-primary transition-colors outline-none focus:border-accent"
             />
           </div>
           <p className="type-meta" role="status" aria-live="polite">
@@ -136,25 +140,28 @@ const ToolsIndexPage: React.FC = () => {
         <div ref={resultsRef} className="mt-8 scroll-mt-24 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" tabIndex={-1}>
           {filtered.map((tool) => (
             <Card key={tool.path} to={tool.path} interactive className="flex h-full flex-col gap-5 p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center">
-                  {tool.logo ? (
-                    <img
-                      src={tool.logo}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <Library className="h-7 w-7 text-accent" aria-hidden="true" />
-                  )}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold tracking-tight text-text-primary">
-                    {tool.title}
-                  </h3>
-                  <span className="type-meta text-text-tertiary">{tool.name}</span>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center">
+                    {tool.logo ? (
+                      <img
+                        src={tool.logo}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <Library className="h-7 w-7 text-accent" aria-hidden="true" />
+                    )}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold tracking-tight text-text-primary">
+                      {tool.title}
+                    </h3>
+                    <span className="type-meta text-text-tertiary">{tool.name}</span>
+                  </div>
                 </div>
+                <ReadinessBadge status={getToolReadiness(tool.slug)} className="shrink-0" />
               </div>
 
               <p className="type-body-sm flex-1 line-clamp-3">{tool.desc}</p>

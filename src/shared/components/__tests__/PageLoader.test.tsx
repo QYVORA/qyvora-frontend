@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { PageLoadingProvider, PageRouteReady, usePageDataReady } from '../PageLoader';
 
@@ -33,7 +33,12 @@ describe('PageLoadingProvider', () => {
       vi.advanceTimersByTime(200);
     });
 
-    expect(screen.getByRole('status')).toHaveTextContent('Loading QYVORA');
+    const loader = screen.getByRole('status');
+    expect(loader).toHaveTextContent('Loading QYVORA');
+    expect(within(loader).getByRole('img', { name: 'QYVORA' })).toBeInTheDocument();
+    expect(loader.querySelector('svg[viewBox="0 0 699 510"]')).not.toBeNull();
+    expect(loader.querySelector('svg[viewBox="0 0 1536 1024"]')).toBeNull();
+    expect(loader.querySelector('.animate-spin')).not.toBeNull();
 
     rerender(renderGated(true));
 

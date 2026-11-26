@@ -10,7 +10,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import { useLocation } from 'react-router-dom';
-import QyvoraMark from '@/shared/components/brand/QyvoraMark';
+import { QyvoraMark } from '@/shared/components/brand';
 
 const DELAYED_LOADER_MS = 140;
 
@@ -80,42 +80,20 @@ export const PageReadySignal = () => {
   return null;
 };
 
-const PageLoader: React.FC = () => {
-  const rawId = useId();
-  const gradientId = `qyvora-loader-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const metallicDefs = (
-    <linearGradient id={gradientId} className="loader-metallic" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stopColor="var(--color-text-primary)" stopOpacity="0" />
-      <stop offset="50%" stopColor="var(--color-text-primary)" stopOpacity="0.6" />
-      <stop offset="100%" stopColor="var(--color-text-primary)" stopOpacity="0" />
-    </linearGradient>
-  );
-
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="fixed inset-0 z-loader flex items-center justify-center bg-bg"
-    >
-      <span className="sr-only">Loading QYVORA</span>
-      <div className="relative flex h-32 w-32 items-center justify-center md:h-40 md:w-40">
-        <QyvoraMark
-          aria-hidden="true"
-          color="var(--color-accent)"
-          opacity={0.72}
-          className="h-full w-full"
-        />
-        <QyvoraMark
-          aria-hidden="true"
-          color={`url(#${gradientId})`}
-          defs={metallicDefs}
-          opacity={0.85}
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        />
-      </div>
-    </div>
-  );
-};
+const PageLoader: React.FC = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    className="fixed inset-0 z-loader flex flex-col items-center justify-center gap-5 bg-bg px-4"
+  >
+    <span className="sr-only">Loading QYVORA</span>
+    <QyvoraMark className="h-24 w-24 max-w-[45vw]" />
+    <span
+      aria-hidden="true"
+      className="h-7 w-7 animate-spin rounded-full border-2 border-border-subtle border-t-accent motion-reduce:animate-none"
+    />
+  </div>
+);
 
 export const DelayedPageLoader: React.FC = () => {
   const [show, setShow] = useState(false);

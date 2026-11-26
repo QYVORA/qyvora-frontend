@@ -313,7 +313,7 @@ export const Card: React.FC<CardProps> = ({
 
   if (to) {
     return (
-      <Link to={to} id={id} className={`${classes} block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}>
+      <Link to={to} id={id} aria-label={ariaLabel} className={`${classes} block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}>
         {children}
       </Link>
     );
@@ -323,6 +323,7 @@ export const Card: React.FC<CardProps> = ({
       <a
         href={href}
         id={id}
+        aria-label={ariaLabel}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
         className={`${classes} block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
@@ -346,7 +347,7 @@ export const Card: React.FC<CardProps> = ({
       </div>
     );
   }
-  return <Tag id={id} className={classes}>{children}</Tag>;
+  return <Tag id={id} aria-label={ariaLabel} className={classes}>{children}</Tag>;
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

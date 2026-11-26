@@ -13,6 +13,8 @@ export { default as Select } from './Select';
 export { default as Checkbox } from './Checkbox';
 export { default as Toggle } from './Toggle';
 export { default as Badge } from './Badge';
+export { default as ReadinessBadge } from './ReadinessBadge';
+export type { ReadinessStatus } from './ReadinessBadge';
 export { default as ErrorState } from './ErrorState';
 export { default as FilterTabs } from './FilterTabs';
 export { AuthImage } from './AuthImage';
