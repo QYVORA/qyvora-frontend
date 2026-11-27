@@ -8,7 +8,6 @@ export interface LandingHeroCopy {
   body: string;
   primaryCta: string;
   secondaryCta: string;
-  installCta: string;
   trainedLabel: string;
 }
 
@@ -23,9 +22,8 @@ export const LANDING_HERO_COPY: LandingHeroCopy = {
     'defend what matters.',
   ],
   body: 'Hands-on labs, attack challenges, and the Hacker Protocol Bootcamp. Every skill you earn is verified and recorded in CyberPoints.',
-  primaryCta: 'Become a Hacker',
-  secondaryCta: 'Explore learning',
-  installCta: 'Install App',
+  primaryCta: 'Register for Free',
+  secondaryCta: 'Continue with GitHub',
   trainedLabel: 'professionals trained',
 };
 

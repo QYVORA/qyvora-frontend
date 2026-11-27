@@ -1,7 +1,8 @@
 import React from 'react';
 import Button from '@/shared/components/ui/Button';
-import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
 import TypewriterText from '@/shared/components/TypewriterText';
+import { BrandGithubIcon } from '@/shared/components/icons';
+import { goToGithubAuth } from '@/features/auth/oauth';
 import type { BackendStats } from '@/features/marketing/components/landing/types';
 import {
   LANDING_HERO_COPY,
@@ -62,19 +63,19 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
             {LANDING_HERO_COPY.body}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button to="/register" size="lg">
+          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <Button to="/register" variant="primary" size="lg" className="w-full sm:w-auto">
               {LANDING_HERO_COPY.primaryCta}
             </Button>
-            <Button to="/learn" variant="ghost" size="lg">
+            <Button
+              variant="secondary"
+              size="lg"
+              className="w-full sm:w-auto"
+              icon={<BrandGithubIcon />}
+              onClick={() => goToGithubAuth('/dashboard')}
+            >
               {LANDING_HERO_COPY.secondaryCta}
             </Button>
-            <PwaInstallButton 
-              variant="secondary" 
-              size="lg"
-              label={LANDING_HERO_COPY.installCta}
-              className="hidden sm:flex"
-            />
           </div>
 
           {trained > 0 && (
