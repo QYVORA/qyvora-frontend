@@ -105,7 +105,7 @@ export function TimelineInvestigation({ events }: TimelineInvestigationProps) {
 
         {/* Event Detail */}
         {selected && (
-          <div className="w-[280px] border-l border-border/20 p-4 overflow-auto shrink-0">
+          <div className="w-[200px] md:w-[280px] border-l border-border/20 p-4 overflow-auto shrink-0">
             <h3 className="text-sm font-bold text-text-primary mb-2">{selected.title}</h3>
             <div className="space-y-2 text-xs font-mono mb-4">
               <div><span className="text-text-muted">Time:</span> <span className="text-text-primary">{selected.timestamp}</span></div>

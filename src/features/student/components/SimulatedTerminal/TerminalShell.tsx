@@ -9,10 +9,8 @@ import { injectLabContent } from './context/labContent';
 import { getDeviceByIp, getHostnameForIp } from '@/features/student/data/fakeNetwork';
 import type { TerminalState, TerminalLine, TerminalContext, VFSNode, ProcessInputResult } from './types';
 import { z } from 'zod';
-import { readStoredJson, removeStoredItem, writeStoredJson } from '@/shared/utils/safeStorage';
-
-const LS_KEY_LINES = 'qyvora_terminal_lines';
-const LS_KEY_STATE = 'qyvora_terminal_state';
+import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import { LS_KEY_LINES, LS_KEY_STATE } from './storage';
 
 const terminalLineSchema = z.object({
   type: z.enum(['input', 'output', 'error', 'system', 'prompt']),
@@ -88,11 +86,6 @@ function loadTerminalState(): TerminalState | null {
     ...persisted,
     historyIndex: persisted.history.length,
   };
-}
-
-export function clearTerminalStorage() {
-  removeStoredItem(LS_KEY_LINES);
-  removeStoredItem(LS_KEY_STATE);
 }
 
 function collectTabMatches(root: VFSNode, lastPart: string): string[] {

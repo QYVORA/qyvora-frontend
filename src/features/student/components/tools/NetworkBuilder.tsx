@@ -602,7 +602,7 @@ const NetworkBuilderInner: React.FC<NetworkBuilderProps> = ({ open, onOpenChange
   );
 
   if (!open) return null;
-  if (standalone) return <div className="h-dvh w-screen overflow-hidden">{shell}</div>;
+  if (standalone) return <div className="h-full w-full min-h-0 overflow-hidden">{shell}</div>;
   if (isFullscreen) {
     return <div className="fixed inset-0 z-dialog-content">{shell}</div>;
   }

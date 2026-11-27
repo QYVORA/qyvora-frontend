@@ -43,7 +43,7 @@ export function OsintDashboard({ modules }: OsintDashboardProps) {
 
       <div className="flex-1 min-h-0 flex">
         {/* Module Tabs */}
-        <div className="w-[160px] border-r border-border/20 overflow-auto shrink-0 py-1">
+        <div className="w-[110px] md:w-[160px] border-r border-border/20 overflow-auto shrink-0 py-1">
           {modules.map(m => {
             const MIcon = MODULE_ICONS[m.type] || Search;
             return (
