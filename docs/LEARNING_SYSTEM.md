@@ -1,7 +1,8 @@
 # Learning System
 
-> **Status:** ✅ IMPLEMENTED (V2 Architecture Complete)  
-> **Last Updated:** 2026-10-07  
+> **Status:** Implemented (V2 architecture complete)
+> **Last Updated:** 2026-11-27
+> **Source of truth:** `LEARNING_V2_STATUS.md` for current migration status.
 > **See Also:**  
 > - `LEARNING_V2_STATUS.md` for V2 architecture overview
 > - `LEARNING_V2_IMPLEMENTATION_GUIDE.md` for V2 development guide  
@@ -43,8 +44,6 @@ graph TD
     I --> J[Progress Tracking]
     I --> K[CP Rewards]
 ```
-
-## Learning System V2 Architecture
 
 ## Learning System V2 Architecture
 
@@ -139,21 +138,21 @@ const Component = blockRegistry.getRenderer(block.type);
 
 ### V2 Migration Status
 
-**✅ Phase 1-3 Complete:**
+The architecture work is complete. `LEARNING_V2_STATUS.md` is the source of truth for current migration status.
+
+**Completed architecture work:**
 - Type system architecture
 - Block registry and renderer
 - 12 core block components implemented (865+ lines)
 - Design system compliance (semantic tokens, accessibility, no card soup)
 
-**📋 Phase 4-9 Planned:**
+**Historical phase plan:**
 - Phase 4: HPB pilot (Phase 1, Room 1)
 - Phase 5: Iterate on feedback, add missing blocks
 - Phase 6: Complete HPB migration (19 rooms)
 - Phase 7: Migrate courses (12 courses)
 - Phase 8: Integrate labs (5 labs)
 - Phase 9: Cleanup and documentation
-
-See `LEARNING_V2_STATUS.md` for detailed migration plan.
 
 ## Attack Labs
 
