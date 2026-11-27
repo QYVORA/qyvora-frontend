@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { TrendingUp, TrendingDown } from 'lucide-react';
-import { IconMinus } from '@/shared/components/icons';
+import type { HTMLAttributes, ReactNode } from 'react';
+import { Minus, TrendingDown, TrendingUp } from 'lucide-react';
+import { Button } from '@/shared/components/ui';
+import { cn } from '@/shared/utils/cn';
 
 export interface TrendData {
   direction: 'up' | 'down' | 'flat';
@@ -8,7 +9,7 @@ export interface TrendData {
   label?: string;
 }
 
-export interface StatCardProps extends React.HTMLAttributes<HTMLElement> {
+export interface StatCardProps extends HTMLAttributes<HTMLElement> {
   icon?: ReactNode;
   label: string;
   value: ReactNode;
@@ -20,82 +21,81 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const TrendIcon = ({ direction }: { direction: TrendData['direction'] }) => {
-  switch (direction) {
-    case 'up':
-      return <TrendingUp className="w-3 h-3 text-accent" />;
-    case 'down':
-      return <TrendingDown className="w-3 h-3 text-danger" />;
-    default:
-      return <IconMinus size={12} className="text-text-muted" />;
-  }
+  if (direction === 'up') return <TrendingUp className="h-3 w-3" aria-hidden="true" />;
+  if (direction === 'down') return <TrendingDown className="h-3 w-3" aria-hidden="true" />;
+  return <Minus className="h-3 w-3" aria-hidden="true" />;
 };
 
 const StatCard = ({
-  icon, label, value, trend, accent, layout = 'stack', className, onClick, href,
+  icon,
+  label,
+  value,
+  trend,
+  accent,
+  layout = 'stack',
+  className,
+  onClick,
+  href,
   ...rest
 }: StatCardProps) => {
-  const Tag = href ? 'a' : onClick ? 'button' : 'div';
-  const hrefProps = href ? { href } : {};
-  const clickProps = onClick ? { onClick, type: 'button' as const } : {};
+  const cardClass = cn(
+    'flex w-full flex-col items-start justify-start gap-3 rounded-2xl border border-border-subtle bg-surface p-[var(--app-card-pad)] text-left text-text-primary transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
+    layout === 'row' && 'flex-row items-center',
+    className,
+  );
+  const interactiveClass = cn(cardClass, 'min-h-[48px] whitespace-normal hover:border-border-strong');
+  const trendColor = trend?.direction === 'up'
+    ? 'text-accent'
+    : trend?.direction === 'down'
+      ? 'text-danger'
+      : 'text-text-muted';
 
-  if (layout === 'row') {
-    return (
-      <Tag
-        className={`flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 md:p-5 ${accent ? 'border-accent/55' : ''} ${onClick || href ? 'cursor-pointer hover:border-accent/40' : ''} ${className ?? ''}`}
-        {...hrefProps}
-        {...clickProps}
-        {...rest}
-      >
+  const content = (
+    <>
+      <div className="flex items-center gap-2">
         {icon && (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-bg-card">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-text-muted [&_svg]:h-5 [&_svg]:w-5">
             {icon}
-          </div>
+          </span>
         )}
-        <div className="min-w-0">
-          <div className="text-kicker truncate text-text-muted">{label}</div>
-          <div className={`truncate text-base font-bold text-text-primary md:text-lg ${accent ? 'text-accent' : ''}`}>
-            {value}
-          </div>
-        </div>
-      </Tag>
+        <span className="text-kicker font-medium uppercase text-text-muted">{label}</span>
+      </div>
+      <div className="flex flex-wrap items-end gap-2">
+        <span className={cn(
+          'min-w-0 truncate font-mono text-lg font-bold leading-none tabular-nums',
+          accent ? 'text-accent' : 'text-text-primary',
+        )}
+        >
+          {value}
+        </span>
+        {trend && (
+          <span className={cn('flex items-center gap-1 font-mono text-xs font-medium', trendColor)}>
+            <TrendIcon direction={trend.direction} />
+            <span className="truncate">{trend.value}</span>
+            {trend.label && <span className="text-text-muted">{`(${trend.label})`}</span>}
+          </span>
+        )}
+      </div>
+    </>
+  );
+
+  if (href) {
+    return (
+      <Button href={href} variant="ghost" className={interactiveClass} {...rest}>
+        {content}
+      </Button>
     );
   }
 
-  return (
-    <Tag
-      className={`rounded-2xl border border-border-subtle bg-surface p-5 transition-[border-color,box-shadow,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
-        accent ? 'border-accent/55' : ''
-      } ${onClick || href ? 'cursor-pointer hover:border-accent/40 active:scale-[0.98]' : ''} ${className ?? ''}`}
-      {...hrefProps}
-      {...clickProps}
-      {...rest}
-    >
-      <div className="flex items-center gap-3 mb-3">
-        {icon && (
-          <div className="flex h-10 w-10 items-center justify-center">
-            {icon}
-          </div>
-        )}
-        <span className="text-xs font-black uppercase tracking-widest text-text-tertiary">{label}</span>
-      </div>
-      <div className="flex items-end gap-3 min-w-0">
-        <div className={`font-mono truncate text-[clamp(14px,4.4vw,18px)] font-bold leading-none tabular-nums min-w-0 ${
-          accent ? 'text-accent' : 'text-text-primary'
-        }`}>
-          {value}
-        </div>
-        {trend && (
-          <div className={`flex shrink-0 items-center gap-1 text-xs font-bold font-mono ${
-            trend.direction === 'up' ? 'text-accent' : trend.direction === 'down' ? 'text-danger' : 'text-text-muted'
-          }`}>
-            <TrendIcon direction={trend.direction} />
-            <span className="truncate">{trend.value}</span>
-            {trend.label && <span className="text-text-muted/60 text-xs truncate">({trend.label})</span>}
-          </div>
-        )}
-      </div>
-    </Tag>
-  );
+  if (onClick) {
+    return (
+      <Button onClick={onClick} variant="ghost" className={interactiveClass} {...rest}>
+        {content}
+      </Button>
+    );
+  }
+
+  return <div className={cardClass} {...rest}>{content}</div>;
 };
 
 export default StatCard;

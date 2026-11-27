@@ -138,10 +138,12 @@ const UsersTab: React.FC<UsersTabProps> = ({
             <button
               type="button"
               onClick={() => {
-                void navigator.clipboard.writeText(token);
-                addToast('Token copied to clipboard', 'success');
+                void Promise.resolve()
+                  .then(() => navigator.clipboard.writeText(token))
+                  .then(() => addToast('Token copied to clipboard', 'success'))
+                  .catch(() => addToast('Could not copy token.', 'error'));
               }}
-              className="p-2 rounded-lg hover:bg-surface-raised text-text-muted hover:text-accent transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]"
+              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-md p-2 text-text-muted transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised hover:text-accent"
               aria-label="Copy recovery token"
             >
               <Copy className="w-4 h-4" />
@@ -234,10 +236,12 @@ const UsersTab: React.FC<UsersTabProps> = ({
             <button
               type="button"
               onClick={() => {
-                void navigator.clipboard.writeText(String(item.recoveryToken).trim());
-                addToast('Token copied to clipboard', 'success');
+                void Promise.resolve()
+                  .then(() => navigator.clipboard.writeText(String(item.recoveryToken).trim()))
+                  .then(() => addToast('Token copied to clipboard', 'success'))
+                  .catch(() => addToast('Could not copy token.', 'error'));
               }}
-              className="p-1.5 hover:text-accent transition-colors"
+              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center p-1.5 transition-colors hover:text-accent"
               aria-label="Copy recovery token"
             >
               <Copy className="w-4 h-4" />

@@ -1,6 +1,8 @@
-import { useState, useMemo, type ReactNode } from 'react';
-import { ChevronLeft } from 'lucide-react';
-import { IconChevronRight, IconSearch } from '@/shared/components/icons';
+import { useMemo, useState, type ReactNode } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { Button, Input, Select } from '@/shared/components/ui';
+import { cn } from '@/shared/utils/cn';
+import { useTranslation } from './useTranslation';
 
 export interface Column<T> {
   key: string;
@@ -12,7 +14,7 @@ export interface Column<T> {
   headerClassName?: string;
 }
 
-interface DataTableProps<T> {
+export interface DataTableProps<T> {
   data: T[];
   columns: Column<T>[];
   keyExtractor: (item: T) => string;
@@ -27,16 +29,29 @@ interface DataTableProps<T> {
   minWidth?: string;
 }
 
+type SortDirection = 'asc' | 'desc';
+type AriaSort = 'none' | 'ascending' | 'descending';
+
 function DataTable<T>({
-  data, columns, keyExtractor, searchable, searchPlaceholder,
-  searchFilter, pageSize: initialPageSize = 25, emptyIcon, emptyTitle, emptyAction,
-  mobileCard, minWidth = 'min-w-[640px]',
+  data,
+  columns,
+  keyExtractor,
+  searchable,
+  searchPlaceholder,
+  searchFilter,
+  pageSize: initialPageSize = 25,
+  emptyIcon,
+  emptyTitle,
+  emptyAction,
+  mobileCard,
+  minWidth = 'min-w-[640px]',
 }: DataTableProps<T>) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [sortKey, setSortKey] = useState<string | null>(null);
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const [sortDir, setSortDir] = useState<SortDirection>('asc');
 
   const filtered = useMemo(() => {
     if (!query.trim() || !searchFilter) return data;
@@ -51,7 +66,9 @@ function DataTable<T>({
       const vb = (b as unknown as Record<string, string | number | null | undefined>)[sortKey];
       if (va == null) return 1;
       if (vb == null) return -1;
-      const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+      const cmp = typeof va === 'number' && typeof vb === 'number'
+        ? va - vb
+        : String(va).localeCompare(String(vb));
       return sortDir === 'asc' ? cmp : -cmp;
     });
   }, [filtered, sortKey, sortDir]);
@@ -69,78 +86,96 @@ function DataTable<T>({
     }
   };
 
+  const visibleColumns = columns.filter((column) => !column.hideOnMobile);
+
   return (
     <div className="space-y-4">
       {(searchable || searchFilter) && (
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="relative flex-1 max-w-xs">
-            <IconSearch size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
-            <input
-              type="text"
+          <div className="w-full sm:max-w-xs">
+            <Input
+              type="search"
               value={query}
-              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-              placeholder={searchPlaceholder ?? "Search…"}
-              aria-label={searchPlaceholder ?? "Search"}
-              className="w-full bg-bg border border-border/60 rounded-xl pl-9 pr-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent transition-[border-color]"
+              onChange={(event) => { setQuery(event.target.value); setPage(1); }}
+              placeholder={searchPlaceholder ?? t('dashboard.table.searchPlaceholder')}
+              aria-label={searchPlaceholder ?? t('dashboard.table.search')}
+              icon={<Search className="h-4 w-4" aria-hidden="true" />}
+              className="min-h-[48px] rounded-md"
             />
           </div>
-          <span className="text-xs text-text-muted font-mono">{`${sorted.length} results`}</span>
+          <span role="status" aria-live="polite" className="type-meta">
+            {t('dashboard.table.results', { count: sorted.length })}
+          </span>
         </div>
       )}
 
       {paginated.length === 0 ? (
-        <div className="rounded-2xl border-2 border-dashed border-border py-12 text-center">
-          {emptyIcon && <div className="mx-auto mb-3 opacity-30">{emptyIcon}</div>}
-          <p className="text-sm text-text-muted font-bold">{emptyTitle ?? "No data"}</p>
+        <div className="rounded-2xl border border-dashed border-border-subtle bg-surface px-4 py-12 text-center">
+          {emptyIcon && <div className="mx-auto mb-3 opacity-40">{emptyIcon}</div>}
+          <p className="type-body-sm text-text-muted">{emptyTitle ?? t('dashboard.table.empty')}</p>
           {emptyAction}
         </div>
       ) : (
         <>
-          {/* Mobile card view */}
           {mobileCard && (
-            <div className="md:hidden space-y-4">
+            <div className="space-y-4 md:hidden">
               {paginated.map((item) => (
                 <div key={keyExtractor(item)}>{mobileCard(item)}</div>
               ))}
             </div>
           )}
 
-          {/* Desktop table view */}
-          <div className="hidden md:block bg-transparent overflow-hidden">
+          <div className="hidden overflow-hidden rounded-2xl border border-border-subtle bg-surface md:block">
             <div className="overflow-x-auto">
-              <table className={`w-full text-left ${minWidth}`}>
-                <thead className="bg-surface-raised/50">
+              <table className={cn('w-full text-left', minWidth)}>
+                <thead className="border-b border-border-subtle bg-canvas">
                   <tr>
-                    {columns
-                      .filter((c) => !c.hideOnMobile)
-                      .map((col) => (
+                    {visibleColumns.map((col) => {
+                      const ariaSort: AriaSort = sortKey === col.key
+                        ? (sortDir === 'asc' ? 'ascending' : 'descending')
+                        : 'none';
+                      const SortIcon = sortKey === col.key
+                        ? (sortDir === 'asc' ? ArrowUp : ArrowDown)
+                        : ArrowUpDown;
+
+                      return (
                         <th
                           key={col.key}
-                          className={`px-6 py-3 text-xs font-black uppercase tracking-[0.25em] text-text-muted/60 ${col.sortable ? 'cursor-pointer hover:text-accent select-none' : ''} ${col.headerClassName ?? ''}`}
-                          onClick={() => col.sortable && handleSort(col.key)}
-                          onKeyDown={(e) => { if (col.sortable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleSort(col.key); } }}
-                          {...(col.sortable ? { role: 'button', tabIndex: 0 } : {})}
+                          scope="col"
+                          aria-sort={col.sortable ? ariaSort : undefined}
+                          className={cn('px-4 py-2', col.headerClassName ?? '')}
                         >
-                          <span className="flex items-center gap-2">
-                            {col.header}
-                            {sortKey === col.key && (
-                              <span className="text-accent text-xs">{sortDir === 'asc' ? '▲' : '▼'}</span>
-                            )}
-                          </span>
+                          {col.sortable ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              ariaLabel={t('dashboard.table.sortBy', { column: col.header })}
+                              onClick={() => handleSort(col.key)}
+                              className={cn(
+                                'min-h-[48px] w-full justify-start gap-2 rounded-md px-2 text-left type-label text-text-muted',
+                                sortKey === col.key && 'text-accent',
+                              )}
+                            >
+                              {col.header}
+                              <SortIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            </Button>
+                          ) : (
+                            <span className="type-label text-text-muted">{col.header}</span>
+                          )}
                         </th>
-                      ))}
+                      );
+                    })}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/20">
+                <tbody className="divide-y divide-border-subtle">
                   {paginated.map((item) => (
-                    <tr key={keyExtractor(item)} className="hover:bg-accent-dim/5 transition-colors group">
-                      {columns
-                        .filter((c) => !c.hideOnMobile)
-                        .map((col) => (
-                          <td key={col.key} className={`px-6 py-4 ${col.className ?? ''}`}>
-                            {col.render(item)}
-                          </td>
-                        ))}
+                    <tr key={keyExtractor(item)} className="transition-colors duration-[var(--dur-fast)] hover:bg-surface-raised">
+                      {visibleColumns.map((col) => (
+                        <td key={col.key} className={cn('px-4 py-3 type-body-sm text-text-secondary', col.className ?? '')}>
+                          {col.render(item)}
+                        </td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
@@ -148,41 +183,44 @@ function DataTable<T>({
             </div>
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <select
-                  value={pageSize}
-                  onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}
-                  aria-label={"Items per page"}
-                  className="bg-surface-raised rounded-lg px-3 py-2 text-xs font-black text-text-primary outline-none cursor-pointer"
-                >
-                  {[10, 25, 50, 100].map((n) => (
-                    <option key={n} value={n}>{`${n} / page`}</option>
-                  ))}
-                </select>
-                <span className="text-xs font-mono text-text-muted">
-                  {`Page ${safePage} of ${totalPages}`}
+                <Select
+                  value={String(pageSize)}
+                  onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }}
+                  aria-label={t('dashboard.table.itemsPerPage')}
+                  options={[10, 25, 50, 100].map((count) => ({
+                    value: String(count),
+                    label: t('dashboard.table.pageSize', { count }),
+                  }))}
+                  className="w-auto min-h-[48px] rounded-md"
+                />
+                <span role="status" aria-live="polite" className="type-meta">
+                  {t('dashboard.table.pageStatus', { page: safePage, total: totalPages })}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  icon={<ChevronLeft className="h-5 w-5" aria-hidden="true" />}
+                  ariaLabel={t('dashboard.table.previousPage')}
+                  onClick={() => setPage((current) => Math.max(1, current - 1))}
                   disabled={safePage <= 1}
-                  aria-label={"Previous page"}
-                  className="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-raised text-text-muted disabled:opacity-50 hover:text-accent transition-[color,transform] duration-[var(--dur-base)] active:scale-90 shadow-sm"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="min-h-[48px] min-w-[48px] rounded-md px-0"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  icon={<ChevronRight className="h-5 w-5" aria-hidden="true" />}
+                  ariaLabel={t('dashboard.table.nextPage')}
+                  onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
                   disabled={safePage >= totalPages}
-                  aria-label={"Next page"}
-                  className="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-raised text-text-muted disabled:opacity-50 hover:text-accent transition-[color,transform] duration-[var(--dur-base)] active:scale-90 shadow-sm"
-                >
-                  <IconChevronRight size={20} />
-                </button>
+                  className="min-h-[48px] min-w-[48px] rounded-md px-0"
+                />
               </div>
             </div>
           )}
