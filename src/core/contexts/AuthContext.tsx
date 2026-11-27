@@ -30,7 +30,7 @@ import {
   hasAuthSessionHint, // Reads that hint before attempting silent token refresh
 } from '../services/api';
 import { extractCpBalance } from '../../shared/utils/cpBalance';
-import { clearTerminalStorage } from '../../features/student/components/SimulatedTerminal';
+import { clearTerminalStorage } from '@/features/student/components/SimulatedTerminal/storage';
 
 // ─── Domain types ────────────────────────────────────────────────────────────
 

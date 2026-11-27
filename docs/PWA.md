@@ -1,7 +1,7 @@
 # Progressive Web App
 
 > **Status:** ✅ IMPLEMENTED — whole-site scope  
-> **Last Updated:** 2026-10-07  
+> **Last Updated:** 2026-11-27
 > **Service Worker:** app-shell precache + runtime caching, offline navigations  
 > **Install:** browser install prompt (with iOS instructions)  
 > **Updates:** announced in-app, applied on accept
@@ -145,12 +145,25 @@ it never blocks the page underneath.
 
 ## Push notifications
 
-`src/core/services/pwa.ts` keeps the push helpers (`tryAutoSubscribePush`,
-`subscribeToPush`, `getPushSubscription`, `unsubscribeFromPush`,
-`requestNotificationPermission`). `AppShell` calls `tryAutoSubscribePush()` after
-the session is authenticated. The worker handles `push` and `notificationclick`:
-a notification click focuses an existing tab on the same path, otherwise reuses
-any open tab of this origin, otherwise opens a new window.
+`src/core/services/pwa.ts` keeps the push helpers
+(`enablePushNotifications`, `disablePushNotifications`, `getPushSubscription`,
+`requestNotificationPermission`). No module initialisation or shell mount
+requests notification permission, fetches the VAPID key, subscribes, or posts to
+`/push/subscribe`.
+
+The only entry point is the **Push notifications** toggle under
+Settings → Notifications, wired through `usePushNotifications()`:
+
+1. Toggle on calls `enablePushNotifications()`; permission is requested first
+   and the VAPID key is fetched and subscribed to only after it is granted.
+2. Denied, unsupported, or failed results leave the toggle off and show a toast;
+   the stored preference is not turned on.
+3. Toggle off calls `disablePushNotifications()` and persists `push: false`
+   only after the browser subscription is removed successfully.
+
+The worker handles `push` and `notificationclick`: a notification click focuses
+an existing tab on the same path, otherwise reuses any open tab of this origin,
+otherwise opens a new window. Worker push handling is unchanged.
 
 ## Development
 

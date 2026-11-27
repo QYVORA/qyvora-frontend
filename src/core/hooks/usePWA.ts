@@ -8,10 +8,13 @@
  * mirror that state into components via `useSyncExternalStore`.
  */
 
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import {
   applyUpdate,
+  disablePushNotifications,
+  enablePushNotifications,
   getInstallState,
+  getPushSubscription,
   getUpdateAvailable,
   isOnline,
   promptInstall,
@@ -20,7 +23,10 @@ import {
   subscribeToUpdateState,
   type InstallOutcome,
   type InstallState,
+  type PushEnableResult,
 } from '../services/pwa';
+
+export type { PushEnableResult } from '../services/pwa';
 
 /**
  * Install prompt state for the current page.
@@ -57,4 +63,41 @@ export function useServiceWorkerUpdate() {
 /** Browser connectivity — drives the offline indicator. */
 export function useOnlineStatus(): boolean {
   return useSyncExternalStore(subscribeToOnlineState, isOnline, () => true);
+}
+
+export function usePushNotifications() {
+  const [enabled, setEnabled] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void getPushSubscription()
+      .then((subscription) => { if (active) setEnabled(Boolean(subscription)); })
+      .catch(() => { if (active) setEnabled(false); });
+    return () => { active = false; };
+  }, []);
+
+  const enable = useCallback(async (): Promise<PushEnableResult> => {
+    setBusy(true);
+    try {
+      const result = await enablePushNotifications();
+      if (result === 'enabled') setEnabled(true);
+      return result;
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
+  const disable = useCallback(async (): Promise<boolean> => {
+    setBusy(true);
+    try {
+      const success = await disablePushNotifications();
+      if (success) setEnabled(false);
+      return success;
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
+  return { enabled, busy, enable, disable };
 }

@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IconDownload, IconShare, IconX } from '@/shared/components/icons';
 import { useInstallPrompt } from '@/core/hooks/usePWA';
-import { usePopupManager } from '@/core/hooks/usePopupManager';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import Button from '@/shared/components/ui/Button';
 
@@ -15,9 +14,6 @@ const DISMISS_KEY = 'qyvora_install_dismissed';
  *  - Chromium/Edge/Android: `canPrompt` is true → a real Install button.
  *  - iOS Safari: never fires `beforeinstallprompt` → share-sheet instructions.
  *  - Already installed / no prompt available: renders nothing.
- *
- * Queued through `usePopupManager('install', 5)` so it never competes with the
- * consent banner or the onboarding tour.
  */
 const InstallBanner: React.FC = () => {
   const prefersReduced = useReducedMotion();
@@ -33,21 +29,15 @@ const InstallBanner: React.FC = () => {
 
   // iOS users are told how to install; everyone else needs the browser prompt.
   const eligible = !isStandalone && !dismissed && (canPrompt || isIos);
-  const { isVisible: managerVisible, onDismiss: managerDismiss } = usePopupManager(
-    'install',
-    5,
-    eligible
-  );
 
   const handleDismiss = useCallback(() => {
+    setDismissed(true);
     try {
       localStorage.setItem(DISMISS_KEY, '1');
     } catch {
       /* storage unavailable */
     }
-    setDismissed(true);
-    managerDismiss();
-  }, [managerDismiss]);
+  }, []);
 
   const handleInstall = useCallback(async () => {
     if (installing) return;
@@ -59,7 +49,7 @@ const InstallBanner: React.FC = () => {
 
   return (
     <AnimatePresence>
-      {eligible && managerVisible && (
+      {eligible && (
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -92,7 +82,7 @@ const InstallBanner: React.FC = () => {
               </div>
               <button
                 onClick={handleDismiss}
-                className="p-2 rounded-xl text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2 rounded-md text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] min-h-[44px] min-w-[44px] flex items-center justify-center"
                 aria-label={"Dismiss install prompt"}
               >
                 <IconX size={16} />

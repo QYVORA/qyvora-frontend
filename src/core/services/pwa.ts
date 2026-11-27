@@ -279,41 +279,24 @@ export function subscribeToOnlineState(listener: Listener<boolean>): () => void 
 
 // ─── Web Push ─────────────────────────────────────────────────────────────────
 
-/**
- * Subscribes to push using the backend VAPID key.
- *
- * Best-effort: every failure is swallowed so notifications never break the page.
- */
-export async function tryAutoSubscribePush(): Promise<void> {
-  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
-  if (!('Notification' in window)) return;
-  if (Notification.permission === 'denied') return;
+export type PushEnableResult = 'enabled' | 'denied' | 'unsupported' | 'failed';
 
-  let permission: NotificationPermission = Notification.permission;
-  if (permission === 'default') {
-    permission = await Notification.requestPermission();
-  }
-  if (permission !== 'granted') return;
+function isPushSupported(): boolean {
+  return typeof window !== 'undefined'
+    && 'serviceWorker' in navigator
+    && 'PushManager' in window
+    && 'Notification' in window;
+}
 
+export async function requestNotificationPermission(): Promise<boolean> {
+  if (!('Notification' in window)) return false;
+  if (Notification.permission === 'granted') return true;
+  if (Notification.permission === 'denied') return false;
   try {
-    const { data } = await request.get<{ publicKey: string } | undefined>('/push/vapid-public-key');
-    if (!data?.publicKey) return;
-
-    const registration = await navigator.serviceWorker.ready;
-    const existingSub = await registration.pushManager.getSubscription();
-    if (existingSub) {
-      if (existingSub.toJSON().endpoint) return;
-      await existingSub.unsubscribe();
-    }
-
-    const subscription = await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(data.publicKey),
-    });
-
-    await request.post('/push/subscribe', subscription.toJSON());
+    const result = await Notification.requestPermission();
+    return result === 'granted';
   } catch {
-    /* silent fail — push is best-effort */
+    return false;
   }
 }
 
@@ -342,11 +325,48 @@ export async function unsubscribeFromPush(): Promise<boolean> {
   return subscription.unsubscribe();
 }
 
-export async function requestNotificationPermission(): Promise<boolean> {
-  if (!('Notification' in window)) return false;
-  if (Notification.permission === 'granted') return true;
-  const result = await Notification.requestPermission();
-  return result === 'granted';
+export async function enablePushNotifications(): Promise<PushEnableResult> {
+  if (!isPushSupported()) return 'unsupported';
+
+  const granted = await requestNotificationPermission();
+  if (!granted) return 'denied';
+
+  try {
+    const { data } = await request.get<{ publicKey?: string }>('/push/vapid-public-key');
+    if (!data.publicKey) return 'unsupported';
+
+    const registration = await getRegistration();
+    if (!registration) return 'unsupported';
+
+    const existing = await getPushSubscription();
+    if (existing) {
+      const payload = existing.toJSON();
+      if (payload.endpoint) {
+        await request.post('/push/subscribe', payload);
+        return 'enabled';
+      }
+      await existing.unsubscribe();
+    }
+
+    const subscription = await subscribeToPush(data.publicKey);
+    if (!subscription) return 'failed';
+
+    await request.post('/push/subscribe', subscription.toJSON());
+    return 'enabled';
+  } catch {
+    return 'failed';
+  }
+}
+
+export async function disablePushNotifications(): Promise<boolean> {
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+    return false;
+  }
+  try {
+    return await unsubscribeFromPush();
+  } catch {
+    return false;
+  }
 }
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
