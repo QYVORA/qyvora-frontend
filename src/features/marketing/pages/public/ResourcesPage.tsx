@@ -85,8 +85,13 @@ const ResourcesPage: React.FC = () => (
         title={"Cheat sheets for operators"}
         description={"Concise, practical sheets for the QYVORA frameworks and the tools that surround them. Every link opens the maintained Markdown source on GitHub."}
         actions={
-          <Button href={CHEATSHEET_REPO} external variant="secondary" size="lg">
-            <Github className="h-4 w-4" aria-hidden="true" />
+          <Button
+            href={CHEATSHEET_REPO}
+            external
+            variant="secondary"
+            size="lg"
+            icon={<Github className="h-4 w-4" aria-hidden="true" />}
+          >
             Open the repository
           </Button>
         }
@@ -136,6 +141,35 @@ const ResourcesPage: React.FC = () => (
         ))}
       </div>
 
+      <section aria-labelledby="resource-taxonomy-title" className="mt-12">
+        <div id="resource-taxonomy-title">
+          <SectionHeading
+            title="How we classify content"
+            description="Use these types to understand where each item belongs."
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Card className="p-5">
+            <h3 className="text-sm font-bold text-text-primary">Cheat sheet</h3>
+            <p className="type-body-sm mt-2 text-text-secondary">
+              A short reference for one command, framework, workflow, or tool.
+            </p>
+          </Card>
+          <Card className="p-5">
+            <h3 className="text-sm font-bold text-text-primary">Tool documentation</h3>
+            <p className="type-body-sm mt-2 text-text-secondary">
+              Setup, commands, examples, and limits for one QYVORA tool.
+            </p>
+          </Card>
+          <Card className="p-5">
+            <h3 className="text-sm font-bold text-text-primary">Blog article</h3>
+            <p className="type-body-sm mt-2 text-text-secondary">
+              An explanation of an idea, release, event, or field practice.
+            </p>
+          </Card>
+        </div>
+      </section>
+
       <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
         <div>
           <p className="type-label uppercase tracking-[0.12em] text-accent">
@@ -145,9 +179,12 @@ const ResourcesPage: React.FC = () => (
             {QYVORA_AI_BETA_COPY.resourceDescription}
           </p>
         </div>
-        <Button to={PUBLIC_ROUTES.qyvoraAi} size="lg">
+        <Button
+          to={PUBLIC_ROUTES.qyvoraAi}
+          size="lg"
+          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+        >
           {QYVORA_AI_BETA_COPY.linkLabel}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       </Card>
 
@@ -160,9 +197,12 @@ const ResourcesPage: React.FC = () => (
             {"The tool changelog tracks current release versions and links every framework to its maintained changelog."}
           </p>
         </div>
-        <Button to="/changelog" size="lg">
+        <Button
+          to="/changelog"
+          size="lg"
+          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+        >
           Read the changelog
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       </Card>
     </PublicContainer>
