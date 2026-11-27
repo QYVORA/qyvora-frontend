@@ -81,13 +81,15 @@ export const CardBase: React.FC<CardBaseProps> = ({
 // ─────────────────────────────────────────────────────────────────────────────
 // CARD MEDIA — cover image on top, body below
 // ─────────────────────────────────────────────────────────────────────────────
+export type CardMediaAspect = 'aspect-[16/9]';
+
 interface CardMediaProps {
   /** Image src */
   image: string;
   /** Alt text */
   imageAlt?: string;
-  /** Aspect ratio class for the image container, e.g. "aspect-video" or "aspect-square" */
-  imageAspect?: string;
+  /** Stable visual ratio. Square media is not permitted. */
+  imageAspect?: CardMediaAspect;
   /** Badges rendered inside the image area (absolute positioned) */
   imageBadges?: React.ReactNode;
   /** Thin progress bar at the very bottom edge of the image */
@@ -107,7 +109,7 @@ interface CardMediaProps {
 export const CardMedia: React.FC<CardMediaProps> = ({
   image,
   imageAlt = '',
-  imageAspect = 'aspect-video',
+  imageAspect = 'aspect-[16/9]',
   imageBadges,
   imageProgress,
   children,

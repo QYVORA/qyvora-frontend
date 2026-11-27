@@ -60,7 +60,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
           )}
           <h1
             id={titleId}
-            className="text-3xl font-bold text-text-primary md:text-4xl lg:text-5xl"
+            className="type-h1 text-text-primary"
           >
             {title}
           </h1>

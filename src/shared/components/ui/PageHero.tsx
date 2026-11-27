@@ -1,0 +1,53 @@
+import React from 'react';
+import { cn } from '@/shared/utils/cn';
+
+interface PageHeroProps {
+  /** Tiny uppercase eyebrow rendered above the title. */
+  kicker?: React.ReactNode;
+  title: React.ReactNode;
+  /** One short sentence. The only child constrained by `wc-prose`. */
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+  children?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Full-width public page hero. No card surface, gradient, glow, or width
+ * wrapper beyond the `wc-prose` description.
+ */
+const PageHero: React.FC<PageHeroProps> = ({
+  kicker,
+  title,
+  description,
+  actions,
+  children,
+  className,
+}) => {
+  const titleId = React.useId();
+
+  return (
+    <section
+      aria-labelledby={titleId}
+      className={cn('flex w-full flex-col gap-4', className)}
+    >
+      {kicker && (
+        <p className="text-kicker font-bold uppercase tracking-[0.3em] text-accent">
+          {kicker}
+        </p>
+      )}
+      <h1 id={titleId} className="type-h1 text-text-primary">
+        {title}
+      </h1>
+      {description && (
+        <p className="wc-prose type-body text-text-secondary">{description}</p>
+      )}
+      {actions && (
+        <div className="flex flex-wrap items-center gap-3">{actions}</div>
+      )}
+      {children}
+    </section>
+  );
+};
+
+export default PageHero;
