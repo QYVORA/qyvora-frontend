@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brand: {
     name: 'QYVORA',
-    nameMeaning: 'Question Your Vulnerabilities. Own Risk. Adapt.',
+    nameMeaning: 'QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.',
     description:
       'Africa’s offensive security platform: bootcamps, labs and enterprise penetration testing, with open-source security tooling built for operators.',
     /**

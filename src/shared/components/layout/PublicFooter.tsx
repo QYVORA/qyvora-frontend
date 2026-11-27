@@ -96,7 +96,7 @@ const PublicFooter: React.FC = React.memo(() => {
               <Logo size="md" />
             </Link>
             <p className="mt-4 max-w-[234px] text-body-sm">
-              {"Building Africa's strongest cybersecurity ecosystem - one trained professional at a time."}
+              {SITE_CONFIG.brand.nameMeaning}
             </p>
           </div>
         </div>

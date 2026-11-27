@@ -2,6 +2,8 @@ import { PUBLIC_ROUTES } from '@/shared/config/routes';
 import { getBetaFrameworkProduct } from '@/features/marketing/data/products/registry';
 
 export const QYVORA_AI_BETA_VERSION = '0.3.0';
+export const QYVORA_AI_BETA_LABEL = 'BETA';
+export const QYVORA_AI_BETA_DOWNLOAD_ENV_KEY = 'VITE_QYVORA_AI_BETA_DOWNLOAD_URL';
 
 export interface QyvoraAiBetaDownloadUrls {
   binaryUrl: string;
@@ -48,10 +50,15 @@ export const QYVORA_AI_BETA_FRAMEWORKS = [
   'toha3ee',
 ] as const;
 
-const betaFrameworkNames = QYVORA_AI_BETA_FRAMEWORKS.flatMap((slug) => {
+export const QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY =
+  `${QYVORA_AI_BETA_FRAMEWORKS.length} embedded QYVORA framework binaries`;
+
+export const QYVORA_AI_BETA_RELATED_PRODUCTS = QYVORA_AI_BETA_FRAMEWORKS.flatMap((slug) => {
   const product = getBetaFrameworkProduct(slug);
-  return product ? [product.name] : [];
+  return product ? [product] : [];
 });
+
+const betaFrameworkNames = QYVORA_AI_BETA_RELATED_PRODUCTS.map((product) => product.name);
 
 export const QYVORA_AI_BETA_SEO = {
   title: 'QYVORA AI Beta | QYVORA',
@@ -67,7 +74,7 @@ export const QYVORA_AI_BETA_COPY = {
   badges: {
     platform: 'Linux amd64',
     build: `Build ${QYVORA_AI_BETA_VERSION}`,
-    status: 'Public beta',
+    status: QYVORA_AI_BETA_LABEL,
   },
   actions: {
     install: 'Choose install method',
@@ -76,7 +83,7 @@ export const QYVORA_AI_BETA_COPY = {
   notice: {
     kicker: 'Authorised testing only',
     body: 'Use this build only on systems and targets you are authorised to assess. This is a public beta build for evaluation and feedback.',
-    label: 'Public beta',
+    label: QYVORA_AI_BETA_LABEL,
   },
   dialog: {
     title: 'Install QYVORA AI beta',
@@ -89,7 +96,7 @@ export const QYVORA_AI_BETA_COPY = {
     binaryAvailable: 'Linux amd64 beta build available',
   },
   downloads: {
-    title: 'Multiple download methods',
+    title: 'Download QYVORA AI beta',
     description:
       'Choose the guided install experience used for the QYVORA framework bundle, or grab the raw binary and archive directly. Every method points at the same beta build.',
     guided: {
@@ -111,6 +118,8 @@ export const QYVORA_AI_BETA_COPY = {
     executionMode: 'Execution mode',
     executionValue: 'Recon-only until explicitly approved',
     embeddedFrameworks: 'Embedded frameworks',
+    embeddedFrameworksValue: QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY,
+    source: 'Download source',
     binaryChecksum: 'Binary SHA-256',
     archiveChecksum: 'Archive SHA-256',
   },
@@ -124,7 +133,8 @@ export const QYVORA_AI_BETA_COPY = {
   },
   bundle: {
     title: 'Embedded framework bundle',
-    description: 'Bundled framework binaries are verified and unpacked into the user cache on first run.',
+    description:
+      'Only BETA frameworks are linked here. Bundled framework binaries are verified and unpacked into the user cache on first run.',
   },
   feedback: {
     title: 'Beta feedback',
@@ -149,11 +159,11 @@ export const QYVORA_AI_BETA_PRERENDER = {
     },
     {
       heading: QYVORA_AI_BETA_COPY.details.title,
-      body: `Version ${QYVORA_AI_BETA_VERSION}. Linux amd64. ${QYVORA_AI_BETA_FRAMEWORKS.length} embedded QYVORA framework binaries. Recon-only until explicitly approved.`,
+      body: `Status ${QYVORA_AI_BETA_LABEL}. Version ${QYVORA_AI_BETA_VERSION}. Linux amd64. ${QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY}. Recon-only until explicitly approved.`,
     },
     {
       heading: QYVORA_AI_BETA_COPY.bundle.title,
-      body: `${QYVORA_AI_BETA_COPY.bundle.description} Beta framework cards: ${betaFrameworkNames.join(', ')}.`,
+      body: `${QYVORA_AI_BETA_COPY.bundle.description} ${QYVORA_AI_BETA_LABEL} framework cards: ${betaFrameworkNames.join(', ')}.`,
     },
   ],
   links: [
