@@ -14,6 +14,9 @@ import TwoColumn from '@/shared/components/layout/TwoColumn';
 import SectionHeader from '../../../shared/components/ui/SectionHeader';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import { usePreferences } from '../../../shared/hooks/usePreferences';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
+import { useTranslation } from '@/shared/components/dashboard/useTranslation';
+import { usePushNotifications } from '@/core/hooks/usePWA';
 import { useThemeContext, LIGHT_THEME_ENABLED } from '../../../core/contexts/ThemeContext';
 import { SETTINGS_SECTIONS, type SettingsSectionId } from '../constants/settingsSections';
 
@@ -74,7 +77,9 @@ const SelectField: React.FC<{ id: string; ariaLabel: string; value: string; onCh
 
 const Settings: React.FC = () => {
   const { addToast } = useToast();
+  const { t } = useTranslation();
   const { preferences, loading: prefsLoading, saving: prefsSaving, updatePreferences, updateNotification, updateLearning, updateDisplay } = usePreferences();
+  const { enabled: pushEnabled, busy: pushBusy, enable: enablePush, disable: disablePush } = usePushNotifications();
   const { mode, setMode } = useThemeContext();
   const { section: sectionParam } = useParams<{ section?: string }>();
 
@@ -98,7 +103,7 @@ const Settings: React.FC = () => {
   const [recoveryCreatedAt, setRecoveryCreatedAt] = useState<string | null>(null);
   const [loadingRecovery, setLoadingRecovery] = useState(true);
 
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const [acking, setAcking] = useState(false);
   const [regenerating, setRegenerating] = useState(false);
   const [confirmRegenerate, setConfirmRegenerate] = useState(false);
@@ -164,11 +169,8 @@ const Settings: React.FC = () => {
 
   const copyToken = async () => {
     if (!liveToken) return;
-    try {
-      await navigator.clipboard.writeText(liveToken);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch { addToast("Failed to copy to clipboard.", 'error'); }
+    const didCopy = await copy(liveToken);
+    if (!didCopy) addToast('Failed to copy to clipboard.', 'error');
   };
 
   const acknowledgeToken = async () => {
@@ -235,6 +237,44 @@ const Settings: React.FC = () => {
   const handleDataSaverToggle = (enabled: boolean) => {
     setDataSaver(enabled);
     setDataSaverEnabled(enabled);
+  };
+
+  const handlePushToggle = async (enabled: boolean) => {
+    if (pushBusy) return;
+
+    if (!enabled) {
+      const unsubscribed = await disablePush();
+      if (!unsubscribed) {
+        addToast(t('settings.push.disableFailed'), 'error');
+        return;
+      }
+      const saved = await updateNotification('push', false);
+      if (!saved) {
+        addToast(t('settings.push.saveFailed'), 'error');
+        return;
+      }
+      addToast(t('settings.push.disabled'), 'success');
+      return;
+    }
+
+    const result = await enablePush();
+    if (result !== 'enabled') {
+      const message = result === 'denied'
+        ? t('settings.push.permissionDenied')
+        : result === 'unsupported'
+          ? t('settings.push.unsupported')
+          : t('settings.push.failed');
+      addToast(message, 'error');
+      if (preferences.notifications.push) await updateNotification('push', false);
+      return;
+    }
+
+    const saved = await updateNotification('push', true);
+    if (!saved) {
+      addToast(t('settings.push.saveFailed'), 'error');
+      return;
+    }
+    addToast(t('settings.push.enabled'), 'success');
   };
 
   usePageDataReady(!prefsLoading && !loadingRecovery);
@@ -335,8 +375,8 @@ const Settings: React.FC = () => {
                 <SettingsRow label={"Email notifications"} description={"Receive email notifications"}>
                   <Switch label={"Email notifications"} checked={preferences.notifications.email} onCheckedChange={(v) => updateNotification('email', v)} disabled={prefsSaving} />
                 </SettingsRow>
-                <SettingsRow label={"Push notifications"} description={"Receive push notifications"}>
-                  <Switch label={"Push notifications"} checked={preferences.notifications.push} onCheckedChange={(v) => updateNotification('push', v)} disabled={prefsSaving} />
+                <SettingsRow label={t('settings.push.label')} description={t('settings.push.description')}>
+                  <Switch label={t('settings.push.label')} checked={pushEnabled} onCheckedChange={(v) => void handlePushToggle(v)} disabled={prefsSaving || pushBusy} />
                 </SettingsRow>
                 <SettingsRow label={"Mission updates"} description={"Lab and mission updates"}>
                   <Switch label={"Mission updates"} checked={preferences.notifications.courseUpdates} onCheckedChange={(v) => updateNotification('courseUpdates', v)} disabled={prefsSaving} />
@@ -419,8 +459,14 @@ const Settings: React.FC = () => {
                         <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">{"Copy this now. It won't be shown again"}</p>
                         <div className="relative">
                           <input id="settings-recovery-token" type="text" readOnly value={liveToken} aria-label={"Copy this now. It won't be shown again"} className={`${INPUT_CLS} pr-12 select-all cursor-text bg-bg`} onFocus={(e) => e.target.select()} />
-                          <button type="button" onClick={copyToken} aria-label={"Copy token"} className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-accent active:scale-95 transition-colors">
+                          <button
+                            type="button"
+                            onClick={() => void copyToken()}
+                            aria-label={copied ? 'Copied' : 'Copy token'}
+                            className="absolute right-3 top-1/2 flex min-h-[48px] min-w-[48px] -translate-y-1/2 items-center justify-center gap-1 text-text-muted transition-colors hover:text-accent active:scale-95"
+                          >
                             {copied ? <CheckCircle2 className="w-4 h-4 text-accent" /> : <Copy className="w-4 h-4" />}
+                            <span role="status" aria-live="polite" className="sr-only">{copied ? 'Copied' : ''}</span>
                           </button>
                         </div>
                       </div>

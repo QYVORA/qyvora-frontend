@@ -77,11 +77,12 @@ const CredentialRow: React.FC<{ credential: LearnerCredential; index: number; re
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => copy(shareUrl)}
-          ariaLabel="Copy verification link"
+          className="min-h-[48px]"
+          onClick={() => void copy(shareUrl)}
+          ariaLabel={copied ? 'Copied' : 'Copy verification link'}
           icon={copied ? <Check className="h-3.5 w-3.5" /> : undefined}
         >
-          {copied ? 'Copied' : 'Share'}
+          <span role="status" aria-live="polite">{copied ? 'Copied' : 'Share'}</span>
         </Button>
       </div>
     </motion.div>

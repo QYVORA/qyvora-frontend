@@ -106,6 +106,24 @@ describe('CertificatesPage', () => {
     expect(claimCredentialsMock).toHaveBeenCalledWith('HPB');
     await waitFor(() => expect(getUserCredentialsMock).toHaveBeenCalledTimes(2));
     expect(await screen.findByTestId('cert-frame')).toHaveTextContent(hpbCredential.credentialId);
+    expect(toast.addToast).toHaveBeenCalledWith('Certificate issued to your account.', 'success');
+  });
+
+  it('reports that no certificate is available when the claim returns nothing', async () => {
+    const user = userEvent.setup();
+    getUserCredentialsMock.mockResolvedValue([]);
+    claimCredentialsMock.mockResolvedValue([]);
+
+    renderPage();
+
+    await user.click(await screen.findByRole('button', { name: /claim certificate/i }));
+
+    await waitFor(() =>
+      expect(toast.addToast).toHaveBeenCalledWith(
+        'No certificate is available to claim yet.',
+        'info',
+      ),
+    );
   });
 
   it('surfaces a claim failure without pretending it succeeded', async () => {

@@ -7,11 +7,12 @@ import {
   Avatar, Badge, BatchPagination, BottomSheet, BottomSheetClose, BottomSheetContent,
   Breadcrumb, Button, Checkbox, ConfirmDialog, Dialog, DialogClose, DialogContent,
   EmptyState, ErrorState, Field, FieldGrid, FilterTabs, IconButton, InlineAlert, Input,
-  Menu, MenuItem, MenuLabel, MenuSeparator, OptionTile, Progress, RuleHeading, SectionCard,
-  SegmentedTabs, Select, StatCounter, StatStrip, StatusIndicator, Switch, Textarea, TextLink,
-  Toggle, Tooltip, UnderlineTabs,
+  Menu, MenuItem, MenuLabel, MenuSeparator, OptionTile, PageHero, Progress, RuleHeading, SectionCard,
+  SegmentedTabs, Select, Skeleton, StatCounter, StatStrip, StatusIndicator, Switch, Textarea,
+  TextLink, Toggle, Tooltip, UnderlineTabs,
 } from '@/shared/components/ui';
 import { Card } from '@/shared/components/ui/Card';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
 import LearningHero from '@/shared/components/learning/LearningHero';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
@@ -41,6 +42,30 @@ const Page: React.FC = () => {
           DEV-only reference for App UI System v2. Every signed-in surface composes these primitives.
         </p>
       </header>
+
+      <SectionCard title="Page hero" icon={<Flag />} description="Full width by default. Only the description uses wc-prose.">
+        <PageHero
+          kicker="Learning"
+          title="Build practical security skills"
+          description="Work through labs, courses, and bootcamp rooms with guided hands-on steps."
+          actions={<Button to="/learn">Browse learning</Button>}
+        >
+          <p className="type-body-sm text-text-muted">
+            Optional child content sits below the actions without adding a card surface.
+          </p>
+        </PageHero>
+      </SectionCard>
+
+      <SectionCard title="Final CTA card" icon={<Target />} description="One primary action, full-width rounded-2xl surface, no media.">
+        <FinalCtaCard
+          title="Ready for your next lab?"
+          description="Pick a lab and start practising now."
+          primaryLabel="Browse labs"
+          primaryHref="/learn?tab=labs"
+          secondaryLabel="See the beta download"
+          secondaryHref="/beta/qyvora-ai"
+        />
+      </SectionCard>
 
       <SectionCard title="Buttons" icon={<Compass />} description="Primary, secondary, ghost, danger and link sizes.">
         <div className="flex flex-wrap items-center gap-3">
@@ -339,20 +364,49 @@ const Page: React.FC = () => {
             <InlineAlert variant="warning" title="Check">Review before continuing.</InlineAlert>
             <InlineAlert variant="danger" title="Failed">The request did not complete.</InlineAlert>
           </div>
-          <div className="space-y-4">
-            <div className="flex flex-wrap gap-4">
-              {(['idle', 'running', 'success', 'warning', 'error', 'locked'] as const).map((status) => (
-                <StatusIndicator key={status} status={status} label={status} />
-              ))}
-            </div>
-            <EmptyState
-              title="No saved items"
-              description="Items you save will appear here."
-              action={<Button size="sm">Add item</Button>}
-            />
-            <ErrorState title="Could not load" message="Try again in a moment." />
+          <div className="flex flex-wrap gap-4">
+            {(['idle', 'running', 'success', 'warning', 'error', 'locked'] as const).map((status) => (
+              <StatusIndicator key={status} status={status} label={status} />
+            ))}
           </div>
         </div>
+      </SectionCard>
+
+      <SectionCard
+        title="Loading and states"
+        icon={<Info />}
+        description="Loader, skeleton, empty, error and partial keep the same layout slot."
+      >
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Card className="flex min-h-[116px] flex-col justify-between p-3">
+            <p className="type-label text-text-tertiary">Loader</p>
+            <Button loading size="sm">Route boot</Button>
+          </Card>
+          <Card className="min-h-[116px] p-3">
+            <p className="type-label text-text-tertiary">Skeleton</p>
+            <div className="mt-3 space-y-2">
+              <Skeleton className="h-3 w-3/4" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </Card>
+          <EmptyState
+            className="h-full py-8"
+            title="No saved items"
+            description="New saves appear here."
+            action={<Button size="sm">Add item</Button>}
+          />
+          <ErrorState className="h-full" title="Could not load" message="Try again in a moment." />
+        </div>
+        <Card className="mt-3 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="type-label text-text-tertiary">Partial</p>
+              <p className="type-body-sm truncate">12 labs loaded. Activity failed.</p>
+            </div>
+            <Button size="sm" variant="secondary">Retry activity</Button>
+          </div>
+          <ErrorState className="mt-3" message="Activity could not be loaded." />
+        </Card>
       </SectionCard>
 
       <SectionCard title="Overlays" icon={<Shield />} description="Desktop dialog, mobile sheet and destructive confirmation.">

@@ -5,6 +5,7 @@ import Dobia from '@/shared/components/Dobia';
 import request from '../../../../core/services/request';
 import { useToast } from '../../../../core/contexts/ToastContext';
 import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
+import { Notice } from '@/shared/components/ui';
 import type { RoomQuizResponse } from '@/core/services/responseSchemas';
 import type { RoomQuiz, QuizQuestion } from './types';
 
@@ -133,27 +134,24 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                 <div className={`text-6xl font-black mb-3 ${result.passed ? 'text-accent' : 'text-danger'}`}>
                   {result.score}%
                 </div>
-                <div className={`text-sm font-bold uppercase tracking-widest mb-2 ${result.passed ? 'text-accent' : 'text-danger'}`}>
-                  {result.passed ? 'Passed' : 'Try Again'}
-                </div>
-                {result.passed && (result.reward ?? 0) > 0 && (
-                  <div className="text-xs text-text-muted">+{result.reward} CP earned</div>
-                )}
-                {result.passed && (result.reward ?? 0) <= 0 && (
-                  <div className="mt-2 text-xs text-text-muted">Complete the room to earn CP.</div>
-                )}
-                {!result.passed && (
-                  <p className="text-sm text-text-muted mt-3">
-                    Review the content and retry when ready.
-                  </p>
-                )}
+                <Notice
+                  type={result.passed ? 'success' : 'warning'}
+                  title={result.passed ? 'Correct' : 'Retry'}
+                  className="mt-2 text-left"
+                >
+                  {result.passed && (result.reward ?? 0) > 0
+                    ? `Passed · +${result.reward} CP earned`
+                    : result.passed
+                      ? 'Passed · Complete the room to earn CP.'
+                      : 'Try Again · Review the content and retry when ready.'}
+                </Notice>
               </div>
 
               <div className="flex flex-col gap-3">
                 {result.passed ? (
                   <button
                     onClick={onPassed}
-                    className="btn-primary w-full py-3 text-sm font-black uppercase"
+                    className="btn-primary min-h-[48px] w-full py-3 text-sm font-black uppercase"
                   >
                     {"Continue"}
                   </button>
@@ -161,12 +159,12 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                   <>
                     <button
                       onClick={() => { setResult(null); setAnswers({}); }}
-                      className="btn-primary text-sm py-3"
+                      className="btn-primary min-h-[48px] text-sm py-3"
                     >
                       {"Retry Quiz"}
                     </button>
                     {!inline && (
-                      <button onClick={onClose} className="btn-secondary text-sm py-3">
+                        <button onClick={onClose} className="btn-secondary min-h-[48px] text-sm py-3">
                         {"Close"}
                       </button>
                     )}
@@ -200,7 +198,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                             key={`${q.id}-${optIdx}`}
                             onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))}
                             aria-pressed={selected}
-                            className={`w-full text-left text-sm border-l-2 px-3 py-2.5 transition-colors ${
+                            className={`min-h-[48px] w-full text-left text-sm border-l-2 px-3 py-2.5 transition-colors ${
                               selected
                                 ? 'border-accent bg-accent/5 text-text-primary'
                                 : 'border-transparent hover:border-accent/30 text-text-secondary hover:text-text-primary'

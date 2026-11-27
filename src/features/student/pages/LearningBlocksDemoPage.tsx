@@ -167,7 +167,7 @@ const demoUnit: LearningUnit = {
 
 export default function LearningBlocksDemoPage() {
   return (
-    <div className="min-h-screen pt-20 md:pt-24 px-3 md:px-4 lg:px-6 pb-20">
+    <div className="min-h-dvh px-3 md:px-4 lg:px-6 pb-20">
       <SEO title="Learning System V2 Demo" description="Semantic learning block demonstration." noindex />
       <div className="max-w-4xl mx-auto">
         {/* Page Header */}

@@ -45,7 +45,7 @@ const CertificateClaimCard: React.FC<CertificateClaimCardProps> = ({
     </div>
     {onClaim ? (
       <Button
-        className="shrink-0"
+        className="min-h-[48px] shrink-0"
         onClick={onClaim}
         loading={loading}
         icon={<Award className="h-4 w-4" aria-hidden="true" />}
@@ -53,7 +53,7 @@ const CertificateClaimCard: React.FC<CertificateClaimCardProps> = ({
         Claim certificate
       </Button>
     ) : to ? (
-      <Button className="shrink-0" to={to} icon={<Award className="h-4 w-4" aria-hidden="true" />}>
+      <Button className="min-h-[48px] shrink-0" to={to} icon={<Award className="h-4 w-4" aria-hidden="true" />}>
         Claim certificate
       </Button>
     ) : null}

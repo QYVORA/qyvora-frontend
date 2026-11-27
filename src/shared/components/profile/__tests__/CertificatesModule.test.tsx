@@ -54,6 +54,7 @@ describe('CertificatesModule', () => {
     });
 
     expect(writeText).toHaveBeenCalledWith(credential.verifyUrl);
+    expect(await screen.findByText('Copied')).toHaveAttribute('role', 'status');
   });
 
   it('shows an empty state when no credentials have been issued', () => {
