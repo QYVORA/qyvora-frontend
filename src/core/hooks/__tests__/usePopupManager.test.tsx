@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { fireEvent, renderHook, act } from '@testing-library/react';
 import { usePopupManager } from '../usePopupManager';
 
 describe('usePopupManager', () => {
@@ -66,6 +66,15 @@ describe('usePopupManager', () => {
     first.unmount();
     const second = renderHook(() => usePopupManager('popup', 1));
     expect(second.result.current.isVisible).toBe(true);
+  });
+
+  it('dismisses the active dialog when Escape is pressed', () => {
+    const dialog = renderHook(() => usePopupManager('decision-dialog', 1));
+    expect(dialog.result.current.isVisible).toBe(true);
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    expect(dialog.result.current.isVisible).toBe(false);
   });
 
   it('never activates a popup registered with enabled=false', () => {

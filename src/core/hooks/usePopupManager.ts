@@ -51,11 +51,13 @@ function dismissCurrentPopup() {
 }
 
 /**
- * Hook that coordinates auto-triggered floating panels so only one is visible
- * at a time. Panels are shown in priority order (lower number = higher priority).
+ * Hook that coordinates true dialogs so only one is visible at a time.
+ * Dialogs are shown in priority order (lower number = higher priority).
+ * Notices, consent choices, community invites and PWA status stay in document
+ * flow and must not register here.
  *
  * Usage:
- *   const { isVisible, onDismiss } = usePopupManager('consent-banner', 1);
+ *   const { isVisible, onDismiss } = usePopupManager('decision-dialog', 1);
  *
  * The optional third argument disables auto-triggering entirely (e.g. for
  * panels that should only appear on first visit — pass the persisted "already
@@ -126,11 +128,10 @@ export function usePopupManager(
 
     pendingPopups.push({ id, priority: priorityRef.current });
 
-    // A newly registered popup with a strictly higher priority must preempt
-    // the popup currently holding the slot. Without this, whichever popup
-    // happens to register FIRST keeps the slot and low-priority globals (e.g.
-    // the community popup mounted at the router level) starve the guided tour
-    // even though the tour declares a lower (higher-priority) number.
+    // A newly registered dialog with a strictly higher priority must preempt
+    // the dialog currently holding the slot. Without this, whichever dialog
+    // happens to register FIRST keeps the slot even when a later dialog
+    // declares a lower (higher-priority) number.
     if (activePopupId && priorityRef.current < activePriority) {
       dismissCurrentPopup();
     } else {

@@ -2,7 +2,7 @@
  * storageConsent.ts
  * ─────────────────────────────────────────────────────────────────────────────
  * Central utility for managing user consent for different storage categories.
- * 
+ *
  * Categories:
  * - strictly_necessary: Always true (Auth, CSRF)
  * - functional: User preferences (Theme)
@@ -20,9 +20,9 @@ export interface CookiePreferences {
 }
 
 const cookiePreferencesSchema = z.object({
-  strictly_necessary: z.boolean().default(true),
-  functional: z.boolean().default(true),
-  analytics: z.boolean().default(true),
+  strictly_necessary: z.boolean().optional(),
+  functional: z.boolean().optional(),
+  analytics: z.boolean().optional(),
   consentedAt: z.string().optional(),
 }).passthrough();
 
@@ -30,16 +30,24 @@ const STORAGE_KEY = 'qyvora_cookie_preferences';
 
 export const DEFAULT_PREFERENCES: CookiePreferences = {
   strictly_necessary: true,
-  functional: true,
-  analytics: true,
+  functional: false,
+  analytics: false,
 };
 
 /**
- * Reads current preferences from localStorage.
- * Returns null if the user hasn't made a choice yet.
+ * Reads stored choices. Optional categories never default to true — a missing,
+ * partial, or invalid choice means no consent.
  */
 export const getCookiePreferences = (): CookiePreferences | null => {
-  return readStoredJson(STORAGE_KEY, cookiePreferencesSchema.nullable(), null);
+  const stored = readStoredJson(STORAGE_KEY, cookiePreferencesSchema.nullable(), null);
+  if (!stored) return null;
+
+  return {
+    strictly_necessary: true,
+    functional: stored.functional === true,
+    analytics: stored.analytics === true,
+    ...(typeof stored.consentedAt === 'string' ? { consentedAt: stored.consentedAt } : {}),
+  };
 };
 
 /**
@@ -48,26 +56,24 @@ export const getCookiePreferences = (): CookiePreferences | null => {
 export const setCookiePreferences = (prefs: Omit<CookiePreferences, 'consentedAt'>) => {
   const payload: CookiePreferences = {
     ...prefs,
-    strictly_necessary: true, // Force safety
+    strictly_necessary: true,
+    functional: prefs.functional === true,
+    analytics: prefs.analytics === true,
     consentedAt: new Date().toISOString(),
   };
   writeStoredJson(STORAGE_KEY, payload);
 
-  // Dispatch a custom event so other parts of the app can react instantly
   window.dispatchEvent(new Event('qyvora_cookie_consent_updated'));
 };
 
 /**
- * Helper to check if a specific category is allowed.
- * If no consent exists yet, it returns true for all by default (until choice is made).
+ * Helper to check if a specific category is allowed. Necessary storage is always
+ * allowed; everything else stays blocked until the user opts in.
  */
 export const isCategoryAllowed = (category: keyof Omit<CookiePreferences, 'consentedAt'>): boolean => {
   if (category === 'strictly_necessary') return true;
-  
+
   const prefs = getCookiePreferences();
-  if (!prefs) return true; // Default to true before choice? Or false? 
-  // User said "if not existing create a new one", implying we should ask first.
-  // Standard practice is to block until consent, but user preferences (theme) 
-  // are often better allowed until explicitly rejected.
-  return prefs[category];
+  if (!prefs) return false;
+  return prefs[category] === true;
 };
