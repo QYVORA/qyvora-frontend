@@ -444,7 +444,7 @@ export const canonicalUrl = (path: string): string => {
 **Key Routes Prerendered:**
 - `/` (homepage)
 - `/hpb`, `/learn`, `/tools`, `/services`, `/blogs`
-- All 14 tool documentation pages
+- All 15 tool documentation pages
 - All 8 blog posts
 - Service detail pages, simulations, etc.
 

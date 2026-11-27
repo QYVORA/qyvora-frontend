@@ -2,11 +2,11 @@
 
 > **Status:** ✅ IMPLEMENTED  
 > **Source:** `src/app/router.tsx`  
-> **Strategy:** React Router v6 with lazy loading
+> **Strategy:** React Router with lazy-loaded pages
 
 ## Architecture
 
-Routes are defined in `src/app/router.tsx` — the single source of truth for all client-side routing.
+Routes are defined in `src/app/router.tsx` — the single source of truth for all client-side routing. Indexable static routes (the subset that is prerendered and published to sitemap/llms) live in `src/shared/config/indexableRoutes.json`; `src/shared/config/indexableRoutes.ts` exports the typed `PATHS`, `ROUTES` and `NON_INDEXABLE_PUBLIC_ROUTES`.
 
 ## Route Table
 
@@ -14,27 +14,39 @@ Routes are defined in `src/app/router.tsx` — the single source of truth for al
 
 | Path | Type | Component | Description |
 |------|------|-----------|-------------|
-| `/` | Page | LandingPage | Marketing landing page (scroll-snap sections) |
+| `/` | Page | LandingPage | Marketing landing page |
 | `/terms` | Page | TermsPage | Terms of service |
-| `/hpb` | Page | HpbPage | Hacker Protocol Bootcamp overview (single public page — no per-phase routes) |
-| `/learn` | Page | LearnPage | Public learning hub (courses/labs/bootcamp/simulations/CP tabs; `?tab=` deep-links) |
+| `/privacy`, `/cookies`, `/security`, `/refund-policy`, `/accessibility`, `/acceptable-use` | Page | legal pages | Legal and trust documents |
+| `/hpb` | Page | HpbPage | Hacker Protocol Bootcamp overview (no per-phase public routes) |
+| `/qose` | Page | QosePage | Offensive Security Engineer Bootcamp overview |
+| `/qose/payment/callback` | Page | QosePaymentResultPage | Payment return handler (not indexable) |
+| `/learn` | Page | LearnPage | Public learning hub (`?tab=` deep-links) |
+| `/courses`, `/courses/:courseId` | Page/redirect | CoursePage | Legacy course entry and public lab detail (not indexable) |
 | `/simulations` | Page | SimulationsPage | Public simulation catalogue |
-| `/simulations/:slug` | Page | SimulationPage | Single simulation detail (no nested public sim routes) |
-| `/services` | Page | ServicesPage | Enterprise services overview |
-| `/services/basic-web-application-pentest` | Page | BasicPentestPage | Basic pentest service detail |
-| `/services/standard-web-application-pentest` | Page | StandardPentestPage | Standard pentest service detail |
-| `/services/employee-cybersecurity-bootcamp` | Page | EmployeeBootcampPage | Employee training service detail |
+| `/simulations/:slug` | Page | SimulationPage | Simulation detail (`/simulations/terminal` and `/simulations/network-visualizer` are indexable) |
+| `/services` | Page | ServicesPage | Services overview |
+| `/services/basic-web-application-pentest` | Page | BasicPentestPage | Basic pentest detail |
+| `/services/standard-web-application-pentest` | Page | StandardPentestPage | Standard pentest detail |
+| `/services/employee-cybersecurity-bootcamp` | Page | EmployeeBootcampPage | Employee training detail |
 | `/leaderboard` | Page | LeaderboardPage | Public leaderboard |
-| `/leaderboard/all` | Redirect | `→ /leaderboard` | Redirect to leaderboard |
 | `/zero-day-market` | Page | MarketPage | Public marketplace |
-| `/anansi` | Page | AnansiPage | Anansi CLI product page |
+| `/tools` | Page | ToolsIndexPage | Tool documentation index |
+| `/about`, `/team`, `/leadership` | Page | About/Team/Leadership pages | Company pages |
 | `/blogs` | Page | BlogsPage | Blog listing |
-| `/blogs/:slug` | Page | BlogPostPage | Individual blog post |
+| `/blogs/:slug` | Page | BlogPostPage | Individual blog post (the eight published posts are indexable) |
+| `/cp` | Page | CyberCoinPage | CyberPoints explainer |
+| `/contact` | Page | ContactPage | Operations desk contact |
+| `/faq`, `/resources`, `/changelog` | Page | Utility pages | FAQ, cheat sheets, release notes |
+| `/credentials`, `/status`, `/sitemap` | Page | Trust/utility pages | Credentials, live status, human sitemap |
+| `/beta`, `/beta/qyvora-ai` | Page | Beta pages | Indexable public beta announcements |
+| `/verify`, `/verify/:credentialId` | Page | VerifyPage | Credential verification (not indexable) |
+| `/leaderboard/all` | Redirect | `→ /leaderboard` | Legacy redirect |
 | `/blogs/hacker-protocol-book` | Redirect | `→ /blogs/hacker-protocol-bootcamp` | Legacy redirect |
-| `/team` | Page | TeamPage | Team page |
-| `/verify` | Page | VerifyPage | Public credential verification (paste a credential ID) |
-| `/verify/:credentialId` | Page | VerifyPage | Public credential verification deep link |
-| `/learn` | Redirect | `→ /hpb` | Legacy redirect to bootcamp |
+| `/:handle` | Page | PublicProfilePage | Public profile catch-all (not indexable) |
+
+### Tool Documentation Routes (DocsShell)
+
+Fifteen explicit routes — `/anansi`, `/toha3ee`, `/jabari`, `/aksum`, `/shaka`, `/nzinga`, `/sekhmet`, `/mansa`, `/amanirenas`, `/amina`, `/sundiata`, `/timbuktu`, `/kush`, `/imhotep`, `/qyvora-common` — render `ToolDocView`. Their identity comes from `src/features/marketing/data/tools/registry.ts`; all are indexable.
 
 ### Auth Routes (Standalone)
 
@@ -42,49 +54,42 @@ Routes are defined in `src/app/router.tsx` — the single source of truth for al
 |------|-----------|-------------|
 | `/login` | LoginPage | Email/password login |
 | `/register` | RegisterPage | Account registration |
-| `/forgot-password` | ForgotPasswordPage | Password reset request |
-| `/reset-password` | ForgotPasswordPage | Password reset form (reuses ForgotPasswordPage) |
-| `/verify-email` | VerifyEmailPage | Email verification |
+| `/auth/callback` | AuthCallbackPage | OAuth callback |
 | `/change-password` | ChangePasswordPage | Password change |
-| `{ADMIN_PATH}` | LoginPage | Admin login (base64-encoded `/mr-robot`) |
+| `/mr-robot` | LoginPage | Admin login (from `ADMIN_PATH`) |
 
 ### Student Routes (AppShell)
 
 | Path | Component | Description |
 |------|-----------|-------------|
 | `/dashboard` | DashboardPage | Student dashboard |
-| `/dashboard/bootcamps` | Redirect | Redirects to specific bootcamp |
-| `/dashboard/bootcamps/:bootcampId` | BootcampCoursePage | Bootcamp curriculum browser |
+| `/dashboard/qose` | QoseRegistrationPage | QOSE registration |
+| `/dashboard/bootcamps` | Redirect | Redirects to `/dashboard/labs` |
+| `/dashboard/bootcamps/:bootcampId` | BootcampCoursePage / QoseCoursePage | Bootcamp curriculum browser |
 | `/dashboard/bootcamps/:bootcampId/modules/:moduleId/rooms/:roomId` | BootcampRoomPage | Bootcamp room (module-based) |
 | `/dashboard/bootcamps/:bootcampId/phases/:phaseId/rooms/:roomId` | BootcampRoomPage | Bootcamp room (phase-based) |
-| `/dashboard/courses` | MyCoursesPage | Enrolled courses listing |
+| `/dashboard/courses` | Redirect | Redirects to `/dashboard/labs` |
 | `/dashboard/courses/:courseId` | CourseLessonPage | Course lesson viewer |
-| `/dashboard/marketplace` | MarketplacePage | CP marketplace |
-| `/dashboard/profile` | ProfilePage | Own profile |
-| `/dashboard/profile/:username` | ProfilePage | User profile by username |
-| `/dashboard/notifications` | NotificationsPage | Notifications |
-| `/dashboard/settings` | SettingsPage | Account settings |
-| `/dashboard/competitive` | CompetitivePage | Competitive features |
-| `/dashboard/networks` | NetworksPage | Network lab |
+| `/dashboard/marketplace`, `/dashboard/wallet` | MarketplacePage, WalletPage | CP marketplace and wallet |
+| `/dashboard/profile`, `/dashboard/profile/:username` | ProfilePage | Own or public-facing profile view |
+| `/dashboard/certificates`, `/dashboard/notifications` | CertificatesPage, NotificationsPage | Certificates and notifications |
+| `/dashboard/settings`, `/dashboard/settings/:section` | SettingsPage | Account settings |
+| `/dashboard/competitive`, `/dashboard/networks` | CompetitivePage, NetworksPage | Competitive and network features |
 | `/dashboard/labs` | LabsPage | Lab selection grid |
-| `/dashboard/labs/privesc` | PrivescLab | Privilege escalation lab |
-| `/dashboard/labs/passwords` | PasswordLab | Password cracking lab |
-| `/dashboard/labs/sql-injection` | SqlInjectionLab | SQL injection lab |
-| `/dashboard/labs/osint` | OsintLab | OSINT reconnaissance lab |
-| `/dashboard/labs/kill-chain` | KillChainLab | Kill chain analysis lab |
+| `/dashboard/labs/:labSlug` | Lab pages | Privesc, passwords, SQL injection, OSINT, kill chain, web access control, API security, automation, methodology, network security, WLAN security, AD enumeration, attack paths |
+| `/dashboard/learning-blocks-demo`, `/dashboard/ui-kit` | Demo pages | DEV-only routes |
 
 ### Legacy Redirects (Student)
 
 | Path | Redirects To |
 |------|-------------|
-| `/bootcamps` | `/dashboard/bootcamps/bc_1775270338500` |
+| `/bootcamps` | `/dashboard/labs` |
 | `/marketplace` | `/dashboard/marketplace` |
 | `/profile` | `/dashboard/profile` |
 | `/notifications` | `/dashboard/notifications` |
 | `/settings` | `/dashboard/settings` |
-| `/courses/:courseId` | `/dashboard/courses/:courseId` |
 
-### Tool Full-Screen Routes (ImmersiveToolShell, no AppShell chrome)
+### Tool Full-Screen Routes (no AppShell chrome)
 
 | Path | Component | Description |
 |------|-----------|-------------|
@@ -95,7 +100,7 @@ Routes are defined in `src/app/router.tsx` — the single source of truth for al
 
 | Path | Component | Description |
 |------|-----------|-------------|
-| `{ADMIN_PATH}/dashboard` | AdminDashboardPage | Admin dashboard |
+| `/mr-robot/dashboard` | AdminDashboardPage | Admin dashboard |
 
 ### Catch-All Routes
 
@@ -104,53 +109,22 @@ Routes are defined in `src/app/router.tsx` — the single source of truth for al
 | `/:handle` | PublicProfilePage | User public profile by handle |
 | `*` | NotFoundPage | 404 page |
 
+## Indexable routes
+
+Only the manifest routes are prerendered, listed in `public/sitemap.xml` and published in `public/llms.txt`. `NON_INDEXABLE_PUBLIC_ROUTES` lists every excluded public or public-shell route, including `/verify`, `/verify/:credentialId`, `/qose/payment/callback`, dynamic `/courses/*`, `/:handle`, and all auth/admin/student routes. Add an indexable route by editing the manifest and running `npm run generate:seo`; see **[SEO.md](SEO.md)**.
+
 ## Route Guards
 
-```mermaid
-graph TD
-    A[Route Request] --> B{Authenticated?}
-    B -->|No| C{Public route?}
-    C -->|Yes| D[Render page]
-    C -->|No| E[Redirect /login]
-    B -->|Yes| F{Admin route?}
-    F -->|Yes| G{isAdmin?}
-    G -->|Yes| D
-    G -->|No| H[Redirect /dashboard]
-    F -->|No| I{Student route?}
-    I -->|Yes| J{isAdmin?}
-    J -->|Yes| K[Redirect admin path]
-    J -->|No| D
-    I -->|No| D
-```
+Student routes are gated by `StudentShellGate` + `StudentOnly`, admin routes by `AdminShellGate` + `AdminOnly`. Guests are redirected to `/login` with a `redirect` query parameter; admins are redirected away from student routes and vice versa.
 
 ## Lazy Loading
 
-All page components are lazy-loaded via `React.lazy()`:
-
-```tsx
-const DashboardPage = lazy(() => import('../features/student/pages/DashboardPage'));
-const LabsPage = lazy(() => import('../features/student/pages/labs/LabsPage'));
-```
-
-Wrapped in `<Suspense fallback={<PageLoader />}>` for loading states via the `Wrap` component.
+Page components are lazy-loaded via `React.lazy()` and wrapped in `Suspense` by the `Wrap` component, which also mounts `PageRouteReady` for the central `PageLoader`.
 
 ## Page Transitions
 
-Routes use `AnimatePresence` from Motion for fade transitions:
-
-```tsx
-<AnimatePresence mode="wait">
-  <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    transition={{ duration: 0.25 }}
-  >
-    {children}
-  </motion.div>
-</AnimatePresence>
-```
+Routes use `AnimatePresence` from Motion with a 0.15s opacity transition.
 
 ## 404 Handling
 
-The catch-all `*` route renders `NotFoundPage`, which displays a styled 404 with a link back to the dashboard or landing page.
+The catch-all `*` route renders `NotFoundPage` with `<SEO noindex />`; `public/404.html` is served for unmatched static requests.

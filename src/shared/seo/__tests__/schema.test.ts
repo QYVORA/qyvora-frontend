@@ -63,6 +63,7 @@ describe('buildOrganization', () => {
   it('excludes non-profile social links from sameAs', () => {
     const schema = buildOrganization();
     expect(schema['@type']).toBe('Organization');
+    expect(schema.slogan).toBe('QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.');
     expect(schema.slogan).toBe(SITE_CONFIG.brand.nameMeaning);
     expect(schema.sameAs).toContain('https://x.com/qyvorasec');
     expect(schema.sameAs).toContain('https://github.com/QYVORA');

@@ -1,9 +1,10 @@
 # SEO
 
 > **Status:** ✅ IMPLEMENTED  
-> **Last Updated:** 2026-10-07  
-> **Production:** https://qyvora.org (canonical origin)  
+> **Last Updated:** 2026-11-27
+> **Production:** https://qyvora.org (canonical origin)
 > **Approach:** Static prerendering + client-side `react-helmet-async`
+> **Route source:** `src/shared/config/indexableRoutes.json`
 
 ## Overview
 
@@ -17,27 +18,30 @@ QYVORA is a client-side React SPA, so it uses a **two-layer SEO strategy**:
 ## Static head pipeline
 
 ```
-index.html (minimal shell)
-  └─ vite-prerender-plugin (vite.config.ts → additionalPrerenderRoutes)
-       └─ src/prerender.tsx (routeMetadata + head elements per route)
-            └─ dist/<route>/index.html  ← crawler-ready static HTML
+src/shared/config/indexableRoutes.json  ← single source of truth (58 routes)
+  ├─ src/shared/config/indexableRoutes.ts → PATHS, ROUTES, NON_INDEXABLE_PUBLIC_ROUTES
+  ├─ vite.config.ts → vitePrerenderPlugin({ additionalPrerenderRoutes: [...PATHS] })
+  ├─ src/prerender.tsx → PRERENDER_ROUTE_PATHS + prerender() (routeContent + head)
+  └─ npm run generate:seo → public/sitemap.xml + public/llms.txt
+                                      ↓
+                          dist/<route>/index.html  ← crawler-ready static HTML
 ```
 
-- The prerender plugin runs `prerender()` from `src/prerender.tsx` for every route in `additionalPrerenderRoutes` (`vite.config.ts`).
-- `prerender.tsx` looks up `routeMetadata[url]` for per-route `title`/`description`; unknown routes fall back to the homepage defaults.
-- It also injects a `<noscript>` block with the route title/description so the static HTML carries text content.
+- The prerender plugin runs `prerender()` from `src/prerender.tsx` for every path in `PATHS` (exported as `PRERENDER_ROUTE_PATHS`), so the build never carries its own route list.
+- `prerender.tsx` looks up `routeContent[url]` for crawler-visible `<h1>`, lead, sections and links, plus per-route `title`/`description`; unknown routes fall back to the homepage defaults. Tool routes read their head metadata from the tool registry and doc data through `loadToolSeoByPath`.
+- Crawler-visible text is emitted as real `<main>` markup in `data-prerender="true"`. There is no `<noscript>` shell in `index.html` or in the prerender output.
 - **JSON-LD must be passed as `children` on the script element, never `props.innerHTML`** — the plugin serializes props literally, so `innerHTML` becomes a bogus attribute (`<script type="application/ld+json" innerHTML="…">`), which Google cannot parse. Use `children: JSON.stringify({…})`.
 
 ### Adding a new public page
 
 To give a new public page a correct static head (title, description, canonical, OG/Twitter, JSON-LD):
 
-1. Add the route to `additionalPrerenderRoutes` in `vite.config.ts`.
-2. Add a matching entry to `routeMetadata` in `src/prerender.tsx`.
-3. Add the URL to `public/sitemap.xml` (with `lastmod`, `changefreq`, `priority`).
-4. Render `<SEO title description … />` in the page component (drives the client-side head and, on re-deploy, can be mirrored in `routeMetadata`).
+1. Add the route entry (path, label, category, `lastmod`, `changefreq`, `priority`) to `src/shared/config/indexableRoutes.json`.
+2. Add matching crawler-visible content to `routeContent` in `src/prerender.tsx` (tool routes are covered by the registry).
+3. Render `<SEO title description … />` in the page component so the client head matches the static head.
+4. Run `npm run generate:seo` to regenerate `public/sitemap.xml` and `public/llms.txt`. `prebuild` runs it automatically before `vite build`; never hand-edit the generated files.
 
-Do **not** add non-indexable/private routes (auth, dashboard, admin, or private lab/tool surfaces) to any of the above. Public releases such as `/beta` and `/beta/qyvora-ai` are indexable and must also be linked from public navigation and the human sitemap.
+Do **not** add non-indexable/private routes to the manifest. `src/shared/config/indexableRoutes.ts` lists them explicitly in `NON_INDEXABLE_PUBLIC_ROUTES`: `/verify`, `/verify/:credentialId`, `/qose/payment/callback`, legacy `/courses/*` redirects, dynamic blog/simulation/course routes, `/:handle` profiles, and auth, admin and student surfaces. Public releases such as `/beta` and `/beta/qyvora-ai` are indexable and must also be linked from public navigation and the human sitemap.
 
 ## SEO component (`src/shared/components/SEO.tsx`)
 
@@ -57,7 +61,7 @@ The component always emits: canonical, robots, the QYVORA name-meaning meta tag,
 
 ### Name meaning metadata
 
-The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning" content="Question Your Vulnerabilities. Own Risk. Adapt.">` in both static and client-side heads. The same value is used as `Organization.slogan` in JSON-LD. Both read `SITE_CONFIG.brand.nameMeaning`; do not hard-code the phrase in additional head tags.
+The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning" content="QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.">` in both static and client-side heads. The same value is used as `Organization.slogan` in JSON-LD. Both read `SITE_CONFIG.brand.nameMeaning`; do not hard-code the phrase in additional head tags.
 
 ## Structured data
 
@@ -78,10 +82,10 @@ The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning
 
 ## Indexability
 
-**Non-indexable (noindex + robots.txt disallow):** `/admin`, `/dashboard*`, `/api`, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/change-password`.
+**Non-indexable (absent from the prerender/sitemap/llms manifest):** `/verify`, `/verify/:credentialId`, `/qose/payment/callback`, `/courses/*`, `/:handle`, auth flows, admin (`/mr-robot*`) and student (`/dashboard*`) routes. The complete list is `NON_INDEXABLE_PUBLIC_ROUTES` in `src/shared/config/indexableRoutes.ts`.
 
-- `public/robots.txt` blocks the paths above and declares the sitemap.
-- Pages render `<SEO noindex />` client-side (auth pages, student dashboard, labs/tools).
+- `public/robots.txt` blocks auth and dashboard paths and declares the sitemap.
+- Private pages render `<SEO noindex />` client-side (auth pages, student dashboard, labs/tools).
 
 ## 404 handling
 
@@ -89,11 +93,12 @@ The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning
 - Static: `public/404.html` is a self-contained branded 404 page (served at `/404`).
 - **Known limitation:** the Netlify catch-all `/* → /index.html 200` returns HTTP 200 for any unmatched URL (soft 404). A true 404 status requires a Netlify function or an explicit route whitelist in `public/_redirects` — not yet implemented.
 
-## sitemap.xml and robots.txt
+## sitemap.xml, llms.txt and robots.txt
 
-- `public/sitemap.xml` lists the 58 indexable public routes: home, HPB, QOSE, Learn, public utility and trust pages, Tools index + all 15 tool doc pages, Beta product discovery, QYVORA AI public beta, Services + 3 detail pages, Simulations + 2 labs, Blog + 8 posts, Zero Day Market, Cyber Coin, Team, Leadership, About, Contact, Leaderboard and Terms. **Dashboard routes, auth routes, legacy redirects (`/courses/:courseId`, `/leaderboard/all`, `/bootcamps`, `/marketplace`, …) and user profile handles (`/:handle`) are excluded.**
-- `public/robots.txt` allows crawlers, disallows private sections, and declares `Sitemap: https://qyvora.org/sitemap.xml`.
-- Keep the sitemap in sync with `additionalPrerenderRoutes` (`vite.config.ts`) and `routeContent` (`src/prerender.tsx`).
+- `public/sitemap.xml` is generated from the manifest and lists the 58 indexable public routes: home, HPB, QOSE, Learn, public utility and trust pages, Tools index + all 15 tool doc pages, Beta product discovery, QYVORA AI public beta, Services + 3 detail pages, Simulations + 2 labs, Blog + 8 posts, Zero Day Market, Cyber Coin, Team, Leadership, About, Contact, Leaderboard and Terms. **Dashboard routes, auth routes, legacy redirects (`/courses/:courseId`, `/leaderboard/all`, `/bootcamps`, `/marketplace`, …) and user profile handles (`/:handle`) are excluded.**
+- `public/llms.txt` is generated from the same manifest plus `SITE_CONFIG` (canonical name meaning, site URL, description and contact details). It contains one absolute URL per manifest route.
+- `public/robots.txt` allows crawlers, disallows auth and dashboard paths, and declares `Sitemap: https://qyvora.org/sitemap.xml`.
+- `npm run generate:seo` regenerates both assets deterministically. `prebuild` runs it automatically; tests assert manifest, prerender, route-content, sitemap and llms URL parity.
 - Tool pages derive their title, description, canonical URL and `SoftwareApplication` JSON-LD in `src/shared/seo/toolSeoCore.ts` from the tool registry plus the tool's own doc file. Both the prerendered head and the client head call the same builder, so they cannot drift. Adding a tool to `data/tools/registry.ts` plus its doc file is all that is required — no per-tool SEO edits.
 
 ## Google Search Console verification

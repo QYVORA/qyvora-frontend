@@ -93,12 +93,13 @@ load's JS is never cached. See **[PWA.md](PWA.md)**.
 
 ## SEO Assets
 
-Public indexable routes are prerendered at build time (see **[BUILD_PIPELINE.md](BUILD_PIPELINE.md)** and **[SEO.md](SEO.md)**). Netlify serves these static files before applying the `/*` SPA rewrite.
+Public indexable routes are prerendered at build time (see **[BUILD_PIPELINE.md](BUILD_PIPELINE.md)** and **[SEO.md](SEO.md)**). Netlify serves these static files before applying the `/*` SPA rewrite. The `prebuild` script regenerates `sitemap.xml` and `llms.txt` from `src/shared/config/indexableRoutes.json` on every deploy; neither file is hand-maintained.
 
 | Asset | Purpose |
 |-------|---------|
 | `public/robots.txt` | Crawl rules + sitemap declaration |
-| `public/sitemap.xml` | Indexable public URLs (keep in sync with prerender routes) |
+| `public/sitemap.xml` | Generated indexable public URLs and metadata from the route manifest |
+| `public/llms.txt` | Generated canonical name meaning and one absolute URL per manifest route |
 | `public/404.html` | Static branded 404 page (served at `/404`) |
 | `public/og-image.png` | 1200×630 social preview (SVG is not supported by social scrapers) |
 

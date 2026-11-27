@@ -47,7 +47,7 @@ contactPoint: [
 - `foundingLocation: { '@type': 'Place', 'name': 'Africa' }`
 - `areaServed: { '@type': 'Place', 'name': 'Africa' }`
 - `knowsAbout`: Array of 13 cybersecurity topics
-- `slogan: SITE_CONFIG.brand.nameMeaning` (`Question Your Vulnerabilities. Own Risk. Adapt.`)
+- `slogan: SITE_CONFIG.brand.nameMeaning` (`QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.`)
 
 ---
 
@@ -76,7 +76,7 @@ All 7 social profiles now emit `<link rel="me">` tags:
 #### **Added QYVORA Name Meaning Metadata:**
 Both static prerendered HTML and the client-side head emit:
 ```html
-<meta name="qyvora:name-meaning" content="Question Your Vulnerabilities. Own Risk. Adapt.">
+<meta name="qyvora:name-meaning" content="QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.">
 ```
 The same value is used as `Organization.slogan` in JSON-LD. Both are sourced from `SITE_CONFIG.brand.nameMeaning`.
 
@@ -276,7 +276,7 @@ Each tool page includes:
     "Security Training",
     "Ethical Hacking"
   ],
-  "slogan": "Question Your Vulnerabilities. Own Risk. Adapt."
+  "slogan": "QYVORA means Question Your Vulnerabilities, Own Risk, Adapt."
 }
 ```
 

@@ -3,9 +3,14 @@ import { buildOrganization } from '@/shared/seo/schema';
 import { canonicalUrl } from '@/shared/seo/metadata';
 import { loadToolSeoByPath } from '@/shared/seo/toolSeoForPrerender';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
+import { ABOUT_PAGE_HEADER, ABOUT_PAGE_SEO } from '@/features/marketing/content/seoContent';
 import { BETA_PAGE_PRERENDER } from '@/features/marketing/content/betaData';
 import { QYVORA_AI_BETA_PRERENDER } from '@/features/marketing/content/qyvoraAiBetaData';
 import { TOOLS } from '@/features/marketing/data/tools/registry';
+import { PATHS } from '@/shared/config/indexableRoutes';
+
+/** Indexable static routes, shared with the Vite build and SEO asset generator. */
+export const PRERENDER_ROUTE_PATHS = PATHS;
 
 const SITE_URL = canonicalUrl('/');
 const DEFAULT_OG_IMAGE = `${SITE_URL}og-image.png`;
@@ -42,7 +47,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     title: 'QYVORA | Africa\'s Offensive Security Platform',
     description: 'Building a strong cybersecurity ecosystem in Africa through offensive security training, penetration testing, and advanced intelligence tools.',
     h1: 'QYVORA | Africa\'s Offensive Security Platform',
-    lead: 'Question Your Vulnerabilities. Own Risk. Adapt. QYVORA is Africa\'s offensive security platform: structured training, hands-on attack labs, professional penetration testing services, and open-source tooling built for operators. Train like a hacker. Build Africa\'s cyber professionals.',
+    lead: `${SITE_CONFIG.brand.nameMeaning} QYVORA is Africa's offensive security platform: structured training, hands-on attack labs, professional penetration testing services, and open-source tooling built for operators. Train like a hacker. Build Africa's cyber professionals.`,
     sections: [
       {
         heading: 'Train Like a Hacker',
@@ -400,10 +405,10 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ...QYVORA_AI_BETA_PRERENDER,
   },
   '/about': {
-    title: 'About | QYVORA',
-    description: 'The team, research collective, security practices, and mission behind QYVORA.',
-    h1: 'Built in Africa, for African defenders.',
-    lead: 'QYVORA is an offensive security training platform and services team. Get to know the people, mission, and security practices driving it.',
+    title: ABOUT_PAGE_SEO.title,
+    description: ABOUT_PAGE_SEO.description,
+    h1: ABOUT_PAGE_HEADER.title,
+    lead: ABOUT_PAGE_HEADER.description,
     sections: [
       {
         heading: 'Security, privacy, and responsible technology',

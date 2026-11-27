@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite --port=5173",
     "build": "vite build",
+    "prebuild": "npm run generate:seo",
+    "generate:seo": "node scripts/generate-seo-assets.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "eslint . --ext .js,.jsx,.cjs,.ts,.tsx",

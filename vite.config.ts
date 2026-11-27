@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import webpConversion from './vite-plugin-webp-conversion';
 import swPrecache from './vite-plugin-sw-precache';
 import { vitePrerenderPlugin } from 'vite-prerender-plugin';
+import { PATHS } from './src/shared/config/indexableRoutes';
 
 // Catch a masked/placeholder API base at build time. The runtime resolver in
 // `src/core/services/apiBase.ts` falls back safely, but the deploy should be
@@ -28,66 +29,7 @@ export default defineConfig(() => ({
     swPrecache(),
     vitePrerenderPlugin({
       renderTarget: '#root',
-      additionalPrerenderRoutes: [
-        '/',
-        '/hpb',
-        '/qose',
-        '/learn',
-        '/simulations',
-        '/simulations/terminal',
-        '/simulations/network-visualizer',
-        '/tools',
-        '/beta',
-        '/beta/qyvora-ai',
-        '/about',
-        '/contact',
-        '/services',
-        '/services/basic-web-application-pentest',
-        '/services/standard-web-application-pentest',
-        '/services/employee-cybersecurity-bootcamp',
-        '/blogs',
-        '/zero-day-market',
-        '/anansi',
-        '/toha3ee',
-        '/jabari',
-        '/aksum',
-        '/sekhmet',
-        '/mansa',
-        '/shaka',
-        '/nzinga',
-        '/qyvora-common',
-        '/amanirenas',
-        '/amina',
-        '/sundiata',
-        '/timbuktu',
-        '/kush',
-        '/imhotep',
-        '/cp',
-        '/team',
-        '/leaderboard',
-        '/leadership',
-        '/faq',
-        '/resources',
-        '/changelog',
-        '/credentials',
-        '/status',
-        '/sitemap',
-        '/terms',
-        '/privacy',
-        '/cookies',
-        '/security',
-        '/refund-policy',
-        '/accessibility',
-        '/acceptable-use',
-        '/blogs/hpb-2026-cohort-case-study',
-        '/blogs/hacker-protocol-bootcamp',
-        '/blogs/anansi-cli',
-        '/blogs/africa-cybersecurity-ecosystem',
-        '/blogs/attackers-discover-companies',
-        '/blogs/africa-needs-cybersecurity-professionals',
-        '/blogs/mapping-attack-surfaces',
-        '/blogs/future-cybersecurity-africa',
-      ],
+      additionalPrerenderRoutes: [...PATHS],
     }),
   ],
 
@@ -132,6 +74,11 @@ export default defineConfig(() => ({
 
           // Lucide icons — large icon set
           if (id.includes('node_modules/lucide-react')) return 'lucide';
+
+          if (id.includes('node_modules/zod')) return 'zod';
+          if (id.includes('node_modules/react-helmet-async')) return 'react-helmet-async';
+          if (id.includes('node_modules/tailwind-merge')) return 'tailwind-merge';
+          if (id.includes('node_modules/clsx')) return 'clsx';
         },
       },
     },

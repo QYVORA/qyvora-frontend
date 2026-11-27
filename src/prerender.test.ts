@@ -1,11 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { prerender } from './prerender';
+import { PRERENDER_ROUTE_PATHS, prerender } from './prerender';
+import { PATHS, NON_INDEXABLE_PUBLIC_ROUTES, ROUTES } from './shared/config/indexableRoutes';
 import { SITE_CONFIG } from './features/marketing/content/siteConfig';
 import { BETA_PAGE_SEO } from './features/marketing/content/betaData';
-import { QYVORA_AI_BETA_SEO } from './features/marketing/content/qyvoraAiBetaData';
+import {
+  QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY,
+  QYVORA_AI_BETA_LABEL,
+  QYVORA_AI_BETA_PRERENDER,
+  QYVORA_AI_BETA_SEO,
+} from './features/marketing/content/qyvoraAiBetaData';
 import { PUBLIC_ROUTES } from './shared/config/routes';
+import { TOOLS } from './features/marketing/data/tools/registry';
+
+const SITE_URL = SITE_CONFIG.brand.siteUrl;
+const forbiddenCommercialTerms =
+  /\b(?:pric(?:e|ing)|plans|buy|subscribe|subscriptions?|checkout|enterprise|paid)\b|\bplan\b(?![-a-z])/i;
+
+const readFile = (relativePath: string): string =>
+  readFileSync(resolve(process.cwd(), relativePath), 'utf8');
+
+const absoluteUrl = (path: string): string => `${SITE_URL}${path === '/' ? '/' : path}`;
 
 describe('prerender — /nzinga', () => {
   it('emits prerendered body and head for the Nzinga tool route', async () => {
@@ -39,9 +55,9 @@ describe('prerender — /nzinga', () => {
     expect(canonical?.props.href).toContain('/nzinga');
   });
 
-  it('lists /nzinga in the build prerender route set', () => {
-    const config = readFileSync(resolve(process.cwd(), 'vite.config.ts'), 'utf8');
-    expect(config).toContain("'/nzinga'");
+  it('lists /nzinga in the indexable route manifest', () => {
+    expect(PRERENDER_ROUTE_PATHS).toContain('/nzinga');
+    expect(readFile('public/sitemap.xml')).toContain(`<loc>${absoluteUrl('/nzinga')}</loc>`);
   });
 });
 
@@ -74,22 +90,18 @@ describe('prerender — beta product discovery', () => {
   });
 
   it('ships the beta route in navigation and sitemap sources', () => {
-    const routeSources = ['vite.config.ts', 'public/sitemap.xml'];
+    expect(PRERENDER_ROUTE_PATHS).toContain(PUBLIC_ROUTES.beta);
+    expect(readFile('public/sitemap.xml')).toContain(`<loc>${absoluteUrl(PUBLIC_ROUTES.beta)}</loc>`);
+
     const configSources = [
       'src/shared/components/layout/publicNav.ts',
       'src/shared/components/layout/PublicNavigation.tsx',
       'src/features/marketing/content/sitemapData.ts',
     ];
 
-    routeSources.forEach((source) => {
-      const contents = readFileSync(resolve(process.cwd(), source), 'utf8');
-      expect(contents).toContain(PUBLIC_ROUTES.beta);
-    });
-
-    configSources.forEach((source) => {
-      const contents = readFileSync(resolve(process.cwd(), source), 'utf8');
-      expect(contents).toMatch(/beta|PUBLIC_BETA_LINK/);
-    });
+    for (const source of configSources) {
+      expect(readFile(source), source).toMatch(/beta|PUBLIC_BETA_LINK/);
+    }
   });
 });
 
@@ -105,10 +117,17 @@ describe('prerender — QYVORA AI beta', () => {
     if (typeof result === 'string') throw new Error('expected a PrerenderResult object');
 
     expect(result.html).toContain('QYVORA AI beta');
+    expect(result.html).toContain(QYVORA_AI_BETA_LABEL);
+    expect(result.html).toContain(QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY);
     expect(result.html).toContain('data-prerender="true"');
     expect(result.html).not.toContain('noindex');
 
     expect(result.head?.title).toBe(QYVORA_AI_BETA_SEO.title);
+
+    const betaCopy = JSON.stringify(QYVORA_AI_BETA_PRERENDER);
+    expect(betaCopy).toContain(QYVORA_AI_BETA_LABEL);
+    expect(betaCopy).toContain(QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY);
+    expect(betaCopy).not.toMatch(forbiddenCommercialTerms);
 
     const elements = Array.from(result.head?.elements ?? []);
     const robots = elements.find((el) => el.type === 'meta' && el.props.name === 'robots');
@@ -119,7 +138,11 @@ describe('prerender — QYVORA AI beta', () => {
   });
 
   it('ships the public beta route in navigation and sitemap sources', () => {
-    const routeSources = ['vite.config.ts', 'public/sitemap.xml'];
+    expect(PRERENDER_ROUTE_PATHS).toContain(PUBLIC_ROUTES.qyvoraAi);
+    expect(readFile('public/sitemap.xml')).toContain(
+      `<loc>${absoluteUrl(PUBLIC_ROUTES.qyvoraAi)}</loc>`,
+    );
+
     const configSources = [
       'src/shared/components/layout/publicNav.ts',
       'src/shared/components/layout/PublicNavigation.tsx',
@@ -127,78 +150,138 @@ describe('prerender — QYVORA AI beta', () => {
       'src/features/marketing/pages/public/ResourcesPage.tsx',
     ];
 
-    routeSources.forEach((source) => {
-      const contents = readFileSync(resolve(process.cwd(), source), 'utf8');
-      expect(contents).toContain(PUBLIC_ROUTES.qyvoraAi);
-    });
+    for (const source of configSources) {
+      expect(readFile(source), source).toMatch(/qyvoraAi|PUBLIC_AI_LINK/);
+    }
 
-    configSources.forEach((source) => {
-      const contents = readFileSync(resolve(process.cwd(), source), 'utf8');
-      expect(contents).toMatch(/qyvoraAi|PUBLIC_AI_LINK/);
-    });
+    expect(readFile('public/robots.txt')).not.toContain('Disallow: /beta');
 
-    const robots = readFileSync(resolve(process.cwd(), 'public/robots.txt'), 'utf8');
-    expect(robots).not.toContain('Disallow: /beta');
-
-    const page = readFileSync(
-      resolve(
-        process.cwd(),
-        'src/features/marketing/pages/public/QyvoraAiBetaPage.tsx',
-      ),
-      'utf8',
-    );
+    const page = readFile('src/features/marketing/pages/public/QyvoraAiBetaPage.tsx');
     expect(page).not.toContain('noindex');
+    expect(page).toContain('VITE_QYVORA_AI_BETA_DOWNLOAD_URL');
+
+    expect(readFile('.env.example')).toContain('VITE_QYVORA_AI_BETA_DOWNLOAD_URL');
   });
 });
 
-const readPrerenderRoutes = (): string[] => {
-  const config = readFileSync(resolve(process.cwd(), 'vite.config.ts'), 'utf8');
-  return Array.from(config.matchAll(/^\s*'(\/[^']*)',$/gm), (match) => match[1]);
-};
+interface SitemapEntry {
+  path: string;
+  lastmod: string;
+  changefreq: string;
+  priority: string;
+}
 
-const readRouteContentRoutes = (): string[] => {
-  const source = readFileSync(resolve(process.cwd(), 'src/prerender.tsx'), 'utf8');
-  return Array.from(source.matchAll(/^ {2}'(\/[^']*)': \{/gm), (match) => match[1]);
-};
-
-const readToolRoutes = (): string[] => {
-  const registry = readFileSync(
-    resolve(process.cwd(), 'src/features/marketing/data/tools/registry.ts'),
-    'utf8',
+const readSitemapEntries = (): SitemapEntry[] => {
+  const entries = Array.from(
+    readFile('public/sitemap.xml').matchAll(
+      /<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<changefreq>([^<]+)<\/changefreq>\s*<priority>([^<]+)<\/priority>\s*<\/url>/g,
+    ),
+    (match) => ({
+      path: match[1].slice(SITE_URL.length),
+      lastmod: match[2],
+      changefreq: match[3],
+      priority: match[4],
+    }),
   );
-  return Array.from(registry.matchAll(/path: '(\/[^']*)'/g), (match) => match[1]);
+
+  for (const entry of entries) {
+    expect(entry.path.startsWith('/')).toBe(true);
+  }
+  return entries;
 };
 
-const readSitemapRoutes = (): string[] => {
-  const sitemap = readFileSync(resolve(process.cwd(), 'public/sitemap.xml'), 'utf8');
-  return Array.from(
-    sitemap.matchAll(/<loc>https:\/\/qyvora\.org(\/[^<]*)<\/loc>/g),
-    (match) => match[1].replace(/\/$/, '') || '/',
+const readLlmsUrls = (): string[] =>
+  Array.from(
+    readFile('public/llms.txt').matchAll(new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/[^\\s)]*`, 'g')),
+    (match) => match[0],
   );
-};
 
-describe('prerender route parity', () => {
-  it('keeps prerender routes, route content, and sitemap in sync', () => {
-    const prerenderRoutes = readPrerenderRoutes();
-    const contentRoutes = readRouteContentRoutes();
-    const toolRoutes = readToolRoutes();
-    const sitemapRoutes = readSitemapRoutes();
+describe('indexable route manifest', () => {
+  it('keeps prerender routes, route content, and sitemap in sync', async () => {
+    const sitemapEntries = readSitemapEntries();
 
-    expect([...new Set(prerenderRoutes)].sort()).toEqual([...new Set(sitemapRoutes)].sort());
-    expect(contentRoutes.filter((route) => !prerenderRoutes.includes(route))).toEqual([]);
-    expect(
-      prerenderRoutes.filter(
-        (route) => !contentRoutes.includes(route) && !toolRoutes.includes(route),
-      ),
-    ).toEqual([]);
+    expect([...PRERENDER_ROUTE_PATHS].sort()).toEqual([...PATHS].sort());
+    expect(sitemapEntries.map((entry) => entry.path).sort()).toEqual([...PATHS].sort());
+    expect(sitemapEntries).toEqual(
+      ROUTES.map(({ path, lastmod, changefreq, priority }) => ({
+        path,
+        lastmod,
+        changefreq,
+        priority,
+      })),
+    );
+
+    for (const path of PATHS) {
+      const result = await prerender({ ssr: true, url: path, route: { url: path } });
+      if (typeof result === 'string') throw new Error(`expected a PrerenderResult object for ${path}`);
+
+      expect(result.html, path).toContain('data-prerender="true"');
+      expect(result.html, path).toMatch(/<h1>[^<]+<\/h1>/);
+
+      const canonical = Array.from(result.head?.elements ?? []).find(
+        (element) => element.type === 'link' && element.props.rel === 'canonical',
+      );
+      expect(canonical?.props.href, path).toBe(absoluteUrl(path));
+      expect(result.head?.title, path).toBeTruthy();
+    }
   });
 
-  it('excludes legacy redirects from indexable routes', () => {
-    const prerenderRoutes = readPrerenderRoutes();
-    const sitemapRoutes = readSitemapRoutes();
+  it('covers every tool registry route', () => {
+    const manifestToolRoutes = ROUTES.filter((route) => route.category === 'tool').map(
+      (route) => route.path,
+    );
 
-    expect(prerenderRoutes).not.toContain('/leaderboard/all');
-    expect(sitemapRoutes).not.toContain('/leaderboard/all');
-    expect(sitemapRoutes.filter((route) => route.startsWith('/courses/'))).toEqual([]);
+    expect(manifestToolRoutes.sort()).toEqual(TOOLS.map((tool) => tool.path).sort());
+    for (const tool of TOOLS) {
+      expect(PATHS, tool.path).toContain(tool.path);
+    }
+  });
+
+  it('keeps dynamic and private routes out of the indexable manifest', () => {
+    expect(PATHS.filter((path) => path.includes(':') || path.includes('*'))).toEqual([]);
+    expect(PATHS.filter((path) => NON_INDEXABLE_PUBLIC_ROUTES.includes(path))).toEqual([]);
+
+    const privatePrefixes = [
+      '/verify',
+      '/qose/payment/callback',
+      '/courses',
+      '/simulations/:slug',
+      '/login',
+      '/register',
+      '/auth/callback',
+      '/change-password',
+      '/dashboard',
+      '/mr-robot',
+    ];
+    expect(
+      PATHS.filter((path) =>
+        privatePrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`)),
+      ),
+    ).toEqual([]);
+
+    expect(PATHS).not.toContain('/leaderboard/all');
+    expect(PATHS.filter((path) => path.startsWith('/courses/'))).toEqual([]);
+    expect(NON_INDEXABLE_PUBLIC_ROUTES).toEqual(
+      expect.arrayContaining([
+        '/verify',
+        '/verify/:credentialId',
+        '/qose/payment/callback',
+        '/courses/*',
+        '/:handle',
+      ]),
+    );
+  });
+
+  it('generates llms.txt URLs only from the manifest', () => {
+    const llms = readFile('public/llms.txt');
+    const urls = readLlmsUrls();
+
+    expect(llms).toContain(SITE_CONFIG.brand.nameMeaning);
+    expect(urls.sort()).toEqual(PATHS.map(absoluteUrl).sort());
+
+    for (const url of urls) {
+      expect(new URL(url).origin).toBe(SITE_URL);
+      expect(NON_INDEXABLE_PUBLIC_ROUTES.includes(new URL(url).pathname)).toBe(false);
+    }
   });
 });

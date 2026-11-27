@@ -1,0 +1,466 @@
+[
+  {
+    "path": "/",
+    "label": "Home",
+    "category": "home",
+    "lastmod": "2026-08-04",
+    "changefreq": "weekly",
+    "priority": "1.00"
+  },
+  {
+    "path": "/hpb",
+    "label": "Hacker Protocol Bootcamp",
+    "category": "learning",
+    "lastmod": "2026-08-04",
+    "changefreq": "weekly",
+    "priority": "0.90"
+  },
+  {
+    "path": "/learn",
+    "label": "Learn",
+    "category": "learning",
+    "lastmod": "2026-08-04",
+    "changefreq": "weekly",
+    "priority": "0.90"
+  },
+  {
+    "path": "/services",
+    "label": "Security services",
+    "category": "service",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.80"
+  },
+  {
+    "path": "/blogs",
+    "label": "Blog",
+    "category": "blog",
+    "lastmod": "2026-08-04",
+    "changefreq": "weekly",
+    "priority": "0.80"
+  },
+  {
+    "path": "/tools",
+    "label": "Open-source tools",
+    "category": "utility",
+    "lastmod": "2026-10-03",
+    "changefreq": "weekly",
+    "priority": "0.80"
+  },
+  {
+    "path": "/beta",
+    "label": "Beta",
+    "category": "utility",
+    "lastmod": "2026-11-26",
+    "changefreq": "weekly",
+    "priority": "0.80"
+  },
+  {
+    "path": "/beta/qyvora-ai",
+    "label": "QYVORA AI beta",
+    "category": "utility",
+    "lastmod": "2026-11-25",
+    "changefreq": "weekly",
+    "priority": "0.80"
+  },
+  {
+    "path": "/simulations",
+    "label": "Simulations",
+    "category": "learning",
+    "lastmod": "2026-08-04",
+    "changefreq": "weekly",
+    "priority": "0.80"
+  },
+  {
+    "path": "/simulations/terminal",
+    "label": "Browser terminal",
+    "category": "learning",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/simulations/network-visualizer",
+    "label": "Network visualizer",
+    "category": "learning",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/services/basic-web-application-pentest",
+    "label": "Basic web application penetration testing",
+    "category": "service",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/services/standard-web-application-pentest",
+    "label": "Standard web application penetration testing",
+    "category": "service",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/services/employee-cybersecurity-bootcamp",
+    "label": "Employee cybersecurity bootcamp",
+    "category": "service",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/blogs/hpb-2026-cohort-case-study",
+    "label": "HPB 2026 cohort case study",
+    "category": "blog",
+    "lastmod": "2026-07-10",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/hacker-protocol-bootcamp",
+    "label": "Hacker Protocol Bootcamp",
+    "category": "blog",
+    "lastmod": "2026-06-20",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/anansi-cli",
+    "label": "Anansi CLI",
+    "category": "blog",
+    "lastmod": "2026-06-20",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/africa-cybersecurity-ecosystem",
+    "label": "Africa's cybersecurity ecosystem",
+    "category": "blog",
+    "lastmod": "2026-06-21",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/attackers-discover-companies",
+    "label": "How attackers discover companies",
+    "category": "blog",
+    "lastmod": "2026-06-22",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/africa-needs-cybersecurity-professionals",
+    "label": "Africa needs cybersecurity professionals",
+    "category": "blog",
+    "lastmod": "2026-06-23",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/mapping-attack-surfaces",
+    "label": "Mapping attack surfaces",
+    "category": "blog",
+    "lastmod": "2026-06-24",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/blogs/future-cybersecurity-africa",
+    "label": "The future of cybersecurity in Africa",
+    "category": "blog",
+    "lastmod": "2026-06-25",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/zero-day-market",
+    "label": "Zero Day Market",
+    "category": "utility",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/toha3ee",
+    "label": "toha3ee",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/anansi",
+    "label": "anansi",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/jabari",
+    "label": "jabari",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/aksum",
+    "label": "aksum",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/shaka",
+    "label": "shaka",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/nzinga",
+    "label": "nzinga",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/sekhmet",
+    "label": "sekhmet",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/mansa",
+    "label": "mansa",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/amanirenas",
+    "label": "amanirenas",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/sundiata",
+    "label": "sundiata",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/timbuktu",
+    "label": "timbuktu",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/kush",
+    "label": "kush",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/imhotep",
+    "label": "imhotep",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/qyvora-common",
+    "label": "qyvora-common",
+    "category": "tool",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/amina",
+    "label": "amina",
+    "category": "tool",
+    "lastmod": "2026-11-25",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/team",
+    "label": "Team",
+    "category": "company",
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/leadership",
+    "label": "Leadership",
+    "category": "company",
+    "lastmod": "2026-11-25",
+    "changefreq": "monthly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/leaderboard",
+    "label": "Leaderboard",
+    "category": "utility",
+    "lastmod": "2026-08-04",
+    "changefreq": "weekly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/faq",
+    "label": "FAQ",
+    "category": "utility",
+    "lastmod": "2026-11-05",
+    "changefreq": "monthly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/resources",
+    "label": "Cheat sheets and resources",
+    "category": "utility",
+    "lastmod": "2026-11-05",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/changelog",
+    "label": "Tool changelog",
+    "category": "utility",
+    "lastmod": "2026-11-05",
+    "changefreq": "weekly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/credentials",
+    "label": "Credentials",
+    "category": "utility",
+    "lastmod": "2026-11-05",
+    "changefreq": "monthly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/status",
+    "label": "System status",
+    "category": "utility",
+    "lastmod": "2026-11-05",
+    "changefreq": "daily",
+    "priority": "0.40"
+  },
+  {
+    "path": "/sitemap",
+    "label": "Human-readable sitemap",
+    "category": "utility",
+    "lastmod": "2026-11-05",
+    "changefreq": "monthly",
+    "priority": "0.20"
+  },
+  {
+    "path": "/terms",
+    "label": "Terms of service",
+    "category": "legal",
+    "lastmod": "2026-08-04",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  },
+  {
+    "path": "/qose",
+    "label": "Offensive Security Engineer Bootcamp",
+    "category": "learning",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.60"
+  },
+  {
+    "path": "/about",
+    "label": "About",
+    "category": "company",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/contact",
+    "label": "Contact",
+    "category": "company",
+    "lastmod": "2026-10-03",
+    "changefreq": "yearly",
+    "priority": "0.40"
+  },
+  {
+    "path": "/cp",
+    "label": "CyberPoints",
+    "category": "learning",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.50"
+  },
+  {
+    "path": "/privacy",
+    "label": "Privacy policy",
+    "category": "legal",
+    "lastmod": "2026-11-05",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  },
+  {
+    "path": "/cookies",
+    "label": "Cookie policy",
+    "category": "legal",
+    "lastmod": "2026-11-05",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  },
+  {
+    "path": "/security",
+    "label": "Security and responsible disclosure",
+    "category": "legal",
+    "lastmod": "2026-11-05",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  },
+  {
+    "path": "/refund-policy",
+    "label": "Refund and cancellation policy",
+    "category": "legal",
+    "lastmod": "2026-11-05",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  },
+  {
+    "path": "/accessibility",
+    "label": "Accessibility statement",
+    "category": "legal",
+    "lastmod": "2026-11-05",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  },
+  {
+    "path": "/acceptable-use",
+    "label": "Acceptable use and community guidelines",
+    "category": "legal",
+    "lastmod": "2026-11-05",
+    "changefreq": "yearly",
+    "priority": "0.30"
+  }
+]

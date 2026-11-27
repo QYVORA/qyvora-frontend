@@ -23,7 +23,8 @@ QYVORA Frontend uses Vite 6 as its build tool with TypeScript, ESLint, and Tailw
 
 ```bash
 npm run dev          # Vite dev server on port 5173
-npm run build        # Production build to dist/
+npm run generate:seo # Regenerate sitemap.xml and llms.txt from the route manifest
+npm run build        # Runs prebuild (generate:seo), then Vite build to dist/
 npm run preview      # Preview production build
 npm run clean        # Remove dist/
 npm run lint         # ESLint check
@@ -41,7 +42,8 @@ npm run test:watch   # Vitest watch mode
 1. `@vitejs/plugin-react` — React Fast Refresh
 2. `@tailwindcss/vite` — Tailwind CSS v4 integration
 3. `vite-plugin-webp-conversion` — Image optimization
-4. `vite-prerender-plugin` — Static prerendering for public routes
+4. `vite-plugin-sw-precache` — Hashed service-worker precache
+5. `vite-prerender-plugin` — Static prerendering for public routes
 
 ### Path Aliases
 
@@ -62,22 +64,25 @@ All imports use `@/` prefix: `import X from '@/shared/components/X'`
 
 - Target: ES2020
 - Minification: esbuild
-- No sourcemaps
-- Chunk size warning: 800KB
+- Sourcemaps: `hidden` (generated, not exposed to browsers)
+- Chunk size warning: 1800 KB
 
 ## Prerendering (Static SEO)
 
 Public routes are prerendered to static `dist/<route>/index.html` files by `vite-prerender-plugin`.
 
 **Sources:**
-- `vite.config.ts` → `vitePrerenderPlugin({ additionalPrerenderRoutes })` — the route list.
-- `src/prerender.tsx` → exports `prerender()` — injects per-route `<title>`, description, canonical, OG/Twitter, JSON-LD, and a `<noscript>` shell into each route's HTML.
+- `src/shared/config/indexableRoutes.json` — the single source of truth for the 58 indexable routes and their sitemap metadata.
+- `src/shared/config/indexableRoutes.ts` — typed `PATHS`, `ROUTES` and explicit `NON_INDEXABLE_PUBLIC_ROUTES`.
+- `vite.config.ts` → `vitePrerenderPlugin({ additionalPrerenderRoutes: [...PATHS] })` — no inline route list.
+- `src/prerender.tsx` → exports `PRERENDER_ROUTE_PATHS` and `prerender()` — injects per-route `<title>`, description, canonical, OG/Twitter, JSON-LD, and crawler-visible `<main>` content into each route's HTML.
+- `scripts/generate-seo-assets.mjs` → deterministic `public/sitemap.xml` and `public/llms.txt` generation from the manifest and `SITE_CONFIG`.
 
 **Rules:**
-- Keep `additionalPrerenderRoutes` (vite.config.ts), `routeContent` (prerender.tsx), and `public/sitemap.xml` in sync.
-- Only prerender indexable public pages — never auth/dashboard/admin routes.
+- Add or remove routes only in the manifest, then run `npm run generate:seo`; `prebuild` does this before every build.
+- Only prerender indexable public pages — never auth, admin, student, verification, callback or dynamic routes.
 - JSON-LD scripts must use the `children` field, not `props.innerHTML` (the plugin serializes props as literal attributes).
-- `index.html` must stay thin — no fallback title/description/OG/Twitter (they duplicate the prerendered head and win as "first" tags).
+- `index.html` must stay thin — no fallback title/description/OG/Twitter (they duplicate the prerendered head and win as "first" tags). No `<noscript>` shell is injected.
 
 See **[SEO.md](SEO.md)** for the full SEO architecture.
 
@@ -86,6 +91,7 @@ See **[SEO.md](SEO.md)** for the full SEO architecture.
 **Source:** `tsconfig.json`
 
 - Strict mode enabled
+- `resolveJsonModule` enabled for the route manifest
 - Path alias: `@/*` → `src/*`
 - Includes: `src/**/*.ts`, `src/**/*.tsx`
 - Excludes: `node_modules`, `dist`
