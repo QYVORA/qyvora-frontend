@@ -184,17 +184,19 @@ Use `PageHero` for a public page header. It is full width by default, has no car
 
 Defaults for `FinalCtaCard`:
 
-- Width: full section width. No page `max-w-*`.
+- Width: one centered `wc-cta` wrapper. No page `max-w-*`.
 - Surface: one `Card`. No nested cards.
+- Kicker: optional. Sentence-case title stays outside the kicker.
 - Title: required. Sentence case. Weight 700.
 - Description: optional. One short sentence.
 - Primary CTA: required. One `Button`. Use `primaryHref` for links. Use `onPrimaryClick` for dialog actions. Keep the label on one line unless it needs `wrap`.
 - Destination: `primaryHref` must be a live route, an `http(s)` URL, `mailto:`, or `tel:`. `primaryHref="#"` is not allowed.
 - Secondary CTA: omitted by default.
-- Media: none by default. Public pages may pass the shared `final-cta-dobia` scene as `background`. Do not add a scrim over it.
+- Media: none by default. Public pages may pass the shared `final-cta-dobia` scene as `background`.
+- Background variant: one image, one `bg-canvas/70` scrim, `min-h-[360px] md:min-h-[400px]`, and generous vertical padding. Do not add another scrim or overlay.
 - Badge or icon: none by default.
-- Alignment: left on all breakpoints.
-- Padding: `var(--app-card-pad)`.
+- Alignment: left for the compact variant. The background variant centers from `md`.
+- Padding: `var(--app-card-pad)` for the compact variant. The background variant owns its own padding.
 - Radius: `rounded-2xl`.
 
 Placement:
@@ -204,7 +206,7 @@ Placement:
 - Place it before the footer.
 - Do not place it above primary content.
 - Do not place it inside another section.
-- Do not add `wc-cta` or another width constraint.
+- Do not add another width constraint; the component owns `wc-cta`.
 
 ## CTA destinations
 

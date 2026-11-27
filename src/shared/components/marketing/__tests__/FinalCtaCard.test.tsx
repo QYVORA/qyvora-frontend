@@ -19,8 +19,10 @@ describe('FinalCtaCard', () => {
     );
 
     const root = container.firstElementChild as HTMLElement;
-    expect(root).toHaveClass('w-full', 'rounded-2xl');
-    expect(root.className).not.toMatch(/max-w-/);
+    expect(root).toHaveClass('wc-cta', 'w-full');
+    const card = root.firstElementChild as HTMLElement;
+    expect(card).toHaveClass('w-full', 'rounded-2xl');
+    expect(card.className).not.toMatch(/max-w-/);
     expect(container.querySelector('img')).toBeNull();
 
     const primary = screen.getByRole('link', { name: 'Browse labs' });
@@ -33,6 +35,22 @@ describe('FinalCtaCard', () => {
     expect(
       screen.getAllByRole('link').filter((link) => link.getAttribute('data-variant') === 'primary'),
     ).toHaveLength(1);
+  });
+
+  it('renders the kicker outside the heading', () => {
+    render(
+      <MemoryRouter>
+        <FinalCtaCard
+          kicker="Join the platform"
+          title="Start learning"
+          primaryLabel="Browse labs"
+          primaryHref="/learn?tab=labs"
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Join the platform').tagName).toBe('P');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Start learning');
   });
 
   it('uses the shared mapped scene when a background is provided', () => {
@@ -48,7 +66,10 @@ describe('FinalCtaCard', () => {
     );
 
     const wrapper = container.firstElementChild as HTMLElement;
+    expect(wrapper).toHaveClass('wc-cta');
     expect(wrapper).toHaveAttribute('data-theme-persist', 'dark');
+    const card = wrapper.firstElementChild as HTMLElement;
+    expect(card).toHaveClass('min-h-[360px]', 'md:min-h-[400px]');
     const image = container.querySelector('img') as HTMLImageElement;
     expect(image).toHaveAttribute('src', '/cta.webp');
     expect(image).toHaveAttribute('aria-hidden', 'true');

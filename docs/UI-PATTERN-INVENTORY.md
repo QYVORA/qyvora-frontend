@@ -379,7 +379,7 @@ Shared title primitive used across public inner pages and the student/admin dash
 
 **Implementation**: `src/shared/components/marketing/FinalCtaCard.tsx`
 
-`FinalCtaCard` is the single final-CTA owner. Pass the shared scene as `background`. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed.
+`FinalCtaCard` is the single final-CTA owner. It owns one centered `wc-cta` wrapper and gives the `background` variant a full composition with a scrim and a 360px minimum height. Pass the shared scene as `background`. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed.
 
 ---
 
@@ -444,7 +444,7 @@ Applied as className on component root or inner wrapper. Never ad-hoc `max-w-*` 
 | Class | Max-width | Usage |
 |-------|-----------|-------|
 | `.wc-prose` | `42rem` | Narrative text, lesson body |
-| `.wc-cta` | `64rem` | Legacy final CTA and programme cards. `FinalCtaCard` uses full width. |
+| `.wc-cta` | `64rem` | Final CTA and programme cards. `FinalCtaCard` applies it internally. |
 | `.wc-code` | `52rem` | Code blocks, fenced code |
 | `.wc-terminal` | `56rem` | Terminal/CLI displays |
 | `.wc-diagram` | `52rem` | Flow diagrams, kill-chain |

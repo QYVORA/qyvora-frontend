@@ -1,9 +1,11 @@
 import React from 'react';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
+import { cn } from '@/shared/utils/cn';
 
 interface FinalCtaCardProps {
   title: React.ReactNode;
+  kicker?: React.ReactNode;
   description?: React.ReactNode;
   primaryLabel: React.ReactNode;
   /** Live internal route, http(s) URL, mailto, or tel destination. */
@@ -36,6 +38,7 @@ const destinationFor = (target: string): Destination | null => {
  */
 export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   title,
+  kicker,
   description,
   primaryLabel,
   primaryHref,
@@ -57,22 +60,52 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   if (!primary) return null;
 
   const card = (
-    <Card className="relative w-full overflow-hidden rounded-2xl p-[var(--app-card-pad)]">
-      {background && (
-        <img
-          src={background}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
-        />
+    <Card
+      className={cn(
+        'relative flex w-full flex-col justify-center overflow-hidden rounded-2xl',
+        background
+          ? 'min-h-[360px] px-6 py-14 md:min-h-[400px] md:px-12 md:py-16'
+          : 'p-[var(--app-card-pad)]',
       )}
-      <div className="relative flex flex-col gap-3">
-        <h2 className="type-h2 text-text-primary">{title}</h2>
+    >
+      {background && (
+        <>
+          <img
+            src={background}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
+        </>
+      )}
+      <div
+        className={cn(
+          'relative flex flex-col',
+          background
+            ? 'items-start gap-4 md:items-center md:gap-6 md:text-center'
+            : 'gap-3',
+        )}
+      >
+        {kicker && (
+          <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
+            {kicker}
+          </p>
+        )}
+        <h2 className={cn('type-h2 text-text-primary', background && 'text-3xl md:text-5xl')}>
+          {title}
+        </h2>
         {description && <p className="type-body text-text-secondary">{description}</p>}
-        <div className="flex flex-wrap items-center gap-3">
+        <div
+          className={cn(
+            'flex flex-wrap items-center gap-3',
+            background && 'md:justify-center',
+          )}
+        >
           <Button
             {...primary}
             variant="primary"
+            size={background ? 'lg' : 'md'}
             icon={primaryIcon}
             trailingIcon={primaryTrailingIcon}
           >
@@ -82,6 +115,7 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
             <Button
               {...secondary}
               variant="secondary"
+              size={background ? 'lg' : 'md'}
               icon={secondaryIcon}
               trailingIcon={secondaryTrailingIcon}
             >
@@ -93,11 +127,11 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
     </Card>
   );
 
-  return background ? (
-    <div data-theme-persist="dark" className="w-full">
+  return (
+    <div className="wc-cta w-full" data-theme-persist={background ? 'dark' : undefined}>
       {card}
     </div>
-  ) : card;
+  );
 };
 
 export default FinalCtaCard;
