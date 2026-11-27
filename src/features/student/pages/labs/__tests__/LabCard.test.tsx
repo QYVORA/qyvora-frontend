@@ -39,9 +39,10 @@ describe('LabCard', () => {
     expect(screen.getByText(/Escalate from user to root/)).toBeTruthy();
   });
 
-  it('renders CP reward', () => {
-    renderCard();
-    expect(screen.getByText('150 CP')).toBeTruthy();
+  it('renders CP reward with the official logo', () => {
+    const { container } = renderCard();
+    expect(screen.getByRole('img', { name: '150 CP' })).toBeInTheDocument();
+    expect(container.querySelector('img[src*="cyber-points-logo"]')).toBeInTheDocument();
   });
 
   it('renders Start button', () => {

@@ -3,6 +3,7 @@ import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
 import Textarea from '@/shared/components/ui/Textarea';
+import { Notice } from '@/shared/components/ui';
 import { fetchExamQuestions, submitExamAnswer } from '@/core/services/exams';
 import type { ExamAnswerResponse, ExamQuestion } from '@/core/services/responseSchemas';
 
@@ -113,10 +114,14 @@ export function PracticalExamPanel({ roomId, title = 'Practical exam' }: Practic
                     Submit answer
                   </Button>
                   {result && (
-                    <p role="status" className="text-sm text-text-secondary">
-                      {result.correct ? 'Correct' : 'Not quite'}
+                    <Notice
+                      type={result.success === false ? 'error' : result.correct ? 'success' : 'warning'}
+                      title={result.correct ? 'Correct' : 'Retry'}
+                      className="min-w-0 flex-1"
+                    >
+                      {result.correct ? 'Correct answer accepted.' : 'Not quite'}
                       {result.message ? ` — ${result.message}` : ''}
-                    </p>
+                    </Notice>
                   )}
                 </div>
               </li>
