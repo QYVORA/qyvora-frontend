@@ -3,7 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PageHero from '@/shared/components/ui/PageHero';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import Button from '@/shared/components/ui/Button';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
 import { Card } from '@/shared/components/ui/Card';
@@ -31,15 +32,18 @@ const ProductCard: React.FC<{ product: PublicProductEntry }> = ({ product }) => 
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center">
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center">
             {product.logo ? (
               <img
                 src={product.logo}
                 alt={`${product.name} logo`}
+                width={80}
+                height={80}
+                loading="lazy"
                 className="h-full w-full object-contain"
               />
             ) : (
-              <Icon className="h-7 w-7 text-accent" aria-hidden="true" />
+              <Icon className="h-8 w-8 text-accent" aria-hidden="true" />
             )}
           </span>
           <div className="min-w-0">
@@ -66,11 +70,10 @@ const BetaPage: React.FC = () => (
   <div className="w-full bg-canvas">
     <SEO title={BETA_PAGE_SEO.title} description={BETA_PAGE_SEO.description} />
     <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-      <PageHeader
+      <PageHero
         kicker={BETA_PAGE_COPY.kicker}
         title={BETA_PAGE_COPY.title}
         description={BETA_PAGE_COPY.description}
-        metadata={<span className="type-meta text-text-muted">{BETA_PAGE_COPY.statusSummary}</span>}
         actions={
           <>
             <Button to={PUBLIC_ROUTES.qyvoraAi} size="lg">
@@ -81,7 +84,11 @@ const BetaPage: React.FC = () => (
             </Button>
           </>
         }
-      />
+      >
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span className="type-meta text-text-muted">{BETA_PAGE_COPY.statusSummary}</span>
+        </div>
+      </PageHero>
 
       {BETA_PRODUCT_GROUPS.map((group) => (
         <section key={group.id} aria-labelledby={`beta-${group.id}`} className="mt-12">
@@ -103,6 +110,17 @@ const BetaPage: React.FC = () => (
           </div>
         </section>
       ))}
+
+      <div className="mt-14">
+        <FinalCtaCard
+          title="Keep exploring QYVORA."
+          description="Browse the tool catalogue, or open the QYVORA AI beta."
+          primaryLabel={BETA_PAGE_COPY.actions.allTools}
+          primaryHref={PUBLIC_ROUTES.tools}
+          secondaryLabel={BETA_PAGE_COPY.actions.qyvoraAi}
+          secondaryHref={PUBLIC_ROUTES.qyvoraAi}
+        />
+      </div>
     </PublicContainer>
   </div>
 );

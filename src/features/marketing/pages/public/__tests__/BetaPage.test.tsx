@@ -29,6 +29,14 @@ describe('BetaPage', () => {
     expect(screen.queryByRole('heading', { name: 'ANANSI' })).toBeNull();
   });
 
+  it('uses the real QYVORA AI logo instead of a fallback icon', () => {
+    renderBeta();
+
+    const logo = screen.getByRole('img', { name: 'QYVORA AI beta logo' });
+    expect(logo).toHaveAttribute('src', '/images/qyvora-ai-main-logo.webp');
+    expect(logo).toHaveClass('object-contain');
+  });
+
   it('does not present internal packages as standalone public products', () => {
     renderBeta();
 

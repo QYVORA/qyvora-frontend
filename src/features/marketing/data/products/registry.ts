@@ -1,4 +1,4 @@
-import { ChartNoAxesCombined, Library, Sparkles, type LucideIcon } from 'lucide-react';
+import { ChartNoAxesCombined, Library, type LucideIcon } from 'lucide-react';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
 import type { ReadinessStatus } from '@/shared/components/ui/ReadinessBadge';
 import { TOOLS } from '@/features/marketing/data/tools/registry';
@@ -62,7 +62,8 @@ const qyvoraAiProduct: PublicProductEntry = {
   description:
     'A single Linux binary with the QYVORA framework bundle embedded for planning, triage, suggestions, and terminal chat.',
   category: 'AI and intelligence tools',
-  fallbackIcon: Sparkles,
+  logo: '/images/qyvora-ai-main-logo.webp',
+  fallbackIcon: ChartNoAxesCombined,
   status: 'BETA',
   accessType: 'public',
   route: PUBLIC_ROUTES.qyvoraAi,

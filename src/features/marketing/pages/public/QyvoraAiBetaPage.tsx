@@ -13,15 +13,12 @@ import { PUBLIC_ROUTES } from '@/shared/config/routes';
 import {
   QYVORA_AI_BETA_CHECKSUMS,
   QYVORA_AI_BETA_COPY,
-  QYVORA_AI_BETA_FRAMEWORKS,
+  QYVORA_AI_BETA_LABEL,
+  QYVORA_AI_BETA_RELATED_PRODUCTS,
   QYVORA_AI_BETA_SEO,
   QYVORA_AI_BETA_VERSION,
   resolveQyvoraAiBetaDownloadUrls,
 } from '@/features/marketing/content/qyvoraAiBetaData';
-import {
-  getBetaFrameworkProduct,
-  type PublicProductEntry,
-} from '@/features/marketing/data/products/registry';
 
 const configuredBinaryUrl = String(
   import.meta.env.VITE_QYVORA_AI_BETA_DOWNLOAD_URL || '',
@@ -32,10 +29,7 @@ const { binaryUrl, archiveUrl, checksumUrl, installScriptUrl } =
 
 const buildChecksum = QYVORA_AI_BETA_CHECKSUMS.binary;
 const archiveChecksum = QYVORA_AI_BETA_CHECKSUMS.archive;
-const frameworks = QYVORA_AI_BETA_FRAMEWORKS;
-const embeddedFrameworkProducts = frameworks
-  .map((slug) => getBetaFrameworkProduct(slug))
-  .filter((product): product is PublicProductEntry => Boolean(product));
+const embeddedFrameworkProducts = QYVORA_AI_BETA_RELATED_PRODUCTS;
 
 type PlatformKey = 'linux' | 'darwin' | 'windows';
 
@@ -207,7 +201,13 @@ const QyvoraAiBetaPage: React.FC = () => {
             description={QYVORA_AI_BETA_COPY.description}
             metadata={
               <>
-                <ReadinessBadge status="BETA" />
+                <Badge
+                  variant="warning"
+                  pill
+                  className="text-[10px] font-bold uppercase tracking-[0.08em]"
+                >
+                  {QYVORA_AI_BETA_LABEL}
+                </Badge>
                 <Badge variant="accent" pill>
                   {QYVORA_AI_BETA_COPY.badges.platform}
                 </Badge>
@@ -237,23 +237,18 @@ const QyvoraAiBetaPage: React.FC = () => {
             }
           />
 
-          <Card className="relative flex min-h-[240px] items-center justify-center overflow-hidden p-6">
-            <span className="absolute left-4 top-4">
-              <Badge variant="accent" pill>
-                QYVORA AI
-              </Badge>
-            </span>
+          <div className="flex min-h-[240px] items-center justify-center p-6">
             <picture>
               <source srcSet="/images/qyvora-ai-main-logo.webp" type="image/webp" />
               <img
                 src="/images/qyvora-ai-main-logo.png"
                 alt="QYVORA AI logo"
-                width={200}
-                height={200}
-                className="h-auto w-full max-w-[200px] object-contain"
+                width={320}
+                height={320}
+                className="h-auto w-full max-w-[320px] object-contain"
               />
             </picture>
-          </Card>
+          </div>
         </div>
 
         <Card className="mt-8 flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
@@ -357,7 +352,13 @@ const QyvoraAiBetaPage: React.FC = () => {
                 <dt className="text-text-muted">
                   {QYVORA_AI_BETA_COPY.details.embeddedFrameworks}
                 </dt>
-                <dd className="font-mono text-text-primary">{frameworks.length}</dd>
+                <dd className="font-mono text-text-primary">
+                  {QYVORA_AI_BETA_COPY.details.embeddedFrameworksValue}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-text-muted">{QYVORA_AI_BETA_COPY.details.source}</dt>
+                <dd className="break-all font-mono text-xs text-text-primary">{binaryUrl}</dd>
               </div>
               <div>
                 <dt className="text-text-muted">{QYVORA_AI_BETA_COPY.details.binaryChecksum}</dt>
