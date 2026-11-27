@@ -1,0 +1,75 @@
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import FinalCtaCard from '../FinalCtaCard';
+
+describe('FinalCtaCard', () => {
+  it('renders a full-width rounded card with one primary action', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <FinalCtaCard
+          title="Ready for your next lab?"
+          description="Pick a lab and start practising now."
+          primaryLabel="Browse labs"
+          primaryHref="/learn?tab=labs"
+          secondaryLabel="See the beta download"
+          secondaryHref="/beta/qyvora-ai"
+        />
+      </MemoryRouter>,
+    );
+
+    const root = container.firstElementChild as HTMLElement;
+    expect(root).toHaveClass('w-full', 'rounded-2xl');
+    expect(root.className).not.toMatch(/max-w-/);
+    expect(container.querySelector('img')).toBeNull();
+
+    const primary = screen.getByRole('link', { name: 'Browse labs' });
+    expect(primary).toHaveAttribute('href', '/learn?tab=labs');
+    expect(primary).toHaveAttribute('data-variant', 'primary');
+    expect(screen.getByRole('link', { name: 'See the beta download' })).toHaveAttribute(
+      'href',
+      '/beta/qyvora-ai',
+    );
+    expect(
+      screen.getAllByRole('link').filter((link) => link.getAttribute('data-variant') === 'primary'),
+    ).toHaveLength(1);
+  });
+
+  it('supports external destinations without dead links', () => {
+    render(
+      <FinalCtaCard
+        title="Read the docs"
+        primaryLabel="Open docs"
+        primaryHref="https://qyvora.org/docs"
+      />,
+    );
+
+    const link = screen.getByRole('link', { name: 'Open docs' });
+    expect(link).toHaveAttribute('href', 'https://qyvora.org/docs');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('supports an action-only primary button', () => {
+    const onPrimaryClick = vi.fn();
+    render(
+      <FinalCtaCard
+        title="Request an assessment"
+        primaryLabel="Start request"
+        onPrimaryClick={onPrimaryClick}
+      />,
+    );
+
+    const button = screen.getByRole('button', { name: 'Start request' });
+    fireEvent.click(button);
+    expect(onPrimaryClick).toHaveBeenCalledOnce();
+  });
+
+  it('does not render a card for a dead primary destination', () => {
+    const { container } = render(
+      <FinalCtaCard title="No destination" primaryLabel="Go" primaryHref="#" />,
+    );
+
+    expect(container.firstElementChild).toBeNull();
+  });
+});

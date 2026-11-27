@@ -1,14 +1,14 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Target, FileText, CheckCircle2, Shield } from 'lucide-react';
+import { Target, FileText, Shield } from 'lucide-react';
 import { IconArrowRight, IconArrowLeft, IconCheck } from '@/shared/components/icons';
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
-import { DottedMapOverlay, SimpleHeading } from '@/shared/components/ui';
+import { SimpleHeading } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import { REQUEST_ASSESSMENT_LABEL, PENTEST_PHILOSOPHY, SERVICES, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
+import { REQUEST_ASSESSMENT_LABEL, SERVICES, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
 import { buildService } from '@/shared/seo/schema';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import RelatedContentSection, { type RelatedItem } from '@/shared/components/RelatedContentSection';
@@ -44,12 +44,21 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
           description={svc.overview}
           actions={
             <>
-              <Button onClick={() => openServiceRequestModal(svc.title)} size="lg">
-                {REQUEST_ASSESSMENT_LABEL} <IconArrowRight className="h-4 w-4" />
+              <Button
+                onClick={() => openServiceRequestModal(svc.title)}
+                size="lg"
+                trailingIcon={<IconArrowRight className="h-4 w-4" />}
+              >
+                {REQUEST_ASSESSMENT_LABEL}
               </Button>
-              <Link to="/services" className="btn-secondary inline-flex items-center justify-center gap-2.5">
-                <IconArrowLeft className="h-4 w-4" /> All Services
-              </Link>
+              <Button
+                to="/services"
+                variant="secondary"
+                size="lg"
+                icon={<IconArrowLeft className="h-4 w-4" />}
+              >
+                All Services
+              </Button>
             </>
           }
         />
@@ -273,32 +282,18 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
             </div>
           </ScrollReveal>
 
-          {/* ── SECTION 6: CTA ──────────────────────────────────────────
-              Premium CTA block with dotted map background
-          ──────────────────────────────────────────────────────────────── */}
           <ScrollReveal>
-            <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-accent/40 bg-accent/5 px-6 py-14 md:px-12 md:py-16">
-              <DottedMapOverlay className="rounded-2xl" />
-              <div className="relative flex flex-col items-start gap-6 text-left md:items-center md:text-center">
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">
-                  {PENTEST_PHILOSOPHY.heading}
-                </span>
-                <h3 className="text-3xl font-bold tracking-tight text-text-primary md:text-4xl">
-                  Ready to get started?
-                </h3>
-                <p className="max-w-xl font-mono text-base leading-relaxed text-text-secondary">
-                  Request an assessment or explore the full range of services.
-                </p>
-                <div className="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-                  <Button onClick={() => openServiceRequestModal(svc.title)} size="lg">
-                    {REQUEST_ASSESSMENT_LABEL} <IconArrowRight className="h-4 w-4" />
-                  </Button>
-                  <Link to="/services" className="btn-secondary inline-flex items-center justify-center gap-2.5">
-                    <IconArrowLeft className="h-4 w-4" /> All Services
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <FinalCtaCard
+              title="Ready to get started?"
+              description="Request an assessment or explore the full range of services."
+              primaryLabel={REQUEST_ASSESSMENT_LABEL}
+              primaryHref="#"
+              onPrimaryClick={() => openServiceRequestModal(svc.title)}
+              primaryTrailingIcon={<IconArrowRight className="h-4 w-4" />}
+              secondaryLabel="All Services"
+              secondaryHref="/services"
+              secondaryIcon={<IconArrowLeft className="h-4 w-4" />}
+            />
           </ScrollReveal>
 
           {/* ── Related services ─────────────────────────────────────────── */}

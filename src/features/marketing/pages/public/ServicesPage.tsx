@@ -2,10 +2,12 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PageHero from '@/shared/components/ui/PageHero';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 import { SERVICES, REQUEST_ASSESSMENT_LABEL, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
 import { SERVICES_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
@@ -14,7 +16,7 @@ const ServicesPage = () => {
     <div className="min-h-dvh w-full bg-canvas">
       <SEO {...SERVICES_PAGE_COPY.seo} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
+        <PageHero
           {...SERVICES_PAGE_COPY.header}
           actions={
             <Button onClick={() => openServiceRequestModal(SERVICES_PAGE_COPY.assessmentSource)} size="lg">
@@ -28,6 +30,17 @@ const ServicesPage = () => {
           {SERVICES.map((svc) => (
             <ServiceCard key={svc.id} svc={svc} />
           ))}
+        </div>
+
+        <div className="mt-14">
+          <FinalCtaCard
+            title="Need a security assessment?"
+            description="Reach the operations desk with your requirements."
+            primaryLabel="Contact us"
+            primaryHref={PUBLIC_ROUTES.contact}
+            secondaryLabel="Explore learning"
+            secondaryHref={PUBLIC_ROUTES.learn}
+          />
         </div>
       </PublicContainer>
     </div>
