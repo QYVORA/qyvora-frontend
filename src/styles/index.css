@@ -748,40 +748,40 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-accent text-on-accent rounded-xl px-7 py-3 cursor-pointer hover:brightness-110 active:scale-95;
+    @apply bg-accent text-on-accent cursor-pointer hover:brightness-110 active:brightness-95;
     border-style: solid;
     border-color: var(--color-on-accent);
     border-width: var(--btn-border-width);
     font-weight: var(--btn-font-weight);
     text-transform: var(--btn-transform);
     letter-spacing: var(--btn-tracking);
-    transition-property: filter, transform, background-color, color, border-color, box-shadow;
+    transition-property: filter, transform, background-color, color, border-color;
     transition-duration: var(--dur-base);
     transition-timing-function: var(--ease-smooth);
   }
 
   .btn-secondary {
-    @apply bg-bg-elevated text-accent-text rounded-xl px-7 py-3 cursor-pointer hover:bg-bg-card active:scale-95;
+    @apply bg-bg-elevated text-accent-text cursor-pointer hover:bg-bg-card active:brightness-95;
     border-style: solid;
     border-width: 1px;
     border-color: var(--color-border);
     font-weight: var(--btn-font-weight);
     text-transform: var(--btn-transform);
     letter-spacing: var(--btn-tracking);
-    transition-property: filter, transform, background-color, color, border-color, box-shadow;
+    transition-property: filter, transform, background-color, color, border-color;
     transition-duration: var(--dur-base);
     transition-timing-function: var(--ease-smooth);
   }
 
   .btn-danger {
-    @apply bg-danger/10 text-danger rounded-xl px-7 py-3 cursor-pointer hover:bg-danger/20 active:scale-95;
+    @apply bg-danger/10 text-danger cursor-pointer hover:bg-danger/20 active:brightness-95;
     border-style: solid;
     border-width: 1px;
     border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
     font-weight: var(--btn-font-weight);
     text-transform: var(--btn-transform);
     letter-spacing: var(--btn-tracking);
-    transition-property: filter, transform, background-color, color, border-color, box-shadow;
+    transition-property: filter, transform, background-color, color, border-color;
     transition-duration: var(--dur-base);
     transition-timing-function: var(--ease-smooth);
   }
@@ -1607,6 +1607,14 @@ html.qyvora-cursor .cursor-help {
   --btn-font-weight: 500;
   --btn-transform: none;
   --btn-tracking: 0;
+  --button-height-sm: 44px;
+  --button-height-md: 44px;
+  --button-height-lg: 48px;
+  --button-pad-x-sm: 14px;
+  --button-pad-x-md: 18px;
+  --button-pad-x-lg: 22px;
+  --button-gap: 8px;
+  --button-icon-size: 16px;
 
   /* Surface ladder aliases. */
   --app-page: var(--color-canvas);
@@ -1676,10 +1684,42 @@ html.qyvora-cursor .cursor-help {
 :root .btn-primary,
 :root .btn-secondary,
 :root .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-height: var(--button-height-md);
+  padding-right: var(--button-pad-x-md);
+  padding-left: var(--button-pad-x-md);
+  border-radius: var(--radius-xl);
   font-weight: var(--btn-font-weight);
   text-transform: var(--btn-transform);
   letter-spacing: var(--btn-tracking);
-  border-radius: var(--radius-xl);
+  white-space: nowrap;
+}
+:root .qy-button svg,
+:root .btn-primary svg,
+:root .btn-secondary svg,
+:root .btn-danger svg,
+:root .qy-icon-button svg {
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  flex-shrink: 0;
+}
+:root .qy-button[data-size="sm"] {
+  min-height: var(--button-height-sm);
+  padding-right: var(--button-pad-x-sm);
+  padding-left: var(--button-pad-x-sm);
+}
+:root .qy-button[data-size="md"] {
+  min-height: var(--button-height-md);
+  padding-right: var(--button-pad-x-md);
+  padding-left: var(--button-pad-x-md);
+}
+:root .qy-button[data-size="lg"] {
+  min-height: var(--button-height-lg);
+  padding-right: var(--button-pad-x-lg);
+  padding-left: var(--button-pad-x-lg);
 }
 :root .btn-primary {
   border-width: var(--btn-border-width);
@@ -1692,11 +1732,6 @@ html.qyvora-cursor .cursor-help {
 }
 :root .btn-secondary:hover {
   background-color: var(--color-surface-raised);
-}
-@media (min-width: 768px) {
-  :root .qy-button[data-size="sm"] { min-height: 36px; }
-  :root .qy-button[data-size="md"] { min-height: 40px; }
-  :root .qy-button[data-size="lg"] { min-height: 48px; }
 }
 
 /* Type scale inside the app. */

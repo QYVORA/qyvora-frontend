@@ -44,11 +44,13 @@ const IconButton: React.FC<IconButtonProps> = ({
   tooltip = true,
   className,
 }) => {
+  const isDisabled = Boolean(disabled || loading);
   const classes = cn(
-    'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.97]',
+    'qy-icon-button flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-colors',
     'min-h-[44px] min-w-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+    'aria-disabled:opacity-45 aria-disabled:pointer-events-none',
     active ? 'border-accent bg-accent-dim text-accent' : variantClasses[variant],
-    disabled && 'opacity-45 pointer-events-none',
+    isDisabled && 'opacity-45 pointer-events-none',
     className,
   );
 
@@ -57,7 +59,14 @@ const IconButton: React.FC<IconButtonProps> = ({
   const render = () => {
     if (to) {
       return (
-        <Link to={to} className={classes} aria-label={label} aria-busy={loading || undefined}>
+        <Link
+          to={to}
+          className={classes}
+          aria-label={label}
+          aria-busy={loading || undefined}
+          aria-disabled={isDisabled || undefined}
+          tabIndex={isDisabled ? -1 : undefined}
+        >
           {content}
         </Link>
       );
@@ -68,6 +77,9 @@ const IconButton: React.FC<IconButtonProps> = ({
           href={href}
           className={classes}
           aria-label={label}
+          aria-busy={loading || undefined}
+          aria-disabled={isDisabled || undefined}
+          tabIndex={isDisabled ? -1 : undefined}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
         >
@@ -76,7 +88,16 @@ const IconButton: React.FC<IconButtonProps> = ({
       );
     }
     return (
-      <button type="button" className={classes} aria-label={label} aria-pressed={active} onClick={onClick} disabled={disabled || loading}>
+      <button
+        type="button"
+        className={classes}
+        aria-label={label}
+        aria-busy={loading || undefined}
+        aria-pressed={active}
+        aria-disabled={isDisabled || undefined}
+        onClick={onClick}
+        disabled={isDisabled}
+      >
         {content}
       </button>
     );

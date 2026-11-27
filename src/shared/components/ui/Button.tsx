@@ -28,7 +28,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-on-accent font-bold border-2 border-on-accent hover:brightness-110',
+    'bg-accent text-on-accent font-bold border border-transparent hover:brightness-110',
   secondary:
     'bg-bg-elevated text-accent font-bold border border-border hover:bg-bg-card',
   danger:
@@ -42,36 +42,68 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-5 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-sm',
+  sm: 'text-sm',
+  md: 'text-sm',
+  lg: 'text-sm md:text-base',
 };
 
 const baseClasses =
   'qy-button inline-flex items-center justify-center gap-2 rounded-md cursor-pointer select-none whitespace-nowrap ' +
-  'min-h-[44px] ' +
-  'transition-[filter,transform,background-color,color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ' +
-  'active:scale-[0.97] ' +
+  'transition-[filter,background-color,color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
-  'disabled:opacity-45 disabled:pointer-events-none';
+  'disabled:opacity-45 disabled:pointer-events-none aria-disabled:opacity-45 aria-disabled:pointer-events-none';
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { variant = 'primary', size = 'md', icon, trailingIcon, className, children, disabled, loading = false, to, href, download, external, ariaLabel, ...props },
+    {
+      variant = 'primary',
+      size = 'md',
+      icon,
+      trailingIcon,
+      className,
+      children,
+      disabled,
+      loading = false,
+      to,
+      href,
+      download,
+      external,
+      ariaLabel,
+      type,
+      ...props
+    },
     ref,
   ) => {
+    const isDisabled = Boolean(disabled || loading);
     const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
     const content = (
       <>
         {loading && <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />}
         {!loading && icon}
-        <span className="min-w-0 whitespace-normal text-balance">{children}</span>
+        <span className="min-w-0 truncate">{children}</span>
         {!loading && trailingIcon}
       </>
     );
+    const disabledLinkProps = isDisabled
+      ? {
+          'aria-disabled': true,
+          tabIndex: -1,
+          onClick: (event: React.MouseEvent<HTMLAnchorElement>) => event.preventDefault(),
+        }
+      : {};
+
     if (to) {
       return (
-        <Link to={to} className={classes} aria-label={ariaLabel} data-size={size} data-variant={variant} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement> /* eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion */)}>
+        <Link
+          to={to}
+          className={classes}
+          aria-label={ariaLabel}
+          aria-busy={loading || undefined}
+          data-size={size}
+          data-variant={variant}
+          {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement> /* eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion */)}
+          {...disabledLinkProps}
+        >
           {content}
         </Link>
       );
@@ -82,12 +114,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           href={href}
           className={classes}
           aria-label={ariaLabel}
+          aria-busy={loading || undefined}
           data-size={size}
           data-variant={variant}
           download={download}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
           {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement> /* eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion */)}
+          {...disabledLinkProps}
         >
           {content}
         </a>
@@ -96,7 +130,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
-        disabled={disabled || loading}
+        type={type ?? 'button'}
+        disabled={isDisabled}
         aria-busy={loading || undefined}
         aria-label={ariaLabel}
         data-size={size}
