@@ -62,7 +62,10 @@ export interface WalkthroughStepProps {
   isActive: boolean;
   flagId: string;
   labId: string;
-  onFlagSubmit: (stepId: string, flag: string) => Promise<{ correct: boolean }>;
+  onFlagSubmit: (
+    stepId: string,
+    flag: string,
+  ) => Promise<{ correct: boolean; alreadySolved?: boolean }>;
   onComplete: (stepId: string) => void;
   children?: React.ReactNode;
   skipFlag?: boolean;

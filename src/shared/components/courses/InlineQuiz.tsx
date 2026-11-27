@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, HelpCircle, XCircle } from 'lucide-react';
 import { IconChevronRight } from '@/shared/components/icons';
+import { Notice } from '@/shared/components/ui';
 import { cn } from '@/shared/utils/cn';
 
 export interface QuizQuestion {
@@ -98,12 +99,13 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
           >
             {score}%
           </div>
-          <div className={cn('mt-2 text-xs font-black uppercase tracking-[0.18em]', passed ? 'text-accent' : 'text-danger')}>
-            {passed ? 'Passed' : 'Needs Review'}
-          </div>
-          <p className="mt-2 text-xs leading-5 text-text-muted sm:text-sm">
-            {correct} of {questions.length} correct · {passThreshold}% to pass
-          </p>
+          <Notice
+            type={passed ? 'success' : 'warning'}
+            title={passed ? 'Correct' : 'Retry'}
+            className="mt-3 text-left"
+          >
+            {passed ? 'Passed' : 'Needs Review'} · {correct} of {questions.length} correct · {passThreshold}% to pass
+          </Notice>
         </div>
 
         <div className="mt-5 space-y-2">
@@ -135,7 +137,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
         </div>
 
         <div className="mt-5 flex justify-center">
-          <button onClick={handleRetry} className="btn-secondary px-5 py-2.5 text-xs">
+          <button onClick={handleRetry} className="btn-secondary min-h-[48px] px-5 py-2.5 text-xs">
             Retry
           </button>
         </div>
@@ -200,7 +202,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
               <button
                 type="button"
                 onClick={() => setRevealedHints((prev) => ({ ...prev, [question.id]: true }))}
-                className="min-h-[44px] text-sm font-medium text-text-muted transition-colors hover:text-warning"
+                className="min-h-[48px] text-sm font-medium text-text-muted transition-colors hover:text-warning"
               >
                 Need a hint?
               </button>
@@ -215,7 +217,7 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
               onClick={() => handleSelect(idx)}
               aria-pressed={selectedIdx === idx}
               className={cn(
-                'flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-3 text-left text-sm leading-6 transition-[border-color,background-color,color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] sm:text-[15px]',
+                  'flex min-h-[48px] w-full items-start gap-2.5 rounded-xl border px-3.5 py-3 text-left text-sm leading-6 transition-[border-color,background-color,color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] sm:text-[15px]',
                 selectedIdx === idx
                   ? 'border-accent bg-accent/10 font-semibold text-text-primary'
                   : 'border-border/70 bg-bg-card/80 text-text-secondary hover:border-accent/50 hover:bg-accent/5',

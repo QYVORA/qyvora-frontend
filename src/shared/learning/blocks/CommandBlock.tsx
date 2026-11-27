@@ -5,7 +5,7 @@
  * Comments are lifted out of the copyable command and shown as prose.
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Copy, Check, Terminal } from 'lucide-react';
 import type { CommandBlock } from '../types/blocks';
 import type { BlockRendererProps } from '../utils/blockRegistry';
@@ -13,24 +13,15 @@ import { CommandExplanation } from '@/shared/components/learning/CommandExplanat
 import { CodeSurface } from '@/shared/components/courses/markdown/CodeSurface';
 import { TerminalSurface } from '@/shared/components/courses/markdown/TerminalSurface';
 import { extractShellComments } from '@/shared/components/courses/markdown/shellComments';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 
 export const CommandBlockComponent: React.FC<BlockRendererProps<CommandBlock>> = ({ block }) => {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const code = useMemo(() => extractShellComments(block.command).code, [block.command]);
   const session = useMemo(
     () => block.session ?? [{ command: block.command, output: block.output }],
     [block.session, block.command, block.output],
   );
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy command:', err);
-    }
-  };
 
   return (
     <div className="wc-code overflow-hidden rounded-xl border border-border/50 bg-bg">
@@ -44,12 +35,12 @@ export const CommandBlockComponent: React.FC<BlockRendererProps<CommandBlock>> =
 
         <button
           type="button"
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-lg border border-border/20 bg-bg px-2 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
-          aria-label="Copy command"
+          onClick={() => void copy(code)}
+          className="inline-flex min-h-[48px] items-center gap-1.5 rounded-md border border-border/20 bg-bg px-3 text-[10px] font-bold uppercase tracking-normal text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
+          aria-label={copied ? 'Copied' : 'Copy command'}
         >
           {copied ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
-          {copied ? 'Copied' : 'Copy'}
+          <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 

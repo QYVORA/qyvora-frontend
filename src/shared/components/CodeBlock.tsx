@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 
 /**
  * CodeBlock — dependency-free syntax highlighting for Go and shell snippets.
@@ -215,18 +216,8 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   copyable = false,
   maxHeight,
 }) => {
-  const [copied, setCopied] = React.useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const tokens = React.useMemo<Token[]>(() => tokenizeCode(code, lang), [code, lang]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // Clipboard unavailable (non-secure context) — ignore.
-    }
-  };
 
   const hasHeader = Boolean(filename || badge || copyable);
 
@@ -244,12 +235,12 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
             {copyable && (
               <button
                 type="button"
-                onClick={copy}
-                aria-label="Copy command"
-                className="inline-flex items-center gap-1 rounded-lg border border-border/20 bg-bg px-2 py-1 text-xs font-black uppercase tracking-widest text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
+                onClick={() => void copy(code)}
+                aria-label={copied ? 'Copied' : 'Copy command'}
+                className="inline-flex min-h-[48px] items-center gap-1 rounded-md border border-border/20 bg-bg px-3 text-xs font-bold uppercase tracking-normal text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
               >
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                {copied ? 'Copied' : 'Copy'}
+                <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
               </button>
             )}
           </div>

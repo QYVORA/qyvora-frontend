@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RotateCcw, Copy } from 'lucide-react';
 import { IconPlay, IconCheck, IconTerminal } from '@/shared/components/icons';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 
 interface CodePlaygroundProps {
   initialCode: string;
@@ -44,7 +45,7 @@ const CodePlayground: React.FC<CodePlaygroundProps> = ({
   const [code, setCode] = useState(initialCode);
   const [output, setOutput] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const [showHint, setShowHint] = useState(false);
 
   const handleRun = () => {
@@ -78,13 +79,6 @@ const CodePlayground: React.FC<CodePlaygroundProps> = ({
     setError(null);
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
-
   return (
     <div data-theme-persist="dark" className={`wc-interactive border border-border rounded-xl overflow-hidden my-8 ${className}`}>
       <div className="flex items-center justify-between bg-bg-card px-5 py-3 border-b border-border">
@@ -96,10 +90,11 @@ const CodePlayground: React.FC<CodePlaygroundProps> = ({
           )}
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={handleCopy} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-text-muted hover:text-accent active:scale-95 transition-colors" title={"Copy code"} aria-label={"Copy code"}>
+          <button onClick={() => void copy(code)} className="flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 px-2 text-text-muted transition-colors hover:text-accent active:scale-95" title={"Copy code"} aria-label={copied ? 'Copied' : 'Copy code'}>
             {copied ? <IconCheck size={14} className="text-accent" /> : <Copy className="h-3.5 w-3.5" />}
+            <span role="status" aria-live="polite" className="text-xs">{copied ? 'Copied' : 'Copy'}</span>
           </button>
-          <button onClick={handleReset} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-text-muted hover:text-accent active:scale-95 transition-colors" title={"Reset"} aria-label={"Reset"}>
+          <button onClick={handleReset} className="min-h-[48px] min-w-[48px] flex items-center justify-center text-text-muted hover:text-accent active:scale-95 transition-colors" title={"Reset"} aria-label={"Reset"}>
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
         </div>

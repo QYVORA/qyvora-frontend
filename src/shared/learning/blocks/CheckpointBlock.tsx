@@ -10,7 +10,10 @@ import { Flag, CheckCircle2 } from 'lucide-react';
 import type { CheckpointBlock } from '../types/blocks';
 import type { BlockRendererProps } from '../utils/blockRegistry';
 import InlineQuiz from '@/shared/components/courses/InlineQuiz';
+import { Notice, type NoticeType } from '@/shared/components/ui';
 import { GameProse } from './GameProse';
+
+type FlagNotice = { type: NoticeType; title: string; message: string };
 
 export const CheckpointBlockComponent: React.FC<BlockRendererProps<CheckpointBlock>> = ({
   block,
@@ -19,7 +22,7 @@ export const CheckpointBlockComponent: React.FC<BlockRendererProps<CheckpointBlo
   const [flagValue, setFlagValue] = useState('');
   const [flagSubmitting, setFlagSubmitting] = useState(false);
   const [flagSuccess, setFlagSuccess] = useState(false);
-  const [flagError, setFlagError] = useState('');
+  const [flagNotice, setFlagNotice] = useState<FlagNotice | null>(null);
   const [visibleHintLevel, setVisibleHintLevel] = useState(0);
 
   const title = block.title ?? 'Checkpoint';
@@ -46,28 +49,40 @@ export const CheckpointBlockComponent: React.FC<BlockRendererProps<CheckpointBlo
   if (block.checkpointType === 'flag' && block.flag) {
     const handleFlagSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!flagValue.trim() || !context?.onCheckpointSubmit) return;
+      if (!flagValue.trim()) {
+        setFlagNotice({ type: 'warning', title: 'Invalid flag', message: 'Enter a flag before submitting.' });
+        return;
+      }
+      if (!context?.onCheckpointSubmit) {
+        setFlagNotice({ type: 'error', title: 'Unavailable', message: 'Flag checking is not available for this checkpoint.' });
+        return;
+      }
 
       setFlagSubmitting(true);
-      setFlagError('');
+      setFlagNotice(null);
 
       try {
         const result = await context.onCheckpointSubmit(block.id, flagValue);
 
         if (result.correct) {
+          const alreadySolved = Boolean(result.alreadySolved);
           setFlagSuccess(true);
-          setFlagError('');
+          setFlagNotice(
+            alreadySolved
+              ? { type: 'info', title: 'Already solved', message: 'This checkpoint was already completed.' }
+              : { type: 'success', title: 'Correct', message: 'Flag accepted. Well done!' },
+          );
           context.onReward?.(block.id, { solved: true });
           // Call completion callback if provided
           if (context.onComplete && context.unitId) {
             context.onComplete(context.unitId);
           }
         } else {
-          setFlagError('Incorrect flag. Try again.');
+          setFlagNotice({ type: 'warning', title: 'Retry', message: 'Incorrect flag. Try again.' });
           context.onReward?.(block.id, { solved: false });
         }
       } catch (error) {
-        setFlagError('Failed to submit flag. Please try again.');
+        setFlagNotice({ type: 'error', title: 'Submission failed', message: 'Failed to submit flag. Please try again.' });
         console.error('Flag submission error:', error);
       } finally {
         setFlagSubmitting(false);
@@ -106,7 +121,7 @@ export const CheckpointBlockComponent: React.FC<BlockRendererProps<CheckpointBlo
           <button
             type="button"
             onClick={showNextHint}
-            className="text-xs font-black uppercase tracking-widest text-text-muted hover:text-warning transition-colors"
+            className="min-h-[48px] text-xs font-bold uppercase tracking-normal text-text-muted transition-colors hover:text-warning"
           >
             {visibleHintLevel === 0 ? 'Need a hint?' : 'Need another hint?'}
           </button>
@@ -153,33 +168,32 @@ export const CheckpointBlockComponent: React.FC<BlockRendererProps<CheckpointBlo
                 onChange={(e) => setFlagValue(e.target.value)}
                 placeholder="QYVORA{...}"
                 disabled={flagSubmitting}
-                className="w-full rounded-xl border border-border bg-bg px-4 py-3 font-mono text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
+                className="min-h-[48px] w-full rounded-md border border-border bg-bg px-4 py-3 font-mono text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
                 aria-label="Flag input"
               />
 
-              {flagError && (
-                <p className="text-sm leading-6 text-danger" role="alert">
-                  {flagError}
-                </p>
+              {flagNotice && (
+                <Notice type={flagNotice.type} title={flagNotice.title}>
+                  {flagNotice.message}
+                </Notice>
               )}
 
               <button
                 type="submit"
-                disabled={!flagValue.trim() || flagSubmitting}
-                className="btn-primary px-5 py-2.5 text-xs disabled:opacity-50"
+                disabled={flagSubmitting}
+                className="btn-primary min-h-[48px] px-5 py-2.5 text-xs disabled:opacity-50"
               >
                 {flagSubmitting ? 'Submitting...' : 'Submit flag'}
               </button>
             </div>
           </form>
         ) : (
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-accent/40 bg-accent/5 px-5 py-4">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-accent">Correct!</p>
-              <p className="text-sm leading-6 text-text-secondary sm:text-[15px]">Flag accepted. Well done!</p>
-            </div>
-          </div>
+          <Notice
+            type={flagNotice?.type === 'info' ? 'info' : 'success'}
+            title={flagNotice?.title ?? 'Correct'}
+          >
+            {flagNotice?.message ?? 'Flag accepted. Well done!'}
+          </Notice>
         )}
       </div>
     );

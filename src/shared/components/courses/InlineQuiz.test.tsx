@@ -26,7 +26,10 @@ describe('InlineQuiz — quiz feedback', () => {
     await user.click(screen.getByRole('button', { name: /8080/ }));
     await user.click(screen.getByRole('button', { name: 'Submit' }));
     expect(screen.getByText('100%')).toBeInTheDocument();
-    expect(screen.getByText('Passed')).toBeInTheDocument();
+    expect(screen.getByText('Correct')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Passed · 1 of 1 correct/).closest('[data-message-type="success"]'),
+    ).not.toBeNull();
     await waitFor(() => expect(onComplete).toHaveBeenCalledWith(true, 100));
   });
 
@@ -36,7 +39,12 @@ describe('InlineQuiz — quiz feedback', () => {
     await user.click(screen.getByRole('button', { name: /3306/ }));
     await user.click(screen.getByRole('button', { name: 'Submit' }));
     expect(screen.getByText('0%')).toBeInTheDocument();
-    expect(screen.getByText('Needs Review')).toBeInTheDocument();
+    expect(
+      screen.getAllByText('Retry').some((node) => node.closest('[data-message-type="warning"]')),
+    ).toBe(true);
+    expect(
+      screen.getByText(/Needs Review · 0 of 1 correct/).closest('[data-message-type="warning"]'),
+    ).not.toBeNull();
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
     await waitFor(() => expect(onComplete).toHaveBeenCalledWith(false, 0));
   });

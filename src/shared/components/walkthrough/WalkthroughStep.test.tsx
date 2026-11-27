@@ -3,7 +3,9 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WalkthroughStep, ProgressiveHintLevel } from './WalkthroughStep';
 
-const mockFlagSubmit = vi.fn<(step: string, flag: string) => Promise<{ correct: boolean }>>();
+const mockFlagSubmit = vi.fn<
+  (step: string, flag: string) => Promise<{ correct: boolean; alreadySolved?: boolean }>
+>();
 const onComplete = vi.fn();
 
 const { mockSpendCp, ownedSkus } = vi.hoisted(() => ({
@@ -112,6 +114,9 @@ describe('WalkthroughStep — flag feedback', () => {
     await user.type(screen.getByLabelText('Submit flag'), 'QYVORA{wrong}');
     await user.click(screen.getByRole('button', { name: 'Submit' }));
     expect(await screen.findByText('Incorrect flag. Try again.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Incorrect flag. Try again.').closest('[data-message-type="warning"]'),
+    ).not.toBeNull();
     expect(onComplete).not.toHaveBeenCalled();
     expect(screen.queryByText('Step completed')).not.toBeInTheDocument();
   });
@@ -123,7 +128,28 @@ describe('WalkthroughStep — flag feedback', () => {
     await user.type(screen.getByLabelText('Submit flag'), 'QYVORA{x}');
     await user.click(screen.getByRole('button', { name: 'Submit' }));
     expect(await screen.findByText('Submission failed.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Submission failed.').closest('[data-message-type="error"]'),
+    ).not.toBeNull();
     expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it('shows an invalid notice when the flag field is empty', async () => {
+    renderStep();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    expect(await screen.findByText('Enter a flag before submitting.')).toBeInTheDocument();
+    expect(mockFlagSubmit).not.toHaveBeenCalled();
+  });
+
+  it('shows an already-solved notice for a repeated flag', async () => {
+    mockFlagSubmit.mockResolvedValue({ correct: true, alreadySolved: true });
+    renderStep();
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText('Submit flag'), 'QYVORA-done');
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    expect(await screen.findByText('This flag was already accepted.')).toBeInTheDocument();
+    expect(onComplete).toHaveBeenCalled();
   });
 
   it('hides the flag input when skipFlag is set', async () => {

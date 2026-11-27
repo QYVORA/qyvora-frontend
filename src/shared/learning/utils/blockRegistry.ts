@@ -26,7 +26,10 @@ export interface BlockRenderContext {
   unitId: string;
   
   /** Progress callbacks */
-  onCheckpointSubmit?: (blockId: string, answer: unknown) => Promise<{ correct: boolean }>;
+  onCheckpointSubmit?: (
+    blockId: string,
+    answer: unknown,
+  ) => Promise<{ correct: boolean; alreadySolved?: boolean }>;
   onComplete?: (unitId: string) => void;
 
   /** Gamification signal — fired when a block resolves validation (quiz/flag/think). */

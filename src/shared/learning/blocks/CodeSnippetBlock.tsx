@@ -6,7 +6,7 @@
  * so the copied payload stays clean.
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { IconTerminal } from '@/shared/components/icons';
 import type { CodeBlock } from '../types/blocks';
@@ -15,9 +15,10 @@ import { CommandExplanation } from '@/shared/components/learning/CommandExplanat
 import { CodeSurface } from '@/shared/components/courses/markdown/CodeSurface';
 import { extractShellComments, isShellLanguage } from '@/shared/components/courses/markdown/shellComments';
 import { GameProse } from './GameProse';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 
 export const CodeSnippetBlockComponent: React.FC<BlockRendererProps<CodeBlock>> = ({ block }) => {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const isShell = isShellLanguage(block.language);
   const copyPayload = useMemo(
     () => (isShell ? extractShellComments(block.code).code : block.code),
@@ -25,15 +26,6 @@ export const CodeSnippetBlockComponent: React.FC<BlockRendererProps<CodeBlock>> 
   );
   const heading = block.filename?.replace(/[:：]\s*$/, '').trim();
   const hasCode = block.code.trim().length > 0;
-
-  const copy = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(copyPayload);
-    } catch { /* Clipboard unavailable — ignore */ }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
-  };
 
   return (
     <div className="space-y-3">
@@ -54,12 +46,12 @@ export const CodeSnippetBlockComponent: React.FC<BlockRendererProps<CodeBlock>> 
             </div>
             <button
               type="button"
-              onClick={copy}
-              aria-label="Copy code"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border/30 bg-bg px-2 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
+              onClick={(event) => { event.stopPropagation(); void copy(copyPayload); }}
+              aria-label={copied ? 'Copied' : 'Copy code'}
+              className="inline-flex min-h-[48px] shrink-0 items-center gap-1 rounded-md border border-border/30 bg-bg px-3 text-[10px] font-bold uppercase tracking-normal text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              {copied ? 'Copied' : 'Copy'}
+              <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
 

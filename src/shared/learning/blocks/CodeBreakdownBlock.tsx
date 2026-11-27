@@ -14,6 +14,7 @@ import type { BlockRendererProps } from '../utils/blockRegistry';
 import { CodeSurface } from '@/shared/components/courses/markdown/CodeSurface';
 import { GameProse } from './GameProse';
 import { cn } from '@/shared/utils/cn';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 
 const PART_LABEL = 'text-[10px] font-black uppercase tracking-[0.18em] text-text-muted';
 
@@ -50,7 +51,7 @@ const WhatContent: React.FC<{ value: string }> = ({ value }) => {
 };
 
 export const CodeBreakdownBlockComponent: React.FC<BlockRendererProps<BreakdownBlock>> = ({ block }) => {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const [activeId, setActiveId] = useState<string | null>(block.parts[0]?.id ?? null);
   const [open, setOpen] = useState<Record<string, boolean>>(() =>
     block.parts[0] ? { [block.parts[0].id]: true } : {},
@@ -79,17 +80,6 @@ export const CodeBreakdownBlockComponent: React.FC<BlockRendererProps<BreakdownB
     pre.scrollTo({ top: Math.max(0, pre.scrollTop + delta - 24), behavior: 'smooth' });
   }, [activeId, block.parts]);
 
-  const copy = async (event: React.MouseEvent) => {
-    event.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(block.code);
-    } catch {
-      /* Clipboard unavailable — ignore */
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
-  };
-
   const activate = (id: string) => {
     setActiveId(id);
     setOpen((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -115,12 +105,12 @@ export const CodeBreakdownBlockComponent: React.FC<BlockRendererProps<BreakdownB
             </span>
             <button
               type="button"
-              onClick={copy}
-              aria-label="Copy code"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border/30 bg-bg px-2 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
+              onClick={(event) => { event.stopPropagation(); void copy(block.code); }}
+              aria-label={copied ? 'Copied' : 'Copy code'}
+              className="inline-flex min-h-[48px] shrink-0 items-center gap-1 rounded-md border border-border/30 bg-bg px-3 text-[10px] font-bold uppercase tracking-normal text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              {copied ? 'Copied' : 'Copy'}
+              <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
           <div ref={codeWrapRef}>
