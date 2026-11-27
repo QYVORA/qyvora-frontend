@@ -16,6 +16,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useAuth } from '@/core/contexts/AuthContext';
+import { useScrollLock } from '@/core/hooks/useScrollLock';
 import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
@@ -130,6 +131,8 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
   const [expandedRows, setExpandedRows] = useState<Set<string>>(() => new Set());
   const sidebarRef = useRef<HTMLElement>(null);
 
+  useScrollLock(isMobileOpen);
+
   const { data: overview } = useStudentOverview();
 
   useEffect(() => {
@@ -164,16 +167,6 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
       return next;
     });
   }, [isMobileOpen, location.pathname]);
-
-  useEffect(() => {
-    if (isMobileOpen) {
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = '';
-      };
-    }
-    return undefined;
-  }, [isMobileOpen]);
 
   useEffect(() => {
     if (!isMobileOpen) return;

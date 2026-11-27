@@ -1,14 +1,14 @@
-import { useCallback, useState, useEffect } from 'react';
+import { useCallback, useState, useEffect, type FC, type ReactNode } from 'react';
 import { Outlet, useLocation, useMatch } from 'react-router-dom';
 import StudentDesktopTopbar from '@/features/student/components/layout/StudentDesktopTopbar';
 import StudentSidebar from '@/features/student/components/layout/StudentSidebar';
 import UsernameChangeModal from '@/features/student/components/UsernameChangeModal';
 import ConsentBanner from '@/shared/components/ConsentBanner';
+import TopStrip from '@/shared/components/layout/TopStrip';
 import { TerminalWrapper } from '@/shared/components/learning/TerminalWrapper';
 import { SimulationProvider } from '@/features/student/components/simulations';
 import NetworkBuilder from '@/features/student/components/tools/NetworkBuilder';
 import PwaStatus from '@/shared/components/layout/PwaStatus';
-import { tryAutoSubscribePush } from '@/core/services/pwa';
 import type { TerminalContext } from '@/features/student/components/SimulatedTerminal/types';
 import { recordRecentLearningPath } from '@/features/student/utils/savedLabs';
 
@@ -28,9 +28,17 @@ import { recordRecentLearningPath } from '@/features/student/utils/savedLabs';
  * or bottom navigation is mounted here.
  *
  * Shell behaviours: SimulationProvider, terminal/IDE/network window-event
- * triggers, Ctrl+` toggle, PWA status host and push subscription.
+ * triggers, Ctrl+` toggle and PWA status host.
  */
-const AppShell = () => {
+interface AppShellProps {
+  featureNotice?: ReactNode;
+  featureNoticeDismissLabel?: string;
+}
+
+const AppShell: FC<AppShellProps> = ({
+  featureNotice,
+  featureNoticeDismissLabel = 'Dismiss notice',
+}) => {
   const { pathname } = useLocation();
   const roomMatch = useMatch('/dashboard/bootcamps/:bootcampId/phases/:phaseId/rooms/:roomId');
   const roomMatchLegacy = useMatch('/dashboard/bootcamps/:bootcampId/modules/:moduleId/rooms/:roomId');
@@ -39,10 +47,7 @@ const AppShell = () => {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [networkVizOpen, setNetworkVizOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-
-  useEffect(() => {
-    tryAutoSubscribePush();
-  }, []);
+  const [featureDismissed, setFeatureDismissed] = useState(false);
 
   useEffect(() => {
     recordRecentLearningPath(pathname);
@@ -104,9 +109,18 @@ const AppShell = () => {
           id="main-content"
           className={topbarPadding}
         >
+          {featureNotice && !featureDismissed && (
+            <TopStrip
+              type="coming-soon"
+              onDismiss={() => setFeatureDismissed(true)}
+              dismissLabel={featureNoticeDismissLabel}
+            >
+              {featureNotice}
+            </TopStrip>
+          )}
+          <ConsentBanner />
           <Outlet />
         </div>
-        <ConsentBanner />
         <PwaStatus />
         <UsernameChangeModal />
 
