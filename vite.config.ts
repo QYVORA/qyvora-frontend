@@ -24,9 +24,9 @@ export default defineConfig(() => ({
   plugins: [
     react(),
     tailwindcss(),
-    // public/icons holds the PWA manifest icons and public/favicon.png is the
-    // site's only favicon — all must stay PNG (no WebP twin).
-    webpConversion({ exclude: ['public/icons', 'public/favicon.png'] }),
+    // public/icons holds the PWA manifest icons, public/favicon.png is the
+    // site's only favicon, and badge originals are imported directly — none need a WebP twin.
+    webpConversion({ exclude: ['public/icons', 'public/favicon.png', 'src/assets/badges'] }),
     swPrecache(),
     vitePrerenderPlugin({
       renderTarget: '#root',
