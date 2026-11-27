@@ -12,7 +12,6 @@ import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-do
 import { AnimatePresence, motion } from 'motion/react';
 import { useAuth } from '../core/contexts/AuthContext';
 import ErrorBoundary from '../shared/components/ErrorBoundary';
-import ConsentBanner from '../shared/components/ConsentBanner';
 import ContactModalHost from '@/features/marketing/components/ContactModal';
 import ServiceRequestModalHost from '@/features/marketing/components/ServiceRequestModal';
 import ToolInstallModalHost from '@/features/marketing/components/ToolInstallModal';
@@ -28,6 +27,7 @@ const AdminLayout = lazy(() => import('../features/admin/layouts/AdminLayout'));
 
 // Shared pages
 import NotFoundPage from '../shared/pages/NotFoundPage';
+import { SystemStatusRoutePage } from '@/shared/components/system/SystemStatusPage';
 
 // ─── Tool documentation ───────────────────────────────────────────────────────
 import ToolDocView from '@/features/marketing/components/tools/ToolDocView';
@@ -140,7 +140,6 @@ const AdminDashboardPage= lazy(() => import('../features/admin/pages/AdminDashbo
 
 // ─── Loading fallback ─────────────────────────────────────────────────────────
 import { PageRouteReady, usePageDataReady } from '../shared/components/PageLoader';
-import CommunityPopup from '../shared/components/CommunityPopup';
 
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { HACKER_PROTOCOL_BOOTCAMP_ID } from '@/features/student/constants/bootcampIds';
@@ -263,7 +262,6 @@ export const AppRouter = () => {
                   <ServiceRequestModalHost />
                   <ToolInstallModalHost />
                   <BootcampAccessModalHost />
-                  <ConsentBanner />
                 </>
               }
             />
@@ -311,6 +309,7 @@ export const AppRouter = () => {
               catch-all so static segments win the match */}
           <Route path="/credentials" element={<Wrap scope="Credentials"><CredentialsPage /></Wrap>} />
           <Route path="/status" element={<Wrap scope="System Status"><StatusPage /></Wrap>} />
+          <Route path="/status/:state" element={<Wrap scope="System Status"><SystemStatusRoutePage /></Wrap>} />
           <Route path="/sitemap" element={<Wrap scope="Sitemap"><SitemapPage /></Wrap>} />
           <Route path="/beta" element={<Wrap scope="Beta"><BetaPage /></Wrap>} />
           <Route path="/beta/qyvora-ai" element={<Wrap scope="QYVORA AI Beta"><QyvoraAiBetaPage /></Wrap>} />
@@ -428,15 +427,8 @@ export const AppRouter = () => {
 
       </Routes>
     </AnimatePresence>
-    <MotionCommunityPopup />
   </div>
   );
 };
-
-const MotionCommunityPopup = () => (
-  <Suspense fallback={null}>
-    <CommunityPopup />
-  </Suspense>
-);
 
 

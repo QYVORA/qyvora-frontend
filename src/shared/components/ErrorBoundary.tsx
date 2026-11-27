@@ -1,14 +1,10 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { Button } from '@/shared/components/ui';
-import { RefreshCw, Home } from 'lucide-react';
-import Dobia from './Dobia';
+import SystemStatusPage from '@/shared/components/system/SystemStatusPage';
 import { PageReadySignal } from './PageLoader';
 
 interface Props {
   children: ReactNode;
-  /** Optional custom fallback. If omitted the default full-page error UI is shown. */
   fallback?: ReactNode;
-  /** Scope label shown in the error card (e.g. "Dashboard", "Bootcamp") */
   scope?: string;
 }
 
@@ -16,19 +12,9 @@ interface State {
   hasError: boolean;
   error: Error | null;
   errorInfo: ErrorInfo | null;
-  /** Incremented on each reset to force a full remount of the child tree */
   resetKey: number;
 }
 
-/**
- * ErrorBoundary — catches rendering errors in the subtree and shows a
- * fallback UI instead of a blank screen.
- *
- * "Try Again" forces a full remount of the child tree via a key change,
- * which is the only reliable way to recover from a render error.
- *
- * React requires this to be a class component — hooks cannot catch render errors.
- */
 class ErrorBoundaryInner extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
@@ -52,12 +38,6 @@ class ErrorBoundaryInner extends Component<Props, State> {
     );
   }
 
-  /**
-   * Reset by incrementing resetKey — this forces React to unmount and
-   * remount the entire child subtree, clearing any stale component state
-   * that caused the crash. Simply clearing hasError is not enough because
-   * the same broken render would fire again immediately.
-   */
   private reset = () => {
     this.setState((prev) => ({
       hasError: false,
@@ -69,10 +49,9 @@ class ErrorBoundaryInner extends Component<Props, State> {
 
   render() {
     const { hasError, resetKey } = this.state;
-    const { children, fallback, scope } = this.props;
+    const { children, fallback } = this.props;
 
     if (!hasError) {
-      // Key forces full remount of children after a reset
       return (
         <span key={resetKey} style={{ display: 'contents' }}>
           {children}
@@ -83,58 +62,10 @@ class ErrorBoundaryInner extends Component<Props, State> {
     if (fallback) return fallback;
 
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
+      <>
         <PageReadySignal />
-        <div className="terminal-card w-full max-w-md text-center space-y-6 p-8 border border-border">
-
-          {/* Dobia mascot */}
-          <div className="flex items-center justify-center mx-auto">
-            <Dobia expression="angry" size="lg" />
-          </div>
-
-          {/* Heading */}
-          <div className="space-y-2">
-            <p className="text-xs font-bold text-danger uppercase tracking-[0.3em]">
-              {'Error'}
-            </p>
-            <h2 className="text-xl font-black text-text-primary">{'Something went wrong'}</h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              {'This section crashed unexpectedly. The rest of the app is still running.'}
-            </p>
-          </div>
-
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              type="button"
-              variant="primary"
-              size="md"
-              onClick={this.reset}
-              className="px-5 py-2.5 text-sm"
-            >
-              <RefreshCw className="w-4 h-4" />
-              {'Try Again'}
-            </Button>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-border text-text-muted rounded-xl text-sm font-bold uppercase tracking-widest hover:border-accent/40 hover:text-accent active:scale-[0.98] transition-[color,border-color,transform]"
-            >
-              <RefreshCw className="w-4 h-4" />
-              {'Refresh Page'}
-            </button>
-            <button
-              type="button"
-              onClick={() => { window.location.href = '/dashboard'; }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-border text-text-muted rounded-xl text-sm font-bold uppercase tracking-widest hover:border-accent/40 hover:text-accent active:scale-[0.98] transition-[color,border-color,transform]"
-            >
-              <Home className="w-4 h-4" />
-              {'Dashboard'}
-            </button>
-          </div>
-
-        </div>
-      </div>
+        <SystemStatusPage state="500" onRetry={this.reset} seo={false} />
+      </>
     );
   }
 }

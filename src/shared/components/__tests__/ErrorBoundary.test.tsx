@@ -31,9 +31,24 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>,
     );
 
-    expect(screen.getByText('Something went wrong')).toBeInTheDocument();
-    expect(screen.getByText(/Error/)).toBeInTheDocument();
+    expect(screen.getByText('Server error')).toBeInTheDocument();
+    expect(screen.getByText('Something went wrong.')).toBeInTheDocument();
     expect(screen.queryByText('Child content')).not.toBeInTheDocument();
+
+    consoleSpy.mockRestore();
+  });
+
+  it('does not show error details in the fallback', () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(
+      <ErrorBoundary>
+        <BadChild />
+      </ErrorBoundary>,
+    );
+
+    expect(screen.queryByText('Test error')).not.toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Dobia Angry' })).not.toBeInTheDocument();
 
     consoleSpy.mockRestore();
   });
@@ -48,7 +63,7 @@ describe('ErrorBoundary', () => {
     );
 
     expect(screen.getByText('Custom fallback')).toBeInTheDocument();
-    expect(screen.queryByText('Something went wrong')).not.toBeInTheDocument();
+    expect(screen.queryByText('Something went wrong.')).not.toBeInTheDocument();
 
     consoleSpy.mockRestore();
   });
@@ -69,7 +84,7 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>,
     );
 
-    expect(screen.getByText('Something went wrong')).toBeInTheDocument();
+    expect(screen.getByText('Something went wrong.')).toBeInTheDocument();
 
     shouldFail = false;
     await user.click(screen.getByRole('button', { name: /try again/i }));
@@ -81,7 +96,7 @@ describe('ErrorBoundary', () => {
     );
 
     expect(screen.getByText('Recovered')).toBeInTheDocument();
-    expect(screen.queryByText('Something went wrong')).not.toBeInTheDocument();
+    expect(screen.queryByText('Something went wrong.')).not.toBeInTheDocument();
 
     consoleSpy.mockRestore();
   });
