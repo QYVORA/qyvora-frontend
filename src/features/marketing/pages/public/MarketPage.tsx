@@ -67,13 +67,19 @@ const MarketPage = () => {
           description="Intelligence assets, research papers, guides, and offensive security tools. Available for CP."
           actions={
             !user ? (
-              <Button to="/register">
-                Join to Purchase <IconMarketplace className="h-4 w-4" />
+              <Button
+                to="/register"
+                trailingIcon={<IconMarketplace className="h-4 w-4" />}
+              >
+                Join to Purchase
               </Button>
             ) : (
-              <Button to="/dashboard/marketplace">
-                <ShoppingBag className="h-4 w-4" /> {"Open the CP marketplace"}
-                <ArrowRight className="h-4 w-4" />
+              <Button
+                to="/dashboard/marketplace"
+                icon={<ShoppingBag className="h-4 w-4" />}
+                trailingIcon={<ArrowRight className="h-4 w-4" />}
+              >
+                {"Open the CP marketplace"}
               </Button>
             )
           }

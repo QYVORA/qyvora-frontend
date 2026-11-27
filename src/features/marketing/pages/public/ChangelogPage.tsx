@@ -35,9 +35,13 @@ const ChangelogPage: React.FC = () => (
         title={"Tool releases, tracked in public"}
         description={"Current versions and recent changes across the QYVORA frameworks. Every row links to the maintained CHANGELOG.md in the repository."}
         actions={
-          <Button to="/tools" variant="secondary" size="lg">
+          <Button
+            to="/tools"
+            variant="secondary"
+            size="lg"
+            trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+          >
             Browse the tools
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         }
       />
@@ -210,9 +214,12 @@ const ChangelogPage: React.FC = () => (
             {"The resources page collects the cheat sheets for every framework and the tools around them."}
           </p>
         </div>
-        <Button to="/resources" size="lg">
+        <Button
+          to="/resources"
+          size="lg"
+          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+        >
           Open resources
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       </Card>
     </PublicContainer>

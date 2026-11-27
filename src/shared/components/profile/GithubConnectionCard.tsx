@@ -127,8 +127,8 @@ const GithubConnectionCard: React.FC<GithubConnectionCardProps> = ({
               size="md"
               onClick={() => goToGithubLink('/dashboard/profile')}
               disabled={busy}
+              icon={<BrandGithubIcon className="h-4 w-4" aria-hidden="true" />}
             >
-              <BrandGithubIcon className="h-4 w-4" aria-hidden="true" />
               Reconnect
             </Button>
             <Button
@@ -149,8 +149,12 @@ const GithubConnectionCard: React.FC<GithubConnectionCardProps> = ({
         </div>
       ) : (
         <div className="mt-4 border-t border-border-subtle pt-4">
-          <Button variant="primary" size="md" onClick={() => goToGithubLink('/dashboard/profile')}>
-            <BrandGithubIcon className="h-4 w-4" aria-hidden="true" />
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => goToGithubLink('/dashboard/profile')}
+            icon={<BrandGithubIcon className="h-4 w-4" aria-hidden="true" />}
+          >
             Connect GitHub
           </Button>
         </div>

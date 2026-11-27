@@ -1,4 +1,3 @@
-import { Loader2 } from 'lucide-react';
 import React, { Children, cloneElement, isValidElement, useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
 import { IconTerminal } from '@/shared/components/icons';
@@ -227,9 +226,13 @@ export function WalkthroughLayout({
               <span className="text-sm text-text-secondary">
                 Connect to lab environment to begin
               </span>
-              <Button onClick={handleConnect} disabled={isLoading} size="sm">
-                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <IconTerminal size={16} />}
-                {isLoading ? "Connecting..." : "Connect"}
+              <Button
+                onClick={handleConnect}
+                loading={isLoading}
+                icon={<IconTerminal size={16} />}
+                size="sm"
+              >
+                {isLoading ? 'Connecting...' : 'Connect'}
               </Button>
             </div>
           ) : (

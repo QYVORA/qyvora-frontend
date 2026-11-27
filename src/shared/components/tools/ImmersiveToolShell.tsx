@@ -35,13 +35,21 @@ const ImmersiveToolShell: React.FC<ImmersiveToolShellProps> = ({
   children,
 }) => {
   const exit = exitTo ? (
-    <Button to={exitTo} variant="ghost" className="shrink-0 px-2.5">
-      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+    <Button
+      to={exitTo}
+      variant="ghost"
+      icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+      className="shrink-0 px-2.5"
+    >
       {exitLabel}
     </Button>
   ) : onExit ? (
-    <Button variant="ghost" onClick={onExit} className="shrink-0 px-2.5">
-      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+    <Button
+      variant="ghost"
+      onClick={onExit}
+      icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+      className="shrink-0 px-2.5"
+    >
       {exitLabel}
     </Button>
   ) : null;

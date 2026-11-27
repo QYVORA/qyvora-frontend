@@ -217,9 +217,14 @@ const QoseRegistrationForm: React.FC<QoseRegistrationFormProps> = ({
         </p>
       )}
 
-      <Button type="submit" size="lg" loading={busy} className="w-full sm:w-auto">
+      <Button
+        type="submit"
+        size="lg"
+        loading={busy}
+        className="w-full sm:w-auto"
+        trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+      >
         {submitLabel}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Button>
 
       <p className="type-meta text-text-muted">

@@ -102,8 +102,8 @@ const BroadcastTab = () => {
                     variant={targetFilter === opt.value ? 'primary' : 'secondary'}
                     aria-pressed={targetFilter === opt.value}
                     onClick={() => setTargetFilter(opt.value)}
+                    icon={<Icon size={14} />}
                   >
-                    <Icon size={14} />
                     {opt.label}
                   </Button>
                 );
@@ -138,11 +138,11 @@ const BroadcastTab = () => {
           type="button"
           variant="primary"
           loading={sending}
+          icon={<Send className="h-4 w-4" />}
           disabled={!title.trim() || !message.trim() || sending}
           className="w-full"
           onClick={() => setShowConfirm(true)}
         >
-          <Send className="h-4 w-4" />
           {t('admin.broadcast.send')}
         </Button>
       </div>

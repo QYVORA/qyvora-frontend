@@ -198,9 +198,11 @@ const QoseCoursePage = () => {
         progress={{ value: progress, label: `${completedRooms}/${allRooms.length} rooms` }}
         actions={
           nextRoom ? (
-            <Button to={nextRoom.route}>
+            <Button
+              to={nextRoom.route}
+              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               Continue QOSE
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           ) : (
             <Button to="/dashboard/labs">Open all labs</Button>
@@ -251,12 +253,14 @@ const QoseCoursePage = () => {
                           disabled={room.locked}
                           aria-disabled={room.locked}
                           title={room.overview}
+                          icon={
+                            room.completed
+                              ? <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                              : room.locked
+                                ? <Lock className="h-3 w-3" aria-hidden="true" />
+                                : undefined
+                          }
                         >
-                          {room.completed ? (
-                            <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
-                          ) : room.locked ? (
-                            <Lock className="mr-1 h-3 w-3" aria-hidden="true" />
-                          ) : null}
                           {room.title}
                         </Button>
                       ))}

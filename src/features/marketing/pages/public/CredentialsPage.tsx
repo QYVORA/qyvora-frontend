@@ -75,8 +75,11 @@ const CredentialsPage: React.FC = () => {
           title="Credentials that can be checked"
           description="A QYVORA credential is more than a PDF. Each one has a public ID, a registry record, and a chain anchor that anyone can verify."
           actions={
-            <Button to="/verify" size="lg">
-              <Search className="h-4 w-4" aria-hidden="true" />
+            <Button
+              to="/verify"
+              size="lg"
+              icon={<Search className="h-4 w-4" aria-hidden="true" />}
+            >
               Verify a credential
             </Button>
           }

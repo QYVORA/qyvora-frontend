@@ -171,9 +171,9 @@ export const SocialAccountConnection: React.FC<SocialAccountConnectionProps> = (
                   size="sm"
                   onClick={() => goToGithubLink('/dashboard/profile')}
                   disabled={busy}
+                  icon={<BrandGithubIcon className="h-3.5 w-3.5" aria-hidden="true" />}
                   className="!text-xs"
                 >
-                  <BrandGithubIcon className="h-3.5 w-3.5 mr-1" />
                   Connect GitHub
                 </Button>
               )}

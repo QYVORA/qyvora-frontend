@@ -191,10 +191,9 @@ const ServiceRequestModalHost: React.FC = () => {
                 size="lg"
                 loading={status === 'sending'}
                 className="w-full"
+                icon={status === 'sending' ? undefined : <Send className="h-4 w-4" />}
               >
-                {status === 'sending'
-                  ? "Transmitting..."
-                  : <><Send className="h-4 w-4" /> {"Submit Request"}</>}
+                {status === 'sending' ? "Transmitting..." : "Submit Request"}
               </Button>
             </form>
           </div>

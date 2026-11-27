@@ -343,8 +343,11 @@ const BootcampRoomPage: React.FC = () => {
                 title={"Lab not found."}
                 description={"This lab doesn't exist in the bootcamp config."}
                 action={
-                  <Button to={backTo} variant="secondary">
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  <Button
+                    to={backTo}
+                    variant="secondary"
+                    icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+                  >
                     {isQose ? 'Back to QOSE programme' : 'Back to Labs'}
                   </Button>
                 }
@@ -359,8 +362,11 @@ const BootcampRoomPage: React.FC = () => {
                     : "This lab is locked. Your instructor will unlock it when it's time."
                 }
                 action={
-                  <Button to={backTo} variant="secondary">
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  <Button
+                    to={backTo}
+                    variant="secondary"
+                    icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+                  >
                     {isQose ? 'Back to QOSE programme' : 'Back to Labs'}
                   </Button>
                 }

@@ -113,14 +113,21 @@ const QosePage = () => {
           actions={
             <>
               {registration.status === 'closed' ? (
-                <Button href={QOSE.whatsappUrl} external size="lg">
+                <Button
+                  href={QOSE.whatsappUrl}
+                  external
+                  size="lg"
+                  trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                >
                   {"Ask about the next cohort"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               ) : (
-                <Button href="#qose-enrol" size="lg">
+                <Button
+                  href="#qose-enrol"
+                  size="lg"
+                  trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                >
                   {registration.ctaLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               )}
               <Button to="/hpb" variant="secondary" size="lg">

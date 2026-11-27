@@ -25,9 +25,11 @@ const SimulationsPage = () => {
         <PageHeader
           {...SIMULATIONS_PAGE_COPY.header}
           actions={
-            <Button to="/register">
+            <Button
+              to="/register"
+              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               {SIMULATIONS_PAGE_COPY.trainingAction}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           }
         />
@@ -43,9 +45,13 @@ const SimulationsPage = () => {
             <p className="type-body-sm max-w-md text-text-muted">
               {SIMULATIONS_PAGE_COPY.emptyState.description}
             </p>
-            <Button to="/tools" variant="secondary" size="sm">
+            <Button
+              to="/tools"
+              variant="secondary"
+              size="sm"
+              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               {SIMULATIONS_PAGE_COPY.emptyState.action}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         ) : (

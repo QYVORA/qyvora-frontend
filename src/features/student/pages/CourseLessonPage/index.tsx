@@ -171,8 +171,11 @@ const CourseLessonPage: React.FC = () => {
           title={"Lab not found."}
           description={"This Lab does not exist or was removed."}
           action={
-            <Button to="/dashboard/labs" variant="secondary">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <Button
+              to="/dashboard/labs"
+              variant="secondary"
+              icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+            >
               {"Back to Labs"}
             </Button>
           }
@@ -218,20 +221,21 @@ const CourseLessonPage: React.FC = () => {
             <Button
               onClick={() => markLessonComplete(lesson, index)}
               variant={isCompleted ? 'secondary' : 'primary'}
+              icon={
+                isCompleted
+                  ? <Check className="h-4 w-4" aria-hidden="true" />
+                  : undefined
+              }
             >
-              {isCompleted ? (
-                <>
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                  {"Completed"}
-                </>
-              ) : (
-                "Mark complete"
-              )}
+              {isCompleted ? "Completed" : "Mark complete"}
             </Button>
             {index < totalLessons - 1 && (
-              <Button variant="secondary" onClick={() => selectLesson(index + 1)}>
+              <Button
+                variant="secondary"
+                onClick={() => selectLesson(index + 1)}
+                trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
                 {"Next lesson"}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             )}
           </div>
@@ -277,9 +281,11 @@ const CourseLessonPage: React.FC = () => {
             label: `${completedCount}/${totalLessons}`,
           }}
           actions={
-            <Button onClick={() => selectLesson(nextIncompleteIdx >= 0 ? nextIncompleteIdx : 0)}>
+            <Button
+              onClick={() => selectLesson(nextIncompleteIdx >= 0 ? nextIncompleteIdx : 0)}
+              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               {allComplete ? "Review Lab" : completedCount > 0 ? "Continue learning" : "Start learning"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           }
         >

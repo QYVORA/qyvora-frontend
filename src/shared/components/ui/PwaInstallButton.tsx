@@ -81,9 +81,10 @@ const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
         size={size}
         className={cn('animate-success-pop', className)}
         disabled
+        icon={<Check className="h-5 w-5" aria-hidden="true" />}
+        ariaLabel={iconOnly ? 'Installed' : undefined}
       >
-        <Check className="h-5 w-5" aria-hidden="true" />
-        {!iconOnly && <span>Installed!</span>}
+        {!iconOnly && 'Installed!'}
       </Button>
     );
   }
@@ -157,13 +158,9 @@ const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
         className
       )}
       icon={<Download className="h-5 w-5" aria-hidden="true" />}
-      aria-label={iconOnly ? label : undefined}
+      ariaLabel={iconOnly ? label : undefined}
     >
-      {!iconOnly && (
-        <span>
-          {status === 'dismissed' ? 'Maybe later' : label}
-        </span>
-      )}
+      {!iconOnly && (status === 'dismissed' ? 'Maybe later' : label)}
     </Button>
   );
 };

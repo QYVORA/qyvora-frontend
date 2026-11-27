@@ -64,8 +64,12 @@ const LearningHero: React.FC<LearningHeroProps> = ({
         {(breadcrumb || defaultBreadcrumb || onBack) && (
           <div className="flex flex-wrap items-center gap-3">
             {onBack ? (
-              <Button variant="ghost" onClick={onBack} className="-ml-2 w-fit">
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <Button
+                variant="ghost"
+                onClick={onBack}
+                icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+                className="-ml-2 w-fit"
+              >
                 {backLabel ?? 'Back'}
               </Button>
             ) : (

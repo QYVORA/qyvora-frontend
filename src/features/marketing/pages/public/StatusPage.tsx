@@ -144,8 +144,8 @@ const StatusPage: React.FC = () => {
               size="lg"
               onClick={() => void loadStatus(true)}
               loading={refreshing}
+              icon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}
             >
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Refresh status
             </Button>
           }

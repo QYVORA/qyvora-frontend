@@ -219,9 +219,11 @@ const BootcampCourse: React.FC = () => {
           progress={{ value: progressNum, label: `${doneRooms}/${totalRooms} rooms` }}
           actions={
             nextRoomPath ? (
-              <Button to={nextRoomPath}>
+              <Button
+                to={nextRoomPath}
+                trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
                 Continue training
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             ) : undefined
           }

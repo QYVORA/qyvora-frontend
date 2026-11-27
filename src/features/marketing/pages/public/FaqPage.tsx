@@ -17,9 +17,12 @@ const FaqPage: React.FC = () => {
         <PageHeader
           {...FAQ_PAGE_COPY.header}
           actions={
-            <Button to="/contact" size="lg">
+            <Button
+              to="/contact"
+              size="lg"
+              trailingIcon={<MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />}
+            >
               {FAQ_PAGE_COPY.headerAction}
-              <MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />
             </Button>
           }
         />

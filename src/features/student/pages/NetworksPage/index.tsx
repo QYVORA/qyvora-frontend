@@ -84,8 +84,10 @@ const NetworksPage = () => {
             </span>
           }
           actions={
-            <Button onClick={() => setTerminalOpen(true)}>
-              <Terminal className="h-4 w-4" />
+            <Button
+              onClick={() => setTerminalOpen(true)}
+              icon={<Terminal className="h-4 w-4" />}
+            >
               Open Terminal
             </Button>
           }

@@ -130,10 +130,9 @@ const SessionPlannerCard = () => {
                   variant="ghost"
                   size="sm"
                   ariaLabel={`Remove ${plan.title}`}
+                  icon={<Trash2 className="h-4 w-4" aria-hidden="true" />}
                   onClick={() => void removePlan(plan._id)}
-                >
-                  <Trash2 className="h-4 w-4" aria-hidden="true" />
-                </Button>
+                />
               </li>
             ))}
           </ul>

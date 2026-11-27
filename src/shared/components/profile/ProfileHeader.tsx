@@ -146,9 +146,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                   variant="secondary"
                   size="sm"
                   onClick={onEditProfile}
+                  icon={<Edit3 className="h-3.5 w-3.5" aria-hidden="true" />}
                   className="!text-xs font-mono font-bold uppercase tracking-wider"
                 >
-                  <Edit3 className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                   Edit Profile
                 </Button>
               )}

@@ -136,8 +136,13 @@ const EditModal: React.FC<EditModalProps> = ({ open, onOpenChange, initial, onSa
           </fieldset>
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={() => onOpenChange(false)} className="flex-1 btn-secondary !py-2.5 text-xs">{"Cancel"}</button>
-            <Button type="submit" loading={saving} className="flex-1 !py-2.5 !text-xs">
-              {saving ? "Saving..." : <><Save className="w-3 h-3" /> {"Save Changes"}</>}
+            <Button
+              type="submit"
+              loading={saving}
+              icon={saving ? undefined : <Save className="w-3 h-3" />}
+              className="flex-1 !py-2.5 !text-xs"
+            >
+              {saving ? "Saving..." : "Save Changes"}
             </Button>
           </div>
         </form>

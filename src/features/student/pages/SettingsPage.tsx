@@ -436,9 +436,13 @@ const Settings: React.FC = () => {
                   <PasswordField name="current_password" id="settings-current-password" label={"Current Password"} placeholder={"Enter current password"} shake={shakeCurrentPwd} onAnimationEnd={() => setShakeCurrentPwd(false)} />
                   <PasswordField name="new_password" id="settings-new-password" label={"New Password"} placeholder={"Enter new password"} />
                   <PasswordField name="confirm_password" id="settings-confirm-password" label={"Confirm Password"} placeholder={"Confirm new password"} />
-                  <Button type="submit" loading={changingPwd}
-                    className="w-full sm:w-auto !py-2.5 text-sm px-6">
-                    {changingPwd ? "Updating..." : <><Save className="w-4 h-4" /> {"Update Password"}</>}
+                  <Button
+                    type="submit"
+                    loading={changingPwd}
+                    icon={changingPwd ? undefined : <Save className="w-4 h-4" />}
+                    className="w-full sm:w-auto !py-2.5 text-sm px-6"
+                  >
+                    {changingPwd ? "Updating..." : "Update Password"}
                   </Button>
                 </form>
               </div>
@@ -470,8 +474,13 @@ const Settings: React.FC = () => {
                           </button>
                         </div>
                       </div>
-                      <Button onClick={acknowledgeToken} loading={acking} className="w-full sm:w-auto !py-2.5 text-sm px-6">
-                        {acking ? "Acknowledging..." : <><CheckCircle2 className="w-4 h-4" /> {"I've saved my token"}</>}
+                      <Button
+                        onClick={acknowledgeToken}
+                        loading={acking}
+                        icon={acking ? undefined : <CheckCircle2 className="w-4 h-4" />}
+                        className="w-full sm:w-auto !py-2.5 text-sm px-6"
+                      >
+                        {acking ? "Acknowledging..." : "I've saved my token"}
                       </Button>
                     </div>
                   ) : tokenAvailable ? (
@@ -502,8 +511,13 @@ const Settings: React.FC = () => {
                   ) : (
                     <div className="space-y-4">
                       <p className="text-sm text-text-muted">{"No recovery token yet. Generate one to protect your account."}</p>
-                      <Button onClick={() => void regenerateToken()} loading={regenerating} className="w-full sm:w-auto !py-2.5 text-sm px-6">
-                        {regenerating ? "Generating..." : <><Key className="w-4 h-4" /> {"Generate New Token"}</>}
+                      <Button
+                        onClick={() => void regenerateToken()}
+                        loading={regenerating}
+                        icon={regenerating ? undefined : <Key className="w-4 h-4" />}
+                        className="w-full sm:w-auto !py-2.5 text-sm px-6"
+                      >
+                        {regenerating ? "Generating..." : "Generate New Token"}
                       </Button>
                     </div>
                   )}

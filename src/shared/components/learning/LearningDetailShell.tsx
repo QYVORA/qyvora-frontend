@@ -32,8 +32,12 @@ const LearningDetailShell: React.FC<LearningDetailShellProps> = ({
 }) => {
   return (
     <div className={className}>
-      <Button to={backTo} variant="ghost" className="mb-6 -ml-2">
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+      <Button
+        to={backTo}
+        variant="ghost"
+        icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+        className="mb-6 -ml-2"
+      >
         {backLabel}
       </Button>
 

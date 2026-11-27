@@ -114,18 +114,29 @@ const BootcampAccessModalHost: React.FC = () => {
                 to={bootcamp.id === 'qose' ? '/qose' : '/register'}
                 size="lg"
                 className="w-full"
+                trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
                 Register for {bootcamp.acronym}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             ) : (
-              <Button href={whatsappUrl} external size="lg" className="w-full">
-                <BrandWhatsAppIcon className="h-4 w-4" />
+              <Button
+                href={whatsappUrl}
+                external
+                size="lg"
+                className="w-full"
+                icon={<BrandWhatsAppIcon className="h-4 w-4" />}
+              >
                 Join the {bootcamp.acronym} WhatsApp group
               </Button>
             )}
-            <Button href={whatsappUrl} external variant="secondary" size="md" className="w-full">
-              <BrandWhatsAppIcon className="h-4 w-4" />
+            <Button
+              href={whatsappUrl}
+              external
+              variant="secondary"
+              size="md"
+              className="w-full"
+              icon={<BrandWhatsAppIcon className="h-4 w-4" />}
+            >
               {isOpenForEnrollment
                 ? `Join the ${bootcamp.acronym} community group`
                 : `Start with ${alternateBootcamp.acronym} instead`}

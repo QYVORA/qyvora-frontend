@@ -55,8 +55,10 @@ const CompetitivePage = () => {
             </span>
           }
           actions={
-            <Button to="/leaderboard">
-              <Trophy className="h-4 w-4" />
+            <Button
+              to="/leaderboard"
+              icon={<Trophy className="h-4 w-4" />}
+            >
               {"View Public Board"}
             </Button>
           }

@@ -54,7 +54,8 @@ describe('CertificatesModule', () => {
     });
 
     expect(writeText).toHaveBeenCalledWith(credential.verifyUrl);
-    expect(await screen.findByText('Copied')).toHaveAttribute('role', 'status');
+    const copiedButton = await screen.findByRole('button', { name: 'Copied' });
+    expect(copiedButton).toHaveAttribute('aria-live', 'polite');
   });
 
   it('shows an empty state when no credentials have been issued', () => {

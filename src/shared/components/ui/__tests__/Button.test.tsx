@@ -32,6 +32,18 @@ describe('Button', () => {
     expect(screen.getByText('Save changes')).toBeInTheDocument();
   });
 
+  it('renders complex children without the label truncation wrapper', () => {
+    render(
+      <Button>
+        <span data-testid="download-tile">Download binary</span>
+      </Button>,
+    );
+
+    const tile = screen.getByTestId('download-tile');
+    expect(tile.parentElement?.tagName).toBe('BUTTON');
+    expect(screen.queryByText('Download binary')?.className).not.toContain('truncate');
+  });
+
   it('blocks disabled router links', () => {
     render(
       <MemoryRouter>

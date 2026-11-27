@@ -65,11 +65,10 @@ const WeeklyBonusCard = ({ engagement }: WeeklyBonusCardProps) => {
         to="/dashboard/labs"
         variant="ghost"
         size="sm"
-        aria-label="View weekly objectives"
+        ariaLabel="View weekly objectives"
+        icon={<ChevronRight className="h-4 w-4" aria-hidden="true" />}
         className="shrink-0"
-      >
-        <ChevronRight className="h-4 w-4" aria-hidden="true" />
-      </Button>
+      />
     </Card>
   );
 };

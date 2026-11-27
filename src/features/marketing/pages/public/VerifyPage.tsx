@@ -273,10 +273,9 @@ const VerifyPage: React.FC = () => {
                     icon={<Link2 className="h-4 w-4" aria-hidden="true" />}
                     onClick={() => void copy(window.location.href)}
                     ariaLabel={copied ? 'Link copied' : 'Copy verification link'}
+                    aria-live="polite"
                   >
-                    <span role="status" aria-live="polite">
-                      {copied ? 'Link copied' : 'Copy verification link'}
-                    </span>
+                    {copied ? 'Link copied' : 'Copy verification link'}
                   </Button>
                 </div>
 

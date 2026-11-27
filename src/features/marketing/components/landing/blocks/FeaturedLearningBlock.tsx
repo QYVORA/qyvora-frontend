@@ -52,9 +52,13 @@ const FeaturedLearningBlock: React.FC = () => {
                 {LANDING_FEATURED_LEARNING_COPY.description}
               </p>
             </div>
-            <Button to="/learn" variant="ghost" className="shrink-0">
+            <Button
+              to="/learn"
+              variant="ghost"
+              className="shrink-0"
+              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               {LANDING_FEATURED_LEARNING_COPY.browseAll}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </ScrollReveal>

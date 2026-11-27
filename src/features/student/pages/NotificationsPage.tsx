@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bell, CheckCheck, Loader2 } from 'lucide-react';
+import { Bell, CheckCheck } from 'lucide-react';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
@@ -128,8 +128,12 @@ const Notifications: React.FC = () => {
           }
           actions={
             unreadCount > 0 ? (
-              <Button variant="secondary" onClick={markAllRead} disabled={markingAll}>
-                {markingAll ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCheck className="h-4 w-4" />}
+              <Button
+                variant="secondary"
+                onClick={markAllRead}
+                loading={markingAll}
+                icon={markingAll ? undefined : <CheckCheck className="h-4 w-4" />}
+              >
                 {"Mark All Read"}
               </Button>
             ) : undefined

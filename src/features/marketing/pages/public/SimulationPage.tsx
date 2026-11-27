@@ -53,11 +53,19 @@ const SimulationPage = () => {
             description={sim.description}
             actions={
               <>
-                <Button to="/register">
-                  <Zap className="h-4 w-4" /> {"Start Training"} <IconArrowRight size={14} />
+                <Button
+                  to="/register"
+                  icon={<Zap className="h-4 w-4" />}
+                  trailingIcon={<IconArrowRight size={14} />}
+                >
+                  {"Start Training"}
                 </Button>
-                <Button to="/simulations" variant="secondary">
-                  <ArrowLeft className="h-4 w-4" /> {"Back to All Simulations"}
+                <Button
+                  to="/simulations"
+                  variant="secondary"
+                  icon={<ArrowLeft className="h-4 w-4" />}
+                >
+                  {"Back to All Simulations"}
                 </Button>
               </>
             }
@@ -82,8 +90,12 @@ const SimulationPage = () => {
                       {sim.demoDescription}
                     </p>
                     <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
-                      <Button onClick={openDemo}>
-                        <Play className="h-4 w-4" aria-hidden="true" /> {"Run the Demo"} <IconArrowRight size={14} />
+                      <Button
+                        onClick={openDemo}
+                        icon={<Play className="h-4 w-4" aria-hidden="true" />}
+                        trailingIcon={<IconArrowRight size={14} />}
+                      >
+                        {"Run the Demo"}
                       </Button>
                       <span className="font-mono text-xs leading-snug text-text-muted">
                         {"No account"} · live in your browser
@@ -135,8 +147,13 @@ const SimulationPage = () => {
                       </div>
                     ))}
                   </div>
-                  <Button to="/register" variant="secondary" className="w-fit">
-                    {"Start Training"} <IconArrowRight size={14} />
+                  <Button
+                    to="/register"
+                    variant="secondary"
+                    className="w-fit"
+                    trailingIcon={<IconArrowRight size={14} />}
+                  >
+                    {"Start Training"}
                   </Button>
                 </div>
               </section>

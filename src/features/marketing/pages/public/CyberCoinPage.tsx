@@ -36,9 +36,12 @@ const CyberCoinPage: React.FC = () => {
           description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges — and can unlock private labs, deeper hints, resource packs and cosmetics."
           actions={
             <>
-              <Button size="lg" to="/register">
+              <Button
+                size="lg"
+                to="/register"
+                trailingIcon={<IconArrow size={14} />}
+              >
                 {"Start Learning"}
-                <IconArrow size={14} />
               </Button>
               <Button variant="secondary" size="lg" to="/dashboard/wallet">
                 {"Open Wallet"}
@@ -154,9 +157,12 @@ const CyberCoinPage: React.FC = () => {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button size="lg" to="/dashboard/wallet">
+          <Button
+            size="lg"
+            to="/dashboard/wallet"
+            trailingIcon={<IconArrow size={14} />}
+          >
             {"Open Wallet"}
-            <IconArrow size={14} />
           </Button>
           <Button variant="secondary" size="lg" to="/dashboard/marketplace">
             {"Browse Marketplace"}
@@ -242,9 +248,12 @@ const CyberCoinPage: React.FC = () => {
           title="Build Your Verified Cybersecurity Profile"
           description="Join QYVORA's Hacker Protocol Bootcamp and start earning CP for every lab, challenge, and skill you master. Your verifiable cybersecurity journey starts here."
         >
-          <Button size="lg" to="/bootcamp">
+          <Button
+            size="lg"
+            to="/bootcamp"
+            trailingIcon={<IconArrow size={14} />}
+          >
             {"View Bootcamp"}
-            <IconArrow size={14} />
           </Button>
           <Button variant="secondary" size="lg" to="/register">
             {"Create Account"}

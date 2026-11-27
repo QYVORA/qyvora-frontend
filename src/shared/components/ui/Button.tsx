@@ -76,11 +76,20 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const isDisabled = Boolean(disabled || loading);
     const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
+    const childList = React.Children.toArray(children);
+    const isPlainLabel = childList.every(
+      (child) => typeof child === 'string' || typeof child === 'number',
+    );
+    const label = isPlainLabel ? (
+      <span className="min-w-0 truncate">{children}</span>
+    ) : (
+      children
+    );
     const content = (
       <>
         {loading && <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />}
         {!loading && icon}
-        <span className="min-w-0 truncate">{children}</span>
+        {label}
         {!loading && trailingIcon}
       </>
     );

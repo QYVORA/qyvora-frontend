@@ -45,9 +45,11 @@ const HpbPage = () => {
           description={HPB.tagline}
           actions={
             <>
-              <Button to="/register">
+              <Button
+                to="/register"
+                trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
                 {HPB_PAGE_COPY.enrollAction}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="secondary"
@@ -254,9 +256,12 @@ const HpbPage = () => {
               title={HPB_PAGE_COPY.nextLevel.title}
               description={HPB_PAGE_COPY.nextLevel.description}
             >
-              <Button to="/qose" size="lg">
+              <Button
+                to="/qose"
+                size="lg"
+                trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
                 {HPB_PAGE_COPY.nextLevel.exploreAction}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="secondary"

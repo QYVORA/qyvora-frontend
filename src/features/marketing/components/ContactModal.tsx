@@ -220,15 +220,9 @@ const ContactModalHost: React.FC = () => {
               type="submit"
               loading={status === 'sending'}
               className="w-full !font-bold !tracking-[0.1em] !px-8 !py-4 !text-sm gap-3"
+              icon={status === 'sending' ? undefined : <Send className="w-5 h-5" />}
             >
-              {status === 'sending' ? (
-                "Sending Message..."
-              ) : (
-                <>
-                  <Send className="w-5 h-5" />
-                  {"Send Message"}
-                </>
-              )}
+              {status === 'sending' ? "Sending Message..." : "Send Message"}
             </Button>
 
 

@@ -152,13 +152,13 @@ function DataTable<T>({
                               size="sm"
                               ariaLabel={t('dashboard.table.sortBy', { column: col.header })}
                               onClick={() => handleSort(col.key)}
+                              trailingIcon={<SortIcon className="h-4 w-4 shrink-0" aria-hidden="true" />}
                               className={cn(
                                 'min-h-[48px] w-full justify-start gap-2 rounded-md px-2 text-left type-label text-text-muted',
                                 sortKey === col.key && 'text-accent',
                               )}
                             >
                               {col.header}
-                              <SortIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                             </Button>
                           ) : (
                             <span className="type-label text-text-muted">{col.header}</span>

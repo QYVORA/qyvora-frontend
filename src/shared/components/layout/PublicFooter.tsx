@@ -68,8 +68,12 @@ const PublicFooter: React.FC = React.memo(() => {
             </nav>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button to={AUTH_ROUTES.register} size="sm">
-                {"Join the platform"} <IconArrowRight size={14} aria-hidden="true" />
+              <Button
+                to={AUTH_ROUTES.register}
+                size="sm"
+                trailingIcon={<IconArrowRight size={14} aria-hidden="true" />}
+              >
+                {"Join the platform"}
               </Button>
               <PwaInstallButton
                 variant="ghost"

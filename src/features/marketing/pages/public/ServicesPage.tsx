@@ -19,9 +19,12 @@ const ServicesPage = () => {
         <PageHero
           {...SERVICES_PAGE_COPY.header}
           actions={
-            <Button onClick={() => openServiceRequestModal(SERVICES_PAGE_COPY.assessmentSource)} size="lg">
+            <Button
+              onClick={() => openServiceRequestModal(SERVICES_PAGE_COPY.assessmentSource)}
+              size="lg"
+              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               {REQUEST_ASSESSMENT_LABEL}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           }
         />
