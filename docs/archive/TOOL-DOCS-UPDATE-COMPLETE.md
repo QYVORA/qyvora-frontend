@@ -1,3 +1,5 @@
+ARCHIVED. See src/features/marketing/data/tools/.
+
 # QYVORA Tool Documentation Update - Complete
 
 **Date:** 2026-10-07  

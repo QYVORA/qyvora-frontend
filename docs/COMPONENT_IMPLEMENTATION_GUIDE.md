@@ -208,6 +208,19 @@ Placement:
 - Keep focus visible. Use the global accent outline.
 - Respect reduced motion at CSS, MotionConfig, and component level.
 
+## Interaction states
+
+Use these states for every applicable primitive and keep the layout stable in each one.
+
+- **Buttons:** `Button` or `.btn-*` variants only. Hover changes brightness or background only; never `active:scale-95`, glow, or ad-hoc shadows. Disabled uses `opacity-50 pointer-events-none` (or `disabled:*`) without removing focus styling. Loading keeps the label visible, shows a spinner (`Loader2 animate-spin`), and blocks repeat clicks. The global focus-visible accent outline remains.
+- **Inputs:** use `Input` with `bg-bg-card border border-border rounded-md py-3 px-4 text-text-primary font-mono text-sm`; focus `focus:border-accent`, placeholder `placeholder:text-text-muted`, errors via `aria-describedby`, disabled `opacity-60 cursor-not-allowed`.
+- **Cards:** `rounded-2xl border` on black surfaces. Hover may shift border or text color only. Selected state uses an accent border or indicator only; no glow or shadow selection styling. Muted or locked cards use `opacity-60 cursor-default` with no hover accent. Page initialization uses the centralized `PageLoader`, never a card skeleton.
+- **Dialogs and sheets:** desktop uses `DialogContent`, mobile uses `BottomSheet`. Always supply `title`, `aria-labelledby`, and `aria-describedby`; keep focus trap and Escape behavior. Loading inside uses `role="status"` or `aria-live="polite"`.
+- **Rows:** hover changes border or text only; selected rows use an accent indicator only. Row-level actions use `Button`-style links with `min-h-[48px]` (44px mobile).
+- **Accordions:** header button has `aria-expanded` and `aria-controls`; the panel has `role="region"`. Only the header toggles. Interactive body content (forms, commands, links) must never scroll or toggle the accordion; guard container handlers against interactive targets.
+- **Data flow:** centralized page loader → error (`ErrorState`) → empty (`EmptyState`) → data. Independent operations may use a local spinner or status indicator.
+- **Accessibility:** `min-h-[48px]` targets (44px mobile); `role="button"` divs need `aria-label` plus Enter/Space handling; labels via `htmlFor`/`id`; loading regions use `role="status"` or `aria-live="polite"`; motion respects `prefers-reduced-motion`. Full rules: `ACCESSIBILITY.md`.
+
 ## Messaging
 
 Read `MESSAGING_SYSTEM.md` before you add a contact, service, inbox, or broadcast surface.

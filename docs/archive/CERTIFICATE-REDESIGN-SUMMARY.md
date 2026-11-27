@@ -1,3 +1,5 @@
+ARCHIVED. See docs/CERTIFICATES.md.
+
 # QYVORA Certificate UI Redesign — Complete
 
 ## Overview

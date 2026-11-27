@@ -40,12 +40,12 @@ Baseline at `618b8032` (master):
 |---|---|---|
 | `UI-PRINCIPLES.md` | Encodes mono body / 900 headings / filled pill tabs as universal. | Banner + pointer to app system; app-specific rules corrected. |
 | `UI-PATTERN-INVENTORY.md` | Documents `FilterTabs` pills, uppercase badges, `rounded-2xl` cards as the only patterns. | Banner; add underline tabs, section cards, app primitives. |
-| `DESIGN_SYSTEM.md` | Space Grotesk + JetBrains Mono + shimmer/shadow cards. | Banner; app tokens documented separately. |
-| `COMPLETE_UI_DESIGN_SYSTEM.md` | Large legacy spec including glow/beam/shimmer and `font-black`. | Banner; mark legacy/public. |
+| `APP-UI-SYSTEM.md`, `TOKENS.md` | Current site-wide UI rules and token reference. | Canonical; supersedes legacy Space Grotesk, mono body, and shimmer/shadow cards. |
+| `APP-UI-SYSTEM.md` | Current site-wide UI rules. | Canonical; supersedes legacy glow/beam/shimmer and `font-black` examples. |
 | `TOKENS.md` | Lists only legacy surface ladder. | Banner; add calm/app ladder reference. |
 | `TYPOGRAPHY.md` | Heading scale assumes Space Grotesk 900. | Banner; app Ubuntu 700 scale added. |
 | `PROFILE_PAGE_UI.md` | Calls profile cards "protected/never modify". | Remove protection language; profile is a design-system consumer. |
-| `COMPONENTS.md`, `COMPONENT_STATES.md` | Button/badge/card states reflect legacy look. | Banner; app states in `APP-UI-SYSTEM.md`. |
+| `COMPONENT_CATALOG.md`, `COMPONENT_IMPLEMENTATION_GUIDE.md` | Current component inventory and interaction states. | Canonical; app rules in `APP-UI-SYSTEM.md`. |
 | `PAGE_PATTERNS.md` | Page header patterns uppercase. | Banner; app recipes documented. |
 | `LEARNING_BLOCKS_UI_REFERENCE.md` | Says one-deck-card-only and mono prose. | Banner; correct accordion vs deck facts. |
 | `LEARNING-WALKTHROUGH-REFACTOR.md` | Same one-deck-card assumption. | Banner; correct. |

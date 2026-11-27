@@ -62,8 +62,8 @@ The development-facing checklist distilled from the platform audit. Read this
 
 ### Content & state
 - Include centralized page loading → error → empty → data for any async view.
-- All interactive states per `docs/COMPONENT_STATES.md`; a11y target
-  `min-h-[48px]`, focus never suppressed.
+- All interactive states per `docs/COMPONENT_IMPLEMENTATION_GUIDE.md`; a11y target
+  `min-h-[48px]` (44px mobile), focus never suppressed.
 - Learning content ownership follows the four-service boundary: canonical
   structured content is owned by `qyvora-learning-content-api`. Frontend calls
   the core backend only, never the content API and never with service

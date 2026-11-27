@@ -1,3 +1,5 @@
+ARCHIVED. See docs/ARCHITECTURE.md, docs/APP-UI-SYSTEM.md.
+
 # Component Architecture
 
 ## App Shell

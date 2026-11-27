@@ -1,3 +1,5 @@
+ARCHIVED. See docs/COMPONENT_CATALOG.md, docs/COMPONENT_IMPLEMENTATION_GUIDE.md.
+
 # QYVORA UI — Component Documentation
 
 **Purpose:** Single authoritative reference explaining every significant UI component in the QYVORA frontend — what it looks like, its props, and where/how it is used. This doc is written so that a human **or an AI agent** can immediately reconstruct any component's visual appearance and usage without reading the source.

@@ -1,3 +1,5 @@
+ARCHIVED. See docs/APP-UI-SYSTEM.md.
+
 # QYVORA Frontend UI Design System Audit — Summary Report
 
 **Date:** 2024  

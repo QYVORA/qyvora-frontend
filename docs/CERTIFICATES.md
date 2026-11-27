@@ -497,7 +497,7 @@ Certificates use badge primitives from `src/shared/components/badges/`:
 - `BadgeIcon` - Icon badges for certificate types
 - `BadgeLabel` - Text badges for status (verified, revoked)
 
-See `docs/COMPONENTS.md` for badge primitive documentation.
+See `docs/COMPONENT_CATALOG.md` and `docs/COMPONENT_IMPLEMENTATION_GUIDE.md` for badge and component documentation.
 
 ## Security Considerations
 
@@ -547,8 +547,9 @@ See `docs/COMPONENTS.md` for badge primitive documentation.
 
 ## Related Documentation
 
-- **COMPONENTS.md** - Badge primitives and shared components
-- **DESIGN_SYSTEM.md** - Visual design tokens and patterns
+- **COMPONENT_CATALOG.md** - Badge primitives and shared components
+- **APP-UI-SYSTEM.md** - Site-wide UI system
+- **TOKENS.md** - Visual design tokens and patterns
 - **ARCHITECTURE.md** - Admin features and API integration
 - **ROUTING.md** - Route table (includes `/verify` routes)
 - `knowledge/qyvora-docs/09-technical/credential-system/` - Credential data model, hash/chain

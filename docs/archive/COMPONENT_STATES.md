@@ -1,3 +1,5 @@
+ARCHIVED. See docs/COMPONENT_IMPLEMENTATION_GUIDE.md.
+
 # Component States — QYVORA
 
 State matrix for the canonical primitives. Every interactive component must

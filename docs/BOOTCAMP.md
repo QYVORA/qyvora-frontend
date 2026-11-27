@@ -310,7 +310,7 @@ Steps use the shared walkthrough model (`FocusedStepList` + `LearningNav`): one 
 
 ## Public Phase/Room Cards
 
-The landing page's bootcamp section renders a mobile-only static list of all 5 phases (featured-card styling: text left, avatar right, no switching) and the desktop cycling bento. All public HPB phase/room cards follow the [Learning Card Rule](DESIGN_SYSTEM.md#learning-card-rule).
+The landing page's bootcamp section renders a mobile-only static list of all 5 phases (featured-card styling: text left, avatar right, no switching) and the desktop cycling bento. All public HPB phase/room cards follow the learning-card rules in [COMPONENT_CATALOG.md](COMPONENT_CATALOG.md#learning-and-content) and [COMPONENT_IMPLEMENTATION_GUIDE.md](COMPONENT_IMPLEMENTATION_GUIDE.md#cards).
 
 ## Recent Room Features (Implemented)
 
@@ -372,4 +372,5 @@ See `LEARNING_V2_STATUS.md` and `LEARNING_V2_IMPLEMENTATION_GUIDE.md` for comple
 - **LEARNING_V2_IMPLEMENTATION_GUIDE.md** - Developer guide for V2 implementation
 - **LEARNING_CONTENT_ARCHITECTURE.md** - Complete type system reference
 - **LEARNING_BLOCKS_UI_REFERENCE.md** - Block component documentation
-- **DESIGN_SYSTEM.md** - QYVORA design system and UI rules
+- **APP-UI-SYSTEM.md** - QYVORA site-wide UI rules
+- **COMPONENT_CATALOG.md** - Canonical learning card components

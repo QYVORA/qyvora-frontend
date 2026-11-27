@@ -1,3 +1,5 @@
+ARCHIVED. See docs/LEARNING_V2_STATUS.md, docs/LEARNING_V2_IMPLEMENTATION_GUIDE.md.
+
 # Learning System V2 — Session Summary
 
 > **Completed:** All 9 Phases (Architecture + Documentation)  

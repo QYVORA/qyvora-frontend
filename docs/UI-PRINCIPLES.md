@@ -91,7 +91,7 @@ All h2: `font-bold` sentence case with `text-text-primary`. Accent word inside h
 
 - Badges: use the `Badge` primitive; overlines may be uppercase only at 12px or smaller.
 - Description copy: `text-sm md:text-base text-text-secondary leading-[2] md:leading-[2.2]`.
-- Hero description: `text-base sm:text-lg text-text-secondary font-mono leading-[2] md:leading-[2.2]` - ONE sentence.
+- Hero description: `text-base sm:text-lg text-text-secondary leading-[2] md:leading-[2.2]` - ONE sentence.
 
 ---
 
@@ -103,7 +103,7 @@ All h2: `font-bold` sentence case with `text-text-primary`. Accent word inside h
 
 | Class | Look |
 |-------|------|
-| `.btn-primary` | `bg-accent text-on-accent border-2 border-on-accent`, `hover:brightness-110 active:scale-95` |
+| `.btn-primary` | `bg-accent text-on-accent border border-transparent`, `hover:brightness-110` |
 | `.btn-secondary` | `bg-bg-elevated text-accent`, 1px border, `hover:bg-bg-card` |
 | `.btn-danger` | `bg-red-500/10 text-red-400 border-red-500/40`, `hover:bg-red-500/20` |
 
@@ -116,9 +116,9 @@ Sizes: `sm` (`px-4 py-2 text-[10px]`), `md` (`px-7 py-3 text-[10px]`), `lg` (`px
 
 | Class / Component | Purpose |
 |-------------------|---------|
-| `.card-qyvora` | `bg-transparent rounded-2xl` + dot-grid overlay, `hover:scale(1.01)` |
+| `.card-qyvora` | `bg-transparent rounded-2xl border border-border` |
 | `.card-accent` | `rounded-2xl border-accent/30`, hover border stronger |
-| `.terminal-card` | `rounded-2xl` + 1px top shimmer |
+| `.terminal-card` | `rounded-2xl border border-border` |
 | `CardBase` | `terminal-card` + border hover + keyboard accessible |
 | `CardMedia` | CardBase + cover image (`aspect-[16/9]`, never `aspect-square`) |
 | `CardStat` | Compact stat: icon + value + label |
@@ -128,20 +128,20 @@ Border opacity: default `border-border/30`, interactive `border-accent/30`, elev
 ### Inputs and Forms
 
 ```
-bg-bg border border-border rounded-xl py-3 px-4 text-text-primary
+bg-bg border border-border rounded-md py-3 px-4 text-text-primary
 focus:border-accent outline-none font-mono text-sm
 ```
 
-Always `rounded-xl`. Focus: `focus:border-accent` only (no `focus:ring-*`).
+Always `rounded-md`. Focus: `focus:border-accent` only (no `focus:ring-*`).
 Error: `.input-error` class. Disabled: `disabled:opacity-50`.
 
 ### Badges
 
-`inline-flex items-center rounded-lg font-black uppercase tracking-widest`. Variants: default, accent, success, warning, danger, info. Sizes: `sm` (`text-[9px]`), `md` (`text-[10px]`).
+`inline-flex items-center rounded-md text-tiny font-medium`. Variants: default, accent, success, warning, danger, info. Keep labels in sentence case.
 
 ### Dialogs
 
-Use `DialogContent` (Radix) for desktop. `BottomSheet` (Radix) for mobile. Always pass `title`. Always have `aria-describedby`. Focus trap + Escape key.
+Use `DialogContent` (Radix) for desktop. `BottomSheet` (Radix) for mobile. Always pass `title`, `aria-labelledby`, and `aria-describedby`. Focus trap + Escape key.
 
 ---
 

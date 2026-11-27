@@ -86,8 +86,7 @@ app (learning cards, accordions, pages).
 
 ## Typography
 
-- **Fonts**: `--font-mono: 'JetBrains Mono'` (body), `--font-display: 'Space Grotesk'`
-  (headings, applied globally — never add `font-display` manually).
+- **Fonts**: Ubuntu 400/500/700 for UI text and headings. JetBrains Mono is reserved for code, paths, IPs, tokens, and terminal output. Never add `font-display`.
 - **Micro scale** (see `docs/TYPOGRAPHY.md` for the full heading scale):
 
 | Token | Utility | px | Replaces |
@@ -111,18 +110,13 @@ app (learning cards, accordions, pages).
 
 | Context | Radius | Class |
 |---|---|---|
-| Cards, modals, panels, module blocks | 16px | `rounded-2xl` |
-| Buttons, inputs, controls, page tiles | 12px | `rounded-xl` |
-| Badges, pills, compact chips | 8px | `rounded-lg` |
-| Progress bars, small status dots | full | `rounded-full` |
+| Cards, modals, panels, module blocks | 8px | `rounded-2xl` |
+| Buttons, inputs, controls, badges, compact chips | 6px | `rounded-md` |
+| Pills, avatars, progress bars, small status dots | full | `rounded-full` |
 
 ## Elevation & shadows
 
-| Token | Utility | Value |
-|---|---|---|
-| `--card-shimmer` | `shadow-[var(--card-shimmer)]` | `inset 0 1px 0 rgba(255, 255, 255, 0.05)` (top light line) |
-| `--card-shadow` | `shadow-[var(--card-shadow)]` | `0 12px 40px rgba(0, 0, 0, 0.30)` |
-| `--elevation-raised` | `shadow-[var(--elevation-raised)]` | `0 8px 24px rgba(0, 0, 0, 0.45)` (raised overlay) |
+Use flat surfaces separated by 1px borders. Do not add glow, gradient washes, or `shadow-lg`/`shadow-2xl` in migrated UI. Legacy elevation tokens may still exist for older surfaces, but they are not part of the v2 component contract.
 
 ## Motion
 
@@ -146,7 +140,7 @@ Design matrix (`:root`): 360 (mobile) · 768 (tablet) · 1024 (desktop) · 1440
 
 ## Z-index scale
 
-Use the values from AGENTS.md / `docs/DESIGN_SYSTEM.md` (nav `z-nav`, sheet
+Use the values from AGENTS.md / `docs/APP-UI-SYSTEM.md#z-index` (nav `z-nav`, sheet
 `z-sheet`, consent `z-consent`, dialog `z-dialog`/`z-dialog-content`, tooltip `z-tooltip`,
 toast `z-toast`, page loader `z-loader`, mobile overlay `z-sheet-overlay`). Corresponding
 `:root` tokens `--z-nav` etc. mirror these.

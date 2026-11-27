@@ -1,3 +1,5 @@
+ARCHIVED. See docs/LEARNING_V2_STATUS.md, docs/LEARNING_SYSTEM.md.
+
 # LEARNING OVERHAUL SPEC (working notes — do not commit)
 
 Naming rule: the code-explanation feature is called **BREAKDOWN** (block type `breakdown`,

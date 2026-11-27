@@ -579,7 +579,7 @@ rm src/features/student/components/bootcamp-room/StepCard.tsx
 **Update these files:**
 - `README.md` — Mention V2 system
 - `ARCHITECTURE.md` — Update learning section
-- `COMPONENTS.md` — Remove obsolete components
+- `COMPONENT_CATALOG.md` — Keep obsolete components out of the inventory
 - `LEARNING_SYSTEM.md` — Replace with V2 reference
 
 **Create new:**

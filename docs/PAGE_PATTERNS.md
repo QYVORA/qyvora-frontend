@@ -64,7 +64,7 @@ sections" in AGENTS.md.
 - **Empty** → `EmptyState` (`src/shared/components/ui/EmptyState.tsx`) — the single
   canonical empty state (dashed `border-border-subtle` panel, optional icon box,
   optional action node). Do not build another one.
-- See `docs/COMPONENT_STATES.md`.
+- See `docs/COMPONENT_IMPLEMENTATION_GUIDE.md`.
 
 ## Difficulty badge
 

@@ -9,7 +9,7 @@ Start here. Read the documents in this order before you change UI.
 1. **[AGENTS.md](../AGENTS.md)** - Operational rules for agents and the do-not-reintroduce list.
 2. **[APP-UI-SYSTEM.md](APP-UI-SYSTEM.md)** - Site-wide v2 visual system. This is the UI source of truth.
 3. **[COMPONENT_CATALOG.md](COMPONENT_CATALOG.md)** - Shared components and their intended use.
-4. **[COMPONENT_IMPLEMENTATION_GUIDE.md](COMPONENT_IMPLEMENTATION_GUIDE.md)** - Exact rules for cards, states, loaders, CP, and CTAs.
+4. **[COMPONENT_IMPLEMENTATION_GUIDE.md](COMPONENT_IMPLEMENTATION_GUIDE.md)** - Exact rules for cards, interaction states, loaders, CP, and CTAs.
 5. **[PUBLIC_PAGE_CONTRACT.md](PUBLIC_PAGE_CONTRACT.md)** - Required shape and metadata for every public page.
 6. **[PRODUCT_PAGE_PATTERN.md](PRODUCT_PAGE_PATTERN.md)** - Reusable pattern for product pages and beta downloads.
 7. **[MESSAGING_SYSTEM.md](MESSAGING_SYSTEM.md)** - Contact, service request, inbox, and broadcast rules.
@@ -30,5 +30,7 @@ Start here. Read the documents in this order before you change UI.
 ## Other documentation
 
 Use the topic files in this folder for architecture, API, auth, routing, learning systems, PWA, SEO, testing, and deployment. Start with the reading order above for UI work.
+
+Historical audit, design, component, learning, and session summaries live in [`archive/`](archive/). Each archived file starts with an `ARCHIVED. See ...` line naming its current keeper docs.
 
 Landing pathway artwork prompts live in `LANDING_PATHWAY_LEARN_IMAGE_PROMPT.md`, `LANDING_PATHWAY_PRACTICE_IMAGE_PROMPT.md`, and `LANDING_PATHWAY_WORK_IMAGE_PROMPT.md`.

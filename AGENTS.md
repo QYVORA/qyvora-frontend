@@ -22,6 +22,7 @@ Every surface (`AppShell`, `AdminLayout`, public marketing, auth, admin, and pro
 4. Read `docs/COMPONENT_IMPLEMENTATION_GUIDE.md` for cards, states, loaders, CP, and CTAs
 5. For public work, read `docs/PUBLIC_PAGE_CONTRACT.md` and `docs/PRODUCT_PAGE_PATTERN.md`
 6. Look at existing similar components before creating new ones
+7. Historical docs are in `docs/archive/`; each file's first line names the active keeper docs.
 
 ## Design Rules
 
@@ -69,7 +70,7 @@ h2 compact bento sections: **title only, no description**.
 - **Buttons**: always use `<Button>` component for CTAs. Raw buttons need `.btn-primary`/`.btn-secondary`/`.btn-danger` classes (or a documented exception — see `docs/UI-PATTERN-INVENTORY.md` §2b-i: sim/tool/walkthrough interactives, canvas controls, input adornments, `role="switch"`/segmented controls, row-level action links, admin table actions). Never add ad-hoc glow drop-shadows to buttons.
 - **Inputs**: always use `<Input>` component (`@/shared/components/ui/Input`). Standard style: `bg-bg-card border border-border rounded-md py-3 px-4 text-text-primary focus:border-accent outline-none font-mono text-sm`.
 - **Loading**: page initialization uses the centralized `PageLoader` via `PageLoadingProvider`, `PageRouteReady`, and `usePageDataReady`; never create skeleton layouts or page-specific loading placeholders. Independent operations keep their own small spinner/status indicator. See `docs/PAGE_LOADING_AND_SKELETON_REMOVAL.md`.
-- **Dialogs**: desktop use `DialogContent` (Radix), mobile use `BottomSheet`. Always pass `title`, always have `aria-describedby`
+- **Dialogs**: desktop use `DialogContent` (Radix), mobile use `BottomSheet`. Always pass `title`, `aria-labelledby`, and `aria-describedby`
 - **Icons**: `lucide-react` only. Named imports. No emoji as icons
 - **i18n**: all user-facing strings through `useTranslation()`
 - **Walkthrough floating controls — removed**: fullscreen `LearningToolbar`, `WalkthroughScrollControls`, the scroll-to-top button, the walkthrough terminal launcher, and the floating Dobia widget are intentionally removed from all walkthrough pages. Do not reintroduce any floating toolbar/control chrome over walkthrough content. The fixed student sidebar is the single dashboard navigation component on every student page. Never mount `WalkthroughToolbar` in `StudentLayout`.
@@ -187,7 +188,7 @@ h2 compact bento sections: **title only, no description**.
 - **Forced dark**: `data-theme-persist="dark"` on AdminLayout
 - **Shared components**: Use `StatCard`, `DataTable`, `Button`, `Badge`, `Dialog`, `ConfirmDialog` — never create custom versions
 - **Color tokens only**: Use `text-accent`, `text-red-400` (destructive), `text-text-muted` — never `emerald-500`, `blue-400`, `zinc-400`, `amber-400`
-- **Touch targets**: All interactive elements `min-h-[44px]` — pagination buttons, icon buttons, table action buttons
+- **Touch targets**: All interactive elements `min-h-[48px]` (44px acceptable on mobile) — pagination buttons, icon buttons, table action buttons
 - **i18n**: All user-facing strings through `useTranslation()` — no hardcoded English
 - **Z-index**: `z-nav` topbar, `z-rail` secondary navigation, `z-dialog` dialog overlays
 

@@ -1,3 +1,5 @@
+ARCHIVED. See docs/README.md, docs/BUILD_PIPELINE.md, docs/LEARNING_V2_STATUS.md, docs/PWA.md.
+
 # Frontend Documentation Update Summary
 
 **Date:** 2026-10-07  

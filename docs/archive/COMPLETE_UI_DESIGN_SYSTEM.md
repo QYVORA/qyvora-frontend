@@ -1,3 +1,5 @@
+ARCHIVED. See docs/APP-UI-SYSTEM.md.
+
 # QYVORA Frontend — Complete UI Design System Specification
 
 > **Source of truth:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. Legacy examples below are historical reference only.
