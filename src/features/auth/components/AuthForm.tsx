@@ -10,6 +10,8 @@ import PasswordInput from './PasswordInput';
 import HandleSuggestions from '@/shared/components/HandleSuggestions';
 import Input from '@/shared/components/ui/Input';
 import Button from '@/shared/components/ui/Button';
+import IconButton from '@/shared/components/ui/IconButton';
+import Select from '@/shared/components/ui/Select';
 import { goToGithubAuth } from '../oauth';
 
 export type AuthMode = 'login' | 'register';
@@ -19,24 +21,26 @@ export type AuthMode = 'login' | 'register';
  * credentials form. Providers are not wired up yet, so clicking one surfaces a
  * "coming soon" toast instead of starting a flow.
  */
-const OAuthIcons = ({ onOAuthClick }: { onOAuthClick: (provider: 'GitHub' | 'Google') => void }) => {
-  const iconBtn =
-    'flex h-12 w-12 items-center justify-center rounded-md border border-border-subtle bg-surface-raised ' +
-    'text-text-secondary transition-[background-color,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ' +
-    'hover:border-accent/40 hover:text-accent active:scale-95 ' +
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
-
-  return (
-    <div className="flex items-center justify-center gap-3">
-      <button type="button" onClick={() => onOAuthClick('GitHub')} className={iconBtn} aria-label={"Continue with GitHub"}>
-        <BrandGithubIcon className="h-5 w-5" />
-      </button>
-      <button type="button" onClick={() => onOAuthClick('Google')} className={iconBtn} aria-label={"Continue with Google"}>
-        <BrandGoogleIcon className="h-5 w-5" />
-      </button>
-    </div>
-  );
-};
+const OAuthIcons = ({ onOAuthClick }: { onOAuthClick: (provider: 'GitHub' | 'Google') => void }) => (
+  <div className="flex items-center justify-center gap-3">
+    <IconButton
+      label="Continue with GitHub"
+      icon={<BrandGithubIcon className="h-5 w-5" />}
+      onClick={() => onOAuthClick('GitHub')}
+      variant="raised"
+      className="h-12 w-12"
+      tooltip={false}
+    />
+    <IconButton
+      label="Continue with Google"
+      icon={<BrandGoogleIcon className="h-5 w-5" />}
+      onClick={() => onOAuthClick('Google')}
+      variant="raised"
+      className="h-12 w-12"
+      tooltip={false}
+    />
+  </div>
+);
 
 interface AuthFormProps {
   mode: AuthMode;
@@ -111,7 +115,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
               aria-pressed={selected}
               onClick={() => onModeChange(m)}
               className={cn(
-                'min-h-[44px] flex-1 rounded-lg text-sm font-bold transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
+                'inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-bold transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 selected ? 'bg-accent text-on-accent' : 'text-text-tertiary hover:text-text-primary',
               )}
@@ -228,12 +232,13 @@ const AuthForm: React.FC<AuthFormProps> = ({
 
                 <div className="space-y-2">
                   <label htmlFor="register-country" className={labels.base}>{"Country"}</label>
-                  <select
+                  <Select
                     id="register-country"
                     name="country"
                     required
                     autoComplete="country"
-                    className="w-full rounded-md border border-border bg-bg-card px-4 py-3 font-mono text-sm text-text-primary outline-none transition-colors focus:border-accent"
+                    options={[]}
+                    className="font-mono"
                   >
                     <option value="">{"Select your country"}</option>
                     <optgroup label="Africa">
@@ -261,7 +266,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
                       <option value="CA">🇨🇦 Canada</option>
                       <option value="OTHER">🌍 Other</option>
                     </optgroup>
-                  </select>
+                  </Select>
                 </div>
               </div>
 

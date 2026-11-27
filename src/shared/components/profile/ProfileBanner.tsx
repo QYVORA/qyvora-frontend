@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award } from 'lucide-react';
+import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
 import ProfileAvatar from './ProfileAvatar';
 
 interface ProfileBannerProps {
@@ -10,7 +11,7 @@ interface ProfileBannerProps {
 }
 
 /**
- * ProfileBanner — full-bleed gradient band with a faint grid. The avatar is
+ * ProfileBanner — full-bleed mapped band for the profile header. The avatar is
  * half over the bottom edge; the banner reserves room for it.
  */
 const ProfileBanner: React.FC<ProfileBannerProps> = ({
@@ -20,7 +21,7 @@ const ProfileBanner: React.FC<ProfileBannerProps> = ({
   credentialsHref = '#profile-section-credentials',
 }) => (
   <header className="profile-banner" data-testid="profile-banner">
-    <div className="line-grid absolute inset-0 opacity-[0.05]" aria-hidden="true" />
+    <DottedMapOverlay opacity={0.12} />
 
     <div className="absolute bottom-0 left-[var(--app-gutter,12px)] z-10 translate-y-1/2">
       <ProfileAvatar

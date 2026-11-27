@@ -4,8 +4,8 @@ import { IconX, IconCheck } from '@/shared/components/icons';
 import Dobia from '@/shared/components/Dobia';
 import request from '../../../../core/services/request';
 import { useToast } from '../../../../core/contexts/ToastContext';
-import { Dialog, DialogContent } from '../../../../shared/components/ui/Dialog';
-import { Notice } from '@/shared/components/ui';
+import { Dialog, DialogContent, ModalFooter } from '../../../../shared/components/ui/Dialog';
+import { Button, Notice } from '@/shared/components/ui';
 import type { RoomQuizResponse } from '@/core/services/responseSchemas';
 import type { RoomQuiz, QuizQuestion } from './types';
 
@@ -113,6 +113,23 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
     }
   };
 
+  const resultActions = result?.passed ? (
+    <Button variant="primary" onClick={onPassed}>
+      {"Continue"}
+    </Button>
+  ) : (
+    <>
+      <Button variant="primary" onClick={() => { setResult(null); setAnswers({}); }}>
+        {"Retry Quiz"}
+      </Button>
+      {!inline && (
+        <Button variant="secondary" onClick={onClose}>
+          {"Close"}
+        </Button>
+      )}
+    </>
+  );
+
   const content = (
     <div>
           {loading && (
@@ -147,30 +164,13 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                 </Notice>
               </div>
 
-              <div className="flex flex-col gap-3">
-                {result.passed ? (
-                  <button
-                    onClick={onPassed}
-                    className="btn-primary min-h-[48px] w-full py-3 text-sm font-black uppercase"
-                  >
-                    {"Continue"}
-                  </button>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => { setResult(null); setAnswers({}); }}
-                      className="btn-primary min-h-[48px] text-sm py-3"
-                    >
-                      {"Retry Quiz"}
-                    </button>
-                    {!inline && (
-                        <button onClick={onClose} className="btn-secondary min-h-[48px] text-sm py-3">
-                        {"Close"}
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
+              {inline ? (
+                <div className="flex flex-col gap-3 [&>*]:w-full">
+                  {resultActions}
+                </div>
+              ) : (
+                <ModalFooter>{resultActions}</ModalFooter>
+              )}
             </div>
           )}
 
@@ -253,7 +253,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent title={"Room Quiz"} maxWidth="max-w-5xl" className="shadow-none">
+      <DialogContent title={"Room Quiz"} maxWidth="max-w-5xl">
         {content}
       </DialogContent>
     </Dialog>

@@ -20,7 +20,7 @@ export const AchievementDetails: React.FC<AchievementDetailsProps> = ({
       role="dialog"
       aria-modal="false"
       aria-label={`${achievement.title} details`}
-      className="relative z-30 flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface p-4 sm:max-w-xs"
+      className="relative z-30 flex w-full max-w-[calc(100vw-1.5rem)] flex-col gap-3 rounded-2xl border border-border-subtle bg-surface p-4 sm:w-80"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">

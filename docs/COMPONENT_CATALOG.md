@@ -9,27 +9,30 @@ Rules:
 - Do not add a local copy of a listed component.
 - Use `Card`, `SectionCard`, and `LearningCard` for surfaces.
 - Use `Button` for calls to action.
+- Use `CardHeader`, `CardFooter`, `CardMeta`, and `ModalFooter` for shared layout slots.
 - Use `Input`, `Field`, `Select`, and `Textarea` for forms.
 - Use the PLANNED list only for planning. Do not import PLANNED components.
 
 Paths below are relative to `src/shared/components` unless they start with `src/`.
+The four layout slots are not in `ui/index.ts`. Import each slot from its
+source file.
 
 ## Primitives
 
 | Component | Path | Intended use |
 |---|---|---|
-| `Button` | `ui/Button.tsx` | Primary, secondary, ghost, and danger actions. |
+| `Button` | `ui/Button.tsx` | Primary, secondary, ghost, and danger actions. Plain labels stay on one line. `wrap` shows a long label on more than one line. |
 | `IconButton` | `ui/IconButton.tsx` | Square icon action with an accessible name. |
 | `TextLink` | `ui/TextLink.tsx` | Inline text navigation. |
 | `Input` | `ui/Input.tsx` | Single-line text input. |
 | `Select` | `ui/Select.tsx` | Native select control. |
 | `Textarea` | `ui/Textarea.tsx` | Multi-line text input. |
 | `Checkbox` | `ui/Checkbox.tsx` | Single or grouped boolean choice. |
-| `Switch` | `ui/Switch.tsx` | Compact boolean control. |
+| `Switch` | `ui/Switch.tsx` | Compact boolean control with a 44px hit area. |
 | `Toggle` | `ui/Toggle.tsx` | Labelled switch with description. |
 | `Field`, `FieldGrid` | `ui/Field.tsx` | Label, hint, error, and field layout. |
 | `OptionTile` | `ui/OptionTile.tsx` | Large radio-style choice. |
-| `Badge` | `ui/Badge.tsx` | Status or category marker. |
+| `Badge` | `ui/Badge.tsx` | Status or category marker. `icon` adds a leading icon in the shared slot. |
 | `ReadinessBadge` | `ui/ReadinessBadge.tsx` | Readiness status marker. |
 | `Avatar` | `ui/Avatar.tsx` | User image or identicon. |
 | `Breadcrumb` | `ui/Breadcrumb.tsx` | Location trail. |
@@ -38,6 +41,7 @@ Paths below are relative to `src/shared/components` unless they start with `src/
 | `CardStat` | `ui/Card.tsx` | Compact stat card. |
 | `Card` | `ui/Card.tsx` | Canonical full-width card surface. |
 | `Metric` | `ui/Card.tsx` | Compact metric without a card shell. |
+| `CardHeader`, `CardFooter`, `CardMeta` | `ui/Card.tsx` | Shared card layout slots. Import from the source file. |
 | `SectionCard` | `ui/SectionCard.tsx` | Titled section surface. |
 | `StatStrip` | `ui/StatStrip.tsx` | Row of metrics. |
 | `CompactStatCard` | `ui/CompactStatCard.tsx` | Dense dashboard metric card. |
@@ -48,12 +52,13 @@ Paths below are relative to `src/shared/components` unless they start with `src/
 | `FilterTabs` | `ui/FilterTabs.tsx` | Filter tab strip. |
 | `Menu`, `MenuItem`, `MenuLabel`, `MenuSeparator` | `ui/Menu.tsx` | Account and action menus. |
 | `Dialog`, `DialogContent`, `DialogTrigger`, `DialogClose` | `ui/Dialog.tsx` | Desktop overlay. |
+| `ModalFooter` | `ui/Dialog.tsx` | Shared dialog action slot. Import from the source file. |
 | `ConfirmDialog` | `ui/Dialog.tsx` | Destructive confirmation. |
 | `BottomSheet`, `BottomSheetContent`, `BottomSheetClose` | `ui/BottomSheet.tsx` | Mobile overlay. |
 | `Tooltip`, `TooltipProvider` | `ui/Tooltip.tsx` | Hover and focus hints. |
 | `BatchPagination` | `ui/BatchPagination.tsx` | Table pagination. |
 | `AuthImage` | `ui/AuthImage.tsx` | Auth illustration frame. |
-| `DottedMapOverlay` | `ui/DottedMapOverlay.tsx` | Approved decorative map overlay. |
+| `DottedMapOverlay` | `ui/DottedMapOverlay.tsx` | Approved map texture for profile, learning, dashboard hero, blog CTA, and certificate preview surfaces. |
 | `PwaInstallButton` | `ui/PwaInstallButton.tsx` | PWA install action. |
 | `CookiePreferencesButton` | `ui/CookiePreferencesButton.tsx` | Cookie preference action. |
 | `SimpleHeading` | `ui/SimpleHeading.tsx` | Compact heading. |
@@ -242,7 +247,7 @@ Shared marketing helpers are small. Most marketing pages use feature components 
 | `TypewriterText` | `TypewriterText.tsx` | Small typed text effect. Use only where approved. |
 | `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
 | `AthenaBoxes` | `AthenaBoxes.tsx` | Decorative loader boxes. Loader use only. |
-| `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Full-width final conversion card with one primary CTA and no media. |
+| `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Single final-CTA owner. One primary CTA. `background` shows the shared scene. |
 
 ## Messaging and feedback
 

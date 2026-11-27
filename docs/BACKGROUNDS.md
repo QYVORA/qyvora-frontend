@@ -33,13 +33,30 @@ backs high-emphasis marketing regions:
 | HPB page header band | `ProgrammeHeroCard` in `HpbPage` | `hpb-header` |
 | QOSE page header band | `ProgrammeHeroCard` in `QosePage` | `qose-header` |
 | CP page header band | `ProgrammeHeroCard` in `CyberCoinPage` | `cp-header` |
-| Final CTA card (Dobia signs off) | `ProgrammeCtaCard` (programme pages), `FinalCtaBlock` (landing) | `final-cta-dobia` |
+| Final CTA card (Dobia signs off) | `FinalCtaCard` with `background` | `final-cta-dobia` |
 | Auth hero panel | `AuthHero` | `auth-dobia` (Dobia keeps watch) |
 
 **Delivery**: one `.webp` (quality 80) per image is committed; the large `.png`
 sources are gitignored (`src/assets/backgrounds/*.png`) and kept outside the
 repo. `vite-plugin-webp-conversion` has nothing left to convert in dev, so the
 committed `.webp` are the source of truth.
+
+`FinalCtaCard` owns the final CTA pattern. Its path is
+`src/shared/components/marketing/FinalCtaCard.tsx`. `FinalCtaBlock` and
+`ProgrammeCtaCard` are legacy page instances. Do not copy their markup. Use
+`FinalCtaCard` for new work.
+
+## Accent dotted map overlay
+
+`DottedMapOverlay` reuses `getDottedMapBg` from `src/shared/utils/dottedMap.ts`. It is the only approved non-raster background texture. Use it on high-emphasis headers, not on ordinary cards:
+
+- `ProfileBanner` — profile header only.
+- `LearningHero` — course, lab, and bootcamp detail headers.
+- `DashboardHero` — the one dominant dashboard banner.
+- Blog `CTA` cards.
+- `CertificateRenderer` — certificate preview at very low opacity.
+
+Keep the parent `relative`, place the overlay before the content, and use low opacity. The overlay is `pointer-events-none`, so it must never wrap controls. Do not stack it over generated art or add a scrim over it.
 
 **Implementation pattern** (all of these, every time):
 
@@ -51,8 +68,8 @@ committed `.webp` are the source of truth.
 3. Content sits in a `relative` sibling above the image.
 4. Region root carries `data-theme-persist="dark"` so copy keeps dark-theme
    tokens (light-on-dark) even in light mode — the images are dark scenes.
-   Programme heroes and CTAs get this for free: `ProgrammeHeroCard` /
-   `ProgrammeCtaCard` hardcode the root so a page cannot forget it.
+   `ProgrammeHeroCard` pins the root for programme heroes. `FinalCtaCard` pins
+   the root when `background` is set. A page does not add this root.
 5. **Never** put an opacity/scrim/blur overlay over the art — colors stay full.
    Readability comes from the dark art + forced-light text, not from dimming.
 
@@ -100,8 +117,9 @@ they are needed for a feature before using; do not stack them.
 - Programme heroes (`/hpb`, `/qose`, `/cp`) share one composition —
   `ProgrammeHeroCard` over its own mapped scene. Do not re-inline the
   `relative overflow-hidden` + `<img>` + `relative` copy pattern on a page.
-- Programme CTA cards share `ProgrammeCtaCard` over `final-cta-dobia`; do not
-  hand-roll a second CTA panel over the same art.
+- `FinalCtaCard` owns every final CTA panel. Pass the shared scene with
+  `background`. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances.
+  Do not copy their markup or add a second CTA panel over the same art.
 - No `drop-shadow` on every card; only the one raised-overlay shadow
   (`--elevation-raised`) and accent glows on high-emphasis elements.
 - In dark mode keep pure black (`#000000`) for the canvas; in light mode use the

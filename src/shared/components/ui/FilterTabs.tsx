@@ -73,10 +73,11 @@ const FilterTabs: React.FC<FilterTabsProps> = ({
           tabIndex={idPrefix ? (activeKey === tab.key ? 0 : -1) : undefined}
           className={cn(
             underline
-              ? 'relative -mb-px min-h-[44px] border-b-2 px-1 pb-2 pt-1 text-sm transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] disabled:opacity-50 disabled:pointer-events-none'
+              ? 'relative -mb-px min-h-[44px] whitespace-nowrap border-b-2 px-1 pb-2 pt-1 text-sm transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] disabled:opacity-50 disabled:pointer-events-none'
               : cn(
                   sizeClasses,
-                  'font-black uppercase tracking-wider transition-[background-color,color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+                   'whitespace-nowrap font-bold uppercase tracking-wider transition-[background-color,color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+
                 ),
             activeKey === tab.key
               ? underline
@@ -87,11 +88,11 @@ const FilterTabs: React.FC<FilterTabsProps> = ({
                 : 'bg-bg-card border border-border text-text-muted hover:border-accent/50 hover:text-accent',
           )}
         >
-          <span className="inline-flex items-center gap-2">
-            {tab.icon}
-            {tab.label}
+          <span className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap">
+            {tab.icon && <span className="shrink-0">{tab.icon}</span>}
+            <span className="min-w-0">{tab.label}</span>
             {tab.count !== undefined && (
-              <span className="text-xs font-mono opacity-70">{tab.count}</span>
+              <span className="shrink-0 text-xs font-mono opacity-70">{tab.count}</span>
             )}
           </span>
         </button>

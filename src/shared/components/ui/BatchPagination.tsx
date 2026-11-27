@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Button from './Button';
 
 interface BatchPaginationProps {
   page: number;
@@ -19,23 +20,28 @@ export const BatchPagination: React.FC<BatchPaginationProps> = ({
 
   return (
     <div className={`flex items-center justify-center gap-3 pt-4 shrink-0 ${className}`}>
-      <button
+      <Button
+        type="button"
+        variant="secondary"
+        size="sm"
         onClick={() => onPageChange(Math.max(0, page - 1))}
         disabled={page === 0}
-        aria-label={"Previous batch"}
-        className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-border/50 bg-bg-card text-text-muted hover:border-accent/40 hover:text-text-primary transition-[color,border-color] disabled:opacity-50 disabled:pointer-events-none text-xs font-black uppercase tracking-widest"
+        aria-label="Previous batch"
+        icon={<ChevronLeft aria-hidden="true" />}
+        className="min-h-[44px] whitespace-nowrap rounded-xl text-xs font-bold"
       >
-        <ChevronLeft className="w-3.5 h-3.5" />
-        <span>{"Prev"}</span>
-      </button>
+        Prev
+      </Button>
 
       <div className="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-bg-card border border-border/20">
         {Array.from({ length: totalPages }).map((_, i) => (
           <button
             key={i}
+            type="button"
             onClick={() => onPageChange(i)}
             aria-label={`Go to batch ${i + 1}`}
-            className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
+            aria-current={i === page ? 'page' : undefined}
+            className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               i === page
                 ? 'bg-accent'
                 : 'bg-text-muted/30 hover:bg-text-muted/60'
@@ -44,15 +50,18 @@ export const BatchPagination: React.FC<BatchPaginationProps> = ({
         ))}
       </div>
 
-      <button
+      <Button
+        type="button"
+        variant="secondary"
+        size="sm"
         onClick={() => onPageChange(Math.min(totalPages - 1, page + 1))}
         disabled={page >= totalPages - 1}
-        aria-label={"Next batch"}
-        className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-border/50 bg-bg-card text-text-muted hover:border-accent/40 hover:text-text-primary transition-[color,border-color] disabled:opacity-50 disabled:pointer-events-none text-xs font-black uppercase tracking-widest"
+        aria-label="Next batch"
+        trailingIcon={<ChevronRight aria-hidden="true" />}
+        className="min-h-[44px] whitespace-nowrap rounded-xl text-xs font-bold"
       >
-        <span>{"Next"}</span>
-        <ChevronRight className="w-3.5 h-3.5" />
-      </button>
+        Next
+      </Button>
     </div>
   );
 };

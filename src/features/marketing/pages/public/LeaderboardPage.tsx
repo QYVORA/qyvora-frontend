@@ -118,13 +118,13 @@ const LeaderboardPage = () => {
               <button
                 onClick={() => handleCohortChange(null)}
                 aria-pressed={!cohortId}
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
+                className={`inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
                   !cohortId
                     ? 'bg-accent text-on-accent'
                     : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
                 }`}
               >
-                <Users className="mr-1.5 inline-block h-3.5 w-3.5" />
+                <Users className="inline-block h-3.5 w-3.5" />
                 {"Operators"}
               </button>
               {myCohorts.map((cohort) => (
@@ -132,14 +132,14 @@ const LeaderboardPage = () => {
                   key={cohort.id}
                   onClick={() => handleCohortChange(cohort.id)}
                   aria-pressed={cohortId === cohort.id}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
+                  className={`inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
                     cohortId === cohort.id
                       ? 'bg-accent text-on-accent'
                       : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
                   }`}
                 >
-                  <Users className="mr-1.5 inline-block h-3.5 w-3.5" />
-                  {cohort.name}
+                  <Users className="inline-block h-3.5 w-3.5" />
+                  <span className="min-w-0 truncate">{cohort.name}</span>
                 </button>
               ))}
             </div>

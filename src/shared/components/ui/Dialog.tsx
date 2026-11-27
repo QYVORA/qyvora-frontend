@@ -62,12 +62,28 @@ interface DialogContentProps
   hideClose?: boolean;
   /** Max width class — defaults to max-w-md */
   maxWidth?: string;
+  headerClassName?: string;
+  titleClassName?: string;
+  bodyClassName?: string;
+  contentPadding?: boolean;
 }
 
 export const DialogContent = React.forwardRef<
   React.ElementRef<typeof RadixDialog.Content>,
   DialogContentProps
->(({ className, title, description, hideClose, maxWidth = 'max-w-xl', children, ...props }, ref) => {
+>(({
+  className,
+  title,
+  description,
+  hideClose,
+  maxWidth = 'max-w-xl',
+  headerClassName,
+  titleClassName,
+  bodyClassName,
+  contentPadding = true,
+  children,
+  ...props
+}, ref) => {
   return (
   <RadixDialog.Portal>
     <DialogOverlay />
@@ -107,13 +123,19 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       {/* Header — Fixed at top */}
-      <div className="flex-none flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-surface z-10">
-        <RadixDialog.Title className="text-xs sm:text-sm font-bold text-text-primary uppercase tracking-normal">
+      <div className={cn(
+        'flex-none flex items-center gap-3 justify-between px-5 py-4 border-b border-border-subtle bg-surface z-10',
+        headerClassName,
+      )}>
+        <RadixDialog.Title className={cn(
+          'min-w-0 flex-1 truncate text-xs sm:text-sm font-bold text-text-primary uppercase tracking-normal',
+          titleClassName,
+        )}>
           {title}
         </RadixDialog.Title>
         {!hideClose && (
           <RadixDialog.Close
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-text-muted hover:text-accent hover:bg-accent-dim/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+            className="min-h-[44px] min-w-[44px] flex shrink-0 items-center justify-center rounded-lg text-text-muted hover:text-accent hover:bg-accent-dim/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             aria-label={"Close"}
           >
             <IconX size={16} />
@@ -132,13 +154,28 @@ export const DialogContent = React.forwardRef<
         </RadixDialog.Description>
 
         {/* Body */}
-        <div className="p-5 sm:p-8">{children}</div>
+        <div className={cn(contentPadding && 'p-5 sm:p-8', bodyClassName)}>{children}</div>
       </div>
     </RadixDialog.Content>
   </RadixDialog.Portal>
   );
 });
 DialogContent.displayName = 'DialogContent';
+
+interface ModalFooterProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const ModalFooter: React.FC<ModalFooterProps> = ({ children, className }) => (
+  <div className={cn(
+    'flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end',
+    '[&>*]:min-h-[44px] [&>*]:w-full sm:[&>*]:w-auto',
+    className,
+  )}>
+    {children}
+  </div>
+);
 
 // ── Confirm dialog — convenience wrapper for destructive confirmations ────────
 interface ConfirmDialogProps {

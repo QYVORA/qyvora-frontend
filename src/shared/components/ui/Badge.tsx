@@ -9,6 +9,8 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: BadgeSize;
   /** Pill radius for status labels (tags keep the 6px radius). */
   pill?: boolean;
+  /** Leading icon rendered in the shared icon slot. */
+  icon?: React.ReactNode;
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
@@ -29,13 +31,14 @@ const Badge: React.FC<BadgeProps> = ({
   variant = 'default',
   size = 'md',
   pill = false,
+  icon,
   className,
   children,
   ...props
 }) => (
   <span
     className={cn(
-      'inline-flex items-center font-medium leading-5',
+      'inline-flex min-w-0 items-center gap-1 whitespace-nowrap font-medium leading-5',
       pill ? 'rounded-full' : 'rounded-md',
       variantClasses[variant],
       sizeClasses[size],
@@ -43,6 +46,11 @@ const Badge: React.FC<BadgeProps> = ({
     )}
     {...props}
   >
+    {icon && (
+      <span className="shrink-0 [&_svg]:h-3 [&_svg]:w-3" aria-hidden="true">
+        {icon}
+      </span>
+    )}
     {children}
   </span>
 );

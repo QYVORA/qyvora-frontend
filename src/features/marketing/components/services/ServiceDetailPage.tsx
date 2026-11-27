@@ -1,5 +1,6 @@
 import React from 'react';
 import { Target, FileText, Shield } from 'lucide-react';
+import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import { IconArrowRight, IconArrowLeft, IconCheck } from '@/shared/components/icons';
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
 import { SimpleHeading } from '@/shared/components/ui';
@@ -287,12 +288,12 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
               title="Ready to get started?"
               description="Request an assessment or explore the full range of services."
               primaryLabel={REQUEST_ASSESSMENT_LABEL}
-              primaryHref="#"
               onPrimaryClick={() => openServiceRequestModal(svc.title)}
               primaryTrailingIcon={<IconArrowRight className="h-4 w-4" />}
               secondaryLabel="All Services"
               secondaryHref="/services"
               secondaryIcon={<IconArrowLeft className="h-4 w-4" />}
+              background={finalCtaDobia}
             />
           </ScrollReveal>
 

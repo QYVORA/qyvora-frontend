@@ -82,6 +82,16 @@ Source of truth: the code. Mirror existing implementations — never invent new 
 
 **Border opacity by context**: default `border-border/30`, subtle/landing `border-border/20`, interactive `border-accent/30`, elevated `border-border/50`.
 
+### 1e. Card layout slots
+
+**Implementation**: `src/shared/components/ui/Card.tsx`
+
+Use `CardHeader`, `CardFooter`, and `CardMeta` as shared card slots. Import them from `ui/Card.tsx`. The barrel does not export them.
+
+- Use `CardHeader` for the card title row.
+- Use `CardFooter` for the action row. It wraps its children.
+- Use `CardMeta` for short metadata. It accepts `icon` and truncates the text.
+
 ---
 
 ## 2. Buttons
@@ -106,6 +116,8 @@ All: `font-black uppercase tracking-[0.08em] rounded-xl px-7 py-3`.
 
 Sizes: `sm` (`px-4 py-2 text-[10px]`), `md` (`px-7 py-3 text-[10px]`), `lg` (`px-8 py-3.5 text-xs`).
 
+Plain labels use `flex-nowrap whitespace-nowrap` and truncate. Set `wrap` for a long label that must show in full. `wrap` uses `flex-wrap whitespace-normal`. Use `wrap` only when the label needs it.
+
 **Rule**: Prefer `<Button>` over raw `<button>` for all CTAs. Raw `<button>` is allowed when it uses `.btn-primary` / `.btn-secondary` / `.btn-danger`, or lives inside a shared primitive (`FilterTabs`, `Toggle`, `Tooltip`, `LearningFilterStrip`, `LearningAccordion`, walkthrough/card internals), or falls into one of the **documented accessibility exceptions** below:
 
 ### 2b-i. Documented raw-button exceptions
@@ -118,6 +130,10 @@ Sizes: `sm` (`px-4 py-2 text-[10px]`), `md` (`px-7 py-3 text-[10px]`), `lg` (`px
 7. **Nav/rail icon toggles** — fixed 44px+ icon buttons in nav rails/bars rendered with `flex-1` equal-width distribution (e.g. `StudentSidebar` terminal/ide/network/settings); `IconButton`'s fixed `h-11 w-11` square would break the flex-row layout, so they stay raw with `aria-label` + `focus-visible`.
 
 The theme Dark/Light control is a segmented `aria-pressed` pair (exception 4), not `FilterTabs` (which is `role="tablist"`).
+
+### 2b-ii. CTA destination rule
+
+A CTA needs a live destination. `primaryHref="#"` is not allowed. Use a live route, an `http(s)` URL, `mailto:`, or `tel:`.
 
 ### 2c. Interactive Button Patterns
 
@@ -155,6 +171,10 @@ Same pattern as text inputs but with `resize-none` and optional `min-h-*` for mu
 
 `.input-error` in `index.css`: red border, `animate-shake-x`, red glow shadow. Apply via `className` externally.
 
+### 3d. Switch
+
+`Switch` uses a 44px by 44px button hit area. The track stays 40px by 22px. `Toggle` composes `Switch`. Do not shrink the hit area.
+
 ---
 
 ## 4. Badges
@@ -178,13 +198,15 @@ Sizes: `sm` (`px-2 py-0.5 text-[9px]`), `md` (`px-2.5 py-1 text-[10px]`).
 
 Base: `inline-flex items-center rounded-lg font-black uppercase tracking-widest`.
 
+Use the `icon` prop for a leading icon. `Badge` gives the icon a shared 12px slot. Do not add a local icon wrapper.
+
 ### Inline Badges (not using Badge component)
 
 ```
 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest text-text-muted
 ```
 
-With accent icon: add `text-accent` on the icon span.
+With accent icon: pass `icon` to `Badge`. Do not add a local icon span.
 
 ---
 
@@ -235,6 +257,12 @@ Destructive confirmation variant with cancel/confirm buttons.
 - Safe area: `paddingBottom: env(safe-area-inset-bottom)`
 
 **Rule**: Use `BottomSheet` for mobile actions, `Dialog` for desktop.
+
+### 5d. ModalFooter
+
+**Implementation**: `src/shared/components/ui/Dialog.tsx`
+
+Use `ModalFooter` for dialog actions. Import it from `ui/Dialog.tsx`. It stacks actions in reverse order on mobile. It aligns actions right from `sm`. Each child has a 44px minimum height.
 
 ---
 
@@ -347,6 +375,12 @@ Inline error display within pages/cards.
 
 Shared title primitive used across public inner pages and the student/admin dashboards. There is no `src/shared/components/dashboard/PageHeader.tsx`; dashboard pages import the v2 `ui/PageHeader`. Replaced the former `StudentHeroSection`/`PublicHeroSection`.
 
+### 8c. Final CTA
+
+**Implementation**: `src/shared/components/marketing/FinalCtaCard.tsx`
+
+`FinalCtaCard` is the single final-CTA owner. Pass the shared scene as `background`. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed.
+
 ---
 
 ## 9. Code Display
@@ -410,7 +444,7 @@ Applied as className on component root or inner wrapper. Never ad-hoc `max-w-*` 
 | Class | Max-width | Usage |
 |-------|-----------|-------|
 | `.wc-prose` | `42rem` | Narrative text, lesson body |
-| `.wc-cta` | `64rem` | Final CTA and programme conversion cards |
+| `.wc-cta` | `64rem` | Legacy final CTA and programme cards. `FinalCtaCard` uses full width. |
 | `.wc-code` | `52rem` | Code blocks, fenced code |
 | `.wc-terminal` | `56rem` | Terminal/CLI displays |
 | `.wc-diagram` | `52rem` | Flow diagrams, kill-chain |

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { IconMarketplace } from '@/shared/components/icons';
-import { AuthImage } from '@/shared/components/ui';
+import { AuthImage, Badge, Button } from '@/shared/components/ui';
+import { Card, CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import CpLogo from '@/shared/components/CpLogo';
+import { cn } from '@/shared/utils/cn';
 import type { ViewMode } from '@/shared/components/card-collection';
 
 export interface MarketProduct {
@@ -21,91 +22,62 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, isLoggedIn, view }) => {
+  const isExpanded = view === 'expanded';
   const cta = isLoggedIn ? (
-    <Link
-      to="/dashboard/marketplace"
-      className="px-3 py-1.5 rounded-lg text-xs sm:text-xs font-bold uppercase tracking-widest bg-accent text-on-accent transition-[filter] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:brightness-110"
-    >
+    <Button to="/dashboard/marketplace" size="sm" className="shrink-0">
       View in Store
-    </Link>
+    </Button>
   ) : (
-    <Link
-      to="/login"
-      className="px-3 py-1.5 rounded-lg text-xs sm:text-xs font-bold uppercase tracking-widest border border-border/40 text-text-primary hover:text-accent transition-[color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]"
-    >
+    <Button to="/login" size="sm" variant="secondary" className="shrink-0">
       Log In to Purchase
-    </Link>
+    </Button>
   );
-
-  const price = (
-    <div className="flex items-center gap-1.5">
-      <CpLogo className="h-4 w-4" />
-      <span className="font-mono text-sm font-bold text-text-primary">
-        {Number(product.cpPrice || 0).toLocaleString()}
-      </span>
-    </div>
-  );
-
-  if (view === 'expanded') {
-    return (
-      <div className="group relative flex flex-col sm:flex-row overflow-hidden card-accent bg-bg-card transition-[transform,box-shadow,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)]">
-        <div className="sm:w-40 lg:w-48 shrink-0 aspect-[16/9] sm:aspect-auto sm:min-h-[120px] overflow-hidden bg-accent/5 sm:border-r border-border/50">
-          <AuthImage
-            src={product.coverUrl}
-            alt={product.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
-          />
-        </div>
-        <div className="flex flex-col gap-2 p-4 md:p-5 flex-1 justify-between min-w-0">
-          <div className="min-w-0">
-            <span className="self-start px-2 py-0.5 rounded-lg bg-accent/10 text-xs font-bold uppercase text-accent tracking-widest border border-accent/20 inline-flex items-center gap-1 mb-1">
-              <IconMarketplace className="h-2.5 w-2.5" /> Intelligence Asset
-            </span>
-            <h3 className="text-sm sm:text-base font-bold leading-snug text-text-primary group-hover:text-accent transition-colors tracking-tight line-clamp-1">
-              {product.title}
-            </h3>
-            <p className="text-xs text-text-muted leading-relaxed line-clamp-2 mt-1">
-              {product.description || 'Premium intelligence asset.'}
-            </p>
-          </div>
-          <div className="flex items-center justify-between mt-auto pt-2">
-            {price}
-            {cta}
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="group relative flex flex-col overflow-hidden card-accent bg-bg-card transition-[transform,box-shadow,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] h-full min-h-[240px] justify-between">
-      <div className="relative aspect-[16/9] overflow-hidden bg-accent/5 shrink-0">
+    <Card
+      as="article"
+      className={cn(
+        'group flex h-full min-w-0 flex-col overflow-hidden',
+        isExpanded && 'sm:flex-row',
+      )}
+    >
+      <div
+        className={cn(
+          'relative aspect-[16/9] w-full shrink-0 overflow-hidden border-border/50 bg-accent/5',
+          isExpanded && 'sm:aspect-auto sm:w-40 sm:min-h-[120px] sm:border-r lg:w-48',
+        )}
+      >
         <AuthImage
           src={product.coverUrl}
           alt={product.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
       </div>
-      <div className="flex flex-col gap-2 p-4 md:p-5 flex-1 justify-between">
-        <div>
-          <span className="self-start px-2 py-0.5 rounded-lg bg-accent/10 text-xs font-bold uppercase text-accent tracking-widest border border-accent/20 inline-flex items-center gap-1 mb-1">
-            <IconMarketplace className="h-2.5 w-2.5" /> Intelligence Asset
-          </span>
-          <h3 className="text-sm sm:text-base font-bold leading-snug text-text-primary group-hover:text-accent transition-colors tracking-tight line-clamp-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 md:p-5">
+        <CardHeader className="min-w-0 flex-col items-start gap-1">
+          <Badge variant="accent" size="sm" icon={<IconMarketplace className="h-2.5 w-2.5" />} className="uppercase">
+            Intelligence Asset
+          </Badge>
+          <h3 className={cn(
+            'w-full min-w-0 text-sm font-bold leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent sm:text-base',
+            isExpanded ? 'line-clamp-1' : 'line-clamp-2',
+          )}
+          >
             {product.title}
           </h3>
-          <p className="text-xs text-text-muted leading-relaxed line-clamp-2 mt-1">
+          <p className="line-clamp-2 text-xs leading-relaxed text-text-muted">
             {product.description || 'Premium intelligence asset.'}
           </p>
-        </div>
-        <div className="flex items-center justify-between mt-auto pt-2">
-          {price}
-          {cta}
-        </div>
+        </CardHeader>
+        <CardFooter className="pt-2">
+          <CardMeta icon={<CpLogo className="h-4 w-4" />} className="min-w-0 font-mono text-sm font-bold text-text-primary">
+            {Number(product.cpPrice || 0).toLocaleString()}
+          </CardMeta>
+          <span className="shrink-0">{cta}</span>
+        </CardFooter>
       </div>
-    </div>
+    </Card>
   );
 };
 

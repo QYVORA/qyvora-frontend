@@ -1,5 +1,6 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
+import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
 
 interface DashboardHeroProps {
   title: string;
@@ -15,8 +16,8 @@ interface DashboardHeroProps {
  * DashboardHero — the left-column promotional banner.
  *
  * One current objective, one primary action. The banner is the only visually
- * dominant surface on the overview, so it carries a restrained accent wash and
- * a single original QYVORA glyph — no mascot, no stock artwork, no gradients.
+ * dominant surface on the overview, so it carries the mapped accent treatment
+ * and a single original QYVORA glyph — no mascot and no stock artwork.
  */
 const DashboardHero = ({
   title,
@@ -28,6 +29,7 @@ const DashboardHero = ({
   secondaryTo,
 }: DashboardHeroProps) => (
   <section className="relative min-h-[var(--app-hero-h,220px)] overflow-hidden rounded-2xl border border-border-subtle bg-gradient-hero p-6 sm:p-8">
+    <DottedMapOverlay opacity={0.08} className="rounded-2xl" />
     <div
       aria-hidden="true"
       className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-accent/15"

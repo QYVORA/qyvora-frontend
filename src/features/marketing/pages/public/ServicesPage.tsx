@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
 import SEO from '@/shared/components/SEO';
 import PageHero from '@/shared/components/ui/PageHero';
@@ -43,6 +44,7 @@ const ServicesPage = () => {
             primaryHref={PUBLIC_ROUTES.contact}
             secondaryLabel="Explore learning"
             secondaryHref={PUBLIC_ROUTES.learn}
+            background={finalCtaDobia}
           />
         </div>
       </PublicContainer>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, HelpCircle, XCircle } from 'lucide-react';
 import { IconChevronRight } from '@/shared/components/icons';
-import { Notice } from '@/shared/components/ui';
+import { Button, Notice } from '@/shared/components/ui';
 import { cn } from '@/shared/utils/cn';
 
 export interface QuizQuestion {
@@ -137,9 +137,14 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
         </div>
 
         <div className="mt-5 flex justify-center">
-          <button onClick={handleRetry} className="btn-secondary min-h-[48px] px-5 py-2.5 text-xs">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={handleRetry}
+            className="min-h-[48px] px-5 !text-xs"
+          >
             Retry
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -199,13 +204,14 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
                 {question.hint}
               </p>
             ) : (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => setRevealedHints((prev) => ({ ...prev, [question.id]: true }))}
-                className="min-h-[48px] text-sm font-medium text-text-muted transition-colors hover:text-warning"
+                className="min-h-[48px] px-0 !text-sm font-medium text-text-muted hover:text-warning"
               >
                 Need a hint?
-              </button>
+              </Button>
             )}
           </div>
         )}
@@ -239,23 +245,24 @@ const InlineQuiz: React.FC<InlineQuizProps> = ({
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {currentQ < questions.length - 1 ? (
-          <button
-            type="button"
+          <Button
+            size="sm"
             onClick={handleNext}
             disabled={selectedIdx < 0}
-            className="btn-primary inline-flex items-center gap-1.5 py-2.5 text-xs disabled:opacity-50"
+            trailingIcon={<IconChevronRight size={14} />}
+            className="!text-xs"
           >
-            Next <IconChevronRight size={14} />
-          </button>
+            Next
+          </Button>
         ) : (
-          <button
-            type="button"
+          <Button
+            size="sm"
             onClick={handleSubmit}
             disabled={!allAnswered}
-            className="btn-primary py-2.5 text-xs disabled:opacity-50"
+            className="!text-xs"
           >
             Submit
-          </button>
+          </Button>
         )}
         {!allAnswered && (
           <p className="text-xs text-text-muted">

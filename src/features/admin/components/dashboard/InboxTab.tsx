@@ -6,7 +6,7 @@ import { useToast } from '@/core/contexts/ToastContext';
 import type { ContactMessage, ServiceRequestItem } from '../../types/admin.types';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 import { Badge, Button, EmptyState, ErrorState, Input } from '@/shared/components/ui';
-import { Dialog, DialogContent, ConfirmDialog } from '@/shared/components/ui/Dialog';
+import { Dialog, DialogContent, ConfirmDialog, ModalFooter } from '@/shared/components/ui/Dialog';
 import { useTranslation } from './useTranslation';
 
 type InboxItem = {
@@ -271,10 +271,12 @@ const InboxTab = () => {
                       {s}
                     </Button>
                   ))}
+                </div>
+
+                <ModalFooter>
                   <Button
                     size="sm"
                     variant="danger"
-                    className="ml-auto"
                     onClick={() => {
                       requestDelete(selectedItem);
                       setSelectedItem(null);
@@ -282,7 +284,7 @@ const InboxTab = () => {
                   >
                     {t('admin.inbox.delete')}
                   </Button>
-                </div>
+                </ModalFooter>
               </div>
             );
           })()}

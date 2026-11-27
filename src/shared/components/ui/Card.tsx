@@ -12,6 +12,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import hpbCoverImg from '@/assets/bootcamp/hpb-cover.webp';
+import { cn } from '@/shared/utils/cn';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CARD BASE — no image, just a padded surface
@@ -402,6 +403,32 @@ export const Metric: React.FC<MetricProps> = ({
   }
   return inner;
 };
+
+interface CardSlotProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
+
+export const CardHeader: React.FC<CardSlotProps> = ({ children, className, ...props }) => (
+  <div className={cn('flex min-w-0 items-center gap-2', className)} {...props}>{children}</div>
+);
+
+export const CardFooter: React.FC<CardSlotProps> = ({ children, className, ...props }) => (
+  <div className={cn('mt-auto flex min-w-0 flex-wrap items-center justify-between gap-2 pt-3', className)} {...props}>
+    {children}
+  </div>
+);
+
+interface CardMetaProps extends React.HTMLAttributes<HTMLSpanElement> {
+  children: React.ReactNode;
+  icon?: React.ReactNode;
+}
+
+export const CardMeta: React.FC<CardMetaProps> = ({ children, icon, className, ...props }) => (
+  <span className={cn('inline-flex min-w-0 items-center gap-1.5', className)} {...props}>
+    {icon && <span className="shrink-0 [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>}
+    <span className="min-w-0 truncate">{children}</span>
+  </span>
+);
 
 export default {
   Base: CardBase,

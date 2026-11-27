@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
@@ -119,6 +120,7 @@ const BetaPage: React.FC = () => (
           primaryHref={PUBLIC_ROUTES.tools}
           secondaryLabel={BETA_PAGE_COPY.actions.qyvoraAi}
           secondaryHref={PUBLIC_ROUTES.qyvoraAi}
+          background={finalCtaDobia}
         />
       </div>
     </PublicContainer>

@@ -1,4 +1,7 @@
-import { Swords } from 'lucide-react';
+import React from 'react';
+import { Coins, Play, Swords } from 'lucide-react';
+import { Badge, Button } from '@/shared/components/ui';
+import { CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 
 interface ScenarioCardProps {
   title: string;
@@ -15,43 +18,55 @@ const DIFFICULTY_CLASSES: Record<string, string> = {
   advanced: 'badge-advanced',
 };
 
-const ScenarioCard = ({ title, difficulty, description, cpReward, subtitle, onStart }: ScenarioCardProps) => (
-  <button
+const ScenarioCard: React.FC<ScenarioCardProps> = ({
+  title,
+  difficulty,
+  description,
+  cpReward,
+  subtitle,
+  onStart,
+}) => (
+  <Button
+    wrap
     onClick={onStart}
-    className="group/card relative aspect-square card-accent bg-bg-card p-4 md:p-5 transition-[border-color,box-shadow,transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left w-full"
+    ariaLabel={title}
+    variant="ghost"
+    className="group/card !flex h-full min-h-[220px] w-full flex-col items-stretch justify-start gap-0 rounded-2xl !border !border-border-subtle !bg-bg-card p-4 text-left !text-text-primary hover:!border-accent/50 md:p-5"
   >
-    <div className="flex items-center gap-2 mb-2">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-        <Swords className="w-4 h-4 text-accent" />
-      </div>
-    </div>
-
-    <div className="flex items-center gap-2 flex-wrap mb-1">
-      <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-black text-text-primary group-hover/card:text-accent transition-colors leading-snug">
-        {title}
-      </h3>
-      <span className={`px-2 py-0.5 rounded-lg text-xs sm:text-xs font-black uppercase tracking-widest border ${DIFFICULTY_CLASSES[difficulty] || 'badge-accent'}`}>
-        {difficulty}
+    <CardHeader className="mb-2 min-w-0 flex-wrap gap-2">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent/10 text-accent">
+        <Swords className="h-4 w-4" aria-hidden="true" />
       </span>
-    </div>
+      <Badge
+        variant="default"
+        size="sm"
+        icon={<Swords className="h-2.5 w-2.5" />}
+        className={`shrink-0 ${DIFFICULTY_CLASSES[difficulty] || 'badge-accent'}`}
+      >
+        {difficulty}
+      </Badge>
+    </CardHeader>
+    <h3 className="w-full min-w-0 truncate text-sm font-bold text-text-primary transition-colors group-hover/card:text-accent sm:text-base md:text-lg lg:text-xl">
+      {title}
+    </h3>
     {subtitle && (
-      <p className="text-xs font-black uppercase tracking-widest text-accent/60 mb-1">
+      <p className="mt-1 w-full min-w-0 truncate font-mono text-xs text-accent/60">
         {subtitle}
       </p>
     )}
-    <p className="text-xs text-text-muted line-clamp-3 leading-relaxed flex-1 mb-2">
+    <p className="mt-2 line-clamp-3 w-full min-w-0 text-xs leading-relaxed text-text-muted">
       {description}
     </p>
-
-    <div className="flex items-center justify-between mt-auto pt-2">
-      <span className="text-xs font-black uppercase tracking-widest text-accent">
+    <CardFooter className="min-w-0 pt-3">
+      <CardMeta icon={<Coins className="h-3.5 w-3.5" />} className="min-w-0 font-mono text-xs font-bold text-accent">
         {cpReward} CP
-      </span>
-      <span className="px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest bg-accent text-on-accent transition-[filter,transform] duration-[var(--dur-base)] group-hover/card:brightness-110 group-active:scale-95">
+      </CardMeta>
+      <span className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-on-accent">
         Start
+        <Play className="h-3 w-3" aria-hidden="true" />
       </span>
-    </div>
-  </button>
+    </CardFooter>
+  </Button>
 );
 
-export default ScenarioCard;
+export default React.memo(ScenarioCard);

@@ -108,7 +108,6 @@ const ContactModalHost: React.FC = () => {
         title={"Contact"}
         description={"Send a message to the QYVORA operations desk."}
         maxWidth="max-w-xl"
-        className="max-h-[calc(100svh-2rem)] overflow-y-auto"
       >
         {status === 'sent' ? (
           <div className="flex flex-col items-center justify-center py-12 gap-5 text-center">

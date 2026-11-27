@@ -10,7 +10,8 @@ import {
   Play,
   Sparkles,
 } from 'lucide-react';
-import { Card, EmptyState } from '@/shared/components/ui';
+import { Badge, Card, EmptyState } from '@/shared/components/ui';
+import { CardFooter, CardHeader } from '@/shared/components/ui/Card';
 import FilterTabs from '@/shared/components/ui/FilterTabs';
 import Button from '@/shared/components/ui/Button';
 import CourseBadge from '@/shared/components/CourseBadge';
@@ -133,13 +134,16 @@ const rowLinkClasses =
 const KindBadge = ({ kind }: { kind: LearningKind }) => {
   const { label, Icon } = KIND_META[kind];
   return (
-    <span
-      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-surface-raised text-text-secondary"
+    <Badge
+      variant="default"
+      size="sm"
+      icon={<Icon className="h-3.5 w-3.5" aria-hidden="true" />}
+      aria-label={label}
       title={label}
+      className="h-5 w-5 shrink-0 justify-center p-0"
     >
-      <Icon className="h-3 w-3" aria-hidden="true" />
       <span className="sr-only">{label}</span>
-    </span>
+    </Badge>
   );
 };
 
@@ -167,7 +171,7 @@ const ProgressInline = ({ value, label }: { value?: number; label: string }) => 
 
 const RowBody = ({ item, progress = false }: { item: LearningItem; progress?: boolean }) => (
   <span className="min-w-0 flex-1">
-    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+    <CardHeader className="min-w-0 flex-wrap gap-x-2 gap-y-1">
       <span className="min-w-0 truncate text-base font-bold leading-snug text-text-primary transition-colors group-hover:text-accent sm:text-lg">
         {item.title}
       </span>
@@ -175,7 +179,7 @@ const RowBody = ({ item, progress = false }: { item: LearningItem; progress?: bo
       {progress && (
         <ProgressInline value={item.progress} label={`${item.title} completion`} />
       )}
-    </span>
+    </CardHeader>
     {item.description && (
       <span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-text-secondary">
         {item.description}
@@ -294,17 +298,19 @@ const MyLearningCard = ({
 
   return (
     <Card as="section" className="p-[var(--app-card-pad)]">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <h2 className="type-h2 text-text-primary">My Learning</h2>
-        <FilterTabs
-          variant="underline"
-          tabs={tabs}
-          activeKey={tab}
-          onChange={(key) => setTab(key as TabKey)}
-          idPrefix="my-learning"
-          ariaLabel="My learning views"
-        />
-      </div>
+      <CardHeader className="mb-4 flex-wrap justify-between gap-x-4 gap-y-1">
+        <h2 className="type-h2 min-w-0 truncate text-text-primary">My Learning</h2>
+        <div className="shrink-0">
+          <FilterTabs
+            variant="underline"
+            tabs={tabs}
+            activeKey={tab}
+            onChange={(key) => setTab(key as TabKey)}
+            idPrefix="my-learning"
+            ariaLabel="My learning views"
+          />
+        </div>
+      </CardHeader>
 
       <div
         id="my-learning-panel"
@@ -409,11 +415,11 @@ const MyLearningCard = ({
       </div>
 
       {activeCount > 0 && (
-        <div className="mt-4 flex justify-end border-t border-border-subtle pt-3">
-          <Button to="/dashboard/labs" variant="ghost" size="sm">
+        <CardFooter className="!justify-end border-t border-border-subtle pt-3">
+          <Button to="/dashboard/labs" variant="ghost" size="sm" className="shrink-0">
             View all
           </Button>
-        </div>
+        </CardFooter>
       )}
     </Card>
   );

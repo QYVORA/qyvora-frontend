@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { TrendingUp, RefreshCw, BarChart2, ArrowDownLeft, ArrowUpRight, Activity, Users, Award } from 'lucide-react';
 import request from '@/core/services/request';
 import { StatCard } from '@/shared/components/dashboard';
+import { Button, IconButton } from '@/shared/components/ui';
 import { CpTx, Range } from './types';
 import { buildKpis } from './utils';
 import BarChart from './BarChart';
@@ -126,17 +127,22 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
         </div>
         <div className="flex items-center gap-2">
           {(['7d','30d','90d'] as Range[]).map(r => (
-            <button key={r} onClick={() => setRange(r)}
-              className={`px-3 py-1.5 rounded-xl transition-colors ${
-                range === r ? 'btn-primary' : 'btn-secondary'
-              }`}>
+            <Button
+              key={r}
+              size="sm"
+              variant={range === r ? 'primary' : 'secondary'}
+              onClick={() => setRange(r)}
+              className="px-3"
+            >
               {r}
-            </button>
+            </Button>
           ))}
-          <button onClick={() => void loadTxs(1)}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5">
-            <RefreshCw className="w-3.5 h-3.5" />
-          </button>
+          <IconButton
+            label="Refresh"
+            icon={<RefreshCw className="w-3.5 h-3.5" />}
+            onClick={() => void loadTxs(1)}
+            tooltip={false}
+          />
         </div>
       </div>
 

@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Flag } from 'lucide-react';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { asRecord } from '@/shared/utils/safeData';
-import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import { Dialog, DialogContent, ModalFooter } from '@/shared/components/ui/Dialog';
 import { Button, Field, Textarea } from '@/shared/components/ui';
 
 interface Props {
@@ -55,12 +54,7 @@ const ReportIssueModal: React.FC<Props> = ({ phaseId, roomId, stepIdx, onClose }
         title={"Report issue"}
         description={"Send feedback about this room to the QYVORA team."}
         maxWidth="max-w-xl"
-        className="shadow-none"
       >
-        <div className="flex items-center gap-2 mb-4">
-          <Flag className="h-4 w-4 text-accent" />
-          <span className="text-sm font-bold text-text-primary">{"Room feedback"}</span>
-        </div>
         <p className="text-sm text-text-muted mb-4">
           {"Found a typo, broken image, or unclear instruction? Let us know and we'll fix it."}
         </p>
@@ -73,13 +67,12 @@ const ReportIssueModal: React.FC<Props> = ({ phaseId, roomId, stepIdx, onClose }
             autoFocus
           />
         </Field>
-        <div className="flex gap-3 mt-4">
+        <ModalFooter className="mt-4">
           <Button
             type="button"
             variant="primary"
             loading={submitting}
             disabled={submitting || !issueText.trim()}
-            className="flex-1"
             onClick={() => { void submit(); }}
           >
             {"Submit report"}
@@ -87,7 +80,7 @@ const ReportIssueModal: React.FC<Props> = ({ phaseId, roomId, stepIdx, onClose }
           <Button type="button" variant="secondary" onClick={onClose}>
             {"Cancel"}
           </Button>
-        </div>
+        </ModalFooter>
       </DialogContent>
     </Dialog>
   );

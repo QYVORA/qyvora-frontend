@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Building2, Edit3, ExternalLink } from 'lucide-react';
 import ProfileAvatar from './ProfileAvatar';
 import ProfileRank from './ProfileRank';
@@ -153,15 +152,16 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 </Button>
               )}
               {publicViewUrl && (
-                <Link
-                  to={publicViewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary inline-flex items-center gap-1 !text-xs font-mono font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-border hover:border-accent text-text-secondary hover:text-text-primary transition-colors"
+                <Button
+                  href={publicViewUrl}
+                  external
+                  variant="secondary"
+                  size="sm"
+                  trailingIcon={<ExternalLink className="h-3 w-3 text-text-muted" aria-hidden="true" />}
+                  className="px-3 !text-xs font-mono font-bold uppercase tracking-wider"
                 >
-                  <span>Public View</span>
-                  <ExternalLink className="h-3 w-3 text-text-muted" aria-hidden="true" />
-                </Link>
+                  Public View
+                </Button>
               )}
               {actions}
             </div>

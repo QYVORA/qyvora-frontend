@@ -11,6 +11,8 @@ interface TextLinkProps {
   onClick?: () => void;
   className?: string;
   ariaLabel?: string;
+  /** Use for standalone actions that need the 44px touch target. */
+  action?: boolean;
 }
 
 /**
@@ -26,9 +28,11 @@ const TextLink: React.FC<TextLinkProps> = ({
   onClick,
   className,
   ariaLabel,
+  action = false,
 }) => {
   const classes = cn(
     'inline-flex items-center gap-1.5 rounded-sm font-medium text-accent underline underline-offset-4',
+    action && 'min-h-[44px] px-1 -mx-1',
     'transition-colors hover:brightness-110 hover:decoration-accent',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     className,
@@ -51,7 +55,8 @@ const TextLink: React.FC<TextLinkProps> = ({
       onClick={onClick}
     >
       {children}
-      {external && <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />}
+        {external && <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+
     </a>
   );
 };

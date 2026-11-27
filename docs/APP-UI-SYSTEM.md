@@ -24,6 +24,7 @@ Use only `#000000` backgrounds on v2 surfaces.
 - Do not use another background color.
 - Do not use tinted fills such as `bg-accent/10` in new UI.
 - Do not use gradient washes, glow, blur panels, or dot-grid backgrounds in new UI.
+- `DottedMapOverlay` is the one approved texture exception. Use it only on the regions listed in `BACKGROUNDS.md`.
 
 Legacy light theme blocks remain in `index.css` for older surfaces. Do not use them for new v2 UI.
 
@@ -169,19 +170,30 @@ Respect reduced motion at three layers: CSS, `MotionConfig`, and `useReducedMoti
 
 Use shared primitives, not bespoke markup:
 
-- `Button` — primary, secondary, ghost, danger-outline, danger-solid.
+- `Button` — primary, secondary, ghost, danger-outline, danger-solid. Plain labels stay on one line. Use `wrap` for long labels.
 - `Card` — `variant="default" | "nested" | "raised"`, `selected`, and `tone="feature" | "hero" | "strip" | "header"`.
 - `CardBase`, `CardMedia`, `CardStat`, `Metric` — card family.
+- `CardHeader`, `CardFooter`, `CardMeta` — card layout slots.
 - `SectionCard`, `StatStrip`, `RuleHeading` — section composition.
 - `Input`, `Textarea`, `Select`, `Field`, `FieldGrid` — forms.
-- `Switch` and `Toggle` — boolean settings.
-- `Badge`, `Avatar`, `Menu`/`MenuItem` — identity and menus.
+- `Switch` and `Toggle` — boolean settings. `Switch` keeps a 44px hit area at all widths.
+- `Badge`, `Avatar`, `Menu`/`MenuItem` — identity and menus. `Badge` has a leading icon slot.
+- `ModalFooter` — dialog action slot.
 - `UnderlineTabs`, `SegmentedTabs`, `OptionTile`, `Breadcrumb`, `Progress`.
 - `EmptyState`, `ErrorState`, `InlineAlert`, `StatusIndicator`.
 
 All cards are full width inside their grid cell or section. All cards use `rounded-2xl`. All card media uses `aspect-[16/9]`. Never use `aspect-square` for lesson, course, bootcamp, or product cards. Use `object-cover` for media and `object-contain` for logos and marks.
 
-All exports live in `src/shared/components/ui/index.ts`. The DEV reference page is `/dashboard/ui-kit`.
+Most exports live in `src/shared/components/ui/index.ts`. Import `CardHeader`, `CardFooter`, and `CardMeta` from `ui/Card.tsx`. Import `ModalFooter` from `ui/Dialog.tsx`. The DEV reference page is `/dashboard/ui-kit`.
+
+## Calls to action
+
+Use `Button` for every CTA.
+
+- Keep plain labels on one line.
+- Use `wrap` only for a long label that must stay visible.
+- Give each CTA a live destination. `primaryHref="#"` is not allowed.
+- Use `FinalCtaCard` from `src/shared/components/marketing/FinalCtaCard.tsx` for the final CTA.
 
 ## Layout
 
@@ -228,6 +240,7 @@ Four gradient tokens exist: `--gradient-feature`, `--gradient-hero`, `--gradient
 - Full-bleed band touching the topbar. No gap above it.
 - Height 292px at ≥1024, 240px at 640–1023, auto with 220px minimum on mobile.
 - `overflow: hidden`, `position: relative`, `background-image: var(--gradient-hero)`.
+- One low-opacity `DottedMapOverlay` sits behind the badge and copy.
 - Optional `.line-grid` overlay at ≤5% opacity.
 - Slanted badge art uses `getLabBadgeAsset(id)` or the bootcamp asset.
 - Badge art uses `object-fit: contain` and `pointer-events: none`.
@@ -335,6 +348,7 @@ Give instant feedback for every user action.
 ## Focus, keyboard, and form rules
 
 - Interactive elements are at least 48px high. 44px is acceptable on mobile.
+- `Switch` uses a 44px hit area at all widths. Keep that size.
 - Use real `button` and `a` elements.
 - `role="button"` on a div needs `aria-label` and Enter and Space handlers.
 - Connect every input to a `<label>` with `htmlFor` and `id`.

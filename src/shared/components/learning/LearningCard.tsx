@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
+import Badge from '@/shared/components/ui/Badge';
+import { CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import { CpAmount, DifficultyBadge } from '@/shared/components/domain';
 
 export { DifficultyBadge };
@@ -139,9 +141,9 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     }
     if (badgeText) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[12px] font-medium shrink-0 border badge-accent">
+        <Badge variant="accent" size="sm" className="shrink-0 badge-accent">
           {badgeText}
-        </span>
+        </Badge>
       );
     }
     return null;
@@ -233,24 +235,24 @@ export const LearningCard: React.FC<LearningCardProps> = ({
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+            <CardHeader className="mb-1.5 min-w-0 flex-wrap">
               {renderDifficulty()}
               {owned && (
-                <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+                <Badge variant="accent" size="sm" className="shrink-0">
                   Owned
-                </span>
+                </Badge>
               )}
               {isFree && !owned && (
-                <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+                <Badge variant="accent" size="sm" className="shrink-0">
                   Free
-                </span>
+                </Badge>
               )}
               {tags?.slice(0, 2).map((tag) => (
-                <span key={tag} className="text-[12px] font-medium text-text-muted">
+                <Badge key={tag} variant="default" size="sm" className="shrink-0">
                   #{tag}
-                </span>
+                </Badge>
               ))}
-            </div>
+            </CardHeader>
             <h3 className="text-base font-medium text-text-primary group-hover/card:text-accent transition-colors leading-snug">
               {title}
             </h3>
@@ -272,20 +274,20 @@ export const LearningCard: React.FC<LearningCardProps> = ({
         )}
 
         {showAction || hasMeta ? (
-          <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
-            <div className="flex items-center gap-3 text-[12px] tabular-nums text-text-muted">
+          <CardFooter className="min-w-0 border-t border-border-subtle pt-2">
+            <div className="flex min-w-0 items-center gap-3 text-[12px] tabular-nums text-text-muted">
               {cpReward !== undefined && (
-                <CpAmount value={cpReward} className="text-sm" />
+                <CardMeta><CpAmount value={cpReward} className="text-sm" /></CardMeta>
               )}
-              {duration && <span>{duration}</span>}
-              {lessonsCount && <span>{lessonsCount} lessons</span>}
-              {modulesCount && <span>{modulesCount} modules</span>}
+              {duration && <CardMeta>{duration}</CardMeta>}
+              {lessonsCount && <CardMeta>{lessonsCount} lessons</CardMeta>}
+              {modulesCount && <CardMeta>{modulesCount} modules</CardMeta>}
               {price !== undefined && !isFree && (
-                <span className="font-medium tabular-nums text-text-primary">{price}</span>
+                <CardMeta className="font-medium text-text-primary">{price}</CardMeta>
               )}
             </div>
             <div className="shrink-0">{renderAction()}</div>
-          </div>
+          </CardFooter>
         ) : null}
       </>
     );
@@ -341,27 +343,24 @@ export const LearningCard: React.FC<LearningCardProps> = ({
       )}
 
       <div className="flex flex-1 flex-col p-4 md:p-5">
-        <div className="flex items-center gap-1.5 flex-wrap mb-3">
+        <CardHeader className="mb-3 min-w-0 flex-wrap gap-1.5">
           {renderDifficulty()}
           {!hasArtwork && owned && (
-            <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+            <Badge variant="accent" size="sm" className="shrink-0">
               Owned
-            </span>
+            </Badge>
           )}
           {!hasArtwork && isFree && !owned && (
-            <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
+            <Badge variant="accent" size="sm" className="shrink-0">
               Free
-            </span>
+            </Badge>
           )}
           {tags?.slice(0, 2).map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center rounded-md border border-border-subtle bg-surface-raised px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted"
-            >
+            <Badge key={tag} variant="default" size="sm" className="shrink-0 uppercase tracking-wide">
               {tag}
-            </span>
+            </Badge>
           ))}
-        </div>
+        </CardHeader>
 
         <h3 className="text-base font-medium text-text-primary group-hover/card:text-accent transition-colors leading-snug break-words mb-2">
           {title}
@@ -383,20 +382,20 @@ export const LearningCard: React.FC<LearningCardProps> = ({
         )}
 
         {showAction || hasMeta ? (
-          <div className={`flex items-center justify-between pt-3 border-t border-border-subtle ${typeof progress === 'number' ? '' : 'mt-auto'}`}>
-            <div className="flex items-center gap-2 text-[12px] tabular-nums text-text-muted min-w-0">
+          <CardFooter className={`min-w-0 border-t border-border-subtle pt-3 ${typeof progress === 'number' ? '!mt-0' : ''}`}>
+            <div className="flex min-w-0 items-center gap-2 text-[12px] tabular-nums text-text-muted">
               {cpReward !== undefined && (
-                <CpAmount value={cpReward} className="text-sm" />
+                <CardMeta><CpAmount value={cpReward} className="text-sm" /></CardMeta>
               )}
-              {duration && <span>{duration}</span>}
-              {lessonsCount && <span>{lessonsCount} lessons</span>}
-              {modulesCount && <span>{modulesCount} modules</span>}
+              {duration && <CardMeta>{duration}</CardMeta>}
+              {lessonsCount && <CardMeta>{lessonsCount} lessons</CardMeta>}
+              {modulesCount && <CardMeta>{modulesCount} modules</CardMeta>}
               {price !== undefined && !isFree && (
-                <span className="font-medium tabular-nums text-text-primary">{price}</span>
+                <CardMeta className="font-medium text-text-primary">{price}</CardMeta>
               )}
             </div>
-            <div className="shrink-0 ml-3">{renderAction()}</div>
-          </div>
+            <div className="ml-3 shrink-0">{renderAction()}</div>
+          </CardFooter>
         ) : null}
       </div>
     </>

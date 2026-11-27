@@ -12,7 +12,7 @@ describe('Button', () => {
     const button = screen.getByRole('button', { name: 'Save changes' });
     expect(button).toHaveAttribute('type', 'button');
     expect(button).toHaveAttribute('data-size', 'md');
-    expect(button).toHaveClass('qy-button');
+    expect(button).toHaveClass('qy-button', 'inline-flex', 'flex-nowrap', 'items-center', 'gap-2');
   });
 
   it('keeps the label on one horizontal line', () => {
@@ -21,6 +21,15 @@ describe('Button', () => {
     const label = screen.getByText('Start assessment');
     expect(label.tagName).toBe('SPAN');
     expect(label).toHaveClass('min-w-0', 'truncate');
+  });
+
+  it('allows long labels to wrap when requested', () => {
+    render(<Button wrap>Register for Hacker Protocol Bootcamp</Button>);
+
+    const button = screen.getByRole('button', { name: 'Register for Hacker Protocol Bootcamp' });
+    expect(button).toHaveClass('flex-wrap', 'whitespace-normal');
+    expect(button).not.toHaveClass('flex-nowrap', 'whitespace-nowrap');
+    expect(screen.getByText('Register for Hacker Protocol Bootcamp').tagName).not.toBe('SPAN');
   });
 
   it('keeps the label visible while loading', () => {

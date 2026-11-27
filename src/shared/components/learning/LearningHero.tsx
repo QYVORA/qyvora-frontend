@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
+import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
 
 export interface LearningHeroStat {
   label: React.ReactNode;
@@ -25,9 +26,9 @@ interface LearningHeroProps {
 }
 
 /**
- * LearningHero — self-contained full-bleed gradient band for Labs, bootcamp
- * rooms and content Labs. The item's own badge is zoomed and slanted behind
- * the content; the crisp badge beside the title is the same artwork.
+ * LearningHero — self-contained full-bleed mapped band for labs, bootcamp
+ * rooms, and courses. The item's own badge is zoomed and slanted behind the
+ * content; the crisp badge beside the title is the same artwork.
  */
 const LearningHero: React.FC<LearningHeroProps> = ({
   kicker,
@@ -55,6 +56,7 @@ const LearningHero: React.FC<LearningHeroProps> = ({
 
   return (
     <header className="learning-hero-band">
+      <DottedMapOverlay opacity={0.1} />
       {heroArtSrc && (
         <img src={heroArtSrc} alt="" aria-hidden="true" className="learning-hero-art" />
       )}

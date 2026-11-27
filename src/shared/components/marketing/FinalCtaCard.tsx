@@ -15,6 +15,8 @@ interface FinalCtaCardProps {
   secondaryHref?: string;
   secondaryIcon?: React.ReactNode;
   secondaryTrailingIcon?: React.ReactNode;
+  /** Optional shared mapped scene. Keep the default media-less card for references. */
+  background?: string;
 }
 
 type Destination = { to: string } | { href: string; external?: boolean };
@@ -29,8 +31,8 @@ const destinationFor = (target: string): Destination | null => {
 };
 
 /**
- * Single final action for public pages. Always one Card, one primary Button,
- * no media, and no width wrapper.
+ * Single final action for public pages. Always one Card and one primary Button.
+ * A shared mapped scene is optional; the default card stays media-less.
  */
 export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   title,
@@ -44,6 +46,7 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   secondaryHref,
   secondaryIcon,
   secondaryTrailingIcon,
+  background,
 }) => {
   const primary = onPrimaryClick
     ? { onClick: onPrimaryClick }
@@ -53,9 +56,17 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
 
   if (!primary) return null;
 
-  return (
-    <Card className="w-full rounded-2xl p-[var(--app-card-pad)]">
-      <div className="flex flex-col gap-3">
+  const card = (
+    <Card className="relative w-full overflow-hidden rounded-2xl p-[var(--app-card-pad)]">
+      {background && (
+        <img
+          src={background}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+        />
+      )}
+      <div className="relative flex flex-col gap-3">
         <h2 className="type-h2 text-text-primary">{title}</h2>
         {description && <p className="type-body text-text-secondary">{description}</p>}
         <div className="flex flex-wrap items-center gap-3">
@@ -81,6 +92,12 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
       </div>
     </Card>
   );
+
+  return background ? (
+    <div data-theme-persist="dark" className="w-full">
+      {card}
+    </div>
+  ) : card;
 };
 
 export default FinalCtaCard;

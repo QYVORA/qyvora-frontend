@@ -1,5 +1,6 @@
 import { Flame, Swords, Trophy } from 'lucide-react';
-import { CardBase as Card } from '@/shared/components/ui/Card';
+import { Card } from '@/shared/components/ui';
+import { CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 
 interface LeagueCardProps {
@@ -13,13 +14,6 @@ interface LeagueCardProps {
   } | null;
 }
 
-/**
- * LeagueCard — competitive standing for the current student.
- *
- * Uses the authoritative progression summary already returned by
- * `/student/overview`; it never fabricates a league, rank or deadline. The
- * action links to the existing competitive leaderboard.
- */
 const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) => {
   const safeCp = Number(cp);
   const safeRankName = rankName || 'Unranked';
@@ -29,43 +23,43 @@ const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) 
   const pointsToNext = Number(progression?.pointsToNext ?? 0);
 
   return (
-    <Card className="flex flex-col p-5 md:p-6">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center text-accent">
+    <Card className="flex min-w-0 flex-col p-5 md:p-6">
+      <CardHeader className="mb-4 items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center text-accent">
             <Swords className="h-5 w-5" aria-hidden="true" />
           </span>
-          <div>
-            <h2 className="type-h2 text-text-primary">Competitive</h2>
-            <p className="type-meta mt-0.5">Climb the operator leaderboard</p>
+          <div className="min-w-0">
+            <h2 className="type-h2 truncate text-text-primary">Competitive</h2>
+            <CardMeta className="type-meta mt-0.5">Climb the operator leaderboard</CardMeta>
           </div>
         </div>
         <Trophy className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-      </div>
+      </CardHeader>
 
-      <div className="grid grid-cols-3 gap-2 rounded-xl border border-border-subtle bg-surface-raised/40 p-3 text-center">
-        <div>
-          <p className="font-mono text-lg font-black text-text-primary">{safeCp.toLocaleString()}</p>
+      <div className="grid min-w-0 grid-cols-3 gap-2 rounded-md border border-border-subtle bg-surface-raised/40 p-3 text-center">
+        <div className="min-w-0">
+          <p className="truncate font-mono text-lg font-bold text-text-primary">{safeCp.toLocaleString()}</p>
           <p className="type-meta mt-0.5">CP</p>
         </div>
-        <div className="border-x border-border-subtle">
-          <p className="font-mono text-lg font-black text-accent">{safeRankName}</p>
+        <div className="min-w-0 border-x border-border-subtle">
+          <p className="truncate font-mono text-lg font-bold text-accent">{safeRankName}</p>
           <p className="type-meta mt-0.5">Rank</p>
         </div>
-        <div>
-          <p className="flex items-center justify-center gap-1 font-mono text-lg font-black text-text-primary">
-            <Flame className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            {safeStreakDays}d
+        <div className="min-w-0">
+          <p className="flex items-center justify-center gap-1 font-mono text-lg font-bold text-text-primary">
+            <Flame className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+            <span className="truncate">{safeStreakDays}d</span>
           </p>
           <p className="type-meta mt-0.5">Streak</p>
         </div>
       </div>
 
       {nextName ? (
-        <div className="mt-4">
-          <div className="mb-1.5 flex items-center justify-between gap-3">
-            <span className="type-meta">Progress to {nextName}</span>
-            <span className="font-mono text-[11px] font-bold text-accent">
+        <div className="mt-4 min-w-0">
+          <div className="mb-1.5 flex min-w-0 items-center justify-between gap-3">
+            <span className="type-meta min-w-0 truncate">Progress to {nextName}</span>
+            <span className="shrink-0 font-mono text-[11px] font-bold text-accent">
               {pointsToNext > 0 ? `${pointsToNext} XP to go` : `${progress}%`}
             </span>
           </div>
@@ -79,9 +73,11 @@ const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) 
         </p>
       )}
 
-      <Button to="/dashboard/competitive" variant="secondary" size="sm" className="mt-4 self-start">
-        View leaderboard
-      </Button>
+      <CardFooter className="!justify-start pt-0">
+        <Button to="/dashboard/competitive" variant="secondary" size="sm" className="shrink-0">
+          View leaderboard
+        </Button>
+      </CardFooter>
     </Card>
   );
 };

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
-import { User, AlertCircle } from 'lucide-react';
+import { Dialog, DialogContent, ModalFooter } from '@/shared/components/ui/Dialog';
+import { AlertCircle } from 'lucide-react';
 import { IconCheck } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { useAuth } from '@/core/contexts/AuthContext';
 import HandleSuggestions from '@/shared/components/HandleSuggestions';
+import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
 
 const HANDLE_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}[a-zA-Z0-9]$/;
@@ -55,21 +56,7 @@ const UsernameChangeModal = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent title={"Choose your hacker handle"} description={"This is how other operators will see you. Pick something unique."}>
-        <div className="p-6 space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center">
-              <User className="w-5 h-5 text-accent" />
-            </div>
-            <div>
-              <h2 className="text-lg font-black uppercase tracking-tight text-text-primary">
-                {"Choose your hacker handle"}
-              </h2>
-              <p className="text-sm text-text-muted">
-                {"This is how other operators will see you. Pick something unique."}
-              </p>
-            </div>
-          </div>
-
+        <div className="space-y-4">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <label htmlFor="username-change" className="text-xs font-bold text-text-muted uppercase tracking-widest">
@@ -103,13 +90,16 @@ const UsernameChangeModal = () => {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={saving}
-              className="w-full flex items-center justify-center gap-2 bg-accent text-on-accent font-bold uppercase tracking-wider rounded-xl py-3.5 text-sm transition-[filter,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
-            >
-              {saving ? "Signing you in..." : <><IconCheck size={16} /> {"Save"}</>}
-            </button>
+            <ModalFooter className="sm:[&>*]:w-full">
+              <Button
+                type="submit"
+                className="w-full"
+                loading={saving}
+                icon={saving ? undefined : <IconCheck size={16} />}
+              >
+                {saving ? "Signing you in..." : "Save"}
+              </Button>
+            </ModalFooter>
           </form>
         </div>
       </DialogContent>

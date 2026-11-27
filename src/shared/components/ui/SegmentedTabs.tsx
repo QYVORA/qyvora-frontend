@@ -55,17 +55,17 @@ const SegmentedTabs: React.FC<SegmentedTabsProps> = ({
             onClick={() => onChange(tab.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              'flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg px-3 text-sm transition-colors',
+              'flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm transition-colors',
               'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
               active
                 ? 'bg-surface font-medium text-text-primary'
                 : 'text-text-muted hover:text-text-secondary',
             )}
           >
-            {tab.icon && <span className="[&_svg]:h-4 [&_svg]:w-4">{tab.icon}</span>}
-            {tab.label}
+            {tab.icon && <span className="shrink-0 [&_svg]:h-4 [&_svg]:w-4">{tab.icon}</span>}
+            <span className="min-w-0">{tab.label}</span>
             {typeof tab.count === 'number' && (
-              <span className="tabular-nums text-text-muted">{tab.count}</span>
+              <span className="shrink-0 tabular-nums text-text-muted">{tab.count}</span>
             )}
           </button>
         );

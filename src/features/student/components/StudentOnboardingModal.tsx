@@ -4,7 +4,8 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
 import { usePopupManager } from '@/core/hooks/usePopupManager';
-import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import { Dialog, DialogContent, ModalFooter } from '@/shared/components/ui/Dialog';
+import Button from '@/shared/components/ui/Button';
 import { IconShield, IconTarget, IconLeaderboard, IconArrowRight } from '@/shared/components/icons';
 import {
   getLocalOnboardingState,
@@ -180,27 +181,30 @@ const StudentOnboardingModal: React.FC = () => {
           </div>
 
           {/* CTA */}
-          <div className="flex w-full flex-col items-center gap-3 pt-2 sm:flex-row">
+          <ModalFooter className="w-full items-center justify-center pt-2">
             {step < totalSteps - 1 && (
-              <button
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={handleSkip}
                 disabled={submitting}
-                className="btn-secondary !rounded-xl !py-2.5 text-xs w-full sm:w-auto"
               >
                 Skip
-              </button>
+              </Button>
             )}
-            <button
+            <Button
+              variant="primary"
+              size="sm"
               onClick={handleNext}
               disabled={submitting}
-              className="btn-primary !rounded-xl !py-2.5 text-xs w-full sm:w-auto flex items-center justify-center gap-1.5"
+              wrap
+              trailingIcon={<IconArrowRight size={14} />}
             >
               {step === totalSteps - 1
                 ? (isEnrolled ? 'Continue bootcamp' : 'Register for Hacker Protocol Bootcamp')
                 : 'Next'}
-              <IconArrowRight size={14} />
-            </button>
-          </div>
+            </Button>
+          </ModalFooter>
         </div>
       </DialogContent>
     </Dialog>

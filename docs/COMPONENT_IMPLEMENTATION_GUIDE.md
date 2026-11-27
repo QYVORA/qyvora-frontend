@@ -2,6 +2,14 @@
 
 This guide defines exact UI implementation rules. `APP-UI-SYSTEM.md` remains the source of truth for the whole site.
 
+## Buttons
+
+Use `Button` for calls to action.
+
+- A plain label stays on one line. `Button` truncates a long plain label by default.
+- Set `wrap` only when a long label must stay visible. `wrap` lets the label use more than one line.
+- Do not set `wrap` on short labels. Do not change line behavior with a local class.
+
 ## Cards
 
 Use `Card`, `CardBase`, `CardMedia`, `SectionCard`, `StatStrip`, or `LearningCard`. Do not hand-roll a card surface.
@@ -19,6 +27,15 @@ Use `Card`, `CardBase`, `CardMedia`, `SectionCard`, `StatStrip`, or `LearningCar
 - Do not add `border-t` to a default `CardStat`.
 - Add `border-t border-accent` only for the highlighted stat.
 - Set `accent` on that stat. Do not highlight more than one stat in a group.
+
+### Card layout slots
+
+Use `CardHeader`, `CardFooter`, and `CardMeta` from `ui/Card.tsx`.
+
+- Use `CardHeader` for the card title row.
+- Use `CardFooter` for the action row. It wraps its children.
+- Use `CardMeta` for short metadata. Pass `icon` for the leading icon.
+- Import each slot from `ui/Card.tsx`. The barrel does not export these slots.
 
 ### Card media
 
@@ -131,6 +148,7 @@ Use a popup only when the user must make a decision.
 - Give every popup a title and `aria-describedby`.
 - Keep the popup open until async work resolves.
 - Use `ConfirmDialog` for destructive actions.
+- Use `ModalFooter` from `ui/Dialog.tsx` for the dialog action row. It stacks actions on mobile and aligns them right from `sm`. Each child has a 44px minimum height.
 - Route all popup gating through `usePopupManager`. Do not add a second overlay system.
 
 `ConsentBanner`, `CommunityPopup`, and `PwaStatus` are separate product surfaces. Do not repurpose them as message surfaces.
@@ -162,7 +180,7 @@ Use `PageHero` for a public page header. It is full width by default, has no car
 
 ## Final CTA
 
-Use `FinalCtaCard` from `marketing/FinalCtaCard.tsx`. Do not hand-roll a final CTA card.
+`FinalCtaCard` from `src/shared/components/marketing/FinalCtaCard.tsx` owns the final CTA. Do not hand-roll a final CTA card.
 
 Defaults for `FinalCtaCard`:
 
@@ -170,9 +188,10 @@ Defaults for `FinalCtaCard`:
 - Surface: one `Card`. No nested cards.
 - Title: required. Sentence case. Weight 700.
 - Description: optional. One short sentence.
-- Primary CTA: required. One `Button`. Use `primaryHref` for links. Use `onPrimaryClick` for dialog actions.
+- Primary CTA: required. One `Button`. Use `primaryHref` for links. Use `onPrimaryClick` for dialog actions. Keep the label on one line unless it needs `wrap`.
+- Destination: `primaryHref` must be a live route, an `http(s)` URL, `mailto:`, or `tel:`. `primaryHref="#"` is not allowed.
 - Secondary CTA: omitted by default.
-- Media: none by default.
+- Media: none by default. Public pages may pass the shared `final-cta-dobia` scene as `background`. Do not add a scrim over it.
 - Badge or icon: none by default.
 - Alignment: left on all breakpoints.
 - Padding: `var(--app-card-pad)`.
@@ -192,7 +211,8 @@ Placement:
 - One primary CTA per page section.
 - Every CTA must have a working destination.
 - A CTA may open a route, a dialog, or a download.
-- Do not use `#` or a disabled link as a destination.
+- `primaryHref="#"` is not allowed. Use a live route or URL.
+- Do not use an empty string, `javascript:`, or a disabled link as a destination.
 - Use `Button` for CTAs. Use `Link` for text navigation.
 - Label CTAs with an action. Avoid vague labels such as "Learn more".
 
@@ -212,7 +232,9 @@ Placement:
 
 Use these states for every applicable primitive and keep the layout stable in each one.
 
-- **Buttons:** `Button` or `.btn-*` variants only. Hover changes brightness or background only; never `active:scale-95`, glow, or ad-hoc shadows. Disabled uses `opacity-50 pointer-events-none` (or `disabled:*`) without removing focus styling. Loading keeps the label visible, shows a spinner (`Loader2 animate-spin`), and blocks repeat clicks. The global focus-visible accent outline remains.
+- **Buttons:** `Button` or `.btn-*` variants only. Plain labels stay on one line. Use `wrap` for a long label that must stay visible. Hover changes brightness or background only; never `active:scale-95`, glow, or ad-hoc shadows. Disabled uses `opacity-50 pointer-events-none` (or `disabled:*`) without removing focus styling. Loading keeps the label visible, shows a spinner (`Loader2 animate-spin`), and blocks repeat clicks. The global focus-visible accent outline remains.
+- **Badges:** use the `icon` prop for a leading icon. `Badge` gives the icon a shared 12px slot. Do not add a local icon wrapper.
+- **Switches:** `Switch` uses a 44px by 44px button hit area. The track stays 40px by 22px. `Toggle` composes `Switch`. Do not shrink the hit area.
 - **Inputs:** use `Input` with `bg-bg-card border border-border rounded-md py-3 px-4 text-text-primary font-mono text-sm`; focus `focus:border-accent`, placeholder `placeholder:text-text-muted`, errors via `aria-describedby`, disabled `opacity-60 cursor-not-allowed`.
 - **Cards:** `rounded-2xl border` on black surfaces. Hover may shift border or text color only. Selected state uses an accent border or indicator only; no glow or shadow selection styling. Muted or locked cards use `opacity-60 cursor-default` with no hover accent. Page initialization uses the centralized `PageLoader`, never a card skeleton.
 - **Dialogs and sheets:** desktop uses `DialogContent`, mobile uses `BottomSheet`. Always supply `title`, `aria-labelledby`, and `aria-describedby`; keep focus trap and Escape behavior. Loading inside uses `role="status"` or `aria-live="polite"`.

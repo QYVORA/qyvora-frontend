@@ -3,7 +3,7 @@ import { IconLock, IconEye, IconEyeOff } from '@/shared/components/icons';
 import { cn } from '@/shared/utils/cn';
 
 const INPUT_BASE =
-  'w-full min-h-[44px] bg-surface border border-border-subtle rounded-lg pl-11 pr-12 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-accent outline-none transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)]';
+  'w-full min-h-[44px] bg-surface border border-border-subtle rounded-lg pl-11 pr-14 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-accent outline-none transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)]';
 
 interface PasswordInputProps {
   id?: string;
@@ -45,7 +45,7 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-text-muted hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+        className="absolute right-2 top-1/2 flex h-11 w-11 min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-lg text-text-muted hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
         aria-label={show ? "Hide password" : "Show password"}
         aria-pressed={show}
       >

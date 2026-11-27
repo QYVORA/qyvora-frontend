@@ -94,7 +94,7 @@ export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
 
       {/* Accessible popover details on tap / activation */}
       {open && (
-        <div className="absolute left-1/2 top-full z-40 mt-2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-72 sm:w-80">
+        <div className="absolute left-1/2 top-full z-tooltip mt-2 w-[min(20rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] -translate-x-1/2 sm:left-0 sm:w-80 sm:translate-x-0">
           <AchievementDetails
             achievement={achievement}
             completionDate={completionDate}

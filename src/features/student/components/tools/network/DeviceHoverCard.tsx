@@ -15,10 +15,10 @@ const DeviceHoverCard: React.FC<DeviceHoverCardProps> = ({ data }) => {
 
   return (
     <div
-      className="absolute z-10 pointer-events-none bottom-full left-1/2 -translate-x-1/2 mb-2 min-w-[180px]"
+      className="absolute bottom-full left-1/2 z-tooltip mb-2 w-max min-w-[180px] max-w-[min(20rem,calc(100vw-1.5rem))] -translate-x-1/2 pointer-events-none"
       style={{ animation: 'fade-in 0.15s ease-out' }}
     >
-      <div className="bg-bg-card border border-border/50 rounded-xl px-3 py-2.5 shadow-xl shadow-black/50">
+      <div className="max-w-full rounded-2xl border border-border/50 bg-bg-card px-3 py-2.5">
         {/* Header */}
         <div className="flex items-center gap-2 mb-2">
           <div

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Flame, Trophy, Zap } from 'lucide-react';
 import { Card } from '@/shared/components/ui';
+import { CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import { ProfileAvatar } from '@/shared/components/profile';
 import { formatCompact } from '@/shared/utils/formatCompact';
 
@@ -74,32 +75,34 @@ const YourStatsCard = ({
     <Card as="section" className="overflow-hidden p-0">
       <div className="bg-gradient-feature p-[var(--app-card-pad)] pb-4">
         <h2 className="type-h2 mb-4 text-text-primary">Your Stats</h2>
-        <div className="flex items-start justify-between gap-3">
+        <CardHeader className="items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <ProfileAvatar handle={username || 'operator'} size="sm" />
           <div className="min-w-0">
             <h3 className="truncate text-base font-medium text-text-primary">@{username || 'operator'}</h3>
-            <p className="mt-0.5 type-meta">
+            <CardMeta
+              icon={rankName ? <Trophy className="h-3 w-3 text-accent" aria-hidden="true" /> : undefined}
+              className="mt-0.5 type-meta"
+            >
               {overviewError
                 ? 'Progress unavailable'
                 : (
-                    <span className="inline-flex flex-wrap items-center gap-x-1">
-                      {rankName && <Trophy className="h-3 w-3 text-accent" aria-hidden="true" />}
+                    <>
                       {rankName ? `Rank tier · ${rankName}` : 'Rank unavailable'}
                       {statusLabel && <span>· {statusLabel}</span>}
-                    </span>
+                    </>
                   )}
-            </p>
+            </CardMeta>
           </div>
         </div>
         <Link
           to="/dashboard/profile"
           aria-label="Open your profile"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-muted transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="flex h-12 w-12 min-h-[48px] shrink-0 items-center justify-center rounded-full text-text-muted transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        </div>
+        </CardHeader>
       </div>
 
       <div className="p-[var(--app-card-pad)] pt-4">

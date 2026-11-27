@@ -32,5 +32,7 @@ describe('DashboardHero', () => {
   it('renders without API data', async () => {
     const { container } = renderDashboard(<DashboardHero {...(({} as Parameters<typeof DashboardHero>[0]))} />);
     await waitFor(() => expect(container).toBeInTheDocument());
+    const map = container.querySelector('[aria-hidden="true"][style*="data:image/svg+xml"]');
+    expect(map).not.toBeNull();
   });
 });

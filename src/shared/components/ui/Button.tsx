@@ -24,6 +24,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   external?: boolean;
   /** Accessible label for icon-only usage */
   ariaLabel?: string;
+  /** Allow long labels to wrap instead of truncating on one line. */
+  wrap?: boolean;
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -48,7 +50,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'qy-button inline-flex items-center justify-center gap-2 rounded-md cursor-pointer select-none whitespace-nowrap ' +
+  'qy-button inline-flex items-center justify-center gap-2 rounded-md cursor-pointer select-none ' +
   'transition-[filter,background-color,color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
   'disabled:opacity-45 disabled:pointer-events-none aria-disabled:opacity-45 aria-disabled:pointer-events-none';
@@ -69,18 +71,25 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       download,
       external,
       ariaLabel,
+      wrap = false,
       type,
       ...props
     },
     ref,
   ) => {
     const isDisabled = Boolean(disabled || loading);
-    const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
+    const classes = cn(
+      baseClasses,
+      wrap ? 'flex-wrap whitespace-normal' : 'flex-nowrap whitespace-nowrap',
+      variantClasses[variant],
+      sizeClasses[size],
+      className,
+    );
     const childList = React.Children.toArray(children);
     const isPlainLabel = childList.every(
       (child) => typeof child === 'string' || typeof child === 'number',
     );
-    const label = isPlainLabel ? (
+    const label = isPlainLabel && !wrap ? (
       <span className="min-w-0 truncate">{children}</span>
     ) : (
       children

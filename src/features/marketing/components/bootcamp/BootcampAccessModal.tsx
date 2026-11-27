@@ -77,12 +77,8 @@ const BootcampAccessModalHost: React.FC = () => {
                 variant={isOpenForEnrollment ? 'success' : 'warning'}
                 size="sm"
                 className="mt-2"
+                icon={isOpenForEnrollment ? <CheckCircle2 /> : <Clock />}
               >
-                {isOpenForEnrollment ? (
-                  <CheckCircle2 className="mr-1.5 h-3 w-3" aria-hidden="true" />
-                ) : (
-                  <Clock className="mr-1.5 h-3 w-3" aria-hidden="true" />
-                )}
                 {bootcamp.statusLabel}
               </Badge>
             </div>

@@ -109,8 +109,8 @@ export const DiagramControls = memo<DiagramControlsProps>(({
           </button>
           
           {/* Speed dropdown */}
-          <div className="absolute bottom-full right-0 mb-2 hidden group-hover:block group-focus-within:block">
-            <div className="bg-bg-card border border-border rounded-lg p-2 flex flex-col gap-1 min-w-[100px]">
+          <div className="absolute bottom-full right-0 z-menu mb-2 hidden group-hover:block group-focus-within:block">
+            <div className="flex w-max min-w-[100px] max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-md border border-border bg-bg-card p-2">
               <span className="text-xs font-mono text-text-muted mb-1">Speed</span>
               {[0.25, 0.5, 1, 1.5, 2].map((s) => (
                 <button
@@ -144,7 +144,7 @@ export const DiagramControls = memo<DiagramControlsProps>(({
       
       {/* Stage indicator */}
       {currentStage && (
-        <div className="absolute bottom-full right-0 mb-2 bg-bg-card border border-border rounded-lg px-3 py-2 text-xs font-mono text-text-secondary max-w-xs">
+        <div className="absolute bottom-full right-0 z-tooltip mb-2 w-max max-w-[min(20rem,calc(100vw-2rem))] break-words rounded-md border border-border bg-bg-card px-3 py-2 text-xs font-mono text-text-secondary">
           {currentStage.description || `Stage ${animationState.currentStageIndex + 1}`}
         </div>
       )}

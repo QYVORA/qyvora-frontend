@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Download, Smartphone, Check } from 'lucide-react';
+import { Download, Smartphone, Check, X } from 'lucide-react';
 import { useInstallPrompt } from '@/core/hooks/usePWA';
 import Button from './Button';
+import IconButton from './IconButton';
 import { cn } from '@/shared/utils/cn';
 
 interface PwaInstallButtonProps {
@@ -94,13 +95,13 @@ const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
     return (
       <div className="fixed inset-0 z-dialog flex items-center justify-center bg-black/80  p-4">
         <div className="relative max-w-md rounded-2xl border border-border bg-surface p-6 animate-in fade-in zoom-in-95 duration-200">
-          <button
+          <IconButton
+            label="Close"
+            icon={<X className="h-4 w-4" aria-hidden="true" />}
             onClick={() => setShowIOSInstructions(false)}
-            className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface-raised hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-            aria-label="Close"
-          >
-            ×
-          </button>
+            className="absolute right-4 top-4 border-transparent"
+            tooltip={false}
+          />
           
           <div className="space-y-4">
             <div className="flex items-center gap-3">

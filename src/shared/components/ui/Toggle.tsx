@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '@/shared/utils/cn';
+import Switch from './Switch';
 
 interface ToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
   checked: boolean;
@@ -27,28 +28,12 @@ const Toggle: React.FC<ToggleProps> = ({
         <span className="mt-0.5 block text-sm text-text-muted">{description}</span>
       )}
     </span>
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
+    <Switch
+      checked={checked}
+      onCheckedChange={onCheckedChange}
+      label={label}
       disabled={disabled}
-      onClick={() => onCheckedChange(!checked)}
-      className={cn(
-        'relative inline-flex h-[22px] w-10 shrink-0 items-center rounded-full transition-colors',
-        checked ? 'bg-accent' : 'bg-surface-raised border border-border-subtle',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-        'disabled:opacity-45 disabled:cursor-not-allowed',
-      )}
-    >
-      <span
-        className={cn(
-          'absolute h-4 w-4 rounded-full bg-text-primary transition-all',
-          checked ? 'left-[21px]' : 'left-[3px]',
-        )}
-        aria-hidden="true"
-      />
-    </button>
+    />
   </div>
 );
 

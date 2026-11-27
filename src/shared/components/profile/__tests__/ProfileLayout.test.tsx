@@ -10,6 +10,8 @@ describe('profile composition (Phase J)', () => {
     const { container } = render(<ProfileBanner handle="neo" />);
     const banner = screen.getByTestId('profile-banner');
     expect(banner).toHaveClass('profile-banner');
+    const map = banner.querySelector('[aria-hidden="true"][style*="data:image/svg+xml"]');
+    expect(map).not.toBeNull();
     const avatar = container.querySelector('[role="img"]');
     expect(avatar).toBeInTheDocument();
     expect(avatar?.parentElement).toHaveClass('translate-y-1/2');

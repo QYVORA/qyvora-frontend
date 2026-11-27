@@ -29,20 +29,27 @@ const Switch: React.FC<SwitchProps> = ({
     disabled={disabled}
     onClick={() => onCheckedChange(!checked)}
     className={cn(
-      'relative inline-flex h-[22px] w-10 shrink-0 items-center rounded-full transition-colors',
-      checked ? 'bg-accent' : 'bg-surface-raised border border-border-subtle',
+      'relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-      'disabled:opacity-45 disabled:cursor-not-allowed',
-      className,
+      'disabled:cursor-not-allowed',
     )}
   >
     <span
       className={cn(
-        'absolute h-4 w-4 rounded-full bg-text-primary transition-all',
-        checked ? 'left-[21px]' : 'left-[3px]',
+        'relative inline-flex h-[22px] w-10 shrink-0 items-center rounded-full transition-colors',
+        checked ? 'bg-accent' : 'bg-surface-raised border border-border-subtle',
+        'disabled:opacity-45',
+        className,
       )}
-      aria-hidden="true"
-    />
+    >
+      <span
+        className={cn(
+          'absolute h-4 w-4 rounded-full bg-text-primary transition-all',
+          checked ? 'left-[21px]' : 'left-[3px]',
+        )}
+        aria-hidden="true"
+      />
+    </span>
   </button>
 );
 

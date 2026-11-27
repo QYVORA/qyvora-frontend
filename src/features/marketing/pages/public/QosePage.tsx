@@ -74,6 +74,7 @@ const QosePage = () => {
     };
   }, []);
 
+  const isFullyOpen = registration.status === 'open' && !registration.gracePeriod;
   const firstInstalmentAmount = pricing.instalments.at(0)?.amount ?? 'GH₵300';
   const secondInstalmentAmount = pricing.instalments.at(1)?.amount ?? 'GH₵250';
   const thirdInstalmentAmount = pricing.instalments.at(2)?.amount ?? 'GH₵250';
@@ -94,12 +95,10 @@ const QosePage = () => {
           status={
             <>
               <Badge
-                variant={registration.status === 'open' && !registration.gracePeriod ? 'success' : 'warning'}
+                variant={isFullyOpen ? 'success' : 'warning'}
                 size="md"
+                icon={isFullyOpen ? <CheckCircle2 /> : <Clock />}
               >
-                {registration.status === 'open' && !registration.gracePeriod
-                  ? <CheckCircle2 className="mr-1.5 h-3 w-3" aria-hidden="true" />
-                  : <Clock className="mr-1.5 h-3 w-3" aria-hidden="true" />}
                 {registration.statusLabel}
               </Badge>
               <span className="type-meta text-text-muted">{`${QOSE.acronym} · ${QOSE.name}`}</span>

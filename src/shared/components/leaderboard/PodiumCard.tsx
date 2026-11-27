@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
-import { Medal, Crown } from 'lucide-react';
+import { Crown, Medal } from 'lucide-react';
 import { Identicon, BootcampBadge } from '@/shared/components';
+import { Badge } from '@/shared/components/ui';
+import { Card, CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import type { LeaderboardEntry } from './types';
 
 interface PodiumCardProps {
@@ -11,82 +12,78 @@ interface PodiumCardProps {
 
 const PODIUM_STYLES = [
   {
-    border: 'border-accent/70',
-    glow: 'shadow-[0_0_40px_-8px] shadow-accent/30',
+    border: '!border-accent/70',
     rankColor: 'text-accent',
-    avatarSize: 'w-24 h-24 md:w-28 md:h-28',
+    avatarSize: 'h-24 w-24 md:h-28 md:w-28',
     title: 'text-lg md:text-xl',
-    chip: 'bg-accent/10 border-accent/30 text-accent',
-    scale: 'md:scale-105',
+    chip: '!border-accent/30 !bg-accent/10 !text-accent',
     crown: true,
   },
   {
-    border: 'border-accent/30',
-    glow: 'shadow-[0_0_36px_-8px] shadow-accent/15',
+    border: '!border-accent/30',
     rankColor: 'text-accent/80',
-    avatarSize: 'w-20 h-20 md:w-24 md:h-24',
+    avatarSize: 'h-20 w-20 md:h-24 md:w-24',
     title: 'text-base md:text-lg',
-    chip: 'bg-accent/10 border-accent/20 text-accent/80',
-    scale: '',
+    chip: '!border-accent/20 !bg-accent/10 !text-accent/80',
     crown: false,
   },
   {
-    border: 'border-border/50',
-    glow: '',
+    border: '!border-border/50',
     rankColor: 'text-text-muted',
-    avatarSize: 'w-20 h-20 md:w-24 md:h-24',
+    avatarSize: 'h-20 w-20 md:h-24 md:w-24',
     title: 'text-base md:text-lg',
-    chip: 'bg-bg-elevated/60 border-border/40 text-text-muted',
-    scale: '',
+    chip: '!border-border/40 !bg-bg-elevated/60 !text-text-muted',
     crown: false,
   },
 ];
 
 const PodiumCard = ({ entry, rank, className = '' }: PodiumCardProps) => {
-  const s = PODIUM_STYLES[rank - 1];
+  const s = PODIUM_STYLES[rank - 1] ?? PODIUM_STYLES[2];
   const bootcampCompleted = entry.bootcampStatus === 'completed';
 
   return (
-    <Link
+    <Card
       to={`/@${entry.hackerHandle}`}
-      className={`group relative flex flex-col items-center text-center gap-3 rounded-2xl border ${s.border} ${s.glow} bg-bg-card p-6 md:p-8 transition-[filter,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] hover:brightness-110 active:scale-[0.99] h-full ${s.scale} ${className}`}
+      className={`group flex h-full min-w-0 flex-col items-center gap-3 overflow-hidden p-6 text-center md:p-8 ${s.border} ${className}`}
     >
-      <div className={`absolute top-3 left-3 flex items-center gap-1.5 ${s.rankColor}`}>
-        {s.crown && <Crown className="w-4 h-4" />}
-        <Medal className="w-4 h-4" />
-      </div>
-
-      <span className={`px-2 py-0.5 rounded-lg text-xs font-black uppercase tracking-widest border ${s.chip}`}>
+      <Badge
+        variant={rank <= 2 ? 'accent' : 'default'}
+        size="sm"
+        icon={s.crown ? <Crown className="h-3 w-3" /> : <Medal className="h-3 w-3" />}
+        className={`shrink-0 ${s.chip}`}
+      >
         Rank #{rank}
-      </span>
+      </Badge>
 
-      <div className={`${s.avatarSize} rounded-full overflow-hidden border border-accent bg-black shrink-0`}>
+      <div className={`${s.avatarSize} shrink-0 overflow-hidden rounded-full border border-accent bg-black`}>
         <Identicon
           value={entry.hackerHandle || entry.name}
           size={112}
-          className="w-full h-full rounded-full"
+          className="h-full w-full rounded-full"
         />
       </div>
 
-      <div className="min-w-0 w-full">
-        <div className={`flex items-center justify-center gap-1.5 ${s.title} font-black text-text-primary truncate group-hover:text-accent transition-colors`}>
-          <span className="truncate">{entry.hackerHandle || entry.name}</span>
-          <BootcampBadge completed={bootcampCompleted} className="w-5 h-5 shrink-0" />
+      <CardHeader className={`min-w-0 flex-col items-center gap-1 ${s.title} font-bold text-text-primary transition-colors group-hover:text-accent`}>
+        <div className="flex w-full min-w-0 items-center justify-center gap-1.5">
+          <span className="min-w-0 truncate">{entry.hackerHandle || entry.name}</span>
+          <BootcampBadge completed={bootcampCompleted} className="h-5 w-5 shrink-0" />
         </div>
         {entry.organization && (
-          <div className="text-xs font-mono text-text-muted truncate mt-0.5">{entry.organization}</div>
+          <CardMeta className="font-mono text-xs text-text-muted">
+            {entry.organization}
+          </CardMeta>
         )}
-      </div>
+      </CardHeader>
 
-      <div className="mt-auto flex flex-col items-center gap-1 pt-1 w-full">
-        <span className="text-base md:text-xl font-black font-mono text-text-primary">
+      <CardFooter className="!mt-0 w-full flex-col items-center justify-center gap-1 pt-0">
+        <span className="font-mono text-base font-bold text-text-primary md:text-xl">
           {Number(entry.cp).toLocaleString()} <span className="text-xs uppercase tracking-widest text-accent">CP</span>
         </span>
-        <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
+        <Badge variant="default" size="sm" className={`shrink-0 ${s.chip}`}>
           {entry.progression?.rank || entry.rankLabel}
-        </span>
-      </div>
-    </Link>
+        </Badge>
+      </CardFooter>
+    </Card>
   );
 };
 

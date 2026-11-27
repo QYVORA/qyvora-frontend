@@ -3,8 +3,8 @@ import { AlertTriangle, CheckCircle2, Clock, GraduationCap, Users } from 'lucide
 import request from '@/core/services/request';
 import { asArray } from '@/shared/utils/safeData';
 import { useToast } from '@/core/contexts/ToastContext';
-import { ErrorState, EmptyState } from '@/shared/components/ui';
-import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
+import { Button, ErrorState, EmptyState } from '@/shared/components/ui';
+import { Dialog, DialogContent, ModalFooter } from '@/shared/components/ui/Dialog';
 import {
   type InstructorRisk,
   type InstructorEscalationReason,
@@ -388,23 +388,18 @@ const InstructorTab = () => {
               />
             </label>
 
-            <div className="flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setTarget(null)}
-                className={`${BTN_CLS} border-border-subtle text-text-muted hover:text-text-primary`}
-              >
+            <ModalFooter>
+              <Button variant="secondary" onClick={() => setTarget(null)}>
                 Cancel
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="primary"
+                loading={submitting}
                 onClick={() => void submitEscalation()}
-                disabled={submitting}
-                className={`${BTN_CLS} border-accent/40 bg-accent/10 text-accent hover:bg-accent/20 disabled:cursor-not-allowed disabled:opacity-60`}
               >
                 {submitting ? 'Recording…' : 'Record escalation'}
-              </button>
-            </div>
+              </Button>
+            </ModalFooter>
           </div>
         </DialogContent>
       </Dialog>

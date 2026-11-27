@@ -4,8 +4,8 @@ import { ChevronLeft, Link2, OctagonAlert, Plus } from 'lucide-react';
 import { IconChevronRight } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
-import { Badge, ErrorState } from '@/shared/components/ui';
-import { INPUT_CLS, BTN_CLS, type IncidentItem, type IncidentStatus, type IncidentSeverity } from '../../types/admin.types';
+import { Badge, Button, ErrorState, IconButton, Input, Select, Textarea } from '@/shared/components/ui';
+import { type IncidentItem, type IncidentStatus, type IncidentSeverity } from '../../types/admin.types';
 
 const STATUS_VARIANT: Record<IncidentStatus, 'danger' | 'warning' | 'success'> = {
   open: 'danger',
@@ -135,36 +135,42 @@ const IncidentsTab = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <select
-          value={statusFilter}
-          onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-          aria-label={"Filter by status"}
-          className="bg-surface border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary focus:border-accent outline-none appearance-none"
-        >
-          <option value="">{"All statuses"}</option>
-          <option value="open">{"Open"}</option>
-          <option value="monitoring">{"Monitoring"}</option>
-          <option value="resolved">{"Resolved"}</option>
-        </select>
-        <select
-          value={severityFilter}
-          onChange={(e) => { setSeverityFilter(e.target.value); setPage(1); }}
-          aria-label={"Filter by severity"}
-          className="bg-surface border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary focus:border-accent outline-none appearance-none"
-        >
-          <option value="">{"All severities"}</option>
-          <option value="low">{"Low"}</option>
-          <option value="medium">{"Medium"}</option>
-          <option value="high">{"High"}</option>
-          <option value="critical">{"Critical"}</option>
-        </select>
-        <button
+        <div className="w-full sm:w-auto">
+          <Select
+            value={statusFilter}
+            onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
+            aria-label={"Filter by status"}
+            options={[
+              { value: '', label: "All statuses" },
+              { value: 'open', label: "Open" },
+              { value: 'monitoring', label: "Monitoring" },
+              { value: 'resolved', label: "Resolved" },
+            ]}
+          />
+        </div>
+        <div className="w-full sm:w-auto">
+          <Select
+            value={severityFilter}
+            onChange={(e) => { setSeverityFilter(e.target.value); setPage(1); }}
+            aria-label={"Filter by severity"}
+            options={[
+              { value: '', label: "All severities" },
+              { value: 'low', label: "Low" },
+              { value: 'medium', label: "Medium" },
+              { value: 'high', label: "High" },
+              { value: 'critical', label: "Critical" },
+            ]}
+          />
+        </div>
+        <Button
+          variant={showForm ? 'secondary' : 'primary'}
+          size="sm"
+          icon={<Plus className="w-4 h-4" />}
           onClick={() => setShowForm((v) => !v)}
-          className={`${BTN_CLS} ${showForm ? 'btn-secondary' : 'btn-primary'} px-4`}
+          className="px-4"
         >
-          <Plus className="w-4 h-4" />
           {"New incident"}
-        </button>
+        </Button>
       </div>
 
       {showForm && (
@@ -173,12 +179,11 @@ const IncidentsTab = () => {
             <label htmlFor="incident-title" className="block text-xs font-black uppercase tracking-widest text-text-muted mb-1.5">
               {"Title"}
             </label>
-            <input
+            <Input
               id="incident-title"
               type="text"
               value={form.title}
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-              className={INPUT_CLS}
               placeholder={"Short incident summary"}
             />
           </div>
@@ -186,12 +191,12 @@ const IncidentsTab = () => {
             <label htmlFor="incident-description" className="block text-xs font-black uppercase tracking-widest text-text-muted mb-1.5">
               {"Description"}
             </label>
-            <textarea
+            <Textarea
               id="incident-description"
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               rows={3}
-              className={`${INPUT_CLS} resize-none`}
+              className="resize-none"
               placeholder={"What happened, scope, and current impact"}
             />
           </div>
@@ -200,33 +205,33 @@ const IncidentsTab = () => {
               <label htmlFor="incident-severity" className="block text-xs font-black uppercase tracking-widest text-text-muted mb-1.5">
                 {"Severity"}
               </label>
-              <select
+              <Select
                 id="incident-severity"
                 value={form.severity}
                 onChange={(e) => setForm((f) => ({ ...f, severity: e.target.value }))}
-                className={INPUT_CLS}
-              >
-                <option value="low">{"Low"}</option>
-                <option value="medium">{"Medium"}</option>
-                <option value="high">{"High"}</option>
-                <option value="critical">{"Critical"}</option>
-              </select>
+                options={[
+                  { value: 'low', label: "Low" },
+                  { value: 'medium', label: "Medium" },
+                  { value: 'high', label: "High" },
+                  { value: 'critical', label: "Critical" },
+                ]}
+              />
             </div>
             <div>
               <label htmlFor="incident-correlation" className="block text-xs font-black uppercase tracking-widest text-text-muted mb-1.5">
                 {"Correlation ID (optional)"}
               </label>
-              <input
+              <Input
                 id="incident-correlation"
                 type="text"
                 value={form.correlationId}
                 onChange={(e) => setForm((f) => ({ ...f, correlationId: e.target.value }))}
-                className={`${INPUT_CLS} font-mono text-xs`}
+                className="font-mono text-xs"
                 placeholder={"Request ID from audit or security events"}
               />
             </div>
           </div>
-          <label className="flex items-center gap-3 text-xs text-text-secondary">
+          <label className="flex min-h-[44px] items-center gap-3 text-xs text-text-secondary">
             <input
               type="checkbox"
               checked={form.isPublic}
@@ -236,16 +241,19 @@ const IncidentsTab = () => {
             {"Publish this incident on the public status page"}
           </label>
           <div className="flex justify-end gap-3">
-            <button onClick={() => setShowForm(false)} className={`${BTN_CLS} btn-secondary px-4`}>
+            <Button variant="secondary" size="sm" onClick={() => setShowForm(false)} className="px-4">
               {"Cancel"}
-            </button>
-            <button
+            </Button>
+            <Button
+              size="sm"
+              wrap
               onClick={() => void handleCreate()}
               disabled={creating || !form.title.trim()}
-              className={`${BTN_CLS} btn-primary px-5 disabled:opacity-50`}
+              loading={creating}
+              className="px-5"
             >
               {creating ? "Synchronizing encrypted data…" : "Create incident"}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -282,29 +290,32 @@ const IncidentsTab = () => {
                 )}
                 {incident.correlationId && (
                   <button
+                    type="button"
                     onClick={() => navigate(`?tab=security&requestId=${encodeURIComponent(incident.correlationId)}`)}
                     aria-label={"View related security events"}
-                    className="inline-flex items-center gap-1 text-accent/80 hover:text-accent transition-colors min-h-[44px]"
+                    className="inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap text-accent/80 hover:text-accent transition-colors"
                   >
                     <Link2 size={11} />
                     {incident.correlationId.slice(0, 8)}
                   </button>
                 )}
                 <span className="ml-auto flex items-center gap-2">
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => void handleVisibilityToggle(incident)}
-                    className={`${BTN_CLS} btn-secondary px-3 py-1.5`}
                   >
                     {incident.isPublic ? 'Unpublish' : 'Publish'}
-                  </button>
+                  </Button>
                   {nextActions(incident).map((action) => (
-                    <button
+                    <Button
                       key={action.status}
+                      size="sm"
+                      variant={action.status === 'resolved' ? 'primary' : 'secondary'}
                       onClick={() => void handleStatusChange(incident, action.status)}
-                      className={`${BTN_CLS} ${action.status === 'resolved' ? 'btn-primary' : 'btn-secondary'} px-3 py-1.5`}
                     >
                       {action.label}
-                    </button>
+                    </Button>
                   ))}
                 </span>
               </div>
@@ -315,23 +326,25 @@ const IncidentsTab = () => {
 
       {!error && totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 pt-2">
-          <button
+          <IconButton
+            label="Previous page"
+            icon={<ChevronLeft className="w-5 h-5" />}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page <= 1}
-            aria-label={"Previous page"}
-            className="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-raised text-text-muted disabled:opacity-50 hover:text-accent transition-[color,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] active:scale-90"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
+            variant="raised"
+            className="text-text-muted"
+            tooltip={false}
+          />
           <span className="text-xs font-mono text-text-muted px-2">{`Page ${page} of ${totalPages}`}</span>
-          <button
+          <IconButton
+            label="Next page"
+            icon={<IconChevronRight size={20} />}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page >= totalPages}
-            aria-label={"Next page"}
-            className="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-raised text-text-muted disabled:opacity-50 hover:text-accent transition-[color,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] active:scale-90"
-          >
-            <IconChevronRight size={20} />
-          </button>
+            variant="raised"
+            className="text-text-muted"
+            tooltip={false}
+          />
         </div>
       )}
     </div>

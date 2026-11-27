@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RotateCcw, Copy } from 'lucide-react';
 import { IconPlay, IconCheck, IconTerminal } from '@/shared/components/icons';
+import { Button, IconButton, Textarea } from '@/shared/components/ui';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 
 interface CodePlaygroundProps {
@@ -90,35 +91,55 @@ const CodePlayground: React.FC<CodePlaygroundProps> = ({
           )}
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => void copy(code)} className="flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 px-2 text-text-muted transition-colors hover:text-accent active:scale-95" title={"Copy code"} aria-label={copied ? 'Copied' : 'Copy code'}>
-            {copied ? <IconCheck size={14} className="text-accent" /> : <Copy className="h-3.5 w-3.5" />}
-            <span role="status" aria-live="polite" className="text-xs">{copied ? 'Copied' : 'Copy'}</span>
-          </button>
-          <button onClick={handleReset} className="min-h-[48px] min-w-[48px] flex items-center justify-center text-text-muted hover:text-accent active:scale-95 transition-colors" title={"Reset"} aria-label={"Reset"}>
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => void copy(code)}
+            title="Copy code"
+            ariaLabel={copied ? 'Copied' : 'Copy code'}
+            icon={copied ? <IconCheck size={14} className="text-accent" /> : <Copy className="h-3.5 w-3.5" />}
+            className="min-h-[48px] px-2 !text-xs text-text-muted hover:text-accent"
+          >
+            <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+          </Button>
+          <IconButton
+            label="Reset"
+            icon={<RotateCcw className="h-3.5 w-3.5" />}
+            onClick={handleReset}
+            className="h-12 w-12 border-transparent text-text-muted"
+          />
         </div>
       </div>
 
       <div className="bg-[var(--color-code-bg, #0d0d0d)]">
-        <textarea
+        <Textarea
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          aria-label={"Code editor"}
-          className="w-full bg-transparent text-text-primary font-mono text-sm p-4 sm:p-5 border-none outline-none resize-none min-h-[120px] leading-relaxed caret-accent"
+          aria-label="Code editor"
+          className="resize-none rounded-none border-0 bg-transparent p-4 leading-relaxed caret-accent sm:p-5"
           spellCheck={false}
           style={{ tabSize: 2 }}
         />
       </div>
 
       <div className="flex items-center gap-3 px-5 py-3 bg-bg-card border-t border-border">
-        <button onClick={handleRun} className="btn-primary text-xs py-2 px-5 inline-flex items-center gap-1.5">
-          <IconPlay size={12} /> {"Run"}
-        </button>
+        <Button
+          size="sm"
+          onClick={handleRun}
+          icon={<IconPlay size={12} />}
+          className="px-5 !text-xs"
+        >
+          Run
+        </Button>
         {expectedOutput && (
-          <button onClick={() => setShowHint(!showHint)} className="min-h-[44px] px-2 text-xs font-mono text-text-muted hover:text-accent active:opacity-70 transition-colors">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowHint(!showHint)}
+            className="px-2 !text-xs font-mono text-text-muted hover:text-accent"
+          >
             {showHint ? "Hide hint" : "Show hint"}
-          </button>
+          </Button>
         )}
       </div>
 

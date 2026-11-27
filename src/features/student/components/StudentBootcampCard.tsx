@@ -1,13 +1,15 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import {
-  IconPlay,
   IconCheck,
-  IconLock,
   IconClock,
+  IconLock,
+  IconPlay,
 } from '@/shared/components/icons';
+import { AuthImage, Badge, Button } from '@/shared/components/ui';
+import { Card, CardFooter, CardMeta } from '@/shared/components/ui/Card';
 import HpbAvatar from '@/shared/components/HpbAvatar';
-import ScrollReveal from '../../../shared/components/ScrollReveal';
+import ScrollReveal from '@/shared/components/ScrollReveal';
+import { cn } from '@/shared/utils/cn';
 
 export interface StudentBootcampCardData {
   id: string;
@@ -17,7 +19,7 @@ export interface StudentBootcampCardData {
   duration?: string;
   priceLabel?: string;
   img: string;
-  progress: number;        // 0–100
+  progress: number;
   isEnrolled?: boolean;
   isLocked?: boolean;
 }
@@ -25,148 +27,108 @@ export interface StudentBootcampCardData {
 interface Props {
   data: StudentBootcampCardData;
   index?: number;
-  /** Called when the user clicks "Enroll now" — if omitted the button links directly */
   onEnroll?: (data: StudentBootcampCardData) => void;
-  /** Called when the user clicks a locked card */
   onLocked?: (data: StudentBootcampCardData) => void;
 }
 
 const StudentBootcampCard: React.FC<Props> = ({ data, index = 0, onEnroll, onLocked }) => {
-  const { id, title, description, level, duration, priceLabel, progress, isEnrolled, isLocked } = data;
+  const { id, title, description, level, duration, priceLabel, img, progress, isEnrolled, isLocked } = data;
   const isComplete = progress === 100;
+  const statusBadge = isLocked ? (
+    <Badge variant="default" size="sm" icon={<IconLock className="h-2.5 w-2.5" />} className="shrink-0">
+      Coming Soon
+    </Badge>
+  ) : isComplete ? (
+    <Badge variant="accent" size="sm" icon={<IconCheck className="h-2.5 w-2.5" />} className="shrink-0">
+      Completed
+    </Badge>
+  ) : isEnrolled ? (
+    <Badge variant="accent" size="sm" icon={<IconPlay className="h-2.5 w-2.5" />} className="shrink-0">
+      Active
+    </Badge>
+  ) : null;
 
-  // Matches the catalogue row geometry used by LearningCard so bootcamp, course
-  // and lab cards share one height inside the same grid.
-  const cardClasses = `relative h-full min-h-[220px] rounded-2xl border border-border-subtle bg-surface p-4 md:p-5 transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${
-    isLocked
-      ? 'opacity-40 cursor-default'
-      : 'hover:border-accent/40'
-  }`;
-
-  const BtnBase = 'px-3 py-1.5 rounded-lg text-xs sm:text-xs md:text-xs font-black uppercase tracking-widest bg-accent text-on-accent transition-[filter,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] group-hover/card:brightness-110 group-active:scale-95';
-
-  const inner = (
-    <>
-      <div className="flex items-center justify-between gap-2 mb-2">
-        <div className="min-w-0"></div>
-        <div className="flex items-center gap-2 shrink-0">
-          {level && (
-            <span className="px-2 py-0.5 rounded-lg text-xs font-black uppercase tracking-widest border border-accent/20 bg-accent/10 text-accent">
-              {level}
-            </span>
-          )}
-          {isLocked && (
-            <span className="px-2 py-0.5 rounded-lg text-xs font-black uppercase tracking-widest bg-surface-raised text-text-muted border border-border-subtle flex items-center gap-1">
-              <IconLock size={10} /> {"Coming Soon"}
-            </span>
-          )}
-          {isComplete && !isLocked && (
-            <span className="px-2 py-0.5 rounded-lg bg-accent text-on-accent text-xs font-black uppercase tracking-widest flex items-center gap-1">
-              <IconCheck size={10} /> {"Completed"}
-            </span>
-          )}
-          {isEnrolled && !isComplete && !isLocked && (
-            <span className="px-2 py-0.5 rounded-lg bg-accent/20 text-accent text-xs font-black uppercase tracking-widest flex items-center gap-1">
-              <IconPlay size={8} /> {"Active"}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <h3 className={`text-sm sm:text-base md:text-lg lg:text-xl font-black leading-snug break-words transition-colors mb-1 ${
-        isLocked ? 'text-text-muted' : 'text-text-primary group-hover/card:text-accent'
-      }`}>
-        {title}
-      </h3>
-
-      <div className="flex-1 min-h-0 mb-2 flex flex-col">
-        {description && (
-          <p className="text-xs sm:text-sm text-text-muted line-clamp-3 leading-relaxed">{description}</p>
-        )}
-        <div className="flex-1 min-h-[64px] w-full flex items-center justify-center">
-          <HpbAvatar variant="phase1" className="h-full w-auto max-h-full max-w-full" />
-        </div>
-      </div>
-
-      {/* Progress bar */}
-      {progress > 0 && !isLocked && (
-        <div className="mb-2">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-mono text-text-muted">{progress}%</span>
-          </div>
-          <div className="h-1.5 bg-surface-raised rounded-full overflow-hidden">
-            <div className="h-full bg-accent transition-[width] duration-700" style={{ width: `${progress}%` }} />
-          </div>
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-auto pt-2">
-        {duration && (
-          <span className="flex items-center gap-1.5 text-xs sm:text-xs font-black uppercase tracking-widest text-text-muted">
-            <IconClock size={12} /> {duration}
-          </span>
-        )}
-        {priceLabel && (
-          <span className="text-xs sm:text-xs font-black uppercase tracking-widest text-accent">{priceLabel}</span>
-        )}
-        <div className="ml-auto">
-          {isLocked ? (
-            <span className="px-3 py-1.5 rounded-lg text-xs sm:text-xs font-black uppercase tracking-widest bg-surface-raised text-text-muted border border-border-subtle">
-              {"Coming Soon"}
-            </span>
-          ) : isEnrolled ? (
-            <Link
-              to={`/dashboard/bootcamps/${id}`}
-              className={BtnBase}
-            >
-              {isComplete ? "Review Curriculum" : "Continue Training"}
-            </Link>
-          ) : onEnroll ? (
-            <button
-              onClick={() => onEnroll(data)}
-              className={BtnBase}
-            >
-              {"Enroll Now"}
-            </button>
-          ) : (
-            <Link
-              to={`/dashboard/bootcamps/${id}`}
-              className={BtnBase}
-            >
-              {"Enroll Now"}
-            </Link>
-          )}
-        </div>
-      </div>
-    </>
+  const cta = isLocked ? (
+    <span className="inline-flex min-h-[48px] items-center rounded-md border border-border px-3 py-1.5 text-xs font-bold text-text-muted">
+      Coming Soon
+    </span>
+  ) : isEnrolled ? (
+    <Button to={`/dashboard/bootcamps/${id}`} size="sm" className="shrink-0">
+      {isComplete ? 'Review Curriculum' : 'Continue Training'}
+    </Button>
+  ) : onEnroll ? (
+    <Button size="sm" onClick={() => onEnroll(data)} className="shrink-0">
+      Enroll Now
+    </Button>
+  ) : (
+    <Button to={`/dashboard/bootcamps/${id}`} size="sm" className="shrink-0">
+      Enroll Now
+    </Button>
   );
 
   return (
     <ScrollReveal delay={index * 0.07} className="h-full">
-      {isLocked && onLocked ? (
-        <div
-          className={cardClasses}
-          style={{ boxShadow: 'var(--card-shimmer)' }}
-          onClick={() => onLocked(data)}
-          role="button"
-          tabIndex={0}
-          aria-label={`${title} (locked)`}
-          onKeyDown={(e) => {
-            if (e.key !== 'Enter' && e.key !== ' ') return;
-            if (e.target instanceof Element && e.target.closest('button, a, input, textarea, select, [role="button"], label, [contenteditable="true"]')) return;
-            e.preventDefault();
-            onLocked(data);
-          }}
-        >
-          {inner}
+      <Card
+        className={cn(
+          'relative flex h-full min-h-[220px] min-w-0 flex-col overflow-hidden',
+          isLocked ? 'cursor-default opacity-40' : 'hover:border-accent/40',
+        )}
+        onClick={isLocked && onLocked ? () => onLocked(data) : undefined}
+        ariaLabel={isLocked && onLocked ? `${title} (locked)` : undefined}
+      >
+        <div className="relative flex aspect-[16/9] w-full shrink-0 items-center justify-center overflow-hidden border-b border-border/50 bg-accent/[0.03]">
+          {img ? (
+            <AuthImage src={img} alt={title} className="h-full w-full object-cover" loading="lazy" />
+          ) : (
+            <HpbAvatar variant="phase1" className="h-14 w-14 shrink-0" />
+          )}
+          <div className="absolute right-3 top-3 flex flex-wrap justify-end gap-2">
+            {level && (
+              <Badge variant="default" size="sm" className="shrink-0">
+                {level}
+              </Badge>
+            )}
+            {statusBadge}
+          </div>
         </div>
-      ) : (
-        <div className={cardClasses} style={{ boxShadow: 'var(--card-shimmer)' }}>
-          {inner}
+        <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 md:p-5">
+          <h3 className={cn(
+            'min-w-0 text-sm font-bold leading-snug sm:text-base md:text-lg',
+            isLocked ? 'text-text-muted' : 'text-text-primary',
+          )}
+          >
+            {title}
+          </h3>
+          {description && (
+            <p className="line-clamp-3 text-xs leading-relaxed text-text-muted sm:text-sm">
+              {description}
+            </p>
+          )}
+          {progress > 0 && !isLocked && (
+            <div className="min-w-0">
+              <div className="mb-1 flex items-center justify-between gap-2 font-mono text-xs text-text-muted">
+                <span>{progress}%</span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-raised">
+                <div className="h-full rounded-full bg-accent" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+          )}
+          <CardFooter className="min-w-0 flex-wrap gap-x-3 gap-y-1 pt-2">
+            {duration && (
+              <CardMeta icon={<IconClock className="h-3.5 w-3.5" />} className="text-xs text-text-muted">
+                {duration}
+              </CardMeta>
+            )}
+            {priceLabel && (
+              <CardMeta className="text-xs text-accent">{priceLabel}</CardMeta>
+            )}
+            <span className="ml-auto shrink-0">{cta}</span>
+          </CardFooter>
         </div>
-      )}
+      </Card>
     </ScrollReveal>
   );
 };
 
-export default StudentBootcampCard;
+export default React.memo(StudentBootcampCard);

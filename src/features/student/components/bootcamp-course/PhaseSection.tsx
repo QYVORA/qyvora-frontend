@@ -1,8 +1,9 @@
 import React from 'react';
 import { IconLock } from '@/shared/components/icons';
-import ScrollReveal from '../../../../shared/components/ScrollReveal';
-import RoomCard from './RoomCard';
-import PhaseHeroSection from './PhaseHeroSection';
+import { Card } from '@/shared/components/ui';
+import ScrollReveal from '@/shared/components/ScrollReveal';
+import RoomCard from '@/features/student/components/bootcamp-course/RoomCard';
+import PhaseHeroSection from '@/features/student/components/bootcamp-course/PhaseHeroSection';
 import { BOOTCAMP_CONFIG, type BootcampPhase } from '@/features/student/constants/learningStructure';
 import type { Module, Room } from '@/features/student/components/bootcamp-course/types';
 
@@ -51,35 +52,32 @@ const PhaseSection: React.FC<PhaseSectionProps> = ({
           isLocked={isLocked}
           isComplete={isComplete}
         />
-
-        {/* Room cards */}
         <div className="px-0 pb-12">
           {isLocked ? (
-            <div className="flex items-center gap-4 rounded-2xl bg-surface-raised/40 p-8 border border-border-subtle">
+            <Card className="flex items-center gap-4 p-8">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center text-text-muted opacity-40">
                 <IconLock size={20} />
               </div>
-              <div>
-                <p className="text-sm font-black uppercase tracking-widest text-text-muted">Phase locked</p>
-                <p className="text-xs text-text-muted/60">Your instructor will unlock this when it's time.</p>
+              <div className="min-w-0">
+                <p className="text-sm font-bold uppercase tracking-wider text-text-muted">Phase locked</p>
+                <p className="text-xs text-text-muted/60">Your instructor will unlock this when it&apos;s time.</p>
               </div>
-            </div>
+            </Card>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {(mod.rooms || []).map((room: Room, roomIdx: number) => {
                 const configRoom = (configPhase.rooms).find(
                   (r) => r.title.toLowerCase() === String(room.title || '').toLowerCase()
                 ) || configPhase.rooms[roomIdx];
                 return (
-                  <div key={room.roomId} className="aspect-square">
-                    <RoomCard
-                      bootcampId={bootcampId}
-                      room={room}
-                      roomIdx={roomIdx}
-                      configPhase={configPhase}
-                      configRoom={configRoom}
-                    />
-                  </div>
+                  <RoomCard
+                    key={room.roomId}
+                    bootcampId={bootcampId}
+                    room={room}
+                    roomIdx={roomIdx}
+                    configPhase={configPhase}
+                    configRoom={configRoom}
+                  />
                 );
               })}
             </div>

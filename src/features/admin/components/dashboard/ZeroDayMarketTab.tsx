@@ -4,7 +4,7 @@ import { IconSearch } from '@/shared/components/icons';
 import { CPProduct } from '../../types/admin.types';
 import { INPUT_CLS } from '../../types/admin.types';
 import type { SectionStatus } from '../../pages/AdminDashboardPage';
-import { AuthImage, ErrorState } from '@/shared/components/ui';
+import { AuthImage, Button, ErrorState, Input, Textarea } from '@/shared/components/ui';
 import CpLogo from '@/shared/components/CpLogo';
 import { DataTable } from '@/shared/components/dashboard';
 import type { Column } from '@/shared/components/dashboard';
@@ -137,8 +137,8 @@ const ZeroDayMarketTab: React.FC<ZeroDayMarketTabProps> = ({
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3 pt-2">
-        <button onClick={() => editProduct(item)} className="btn-secondary py-3 active:scale-95">{"Modify"}</button>
-        <button onClick={() => void deleteProduct(item._id)} className="py-3 rounded-xl border border-danger/20 text-danger/60 hover:bg-danger/10 hover:text-danger text-xs font-black uppercase tracking-widest active:scale-95 transition-[background-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]">{"Terminate"}</button>
+        <Button variant="secondary" size="sm" onClick={() => editProduct(item)} className="w-full">{"Modify"}</Button>
+        <Button variant="danger" size="sm" onClick={() => void deleteProduct(item._id)} className="w-full">{"Terminate"}</Button>
       </div>
     </div>
   );
@@ -152,23 +152,32 @@ const ZeroDayMarketTab: React.FC<ZeroDayMarketTabProps> = ({
       <div ref={productFormRef} className={`rounded-2xl p-6 md:p-8 space-y-6 transition-[background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] border border-border-subtle ${productForm.id ? 'bg-accent/5' : 'bg-surface'}`}>
         <div className="flex items-center justify-between pb-4">
           <div className={`text-xs font-black uppercase tracking-[0.12em] flex items-center gap-2 ${productForm.id ? 'text-accent' : 'text-text-muted'}`}>{productForm.id ? <><RefreshCw className="w-4 h-4 animate-spin-slow" /> {"Editing Asset"}: {productForm.title}</> : "Initialize New Asset"}</div>
-          {productForm.id && <button onClick={resetProductForm} className="text-xs font-black text-text-muted hover:text-accent uppercase tracking-[0.1em] transition-colors border border-border-subtle px-3 py-1 rounded-lg">{"✕ Abort Protocol"}</button>}
+          {productForm.id && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={resetProductForm}
+              className="px-3 !text-xs font-black uppercase tracking-[0.1em] text-text-muted hover:text-accent"
+            >
+              {"✕ Abort Protocol"}
+            </Button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Asset Title *"} *</span><input value={productForm.title} onChange={e => setProductForm(p => ({ ...p, title: e.target.value }))} placeholder={"Enter asset title"} className={INPUT_CLS} /></label>
-            <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Asset Intelligence (Description)"}</span><textarea value={productForm.description} onChange={e => setProductForm(p => ({ ...p, description: e.target.value }))} placeholder={"Enter asset description"} rows={4} className={`${INPUT_CLS} resize-none`} /></label>
+            <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Asset Title *"} *</span><Input value={productForm.title} onChange={e => setProductForm(p => ({ ...p, title: e.target.value }))} placeholder={"Enter asset title"} className={INPUT_CLS} /></label>
+            <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Asset Intelligence (Description)"}</span><Textarea value={productForm.description} onChange={e => setProductForm(p => ({ ...p, description: e.target.value }))} placeholder={"Enter asset description"} rows={4} className={`${INPUT_CLS} resize-none`} /></label>
           </div>
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
-              <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"CP Valuation"} {productForm.isFree && <span className="text-accent">({"Zero Cost"})</span>}</span><div className="relative"><input type="number" min={0} value={productForm.isFree ? 0 : productForm.cpPrice} onChange={e => setProductForm(p => ({ ...p, cpPrice: Number(e.target.value || 0) }))} disabled={productForm.isFree} className={`${INPUT_CLS} pr-10 disabled:opacity-50`} /><CpLogo className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 opacity-50" /></div></label>
-              <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Sequence Order"}</span><input type="number" min={0} value={productForm.sortOrder} onChange={e => setProductForm(p => ({ ...p, sortOrder: Number(e.target.value || 0) }))} placeholder="0" className={INPUT_CLS} /></label>
+              <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"CP Valuation"} {productForm.isFree && <span className="text-accent">({"Zero Cost"})</span>}</span><div className="relative"><Input type="number" min={0} value={productForm.isFree ? 0 : productForm.cpPrice} onChange={e => setProductForm(p => ({ ...p, cpPrice: Number(e.target.value || 0) }))} disabled={productForm.isFree} className={`${INPUT_CLS} pr-10 disabled:opacity-50`} /><CpLogo className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 opacity-50" /></div></label>
+              <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Sequence Order"}</span><Input type="number" min={0} value={productForm.sortOrder} onChange={e => setProductForm(p => ({ ...p, sortOrder: Number(e.target.value || 0) }))} placeholder="0" className={INPUT_CLS} /></label>
             </div>
-            <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Classification (Type)"}</span><input value={productForm.type} onChange={e => setProductForm(p => ({ ...p, type: e.target.value }))} placeholder={"Select classification"} className={INPUT_CLS} /></label>
+            <label className="block space-y-2"><span className="text-xs font-black uppercase text-text-muted/60 tracking-[0.2em]">{"Classification (Type)"}</span><Input value={productForm.type} onChange={e => setProductForm(p => ({ ...p, type: e.target.value }))} placeholder={"Select classification"} className={INPUT_CLS} /></label>
             <div className="flex flex-wrap gap-6 pt-2">
-              <label className="flex items-center gap-3 text-xs font-black uppercase tracking-widest text-text-secondary cursor-pointer group"><input type="checkbox" checked={productForm.isActive} onChange={e => setProductForm(p => ({ ...p, isActive: e.target.checked }))} className="accent-accent w-4.5 h-4.5" /><span className="group-hover:text-accent transition-colors">{"Deployment Active"}</span></label>
-              <label className="flex items-center gap-3 text-xs font-black uppercase tracking-widest text-text-secondary cursor-pointer group"><input type="checkbox" checked={productForm.isFree} onChange={e => setProductForm(p => ({ ...p, isFree: e.target.checked, cpPrice: e.target.checked ? 0 : p.cpPrice }))} className="accent-accent w-4.5 h-4.5" /><span className="group-hover:text-accent transition-colors">{"Public Domain (Free)"}</span></label>
+              <label className="flex min-h-[44px] items-center gap-3 text-xs font-black uppercase tracking-widest text-text-secondary cursor-pointer group"><input type="checkbox" checked={productForm.isActive} onChange={e => setProductForm(p => ({ ...p, isActive: e.target.checked }))} className="accent-accent w-4.5 h-4.5" /><span className="group-hover:text-accent transition-colors">{"Deployment Active"}</span></label>
+              <label className="flex min-h-[44px] items-center gap-3 text-xs font-black uppercase tracking-widest text-text-secondary cursor-pointer group"><input type="checkbox" checked={productForm.isFree} onChange={e => setProductForm(p => ({ ...p, isFree: e.target.checked, cpPrice: e.target.checked ? 0 : p.cpPrice }))} className="accent-accent w-4.5 h-4.5" /><span className="group-hover:text-accent transition-colors">{"Public Domain (Free)"}</span></label>
             </div>
           </div>
         </div>
@@ -179,8 +188,8 @@ const ZeroDayMarketTab: React.FC<ZeroDayMarketTabProps> = ({
         </div>
 
         <div className="flex gap-4 pt-4">
-          <button onClick={handleSave} disabled={saving} className="btn-primary flex-1 disabled:opacity-50 disabled:cursor-not-allowed">{saving ? "Processing..." : productForm.id ? "Authorize Update" : "Initialize Asset"}</button>
-          <button onClick={resetProductForm} className="btn-secondary px-8 active:scale-[0.98]">{"Purge"}</button>
+          <Button onClick={handleSave} disabled={saving} loading={saving} className="flex-1">{saving ? "Processing..." : productForm.id ? "Authorize Update" : "Initialize Asset"}</Button>
+          <Button variant="secondary" onClick={resetProductForm} className="px-8">{"Purge"}</Button>
         </div>
       </div>
 

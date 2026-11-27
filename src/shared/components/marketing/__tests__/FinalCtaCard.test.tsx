@@ -35,6 +35,25 @@ describe('FinalCtaCard', () => {
     ).toHaveLength(1);
   });
 
+  it('uses the shared mapped scene when a background is provided', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <FinalCtaCard
+          title="Ready for your next lab?"
+          primaryLabel="Browse labs"
+          primaryHref="/learn?tab=labs"
+          background="/cta.webp"
+        />
+      </MemoryRouter>,
+    );
+
+    const wrapper = container.firstElementChild as HTMLElement;
+    expect(wrapper).toHaveAttribute('data-theme-persist', 'dark');
+    const image = container.querySelector('img') as HTMLImageElement;
+    expect(image).toHaveAttribute('src', '/cta.webp');
+    expect(image).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('supports external destinations without dead links', () => {
     render(
       <FinalCtaCard
