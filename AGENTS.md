@@ -19,7 +19,9 @@ Every surface (`AppShell`, `AdminLayout`, public marketing, auth, admin, and pro
 1. Read `src/styles/index.css` tokens and component classes
 2. Check `docs/UI-PATTERN-INVENTORY.md` for existing pattern implementations
 3. Check `docs/UI-PRINCIPLES.md` for enforced rules
-4. Look at existing similar components before creating new ones
+4. Read `docs/COMPONENT_IMPLEMENTATION_GUIDE.md` for cards, states, loaders, CP, and CTAs
+5. For public work, read `docs/PUBLIC_PAGE_CONTRACT.md` and `docs/PRODUCT_PAGE_PATTERN.md`
+6. Look at existing similar components before creating new ones
 
 ## Design Rules
 
@@ -61,6 +63,7 @@ h2 compact bento sections: **title only, no description**.
 ## Component Rules
 
 - **Search before creating**: before adding any new component, hook, or visual primitive, search `src/shared/components` and `docs/COMPONENT_CATALOG.md`. Reuse an approved shared component or extend it in place. Never add a local duplicate of a catalogued primitive.
+- **Message policy**: define the message type before UI work. Follow `docs/MESSAGING_SYSTEM.md`. Use `request` and a response schema. Do not add identifier prefixes such as `REQ-`.
 - **Cards**: always `rounded-2xl`. Never mix radius scales. Product cards: `aspect-[16/9]`, never `aspect-square`. Use canonical card primitives: `CardBase`, `CardMedia`, `CardStat`, `LearningCard` (`@/shared/components/ui/Card` or `@/shared/components/learning/LearningCard`).
 - **Learning Cards**: all learning items (labs, courses, bootcamp phases, lessons, related items) MUST use the canonical `LearningCard` component derived from the preferred Lab Card visual reference.
 - **Buttons**: always use `<Button>` component for CTAs. Raw buttons need `.btn-primary`/`.btn-secondary`/`.btn-danger` classes (or a documented exception — see `docs/UI-PATTERN-INVENTORY.md` §2b-i: sim/tool/walkthrough interactives, canvas controls, input adornments, `role="switch"`/segmented controls, row-level action links, admin table actions). Never add ad-hoc glow drop-shadows to buttons.

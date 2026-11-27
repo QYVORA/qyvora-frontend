@@ -215,18 +215,22 @@ ConfirmDialog: { open; onOpenChange; title; description; confirmLabel?; cancelLa
 
 ## 3. Dashboard primitives
 
-Location: `src/shared/components/dashboard/` (barrel `index.ts`).
+Location: `src/shared/components/dashboard/`. `index.ts` adds surface namespaces and preserves the existing flat named exports.
+
+| Surface | Barrel | Exports |
+|---|---|---|
+| `dashboard/root` | `dashboard/root/index.ts` | `StatCard`, `DataTable`, `SyncIndicator` |
+| `dashboard/student` | `dashboard/student/index.ts` | `StatCard` |
+| `dashboard/admin` | `dashboard/admin/index.ts` | `StatCard`, `DataTable`, `SyncIndicator` |
+
+Import the smallest surface that fits; flat named exports remain supported. Shared strings live in `dashboard/useTranslation.ts`. There is no `dashboard/PageHeader` or `dashboard/EmptyState`: use `ui/PageHeader` and `ui/EmptyState`.
 
 ### 3.1 `StatCard` — default
 `src/shared/components/dashboard/StatCard.tsx`
 
-**Props:**
-```ts
-{ icon?; label: string; value: ReactNode; trend?: {direction:'up'|'down'|'flat'; value; label?};
-  accent?: boolean; onClick?; href?; ...HTMLAttributes }
-```
+**Props:** `{ icon?; label; value; trend?: {direction:'up'|'down'|'flat'; value; label?}; accent?; layout?: 'stack'|'row'; onClick?; href?; ...HTMLAttributes }`.
 
-**Shape:** polymorphic `a`/`button`/`div` on `card-accent bg-bg-card p-5`. Icon in `w-10 h-10 rounded-xl bg-bg-elevated` (or `bg-accent/10` when `accent`); label `text-[10px] font-black uppercase tracking-[0.2em] text-text-muted`; value `font-mono text-2xl font-black tabular-nums` (accent when `accent`); trend icon `TrendingUp`(accent)/`TrendingDown`(danger)/`IconMinus`(muted). Page loading is handled by the centralized `PageLoader`.
+**Shape:** flat `rounded-2xl border border-border-subtle bg-surface` card. Label uses `text-kicker`; value is mono and tabular, with `text-accent` when `accent`. Trend uses `TrendingUp`/`TrendingDown`/`Minus`. Interactive variants render `Button` with `min-h-[48px]`; links render an anchor through `Button`. No `loading` prop — page readiness uses the centralized `PageLoader`.
 
 **Used in:** student DashboardPage (Rank / CP / Streak / Rooms), admin Overview/Security/Users/cp-analytics.
 
@@ -235,20 +239,16 @@ Location: `src/shared/components/dashboard/` (barrel `index.ts`).
 
 **Props:** `{ data: T[]; columns: Column<T>[]; keyExtractor; searchable?; searchPlaceholder?; searchFilter?; pageSize?=25; emptyIcon?; emptyTitle?; emptyAction?; mobileCard?; minWidth?='min-w-[640px]' }`. `Column<T> = { key; header; render; sortable?; hideOnMobile?; className?; headerClassName? }`.
 
-**Shape:** search bar; desktop `<table>` uppercase sortable `<th>` + accent arrows, rows `hover:bg-accent-dim/5`; mobile falls back to `mobileCard` list; pagination with page-size select + prev/next `w-11 h-11`; dashed empty state. Initial loading is handled by the centralized `PageLoader`; table-only refresh indicators use `role="status"`.
+**Shape:** `Input` search; desktop `<table>` with `aria-sort` on sortable headers and accessible `Button` sort controls; rows use subtle border dividers; `Select` page size and `Button` pagination; `role="status"` result/page counts; `mobileCard` fallback; dashed empty state. Controls are `rounded-md` with `min-h-[48px]`. Initial loading uses `PageLoader`; refresh states use `role="status"`.
 
 **Used in:** admin Overview/Security/Users/ZeroDayMarket.
 
-### 3.3 `EmptyState` — default
-`.../dashboard/EmptyState.tsx`
+### 3.3 `SyncIndicator` — default
+`src/shared/components/dashboard/SyncIndicator.tsx`
 
-**Props:** `{ icon?; title; description?; action?: {label; to?; href?; onClick?} }`
+**Props:** `{ lastSync: string | null; error?: string; onRetry? }`.
 
-**Shape:** `relative overflow-hidden rounded-2xl border-2 border-dashed border-border/20 py-12 text-center h-full min-h-[220px] flex flex-col items-center justify-center` + optional Dobia + `<Button variant="primary">`. Used in admin InboxTab.
-
-### 3.4 `PageHeader`, `SyncIndicator`
-- `PageHeader`: `ScrollReveal`-wrapped kicker (`text-xs ... text-accent`) + `h1 text-4xl md:text-6xl font-black` + subtitle + action buttons (primary/secondary/danger, spinner). Props `{pretitle?, title, subtitle?, actions?, loading?}`. **Defined but no app-page import found.**
-- `SyncIndicator`: refresh icon + status text (`Last updated: X` / `No data yet`), error state in `text-danger`, retry button. Props `{lastSync, error?, onRetry?}`. Used in AdminDashboardPage.
+**Shape:** flat `rounded-md` status row with `role="status" aria-live="polite"`, `RefreshCw`, danger text on error, and a secondary `Button` retry. Used in AdminDashboardPage.
 
 ---
 
@@ -390,7 +390,7 @@ Auth page shell: 2-col grid, `max-w-lg` form, globe pinned bottom-right.
 
 ### 7.4 Hero / section primitives (shared)
 - **`HeroBlock`** (`features/marketing/components/landing/blocks/HeroBlock.tsx`): landing hero — `min-h-dvh`, single column `justify-center`, kicker + `type-display` title with accent `block` span, primary + ghost CTA. Backed by the generated background art (`hero-desktop`/`hero-mobile.webp`, `object-cover`, no scrim) with the root pinned `data-theme-persist="dark"`. No canvas, no globe, no marquee.
-- **`PageHeader`** (`shared/components/ui/PageHeader.tsx`; `shared/components/dashboard/PageHeader.tsx`): shared page/section title primitive (title + back/nav + CTAs), replaced the former `StudentHeroSection`/`PublicHeroSection`.
+- **`PageHeader`** (`shared/components/ui/PageHeader.tsx`): shared page/section title primitive (title + back/nav + CTAs), replaced the former `StudentHeroSection`/`PublicHeroSection`. There is no `dashboard/PageHeader`.
 - **`ScrollReveal`** (default, canonical reveal): `useInView({once:true, amount:0.1})`, `scale:0.95`, skips on reduced-motion/mobile. Props `{direction, delay, amount, scale, staggerChildren}`.
 - **`SEO`** (default): head meta/title/og per page.
 - **`RelatedContent` / `RelatedContentSection`** (default): related-item list/grid (snap variant), built from data, uses LearningCard-style cards. The mixed cross-type block ("Continue This Topic") was removed from the bootcamp room walkthrough — rooms no longer surface it; it survives on lab landing/listing views only.

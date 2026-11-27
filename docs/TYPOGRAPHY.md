@@ -29,7 +29,7 @@ add a `font-display` class.
 
 | Heading | Variant | Classes | Reference |
 |---|---|---|---|
-| `h1` | page hero | `text-4xl md:text-6xl` | `dashboard/PageHeader.tsx` |
+| `h1` | page hero | `text-4xl md:text-6xl` | `ui/PageHeader.tsx` |
 | `h1` | split-screen hero | `text-4xl md:text-6xl lg:text-7xl` | `ToolDocHero` |
 | `h1` | panel (constrained card/rail) | `text-3xl md:text-4xl lg:text-5xl` | `AuthForm`, `LearningWorkspaceShell` |
 | `h1` | fluid marketing hero | current arbitrary/fluid tuning; normalize breakpoints in the breakpoint-sweep phase | `HeroBlock` title |

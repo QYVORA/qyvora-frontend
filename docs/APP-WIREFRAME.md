@@ -152,7 +152,7 @@ Routes: all public marketing, legal, services, tools index, public profiles, ver
 │ │ [Download App]       │            │          │          │                │ │
 │ │ social icons         │            │          │          │                │ │
 │ └──────────────────────┴────────────┴──────────┴──────────┴────────────────┘ │
-│ QYVORA · GHANA, TAMALE · 2026  “Question Your Vulnerabilities...”  Sitemap │
+│ QYVORA · GHANA, TAMALE · 2026  “QYVORA means Question Your...”  Sitemap │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ PUBLIC BOTTOM NAV — mobile only                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -186,7 +186,9 @@ DESKTOP
 │  toha3ee             │                                                       │
 │  jabari              │ “On this page” TOC                                    │
 │  ...                 │                                                       │
-│                      │ Sections: prose / code / commands / tables / notes    │
+│                      │ Sections: prose / subheading / code / command /       │
+│                      │ commands / table / note / list / facts / definitions  │
+│                      │ stages / links                                        │
 │                      │                                                       │
 │                      │ Previous / Next tool pager                            │
 │                      │ Colophon + All tools                                  │
@@ -1127,7 +1129,8 @@ Routes:
 │ timbuktu             │ DOCUMENT BODY                                         │
 │ kush                 │ prose / subheading / code / command / commands        │
 │ imhotep              │ table / note / list / facts / definitions / stages    │
-│ qyvora-common        │                                                       │
+│ qyvora-common        │ links                                                 │
+│                      │                                                       │
 │                      │ [Previous tool]                  [Next tool]           │
 │                      │ Colophon · Part of the QYVORA open-source toolkit.    │
 │                      │ [All tools]                                           │

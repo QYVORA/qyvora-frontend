@@ -259,17 +259,14 @@ Destructive confirmation variant with cancel/confirm buttons.
 
 ### 6b. EmptyState
 
-**Implementation**: `src/shared/components/dashboard/EmptyState.tsx`
+**Implementation**: `src/shared/components/ui/EmptyState.tsx`
 
-```tsx
-<EmptyState icon={<LucideIcon />} title="No items" description="..." action={{ label: "Create", to: "/create" }} />
-```
+There is no `src/shared/components/dashboard/EmptyState.tsx`. Dashboard tables use the `DataTable` empty state; other dashboard pages use `ui/EmptyState` with a `Button` action.
 
 **Visual traits**:
-- Container: `rounded-2xl border-2 border-dashed border-border/20 py-12 text-center h-full min-h-[220px] flex flex-col items-center justify-center bg-transparent mx-1`
-- Icon: defaults to `<Dobia expression="confused" size="lg" />`
-- Title: `text-sm text-text-muted`
-- CTA: `bg-accent text-on-accent px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest`
+- Quiet dashed surface with centred content
+- Optional `icon`, `description` and a single `action` node
+- Page initialization stays on the centralized `PageLoader`; this is not a loading state
 
 ### 6c. ErrorBoundary
 
@@ -346,9 +343,9 @@ Inline error display within pages/cards.
 
 ### 8b. Page Header (Public inner pages + dashboard)
 
-**Implementation**: `src/shared/components/ui/PageHeader.tsx` and `src/shared/components/dashboard/PageHeader.tsx`
+**Implementation**: `src/shared/components/ui/PageHeader.tsx`
 
-Shared title primitive used across public inner pages (Courses, Labs, Services, Bootcamp, Simulations) and the student dashboard. Replaced the former `StudentHeroSection`/`PublicHeroSection`.
+Shared title primitive used across public inner pages and the student/admin dashboards. There is no `src/shared/components/dashboard/PageHeader.tsx`; dashboard pages import the v2 `ui/PageHeader`. Replaced the former `StudentHeroSection`/`PublicHeroSection`.
 
 ---
 
@@ -694,21 +691,22 @@ Mobile more: Market, Inbox, Broadcast, Audit, Security
 
 ### Admin StatCard Usage
 
-Admin tabs use the shared `StatCard` component from `@/shared/components/dashboard`:
+Admin tabs use the shared `StatCard` component from `@/shared/components/dashboard/admin`:
 
 ```tsx
 <StatCard
-  icon={<Users className="w-5 h-5 text-text-muted" />}
+  icon={<Users className="h-5 w-5 text-text-muted" />}
   label={t('admin.overview.totalUsers')}
   value={data?.users.total ?? 0}
   accent={false}
-  loading={loading}
 />
 ```
 
+Page readiness is centralized; `StatCard` has no `loading` prop.
+
 ### Admin DataTable Usage
 
-Admin tables use the shared `DataTable` component from `@/shared/components/dashboard`:
+Admin tables use the shared `DataTable` component from `@/shared/components/dashboard/admin`:
 
 ```tsx
 <DataTable

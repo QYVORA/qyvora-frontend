@@ -391,12 +391,12 @@ Where content varies between slides/views, use stable internal regions:
 
 ### Admin Design Rules
 
-- **Use shared components**: `StatCard`, `DataTable`, `Button`, `Badge`, `Dialog`, `ConfirmDialog` — never create custom versions
-- **Color tokens only**: Use `text-accent`, `text-red-400` (destructive), `text-text-muted` — never `emerald-500`, `blue-400`, `zinc-400`, `amber-400`
-- **Touch targets**: All interactive elements `min-h-[44px]` — pagination buttons, icon buttons, table action buttons
+- **Use shared components**: import `StatCard`, `DataTable` and `SyncIndicator` from `src/shared/components/dashboard/admin`; use `Button`, `Badge`, `Dialog`, `ConfirmDialog` — never create custom versions
+- **Color tokens only**: Use `text-accent`, `text-danger` (destructive), `text-text-muted` — never `emerald-500`, `blue-400`, `zinc-400`, `amber-400`
+- **Touch targets**: All interactive elements `min-h-[48px]` (44px acceptable on mobile) — pagination buttons, icon buttons, table action buttons
 - **i18n**: All user-facing strings through `useTranslation()` — no hardcoded English
-- **Form inputs**: Standard `INPUT_CLS` constant or equivalent Tailwind classes
-- **Cards**: `rounded-2xl border border-border/30 bg-bg-card` — no `shadow-lg`, no `backdrop-blur` (navbar/menu only)
+- **Form inputs**: Use `Input`, `Field` and `Select` with `rounded-md` controls
+- **Cards**: `rounded-2xl border border-border-subtle bg-surface` — no `shadow-lg`, no `backdrop-blur` (navbar/menu only)
 - **Z-index**: `z-nav` topbar, `z-rail` secondary navigation, `z-dialog` dialog overlays
 
 ### Admin Component Hierarchy

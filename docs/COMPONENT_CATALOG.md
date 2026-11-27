@@ -1,117 +1,338 @@
 # Component Catalog
 
-This is the approved list of shared primitives. Search this list and `src/shared/components` before creating a new component. Extend an existing primitive instead of adding a local duplicate.
+This is the shared component inventory. Search this file and `src/shared/components` before you create a component. Reuse an existing component. Extend it in place when needed.
 
-State variants are mandatory unless the component is display-only.
+Inventory source: `src/shared/components` and the tool documentation renderers under `src/features/marketing/components/tools`. Tests and barrel files are not listed.
 
-## UI primitives (`src/shared/components/ui/`)
+Rules:
 
-| Component | Path | Purpose | Required state variants |
+- Do not add a local copy of a listed component.
+- Use `Card`, `SectionCard`, and `LearningCard` for surfaces.
+- Use `Button` for calls to action.
+- Use `Input`, `Field`, `Select`, and `Textarea` for forms.
+- Use the PLANNED list only for planning. Do not import PLANNED components.
+
+Paths below are relative to `src/shared/components` unless they start with `src/`.
+
+## Primitives
+
+| Component | Path | Intended use |
+|---|---|---|
+| `Button` | `ui/Button.tsx` | Primary, secondary, ghost, and danger actions. |
+| `IconButton` | `ui/IconButton.tsx` | Square icon action with an accessible name. |
+| `TextLink` | `ui/TextLink.tsx` | Inline text navigation. |
+| `Input` | `ui/Input.tsx` | Single-line text input. |
+| `Select` | `ui/Select.tsx` | Native select control. |
+| `Textarea` | `ui/Textarea.tsx` | Multi-line text input. |
+| `Checkbox` | `ui/Checkbox.tsx` | Single or grouped boolean choice. |
+| `Switch` | `ui/Switch.tsx` | Compact boolean control. |
+| `Toggle` | `ui/Toggle.tsx` | Labelled switch with description. |
+| `Field`, `FieldGrid` | `ui/Field.tsx` | Label, hint, error, and field layout. |
+| `OptionTile` | `ui/OptionTile.tsx` | Large radio-style choice. |
+| `Badge` | `ui/Badge.tsx` | Status or category marker. |
+| `ReadinessBadge` | `ui/ReadinessBadge.tsx` | Readiness status marker. |
+| `Avatar` | `ui/Avatar.tsx` | User image or identicon. |
+| `Breadcrumb` | `ui/Breadcrumb.tsx` | Location trail. |
+| `CardBase` | `ui/Card.tsx` | Plain card surface. |
+| `CardMedia` | `ui/Card.tsx` | Card with media on top. Use `aspect-[16/9]`. |
+| `CardStat` | `ui/Card.tsx` | Compact stat card. |
+| `Card` | `ui/Card.tsx` | Canonical full-width card surface. |
+| `Metric` | `ui/Card.tsx` | Compact metric without a card shell. |
+| `SectionCard` | `ui/SectionCard.tsx` | Titled section surface. |
+| `StatStrip` | `ui/StatStrip.tsx` | Row of metrics. |
+| `CompactStatCard` | `ui/CompactStatCard.tsx` | Dense dashboard metric card. |
+| `StatCounter` | `ui/StatCounter.tsx` | Animated number display. |
+| `Progress` | `ui/Progress.tsx` | Known bounded progress. Use `size="strip"` for a 4px bar. |
+| `UnderlineTabs` | `ui/UnderlineTabs.tsx` | Underline tab navigation. |
+| `SegmentedTabs` | `ui/SegmentedTabs.tsx` | Segmented tab navigation. |
+| `FilterTabs` | `ui/FilterTabs.tsx` | Filter tab strip. |
+| `Menu`, `MenuItem`, `MenuLabel`, `MenuSeparator` | `ui/Menu.tsx` | Account and action menus. |
+| `Dialog`, `DialogContent`, `DialogTrigger`, `DialogClose` | `ui/Dialog.tsx` | Desktop overlay. |
+| `ConfirmDialog` | `ui/Dialog.tsx` | Destructive confirmation. |
+| `BottomSheet`, `BottomSheetContent`, `BottomSheetClose` | `ui/BottomSheet.tsx` | Mobile overlay. |
+| `Tooltip`, `TooltipProvider` | `ui/Tooltip.tsx` | Hover and focus hints. |
+| `BatchPagination` | `ui/BatchPagination.tsx` | Table pagination. |
+| `AuthImage` | `ui/AuthImage.tsx` | Auth illustration frame. |
+| `DottedMapOverlay` | `ui/DottedMapOverlay.tsx` | Approved decorative map overlay. |
+| `PwaInstallButton` | `ui/PwaInstallButton.tsx` | PWA install action. |
+| `CookiePreferencesButton` | `ui/CookiePreferencesButton.tsx` | Cookie preference action. |
+| `SimpleHeading` | `ui/SimpleHeading.tsx` | Compact heading. |
+| `SectionHeader` | `ui/SectionHeader.tsx` | Standard section heading. |
+| `PageHeader` | `ui/PageHeader.tsx` | Page title block. Uses the `type-h1` token. |
+| `PageHero` | `ui/PageHero.tsx` | Full-width public page hero with one `h1` and no width wrapper. |
+| `RuleHeading` | `ui/RuleHeading.tsx` | Heading with rule and optional action. |
+| `FadeIn` | `ui/FadeIn.tsx` | Approved small fade wrapper. |
+| `Skeleton`, `SkeletonCard`, `SkeletonRow`, `SkeletonTable` | `ui/Skeleton.tsx` | Loading placeholders for real page loads. |
+| `Notice` | `ui/Notice.tsx` | Inline notice using the fixed message policy type set. |
+| `InlineCard` | `ui/InlineCard.tsx` | `beta` and `coming-soon` card. Flat `rounded-2xl` surface with no popup chrome. |
+
+## Layout
+
+| Component | Path | Intended use |
+|---|---|---|
+| `SiteTopbar` | `layout/SiteTopbar.tsx` | Single shared topbar for public and app surfaces. |
+| `PublicNavigation` | `layout/PublicNavigation.tsx` | Public topbar wrapper. |
+| `MobileMenu` | `layout/MobileMenu.tsx` | Shared hamburger drawer. |
+| `AvatarMenu` | `layout/AvatarMenu.tsx` | Signed-in account menu. |
+| `NavDropdown` | `layout/NavDropdown.tsx` | Topbar group menu. |
+| `PublicFooter` | `layout/PublicFooter.tsx` | Public footer. |
+| `AuthFormLayout` | `layout/AuthFormLayout.tsx` | Two-column auth shell. |
+| `PageBody` | `layout/PageBody.tsx` | Main content wrapper for app pages. |
+| `TopStrip` | `layout/TopStrip.tsx` | Slim, full-width, inline new-feature notice. Dismisses only when policy allows. |
+| `PwaStatus` | `layout/PwaStatus.tsx` | Single PWA notice column. |
+| `InstallBanner` | `layout/InstallBanner.tsx` | PWA install notice inside `PwaStatus`. |
+| `TwoColumn` | `layout/TwoColumn.tsx` | Only approved page split. |
+| `PublicContainer` | `layout/PublicContainer.tsx` | Legacy public wrapper. Do not use in new pages. |
+| `ScrollToTop` | `ScrollToTop.tsx` | Legacy scroll helper. Do not mount in walkthroughs. |
+| `AdaptiveMode` | `AdaptiveMode.tsx` | Adaptive display preference helper. |
+
+## Brand and domain marks
+
+| Component | Path | Intended use |
+|---|---|---|
+| `Logo`, `QyvoraLogo` | `brand/Logo.tsx` | QYVORA wordmark and mark. Default color is `var(--color-accent)`. Use `purpose` for the documented navigation and loader instances. |
+| `QyvoraMark` | `brand/QyvoraMark.tsx` | QYVORA mark only. Use `purpose` for the documented inline marks. |
+| `QyvoraLogotype` | `brand/QyvoraLogotype.tsx` | QYVORA wordmark only. |
+| `CpLogo` | `CpLogo.tsx` | Cyber Points mark. Use it with every CP label. |
+| `CourseBadge` | `CourseBadge.tsx` | Course SVG badge. |
+| `LabBadge` | `LabBadge.tsx` | Lab SVG badge. |
+| `HpbAvatar` | `HpbAvatar.tsx` | HPB phase avatar. |
+| `BootcampBadge` | `BootcampBadge.tsx` | Bootcamp achievement SVG. |
+| `StreakIcon` | `StreakIcon.tsx` | Streak glyph. |
+| `ChainLogo` | `ChainLogo.tsx` | Chain brand mark. |
+| `Identicon` | `Identicon.tsx` | User identicon fallback. |
+| `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
+| Brand social icons | `icons/Brand*Icon.tsx` | Approved third-party social marks. |
+| Compliance icons | `icons/Compliance*Icon.tsx` | Compliance and region marks. |
+| Course icons | `icons/course-icons/*.tsx` | Course-specific SVG marks. |
+| Lab icons | `icons/lab-icons/index.tsx` | Lab-specific SVG marks. |
+| HPB avatars | `hpb/*Avatar.tsx` | Named HPB character avatars. |
+
+Brand `purpose` values are a closed set. They replace ad-hoc `h-*`/`w-*` sizing for these instances and resolve color from `var(--color-accent)` or `var(--color-on-accent)`.
+
+| Component | `purpose` | Intended use | Result |
 |---|---|---|---|
-| `Button` | `ui/Button.tsx` | Primary action control. | primary, secondary, ghost, danger-outline, danger-solid, disabled, loading, small/large, icon-only (with label) |
-| `IconButton` | `ui/IconButton.tsx` | Square action control for dense toolbars. | default, active, disabled, danger, with accessible name |
-| `TextLink` | `ui/TextLink.tsx` | Inline navigation link. | default, muted, external, disabled |
-| `Input` | `ui/Input.tsx` | Single-line text control. | default, focus, error, disabled, with icon, with adornment |
-| `Select` | `ui/Select.tsx` | Native select control. | default, focus, error, disabled |
-| `Textarea` | `ui/Textarea.tsx` | Multi-line text control. | default, focus, error, disabled |
-| `Checkbox` | `ui/Checkbox.tsx` | Boolean choice control. | unchecked, checked, indeterminate, disabled, error |
-| `Switch` | `ui/Switch.tsx` | Compact boolean control. | unchecked, checked, disabled |
-| `Toggle` | `ui/Toggle.tsx` | Labelled boolean with description. | unchecked, checked, disabled |
-| `Field` / `FieldGrid` | `ui/Field.tsx` | Label, hint, error and field grid wrapper. | default, required, hint, error, disabled |
-| `FormField` | `ui/FormField.tsx` | Legacy field wrapper for existing forms. | default, error |
-| `OptionTile` | `ui/OptionTile.tsx` | Larger radio-style choice. | unselected, selected, disabled, with description |
-| `Badge` | `ui/Badge.tsx` | Compact status or category marker. | default, accent, success, warning, danger, pill |
-| `Avatar` | `ui/Avatar.tsx` | User identity image or identicon. | sizes 24/32/40/48/64, fallback, online |
-| `Breadcrumb` | `ui/Breadcrumb.tsx` | Location trail. | default, current, ellipsis |
-| `CardBase`, `Card`, `CardStat` | `ui/Card.tsx` | Surface containers and stat card. | default, nested, raised, selected, tone feature/hero/strip/header |
-| `SectionCard` | `ui/SectionCard.tsx` | Titled card section with optional action. | default, loading, empty, with icon/action |
-| `StatStrip` | `ui/StatStrip.tsx` | Row of labeled metrics. | default, accent cell, loading |
-| `StatCounter` | `ui/StatCounter.tsx` | Animated number display. | default,Reduced-motion |
-| `Progress` | `ui/Progress.tsx` | Linear progress indicator. | bar, strip, with label/value, complete |
-| `EmptyState` | `ui/EmptyState.tsx` | No-data placeholder. | default, with action, compact |
-| `ErrorState` | `ui/ErrorState.tsx` | Failure placeholder. | default, retry, inline |
-| `InlineAlert` | `ui/InlineAlert.tsx` | In-page notice. | info, success, warning, danger, dismissible |
-| `StatusIndicator` | `ui/StatusIndicator.tsx` | Dot and label status. | online, offline, pending, error |
-| `RuleHeading` | `ui/RuleHeading.tsx` | Section heading with rule and optional action. | default, with action |
-| `SectionHeader` | `ui/SectionHeader.tsx` | Standard page-section heading. | default, with action |
-| `PageHeader` | `ui/PageHeader.tsx` | Page title block. | default, with actions |
-| `SimpleHeading` | `ui/SimpleHeading.tsx` | Compact heading without extra chrome. | levels 1-4 |
-| `UnderlineTabs` | `ui/UnderlineTabs.tsx` | Underline tab navigation. | default, selected, count, disabled |
-| `SegmentedTabs` | `ui/SegmentedTabs.tsx` | Segmented tab navigation. | default, selected, disabled |
-| `FilterTabs` | `ui/FilterTabs.tsx` | Filter tab strip. | default, selected, count |
-| `Menu`, `MenuItem`, `MenuLabel`, `MenuSeparator` | `ui/Menu.tsx` | Account and action menus. | default, open, item icon, danger item, disabled item |
-| `Dialog`, `DialogContent`, `DialogTrigger`, `DialogClose` | `ui/Dialog.tsx` | Desktop overlay. | open, closed, title, description, async-close pending |
-| `ConfirmDialog` | `ui/Dialog.tsx` | Destructive confirmation. | default, pending, disabled |
-| `BottomSheet`, `BottomSheetContent`, `BottomSheetClose` | `ui/BottomSheet.tsx` | Mobile overlay. | open, closed, title, description, scrollable |
-| `Tooltip`, `TooltipProvider` | `ui/Tooltip.tsx` | Hover/focus hint. | default, open, placement |
-| `FadeIn` | `ui/FadeIn.tsx` | Motion wrapper. | visible, reduced-motion |
-| `BatchPagination` | `ui/BatchPagination.tsx` | Table pagination. | first, middle, last, disabled |
-| `DottedMapOverlay` | `ui/DottedMapOverlay.tsx` | Decorative map overlay. | default, reduced-motion |
-| `AuthImage` | `ui/AuthImage.tsx` | Auth illustration frame. | desktop, mobile |
-| `PwaInstallButton` | `ui/PwaInstallButton.tsx` | PWA install action. | installable, installed, unsupported, iOS instructions |
+| `Logo` | `navigation` | Topbar and navigation identity. | Accent tile with an `on-accent` mark. |
+| `QyvoraMark` | `loader` | Centralized page loader. | Accent mark above the small spinner. |
+| `QyvoraMark` | `community` | CommunityPopup heading mark. | 24px accent mark. |
+| `QyvoraMark` | `metric` | Inline profile metric icon. | 16px accent mark. |
 
-## Layout (`src/shared/components/layout/`)
+Omitting `purpose` keeps the existing `size`, `variant`, and `className` behavior. Do not add another purpose value or a tiny custom mark class for these contexts.
 
-| Component | Path | Purpose | Required state variants |
+## Domain value primitives
+
+| Component | Path | Intended use |
+|---|---|---|
+| `CpAmount` | `domain/CpAmount.tsx` | CP value. Full keeps the official CP logo; compact is the text-only fallback when the logo cannot fit. |
+| `StreakCount` | `domain/StreakCount.tsx` | Streak value with a small lucide flame. |
+| `PhaseTag` | `domain/PhaseTag.tsx` | Bootcamp phase chip using existing tokens only. |
+| `ProgrammeMark` | `domain/ProgrammeMark.tsx` | Framed dedicated programme SVG mark. Pass the programme SVG asset, not a generic icon. |
+| `ToolMark` | `domain/ToolMark.tsx` | Small tool logo or library fallback for documentation navigation. |
+| `DifficultyBadge` | `domain/DifficultyBadge.tsx` | Difficulty marker. `LearningCard` re-exports it for compatibility. |
+
+## Learning and content
+
+| Component | Path | Intended use |
+|---|---|---|
+| `LearningCard` | `learning/LearningCard.tsx` | Canonical lab, course, lesson, and related-item card. |
+| `LearningTaskAccordion` | `learning/LearningTaskAccordion.tsx` | Expandable learning steps. |
+| `LearningAccordion` | `learning/LearningAccordion.tsx` | Legacy accordion. Use `LearningTaskAccordion` in new work. |
+| `LearningCatalogue` | `learning/LearningCatalogue.tsx` | Learning catalogue grid. |
+| `LearningCurriculumTree` | `learning/LearningCurriculumTree.tsx` | Curriculum tree. |
+| `LearningDetailShell` | `learning/LearningDetailShell.tsx` | Learning detail page shell. |
+| `LearningHero` | `learning/LearningHero.tsx` | Shared lab, course, and bootcamp hero. |
+| `LearningNav` | `learning/LearningNav.tsx` | Learning navigation. |
+| `LearningWorkspaceShell` | `learning/LearningWorkspaceShell.tsx` | Learning workspace shell. |
+| `LabPage` | `learning/LabPage.tsx` | Lab page composition. |
+| `FocusedStepList` | `learning/FocusedStepList.tsx` | Continuous focused step list. |
+| `StepRenderer` | `learning/StepRenderer.tsx` | Renders a learning step. |
+| `StepNumberHeader` | `learning/StepNumberHeader.tsx` | Numbered step header. |
+| `TerminalWrapper` | `learning/TerminalWrapper.tsx` | Terminal frame for learning content. |
+| `LearningFilterStrip` | `learning/LearningFilterStrip.tsx` | Learning filter row. |
+| `CurriculumBottomSheet` | `learning/CurriculumBottomSheet.tsx` | Mobile curriculum sheet. |
+| `CommandExplanation` | `learning/CommandExplanation.tsx` | Command explanation block. |
+| `LearningPathDiagram` | `learning/LearningPathDiagram.tsx` | Learning path diagram. |
+| `WalkthroughLayout` | `walkthrough/WalkthroughLayout.tsx` | Lab walkthrough layout with instruments. |
+| `WalkthroughStep` | `walkthrough/WalkthroughStep.tsx` | Single walkthrough step. |
+| `CommandBlock`, `FlagInput`, `StepComplete` | `walkthrough/StepParts.tsx` | Walkthrough command, flag, and completion parts. |
+| `CodeBlock` | `CodeBlock.tsx` | Shared code display. |
+| `CodeBlockRenderer` | `courses/markdown/CodeBlockRenderer.tsx` | Markdown learning content renderer. |
+| `FencedCodeBlock` | `courses/markdown/FencedCodeBlock.tsx` | Fenced code renderer. |
+| `InlineCode` | `courses/markdown/InlineCode.tsx` | Inline code renderer. |
+| `CodeSurface` | `courses/markdown/CodeSurface.tsx` | Code surface. |
+| `TerminalSurface` | `courses/markdown/TerminalSurface.tsx` | Terminal surface. |
+| `ShellCode` | `courses/markdown/ShellCode.tsx` | Shell code renderer. |
+| `Heading`, `SubHeading` | `courses/markdown/typography.tsx` | Blog and walkthrough headings. |
+| `InlineQuiz` | `courses/InlineQuiz.tsx` | Inline lesson quiz. |
+| `CodePlayground` | `courses/CodePlayground.tsx` | Lesson code playground. |
+| `OutputBlock` | `blog/OutputBlock.tsx` | Blog terminal output. |
+| `IdeBlock` | `blog/IdeBlock.tsx` | Blog IDE sample. |
+| `Terminal` | `blog/Terminal.tsx` | Blog terminal surface. |
+| `Diagram` | `diagrams/Diagram.tsx` | Shared diagram renderer. |
+| `FlowDiagram` | `diagrams/FlowDiagram.tsx` | Flow diagram. |
+| `KillChainDiagram` | `diagrams/KillChainDiagram.tsx` | Kill-chain diagram. |
+| `DiagramFrame` | `diagrams/DiagramFrame.tsx` | Diagram frame. |
+| `ReactFlowRenderer` | `diagrams/renderers/ReactFlowRenderer.tsx` | React Flow renderer. |
+| `DiagramControls`, `DiagramLegend` | `diagrams/controls/*.tsx` | Diagram controls and legend. |
+| Diagram nodes | `diagrams/nodes/*.tsx` | Node shapes for diagrams. |
+| Diagram edges | `diagrams/edges/*.tsx` | Edge shapes for diagrams. |
+| `PracticalExamPanel` | `exams/PracticalExamPanel.tsx` | Practical exam panel. |
+| `CpCatalogItemCard` | `cp/CpCatalogItemCard.tsx` | CP catalog item. Uses `CpLogo`. |
+| `CpPurchaseButton` | `cp/CpPurchaseButton.tsx` | CP purchase action. Uses `CpLogo`. |
+
+## Dashboard and profile
+
+| Component | Path | Intended use |
+|---|---|---|
+| `dashboard/root` | `dashboard/root/index.ts` | Canonical shared dashboard surface: `StatCard`, `DataTable`, `SyncIndicator`. |
+| `dashboard/student` | `dashboard/student/index.ts` | Student dashboard surface: `StatCard`. |
+| `dashboard/admin` | `dashboard/admin/index.ts` | Admin dashboard surface: `StatCard`, `DataTable`, `SyncIndicator`. |
+| `StatCard` | `dashboard/StatCard.tsx` | v2 stat card for admin and student dashboards. |
+| `DataTable` | `dashboard/DataTable.tsx` | v2 sortable data table with `aria-sort`, search and pagination. |
+| `SyncIndicator` | `dashboard/SyncIndicator.tsx` | v2 sync status indicator with retry action. |
+| `useTranslation` | `dashboard/useTranslation.ts` | Shared dashboard strings for the three primitives. |
+| `NotificationList` | `notifications/NotificationList.tsx` | Notification feed. |
+| `PodiumCard` | `leaderboard/PodiumCard.tsx` | Leaderboard podium card. |
+| `RankBadge` | `leaderboard/RankBadge.tsx` | Leaderboard rank marker. |
+| `LeaderboardRow` | `leaderboard/LeaderboardRow.tsx` | Leaderboard row. |
+| `CardCollection` | `card-collection/CardCollection.tsx` | Card and row view switcher. |
+| `ViewToggle` | `card-collection/ViewToggle.tsx` | Card and row view control. |
+| `ProfileAvatar` | `profile/ProfileAvatar.tsx` | Profile avatar. |
+| `ProfileIdentityBlock` | `profile/ProfileIdentityBlock.tsx` | Editable profile identity card. |
+| `ProfileMetricsStrip` | `profile/ProfileMetricsStrip.tsx` | Profile overview metrics. |
+| `ProfileHeader` | `profile/ProfileHeader.tsx` | Profile header. |
+| `ProfileBanner` | `profile/ProfileBanner.tsx` | Profile banner. |
+| `ProfileLayout` | `profile/ProfileLayout.tsx` | Profile page layout. |
+| `ProfileCPBalance` | `profile/ProfileCPBalance.tsx` | CP balance. Uses `CpLogo`. |
+| `ProfileEditForm` | `profile/ProfileEditForm.tsx` | Profile edit form. |
+| `ProfileVisibilityControls` | `profile/ProfileVisibilityControls.tsx` | Profile visibility settings. |
+| `ProfileEmptyState` | `profile/ProfileEmptyState.tsx` | Profile empty state. |
+| `ProfileRank` | `profile/ProfileRank.tsx` | Profile rank display. |
+| `RankInsignia` | `profile/RankInsignia.tsx` | Rank insignia. |
+| `RankLevelCard` | `profile/RankLevelCard.tsx` | Rank level card. |
+| `SocialLinks` | `profile/SocialLinks.tsx` | Canonical social links. |
+| `SocialAccountConnection` | `profile/SocialAccountConnection.tsx` | Social account connection row. |
+| `GithubConnectionCard` | `profile/GithubConnectionCard.tsx` | GitHub connection card. |
+| `PortfolioLink` | `profile/PortfolioLink.tsx` | Portfolio link row. |
+| `ActivityTimeline` | `profile/ActivityTimeline.tsx` | Recent activity feed. |
+| `AchievementsSection` | `profile/AchievementsSection.tsx` | Achievements section. |
+| `AchievementCard` | `profile/AchievementCard.tsx` | Achievement card. |
+| `AchievementBadge` | `profile/AchievementBadge.tsx` | Achievement badge. |
+| `AchievementDetails` | `profile/AchievementDetails.tsx` | Achievement details. |
+| `TrophyCabinet` | `profile/TrophyCabinet.tsx` | Trophy collection. |
+| `CoursesModule` | `profile/CoursesModule.tsx` | Profile courses module. |
+| `LabsModule` | `profile/LabsModule.tsx` | Profile labs module. |
+| `CertificatesModule` | `profile/CertificatesModule.tsx` | Profile certificates module. |
+| `ContributionCalendar` | `profile/ContributionCalendar.tsx` | Contribution calendar. |
+| `ModuleHeader` | `profile/ModuleHeader.tsx` | Profile module heading. |
+| `CertificateFrame` | `certificates/CertificateFrame.tsx` | Certificate frame. |
+| `CertificateRenderer` | `certificates/CertificateRenderer.tsx` | Certificate renderer. |
+| `CertificateClaimCard` | `certificates/CertificateClaimCard.tsx` | Certificate claim action. |
+| `CertificateExportActions` | `certificates/CertificateExportActions.tsx` | Certificate export actions. |
+
+## Marketing helpers
+
+Shared marketing helpers are small. Most marketing pages use feature components under `src/features/marketing`.
+
+| Component | Path | Intended use |
+|---|---|---|
+| `ScenarioCard` | `ScenarioCard.tsx` | Scenario or use-case card. |
+| `RelatedContent` | `RelatedContent.tsx` | Related courses, labs, and rooms. |
+| `RelatedContentSection` | `RelatedContentSection.tsx` | Related content section. |
+| `TypewriterText` | `TypewriterText.tsx` | Small typed text effect. Use only where approved. |
+| `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
+| `AthenaBoxes` | `AthenaBoxes.tsx` | Decorative loader boxes. Loader use only. |
+| `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Full-width final conversion card with one primary CTA and no media. |
+
+## Messaging and feedback
+
+| Component | Path | Intended use |
+|---|---|---|
+| `ConsentBanner` | `ConsentBanner.tsx` | Cookie consent notice. |
+| `CommunityPopup` | `CommunityPopup.tsx` | Community invitation popup. |
+| `CelebrationModal` | `CelebrationModal.tsx` | Achievement celebration. |
+| `LabCelebration` | `LabCelebration.tsx` | Lab completion celebration. |
+| `ShareProfile` | `ShareProfile.tsx` | Profile share actions. |
+| `HandleSuggestions` | `HandleSuggestions.tsx` | Username suggestions. |
+| `SpotlightTour` | `tour/SpotlightTour.tsx` | Guided tour overlay. |
+| `InlineAlert` | `ui/InlineAlert.tsx` | In-page notice. |
+| `StatusIndicator` | `ui/StatusIndicator.tsx` | Dot and label status. |
+| `ErrorState` | `ui/ErrorState.tsx` | Inline error state. |
+| `EmptyState` | `ui/EmptyState.tsx` | Inline empty state. |
+| `Dobia` | `Dobia.tsx` | Mascot for state illustrations. |
+| Dobia expressions | `dobia/Dobia*.tsx` | Mascot expressions such as idle, thinking, and error. |
+| `ToastContext` | `src/core/contexts/ToastContext.tsx` | Transient action feedback. Path is outside `shared/components`. |
+
+Popups are not message surfaces. Use `DialogContent` or `BottomSheet` for decisions, and route popup gating through `usePopupManager`.
+
+## Messaging engine
+
+| Export | Path | Intended use |
+|---|---|---|
+| `MESSAGE_TYPES`, `MESSAGE_SURFACES` | `src/shared/messaging/messagePolicy.ts` | Closed type and surface sets. |
+| `MESSAGE_POLICIES`, `getMessagePolicy`, `canDismissMessage` | `src/shared/messaging/messagePolicy.ts` | Scores, defaults, allowed surfaces, and dismissal rules. |
+| `selectMessageSurface` | `src/shared/messaging/messageEngine.ts` | Pure surface selection from a message descriptor. |
+| `index` | `src/shared/messaging/index.ts` | Barrel for policy and engine exports. |
+
+## State and page system
+
+| Component | Path | Intended use |
+|---|---|---|
+| `PageLoadingProvider` | `PageLoader.tsx` | Owns page readiness gates. |
+| `DelayedPageLoader` | `PageLoader.tsx` | Shows the page loader after 140ms. |
+| `PageLoader` | `PageLoader.tsx` | Single full-screen page loader. |
+| `PageRouteReady` | `PageLoader.tsx` | Registers route readiness. |
+| `usePageDataReady` | `PageLoader.tsx` | Registers data readiness. |
+| `PageReadySignal` | `PageLoader.tsx` | Releases the loader for error fallbacks. |
+| `ErrorBoundary` | `ErrorBoundary.tsx` | Route and subtree error fallback. |
+| `SEO` | `SEO.tsx` | Page head metadata. |
+| `ScrollReveal` | `ScrollReveal.tsx` | Approved scroll reveal. |
+| `PreferencesApplier` | `PreferencesApplier.tsx` | Applies display preferences. |
+| `CustomCursor` | `cursor/CustomCursor.tsx` | Fine-pointer custom cursor. |
+
+## Tool and documentation components
+
+| Component | Path | Intended use |
+|---|---|---|
+| `ToolDocPage` | `tools/ToolDocPage.tsx` | Tool documentation page shell. |
+| `ToolDocHero` | `tools/ToolDocHero.tsx` | Tool documentation hero. |
+| `ToolDocSection` | `tools/ToolDocSection.tsx` | Tool documentation section. |
+| `DocTocNav` | `tools/DocTocNav.tsx` | Tool documentation table of contents. |
+| `ToolQuickStart` | `tools/ToolQuickStart.tsx` | Reader-first tool quickstart. |
+| `ImmersiveToolShell` | `tools/ImmersiveToolShell.tsx` | Immersive tool shell. |
+| `DocsSidebar` | `docs/DocsSidebar.tsx` | Desktop documentation sidebar. |
+| `DocsMobileNav` | `docs/DocsMobileNav.tsx` | Mobile documentation navigation. |
+| `DocList` | `docs/DocList.tsx` | Documentation list. |
+| `DocStages` | `docs/DocStages.tsx` | Stage sequence. |
+| `DocLinks` | `docs/DocLinks.tsx` | Related documentation links. |
+| `DocFacts` | `docs/DocFacts.tsx` | Fact grid. |
+| `DocCode` | `docs/DocCode.tsx` | Documentation code block. |
+| `DocTable` | `docs/DocTable.tsx` | Documentation table. |
+| `DocCommand` | `docs/DocCommand.tsx` | Documentation command block. |
+| `DocDefinitions` | `docs/DocDefinitions.tsx` | Term definitions. |
+| `DocNote` | `docs/DocNote.tsx` | Documentation note. |
+| `DocBlocks` | `src/features/marketing/components/tools/DocBlocks.tsx` | Exhaustive renderer for a section's typed documentation blocks. |
+| `DocHeader` | `src/features/marketing/components/tools/DocHeader.tsx` | Tool documentation heading, actions and registry facts. |
+| `DocPager` | `src/features/marketing/components/tools/DocPager.tsx` | Previous/next tool navigation. |
+| `DocColophon` | `src/features/marketing/components/tools/DocPager.tsx` | Documentation footer with toolkit links. |
+| `ToolDocView` | `src/features/marketing/components/tools/ToolDocView.tsx` | Single renderer for every tool documentation page. |
+
+## PLANNED components
+
+These components do not exist. Do not import them. Do not treat these rows as implementation status.
+
+| Component | Planned path | Intended use | Status |
 |---|---|---|---|
-| `SiteTopbar` | `layout/SiteTopbar.tsx` | Shared public/app topbar. | default, scrolled, menu-open |
-| `PublicNavigation`, `StudentDesktopTopbar` | `layout/PublicNavigation.tsx` | Thin topbar wrappers. | default, active item |
-| `MobileMenu` | `layout/MobileMenu.tsx` | Hamburger drawer. | open, closed, active item |
-| `AvatarMenu` | `layout/AvatarMenu.tsx` | Signed-in account menu. | default, open, menu items |
-| `NavDropdown` | `layout/NavDropdown.tsx` | Topbar group menu. | closed, open |
-| `PublicFooter` | `layout/PublicFooter.tsx` | Public footer. | default, mobile |
-| `PwaStatus` | `layout/PwaStatus.tsx` | Single PWA notice column. | update-ready, offline, install banner |
-| `AuthFormLayout` | `layout/AuthFormLayout.tsx` | Two-column auth shell. | desktop, mobile |
-| `PageBody` | `layout/PageBody.tsx` | Main content wrapper. | default, with sidebar |
-| `PublicContainer` | `layout/PublicContainer.tsx` | Legacy public wrapper; do not use in new pages. | default |
-| `TwoColumn` | `layout/TwoColumn.tsx` | Profile-style split layout. | profile, default, stacked |
-
-## Learning and content (`src/shared/components/`)
-
-| Component | Path | Purpose | Required state variants |
-|---|---|---|---|
-| `LearningCard` | `learning/LearningCard.tsx` | Canonical lab/course/lesson card. | default, selected, complete, locked, loading |
-| `LearningTaskAccordion` | `learning/LearningTaskAccordion.tsx` | Continuous step accordion. | collapsed, expanded, complete, locked |
-| `LearningAccordion` | `learning/LearningAccordion.tsx` | Legacy accordion; use `LearningTaskAccordion` in new pages. | collapsed, expanded |
-| `CodeBlock` | `CodeBlock.tsx` | Shared code block. | light, dark, copyable, collapsed |
-| `CodeBlockRenderer` | `courses/markdown/CodeBlockRenderer.tsx` | Markdown code renderer. | code, shell, terminal, inline |
-| `InlineCode` | `courses/markdown/InlineCode.tsx` | Shared inline code text. | default, light |
-| `Heading`, `SubHeading` | `courses/markdown/typography.tsx` | Canonical blog/walkthrough headings. | h2, h3, h4 |
-| `OutputBlock` | `blog/OutputBlock.tsx` | Terminal output display. | default, scrollable |
-| `Terminal` | `blog/Terminal.tsx` | Terminal surface. | default, command, output |
-| `Diagram` | `diagrams/Diagram.tsx` | Shared diagram renderer. | default, loading, error |
-| `StatCard` | `dashboard/StatCard.tsx` | Admin/stat dashboard card. | default, loading, trend |
-| `DataTable` | `dashboard/DataTable.tsx` | Table with sorting and actions. | default, loading, empty, error, selected |
-| `NotificationList` | `notifications/NotificationList.tsx` | Notification feed. | default, unread, empty |
-| `PageLoader` | `PageLoader.tsx` | Centralized page loader. | visible, hidden |
-| `SEO` | `SEO.tsx` | Page head metadata. | default, noindex |
-| `ScrollReveal` | `ScrollReveal.tsx` | Approved reveal wrapper. | visible, reduced-motion |
-
-## Messaging and overlays (`src/shared/components/`)
-
-| Component | Path | Purpose | Required state variants |
-|---|---|---|---|
-| `ConsentBanner` | `ConsentBanner.tsx` | Cookie consent surface. | hidden, visible, preferences |
-| `CommunityPopup` | `CommunityPopup.tsx` | Community invitation. | hidden, visible, dismissed |
-| `CelebrationModal` | `CelebrationModal.tsx` | Achievement celebration. | hidden, visible |
-| `ShareProfile` | `ShareProfile.tsx` | Profile share actions. | closed, open, copied |
-| `HandleSuggestions` | `HandleSuggestions.tsx` | Username suggestions. | default, loading, empty |
-| `SpotlightTour` | `tour/SpotlightTour.tsx` | Guided tour overlay. | open, closed, reduced-motion |
-| `ToastContext` | `src/core/contexts/ToastContext.tsx` | Transient feedback. | success, error, info, warning |
-
-## Profile and brand
-
-| Component | Path | Purpose | Required state variants |
-|---|---|---|---|
-| `ProfileAvatar` | `profile/ProfileAvatar.tsx` | Profile identity image. | default, fallback, editable |
-| `ProfileIdentityBlock` | `profile/ProfileIdentityBlock.tsx` | Editable profile identity card. | view, editing, saving |
-| `ProfileMetricsStrip` | `profile/ProfileMetricsStrip.tsx` | Overview stat strip. | default, loading |
-| `SocialLinks` | `profile/SocialLinks.tsx` | Canonical social link list. | default, editable, empty |
-| `ActivityTimeline` | `profile/ActivityTimeline.tsx` | Recent activity feed. | default, empty, loading |
-| `Logo`, `QyvoraMark`, `QyvoraLogotype` | `brand/` | QYVORA brand marks. | default, monochrome, size variants |
-| `CourseBadge`, `LabBadge`, `HpbAvatar`, `BootcampBadge` | root shared components | Program and achievement SVGs. | default, locked, complete |
-| `StreakIcon` | `StreakIcon.tsx` | Streak glyph. | active, inactive |
+| `InstallTabs` | `layout/InstallTabs.tsx` | Platform install tabs. | **PLANNED** |
+| `DownloadCard` | `marketing/DownloadCard.tsx` | Download notice for beta products. | **PLANNED** |
+| `DocCallout` | `docs/DocCallout.tsx` | Documentation callout. | **PLANNED** |
+| `DocToc` | `docs/DocToc.tsx` | Documentation table of contents. | **PLANNED** |
+| `DocHeadingAnchor` | `docs/DocHeadingAnchor.tsx` | Anchored documentation heading. | **PLANNED** |
+| `DocMeta` | `docs/DocMeta.tsx` | Documentation metadata row. | **PLANNED** |
+| `DocParamTable` | `docs/DocParamTable.tsx` | Parameter table. | **PLANNED** |
+| `DocOutput` | `docs/DocOutput.tsx` | Command output block. | **PLANNED** |
+| `DocSearch` | `docs/DocSearch.tsx` | Documentation search. | **PLANNED** |
 
 ## Do not duplicate
 
-Do not add local copies of any component above. If a page needs a variant, add a prop to the shared component or create a documented exception in `docs/UI-PATTERN-INVENTORY.md`.
+Do not add a local copy of a listed component. Add a prop to the shared component. If that is not possible, document the exception in `docs/UI-PATTERN-INVENTORY.md`.

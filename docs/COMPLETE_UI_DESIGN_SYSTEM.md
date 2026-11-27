@@ -233,7 +233,7 @@ All headings: weight 700 (`font-bold`), sentence case, Ubuntu (automatic), never
 
 | Context | Classes | Reference |
 |---------|---------|-----------|
-| Page hero | `text-4xl md:text-6xl` | `dashboard/PageHeader.tsx` |
+| Page hero | `text-4xl md:text-6xl` | `ui/PageHeader.tsx` |
 | Split-screen hero | `text-4xl md:text-6xl lg:text-7xl` | `ToolDocHero` |
 | Panel (constrained card/rail) | `text-3xl md:text-4xl lg:text-5xl` | `AuthForm`, `LearningWorkspaceShell` |
 | Fluid marketing hero | Varies by breakpoint | `HeroBlock` title |

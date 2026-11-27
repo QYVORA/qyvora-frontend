@@ -1,183 +1,359 @@
 # UI System v2
 
-Source of truth for **the whole site** — public marketing pages and the
-signed-in app share one rule set, one palette and one set of primitives.
+Source of truth for **the whole site**. Public pages, signed-in app pages, auth pages, admin pages, and profile pages share one rule set.
 
 ## Scope
 
-The tokens live in `:root` in `src/styles/index.css`; there is no per-surface
-scope hook. `AppShell`, `AdminLayout`, public marketing pages and profile pages
-all resolve the same typography, radii, weights and layout rhythm. Legacy
-terminal-only chrome is retired.
+Tokens live in `:root` in `src/styles/index.css`. There is no per-surface scope hook. `AppShell`, `AdminLayout`, public pages, and profile pages resolve the same typography, radii, weights, and layout rhythm. Legacy terminal-only chrome is retired.
+
+This file governs visual system rules. `COMPONENT_CATALOG.md` lists components. `COMPONENT_IMPLEMENTATION_GUIDE.md` gives exact implementation rules. `PUBLIC_PAGE_CONTRACT.md` governs public page structure.
 
 ## Navigation
 
-`SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h`
-height, `bg-surface-raised`, 1px bottom border, logo left, icon-above-label
-items, shared `NavDropdown` groups and hide-on-scroll. `StudentDesktopTopbar`
-and `PublicNavigation` only supply items and the right cluster. `AvatarMenu`
-owns signed-in account actions; `MobileMenu` is the one hamburger drawer. There
-is no bottom navigation.
+`SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h` height, black surface, 1px bottom border, logo left, icon-above-label items, shared `NavDropdown` groups, and hide-on-scroll. `PublicNavigation` and `StudentDesktopTopbar` only supply items and the right cluster. `AvatarMenu` owns signed-in account actions. `MobileMenu` is the one hamburger drawer. There is no bottom navigation.
+
+The bar hides on scroll down and returns on scroll up. It stays visible while a menu, dialog, or focused control is inside the bar. Reset the bar on route change. Never reintroduce navbar scroll-invert behavior.
+
+## Background rule
+
+Use only `#000000` backgrounds on v2 surfaces.
+
+- `bg-canvas`, `bg-surface`, `bg-surface-raised`, and their `bg-bg` aliases resolve to `#000000`.
+- Separate layers with one 1px border.
+- Use spacing and borders to show hierarchy.
+- Do not use another background color.
+- Do not use tinted fills such as `bg-accent/10` in new UI.
+- Do not use gradient washes, glow, blur panels, or dot-grid backgrounds in new UI.
+
+Legacy light theme blocks remain in `index.css` for older surfaces. Do not use them for new v2 UI.
+
+## Border tokens
+
+| Token | Utility | Value | Use |
+|---|---|---|---|
+| `--border-subtle` | `border-border-subtle` | `rgba(255, 255, 255, 0.08)` | Quiet card and row borders. |
+| `--border-default` | `border-border` | `rgba(255, 255, 255, 0.14)` | Default border. |
+| `--border-strong` | `border-border-strong` | `rgba(255, 255, 255, 0.28)` | Emphasis borders. |
+| `--app-border-input` | `qy-input` | `rgba(255, 255, 255, 0.24)` | Input borders. |
+
+Use one border width: 1px. Use accent borders only for selection, focus, or active state.
+
+## Color tokens
+
+| Token | Utility | Value | Use |
+|---|---|---|---|
+| canvas | `bg-canvas` | `#000000` | Page background. |
+| surface | `bg-surface` | `#000000` | Cards and panels. |
+| surface-raised | `bg-surface-raised` | `#000000` | Menus and raised panels. |
+| accent | `text-accent`, `border-accent`, `bg-accent` | `#06B66F` | Action, progress, success, and selection. |
+| on-accent | `text-on-accent` | `#000000` | Text on accent fills. |
+| text primary | `text-text-primary` | `#EEF0EE` | Main text. |
+| text secondary | `text-text-secondary` | `rgba(238, 240, 238, 0.70)` | Body copy. |
+| text muted | `text-text-muted` | `rgba(238, 240, 238, 0.40)` | Meta and labels. |
+| text tertiary | `text-text-tertiary` | `rgba(238, 240, 238, 0.55)` | Quiet metadata. |
+| danger | `text-danger` | `#f87171` | Destructive state. Pair with text or icon. |
+| warning | `text-warning` | `#fbbf24` | Warning state. Pair with text or icon. |
+| info | `text-info` | `#38bdf8` | Information state. Pair with text or icon. |
+| success | `text-success` | `#06B66F` | Success state. |
+
+Never use raw hexes in UI code. Keep the documented exceptions in `AGENTS.md`.
 
 ## Typography
 
 | Role | Font | Rule |
-|------|------|------|
-| UI text | Ubuntu (`@fontsource/ubuntu`, 400/500/700) | Body, labels, buttons, headings |
-| Code / identifiers | JetBrains Mono | Code blocks, paths, commands, IPs, tokens, terminal output |
+|---|---|---|
+| UI text | Ubuntu (`@fontsource/ubuntu`, 400/500/700) | Body, labels, buttons, and headings. |
+| Code and identifiers | JetBrains Mono | Code blocks, paths, commands, IPs, tokens, and terminal output. |
 
-- Headings are weight **700** (`font-medium` in app scope; `font-black`/`extrabold` resolve to 700).
-- h1–h6 are **sentence case**; the app scope cancels legacy uppercase.
-- Overlines/kickers may be uppercase only at **12px or smaller**.
-- Never use `font-display`, `font-black`, or `tracking-widest`.
+Headings are weight **700** (`font-medium` in app scope; `font-black`/`extrabold` resolve to 700). h1–h6 are **sentence case**. Overlines and kickers may be uppercase only at **12px or smaller**. Never use `font-display`, `font-black`, or `tracking-widest`.
 
-## Tokens
+### Weight decision table
 
-Accent is unchanged: `#06B66F` with `on-accent` `#000000`. The app uses a
-near-black ladder, not the marketing surfaces:
+| Weight | Use | Do not use for |
+|---|---|---|
+| 400 | Body copy, descriptions, table cells, long reading text. | Headings. |
+| 500 | Buttons, inputs, labels, meta text, short UI values. | Headings above h3. |
+| 700 | All headings, key values, emphasis. | Body copy. |
 
-| Token | Utility | Use |
-|-------|---------|-----|
-| canvas | `bg-canvas` | Page background |
-| surface | `bg-surface` | Cards, panels, header |
-| surface-raised | `bg-surface-raised` | Rows, chips, nested inputs |
-| border-subtle | `border-border-subtle` | Default 1px border |
+Never use 600, 800, or 900. See `TYPOGRAPHY.md` for heading sizes.
 
-Never use raw hexes. Code/terminal/brand exceptions remain exactly as in
-`AGENTS.md`.
-
-### Radius
+## Radius
 
 | Element | Class | Value |
-|---------|-------|-------|
-| Cards/panels | `rounded-2xl` | 8px |
-| Inputs/buttons/rows | `rounded-md` | 6px |
-| Pills/avatars | `rounded-full` | full |
+|---|---|---|
+| Cards, panels, dialogs | `rounded-2xl` | 8px |
+| Inputs, buttons, rows, tabs, chips | `rounded-md` | 6px |
+| Pills and avatars | `rounded-full` | full |
 
-Never mix in `rounded-xl` (12px) or `rounded-3xl`.
+Never mix radius scales inside one component. Do not add `rounded-xl` or `rounded-3xl` in new code. Tailwind aliases may resolve old values, but new code must use the classes above.
+
+## Spacing
+
+| Token | Value | Use |
+|---|---|---|
+| `--sp-1` | 4px | Tight gaps. |
+| `--sp-2` | 8px | Icon and label gaps. |
+| `--sp-3` | 12px | Small gaps. |
+| `--sp-4` | 16px | Mobile card padding. |
+| `--sp-5` | 24px | Default section gap. |
+| `--sp-6` | 32px | Medium section gap. |
+| `--sp-7` | 48px | Large section gap. |
+| `--sp-8` | 64px | Extra-large section gap. |
+| `--app-gutter` | 12 / 16 / 24 / 30px | Page gutter by breakpoint. |
+| `--app-card-pad` | 16 / 20 / 24px | Card padding by breakpoint. |
+| `--app-gap` | 24px | Gap between page sections. |
+| `--tap-target-min` | 48px | Minimum interactive height. |
+
+Use `px-[var(--app-gutter,12px)]` for page padding. Use `p-[var(--app-card-pad)]` for cards. Mobile touch targets may be 44px.
+
+## Breakpoints
+
+| Name | Value | Use |
+|---|---|---|
+| mobile | 360px | Minimum design width. |
+| mobile-lg | 390px | Small phone validation. |
+| sm | 640px | Gutters and card padding step. |
+| tablet | 768px | Tablet validation. |
+| desktop | 1024px | Desktop layouts and `TwoColumn`. |
+| lg | 1280px | Wide gutters. |
+| wide | 1440px | Wide validation. |
+| ultra-wide | 1920px | Maximum validation. |
+
+`--app-topbar-h` is 64px below 1024px and 80px at 1024px and above. Clear the topbar with `pt-[calc(var(--app-topbar-h)+env(safe-area-inset-top))]`.
+
+## Z-index
+
+Use tokens. Do not use raw z-index values.
+
+| Token | Use |
+|---|---|
+| `--z-base` | Base layer. |
+| `--z-content`, `--z-content-raised`, `--z-raised`, `--z-local` | Local content layers. |
+| `--z-rail` | Secondary navigation rail. |
+| `--z-nav` | Topbar. |
+| `--z-nav-overlay` | Topbar logo and actions. |
+| `--z-sheet-overlay` | Mobile drawer and BottomSheet overlay. |
+| `--z-sheet` | Mobile drawer and BottomSheet content. |
+| `--z-pwa` | PWA notice host. |
+| `--z-community` | CommunityPopup. |
+| `--z-consent` | ConsentBanner. |
+| `--z-menu` | Dropdown menus. |
+| `--z-tooltip` | Tooltips. |
+| `--z-context` | Context menus. |
+| `--z-dialog` | Dialog overlay. |
+| `--z-dialog-content` | Dialog content. |
+| `--z-nested-dialog`, `--z-nested-dialog-content` | Stacked dialogs. |
+| `--z-toast` | Toasts. |
+| `--z-tour` | Guided tour. |
+| `--z-celebration` | Celebration overlay. |
+| `--z-loader` | Page loader. |
+| `--z-cursor` | Custom cursor. |
+
+## Motion tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--ease-smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | Standard transitions. |
+| `--ease-spring` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances. |
+| `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Exits. |
+| `--dur-instant` | `120ms` | Press feedback. |
+| `--dur-fast` | `160ms` | Hover and focus. |
+| `--dur-base` | `260ms` | State changes. |
+| `--dur-slow` | `420ms` | Panels and drawers. |
+
+Carousel easing is `[0.25, 0.46, 0.45, 0.94]`. Prefer `ScrollReveal` over hand-rolled reveals. New carousels use `useAutoPlay`, reduced-motion checks, ArrowLeft/ArrowRight, and `AnimatePresence mode="wait"`.
+
+Respect reduced motion at three layers: CSS, `MotionConfig`, and `useReducedMotion()`.
 
 ## Primitives
 
-Use the shared primitives, not bespoke markup:
+Use shared primitives, not bespoke markup:
 
-- `Button` — variants `primary`, `secondary`, `ghost`, `danger-solid`, `danger-outline`.
-- `Card` (named export) — `variant="default" | "nested" | "raised"`, `selected`, and `tone="feature" | "hero" | "strip" | "header"`.
-- `SectionCard`, `StatStrip`, `RuleHeading` — section-level composition.
+- `Button` — primary, secondary, ghost, danger-outline, danger-solid.
+- `Card` — `variant="default" | "nested" | "raised"`, `selected`, and `tone="feature" | "hero" | "strip" | "header"`.
+- `CardBase`, `CardMedia`, `CardStat`, `Metric` — card family.
+- `SectionCard`, `StatStrip`, `RuleHeading` — section composition.
 - `Input`, `Textarea`, `Select`, `Field`, `FieldGrid` — forms.
-- `Switch` (bare) and `Toggle` (label + switch) — boolean settings.
-- `Badge` (`pill` for rounded), `Avatar`, `Menu`/`MenuItem` — identity and account chrome.
-- `UnderlineTabs`, `SegmentedTabs`, `OptionTile`, `Breadcrumb`, `Progress` (`size="strip"` for a 4px bar).
+- `Switch` and `Toggle` — boolean settings.
+- `Badge`, `Avatar`, `Menu`/`MenuItem` — identity and menus.
+- `UnderlineTabs`, `SegmentedTabs`, `OptionTile`, `Breadcrumb`, `Progress`.
+- `EmptyState`, `ErrorState`, `InlineAlert`, `StatusIndicator`.
 
-All exports live in `src/shared/components/ui/index.ts`. The DEV reference page
-is `/dashboard/ui-kit` (`UiKitPage.tsx`).
+All cards are full width inside their grid cell or section. All cards use `rounded-2xl`. All card media uses `aspect-[16/9]`. Never use `aspect-square` for lesson, course, bootcamp, or product cards. Use `object-cover` for media and `object-contain` for logos and marks.
+
+All exports live in `src/shared/components/ui/index.ts`. The DEV reference page is `/dashboard/ui-kit`.
 
 ## Layout
 
-- Content fills the viewport: `px-[var(--app-gutter,12px)]`, no page-level `max-w-*`.
+- Content fills the viewport: `px-[var(--app-gutter,12px)]`. No page-level `max-w-*`.
 - Vertical rhythm: `var(--app-gap,24px)` between page sections.
 - Card padding: `var(--app-card-pad,16px)`.
-- Clear the topbar with `pt-[calc(var(--app-topbar-h,80px)+env(safe-area-inset-top))]`.
-- Sticky rails use `top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]`.
 - Dashboard hero height: `var(--app-hero-h,220px)` minimum.
+- Sticky rails use `top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]`.
+- Use `min-h-dvh` for content sections. Never use a fixed `h-dvh`.
+- Use `wc-*` only for prose, code, and terminal content. See `TYPOGRAPHY.md`.
 
 ### Gutters and rhythm
 
-One global block in `src/styles/index.css` owns the measuring line:
+`src/styles/index.css` owns the measuring line.
 
 | Variable | <640 | 640–1023 | 1024–1279 | ≥1280 |
-|----------|------|----------|-----------|-------|
+|---|---|---|---|---|
 | `--app-gutter` | 12px | 16px | 24px | 30px |
 | `--app-card-pad` | 16px | 20px | 24px | 24px |
 | `--app-topbar-h` | 64px | 64px | 80px | 80px |
 
-`--app-gap` is 24px. `--app-topbar-offset` is published on `<html>` by
-`useScrollDirection`: `0px` while the bar is hidden, `var(--app-topbar-h)`
-while visible.
+`--app-gap` is 24px. `--app-topbar-offset` is published on `<html>` by `useScrollDirection`.
 
 ### TwoColumn
 
-`TwoColumn` (`src/shared/components/layout/TwoColumn.tsx`) is the only page
-split. It is single-column below `lg` (1024px) and emits literal grid templates
-so Tailwind always generates them:
+`TwoColumn` (`src/shared/components/layout/TwoColumn.tsx`) is the only page split. It is single-column below `lg` (1024px) and emits literal grid templates so Tailwind always generates them.
 
 | Split | Template | Use |
-|-------|----------|-----|
-| `dash` | `minmax(0,2fr) minmax(0,1fr)` | dashboard main + rail (~67/33) |
-| `profile` | `minmax(0,4fr) minmax(0,7fr)` | profile identity + content (~36/64) |
-| `rail` | `306px minmax(0,1fr)` | settings section rail |
+|---|---|---|
+| `dash` | `minmax(0,2fr) minmax(0,1fr)` | Dashboard main and rail. |
+| `profile` | `minmax(0,4fr) minmax(0,7fr)` | Profile identity and content. |
+| `rail` | `306px minmax(0,1fr)` | Settings section rail. |
 
-Children must carry `min-w-0` and stack in DOM order. Do not add page-level
-`xl:grid-cols-12` splits.
+Children must carry `min-w-0` and stack in DOM order. Do not add page-level `xl:grid-cols-12` splits.
 
 ## Gradient surfaces
 
-Four quiet accent mixes are the only sanctioned gradients. They are defined as
-tokens and as explicit component utilities:
-
-| Token | Utility | Use |
-|-------|---------|-----|
-| `--gradient-feature` | `.bg-gradient-feature` | Featured cards, rank/identity cards |
-| `--gradient-hero` | `.bg-gradient-hero` | Page hero bands, auth split panel |
-| `--gradient-strip` | `.bg-gradient-strip` | Stat strips and slim bands |
-| `--gradient-header` | `.bg-gradient-header` | Section-card header bands |
-
-Accent mix is capped at 22% (`--gradient-hero`), with no glow, blur or
-animation. Apply via `Card tone="feature" | "hero" | "strip" | "header"` or the
-utility class; never hand-roll a gradient.
+Four gradient tokens exist: `--gradient-feature`, `--gradient-hero`, `--gradient-strip`, and `--gradient-header`. They resolve to black in v2. They do not add color. Use them only through existing approved surfaces. Do not hand-roll a gradient or add a new effect.
 
 ## Learning hero
 
-`LearningHero` (`src/shared/components/learning/LearningHero.tsx`) is the
-shared lab/course/bootcamp header rendered by `LearningWorkspaceShell`:
+`LearningHero` (`src/shared/components/learning/LearningHero.tsx`) is the shared lab, course, and bootcamp header rendered by `LearningWorkspaceShell`.
 
-- Full-bleed band touching the topbar; no gap above it.
+- Full-bleed band touching the topbar. No gap above it.
 - Height 292px at ≥1024, 240px at 640–1023, auto with 220px minimum on mobile.
 - `overflow: hidden`, `position: relative`, `background-image: var(--gradient-hero)`.
 - Optional `.line-grid` overlay at ≤5% opacity.
-- Slanted badge art: `getLabBadgeAsset(id)` or bootcamp asset, absolutely
-  positioned `right:-4%`, `top:50%`, ≈150% hero height,
-  `translateY(-50%) rotate(-12deg) scale(1.25)`, `object-fit:contain`,
-  opacity 0.22–0.3, `pointer-events:none`, left-edge mask
-  (`linear-gradient(to left,#000 20%,transparent 78%)`).
+- Slanted badge art uses `getLabBadgeAsset(id)` or the bootcamp asset.
+- Badge art uses `object-fit: contain` and `pointer-events: none`.
 - Mobile art sits bottom-right at ≈110% height and 0.18 opacity.
-- `.learning-hero-shade` adds the left-to-right title-contrast overlay.
+- `.learning-hero-shade` adds title contrast.
 
-CSS classes live in `src/styles/index.css` (`learning-hero-band`,
-`learning-hero-art`, `learning-hero-shade`).
+CSS classes live in `src/styles/index.css` (`learning-hero-band`, `learning-hero-art`, `learning-hero-shade`).
 
-## Scroll-hide topbar
+## Loader rule
 
-`useScrollDirection` (`src/shared/hooks/useScrollDirection.ts`) hides the shared
-`SiteTopbar` on scroll down and reveals it on scroll up. It:
+Use `PageLoadingProvider`, `PageRouteReady`, `usePageDataReady`, `PageReadySignal`, `DelayedPageLoader`, and `PageLoader` from `PageLoader.tsx`.
 
-- listens passively with `requestAnimationFrame`;
-- accepts `threshold`, `delta`, `disabled`, `forceVisible` and `resetKey`;
-- stays visible while a menu, dialog or focused control is inside the bar;
-- resets on route change;
-- publishes `--app-topbar-offset` on `<html>` for sticky rails.
+- Mount one loader at app level. Use `z-loader`.
+- Use `role="status"` and `aria-live="polite"`.
+- Delay first paint by `140ms`.
+- Show the `QyvoraMark` on its own. Do not add a ring around the mark.
+- Place one small circular spinner below the mark.
+- Keep `Loading QYVORA` as screen-reader text only. Do not show loader text.
+- Reduced motion: show the mark immediately. Keep the small spinner static. Do not fade the loader.
+- Do not add a second progress bar.
+- Do not add a route-level loader or a loading card over the page.
 
-The bar transitions with `motion-reduce:duration-0`; never reintroduce
-navbar scroll-invert behaviour.
+## Skeleton rule
+
+Skeleton and shimmer are allowed only for actual page-loading states.
+
+- Never show a skeleton for empty content.
+- Never show a skeleton for optional data.
+- Do not create page-specific skeleton layouts.
+- Do not import `react-loading-skeleton`.
+- Independent operations use a local status message or a small spinner.
+
+## Empty and error states
+
+Use this order: loader, skeleton, empty, error, partial.
+
+- `EmptyState`: the request succeeded and returned no records.
+- `ErrorState`: the request failed. Offer a retry when possible.
+- `Partial`: render loaded data. Mark failed regions with `ErrorState`.
+- Keep the state in the same layout slot. Do not move surrounding content.
+- Do not use a spinner after the page is ready.
+
+## Logo usage
+
+- Use `Logo`, `QyvoraMark`, or `QyvoraLogotype` for QYVORA identity.
+- Brand components resolve accent from `var(--color-accent)`. Do not pass raw `#06B66F`.
+- Use `object-contain` for logos and image marks.
+- Use `object-cover` for media images.
+- Do not draw a new QYVORA mark.
+
+## Domain components and CP rule
+
+Use domain components for domain marks.
+
+| Domain | Component |
+|---|---|
+| CP | `CpLogo` |
+| Course | `CourseBadge` or the course icon map |
+| Lab | `LabBadge` or the lab icon set |
+| Bootcamp | `BootcampBadge` or `HpbAvatar` |
+| Streak | `StreakIcon` |
+| Brand | `Logo`, `QyvoraMark`, `QyvoraLogotype` |
+
+CP rule:
+
+- `CP` always appears with the `CpLogo`.
+- Use text only when the logo cannot fit.
+- Do not add a new CP icon.
+- Keep `object-contain` on `CpLogo`.
+
+## Message types and policy rule
+
+Message types:
+
+| Type | Use | Surface |
+|---|---|---|
+| Notice | Message belongs in the page. | `InlineAlert` or local `role="status"`. |
+| Feedback | Action result. | `ToastContext` or local status line. |
+| Popup | User must decide. | `DialogContent` or `BottomSheet`. |
+| Record | Contact, service request, or broadcast. | `ContactModal`, `ServiceRequestModal`, `InboxTab`, `BroadcastTab`. |
+
+Message policy rule:
+
+- Define the message type before you build the UI.
+- Use the smallest surface that communicates the message.
+- Route popup gating through `usePopupManager`. Do not add a second overlay system.
+- Use `request` for all API reads and writes.
+- Add a schema for every endpoint.
+- Use `useTranslation()` for all user-facing text.
+- Use sentence-case labels. Do not add prefixes such as `REQ-`.
+- QYVORA AI is a beta download. Never show prices, plans, subscriptions, checkout, or enterprise offers.
+
+See `MESSAGING_SYSTEM.md` for contact, inbox, and broadcast rules.
+
+## Instant feedback rule
+
+Give instant feedback for every user action.
+
+- Show pressed or pending state in the same update as the click.
+- Keep the user in the same reading position.
+- Resolve pending state with success or error feedback.
+- For async confirmation, keep the dialog open until the request resolves.
+- Never leave a button silent after a click.
+
+## Focus, keyboard, and form rules
+
+- Interactive elements are at least 48px high. 44px is acceptable on mobile.
+- Use real `button` and `a` elements.
+- `role="button"` on a div needs `aria-label` and Enter and Space handlers.
+- Connect every input to a `<label>` with `htmlFor` and `id`.
+- Connect errors with `aria-describedby`.
+- Announce errors in a live region.
+- Dialogs use `aria-labelledby`, `aria-describedby`, focus trap, and Escape.
+- Keep the global focus-visible accent outline. Do not suppress it.
+- Add `<a href="#main-content">` to every layout.
 
 ## Motion and effects
 
-Flat by default. No glow, gradient beams, dot-grid washes, hover scale, heavy
-`shadow-lg`/`shadow-2xl`, or `backdrop-blur` panels. State changes are 1px
-border/background/colour transitions; accent tints (`bg-accent/10`) mark the
-selected item. Respect `prefers-reduced-motion`.
+Flat by default. No glow, gradient beams, dot-grid washes, hover scale, heavy `shadow-lg`/`shadow-2xl`, or `backdrop-blur` panels. State changes use 1px border and color transitions. Accent text and borders mark the selected item. Respect `prefers-reduced-motion`.
 
 ## Accessibility
 
-Unchanged and mandatory: 44px minimum touch targets, focus-visible accent
-outline, labelled inputs/errors, dialog labelling, skip link, `role="status"`
-for async feedback.
+Unchanged and mandatory: touch targets, focus-visible accent outline, labelled inputs and errors, dialog labelling, skip link, and `role="status"` for async feedback.
 
 ## Lint guard
 
-`qyvora-local/no-legacy-app-style` fails migrated files that reintroduce
-`font-display`, `font-black`, `tracking-widest`, `shadow-lg`, `shadow-2xl`, or
-`rounded-3xl`. The migrated-file allowlist lives in
-`eslint-plugins/qyvora-local/rules/no-legacy-app-style.cjs`; add each newly
-migrated file there so the guard grows with the sweep.
+`qyvora-local/no-legacy-app-style` fails migrated files that reintroduce `font-display`, `font-black`, `tracking-widest`, `shadow-lg`, `shadow-2xl`, or `rounded-3xl`. The migrated-file allowlist lives in `eslint-plugins/qyvora-local/rules/no-legacy-app-style.cjs`. Add each newly migrated file there so the guard grows with the sweep.
 
 `qyvora-local/no-arbitrary-color` and `no-status-palette` still apply.
