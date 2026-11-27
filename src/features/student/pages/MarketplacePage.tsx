@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ShoppingBag, Search, Loader2, Download, BookOpen, Zap, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import request from '@/core/services/request';
@@ -18,6 +18,13 @@ import { marketplaceProductsSchema } from '@/shared/utils/storageSchemas';
 import SectionCard from '@/shared/components/ui/SectionCard';
 import CpCatalogItemCard from '@/shared/components/cp/CpCatalogItemCard';
 import useCpWallet from '@/features/student/hooks/useCpWallet';
+import {
+  ErrorState,
+  InlineAlert,
+  Skeleton,
+  SkeletonCard,
+  SkeletonRow,
+} from '@/shared/components/ui';
 
 const CACHE_KEY = 'qyvora_marketplace_cache_v2';
 const PAGE_SIZE = 10;
@@ -48,6 +55,61 @@ interface RequestError {
   response?: { data?: { error?: string } };
 }
 
+interface MarketplaceRegionStateProps {
+  loading: boolean;
+  failed: boolean;
+  hasData: boolean;
+  errorTitle: string;
+  errorMessage: string;
+  emptyTitle: string;
+  emptyDescription?: string;
+  onRetry: () => void;
+  skeleton: ReactNode;
+  children: ReactNode;
+}
+
+const MarketplaceRegionState = ({
+  loading,
+  failed,
+  hasData,
+  errorTitle,
+  errorMessage,
+  emptyTitle,
+  emptyDescription,
+  onRetry,
+  skeleton,
+  children,
+}: MarketplaceRegionStateProps) => {
+  if (loading) return <>{skeleton}</>;
+
+  if (failed && !hasData) {
+    return (
+      <div className="space-y-3">
+        <ErrorState title={errorTitle} message={errorMessage} severity="error" />
+        <Button type="button" size="sm" variant="secondary" onClick={onRetry}>Retry</Button>
+      </div>
+    );
+  }
+
+  if (!hasData) {
+    return <EmptyState title={emptyTitle} description={emptyDescription} />;
+  }
+
+  return (
+    <div className="space-y-4">
+      {failed ? (
+        <InlineAlert variant="warning" title={errorTitle}>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>{errorMessage}</span>
+            <Button type="button" size="sm" variant="ghost" onClick={onRetry}>Retry</Button>
+          </div>
+        </InlineAlert>
+      ) : null}
+      {children}
+    </div>
+  );
+};
+
 const asRequestError = (error: unknown): RequestError =>
   error !== null && typeof error === 'object' ? error as RequestError : {};
 
@@ -56,8 +118,13 @@ const Marketplace: React.FC = () => {
   const wallet = useCpWallet();
   const [products, setProducts] = useState<MarketplaceProduct[]>([]);
   const [loading, setLoading] = useState(true);
+  const [productsError, setProductsError] = useState(false);
+  const [transactionsLoading, setTransactionsLoading] = useState(true);
+  const [transactionsError, setTransactionsError] = useState(false);
+  const [initialDataReady, setInitialDataReady] = useState(false);
   const [purchasing, setPurchasing] = useState<string | null>(null);
   const purchasingRef = useRef<string | null>(null);
+  const loadIdRef = useRef(0);
   const [downloading, setDownloading] = useState<string | null>(null);
   const [purchased, setPurchased] = useState<Set<string>>(new Set());
   const [shakePurchase, setShakePurchase] = useState<string | null>(null);
@@ -66,37 +133,71 @@ const Marketplace: React.FC = () => {
   const [transactions, setTransactions] = useState<Array<ProductTransaction | null | undefined>>([]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const loadMarketplaceData = useCallback(async () => {
+    const loadId = loadIdRef.current + 1;
+    loadIdRef.current = loadId;
+    setLoading(true);
+    setTransactionsLoading(true);
+    setProductsError(false);
+    setTransactionsError(false);
+
+    const productsPromise = request.get<{ items?: unknown[] }>('/public/cp-products')
+      .then((response) => {
+        if (loadId !== loadIdRef.current) return;
+        const items = asArray<MarketplaceProduct>(response.data.items);
+        setProducts(items);
+        writeStoredJson(CACHE_KEY, items);
+      })
+      .catch(() => {
+        if (loadId === loadIdRef.current) setProductsError(true);
+      });
+
+    const transactionsPromise = request.get<{ items?: unknown[] }>('/cp/transactions?limit=100')
+      .then((response) => {
+        if (loadId !== loadIdRef.current) return;
+        const items = asArray<ProductTransaction>(response.data.items);
+        setTransactions(items);
+        setTransactionsError(false);
+        setPurchased(new Set(items
+          .filter((tx) => tx.type === 'purchase')
+          .map((tx) => String(tx.productId || tx.metadata?.productId || ''))
+          .filter(Boolean)));
+      })
+      .catch(() => {
+        if (loadId === loadIdRef.current) setTransactionsError(true);
+      });
+
+    await Promise.all([productsPromise, transactionsPromise]);
+    if (loadId === loadIdRef.current) {
+      setLoading(false);
+      setTransactionsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     const cached = readStoredJson(CACHE_KEY, marketplaceProductsSchema, []);
     if (cached.length > 0) setProducts(cached);
+    void loadMarketplaceData();
+  }, [loadMarketplaceData]);
 
-    let mounted = true;
-    Promise.all([
-      request.get<{ items?: unknown[] }>('/public/cp-products'),
-      request.get<{ items?: unknown[] }>('/cp/transactions?limit=100').catch(() => null),
-    ]).then(([prodRes, txRes]) => {
-      if (!mounted) return;
-      const items = Array.isArray(prodRes.data.items) ? prodRes.data.items as MarketplaceProduct[] : [];
-      setProducts(items);
-      writeStoredJson(CACHE_KEY, items);
-      const txItems = txRes && Array.isArray(txRes.data.items) ? txRes.data.items as ProductTransaction[] : [];
-      setTransactions(txItems);
-      const purchasedIds = new Set<string>(txItems
-        .filter((tx) => tx.type === 'purchase')
-        .map((tx) => String(tx.productId || tx.metadata?.productId || ''))
-        .filter(Boolean));
-      setPurchased(purchasedIds);
-    }).catch(() => {
-      if (mounted) { addToast("Failed to load marketplace", 'error'); if (products.length === 0) setProducts([]); }
-    }).finally(() => {
-      if (mounted) setLoading(false);
-    });
-    return () => { mounted = false; };
-  }, []);
+  useEffect(() => {
+    if (!loading) setInitialDataReady(true);
+  }, [loading]);
+
+  usePageDataReady(initialDataReady);
+
+  const retryLoads = useCallback(() => {
+    void loadMarketplaceData();
+    void wallet.refresh();
+  }, [loadMarketplaceData, wallet.refresh]);
 
   const handlePurchase = async (product: MarketplaceProduct) => {
     const id = String(product.id || '');
-    if (!id || purchasingRef.current || purchased.has(id)) return;
+    if (!id || purchasingRef.current) return;
+    if (purchased.has(id)) {
+      addToast('Already owned. No CP was spent.', 'info');
+      return;
+    }
     purchasingRef.current = id;
     setPurchasing(id);
     try {
@@ -106,8 +207,11 @@ const Marketplace: React.FC = () => {
       await Promise.all([
         wallet.refresh(),
         request.get<{ items?: unknown[] }>('/cp/transactions?limit=100')
-          .then((txRes) => setTransactions(asArray<ProductTransaction>(txRes.data.items)))
-          .catch(() => setTransactions([])),
+          .then((txRes) => {
+            setTransactions(asArray<ProductTransaction>(txRes.data.items));
+            setTransactionsError(false);
+          })
+          .catch(() => setTransactionsError(true)),
       ]);
     } catch (err) {
       addToast(asRequestError(err).response?.data?.error || "Purchase failed.", 'error');
@@ -152,9 +256,6 @@ const Marketplace: React.FC = () => {
   const visibleTxRows = txRows.slice(0, visibleCount);
   const hasMore = visibleCount < txRows.length;
 
-  usePageDataReady(!loading);
-  if (loading) return null;
-
   return (
     <div className="min-h-full bg-canvas">
       <SEO title={"Marketplace"} description={"Redeem your CyberPoints for gear and rewards."} noindex />
@@ -165,14 +266,38 @@ const Marketplace: React.FC = () => {
           title={"Marketplace"}
           description={"Redeem your CyberPoints."}
           metadata={
-            <span className="type-meta flex items-center gap-1.5">
-              <CpLogo className="h-3.5 w-3.5" />
-              <span className="font-bold text-accent">{formatNumber(wallet.balance)}</span>
-              {"CP Balance"}
-            </span>
+            wallet.loading ? (
+              <Skeleton className="h-5 w-24" />
+            ) : wallet.errors.balance ? (
+              <span className="type-meta flex items-center gap-1.5 text-text-muted">CP balance unavailable</span>
+            ) : (
+              <span className="type-meta flex items-center gap-1.5">
+                <CpLogo className="h-3.5 w-3.5" />
+                <span className="font-bold text-accent">{formatNumber(wallet.balance)}</span>
+                {"CP Balance"}
+              </span>
+            )
           }
           actions={<Button to="/dashboard/wallet" variant="secondary">Open wallet</Button>}
         />
+
+        {!wallet.loading && wallet.errors.balance ? (
+          <InlineAlert variant="warning" title="CP balance unavailable">
+            <div className="flex flex-wrap items-center gap-3">
+              <span>Your CP balance could not be loaded. Try again.</span>
+              <Button type="button" size="sm" variant="ghost" onClick={() => void wallet.refresh()}>Retry</Button>
+            </div>
+          </InlineAlert>
+        ) : null}
+
+        {!wallet.loading && wallet.errors.entitlements ? (
+          <InlineAlert variant="warning" title="Entitlements could not be loaded">
+            <div className="flex flex-wrap items-center gap-3">
+              <span>Owned item status may be out of date. Try again.</span>
+              <Button type="button" size="sm" variant="ghost" onClick={() => void wallet.refresh()}>Retry</Button>
+            </div>
+          </InlineAlert>
+        ) : null}
 
         <SectionCard
           title="CP catalog"
@@ -180,14 +305,22 @@ const Marketplace: React.FC = () => {
           description="Resource packs, cosmetics and paid unlocks. Prices and entitlements are checked by the server."
           actions={<span className="type-meta text-text-secondary">{catalogItems.length} items</span>}
         >
-          {wallet.loading ? (
-            <p role="status" className="text-sm text-text-muted">Loading catalog…</p>
-          ) : catalogItems.length === 0 ? (
-            <EmptyState
-              icon={<ShoppingBag className="h-6 w-6" />}
-              title="No standalone catalog items found."
-            />
-          ) : (
+          <MarketplaceRegionState
+            loading={wallet.loading}
+            failed={wallet.errors.catalog}
+            hasData={catalogItems.length > 0}
+            errorTitle="CP catalog could not be loaded"
+            errorMessage="The CP catalog could not be loaded. Try again."
+            emptyTitle="No standalone catalog items found."
+            onRetry={() => void wallet.refresh()}
+            skeleton={
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 3 }, (_, index) => (
+                  <SkeletonCard key={index} media={false} lines={3} />
+                ))}
+              </div>
+            }
+          >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {catalogItems.map((item) => (
                 <CpCatalogItemCard
@@ -197,13 +330,16 @@ const Marketplace: React.FC = () => {
                   balance={wallet.balance}
                   onPurchased={(result) => {
                     void wallet.refresh().then(() => {
-                      addToast(result.alreadyOwned ? 'Already owned. No CP was spent.' : `${item.title} unlocked.`, 'success');
+                      addToast(
+                        result.alreadyOwned ? 'Already owned. No CP was spent.' : `${item.title} unlocked.`,
+                        result.alreadyOwned ? 'info' : 'success',
+                      );
                     });
                   }}
                 />
               ))}
             </div>
-          )}
+          </MarketplaceRegionState>
         </SectionCard>
 
         <div className="space-y-6">
@@ -251,16 +387,24 @@ const Marketplace: React.FC = () => {
           </div>
 
           {tab === 'market' ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-              {filtered.length === 0 ? (
-                <div className="col-span-full">
-                  <EmptyState
-                    icon={<BookOpen className="h-6 w-6" />}
-                    title={query ? "No items found." : "No items found."}
-                  />
+            <MarketplaceRegionState
+              loading={loading}
+              failed={productsError}
+              hasData={filtered.length > 0}
+              errorTitle="Marketplace items could not be loaded"
+              errorMessage="The marketplace catalog could not be loaded. Try again."
+              emptyTitle={query ? "No matching items found." : "No items found."}
+              onRetry={retryLoads}
+              skeleton={
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                  {Array.from({ length: 6 }, (_, index) => (
+                    <SkeletonCard key={index} lines={3} />
+                  ))}
                 </div>
-              ) : (
-                filtered.map((prod, idx) => {
+              }
+            >
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                {filtered.map((prod, idx) => {
                   const id = String(prod.id || '');
                   const hasPurchased = purchased.has(id);
                   return (
@@ -313,7 +457,7 @@ const Marketplace: React.FC = () => {
                                 onClick={() => handlePurchase(prod)}
                                 disabled={purchasing === id}
                                 onAnimationEnd={() => setShakePurchase(null)}
-                                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-bold uppercase tracking-normal text-on-accent transition-transform disabled:opacity-50 active:scale-95 ${shakePurchase === id ? 'animate-shake-x' : ''}`}
+                                className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-bold uppercase tracking-normal text-on-accent transition-transform disabled:opacity-50 active:scale-95 ${shakePurchase === id ? 'animate-shake-x' : ''}`}
                               >
                                 {purchasing === id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <><ShoppingBag className="h-3.5 w-3.5" /> {"Unlock"}</>}
                               </button>
@@ -323,9 +467,9 @@ const Marketplace: React.FC = () => {
                       </div>
                     </motion.div>
                   );
-                })
-              )}
-            </div>
+                })}
+              </div>
+            </MarketplaceRegionState>
           ) : (
             <div>
               <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
@@ -334,46 +478,56 @@ const Marketplace: React.FC = () => {
                   <h3 className="type-h3 font-bold uppercase tracking-tight text-text-primary">{"Market"}</h3>
                 </div>
 
-                {txRows.length === 0 ? (
-                  <div className="px-5 py-12">
-                    <EmptyState
-                      icon={<Zap className="h-6 w-6" />}
-                      title={"No items found."}
-                    />
-                  </div>
-                ) : (
-                  <div>
-                    {visibleTxRows.map((tx, idx) => (
-                      <div key={`${tx.id}-${idx}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-accent-dim/5 sm:gap-4 sm:px-5 sm:py-4">
-                        <div className={`flex h-9 w-9 shrink-0 items-center justify-center ${
-                          tx.value >= 0 ? 'text-accent' : 'text-danger'
-                        }`}>
-                          {tx.value >= 0
-                            ? <ArrowDownLeft className="h-4 w-4" />
-                            : <ArrowUpRight className="h-4 w-4" />
-                          }
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-sm font-medium text-text-primary">{tx.desc}</div>
-                          <div className="type-meta mt-0.5 truncate">{tx.date} · #{tx.shortId}</div>
-                        </div>
-                        <div className={`type-code shrink-0 font-bold ${tx.value < 0 ? 'text-danger' : 'text-accent'}`}>
-                          <span className="inline-flex items-center gap-1">{tx.value > 0 ? '+' : ''}{tx.value} <CpLogo className="h-3.5 w-3.5" /></span>
-                        </div>
+                <div className="px-5 py-6">
+                  <MarketplaceRegionState
+                    loading={transactionsLoading}
+                    failed={transactionsError}
+                    hasData={txRows.length > 0}
+                    errorTitle="Transaction history could not be loaded"
+                    errorMessage="Your CP transactions could not be loaded. Try again."
+                    emptyTitle={"No items found."}
+                    onRetry={retryLoads}
+                    skeleton={
+                      <div className="divide-y divide-border-subtle">
+                        {Array.from({ length: 4 }, (_, index) => (
+                          <SkeletonRow key={index} avatar={false} lines={2} />
+                        ))}
                       </div>
-                    ))}
-                    {hasMore && (
-                      <div className="flex justify-center px-5 py-4">
-                        <button
-                          onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                          className="min-h-[44px] rounded-md border border-border-subtle bg-surface px-4 text-xs font-bold text-text-primary transition-colors hover:border-accent/40"
-                        >
-                          {`Load more (${txRows.length - visibleCount} remaining)`}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
+                    }
+                  >
+                    <div>
+                      {visibleTxRows.map((tx, idx) => (
+                        <div key={`${tx.id}-${idx}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-accent-dim/5 sm:gap-4 sm:px-5 sm:py-4">
+                          <div className={`flex h-9 w-9 shrink-0 items-center justify-center ${
+                            tx.value >= 0 ? 'text-accent' : 'text-danger'
+                          }`}>
+                            {tx.value >= 0
+                              ? <ArrowDownLeft className="h-4 w-4" />
+                              : <ArrowUpRight className="h-4 w-4" />
+                            }
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-sm font-medium text-text-primary">{tx.desc}</div>
+                            <div className="type-meta mt-0.5 truncate">{tx.date} · #{tx.shortId}</div>
+                          </div>
+                          <div className={`type-code shrink-0 font-bold ${tx.value < 0 ? 'text-danger' : 'text-accent'}`}>
+                            <span className="inline-flex items-center gap-1">{tx.value > 0 ? '+' : ''}{tx.value} <CpLogo className="h-3.5 w-3.5" /></span>
+                          </div>
+                        </div>
+                      ))}
+                      {hasMore && (
+                        <div className="flex justify-center px-5 py-4">
+                          <button
+                            onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                            className="min-h-[44px] rounded-md border border-border-subtle bg-surface px-4 text-xs font-bold text-text-primary transition-colors hover:border-accent/40"
+                          >
+                            {`Load more (${txRows.length - visibleCount} remaining)`}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </MarketplaceRegionState>
+                </div>
               </div>
             </div>
           )}

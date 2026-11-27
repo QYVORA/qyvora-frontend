@@ -37,7 +37,44 @@ describe('CpPurchaseButton', () => {
     await user.click(screen.getByRole('button', { name: 'Spend 25 CP' }));
 
     expect(await screen.findByText(/Purchase failed/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Purchase failed/).closest('[data-message-type="error"]'),
+    ).not.toBeNull();
     expect(mockSpendCp).toHaveBeenCalledWith('lab:privesc', undefined);
+  });
+
+  it('shows success feedback after a purchase', async () => {
+    mockSpendCp.mockResolvedValue({ success: true, balance: 0, entitlement: null, receipt: null });
+    render(<CpPurchaseButton sku="lab:privesc" price={25} balance={25} />);
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Unlock' }));
+    await user.click(screen.getByRole('button', { name: 'Spend 25 CP' }));
+
+    expect(await screen.findByText('Purchased for 25 CP.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Purchased for 25 CP.').closest('[data-message-type="success"]'),
+    ).not.toBeNull();
+  });
+
+  it('shows an info notice when the item is already owned', async () => {
+    mockSpendCp.mockResolvedValue({
+      success: true,
+      alreadyOwned: true,
+      balance: 25,
+      entitlement: null,
+      receipt: null,
+    });
+    render(<CpPurchaseButton sku="lab:privesc" price={25} balance={25} />);
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Unlock' }));
+    await user.click(screen.getByRole('button', { name: 'Spend 25 CP' }));
+
+    expect(await screen.findByText('Already unlocked. No CP was spent.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Already unlocked. No CP was spent.').closest('[data-message-type="info"]'),
+    ).not.toBeNull();
   });
 
   it('surfaces specific server spend errors', async () => {
@@ -74,6 +111,9 @@ describe('PracticalExamPanel', () => {
     await user.click(screen.getByRole('button', { name: 'Submit answer' }));
 
     expect(await screen.findByText('Correct')).toBeInTheDocument();
+    expect(
+      screen.getByText('Correct answer accepted.').closest('[data-message-type="success"]'),
+    ).not.toBeNull();
     expect(mockSubmitExamAnswer).toHaveBeenCalledWith('room-1', 'q-1', 'nmap -sV');
   });
 });

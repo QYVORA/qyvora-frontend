@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import Button from '@/shared/components/ui/Button';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
+import { Notice, type NoticeType } from '@/shared/components/ui';
 import { getCpSpendErrorMessage, spendCp, type CpSpendResult } from '@/core/services/cp';
 
 interface CpPurchaseButtonProps {
@@ -29,7 +30,7 @@ export function CpPurchaseButton({
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
   const pendingRef = useRef(false);
-  const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ type: NoticeType; message: string } | null>(null);
 
   const insufficient = typeof balance === 'number' && balance < price;
 
@@ -43,17 +44,17 @@ export function CpPurchaseButton({
       setFeedback(
         result.success
           ? {
-              ok: true,
+              type: result.alreadyOwned ? 'info' : 'success',
               message: result.alreadyOwned
                 ? 'Already unlocked. No CP was spent.'
                 : `Purchased for ${price} CP.`,
             }
-          : { ok: false, message: 'Purchase failed. Check your balance and try again.' },
+          : { type: 'error', message: 'Purchase failed. Check your balance and try again.' },
       );
       if (result.success) onPurchased?.(result);
     } catch (error) {
       setFeedback({
-        ok: false,
+        type: 'error',
         message: getCpSpendErrorMessage(error, 'Purchase failed. Check your balance and try again.'),
       });
     } finally {
@@ -68,6 +69,7 @@ export function CpPurchaseButton({
         type="button"
         variant="secondary"
         size="sm"
+        className="min-h-[48px]"
         disabled={disabled || insufficient || pending || price <= 0}
         onClick={() => setConfirming(true)}
       >
@@ -77,12 +79,9 @@ export function CpPurchaseButton({
         <p className="mt-1 type-meta text-text-muted">Need {price - balance} more CP</p>
       )}
       {feedback && (
-        <p
-          role="status"
-          className="mt-1 text-xs leading-5 text-text-secondary"
-        >
+        <Notice type={feedback.type} className="mt-2">
           {feedback.message}
-        </p>
+        </Notice>
       )}
       <ConfirmDialog
         open={confirming}
