@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Medal } from 'lucide-react';
-import { Identicon, BootcampBadge, StreakIcon } from '@/shared/components';
+import { Identicon, BootcampBadge } from '@/shared/components';
+import { CpAmount, StreakCount } from '@/shared/components/domain';
 import RankBadge from './RankBadge';
 import { TOP_THREE_COLORS } from './types';
 import type { LeaderboardEntry } from './types';
@@ -93,15 +94,16 @@ const LeaderboardRow = ({
       </div>
 
       {/* CP (desktop) */}
-      <div className="hidden md:block text-right min-w-0">
-        <span className="truncate text-sm font-black font-mono text-text-primary block">
-          {formatCompact(entry.cp)}
-        </span>
+      <div className="hidden md:flex text-right min-w-0 justify-end">
+        <CpAmount
+          value={formatCompact(entry.cp)}
+          className="truncate text-sm font-mono"
+        />
       </div>
 
       {/* Streak (desktop) */}
       <div className="hidden md:flex items-center justify-end">
-        <StreakIcon days={entry.streakDays} />
+        <StreakCount days={entry.streakDays} className="text-sm font-mono" />
       </div>
 
       {/* Mobile stats row */}
@@ -112,9 +114,10 @@ const LeaderboardRow = ({
             {entry.roomsCompleted} {roomsLabel}
           </span>
         </div>
-        <span className="text-sm font-black font-mono text-accent truncate shrink-0">
-          {formatCompact(entry.cp)} CP
-        </span>
+        <CpAmount
+          value={formatCompact(entry.cp)}
+          className="shrink-0 truncate text-sm font-mono"
+        />
       </div>
     </Link>
   );

@@ -1,12 +1,18 @@
+import { PhaseTag } from '@/shared/components/domain';
+import { cn } from '@/shared/utils/cn';
 import { RANK_COLORS } from './types';
 
-const RankBadge = ({ label }: { label: string }) => {
-  const color = RANK_COLORS[label] || 'text-text-muted';
-  return (
-    <span className={`text-xs font-black uppercase tracking-widest ${color}`}>
-      {label}
-    </span>
-  );
-};
+interface RankBadgeProps {
+  label: string;
+  className?: string;
+}
+
+const RankBadge = ({ label, className }: RankBadgeProps) => (
+  <PhaseTag
+    phase={label}
+    ariaLabel={label}
+    className={cn(RANK_COLORS[label] ?? 'text-text-muted', className)}
+  />
+);
 
 export default RankBadge;

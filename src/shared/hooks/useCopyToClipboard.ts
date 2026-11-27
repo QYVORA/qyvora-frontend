@@ -27,5 +27,10 @@ export const useCopyToClipboard = (resetMs = 1600) => {
     [resetMs],
   );
 
-  return { copied, copy };
+  const reset = useCallback(() => {
+    window.clearTimeout(timeout.current);
+    setCopied(false);
+  }, []);
+
+  return { copied, copy, reset };
 };
