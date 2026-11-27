@@ -25,6 +25,7 @@ QYVORA Frontend uses Vite 6 as its build tool with TypeScript, ESLint, and Tailw
 npm run dev          # Vite dev server on port 5173
 npm run generate:seo # Regenerate sitemap.xml and llms.txt from the route manifest
 npm run build        # Runs prebuild (generate:seo), then Vite build to dist/
+npm run build:debug  # Build with hidden source maps for private debugging
 npm run preview      # Preview production build
 npm run clean        # Remove dist/
 npm run lint         # ESLint check
@@ -64,8 +65,20 @@ All imports use `@/` prefix: `import X from '@/shared/components/X'`
 
 - Target: ES2020
 - Minification: esbuild
-- Sourcemaps: `hidden` (generated, not exposed to browsers)
+- Source maps: disabled by default
 - Chunk size warning: 1800 KB
+
+### Source maps
+
+Production builds emit no `.map` files and no `sourceMappingURL` comments. CI builds set `VITE_ENABLE_SOURCEMAPS=true` and emit hidden maps for debugging. Netlify deploy previews and branch deploys also set that variable. The production deploy sets it to `false`.
+
+For local debugging, run `npm run build:debug` or set the variable manually:
+
+```bash
+VITE_ENABLE_SOURCEMAPS=true npm run build
+```
+
+Debug builds write maps to `dist/assets/*.map` and include browser mapping comments. Keep these builds private. Do not deploy a debug build to production. The service worker precache collects only JavaScript and CSS files, so it never caches source maps.
 
 ## Prerendering (Static SEO)
 

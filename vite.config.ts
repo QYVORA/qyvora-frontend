@@ -11,6 +11,7 @@ import { PATHS } from './src/shared/config/indexableRoutes';
 // `src/core/services/apiBase.ts` falls back safely, but the deploy should be
 // fixed so absolute URLs (OAuth, uploads) also point at the real backend.
 const configuredApiBase = String(process.env.VITE_API_BASE_URL || '').trim();
+const enableSourceMaps = process.env.VITE_ENABLE_SOURCEMAPS === 'true';
 if (configuredApiBase && /[*\u2022\s]/.test(configuredApiBase)) {
   console.warn(
     `\n[api] Invalid VITE_API_BASE_URL "${configuredApiBase}" — expected "/api" or an absolute ` +
@@ -86,8 +87,7 @@ export default defineConfig(() => ({
     // Minify with esbuild (default, fastest)
     minify: 'esbuild',
 
-    // Generate source maps only in CI/staging — skip in prod for smaller output
-    sourcemap: 'hidden',
+    sourcemap: enableSourceMaps ? 'hidden' : false,
 
     // Target modern browsers — smaller output, no legacy polyfills
     target: 'es2020',

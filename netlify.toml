@@ -7,6 +7,15 @@
 [build.environment]
   VITE_API_BASE_URL = "https://api.qyvora.org/api"
 
+[context.production.environment]
+  VITE_ENABLE_SOURCEMAPS = "false"
+
+[context.deploy-preview.environment]
+  VITE_ENABLE_SOURCEMAPS = "true"
+
+[context.branch-deploy.environment]
+  VITE_ENABLE_SOURCEMAPS = "true"
+
 [[redirects]]
   from = "/sw.js"
   to = "/sw.js"

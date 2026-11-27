@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --port=5173",
     "build": "vite build",
+    "build:debug": "VITE_ENABLE_SOURCEMAPS=true npm run build",
     "prebuild": "npm run generate:seo",
     "generate:seo": "node scripts/generate-seo-assets.mjs",
     "preview": "vite preview",

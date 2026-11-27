@@ -49,6 +49,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_ENABLE_SOURCEMAPS: 'true'
 
   deploy:
     needs: ci
@@ -59,6 +61,7 @@ jobs:
     env:
       VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
       VITE_CHAIN_API_BASE_URL: ${{ vars.VITE_CHAIN_API_BASE_URL }}
+      VITE_ENABLE_SOURCEMAPS: 'false'
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
 
