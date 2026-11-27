@@ -131,7 +131,7 @@ export const TOOLS: ToolEntry[] = [
     name: 'toha3ee',
     displayName: 'TOHA3EE',
     path: '/toha3ee',
-    summary: 'Local and network security assessment framework: 73 modules across recon, enumeration, MITM, wireless, switch-layer and post-exploitation.',
+    summary: 'Local and network security assessment framework: 70 modules across recon, enumeration, MITM, wireless, switch-layer and post-exploitation.',
     domain: 'network-directory',
     github: 'https://github.com/QYVORA/qyvora-toha3ee',
     repo: 'QYVORA/qyvora-toha3ee',
