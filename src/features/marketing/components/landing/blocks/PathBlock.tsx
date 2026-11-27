@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import ScrollReveal from '@/shared/components/ScrollReveal';
+import Button from '@/shared/components/ui/Button';
+import IconButton from '@/shared/components/ui/IconButton';
 import { useSwipeNav } from '@/core/hooks/useSwipeNav';
 import {
   LANDING_PATHS_COPY,
@@ -54,8 +55,8 @@ const PathBlock: React.FC = () => {
   const slideId = `${regionId}-slide-${active.key}`;
 
   return (
-    <section className="w-full bg-surface">
-      <div className="w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
+    <section className="relative flex min-h-dvh w-full flex-col bg-surface">
+      <div className="my-auto w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -77,10 +78,10 @@ const PathBlock: React.FC = () => {
           role="region"
           aria-roledescription="carousel"
           aria-label="Platform pathways"
-          className="relative"
+          className="relative overflow-x-clip"
         >
           <div
-            className="overflow-hidden rounded-2xl border border-border-subtle bg-canvas"
+            className="h-[520px] overflow-hidden rounded-2xl border border-border-subtle bg-canvas md:h-[440px]"
             {...swipeHandlers}
           >
             <AnimatePresence mode="wait" custom={direction} initial={false}>
@@ -96,14 +97,9 @@ const PathBlock: React.FC = () => {
                 animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
                 exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="grid min-h-[420px] md:min-h-[440px] lg:grid-cols-2"
+                className="grid h-full grid-cols-1 lg:grid-cols-2"
               >
                 <div className="relative flex items-center justify-center overflow-hidden border-b border-border-subtle bg-surface-raised/40 p-8 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{ background: 'radial-gradient(ellipse 70% 55% at 50% 40%, rgba(6, 182, 111, 0.14), transparent 72%)' }}
-                  />
                   <div className="relative flex h-full w-full max-w-[420px] items-center justify-center">
                     <img
                       src={active.artwork}
@@ -137,18 +133,18 @@ const PathBlock: React.FC = () => {
                     </h3>
                   </div>
 
-                  <p className="max-w-xl text-sm leading-relaxed text-text-secondary md:text-base">
+                  <p className="line-clamp-4 max-w-xl text-sm leading-relaxed text-text-secondary md:text-base">
                     {active.desc}
                   </p>
 
                   <div className="mt-2 flex flex-wrap items-center gap-4">
-                    <Link
+                    <Button
                       to={active.to}
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      size="lg"
+                      trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                     >
                       {active.cta}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    </Button>
                     <span className="inline-flex items-center gap-2 text-sm text-text-muted" aria-hidden="true">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle">
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -163,24 +159,20 @@ const PathBlock: React.FC = () => {
 
           <div className="mt-5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <button
-                type="button"
+              <IconButton
+                label="Previous pathway"
+                icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
                 onClick={prev}
-                aria-label="Previous pathway"
-                aria-controls={slideId}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface text-text-secondary transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
+                tooltip={false}
+                className="rounded-full"
+              />
+              <IconButton
+                label="Next pathway"
+                icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 onClick={next}
-                aria-label="Next pathway"
-                aria-controls={slideId}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface text-text-secondary transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+                tooltip={false}
+                className="rounded-full"
+              />
             </div>
 
             <div className="flex items-center gap-2" role="tablist" aria-label="Pathway slides">
@@ -195,10 +187,15 @@ const PathBlock: React.FC = () => {
                     aria-label={`Go to pathway ${index + 1}: ${path.title}`}
                     aria-controls={slideId}
                     onClick={() => goTo(index)}
-                    className={`h-2.5 rounded-full transition-[width,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                      isActive ? 'w-8 bg-accent' : 'w-2.5 bg-border hover:bg-text-muted'
-                    }`}
-                  />
+                    className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-2.5 rounded-full transition-[width,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
+                        isActive ? 'w-8 bg-accent' : 'w-2.5 bg-border group-hover:bg-text-muted'
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>

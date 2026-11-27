@@ -55,8 +55,8 @@ export const LANDING_PATHWAYS: LandingPathway[] = [
     desc: 'Master foundations with self-paced labs covering Linux, networking, web security, and exploitation, one skill at a time.',
     cta: 'Browse learning',
     category: 'Foundations',
-    artwork: '/assets/images/illustrations/learning.svg',
-    artworkAlt: 'Illustration representing cybersecurity learning',
+    artwork: '/images/pathways/qyvora-learn-pathway.svg',
+    artworkAlt: 'Illustration of a learner completing a security lab',
   },
   {
     key: 'practice',
@@ -65,8 +65,8 @@ export const LANDING_PATHWAYS: LandingPathway[] = [
     desc: 'Execute real exploits in simulated attack labs. Capture flags and chain vulnerabilities in production-mirror environments.',
     cta: 'Browse labs',
     category: 'Attack labs',
-    artwork: '/assets/images/illustrations/online-security.svg',
-    artworkAlt: 'Illustration representing security practice and defense',
+    artwork: '/images/pathways/qyvora-practice-pathway.svg',
+    artworkAlt: 'Illustration of a terminal connected to an isolated security lab',
   },
   {
     key: 'work',
@@ -75,8 +75,8 @@ export const LANDING_PATHWAYS: LandingPathway[] = [
     desc: 'Penetration testing, red team exercises, and security awareness training for African organizations, scoped to your stack.',
     cta: 'Start an engagement',
     category: 'Professional services',
-    artwork: '/assets/images/illustrations/teamwork.svg',
-    artworkAlt: 'Illustration representing security team collaboration',
+    artwork: '/images/pathways/qyvora-work-pathway.svg',
+    artworkAlt: 'Illustration of a security team reviewing assessment findings',
   },
 ];
 

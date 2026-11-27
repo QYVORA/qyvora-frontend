@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Learner completing a security lab">
+  <rect width="640" height="480" fill="#000000"/>
+  <rect x="56" y="72" width="344" height="224" rx="8" fill="#050505" stroke="#06B66F" stroke-width="2"/>
+  <rect x="56" y="72" width="344" height="38" rx="8" fill="#0A0A0A" stroke="#06B66F" stroke-width="2"/>
+  <circle cx="78" cy="91" r="5" fill="#06B66F"/>
+  <circle cx="96" cy="91" r="5" fill="#4A4A4A"/>
+  <circle cx="114" cy="91" r="5" fill="#4A4A4A"/>
+  <path d="M84 140h52M84 164h92M84 188h68" stroke="#D8D8D8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M250 140h96" stroke="#06B66F" stroke-width="4" stroke-linecap="round"/>
+  <rect x="432" y="84" width="152" height="48" rx="6" fill="#050505" stroke="#4A4A4A" stroke-width="2"/>
+  <rect x="432" y="148" width="152" height="48" rx="6" fill="#050505" stroke="#4A4A4A" stroke-width="2"/>
+  <rect x="432" y="212" width="152" height="48" rx="6" fill="#050505" stroke="#06B66F" stroke-width="2"/>
+  <path d="M452 236l10 10 20-22" fill="none" stroke="#06B66F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 336h164" stroke="#06B66F" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="508" cy="336" r="20" fill="#000000" stroke="#06B66F" stroke-width="3"/>
+  <text x="508" y="341" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#06B66F">LAB</text>
+  <path d="M92 380h456" stroke="#242424" stroke-width="2"/>
+</svg>

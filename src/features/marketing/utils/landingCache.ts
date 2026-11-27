@@ -32,6 +32,7 @@ import { resolveImg } from '../components/landing/helpers';
 import { getAccessToken } from '../../../core/services/api';
 import { AUTH_PATHS } from '../../../shared/components/ui/AuthImage';
 import { readStoredJson, writeStoredJson } from '../../../shared/utils/safeStorage';
+import { isCategoryAllowed } from '../../../shared/utils/storageConsent';
 
 // ─── Storage keys ─────────────────────────────────────────────────────────────
 
@@ -193,8 +194,6 @@ export const readLandingSnapshot = (): LandingSnapshot | null => {
   };
 };
 
-import { isCategoryAllowed } from '../../../shared/utils/storageConsent';
-
 /**
  * Writes a fresh landing snapshot to localStorage.
  *
@@ -240,6 +239,7 @@ export const writeLandingSnapshot = (snapshot: LandingSnapshot): void => {
  */
 export const warmLandingImageCache = async (snapshot: LandingSnapshot): Promise<void> => {
   if (typeof window === 'undefined' || !('caches' in window) || !('fetch' in window)) return;
+  if (!isCategoryAllowed('analytics')) return;
 
   const imageUrls = collectDynamicImageUrls(snapshot);
   if (imageUrls.length === 0) return;

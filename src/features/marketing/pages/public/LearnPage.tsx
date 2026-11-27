@@ -10,7 +10,7 @@ import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PageHero from '@/shared/components/ui/PageHero';
 import UnderlineTabs from '@/shared/components/ui/UnderlineTabs';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import ScrollReveal from '@/shared/components/ScrollReveal';
@@ -136,7 +136,7 @@ const LearnPage: React.FC = () => {
         description={"Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp."}
       />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
+        <PageHero
           kicker="QYVORA"
           title={"Learn | QYVORA".replace(' | QYVORA', '')}
           description={"Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp."}

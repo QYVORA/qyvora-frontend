@@ -92,9 +92,9 @@ const FeaturedLearningBlock: React.FC = () => {
                   <span
                     key={phase.id}
                     title={`Phase ${phase.id} · ${phase.name}`}
-                    className="flex h-14 w-14 items-center justify-center overflow-hidden"
+                    className="flex aspect-[16/9] w-14 items-center justify-center overflow-hidden"
                   >
-                    <HpbAvatar variant={`phase${Number(phase.id)}` as HpbVariant} className="h-full w-auto object-contain" />
+                    <HpbAvatar variant={`phase${Number(phase.id)}` as HpbVariant} className="h-full w-full object-contain" />
                   </span>
                 ))}
                 <span className="ml-1 flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
@@ -137,8 +137,8 @@ const FeaturedLearningBlock: React.FC = () => {
             <div className="relative z-10 flex h-full flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {COURSES.slice(0, 4).map((course) => (
-                  <span key={course.id} title={course.title} className="flex h-14 w-14 items-center justify-center overflow-hidden">
-                    <LabBadge labId={course.id} className="h-full w-full" />
+                  <span key={course.id} title={course.title} className="flex aspect-[16/9] w-14 items-center justify-center overflow-hidden">
+                    <LabBadge labId={course.id} className="h-full w-full object-contain" />
                   </span>
                 ))}
               </div>
@@ -165,8 +165,8 @@ const FeaturedLearningBlock: React.FC = () => {
             <div className="relative z-10 flex h-full flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {LABS.slice(0, 4).map((lab) => (
-                  <span key={lab.id} title={lab.title} className="flex h-14 w-14 items-center justify-center overflow-hidden">
-                    <LabBadge labId={lab.id} accentColor={lab.accentColor} className="h-full w-full" />
+                  <span key={lab.id} title={lab.title} className="flex aspect-[16/9] w-14 items-center justify-center overflow-hidden">
+                    <LabBadge labId={lab.id} accentColor={lab.accentColor} className="h-full w-full object-contain" />
                   </span>
                 ))}
               </div>
@@ -200,8 +200,8 @@ const FeaturedLearningBlock: React.FC = () => {
 
           {/* Cyber Points */}
           <Card to="/cp" interactive className="flex min-h-[240px] flex-col gap-3 p-6 md:col-span-2">
-            <span className="flex h-14 w-14 items-center justify-center">
-              <CpLogo className="h-9 w-9" />
+            <span className="flex aspect-[16/9] w-14 items-center justify-center">
+              <CpLogo className="h-full w-auto object-contain" />
             </span>
             <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.cyberPointsLabel}</p>
             <h3 className="type-h3 font-bold text-text-primary">

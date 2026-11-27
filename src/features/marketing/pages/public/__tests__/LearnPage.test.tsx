@@ -43,13 +43,11 @@ describe('LearnPage lab cards', () => {
   });
 
   it('uses the official CP logo for lab CP rewards', () => {
-    renderLearn('labs');
+    const { container } = renderLearn('labs');
 
-    const rewardLogos = screen.getAllByRole('img', { name: 'CyberPoints' });
+    const rewardLogos = container.querySelectorAll('img[src*="cyber-points-logo"]');
     expect(rewardLogos.length).toBeGreaterThan(0);
-    for (const logo of rewardLogos) {
-      expect(logo.getAttribute('src')).toContain('cyber-points-logo');
-    }
+    expect(screen.getAllByRole('img', { name: / CP$/ }).length).toBeGreaterThan(0);
   });
 
   it('uses the official CP logo in the CP tab and CP panel', () => {

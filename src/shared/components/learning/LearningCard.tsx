@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
-import CpLogo from '@/shared/components/CpLogo';
+import { CpAmount, DifficultyBadge } from '@/shared/components/domain';
+
+export { DifficultyBadge };
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
 import type { ViewMode } from '@/shared/components/card-collection';
 
@@ -46,22 +48,6 @@ export interface LearningCardProps {
   muted?: boolean;
   active?: boolean;
 }
-
-const DIFFICULTY_CLASSES: Record<string, string> = {
-  beginner: 'badge-beginner',
-  intermediate: 'badge-intermediate',
-  advanced: 'badge-advanced',
-};
-
-export const DifficultyBadge: React.FC<{ difficulty: string }> = ({ difficulty }) => {
-  const baseDiff = difficulty.split('-')[0].toLowerCase();
-  const diffClass = DIFFICULTY_CLASSES[baseDiff] || 'badge-accent';
-  return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[12px] font-medium shrink-0 border ${diffClass}`}>
-      <Star className="h-2.5 w-2.5" /> {baseDiff}
-    </span>
-  );
-};
 
 const hexToRgb = (hex?: string) => {
   if (!hex) return null;
@@ -289,10 +275,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
             <div className="flex items-center gap-3 text-[12px] tabular-nums text-text-muted">
               {cpReward !== undefined && (
-                <span className="inline-flex items-center gap-1 font-medium text-accent">
-                  <CpLogo className="h-3.5 w-3.5" alt="CyberPoints" />
-                  {cpReward} CP
-                </span>
+                <CpAmount value={cpReward} className="text-sm" />
               )}
               {duration && <span>{duration}</span>}
               {lessonsCount && <span>{lessonsCount} lessons</span>}
@@ -340,7 +323,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     <>
       {hasArtwork && (
         <div
-          className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-surface-raised"
+          className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-surface-raised"
           style={artworkStageStyle(accentColor)}
         >
           {renderArtwork(false)}
@@ -403,10 +386,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           <div className={`flex items-center justify-between pt-3 border-t border-border-subtle ${typeof progress === 'number' ? '' : 'mt-auto'}`}>
             <div className="flex items-center gap-2 text-[12px] tabular-nums text-text-muted min-w-0">
               {cpReward !== undefined && (
-                <span className="inline-flex items-center gap-1 font-medium text-accent">
-                  <CpLogo className="h-3.5 w-3.5" alt="CyberPoints" />
-                  {cpReward} CP
-                </span>
+                <CpAmount value={cpReward} className="text-sm" />
               )}
               {duration && <span>{duration}</span>}
               {lessonsCount && <span>{lessonsCount} lessons</span>}

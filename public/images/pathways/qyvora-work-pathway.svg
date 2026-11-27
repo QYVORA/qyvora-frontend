@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Security team reviewing assessment findings">
+  <rect width="640" height="480" fill="#000000"/>
+  <rect x="76" y="72" width="236" height="320" rx="8" fill="#050505" stroke="#06B66F" stroke-width="2"/>
+  <path d="M112 120h164M112 152h164M112 184h112" stroke="#4A4A4A" stroke-width="4" stroke-linecap="round"/>
+  <rect x="112" y="224" width="164" height="8" rx="4" fill="#06B66F"/>
+  <rect x="112" y="248" width="124" height="8" rx="4" fill="#4A4A4A"/>
+  <rect x="112" y="272" width="148" height="8" rx="4" fill="#4A4A4A"/>
+  <rect x="112" y="316" width="164" height="44" rx="6" fill="none" stroke="#06B66F" stroke-width="2"/>
+  <rect x="372" y="96" width="192" height="128" rx="8" fill="#050505" stroke="#4A4A4A" stroke-width="2"/>
+  <path d="M400 132h96M400 160h136M400 188h72" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+  <rect x="372" y="264" width="192" height="128" rx="8" fill="#050505" stroke="#4A4A4A" stroke-width="2"/>
+  <path d="M400 300h96M400 328h136M400 356h72" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M316 240h52" stroke="#06B66F" stroke-width="3" stroke-dasharray="7 7"/>
+  <circle cx="342" cy="240" r="10" fill="#000000" stroke="#06B66F" stroke-width="3"/>
+</svg>
