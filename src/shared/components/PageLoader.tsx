@@ -10,7 +10,8 @@ import React, {
   type ReactNode,
 } from 'react';
 import { useLocation } from 'react-router-dom';
-import { QyvoraMark } from '@/shared/components/brand';
+import QyvoraMark from '@/shared/components/brand/QyvoraMark';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 
 const DELAYED_LOADER_MS = 140;
 
@@ -80,20 +81,32 @@ export const PageReadySignal = () => {
   return null;
 };
 
-const PageLoader: React.FC = () => (
-  <div
-    role="status"
-    aria-live="polite"
-    className="fixed inset-0 z-loader flex flex-col items-center justify-center gap-5 bg-bg px-4"
-  >
-    <span className="sr-only">Loading QYVORA</span>
-    <QyvoraMark className="h-24 w-24 max-w-[45vw]" />
-    <span
-      aria-hidden="true"
-      className="h-7 w-7 animate-spin rounded-full border-2 border-border-subtle border-t-accent motion-reduce:animate-none"
-    />
-  </div>
-);
+const PageLoader: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-loader flex flex-col items-center justify-center gap-6 bg-bg px-4"
+    >
+      <span className="sr-only">Loading QYVORA</span>
+      <div className="flex h-24 w-24 items-center justify-center md:h-28 md:w-28">
+        <QyvoraMark
+          aria-hidden="true"
+          color="var(--color-accent)"
+          className="h-full w-full"
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className={`h-8 w-8 rounded-full border-2 border-accent/20 border-t-accent motion-reduce:animate-none ${
+          prefersReducedMotion ? '' : 'animate-spin'
+        }`}
+      />
+    </div>
+  );
+};
 
 export const DelayedPageLoader: React.FC = () => {
   const [show, setShow] = useState(false);

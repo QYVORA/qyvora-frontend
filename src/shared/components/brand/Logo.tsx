@@ -4,13 +4,16 @@ import { QyvoraMark } from './QyvoraMark';
 
 export type LogoSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 export type LogoVariant = 'full' | 'mark' | 'tile';
+export type LogoPurpose = 'navigation' | 'loader';
 
-interface LogoProps {
+type LogoAppearanceProps =
+  | { purpose?: undefined; size?: LogoSize; variant?: LogoVariant }
+  | { purpose: LogoPurpose; size?: never; variant?: never };
+
+export type LogoProps = {
   className?: string;
-  size?: LogoSize;
-  variant?: LogoVariant;
   color?: string;
-}
+} & LogoAppearanceProps;
 
 const sizes: Record<LogoSize, string> = {
   sm: 'w-[175px]',
@@ -39,25 +42,34 @@ const tileSizes: Record<LogoSize, string> = {
   '3xl': 'h-28 w-28 p-3',
 };
 
-const Logo: React.FC<LogoProps> = ({ className = '', size = 'md', variant = 'full', color = 'var(--color-accent)' }) => {
-  if (variant === 'tile') {
+const purposeAppearance: Record<LogoPurpose, { size: LogoSize; variant: LogoVariant }> = {
+  navigation: { size: 'md', variant: 'tile' },
+  loader: { size: 'lg', variant: 'mark' },
+};
+
+const Logo: React.FC<LogoProps> = ({ className = '', purpose, size, variant, color = 'var(--color-accent)' }) => {
+  const resolvedAppearance = purpose ? purposeAppearance[purpose] : null;
+  const resolvedSize = resolvedAppearance?.size ?? size ?? 'md';
+  const resolvedVariant = resolvedAppearance?.variant ?? variant ?? 'full';
+
+  if (resolvedVariant === 'tile') {
     return (
-      <div className={`logo-wrap flex flex-none items-center justify-center rounded-md bg-accent ${tileSizes[size]} max-w-full ${className}`}>
+      <div className={`logo-wrap flex flex-none items-center justify-center rounded-md bg-accent ${tileSizes[resolvedSize]} max-w-full ${className}`}>
         <QyvoraMark className="h-auto w-full block" color="var(--color-on-accent)" />
       </div>
     );
   }
 
-  if (variant === 'mark') {
+  if (resolvedVariant === 'mark') {
     return (
-      <div className={`logo-wrap flex-none ${markSizes[size]} max-w-full ${className}`}>
+      <div className={`logo-wrap flex-none ${markSizes[resolvedSize]} max-w-full ${className}`}>
         <QyvoraMark className="w-full h-auto block" color={color} />
       </div>
     );
   }
 
   return (
-    <div className={`logo-wrap flex-none ${sizes[size]} max-w-full ${className}`}>
+    <div className={`logo-wrap flex-none ${sizes[resolvedSize]} max-w-full ${className}`}>
       <div className="overflow-hidden aspect-[848/116] flex items-center">
         <QyvoraLogotype className="w-full h-auto block -ml-[24%]" color={color} />
       </div>
