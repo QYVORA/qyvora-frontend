@@ -131,7 +131,7 @@ const PublicProfile: React.FC = () => {
   if (loading) return null;
   if (notFound || !profile) {
     return (
-      <div className="min-h-dvh bg-canvas flex flex-col items-center justify-center gap-6 px-4">
+      <div className="min-h-dvh bg-canvas flex flex-col items-center justify-center gap-6 px-4 pt-24 md:pt-28 lg:pt-32">
         <SEO
           title="Operator Not Found"
           description={`The QYVORA operator profile @${handle} could not be found.`}
@@ -213,7 +213,7 @@ const PublicProfile: React.FC = () => {
             <ProfileMetricsStrip metrics={[
               { icon: <CpLogo className="h-4 w-4" />, value: profile.cp.toLocaleString(), accent: true, label: 'CP' },
               { icon: <User className="h-4 w-4" />, value: profile.rank, label: 'Rank' },
-              { icon: <QyvoraMark className="h-4 w-4" />, value: profile.labsCompleted, label: 'Labs' },
+              { icon: <QyvoraMark purpose="metric" />, value: profile.labsCompleted, label: 'Labs' },
               { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
               { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },
             ]} />

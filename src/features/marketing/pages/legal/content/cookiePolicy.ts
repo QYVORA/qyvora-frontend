@@ -36,7 +36,7 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'Functional',
       shortTitle: 'Functional',
-      body: 'These remember choices that make the platform easier to use. They are optional, but turning them off may reset preferences or lose local progress.',
+      body: 'These remember choices that make the platform easier to use. They are off until you opt in, and turning them off may reset preferences or lose local progress.',
       bullets: [
         'Appearance and layout: `qyvora_theme` (light or dark mode), `qyvora:docs-rail-collapsed`, and `qyvora:admin-sidebar-collapsed`.',
         'Product preferences: `qyvora_install_dismissed` (PWA install prompt) and `qyvora_tour_acknowledged` (onboarding tour).',
@@ -46,9 +46,9 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'Analytics and performance',
       shortTitle: 'Analytics',
-      body: 'These help us understand whether pages load correctly and improve performance. They are only used when you allow the analytics category.',
+      body: 'These help us understand whether pages load correctly and improve performance. They are off until you allow the analytics category.',
       bullets: [
-        '`qyvora_landing_cache_v3` caches public landing-page content in your browser to speed up repeat visits.',
+        '`qyvora_landing_cache_v3` caches public landing-page content in your browser to speed up repeat visits; prefetched image caching is gated by the same choice.',
         'Aggregated performance diagnostics such as load timing and error rates. We do not use third-party advertising or cross-site tracking cookies.',
       ],
     },
@@ -64,9 +64,10 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'Managing your preferences',
       shortTitle: 'Manage',
-      body: 'You can change your choices at any time using the "Manage cookie preferences" button on this page, or the "Customize" option in the consent banner. You can also clear cookies and site data from your browser settings.',
+      body: 'You can change your choices at any time using the "Manage cookie preferences" button on this page, or the "Customize" option in the consent banner. Choosing "Necessary only", dismissing the banner, or taking no action keeps optional categories off. You can also clear cookies and site data from your browser settings.',
       bullets: [
         'Blocking strictly necessary items will prevent sign-in and may break security protections.',
+        'Web push notifications are separate: they are enabled only from Settings → Notifications after you grant browser permission, and turning the toggle off removes the subscription.',
         'Clearing browser storage removes local preferences and any progress that is only stored in your browser.',
         'Your choices are stored on this device. If you use another browser or device, you will need to set them again.',
       ],

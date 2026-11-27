@@ -5,7 +5,7 @@ import { Card } from '@/shared/components/ui/Card';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import SEO from '@/shared/components/SEO';
-import { ABOUT_TILES, ABOUT_TRUST_COPY } from '@/features/marketing/content/aboutPageData';
+import { ABOUT_NAME_MEANING_COPY, ABOUT_TILES, ABOUT_TRUST_COPY } from '@/features/marketing/content/aboutPageData';
 import { ABOUT_PAGE_HEADER, ABOUT_PAGE_SEO } from '@/features/marketing/content/seoContent';
 
 const aboutTileIcons = {
@@ -26,6 +26,23 @@ const AboutPage: React.FC = () => {
       <SEO {...ABOUT_PAGE_SEO} />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <PageHeader {...ABOUT_PAGE_HEADER} />
+
+        <section aria-labelledby="about-name-meaning-heading" className="mt-10">
+          <Card as="div" className="p-6 md:p-8">
+            <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">
+              {ABOUT_NAME_MEANING_COPY.kicker}
+            </p>
+            <h2
+              id="about-name-meaning-heading"
+              className="text-2xl font-bold tracking-tight text-text-primary md:text-3xl"
+            >
+              {ABOUT_NAME_MEANING_COPY.title}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-text-secondary">
+              {ABOUT_NAME_MEANING_COPY.description}
+            </p>
+          </Card>
+        </section>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {ABOUT_TILES.map((tile) => (

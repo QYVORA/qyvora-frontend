@@ -7,6 +7,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
 import { Card } from '@/shared/components/ui/Card';
+import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 import InlineAlert from '@/shared/components/ui/InlineAlert';
 import CertificateFrame from '@/shared/components/certificates/CertificateFrame';
 import {
@@ -54,16 +55,16 @@ const VerifyPage: React.FC = () => {
   const [input, setInput] = useState(credentialId ?? '');
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<VerificationResult | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy, reset: resetCopied } = useCopyToClipboard();
 
   const runVerify = useCallback(async (id: string) => {
     setChecking(true);
     setResult(null);
-    setCopied(false);
+    resetCopied();
     const outcome = await verifyCredential(id);
     setResult(outcome);
     setChecking(false);
-  }, []);
+  }, [resetCopied]);
 
   useEffect(() => {
     if (credentialId) {
@@ -90,15 +91,6 @@ const VerifyPage: React.FC = () => {
       navigate(`/verify/${encodeURIComponent(normalized)}`);
     } else {
       void runVerify(normalized);
-    }
-  };
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-    } catch {
-      setCopied(false);
     }
   };
 
@@ -274,8 +266,17 @@ const VerifyPage: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <Button variant="secondary" size="sm" icon={<Link2 className="h-4 w-4" aria-hidden="true" />} onClick={copyLink}>
-                    {copied ? 'Link copied' : 'Copy verification link'}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="min-h-[48px]"
+                    icon={<Link2 className="h-4 w-4" aria-hidden="true" />}
+                    onClick={() => void copy(window.location.href)}
+                    ariaLabel={copied ? 'Link copied' : 'Copy verification link'}
+                  >
+                    <span role="status" aria-live="polite">
+                      {copied ? 'Link copied' : 'Copy verification link'}
+                    </span>
                   </Button>
                 </div>
 

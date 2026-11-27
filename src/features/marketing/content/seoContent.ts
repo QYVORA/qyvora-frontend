@@ -20,13 +20,13 @@ export const LANDING_PAGE_SEO: PageSeoCopy = {
 
 export const ABOUT_PAGE_SEO: PageSeoCopy = {
   title: `About | ${SITE_CONFIG.brand.name}`,
-  description: `The team, research collective, security practices, and mission behind ${SITE_CONFIG.brand.name}.`,
+  description: `${SITE_CONFIG.brand.nameMeaning} The team, research collective, security practices, and mission behind ${SITE_CONFIG.brand.name}.`,
 };
 
 export const ABOUT_PAGE_HEADER: PageHeaderCopy = {
   kicker: `About ${SITE_CONFIG.brand.name}`,
   title: 'Built in Africa, for African defenders.',
-  description: `${SITE_CONFIG.brand.name} is an offensive security training platform and services team. Get to know the people and mission driving it.`,
+  description: `${SITE_CONFIG.brand.nameMeaning} ${SITE_CONFIG.brand.name} is an offensive security training platform and services team. Get to know the people and mission driving it.`,
 };
 
 export interface FaqSupportCopy {

@@ -403,11 +403,12 @@ const QosePaymentResultPage = () => {
                       type="button"
                       variant="ghost"
                       size="sm"
+                      className="min-h-[48px]"
                       onClick={() => void copy(reference)}
-                      ariaLabel="Copy payment reference"
+                      ariaLabel={copied ? 'Copied' : 'Copy payment reference'}
                       icon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                     >
-                      {copied ? 'Copied' : 'Copy'}
+                      <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
                     </Button>
                   </dd>
                 </div>

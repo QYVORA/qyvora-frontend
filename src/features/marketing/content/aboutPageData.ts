@@ -10,6 +10,12 @@ export interface AboutTile {
   cta: string;
 }
 
+export interface AboutNameMeaningCopy {
+  kicker: string;
+  title: string;
+  description: string;
+}
+
 export interface AboutTrustCopy {
   kicker: string;
   title: string;
@@ -19,6 +25,13 @@ export interface AboutTrustCopy {
   practiceTitle: string;
   practices: readonly string[];
 }
+
+export const ABOUT_NAME_MEANING_COPY: AboutNameMeaningCopy = {
+  kicker: 'The name',
+  title: SITE_CONFIG.brand.nameMeaning,
+  description:
+    'Question assumptions, own the risk you accept, and adapt as the threat landscape moves. That is how we train operators and approach every assessment.',
+};
 
 export const ABOUT_TILES: AboutTile[] = [
   {
