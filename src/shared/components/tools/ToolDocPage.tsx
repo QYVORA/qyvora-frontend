@@ -21,7 +21,7 @@ interface ToolDocPageProps {
 }
 
 /**
- * DocsShell — reading-material wrapper for tool documentation pages (14 tools
+ * DocsShell — reading-material wrapper for tool documentation pages (15 tools
  * share this). Renders inside the public shell (PublicNavigation + PublicFooter)
  * with standard navbar clearance and a wrapping "On this page" chip nav below
  * the hero. Sections own their reading width and spacing.

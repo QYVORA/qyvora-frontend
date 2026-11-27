@@ -2,7 +2,7 @@
  * Content model for the tool documentation pages.
  *
  * Every doc page is a plain data structure: an ordered list of sections, each
- * holding a list of typed blocks. `ToolDocView` renders the blocks, so all 14
+ * holding a list of typed blocks. `ToolDocView` renders the blocks, so all 15
  * tool pages share one presentation path and stay visually consistent.
  *
  * Blocks are deliberately document primitives — prose, code, commands, tables,
@@ -10,21 +10,35 @@
  * document, not as a landing page.
  */
 
+export const DOC_BLOCK_KINDS = [
+  'prose',
+  'subheading',
+  'code',
+  'command',
+  'commands',
+  'table',
+  'note',
+  'list',
+  'facts',
+  'definitions',
+  'stages',
+  'links',
+] as const;
+
+export type DocBlockKind = (typeof DOC_BLOCK_KINDS)[number];
+
 export type DocCodeLang = 'go' | 'sh' | 'json' | 'text';
 
-export interface DocProseBlock {
-  kind: 'prose';
+interface DocProseFields {
   text: string;
 }
 
-export interface DocSubheadingBlock {
-  kind: 'subheading';
+interface DocSubheadingFields {
   text: string;
 }
 
 /** Source snippet. `path` is repo-relative and drives the "view on GitHub" link. */
-export interface DocCodeBlock {
-  kind: 'code';
+interface DocCodeFields {
   code: string;
   lang?: DocCodeLang;
   filename?: string;
@@ -34,76 +48,72 @@ export interface DocCodeBlock {
 }
 
 /** A single copyable shell command. */
-export interface DocCommandBlock {
-  kind: 'command';
+interface DocCommandFields {
   command: string;
   note?: string;
 }
 
 /** A short list of related commands, copied as one block. */
-export interface DocCommandsBlock {
-  kind: 'commands';
+interface DocCommandsFields {
   title?: string;
   items: { command: string; note?: string }[];
 }
 
-export interface DocTableBlock {
-  kind: 'table';
+interface DocTableFields {
   caption?: string;
   columns: { key: string; label: string; mono?: boolean }[];
   rows: Record<string, string>[];
 }
 
-export interface DocNoteBlock {
-  kind: 'note';
+interface DocNoteFields {
   variant?: 'warning' | 'info';
   title?: string;
   text: string;
 }
 
-export interface DocListBlock {
-  kind: 'list';
+interface DocListFields {
   ordered?: boolean;
   items: string[];
 }
 
 /** Key/value facts rendered as a definition grid (version, license, entrypoint). */
-export interface DocFactsBlock {
-  kind: 'facts';
+interface DocFactsFields {
   title?: string;
   items: { label: string; value: string; mono?: boolean }[];
 }
 
 /** Term/description pairs — for CLI flags and configuration keys. */
-export interface DocDefinitionsBlock {
-  kind: 'definitions';
+interface DocDefinitionsFields {
   items: { term: string; detail: string }[];
 }
 
 /** Ordered pipeline stages. Rendered as a numbered list, never as a card grid. */
-export interface DocStagesBlock {
-  kind: 'stages';
+interface DocStagesFields {
   items: { name: string; detail: string; emits?: string }[];
 }
 
-export interface DocLinksBlock {
-  kind: 'links';
+interface DocLinksFields {
   items: { label: string; href: string; note?: string; showHref?: boolean }[];
 }
 
-export type DocBlock =
-  | DocProseBlock
-  | DocSubheadingBlock
-  | DocCodeBlock
-  | DocCommandBlock
-  | DocCommandsBlock
-  | DocTableBlock
-  | DocNoteBlock
-  | DocListBlock
-  | DocFactsBlock
-  | DocDefinitionsBlock
-  | DocStagesBlock
-  | DocLinksBlock;
+interface DocBlockFields {
+  prose: DocProseFields;
+  subheading: DocSubheadingFields;
+  code: DocCodeFields;
+  command: DocCommandFields;
+  commands: DocCommandsFields;
+  table: DocTableFields;
+  note: DocNoteFields;
+  list: DocListFields;
+  facts: DocFactsFields;
+  definitions: DocDefinitionsFields;
+  stages: DocStagesFields;
+  links: DocLinksFields;
+}
+
+export type DocBlock = {
+  [Kind in DocBlockKind]: { kind: Kind } & DocBlockFields[Kind];
+}[DocBlockKind];
 
 export interface ToolDocSection {
   /** Anchor id — also the sidebar entry for this section. */

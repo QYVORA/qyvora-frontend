@@ -50,7 +50,7 @@ const DocCode: React.FC<DocCodeProps> = ({
                 href={sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg px-2 font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-md px-2 font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Source
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -61,14 +61,14 @@ const DocCode: React.FC<DocCodeProps> = ({
                 type="button"
                 onClick={() => void copy(code)}
                 aria-label={copied ? 'Copied' : `Copy ${filename ?? 'code'}`}
-                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg px-2 font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-md px-2 font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {copied ? (
                   <Check className="h-3 w-3" aria-hidden="true" />
                 ) : (
                   <Copy className="h-3 w-3" aria-hidden="true" />
                 )}
-                {copied ? 'Copied' : 'Copy'}
+                <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
               </button>
             )}
           </div>

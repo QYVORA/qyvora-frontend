@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Github, Library, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
+import { Github, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
 import { Logo, QyvoraMark } from '@/shared/components/brand';
+import { ToolMark } from '@/shared/components/domain';
 import Input from '@/shared/components/ui/Input';
 import { Tooltip } from '@/shared/components/ui/Tooltip';
 import { cn } from '@/shared/utils/cn';
@@ -28,27 +29,6 @@ const ActiveBar: React.FC = () => (
     className="absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-accent"
   />
 );
-
-/**
- * Tool mark. In the expanded rail the name sits beside it, so the mark stays
- * small; in the collapsed rail the mark is the entire label, so it grows to
- * fill the 48px row and stays legible at a glance.
- */
-const ToolMark: React.FC<{ tool: ToolEntry; size?: 'sm' | 'lg' }> = ({ tool, size = 'sm' }) => {
-  const dimension = size === 'lg' ? 'h-7 w-7' : 'h-[18px] w-[18px]';
-
-  return tool.logo ? (
-    <img
-      src={tool.logo}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      className={`${dimension} shrink-0 object-contain`}
-    />
-  ) : (
-    <Library className={`${dimension} shrink-0`} aria-hidden="true" />
-  );
-};
 
 interface DocsSidebarProps {
   collapsed: boolean;
@@ -203,7 +183,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                           )}
                         >
                           {isActive && <ActiveBar />}
-                          <ToolMark tool={tool} size="lg" />
+                          <ToolMark logo={tool.logo} label={tool.displayName} size="lg" />
                         </NavLink>
                       </Tooltip>
                     ) : (
@@ -217,7 +197,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                         )}
                       >
                         {isActive && <ActiveBar />}
-                        <ToolMark tool={tool} />
+                        <ToolMark logo={tool.logo} label={tool.displayName} />
                         <span className="min-w-0 flex-1 truncate text-sm font-black">
                           {tool.displayName}
                         </span>
