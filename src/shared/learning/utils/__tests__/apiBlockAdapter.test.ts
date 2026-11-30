@@ -48,6 +48,62 @@ describe('adaptApiBlock', () => {
     });
   });
 
+  it('maps a public CP-bearing lab task without carrying validators', () => {
+    const adapted = adaptApiBlock({
+      id: 'task-block',
+      type: 'lab_task',
+      labTask: {
+        schemaVersion: 1,
+        id: 'task-1',
+        labId: 'lab-1',
+        stepId: 'step-1',
+        type: 'flag',
+        difficulty: 'beginner',
+        prompt: 'Find the flag.',
+        payload: { format: 'QYVORA{...}' },
+        rewardPreview: { base: 5, multiplier: 3, hintPenaltyRate: 0.25 },
+        hints: [2, 3],
+        maxFreeAttempts: 3,
+        retrySkus: ['retry:lab'],
+      },
+    });
+
+    expect(adapted).toMatchObject({
+      type: 'lab-task',
+      id: 'task-block',
+      task: { id: 'task-1', type: 'flag', prompt: 'Find the flag.' },
+    });
+    expect(JSON.stringify(adapted)).not.toContain('correct');
+    expect(JSON.stringify(adapted)).not.toContain('solution');
+  });
+
+  it('falls back safely when a lab task payload contains a validator field', () => {
+    const adapted = adaptApiBlock({
+      id: 'task-block',
+      type: 'lab_task',
+      labTask: {
+        schemaVersion: 1,
+        id: 'task-1',
+        labId: 'lab-1',
+        stepId: 'step-1',
+        type: 'flag',
+        difficulty: 'beginner',
+        prompt: 'Find the flag.',
+        payload: { format: 'QYVORA{...}', solution: 'secret' },
+        rewardPreview: { base: 5, multiplier: 3, hintPenaltyRate: 0.25 },
+        hints: [2, 3],
+        maxFreeAttempts: 3,
+        retrySkus: ['retry:lab'],
+      },
+    });
+
+    expect(adapted).toMatchObject({
+      type: 'text',
+      title: 'Task unavailable',
+    });
+    expect(JSON.stringify(adapted)).not.toContain('secret');
+  });
+
   it('skips unsupported blocks and flattens step children', () => {
     const adapted = adaptApiBlocks([
       { id: 'unknown', type: 'future-block' },

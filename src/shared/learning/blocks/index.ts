@@ -32,6 +32,7 @@ import CommandChallengeBlockComponent from './CommandChallengeBlock';
 import TerminalExerciseBlockComponent from './TerminalExerciseBlock';
 import LabBlockComponent from './LabBlock';
 import PlaygroundBlockComponent from './PlaygroundBlock';
+import LabTaskBlockComponent from './LabTaskBlock';
 
 // Register all implemented blocks
 blockRegistry.register({
@@ -178,6 +179,12 @@ blockRegistry.register({
   description: 'Inline code playground',
 });
 
+blockRegistry.register({
+  type: 'lab-task',
+  component: LabTaskBlockComponent,
+  description: 'Server-validated CP-bearing lab task',
+});
+
 // Export all components
 export {
   TextBlockComponent,
@@ -204,6 +211,7 @@ export {
   TerminalExerciseBlockComponent,
   LabBlockComponent,
   PlaygroundBlockComponent,
+  LabTaskBlockComponent,
 };
 
 // Note: all 21 block types are now registered — the semantic learning

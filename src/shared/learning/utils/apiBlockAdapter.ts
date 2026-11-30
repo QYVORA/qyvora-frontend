@@ -1,5 +1,6 @@
 import type { LearningBlock } from '../types/blocks';
 import type { QuizQuestion } from '@/features/student/data/courses/types';
+import { labTaskPublicSchema } from '@/core/services/responseSchemas';
 
 export interface ApiLearningBlock {
   id: string;
@@ -94,7 +95,32 @@ function adaptOne(block: ApiLearningBlock): LearningBlock | null {
         verificationHint: list(block.completionCriteria).join('\n') || undefined,
       };
     }
+    case 'lab_task':
+    case 'lab-task':
+    case 'comprehension':
+    case 'typed_command':
+    case 'fill_blank':
+    case 'output_hunt':
+    case 'ordering':
+    case 'spot_vulnerability':
+    case 'flag':
     case 'quiz': {
+      const candidate = block.labTask ?? block.task ?? block;
+      const hasLabTaskEnvelope = record(candidate).schemaVersion === 1
+        || block.type === 'lab_task'
+        || block.type === 'lab-task';
+      if (hasLabTaskEnvelope) {
+        const parsed = labTaskPublicSchema.safeParse(candidate);
+        if (!parsed.success) {
+          return {
+            ...base,
+            type: 'text',
+            title: 'Task unavailable',
+            content: 'This task could not be displayed safely. The server did not provide a valid public task.',
+          };
+        }
+        return { ...base, type: 'lab-task', task: parsed.data };
+      }
       const questions = Array.isArray(block.questions) ? block.questions.map(quizQuestion) : [];
       return {
         ...base,

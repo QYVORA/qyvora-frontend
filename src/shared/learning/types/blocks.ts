@@ -37,6 +37,7 @@ export type BlockType =
   | 'terminal-exercise'
   | 'lab'
   | 'playground'
+  | 'lab-task'
   | 'debrief'
   | 'recall';
 
@@ -370,6 +371,42 @@ export interface PlaygroundBlock extends BaseBlock {
   expectedOutput?: string;
 }
 
+export type LabTaskType =
+  | 'comprehension'
+  | 'quiz'
+  | 'typed_command'
+  | 'fill_blank'
+  | 'output_hunt'
+  | 'ordering'
+  | 'spot_vulnerability'
+  | 'flag';
+
+export type LabTaskDifficulty = 'beginner' | 'easy' | 'intermediate' | 'advanced';
+
+export interface LabTaskPublic {
+  schemaVersion: 1;
+  id: string;
+  labId: string;
+  stepId: string;
+  type: LabTaskType;
+  difficulty: LabTaskDifficulty;
+  prompt: string;
+  payload: Record<string, unknown>;
+  rewardPreview: {
+    base: number;
+    multiplier: number;
+    hintPenaltyRate: number;
+  };
+  hints: Array<2 | 3>;
+  maxFreeAttempts: number;
+  retrySkus: Array<'retry:lab' | 'retry:exam'>;
+}
+
+export interface LabTaskBlock extends BaseBlock {
+  type: 'lab-task';
+  task: LabTaskPublic;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // UNION TYPE
 // ─────────────────────────────────────────────────────────────────────────────
@@ -397,6 +434,7 @@ export type LearningBlock =
   | TerminalExerciseBlock
   | LabBlock
   | PlaygroundBlock
+  | LabTaskBlock
   | DebriefBlock
   | RecallBlock;
 
@@ -478,4 +516,8 @@ export function isLabBlock(block: LearningBlock): block is LabBlock {
 
 export function isPlaygroundBlock(block: LearningBlock): block is PlaygroundBlock {
   return block.type === 'playground';
+}
+
+export function isLabTaskBlock(block: LearningBlock): block is LabTaskBlock {
+  return block.type === 'lab-task';
 }
