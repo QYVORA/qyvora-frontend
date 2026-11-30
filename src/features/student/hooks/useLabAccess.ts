@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from '@/core/contexts/ToastContext';
 import {
+  EMPTY_CP_BALANCE,
   fetchCpBalance,
   fetchCpCatalog,
   fetchCpEntitlements,
@@ -10,6 +11,8 @@ import {
   isPaidLabScenario,
   labSku,
   spendCp,
+  updateCpBalance,
+  type CpBalance,
 } from '@/core/services/cp';
 import type { CpCatalogItem, CpEntitlement } from '@/core/services/responseSchemas';
 
@@ -17,7 +20,7 @@ const useLabAccess = () => {
   const { addToast } = useToast();
   const [entitlements, setEntitlements] = useState<CpEntitlement[]>([]);
   const [catalog, setCatalog] = useState<CpCatalogItem[]>([]);
-  const [balance, setBalance] = useState(0);
+  const [balance, setBalance] = useState<CpBalance>(EMPTY_CP_BALANCE);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [purchasingLabs, setPurchasingLabs] = useState<Set<string>>(new Set());
@@ -37,7 +40,7 @@ const useLabAccess = () => {
     } catch {
       setCatalog([]);
       setEntitlements([]);
-      setBalance(0);
+      setBalance(EMPTY_CP_BALANCE);
       setLoadError(true);
     } finally {
       setLoading(false);
@@ -108,7 +111,7 @@ const useLabAccess = () => {
           addToast('Unlock failed. Try again.', 'error');
           return false;
         }
-        setBalance(result.balance);
+        setBalance((previous) => updateCpBalance(previous, result.balance));
         if (result.entitlement) {
           const entitlement = result.entitlement;
           setEntitlements((prev) => [
@@ -144,7 +147,7 @@ const useLabAccess = () => {
     purchased,
     entitlements,
     catalog,
-    balance,
+    balance: balance.balance,
     loading,
     loadError,
     isLocked,

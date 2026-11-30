@@ -97,6 +97,8 @@ const DashboardPage     = lazy(() => import('../features/student/pages/Dashboard
 const QoseRegistrationPage = lazy(() => import('../features/qose/pages/QoseRegistrationPage'));
 const MarketplacePage   = lazy(() => import('../features/student/pages/MarketplacePage'));
 const WalletPage        = lazy(() => import('../features/student/pages/WalletPage'));
+const EarnPage          = lazy(() => import('../features/student/pages/EarnPage'));
+const ShopPage          = lazy(() => import('../features/student/pages/ShopPage'));
 
 const ProfilePage       = lazy(() => import('../features/student/pages/ProfilePage'));
 const CertificatesPage  = lazy(() => import('../features/student/pages/CertificatesPage'));
@@ -322,7 +324,7 @@ export const AppRouter = () => {
           {/* Blog post route (individual posts still accessible) */}
           <Route path="/blogs/:slug" element={<Wrap scope="Blog"><BlogPostPage /></Wrap>} />
 
-          {/* Public profile route — validates @ prefix inside component */}
+          {/* Public profile route — captures /@handle and legacy /handle */}
           <Route path="/:handle" element={<Wrap scope="Profile"><PublicProfilePage /></Wrap>} />
         </Route>
 
@@ -379,7 +381,9 @@ export const AppRouter = () => {
 
           <Route path="/dashboard/marketplace"   element={<Wrap scope="Market"><StudentOnly><MarketplacePage /></StudentOnly></Wrap>} />
           <Route path="/dashboard/wallet"       element={<Wrap scope="Wallet"><StudentOnly><WalletPage /></StudentOnly></Wrap>} />
-          
+          <Route path="/dashboard/earn"         element={<Wrap scope="Earn CP"><StudentOnly><EarnPage /></StudentOnly></Wrap>} />
+          <Route path="/dashboard/shop"         element={<Wrap scope="CP Shop"><StudentOnly><ShopPage /></StudentOnly></Wrap>} />
+
           <Route path="/dashboard/profile"       element={<Wrap scope="Profile"><StudentOnly><ProfilePage /></StudentOnly></Wrap>} />
           <Route path="/dashboard/profile/:username" element={<Wrap scope="Profile"><StudentOnly><ProfilePage /></StudentOnly></Wrap>} />
           <Route path="/dashboard/certificates" element={<Wrap scope="Certificates"><StudentOnly><CertificatesPage /></StudentOnly></Wrap>} />

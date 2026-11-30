@@ -4,13 +4,28 @@ import {
   cpBalanceResponseSchema,
   cpCatalogResponseSchema,
   cpEntitlementsResponseSchema,
+  cpLeaderboardV2ResponseSchema,
   cpReceiptSchema,
+  cpShopItemsResponseSchema,
+  cpShopPurchaseResponseSchema,
   cpSpendResponseSchema,
+  cpTransferCreateResponseSchema,
+  cpTransfersResponseSchema,
+  publicProfileResponseSchema,
+  type CpBalance,
   type CpCatalogItem,
   type CpEntitlement,
+  type CpLeaderboardV2Entry,
   type CpReceipt,
+  type CpShopItem,
+  type CpShopPurchaseResponse,
+  type CpTransfer,
+  type CpTransferCreateResponse,
+  type PublicProfileResponse,
 } from './responseSchemas';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+
+export type { CpBalance } from './responseSchemas';
 
 const RECEIPTS_KEY = 'qyvora_cp_receipts_v1';
 const CATALOG_TTL_MS = 60_000;
@@ -29,6 +44,54 @@ export type CpSpendResult = {
   entitlement: CpEntitlement | null;
   receipt: CpReceipt | null;
 };
+
+export const EMPTY_CP_BALANCE: CpBalance = {
+  success: false,
+  balance: 0,
+  confirmed: 0,
+  pending: 0,
+  status: 'syncing',
+  dailyEarned: 0,
+  dailyCap: 0,
+  streak: 0,
+  updatedAt: null,
+};
+
+function cpBalanceFromNumber(value: unknown, previous: CpBalance = EMPTY_CP_BALANCE): CpBalance {
+  const balance = typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0;
+  return {
+    ...previous,
+    success: true,
+    balance,
+    confirmed: balance,
+    pending: 0,
+    status: 'confirmed',
+  };
+}
+
+export function updateCpBalance(
+  previous: CpBalance,
+  balance: number | CpBalance,
+): CpBalance {
+  return typeof balance === 'number'
+    ? cpBalanceFromNumber(balance, previous)
+    : normalizeCpBalance(balance, previous);
+}
+
+export function normalizeCpBalance(
+  value: CpBalance,
+  previous: CpBalance = EMPTY_CP_BALANCE,
+): CpBalance {
+  const hasLegacyConfirmed = value.confirmed === 0 && value.pending === 0;
+  const confirmed = hasLegacyConfirmed ? value.balance : value.confirmed;
+  return {
+    ...previous,
+    ...value,
+    confirmed,
+    balance: value.balance > 0 ? value.balance : confirmed,
+    status: value.status || 'syncing',
+  };
+}
 
 export const PAID_LAB_SCENARIOS = new Set([
   'privesc-005',
@@ -115,9 +178,92 @@ export async function fetchCpEntitlements(): Promise<CpEntitlement[]> {
   return response.data.entitlements.length > 0 ? response.data.entitlements : response.data.items;
 }
 
-export async function fetchCpBalance(): Promise<number> {
+export async function fetchCpBalance(): Promise<CpBalance> {
   const response = await request.get<z.infer<typeof cpBalanceResponseSchema>>('/cp/balance');
-  return response.data.balance;
+  return normalizeCpBalance(response.data);
+}
+
+export async function fetchCpShopItems(): Promise<CpShopItem[]> {
+  const response = await request.get<z.infer<typeof cpShopItemsResponseSchema>>('/cp/shop/items');
+  const data = response.data;
+  const items = data.items.length > 0 ? data.items : data.products;
+  return items.length > 0 ? items : data.data;
+}
+
+export async function purchaseCpShopItem(
+  sku: string,
+  options: { resourceId?: string; idempotencyKey?: string } = {},
+): Promise<CpShopPurchaseResponse> {
+  const response = await request.post<z.infer<typeof cpShopPurchaseResponseSchema>>(
+    '/cp/shop/purchase',
+    {
+      sku,
+      ...(options.resourceId ? { resourceId: options.resourceId } : {}),
+      ...(options.idempotencyKey ? { idempotencyKey: options.idempotencyKey } : {}),
+    },
+  );
+  const data = response.data;
+  if (data.success && data.receipt) {
+    recordCpReceipt({
+      ...data.receipt,
+      sku,
+      resourceId: options.resourceId ?? data.entitlement?.resourceId ?? null,
+      at: new Date().toISOString(),
+    });
+  }
+  return data;
+}
+
+export async function fetchCpTransfers(): Promise<CpTransfer[]> {
+  const response = await request.get<z.infer<typeof cpTransfersResponseSchema>>('/cp/transfers');
+  const data = response.data;
+  const items = data.items.length > 0 ? data.items : data.transfers;
+  return items.length > 0 ? items : data.data;
+}
+
+export async function createCpTransfer(
+  toHandle: string,
+  amount: number,
+  options: { note?: string; idempotencyKey?: string } = {},
+): Promise<CpTransferCreateResponse> {
+  const response = await request.post<z.infer<typeof cpTransferCreateResponseSchema>>(
+    '/cp/transfers',
+    {
+      toHandle,
+      amount,
+      ...(options.note ? { note: options.note } : {}),
+      ...(options.idempotencyKey ? { idempotencyKey: options.idempotencyKey } : {}),
+    },
+  );
+  return response.data;
+}
+
+export async function fetchCpLeaderboardV2(
+  period: 'weekly' | 'all',
+): Promise<CpLeaderboardV2Entry[]> {
+  const response = await request.get<z.infer<typeof cpLeaderboardV2ResponseSchema>>(
+    `/public/leaderboard-v2?period=${period}&type=earned`,
+  );
+  const data = response.data;
+  const entries = data.entries.length > 0 ? data.entries : data.leaderboard;
+  if (entries.length > 0) {
+    return entries.map((entry) => ({
+      ...entry,
+      hackerHandle: entry.hackerHandle || entry.handle || entry.name,
+    }));
+  }
+  const users = data.users.length > 0 ? data.users : data.items;
+  return users.map((entry) => ({
+    ...entry,
+    hackerHandle: entry.hackerHandle || entry.handle || entry.name,
+  }));
+}
+
+export async function fetchPublicProfile(handle: string): Promise<PublicProfileResponse> {
+  const response = await request.get<z.infer<typeof publicProfileResponseSchema>>(
+    `/public/profiles/${encodeURIComponent(handle)}`,
+  );
+  return response.data;
 }
 
 export async function spendCp(sku: string, resourceId?: string): Promise<CpSpendResult> {

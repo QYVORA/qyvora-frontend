@@ -1,9 +1,14 @@
 import React from 'react';
-import { ShieldCheck, Trophy, Users, Zap, CheckCircle2, Wallet, Lightbulb, Package } from 'lucide-react';
+import { ShieldCheck, Trophy, Users, Zap, CheckCircle2, Wallet, Lightbulb, Sparkles } from 'lucide-react';
 import { IconArrowRight as IconArrow } from '@/shared/components/icons';
+import { useEconomyConfig } from '@/core/hooks/useEconomyConfig';
+import { CpAmount, formatCpValue } from '@/shared/components/domain';
 import SEO from '@/shared/components/SEO';
 import ScrollReveal from '@/shared/components/ScrollReveal';
+import { usePageDataReady } from '@/shared/components/PageLoader';
+import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
+import InlineAlert from '@/shared/components/ui/InlineAlert';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import ProgrammeCtaCard from '@/features/marketing/components/programmes/ProgrammeCtaCard';
@@ -14,11 +19,19 @@ import CpLogo from '@/shared/components/CpLogo';
  * This page explains the verification system, how it works, and why it matters.
  */
 const CyberCoinPage: React.FC = () => {
+  const { config, available, loading, error, refresh } = useEconomyConfig();
+
+  usePageDataReady(!loading);
+
+  const taskBases = Object.entries(config.taskBaseByDifficulty).sort(([a], [b]) => a.localeCompare(b));
+  const labBonuses = Object.entries(config.labBonusByDifficulty).sort(([a], [b]) => a.localeCompare(b));
+  const missionRewards = Object.entries(config.missions).sort(([a], [b]) => a.localeCompare(b));
+
   return (
     <div className="min-h-dvh w-full bg-canvas">
       <SEO
         title="CyberPoints (CP) - Learning Verification System | QYVORA"
-        description="CP: QYVORA's learning verification and spendable learning currency. Earn CP through hands-on labs, then spend it on private unlocks, deeper hints, resource packs and cosmetics."
+        description="CP: QYVORA's learning verification and spendable learning currency. Earn CP through hands-on labs, then spend it on private labs, deeper hints and cosmetics."
       />
 
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
@@ -33,7 +46,7 @@ const CyberCoinPage: React.FC = () => {
               <span>{"CyberPoints (CP)"}</span>
             </span>
           }
-          description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges — and can unlock private labs, deeper hints, resource packs and cosmetics."
+          description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges — and can unlock private labs, deeper hints and cosmetics."
           actions={
             <>
               <Button
@@ -90,17 +103,17 @@ const CyberCoinPage: React.FC = () => {
             },
           ].map((step, index) => (
             <ScrollReveal key={step.title} delay={0.05 * index}>
-              <div className="flex h-full flex-col rounded-2xl border border-border-subtle bg-canvas p-6">
+              <Card className="flex h-full flex-col p-[var(--app-card-pad)]">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center text-accent">
                   {step.icon}
                 </div>
-                <h3 className="type-h3 mb-2 text-xl font-bold tracking-tight text-text-primary">
+                <h3 className="type-h4 mb-2 text-text-primary">
                   {step.title}
                 </h3>
                 <p className="type-body-sm text-text-secondary">
                   {step.description}
                 </p>
-              </div>
+              </Card>
             </ScrollReveal>
           ))}
         </div>
@@ -117,41 +130,111 @@ const CyberCoinPage: React.FC = () => {
               {"Optional Upgrades, Earned Not Bought"}
             </h2>
             <p className="type-body mt-3 text-text-secondary">
-              {"CP is earned through verified work. Use it for private lab unlocks, deeper hints, resource packs and cosmetics. The core curriculum stays free."}
+              {"CP is earned through verified work. Use it for private lab unlocks, deeper hints and cosmetics. The core curriculum stays free."}
             </p>
           </div>
         </ScrollReveal>
+
+        <Card className="mb-8 p-[var(--app-card-pad)]">
+          {error ? (
+            <InlineAlert variant="warning" title="Economy details unavailable">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <span>Prices and reward rules could not be loaded. Try again.</span>
+                <Button type="button" size="sm" variant="secondary" className="sm:shrink-0" onClick={() => void refresh()}>
+                  Retry
+                </Button>
+              </div>
+            </InlineAlert>
+          ) : available ? (
+            <div className="grid gap-6 md:grid-cols-4">
+              <div>
+                <p className="type-label mb-3 text-text-primary">Task base</p>
+                <ul className="divide-y divide-border-subtle">
+                  {taskBases.map(([key, value]) => (
+                    <li key={key} className="flex items-center justify-between gap-2 py-2 text-sm text-text-secondary">
+                      <span>{key}</span>
+                      <CpAmount value={value} variant="compact" className="type-meta" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="type-label mb-3 text-text-primary">Lab bonus</p>
+                <ul className="divide-y divide-border-subtle">
+                  {labBonuses.map(([key, value]) => (
+                    <li key={key} className="flex items-center justify-between gap-2 py-2 text-sm text-text-secondary">
+                      <span>{key}</span>
+                      <CpAmount value={value} variant="compact" className="type-meta" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="type-label mb-3 text-text-primary">Missions</p>
+                <ul className="divide-y divide-border-subtle">
+                  {missionRewards.map(([key, value]) => (
+                    <li key={key} className="flex items-center justify-between gap-2 py-2 text-sm text-text-secondary">
+                      <span>{key}</span>
+                      <CpAmount value={value} variant="compact" className="type-meta" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="type-label mb-3 text-text-primary">Economy rules</p>
+                <ul className="divide-y divide-border-subtle">
+                  <li className="flex items-center justify-between gap-2 py-2 text-sm text-text-secondary">
+                    <span>Daily soft cap</span>
+                    <CpAmount value={config.dailySoftCap.threshold} variant="compact" className="type-meta" />
+                  </li>
+                  <li className="flex items-center justify-between gap-2 py-2 text-sm text-text-secondary">
+                    <span>Pending window</span>
+                    <span className="type-meta tabular-nums">{config.pendingRewardWindowMinutes} min</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-2 py-2 text-sm text-text-secondary">
+                    <span>Transfer fee</span>
+                    <span className="type-meta tabular-nums">{formatCpValue(config.transferFeeRate * 100)}%</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <p className="type-body-sm text-text-secondary">
+              Prices and reward rules load from the server. Limited information is available until the economy config is ready.
+            </p>
+          )}
+        </Card>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
             {
               icon: <Wallet className="h-5 w-5" />,
               title: "Private labs",
-              description: "Unlock additional scenario access for 25 CP. Server-side checks keep every entitlement honest.",
+              description: "Unlock additional scenario access at the current server-listed CP price. Server-side checks keep every entitlement honest.",
             },
             {
               icon: <Lightbulb className="h-5 w-5" />,
               title: "Deeper hints",
-              description: "The first two hints in a lab are free. Go deeper for 5 or 10 CP when you are truly stuck.",
+              description: "Deeper hints use the CP prices published in the server economy config, shown above when available.",
             },
             {
-              icon: <Package className="h-5 w-5" />,
-              title: "Packs & cosmetics",
-              description: "Resource packs cost 20–50 CP and cosmetics 40 CP. Browse what is currently available in the marketplace.",
+              icon: <Sparkles className="h-5 w-5" />,
+              title: "Cosmetics",
+              description: "Cosmetics are priced by the server. Browse the current unlocks in the marketplace.",
             },
           ].map((item, index) => (
             <ScrollReveal key={item.title} delay={0.05 * index}>
-              <div className="flex h-full flex-col rounded-2xl border border-border-subtle bg-canvas p-6">
+              <Card className="flex h-full flex-col p-[var(--app-card-pad)]">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center text-accent">
                   {item.icon}
                 </div>
-                <h3 className="type-h3 mb-2 text-xl font-bold tracking-tight text-text-primary">
+                <h3 className="type-h4 mb-2 text-text-primary">
                   {item.title}
                 </h3>
                 <p className="type-body-sm text-text-secondary">
                   {item.description}
                 </p>
-              </div>
+              </Card>
             </ScrollReveal>
           ))}
         </div>
@@ -194,7 +277,7 @@ const CyberCoinPage: React.FC = () => {
           </ScrollReveal>
 
           <ScrollReveal delay={0.1}>
-            <div className="rounded-2xl border border-border-subtle bg-surface p-8">
+            <Card className="p-[var(--app-card-pad)]">
               <div className="mb-6 space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center text-accent">
@@ -205,7 +288,7 @@ const CyberCoinPage: React.FC = () => {
                       {"Public Profiles"}
                     </h3>
                     <p className="type-body-sm text-text-secondary">
-                      {"Your CP balance and completed work are visible on your public profile. Share your handle to prove your skills."}
+                      {"Your verified work and earned CP record are visible on your public profile. Share your handle to prove your skills."}
                     </p>
                   </div>
                 </div>
@@ -236,7 +319,7 @@ const CyberCoinPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </Card>
           </ScrollReveal>
         </div>
       </section>

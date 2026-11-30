@@ -10,7 +10,7 @@ export interface CpAmountProps {
   className?: string;
 }
 
-const formatValue = (value: number | string): string => {
+export const formatCpValue = (value: number | string): string => {
   if (typeof value === 'number') {
     return Number.isFinite(value) ? value.toLocaleString('en-US') : '0';
   }
@@ -19,7 +19,7 @@ const formatValue = (value: number | string): string => {
 };
 
 const CpAmount = ({ value, variant = 'full', ariaLabel, className }: CpAmountProps) => {
-  const formatted = formatValue(value);
+  const formatted = formatCpValue(value);
   const label = ariaLabel ?? `${formatted} CP`;
 
   return (

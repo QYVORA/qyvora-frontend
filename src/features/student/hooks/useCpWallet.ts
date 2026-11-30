@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  EMPTY_CP_BALANCE,
   fetchCpBalance,
   fetchCpCatalog,
   fetchCpEntitlements,
   hasEntitlement,
   readCpReceipts,
   spendCp,
+  updateCpBalance,
+  type CpBalance,
   type CpReceiptRecord,
   type CpSpendResult,
 } from '@/core/services/cp';
@@ -25,7 +28,7 @@ const NO_ERRORS: CpWalletErrors = {
 };
 
 export function useCpWallet() {
-  const [balance, setBalance] = useState(0);
+  const [balance, setBalance] = useState<CpBalance>(EMPTY_CP_BALANCE);
   const [catalog, setCatalog] = useState<CpCatalogItem[]>([]);
   const [entitlements, setEntitlements] = useState<CpEntitlement[]>([]);
   const [receipts, setReceipts] = useState<CpReceiptRecord[]>([]);
@@ -85,7 +88,7 @@ export function useCpWallet() {
   const purchase = useCallback(async (sku: string, resourceId?: string): Promise<CpSpendResult> => {
     const result = await spendCp(sku, resourceId);
     if (result.success) {
-      setBalance(result.balance);
+      setBalance((previous) => updateCpBalance(previous, result.balance));
       await refresh();
     }
     return result;

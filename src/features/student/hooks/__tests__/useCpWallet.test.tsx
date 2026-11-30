@@ -2,6 +2,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 vi.mock('@/core/services/cp', () => ({
+  EMPTY_CP_BALANCE: {
+    success: false,
+    balance: 0,
+    confirmed: 0,
+    pending: 0,
+    status: 'syncing',
+    dailyEarned: 0,
+    dailyCap: 0,
+    streak: 0,
+    updatedAt: null,
+  },
   fetchCpBalance: vi.fn(),
   fetchCpCatalog: vi.fn(),
   fetchCpEntitlements: vi.fn(),
@@ -17,7 +28,8 @@ import {
   fetchCpEntitlements,
   readCpReceipts,
 } from '@/core/services/cp';
-import type { CpCatalogItem, CpEntitlement } from '@/core/services/responseSchemas';
+import { EMPTY_CP_BALANCE } from '@/core/services/cp';
+import type { CpBalance, CpCatalogItem, CpEntitlement } from '@/core/services/responseSchemas';
 import useCpWallet from '../useCpWallet';
 
 const catalogItem: CpCatalogItem = {
@@ -50,7 +62,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(fetchCpCatalog).mockResolvedValue([catalogItem]);
   vi.mocked(fetchCpEntitlements).mockResolvedValue([entitlement]);
-  vi.mocked(fetchCpBalance).mockResolvedValue(120);
+  const balance: CpBalance = { ...EMPTY_CP_BALANCE, success: true, balance: 120, confirmed: 120 };
+  vi.mocked(fetchCpBalance).mockResolvedValue(balance);
   vi.mocked(readCpReceipts).mockReturnValue([receipt]);
 });
 
@@ -63,7 +76,7 @@ describe('useCpWallet', () => {
     expect(result.current.status).toBe('ready');
     expect(result.current.catalog).toEqual([catalogItem]);
     expect(result.current.entitlements).toEqual([entitlement]);
-    expect(result.current.balance).toBe(120);
+    expect(result.current.balance.balance).toBe(120);
     expect(result.current.failedRegions).toEqual([]);
   });
 

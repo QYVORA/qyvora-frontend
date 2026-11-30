@@ -1,5 +1,11 @@
-export { default as CpAmount } from './CpAmount';
+export { default as CpAmount, formatCpValue } from './CpAmount';
 export type { CpAmountProps, CpAmountVariant } from './CpAmount';
+export { default as CpBalanceStatus } from './CpBalanceStatus';
+export type { CpBalanceStatusProps } from './CpBalanceStatus';
+export { default as CpEarningMeter } from './CpEarningMeter';
+export type { CpEarningMeterProps } from './CpEarningMeter';
+export { default as CpShortfall } from './CpShortfall';
+export type { CpShortfallProps } from './CpShortfall';
 export { default as DifficultyBadge } from './DifficultyBadge';
 export type { DifficultyBadgeProps } from './DifficultyBadge';
 export { default as PhaseTag } from './PhaseTag';

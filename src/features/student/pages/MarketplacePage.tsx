@@ -273,7 +273,7 @@ const Marketplace: React.FC = () => {
             ) : (
               <span className="type-meta flex items-center gap-1.5">
                 <CpLogo className="h-3.5 w-3.5" />
-                <span className="font-bold text-accent">{formatNumber(wallet.balance)}</span>
+                <span className="font-bold text-accent">{formatNumber(wallet.balance.balance)}</span>
                 {"CP Balance"}
               </span>
             )
@@ -302,7 +302,7 @@ const Marketplace: React.FC = () => {
         <SectionCard
           title="CP catalog"
           icon={<ShoppingBag className="h-5 w-5" />}
-          description="Resource packs, cosmetics and paid unlocks. Prices and entitlements are checked by the server."
+          description="Private labs, deeper hints and cosmetics. Prices and entitlements are checked by the server."
           actions={<span className="type-meta text-text-secondary">{catalogItems.length} items</span>}
         >
           <MarketplaceRegionState
@@ -321,13 +321,13 @@ const Marketplace: React.FC = () => {
               </div>
             }
           >
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
               {catalogItems.map((item) => (
                 <CpCatalogItemCard
                   key={item.sku}
                   item={item}
                   owned={wallet.entitlements.some((owned) => owned.sku === item.sku)}
-                  balance={wallet.balance}
+                  balance={wallet.balance.balance}
                   onPurchased={(result) => {
                     void wallet.refresh().then(() => {
                       addToast(

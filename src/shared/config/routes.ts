@@ -74,6 +74,8 @@ export const STUDENT_ROUTES = {
   competitive: '/dashboard/competitive',
   networks: '/dashboard/networks',
   marketplace: '/dashboard/marketplace',
+  earn: '/dashboard/earn',
+  shop: '/dashboard/shop',
   profile: '/dashboard/profile',
   wallet: '/dashboard/wallet',
   qose: '/dashboard/qose',

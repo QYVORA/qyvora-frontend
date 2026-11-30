@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import Button from '@/shared/components/ui/Button';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { Notice, type NoticeType } from '@/shared/components/ui';
+import { formatCpValue } from '@/shared/components/domain/CpAmount';
 import { getCpSpendErrorMessage, spendCp, type CpSpendResult } from '@/core/services/cp';
 
 interface CpPurchaseButtonProps {
@@ -76,7 +77,9 @@ export function CpPurchaseButton({
         {label}
       </Button>
       {insufficient && (
-        <p className="mt-1 type-meta text-text-muted">Need {price - balance} more CP</p>
+        <p className="mt-1 type-meta break-words text-text-muted">
+          Need {formatCpValue(price - balance)} more CP
+        </p>
       )}
       {feedback && (
         <Notice type={feedback.type} className="mt-2">

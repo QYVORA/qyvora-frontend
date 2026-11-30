@@ -6,18 +6,25 @@ vi.mock('@/core/services/api', () => ({
 
 import api from '@/core/services/api';
 import {
+  createCpTransfer,
   fetchCpBalance,
   fetchCpCatalog,
   fetchCpEntitlements,
+  fetchCpLeaderboardV2,
+  fetchCpShopItems,
+  fetchCpTransfers,
+  fetchPublicProfile,
   getCatalogPrice,
   getCpSpendErrorMessage,
   hasEntitlement,
   hintSku,
   isPaidLabScenario,
   labSku,
+  purchaseCpShopItem,
   readCpReceipts,
   spendCp,
 } from '@/core/services/cp';
+import { fetchEconomyConfig } from '@/core/services/economyConfig';
 import { fetchExamQuestions, submitExamAnswer } from '@/core/services/exams';
 
 const apiGet = vi.mocked(api.get);
@@ -66,7 +73,7 @@ describe('CP endpoint fallbacks', () => {
 
     await expect(fetchCpCatalog({ force: true })).resolves.toEqual([]);
     await expect(fetchCpEntitlements()).resolves.toEqual([]);
-    await expect(fetchCpBalance()).resolves.toBe(0);
+    await expect(fetchCpBalance()).resolves.toMatchObject({ balance: 0, status: 'syncing' });
   });
 
   it('accepts backend response shapes', async () => {
@@ -86,7 +93,7 @@ describe('CP endpoint fallbacks', () => {
     await expect(fetchCpEntitlements()).resolves.toMatchObject([
       { sku: 'private_lab', expiresAt: null },
     ]);
-    await expect(fetchCpBalance()).resolves.toBe(25);
+    await expect(fetchCpBalance()).resolves.toMatchObject({ balance: 25, success: true });
   });
 
   it('reads entitlements from the items alias', async () => {
@@ -133,6 +140,87 @@ describe('CP endpoint fallbacks', () => {
     expect(result.balance).toBe(20);
     expect(readCpReceipts()).toHaveLength(1);
     expect(readCpReceipts()[0]).toMatchObject({ sku: 'private_lab', resourceId: 'privesc', eventId: 'evt-1' });
+  });
+});
+
+describe('CP economy endpoint fallbacks', () => {
+  it.each([{}, null])('returns safe values for malformed economy reads (%s)', async (payload) => {
+    apiGet.mockResolvedValue({ data: payload });
+
+    await expect(fetchEconomyConfig()).resolves.toMatchObject({ taskBaseByDifficulty: {}, hintPrices: {} });
+    await expect(fetchCpShopItems()).resolves.toEqual([]);
+    await expect(fetchCpTransfers()).resolves.toEqual([]);
+    await expect(fetchCpLeaderboardV2('weekly')).resolves.toEqual([]);
+    await expect(fetchPublicProfile('missing')).resolves.toMatchObject({ handle: '', cpPoints: 0 });
+  });
+
+  it('normalizes server economy config values', async () => {
+    apiGet.mockResolvedValue({
+      data: {
+        config: {
+          version: '2026.1',
+          taskBaseByDifficulty: { beginner: 2 },
+          prices: { hints: { level2: 5 } },
+          hintPenaltyRate: 0.25,
+        },
+      },
+    });
+
+    await expect(fetchEconomyConfig()).resolves.toMatchObject({
+      version: '2026.1',
+      taskBaseByDifficulty: { beginner: 2 },
+      hintPrices: { level2: 5 },
+      hintPenaltyRate: 0.25,
+    });
+  });
+
+  it('normalizes public profile progression and completed rooms', async () => {
+    apiGet.mockResolvedValue({
+      data: {
+        handle: 'operator',
+        cpPoints: 12,
+        progression: {
+          points: 12,
+          tierId: 'operator',
+          rank: 'rank-4',
+          next: { id: 'expert', name: 'Expert', points: 20 },
+          prev: null,
+          pointsToNext: 8,
+          progress: 0.6,
+          capped: false,
+        },
+        learn: {
+          completedRooms: [{ roomId: '1', title: 'Recon' }],
+        },
+      },
+    });
+
+    await expect(fetchPublicProfile('operator')).resolves.toMatchObject({
+      handle: 'operator',
+      cpPoints: 12,
+      progression: { rank: 'rank-4', tierId: 'operator' },
+      learn: { completedRooms: [{ roomId: 1, title: 'Recon' }] },
+    });
+  });
+
+  it('posts shop purchases and transfers with idempotency keys', async () => {
+    apiPost.mockResolvedValue({ data: {} });
+
+    await expect(purchaseCpShopItem('cosmetic:badge', { idempotencyKey: 'purchase-1' }))
+      .resolves.toMatchObject({ success: false });
+    expect(apiPost).toHaveBeenCalledWith('/cp/shop/purchase', {
+      sku: 'cosmetic:badge',
+      idempotencyKey: 'purchase-1',
+    });
+
+    await expect(createCpTransfer('operator', 10, { note: 'thanks', idempotencyKey: 'transfer-1' }))
+      .resolves.toMatchObject({ success: false });
+    expect(apiPost).toHaveBeenCalledWith('/cp/transfers', {
+      toHandle: 'operator',
+      amount: 10,
+      note: 'thanks',
+      idempotencyKey: 'transfer-1',
+    });
   });
 });
 

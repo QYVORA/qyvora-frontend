@@ -7,6 +7,9 @@ import {
 const record = z.record(z.string(), z.unknown());
 const unknownArray = z.array(z.unknown());
 const stringList = z.array(z.string()).default([]);
+const cpSafeNumber = z.number().finite().min(0).default(0);
+const cpSignedNumber = z.number().finite().default(0);
+const cpNumberRecord = z.record(z.string(), cpSafeNumber).default({});
 
 export const apiLearningBlockSchema = z.object({
   id: z.string(),
@@ -15,6 +18,86 @@ export const apiLearningBlockSchema = z.object({
 }).passthrough();
 
 export type ApiLearningBlock = z.infer<typeof apiLearningBlockSchema>;
+
+const labTaskSecretKeys = new Set([
+  'answer',
+  'correctIndex',
+  'correctChoiceId',
+  'correctOptionIds',
+  'correctOrder',
+  'expectedAnswer',
+  'acceptedCommands',
+  'acceptedValues',
+  'acceptedPatternIds',
+  'answerLineIds',
+  'vulnerableLineIds',
+  'solution',
+  'secret',
+  'validator',
+]);
+
+const containsLabTaskSecret = (value: unknown): boolean => {
+  if (Array.isArray(value)) return value.some(containsLabTaskSecret);
+  if (!value || typeof value !== 'object') return false;
+  return Object.entries(value as Record<string, unknown>).some(([key, child]) => (
+    labTaskSecretKeys.has(key) || containsLabTaskSecret(child)
+  ));
+};
+
+export const labTaskPublicSchema = z.object({
+  schemaVersion: z.literal(1),
+  id: z.string().min(1).default(''),
+  labId: z.string().min(1).default(''),
+  stepId: z.string().min(1).default(''),
+  type: z.enum([
+    'comprehension',
+    'quiz',
+    'typed_command',
+    'fill_blank',
+    'output_hunt',
+    'ordering',
+    'spot_vulnerability',
+    'flag',
+  ]),
+  difficulty: z.enum(['beginner', 'easy', 'intermediate', 'advanced']),
+  prompt: z.string().default(''),
+  payload: z.record(z.string(), z.unknown()).default({}),
+  rewardPreview: z.object({
+    base: cpSafeNumber,
+    multiplier: cpSafeNumber,
+    hintPenaltyRate: z.number().finite().min(0).max(1).default(0),
+  }).strict(),
+  hints: z.array(z.union([z.literal(2), z.literal(3)])).default([]),
+  maxFreeAttempts: cpSafeNumber,
+  retrySkus: z.array(z.enum(['retry:lab', 'retry:exam'])).default([]),
+}).strict().superRefine((task, ctx) => {
+  if (containsLabTaskSecret(task)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Lab task payload contains a validator field.' });
+  }
+});
+
+export type LabTaskPublic = z.infer<typeof labTaskPublicSchema>;
+
+export const labTaskResultSchema = z.object({
+  ok: z.boolean().default(false),
+  passed: z.boolean().default(false),
+  score: z.number().finite().optional(),
+  event: z.enum(['lab.task.passed', 'lab.task.failed']),
+  reward: z.object({
+    base: z.number().finite().default(0),
+    multiplier: z.number().finite().default(0),
+    hintPenaltyApplied: z.boolean().default(false),
+    dailySoftCapApplied: z.boolean().default(false),
+    pendingCp: z.number().finite().min(0).default(0),
+    confirmAfterMinutes: z.number().finite().min(0).default(0),
+  }).strict().optional(),
+  error: z.object({
+    code: z.enum(['invalid_task', 'invalid_answer', 'rate_limited', 'retry_required', 'cp_required']),
+    message: z.string().default(''),
+  }).strict().optional(),
+}).strict();
+
+export type LabTaskResult = z.infer<typeof labTaskResultSchema>;
 
 const learningLessonResponseSchema = z.object({
   id: z.string().default(''),
@@ -322,6 +405,107 @@ export type AdminOverviewResponse = z.infer<typeof adminOverviewSchema>;
 export type AdminSecuritySummary = z.infer<typeof adminSecuritySummarySchema>;
 export type AdminSecurityEventsResponse = z.infer<typeof adminSecurityEventsSchema>;
 
+const economyConfigDataSchema = z.object({
+  version: z.string().optional(),
+  epoch: z.string().optional(),
+  taskBaseByDifficulty: cpNumberRecord.optional(),
+  taskTypeMultiplier: cpNumberRecord.optional(),
+  labBonusByDifficulty: cpNumberRecord.optional(),
+  hintPenaltyRate: cpSafeNumber.optional(),
+  hintPenaltyPercent: cpSafeNumber.optional(),
+  missionRewards: cpNumberRecord.optional(),
+  streakBonusByDay: cpNumberRecord.optional(),
+  platformDailyBudget: cpSafeNumber.optional(),
+  platformYearlyBudget: cpSafeNumber.optional(),
+  tournamentBonusPool: cpSafeNumber.optional(),
+  overCapDecay: cpSafeNumber.optional(),
+  hintPrices: cpNumberRecord.optional(),
+  retryPrices: cpNumberRecord.optional(),
+  privateLabPrices: cpNumberRecord.optional(),
+  cosmeticPrices: cpNumberRecord.optional(),
+  rareItemPrice: cpSafeNumber.optional(),
+  tournamentEntryFee: cpSafeNumber.optional(),
+  dailySoftCap: z.union([
+    cpSafeNumber,
+    z.object({
+      threshold: cpSafeNumber,
+      decay: cpSafeNumber,
+    }).passthrough(),
+  ]).optional(),
+  burnRateOnSpend: cpSafeNumber.optional(),
+  transferFeeRate: cpSafeNumber.optional(),
+  missions: cpNumberRecord.optional(),
+  streak: cpNumberRecord.optional(),
+  platformBudget: cpNumberRecord.optional(),
+  pendingRewardWindowMinutes: cpSafeNumber.optional(),
+  prices: z.object({
+    hints: cpNumberRecord.optional(),
+    retries: cpNumberRecord.optional(),
+    privateLabs: cpNumberRecord.optional(),
+    cosmetics: cpNumberRecord.optional(),
+    rareItem: cpSafeNumber.optional(),
+    tournament: z.object({
+      entry: cpSafeNumber.optional(),
+      bonusPool: cpSafeNumber.optional(),
+    }).passthrough().nullish(),
+  }).passthrough().nullish(),
+  transfer: z.object({
+    feeRate: cpSafeNumber.optional(),
+    min: cpSafeNumber.optional(),
+    max: cpSafeNumber.optional(),
+    dailyOut: cpSafeNumber.optional(),
+    dailyLimit: cpSafeNumber.optional(),
+    minAccountAgeDays: cpSafeNumber.optional(),
+    minLifetimeEarned: cpSafeNumber.optional(),
+    newAccountMinAgeDays: cpSafeNumber.optional(),
+    minEarnedBeforeTransfer: cpSafeNumber.optional(),
+    pendingRewardWindowMinutes: cpSafeNumber.optional(),
+  }).passthrough().nullish(),
+}).passthrough();
+
+export const economyConfigResponseSchema = z.object({
+  success: z.boolean().optional(),
+  config: economyConfigDataSchema.nullish(),
+  economy: economyConfigDataSchema.nullish(),
+  data: economyConfigDataSchema.nullish(),
+  version: z.string().optional(),
+  epoch: z.string().optional(),
+  taskBaseByDifficulty: cpNumberRecord.optional(),
+  taskTypeMultiplier: cpNumberRecord.optional(),
+  labBonusByDifficulty: cpNumberRecord.optional(),
+  hintPenaltyRate: cpSafeNumber.optional(),
+  hintPenaltyPercent: cpSafeNumber.optional(),
+  missionRewards: cpNumberRecord.optional(),
+  streakBonusByDay: cpNumberRecord.optional(),
+  platformDailyBudget: cpSafeNumber.optional(),
+  platformYearlyBudget: cpSafeNumber.optional(),
+  tournamentBonusPool: cpSafeNumber.optional(),
+  overCapDecay: cpSafeNumber.optional(),
+  hintPrices: cpNumberRecord.optional(),
+  retryPrices: cpNumberRecord.optional(),
+  privateLabPrices: cpNumberRecord.optional(),
+  cosmeticPrices: cpNumberRecord.optional(),
+  rareItemPrice: cpSafeNumber.optional(),
+  tournamentEntryFee: cpSafeNumber.optional(),
+  dailySoftCap: z.union([
+    cpSafeNumber,
+    z.object({
+      threshold: cpSafeNumber,
+      decay: cpSafeNumber,
+    }).passthrough(),
+  ]).optional(),
+  burnRateOnSpend: cpSafeNumber.optional(),
+  transferFeeRate: cpSafeNumber.optional(),
+  missions: cpNumberRecord.optional(),
+  streak: cpNumberRecord.optional(),
+  platformBudget: cpNumberRecord.optional(),
+  pendingRewardWindowMinutes: cpSafeNumber.optional(),
+  prices: economyConfigDataSchema.shape.prices,
+  transfer: economyConfigDataSchema.shape.transfer,
+}).passthrough();
+
+export type EconomyConfigResponse = z.infer<typeof economyConfigResponseSchema>;
+
 export const cpCatalogItemSchema = z.object({
   sku: z.string().min(1),
   title: z.string().min(1),
@@ -366,9 +550,177 @@ export const cpSpendResponseSchema = z.object({
   receipt: cpReceiptSchema.nullish(),
 }).passthrough();
 
-export const cpBalanceResponseSchema = z.object({
+const cpStreakSchema = z.union([
+  cpSafeNumber,
+  z.object({ days: cpSafeNumber }).passthrough(),
+]).transform((value) => (typeof value === 'number' ? value : value.days));
+
+export const cpBalanceDetailsSchema = z.object({
   success: z.boolean().default(false),
-  balance: z.number().finite().default(0),
+  balance: cpSafeNumber,
+  confirmed: cpSafeNumber,
+  pending: cpSafeNumber,
+  status: z.string().default('syncing'),
+  dailyEarned: cpSafeNumber,
+  dailyCap: cpSafeNumber,
+  streak: cpStreakSchema,
+  updatedAt: z.string().nullable().default(null),
+}).passthrough();
+
+export const cpBalanceResponseSchema = cpBalanceDetailsSchema;
+
+export const cpShopItemSchema = cpCatalogItemSchema.extend({
+  tier: z.string().nullish(),
+  rarity: z.string().nullish(),
+  category: z.string().nullish(),
+  stock: z.number().int().finite().nullable().default(null),
+  limited: z.boolean().default(false),
+});
+
+export const cpShopItemsResponseSchema = z.object({
+  success: z.boolean().default(false),
+  items: z.array(cpShopItemSchema).default([]),
+  products: z.array(cpShopItemSchema).default([]),
+  data: z.array(cpShopItemSchema).default([]),
+}).passthrough();
+
+export const cpShopPurchaseResponseSchema = z.object({
+  success: z.boolean().default(false),
+  alreadyOwned: z.boolean().default(false),
+  balance: z.union([cpSafeNumber, cpBalanceDetailsSchema]).default(0),
+  entitlement: cpEntitlementSchema.nullish(),
+  receipt: cpReceiptSchema.nullish(),
+  orderId: z.string().nullish(),
+  idempotencyKey: z.string().nullish(),
+  message: z.string().nullish(),
+}).passthrough();
+
+export const cpTransferSchema = z.object({
+  id: z.union([z.string(), z.number()]).optional(),
+  transferId: z.string().nullish(),
+  fromHandle: z.string().nullish(),
+  toHandle: z.string().default(''),
+  recipientHandle: z.string().nullish(),
+  amount: cpSafeNumber,
+  points: cpSafeNumber.optional(),
+  fee: cpSafeNumber,
+  status: z.string().default('pending'),
+  reason: z.string().nullish(),
+  note: z.string().nullish(),
+  createdAt: z.string().nullish(),
+  at: z.string().nullish(),
+}).passthrough();
+
+export const cpTransfersResponseSchema = z.object({
+  success: z.boolean().default(false),
+  items: z.array(cpTransferSchema).default([]),
+  transfers: z.array(cpTransferSchema).default([]),
+  data: z.array(cpTransferSchema).default([]),
+}).passthrough();
+
+export const cpTransferCreateResponseSchema = z.object({
+  success: z.boolean().default(false),
+  transfer: cpTransferSchema.nullish(),
+  balance: z.union([cpSafeNumber, cpBalanceDetailsSchema]).default(0),
+  message: z.string().nullish(),
+}).passthrough();
+
+export const cpLeaderboardV2EntrySchema = z.object({
+  rank: cpSafeNumber,
+  userId: z.string().default(''),
+  handle: z.string().default(''),
+  hackerHandle: z.string().default(''),
+  name: z.string().default(''),
+  earnedCp: cpSafeNumber,
+  cp: cpSafeNumber,
+  streakDays: cpSafeNumber,
+  roomsCompleted: cpSafeNumber,
+  rankLabel: z.string().nullish(),
+  organization: z.string().nullish(),
+  bootcampStatus: z.string().nullish(),
+  progression: record.nullish(),
+}).passthrough();
+
+export const cpLeaderboardV2ResponseSchema = z.object({
+  success: z.boolean().default(false),
+  period: z.string().optional(),
+  type: z.string().optional(),
+  total: cpSafeNumber,
+  entries: z.array(cpLeaderboardV2EntrySchema).default([]),
+  leaderboard: z.array(cpLeaderboardV2EntrySchema).default([]),
+  users: z.array(cpLeaderboardV2EntrySchema).default([]),
+  items: z.array(cpLeaderboardV2EntrySchema).default([]),
+}).passthrough();
+
+const publicProgressionTierSchema = z.object({
+  id: z.string().default(''),
+  name: z.string().default(''),
+  points: cpSafeNumber,
+}).passthrough();
+
+const publicProgressionSchema = z.object({
+  points: cpSafeNumber,
+  tierId: z.string().default(''),
+  rank: z.string().default(''),
+  next: publicProgressionTierSchema.nullable().default(null),
+  prev: publicProgressionTierSchema.nullable().default(null),
+  pointsToNext: cpSafeNumber,
+  progress: cpSafeNumber,
+  capped: z.boolean().default(false),
+}).passthrough();
+
+const publicCompletedRoomSchema = z.object({
+  roomId: z.union([z.number().finite(), z.string()]).transform((value) => (typeof value === 'number' ? value : Number(value) || 0)),
+  title: z.string().default(''),
+}).passthrough();
+
+export const publicProfileResponseSchema = z.object({
+  success: z.boolean().optional(),
+  id: z.string().default(''),
+  handle: z.string().default(''),
+  name: z.string().default(''),
+  displayName: z.string().nullish(),
+  bio: z.string().default(''),
+  organization: z.string().default(''),
+  email: z.string().nullish(),
+  cpPoints: cpSafeNumber,
+  cp: cpSafeNumber.optional(),
+  level: cpSafeNumber.optional(),
+  labsCompleted: cpSafeNumber,
+  coursesCompleted: cpSafeNumber,
+  bootcampStatus: z.string().nullish(),
+  bootcampCompleted: z.boolean().optional(),
+  progression: publicProgressionSchema.nullish(),
+  createdAt: z.string().nullish(),
+  country: z.string().default(''),
+  website: z.string().default(''),
+  github: z.string().default(''),
+  githubProfileUrl: z.string().nullish(),
+  githubUsername: z.string().default(''),
+  linkedin: z.string().default(''),
+  twitter: z.string().default(''),
+  githubConnected: z.boolean().default(false),
+  githubPublic: z.boolean().default(false),
+  passwordSet: z.boolean().default(true),
+  completedPhaseIds: z.array(z.string()).default([]),
+  completedCourseIds: z.array(z.string()).default([]),
+  completedLabIds: z.array(z.string()).default([]),
+  learn: z.object({
+    completedRooms: z.array(publicCompletedRoomSchema).default([]),
+  }).passthrough().nullish(),
+  xpSummary: z.object({
+    totalXp: z.number().optional(),
+    cpPoints: z.number().optional(),
+    lifetimeXp: z.number().optional(),
+    rank: z.string().optional(),
+    rankSource: z.string().optional(),
+    progression: publicProgressionSchema.nullish(),
+    streakDays: z.number().optional(),
+    visits: z.number().optional(),
+    visitDates: z.array(z.string()).default([]),
+    visitDurations: z.record(z.string(), z.number()).default({}),
+    breakdown: record.optional(),
+  }).passthrough().nullish(),
 }).passthrough();
 
 export const roomQuizQuestionSchema = z.object({
@@ -538,6 +890,14 @@ export type CpCatalogItem = z.infer<typeof cpCatalogItemSchema>;
 export type CpEntitlement = z.infer<typeof cpEntitlementSchema>;
 export type CpReceipt = z.infer<typeof cpReceiptSchema>;
 export type CpSpendResponse = z.infer<typeof cpSpendResponseSchema>;
+export type CpBalance = z.infer<typeof cpBalanceDetailsSchema>;
+export type CpShopItem = z.infer<typeof cpShopItemSchema>;
+export type CpShopPurchaseResponse = z.infer<typeof cpShopPurchaseResponseSchema>;
+export type CpTransfer = z.infer<typeof cpTransferSchema>;
+export type CpTransferCreateResponse = z.infer<typeof cpTransferCreateResponseSchema>;
+export type CpLeaderboardV2Entry = z.infer<typeof cpLeaderboardV2EntrySchema>;
+export type CpLeaderboardV2Response = z.infer<typeof cpLeaderboardV2ResponseSchema>;
+export type PublicProfileResponse = z.infer<typeof publicProfileResponseSchema>;
 export type RoomQuizQuestion = z.infer<typeof roomQuizQuestionSchema>;
 export type RoomQuizResponse = z.infer<typeof roomQuizResponseSchema>;
 export type RoomQuizSubmitResponse = z.infer<typeof roomQuizSubmitResponseSchema>;
@@ -585,6 +945,14 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/cp\/entitlements$/, schema: cpEntitlementsResponseSchema },
   { method: 'POST', pattern: /^\/cp\/spend$/, schema: cpSpendResponseSchema },
   { method: 'GET', pattern: /^\/cp\/balance$/, schema: cpBalanceResponseSchema },
+  { method: 'GET', pattern: /^\/public\/economy-config$/, schema: economyConfigResponseSchema },
+  { method: 'GET', pattern: /^\/cp\/shop\/items$/, schema: cpShopItemsResponseSchema },
+  { method: 'POST', pattern: /^\/cp\/shop\/purchase$/, schema: cpShopPurchaseResponseSchema },
+  { method: 'GET', pattern: /^\/cp\/transfers\/list$/, schema: cpTransfersResponseSchema },
+  { method: 'GET', pattern: /^\/cp\/transfers$/, schema: cpTransfersResponseSchema },
+  { method: 'POST', pattern: /^\/cp\/transfers$/, schema: cpTransferCreateResponseSchema },
+  { method: 'GET', pattern: /^\/public\/leaderboard-v2$/, schema: cpLeaderboardV2ResponseSchema },
+  { method: 'GET', pattern: /^\/public\/profiles\/[^/]+$/, schema: publicProfileResponseSchema },
   { method: 'GET', pattern: /^\/student\/quiz$/, schema: roomQuizResponseSchema },
   { method: 'GET', pattern: /^\/student\/exams\/[^/]+$/, schema: examQuestionsResponseSchema },
   { method: 'POST', pattern: /^\/student\/exams\/[^/]+\/answer$/, schema: examAnswerResponseSchema },

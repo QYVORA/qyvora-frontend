@@ -35,6 +35,7 @@ vi.mock('@/shared/components/cp/CpCatalogItemCard', () => ({
 }));
 vi.mock('@/features/student/hooks/useCpWallet', () => ({ default: () => mocks.wallet.value }));
 
+import { EMPTY_CP_BALANCE } from '@/core/services/cp';
 import type useCpWalletType from '@/features/student/hooks/useCpWallet';
 import type { CpCatalogItem } from '@/core/services/responseSchemas';
 import MarketplacePage from '../MarketplacePage';
@@ -68,7 +69,7 @@ const transaction = {
 };
 
 const makeWallet = (overrides: Partial<WalletValue> = {}): WalletValue => ({
-  balance: 120,
+  balance: { ...EMPTY_CP_BALANCE, success: true, balance: 120, confirmed: 120 },
   catalog: [catalogItem],
   entitlements: [],
   receipts: [],
@@ -128,7 +129,7 @@ beforeEach(() => {
 describe('MarketplacePage data states', () => {
   it('shows empty states when products and transactions are empty', async () => {
     const user = userEvent.setup();
-    mocks.wallet.value = makeWallet({ catalog: [], balance: 0 });
+    mocks.wallet.value = makeWallet({ catalog: [], balance: { ...EMPTY_CP_BALANCE, success: true, balance: 0, confirmed: 0 } });
     setResponses([], []);
 
     renderPage();
@@ -145,7 +146,7 @@ describe('MarketplacePage data states', () => {
     const user = userEvent.setup();
     mocks.wallet.value = makeWallet({
       catalog: [],
-      balance: 0,
+      balance: { ...EMPTY_CP_BALANCE, success: true, balance: 0, confirmed: 0 },
       errors: { balance: true, catalog: true, entitlements: false, receipts: false },
       status: 'partial',
       failedRegions: ['balance', 'catalog'],

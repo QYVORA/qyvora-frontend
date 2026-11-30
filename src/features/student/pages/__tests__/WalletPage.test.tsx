@@ -15,6 +15,7 @@ vi.mock('@/features/student/hooks/useCpWallet', () => ({ default: () => walletSt
 
 import request from '@/core/services/request';
 import type useCpWalletType from '@/features/student/hooks/useCpWallet';
+import { EMPTY_CP_BALANCE } from '@/core/services/cp';
 import type { CpCatalogItem, CpEntitlement } from '@/core/services/responseSchemas';
 import WalletPage from '../WalletPage';
 
@@ -47,7 +48,7 @@ const receipt = {
 };
 
 const makeWallet = (overrides: Partial<WalletValue> = {}): WalletValue => ({
-  balance: 120,
+  balance: { ...EMPTY_CP_BALANCE, success: true, balance: 120, confirmed: 120 },
   catalog: [catalogItem],
   entitlements: [],
   receipts: [],
@@ -84,7 +85,11 @@ const mockGetResponse = <T,>(data: T) =>
 beforeEach(() => {
   vi.clearAllMocks();
   walletState.value = makeWallet();
-  vi.mocked(request.get).mockResolvedValue(mockGetResponse({ items: [] }));
+  vi.mocked(request.get).mockResolvedValue(mockGetResponse({
+    items: [],
+    transfers: [],
+    data: [],
+  }));
 });
 
 describe('WalletPage data states', () => {
@@ -99,7 +104,7 @@ describe('WalletPage data states', () => {
   });
 
   it('shows empty states when every region succeeds with no records', async () => {
-    walletState.value = makeWallet({ catalog: [], entitlements: [], receipts: [], balance: 0 });
+    walletState.value = makeWallet({ catalog: [], entitlements: [], receipts: [], balance: { ...EMPTY_CP_BALANCE, success: true, balance: 0, confirmed: 0 } });
 
     renderPage();
 
@@ -114,7 +119,7 @@ describe('WalletPage data states', () => {
       catalog: [],
       entitlements: [],
       receipts: [],
-      balance: 0,
+      balance: { ...EMPTY_CP_BALANCE, success: true, balance: 0, confirmed: 0 },
       errors: { balance: true, catalog: true, entitlements: true, receipts: true },
       status: 'error',
       failedRegions: ['balance', 'catalog', 'entitlements', 'receipts'],
@@ -148,7 +153,7 @@ describe('WalletPage data states', () => {
     expect(screen.queryByText('You have not unlocked anything yet.')).not.toBeInTheDocument();
   });
 
-  it('renders skeletons matching the final regions while loading', () => {
+  it('does not render page skeletons while loading', () => {
     walletState.value = makeWallet({
       loading: true,
       status: 'loading',
@@ -159,7 +164,7 @@ describe('WalletPage data states', () => {
 
     renderPage();
 
-    expect(document.querySelectorAll('[aria-hidden="true"].motion-safe\\:animate-pulse').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('[aria-hidden="true"].motion-safe\\:animate-pulse').length).toBe(0);
     expect(screen.queryByText('No standalone catalog items are available right now.')).not.toBeInTheDocument();
   });
 });
