@@ -124,6 +124,15 @@ const TARGET_FILES = [
   'src/shared/learning/components/CardDeckSurface.tsx',
   'src/shared/learning/blocks/CommandChallengeBlock.tsx',
   'src/shared/learning/blocks/TerminalExerciseBlock.tsx',
+  'src/features/student/pages/EarnPage.tsx',
+  'src/features/student/pages/ShopPage.tsx',
+  'src/features/student/pages/WalletPage.tsx',
+  'src/features/student/components/dashboard/DailyMissionCard.tsx',
+  'src/features/marketing/pages/public/CyberCoinPage.tsx',
+  'src/shared/components/domain/CpBalanceStatus.tsx',
+  'src/shared/components/domain/CpEarningMeter.tsx',
+  'src/shared/components/domain/CpShortfall.tsx',
+  'src/shared/learning/blocks/LabTaskBlock.tsx',
 ];
 
 const LEGACY_STYLE =
