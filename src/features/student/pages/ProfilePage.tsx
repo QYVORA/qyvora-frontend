@@ -23,6 +23,7 @@ import SectionCard from '@/shared/components/ui/SectionCard';
 import { useUserCredentials } from '../../../shared/hooks/useUserCredentials';
 import TrophyCabinet from '../../../shared/components/profile/TrophyCabinet';
 import type { ProfileSectionId } from '../../../shared/types/profile';
+import { publicProfileHref } from '@/shared/config/publicProfile';
 
 const Profile: React.FC = () => {
   const { username: paramUsername } = useParams<{ username?: string }>();
@@ -113,16 +114,19 @@ const Profile: React.FC = () => {
   usePageDataReady(!loading && !!profile);
   if (loading || !profile) return null;
 
+  const rankLabel = profile.rank || 'Operator';
+  const publicPath = publicProfileHref(profile.username);
+
   return (
     <div className="min-h-full bg-canvas">
       <SEO
         title={`@${profile.username}'s Profile`}
-        description={`View the operator profile, rank, and accomplishments of @${profile.username} on QYVORA. - ${profile.rank} | ${(profile.cp).toLocaleString()} CP earned.`}
+        description={`View the operator profile, rank, and accomplishments of @${profile.username} on QYVORA. - ${rankLabel} | ${(profile.cp).toLocaleString()} CP earned.`}
         noindex
       />
 
       <ProfileLayout handle={profile.username} showCredentials={isOwnProfile}>
-        <aside className="w-full min-w-0">
+        <aside className="w-full min-w-0 lg:self-stretch">
           <div className="w-full space-y-6 lg:sticky lg:top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]">
             <section id="profile-section-identity">
               <ProfileIdentityBlock
@@ -136,8 +140,8 @@ const Profile: React.FC = () => {
                   { label: 'Edit profile', onClick: () => setEditOpen(true), icon: <Edit3 className="h-4 w-4" /> },
                 ] : []}
                 showShare
-                showPublicView={isOwnProfile}
-                publicViewPath={`/@${profile.username}`}
+                showPublicView={isOwnProfile && Boolean(publicPath)}
+                publicViewPath={publicPath ?? undefined}
                 joinDate={profile.joinDate || undefined}
                 country={profile.country || undefined}
                 website={profile.website || undefined}
@@ -152,7 +156,7 @@ const Profile: React.FC = () => {
             </section>
 
             <RankLevelCard
-              rank={profile.rank}
+              rank={rankLabel}
               tierId={profile.progression?.tierId}
               lifetimeXp={profile.lifetimeXp}
               nextRank={profile.progression?.next?.name}
@@ -185,7 +189,7 @@ const Profile: React.FC = () => {
           <section id="profile-section-stats">
             <ProfileMetricsStrip metrics={[
               { icon: <CpLogo className="h-4 w-4" />, value: profile.cp.toLocaleString(), accent: true, label: 'CP' },
-              { icon: <User className="h-4 w-4" />, value: profile.rank, label: 'Rank' },
+              { icon: <User className="h-4 w-4" />, value: rankLabel, label: 'Rank' },
               { icon: <Bug className="h-4 w-4" />, value: profile.labsCompleted, label: 'Labs' },
               { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
               { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },

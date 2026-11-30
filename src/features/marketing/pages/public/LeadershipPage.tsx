@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ProfileLink from '@/shared/components/profile/ProfileLink';
 import { ArrowUpRight, MapPin, Users } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import PageHeader from '@/shared/components/ui/PageHeader';
@@ -53,12 +54,12 @@ const LeaderCard = ({ member }: { member: TeamMember }) => (
       <div className="mt-auto pt-4">
         <div className="flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
           {member.handle ? (
-            <Link
-              to={`/@${member.handle}`}
+            <ProfileLink
+              handle={member.handle}
               className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent transition-colors hover:text-text-primary"
             >
               {LEADERSHIP_PAGE_COPY.profileAction} <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            </ProfileLink>
           ) : (
             <span />
           )}

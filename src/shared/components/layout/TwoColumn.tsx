@@ -24,7 +24,14 @@ const SPLIT_CLASS: Record<TwoColumnSplit, string> = {
  * Children must carry `min-w-0`; the caller stacks them in DOM order.
  */
 const TwoColumn: React.FC<TwoColumnProps> = ({ split, children, className }) => (
-  <div className={cn('grid grid-cols-1 items-start gap-6', SPLIT_CLASS[split], className)}>
+  <div
+    className={cn(
+      'grid grid-cols-1 gap-6',
+      split === 'profile' ? 'items-start lg:items-stretch' : 'items-start',
+      SPLIT_CLASS[split],
+      className,
+    )}
+  >
     {children}
   </div>
 );

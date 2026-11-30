@@ -1,9 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { IconArrowLeft } from '@/shared/components/icons';
 import { User, TrendingUp, Calendar } from 'lucide-react';
 import NotFoundPage from '@/shared/pages/NotFoundPage';
 import request from '@/core/services/request';
+import { fetchPublicProfile } from '@/core/services/cp';
+import {
+  isPublicHandleFormatValid,
+  isReservedPublicHandle,
+  normalizePublicHandle,
+  publicProfilePath,
+} from '@/shared/config/publicProfile';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import SEO from '@/shared/components/SEO';
 import { buildPersonProfile, toAbsoluteUrl } from '@/shared/seo/schema';
@@ -20,32 +27,57 @@ import ActivityTimeline from '@/shared/components/profile/ActivityTimeline';
 import CoursesModule from '@/shared/components/profile/CoursesModule';
 import TrophyCabinet from '@/shared/components/profile/TrophyCabinet';
 import SectionCard from '@/shared/components/ui/SectionCard';
+import type { PublicProfileResponse } from '@/core/services/responseSchemas';
 import type { ProfileData, ProfileApiResponse, CompletedRoom, ProfileSectionId } from '@/shared/types/profile';
 
 const PublicProfile: React.FC = () => {
-  const { handle: rawHandle } = useParams<{ handle: string }>();
+  const { handle: routeParam } = useParams<{ handle: string }>();
+  const rawHandle = routeParam ?? '';
+  const decodedHandle = (() => {
+    try {
+      return decodeURIComponent(rawHandle);
+    } catch {
+      return rawHandle;
+    }
+  })();
+  const handle = normalizePublicHandle(decodedHandle);
+  const canonicalPath = publicProfilePath(handle);
+  const needsRedirect = Boolean(handle) && decodedHandle !== `@${handle}`;
+  const isValidHandle =
+    Boolean(handle) && isPublicHandleFormatValid(handle) && !isReservedPublicHandle(handle);
 
-  const isValidHandle = rawHandle && rawHandle.startsWith('@');
-  const handle = isValidHandle ? rawHandle.slice(1) : '';
-
-  const [profileApi, setProfileApi] = useState<ProfileApiResponse | null>(null);
+  const [profileApi, setProfileApi] = useState<PublicProfileResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [activityDates, setActivityDates] = useState<Record<string, number>>({});
-  usePageDataReady(!loading);
+  usePageDataReady(!loading || needsRedirect || !isValidHandle);
 
   useEffect(() => {
-    if (!handle) { setNotFound(true); setLoading(false); return; }
+    if (!isValidHandle || needsRedirect) {
+      setNotFound(!needsRedirect);
+      setLoading(false);
+      return;
+    }
     let mounted = true;
-    request.get(`/public/users/${encodeURIComponent(handle)}`)
-      .then((res) => { if (mounted) setProfileApi(res.data || null); })
+    setProfileApi(null);
+    setNotFound(false);
+    fetchPublicProfile(handle)
+      .then((response) => {
+        if (!mounted) return;
+        if (response.success === false || (!response.id && !response.handle && !response.name)) {
+          setProfileApi(null);
+          setNotFound(true);
+          return;
+        }
+        setProfileApi(response);
+      })
       .catch(() => { if (mounted) setNotFound(true); })
       .finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
-  }, [handle]);
+  }, [handle, isValidHandle, needsRedirect]);
 
   useEffect(() => {
-    if (!handle) return;
+    if (!handle || !isValidHandle || needsRedirect) return;
     let mounted = true;
     request.get<{ activityDates?: unknown }>(`/public/users/${encodeURIComponent(handle)}/activity-calendar?days=365`)
       .then((res) => {
@@ -59,7 +91,7 @@ const PublicProfile: React.FC = () => {
       })
       .catch(() => { /* ignore */ });
     return () => { mounted = false; };
-  }, [handle]);
+  }, [handle, isValidHandle, needsRedirect]);
 
   const profile = useMemo<ProfileData | null>(() => {
     if (!profileApi) return null;
@@ -127,6 +159,7 @@ const PublicProfile: React.FC = () => {
     return sections;
   }, [profile, activityDates]);
 
+  if (needsRedirect) return <Navigate to={canonicalPath} replace />;
   if (!isValidHandle) return <NotFoundPage />;
   if (loading) return null;
   if (notFound || !profile) {
@@ -145,6 +178,8 @@ const PublicProfile: React.FC = () => {
       </div>
     );
   }
+
+  const rankLabel = profile.rank || 'Operator';
 
   return (
     <div className="min-h-dvh w-full bg-canvas">
@@ -166,7 +201,7 @@ const PublicProfile: React.FC = () => {
       />
 
       <ProfileLayout handle={profile.username} clearTopbar>
-        <aside className="w-full min-w-0">
+        <aside className="w-full min-w-0 lg:self-stretch">
           <div className="w-full space-y-6 lg:sticky lg:top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]">
             <section id="profile-section-identity">
               <ProfileIdentityBlock
@@ -193,7 +228,7 @@ const PublicProfile: React.FC = () => {
             </section>
 
             <RankLevelCard
-              rank={profile.rank}
+              rank={rankLabel}
               tierId={profile.progression?.tierId}
               lifetimeXp={profile.lifetimeXp}
               nextRank={profile.progression?.next?.name}
@@ -212,7 +247,7 @@ const PublicProfile: React.FC = () => {
           <section id="profile-section-stats">
             <ProfileMetricsStrip metrics={[
               { icon: <CpLogo className="h-4 w-4" />, value: profile.cp.toLocaleString(), accent: true, label: 'CP' },
-              { icon: <User className="h-4 w-4" />, value: profile.rank, label: 'Rank' },
+              { icon: <User className="h-4 w-4" />, value: rankLabel, label: 'Rank' },
               { icon: <QyvoraMark purpose="metric" />, value: profile.labsCompleted, label: 'Labs' },
               { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
               { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },

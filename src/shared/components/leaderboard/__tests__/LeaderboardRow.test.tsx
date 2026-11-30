@@ -37,4 +37,29 @@ describe('LeaderboardRow domain values', () => {
 
     expect(screen.getByRole('img', { name: '7 day streak' })).toBeInTheDocument();
   });
+
+  it('keeps valid handles clickable with a normalized profile path', () => {
+    render(
+      <MemoryRouter>
+        <LeaderboardRow entry={entry} user={null} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/@op4');
+  });
+
+  it('renders invalid handles as plain text with a rank label fallback', () => {
+    render(
+      <MemoryRouter>
+        <LeaderboardRow
+          entry={{ ...entry, hackerHandle: 'alhassan osman', name: 'Alhassan Osman', rankLabel: '' }}
+          user={null}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByText('alhassan osman')).toBeInTheDocument();
+    expect(screen.getAllByText('Operator').length).toBeGreaterThan(0);
+  });
 });

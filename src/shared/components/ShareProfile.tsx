@@ -3,12 +3,13 @@ import { Share2, X, Linkedin, MessageCircle, Mail } from 'lucide-react';
 import { BrandXIcon, IconCheck } from '@/shared/components/icons';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
+import { publicProfilePath } from '@/shared/config/publicProfile';
 
 const ShareProfile = ({ handle }: { handle: string }) => {
   const [open, setOpen] = useState(false);
   const { copied, copy } = useCopyToClipboard();
 
-  const profileUrl = `${window.location.origin}/@${encodeURIComponent(handle)}`;
+  const profileUrl = `${window.location.origin}${publicProfilePath(handle)}`;
   const shareText = `Check out ${handle}'s cybersecurity operator profile on QYVORA`;
 
   const platforms = [
