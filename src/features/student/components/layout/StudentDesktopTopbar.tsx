@@ -1,5 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Award, BookOpen, Home, Search, ShieldCheck, Swords, Terminal as TerminalIcon } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Coins,
+  Home,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Store,
+  Swords,
+  Terminal as TerminalIcon,
+  Wallet,
+} from 'lucide-react';
 import request from '@/core/services/request';
 import { useAuth } from '@/core/contexts/AuthContext';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
@@ -16,6 +28,13 @@ interface StudentDesktopTopbarProps {
   mobileMenuOpen?: boolean;
 }
 
+const CP_ROUTES = [
+  '/dashboard/earn',
+  '/dashboard/shop',
+  '/dashboard/wallet',
+  '/dashboard/marketplace',
+] as const;
+
 const DASHBOARD_ITEMS: NavItem[] = [
   { key: 'dashboard', label: 'Dashboard', to: '/dashboard', icon: Home },
   { key: 'labs', label: 'Labs', to: '/dashboard/labs', icon: BookOpen },
@@ -30,6 +49,17 @@ const DASHBOARD_ITEMS: NavItem[] = [
   },
   { key: 'certificates', label: 'Certificates', to: '/dashboard/certificates', icon: Award },
   {
+    key: 'cp',
+    label: 'CP',
+    icon: Coins,
+    children: [
+      { label: 'Earn', to: '/dashboard/earn', icon: Coins },
+      { label: 'Shop', to: '/dashboard/shop', icon: ShoppingBag },
+      { label: 'Wallet', to: '/dashboard/wallet', icon: Wallet },
+      { label: 'Marketplace', to: '/dashboard/marketplace', icon: Store },
+    ],
+  },
+  {
     key: 'develop',
     label: 'Develop',
     icon: TerminalIcon,
@@ -40,7 +70,13 @@ const DASHBOARD_ITEMS: NavItem[] = [
   },
 ];
 
+const matchesRoute = (pathname: string, to: string) =>
+  pathname === to || pathname.startsWith(`${to}/`);
+
 const isActive = (item: NavItem, pathname: string) => {
+  if (item.key === 'cp') {
+    return CP_ROUTES.some((route) => matchesRoute(pathname, route));
+  }
   if (item.key === 'labs') {
     return pathname.startsWith('/dashboard/labs') || pathname.startsWith('/dashboard/courses');
   }
@@ -98,7 +134,7 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
         logoLabel="QYVORA dashboard"
         rightSlot={
           <>
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <TopbarSearch />
             </div>
             <button
@@ -107,7 +143,7 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
               aria-label="Open search"
               aria-controls="student-search-results"
               title="Search Labs"
-              className={`${topbarTileClass} lg:hidden`}
+              className={`${topbarTileClass} xl:hidden`}
             >
               <Search className="h-6 w-6 shrink-0" aria-hidden="true" />
             </button>

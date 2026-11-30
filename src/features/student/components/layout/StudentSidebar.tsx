@@ -76,6 +76,17 @@ const NAV_ROWS: NavRow[] = [
     ],
   },
   {
+    key: 'cp',
+    label: 'CP',
+    icon: Coins,
+    children: [
+      { key: 'earn', label: 'Earn', to: '/dashboard/earn' },
+      { key: 'shop', label: 'Shop', to: '/dashboard/shop' },
+      { key: 'wallet', label: 'Wallet', to: '/dashboard/wallet' },
+      { key: 'marketplace', label: 'Marketplace', to: '/dashboard/marketplace' },
+    ],
+  },
+  {
     key: 'account',
     label: 'Account',
     icon: User,
@@ -83,7 +94,6 @@ const NAV_ROWS: NavRow[] = [
       { key: 'profile', label: 'Profile', to: '/dashboard/profile' },
       { key: 'certificates', label: 'Certificates', to: '/dashboard/certificates' },
       { key: 'notifications', label: 'Notifications', to: '/dashboard/notifications', badgeKey: 'notifications' },
-      { key: 'marketplace', label: 'Marketplace', to: '/dashboard/marketplace' },
       { key: 'settings', label: 'Settings', to: '/dashboard/settings' },
     ],
   },

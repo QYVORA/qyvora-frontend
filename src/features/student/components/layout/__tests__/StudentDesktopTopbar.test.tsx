@@ -36,9 +36,9 @@ vi.mock('@/features/student/hooks/useStudentOverview', () => ({
   default: () => ({ data: { xpSummary: { streakDays: 12, progression: { rank: 'Operator' } } } }),
 }));
 
-const renderTopbar = () =>
+const renderTopbar = (path: string = '/dashboard') =>
   render(
-    <MemoryRouter initialEntries={['/dashboard']}>
+    <MemoryRouter initialEntries={[path]}>
       <StudentDesktopTopbar />
     </MemoryRouter>,
   );
@@ -48,7 +48,7 @@ beforeEach(() => {
 });
 
 describe('StudentDesktopTopbar', () => {
-  it('renders the logo, breadcrumb and five primary destinations', () => {
+  it('renders the logo, breadcrumb and six primary destinations', () => {
     renderTopbar();
 
     const logo = screen.getByRole('link', { name: /QYVORA dashboard/i });
@@ -61,6 +61,7 @@ describe('StudentDesktopTopbar', () => {
     expect(screen.getByRole('button', { name: /Practice/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Certificates/i })).toHaveAttribute('href', '/dashboard/certificates');
     expect(screen.getByRole('button', { name: /Develop/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^CP$/i })).toBeInTheDocument();
   });
 
   it('keeps the streak, fullscreen, notifications and profile inside the account menu', async () => {
@@ -105,5 +106,27 @@ describe('StudentDesktopTopbar', () => {
     await user.click(develop);
     expect(develop).toHaveAttribute('aria-expanded', 'false');
     await waitFor(() => expect(screen.queryByRole('menuitem', { name: /Terminal/i })).not.toBeInTheDocument());
+  });
+
+  it('opens the CP group with Earn, Shop, Wallet and Marketplace', async () => {
+    const user = userEvent.setup();
+    renderTopbar('/dashboard');
+
+    const cp = screen.getByRole('button', { name: /^CP$/i });
+    expect(cp).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(cp);
+
+    expect(cp).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('menuitem', { name: 'Earn' })).toHaveAttribute('href', '/dashboard/earn');
+    expect(screen.getByRole('menuitem', { name: 'Shop' })).toHaveAttribute('href', '/dashboard/shop');
+    expect(screen.getByRole('menuitem', { name: 'Wallet' })).toHaveAttribute('href', '/dashboard/wallet');
+    expect(screen.getByRole('menuitem', { name: 'Marketplace' })).toHaveAttribute('href', '/dashboard/marketplace');
+  });
+
+  it('marks the CP group active on nested CP paths', () => {
+    renderTopbar('/dashboard/earn/history');
+
+    expect(screen.getByRole('button', { name: /^CP$/i })).toHaveClass('text-text-primary');
   });
 });
