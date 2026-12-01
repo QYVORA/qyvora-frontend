@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import FinalCtaCard from '../FinalCtaCard';
 
 describe('FinalCtaCard', () => {
-  it('renders a full-width rounded card with one primary action', () => {
+  it('renders the landing-page CTA scene and one primary action', () => {
     const { container } = render(
       <MemoryRouter>
         <FinalCtaCard
@@ -22,8 +22,9 @@ describe('FinalCtaCard', () => {
     expect(root).toHaveClass('wc-cta', 'w-full');
     const card = root.firstElementChild as HTMLElement;
     expect(card).toHaveClass('w-full', 'rounded-2xl');
+    expect(card).toHaveClass('min-h-[360px]', 'md:min-h-[400px]');
     expect(card.className).not.toMatch(/max-w-/);
-    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('img')).toHaveAttribute('aria-hidden', 'true');
 
     const primary = screen.getByRole('link', { name: 'Browse labs' });
     expect(primary).toHaveAttribute('href', '/learn?tab=labs');

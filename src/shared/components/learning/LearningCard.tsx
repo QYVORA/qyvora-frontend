@@ -32,6 +32,8 @@ export interface LearningCardProps {
   progress?: number;
   image?: string;
   imageAlt?: string;
+  /** Official programme artwork used as the slanted background in card media. */
+  heroArtSrc?: string;
   icon?: React.ReactNode;
   tags?: string[];
   accessLabel?: string;
@@ -95,6 +97,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   progress,
   image,
   imageAlt = '',
+  heroArtSrc,
   icon,
   tags,
   accessLabel,
@@ -211,7 +214,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           height={compact ? 96 : 400}
           loading="lazy"
           decoding="async"
-          className={compact ? 'h-full w-full object-contain' : 'h-full w-full object-contain p-6 sm:p-8 transition-transform duration-500 ease-[var(--ease-smooth)] group-hover/card:scale-[1.03]'}
+          className={compact ? 'h-full w-full object-contain' : 'h-full w-full object-contain p-3 sm:p-4'}
         />
       );
     }
@@ -225,7 +228,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     return null;
   };
 
-  const hasArtwork = Boolean(badge || artworkSrc || icon);
+  const hasArtwork = Boolean(badge || artworkSrc || icon || heroArtSrc);
 
   if (isExpanded) {
     const expandedContent = (
@@ -338,7 +341,17 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-surface-raised"
           style={artworkStageStyle(accentColor)}
         >
-          {renderArtwork(false)}
+          {heroArtSrc && (
+            <img
+              src={heroArtSrc}
+              alt=""
+              aria-hidden="true"
+              className="learning-hero-art"
+            />
+          )}
+          <div className="relative z-content-raised h-full w-full">
+            {renderArtwork(false)}
+          </div>
           {owned && (
             <span className="absolute top-3 right-3 z-raised rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
               Owned

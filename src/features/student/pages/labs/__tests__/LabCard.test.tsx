@@ -67,7 +67,9 @@ describe('LabCard', () => {
 
   it('gives the image stage a muted gradient themed to the badge accent', () => {
     renderCard({ accentColor: '#FBBF24' });
-    const stage = screen.getByRole('link').querySelector('img')?.parentElement;
+    const stage = Array.from(screen.getByRole('link').querySelectorAll('div')).find((element) =>
+      element.className.includes('aspect-[16/9]'),
+    );
     const style = stage?.getAttribute('style') ?? '';
 
     const alphas = Array.from(style.matchAll(/rgba\(251, 191, 36, 0\.(\d+)\)/g), (match) => Number(match[1]));

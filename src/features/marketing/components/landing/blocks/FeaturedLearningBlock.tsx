@@ -70,8 +70,14 @@ const FeaturedLearningBlock: React.FC = () => {
             interactive
             className="relative flex min-h-[320px] flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-border-subtle bg-surface p-6 md:col-span-2 md:p-8"
           >
+            <img
+              src={BOOTCAMPS.hpb.logo}
+              alt=""
+              aria-hidden="true"
+              className="learning-hero-art"
+            />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
-              <div className="absolute bottom-8 right-8 hidden h-48 w-48 md:block">
+              <div className="absolute bottom-4 right-8 hidden h-64 w-64 md:block">
                 <HpbAvatar variant="phase5" className="h-full w-full opacity-90" />
               </div>
             </div>
@@ -114,13 +120,14 @@ const FeaturedLearningBlock: React.FC = () => {
             title={LANDING_FEATURED_LEARNING_COPY.qoseTitle}
             description={LANDING_FEATURED_LEARNING_COPY.qoseDescription(QOSE_PHASES.length, QOSE_ROOM_COUNT)}
             to={BOOTCAMPS.qose.path}
+            heroArtSrc={BOOTCAMPS.qose.logo}
             badge={
               <img
                 src={BOOTCAMPS.qose.logo}
                 alt=""
                 width={BOOTCAMPS.qose.logoWidth}
                 height={BOOTCAMPS.qose.logoHeight}
-                className="h-16 w-16 object-contain"
+                className="h-32 w-32 object-contain sm:h-36 sm:w-36"
               />
             }
             badgeText={BOOTCAMPS.qose.statusLabel}
@@ -204,7 +211,7 @@ const FeaturedLearningBlock: React.FC = () => {
 
           {/* Cyber Points */}
           <Card to="/cp" interactive className="flex min-h-[240px] flex-col gap-3 p-6 md:col-span-2">
-            <span className="flex aspect-[16/9] w-14 items-center justify-center">
+            <span className="flex aspect-[16/9] w-24 items-center justify-center md:w-32">
               <CpLogo className="h-full w-auto object-contain" />
             </span>
             <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.cyberPointsLabel}</p>

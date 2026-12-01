@@ -42,8 +42,9 @@ repo. `vite-plugin-webp-conversion` has nothing left to convert in dev, so the
 committed `.webp` are the source of truth.
 
 `FinalCtaCard` owns the final CTA pattern. Its path is
-`src/shared/components/marketing/FinalCtaCard.tsx`. The background variant owns
-one `wc-cta` wrapper, one `bg-canvas/70` scrim, and a 360px minimum height.
+`src/shared/components/marketing/FinalCtaCard.tsx`. Every instance defaults to
+the shared final CTA scene with one `wc-cta` wrapper, one `bg-canvas/70` scrim,
+and a 360px/400px responsive minimum height.
 `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy
 their markup or flatten the card into a strip. Use `FinalCtaCard` for new work.
 

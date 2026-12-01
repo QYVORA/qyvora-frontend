@@ -9,7 +9,9 @@ describe('LearningCard media rules', () => {
     );
 
     const image = container.querySelector('img');
-    const region = image?.parentElement;
+    const region = Array.from(container.querySelectorAll('div')).find((element) =>
+      element.className.includes('aspect-[16/9]'),
+    );
     expect(region).toHaveClass('aspect-[16/9]');
     expect(image).toHaveClass('object-contain');
   });

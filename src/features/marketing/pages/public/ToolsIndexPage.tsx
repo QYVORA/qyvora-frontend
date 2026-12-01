@@ -139,21 +139,26 @@ const ToolsIndexPage: React.FC = () => {
 
         <div ref={resultsRef} className="mt-8 scroll-mt-24 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" tabIndex={-1}>
           {filtered.map((tool) => (
-            <Card key={tool.path} to={tool.path} interactive className="flex h-full flex-col gap-5 p-6">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center">
-                    {tool.logo ? (
-                      <img
-                        src={tool.logo}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <Library className="h-7 w-7 text-accent" aria-hidden="true" />
-                    )}
-                  </span>
+            <Card key={tool.path} to={tool.path} interactive className="flex h-full flex-col gap-0 p-0">
+              <div className="relative mb-5 flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-b border-border-subtle bg-surface-raised px-6 py-4">
+                {tool.logo ? (
+                  <>
+                    <img src={tool.logo} alt="" aria-hidden="true" className="learning-hero-art" />
+                    <img
+                      src={tool.logo}
+                      alt=""
+                      aria-hidden="true"
+                      className="relative z-content-raised max-h-full w-[min(70%,16rem)] object-contain"
+                    />
+                  </>
+                ) : (
+                  <Library className="relative z-content-raised h-16 w-16 text-accent" aria-hidden="true" />
+                )}
+                <ReadinessBadge status={getToolReadiness(tool.slug)} className="absolute right-3 top-3 z-raised" />
+              </div>
+
+              <div className="flex min-h-0 flex-1 flex-col gap-4 px-6 pb-6">
+                <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="text-lg font-bold tracking-tight text-text-primary">
                       {tool.title}
@@ -161,15 +166,14 @@ const ToolsIndexPage: React.FC = () => {
                     <span className="type-meta text-text-tertiary">{tool.name}</span>
                   </div>
                 </div>
-                <ReadinessBadge status={getToolReadiness(tool.slug)} className="shrink-0" />
+
+                <p className="type-body-sm flex-1 line-clamp-3">{tool.desc}</p>
+
+                <span className="flex min-h-[48px] items-center gap-1.5 border-t border-border-subtle pt-3 text-sm font-bold text-accent">
+                  {TOOLS_INDEX_PAGE_COPY.docsAction}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
-
-              <p className="type-body-sm flex-1 line-clamp-3">{tool.desc}</p>
-
-              <span className="flex items-center gap-1.5 pt-1 text-sm font-bold text-accent">
-                {TOOLS_INDEX_PAGE_COPY.docsAction}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
             </Card>
           ))}
         </div>

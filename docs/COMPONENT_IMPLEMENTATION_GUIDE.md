@@ -198,8 +198,8 @@ Defaults for `FinalCtaCard`:
 - Primary CTA: required. One `Button`. Use `primaryHref` for links. Use `onPrimaryClick` for dialog actions. Keep the label on one line unless it needs `wrap`.
 - Destination: `primaryHref` must be a live route, an `http(s)` URL, `mailto:`, or `tel:`. `primaryHref="#"` is not allowed.
 - Secondary CTA: omitted by default.
-- Media: none by default. Public pages may pass the shared `final-cta-dobia` scene as `background`.
-- Background variant: one image, one `bg-canvas/70` scrim, `min-h-[360px] md:min-h-[400px]`, and generous vertical padding. Do not add another scrim or overlay.
+- Media: the shared `final-cta-dobia` scene is the default for every public page. A specific approved scene can be passed through `background` when the page has a verified reason.
+- Background: one image, one `bg-canvas/70` scrim, `min-h-[360px] md:min-h-[400px]`, and generous vertical padding. Do not add another scrim or overlay.
 - Badge or icon: none by default.
 - Alignment: left for the compact variant. The background variant centers from `md`.
 - Padding: `var(--app-card-pad)` for the compact variant. The background variant owns its own padding.

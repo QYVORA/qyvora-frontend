@@ -1,4 +1,5 @@
 import React from 'react';
+import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
 import { cn } from '@/shared/utils/cn';
@@ -17,7 +18,7 @@ interface FinalCtaCardProps {
   secondaryHref?: string;
   secondaryIcon?: React.ReactNode;
   secondaryTrailingIcon?: React.ReactNode;
-  /** Optional shared mapped scene. Keep the default media-less card for references. */
+  /** Shared mapped scene; defaults to the landing-page artwork and treatment. */
   background?: string;
 }
 
@@ -34,7 +35,7 @@ const destinationFor = (target: string): Destination | null => {
 
 /**
  * Single final action for public pages. Always one Card and one primary Button.
- * A shared mapped scene is optional; the default card stays media-less.
+ * The default mapped scene and dimensions match the landing page CTA.
  */
 export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   title,
@@ -49,7 +50,7 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   secondaryHref,
   secondaryIcon,
   secondaryTrailingIcon,
-  background,
+  background = finalCtaDobia,
 }) => {
   const primary = onPrimaryClick
     ? { onClick: onPrimaryClick }

@@ -104,7 +104,7 @@ const PublicHeroBand: React.FC<PublicHeroBandProps> = ({
             {description && (
               <p
                 id={descriptionId}
-                className="wc-prose text-sm leading-7 text-text-secondary md:text-base"
+                className="wc-prose public-hero-description text-sm leading-7 text-text-secondary md:text-base"
               >
                 {description}
               </p>

@@ -110,6 +110,7 @@ const LearnPage: React.FC = () => {
             title={bootcamp.name}
             description={bootcamp.tagline}
             to={bootcamp.path}
+            heroArtSrc={bootcamp.logo}
             badgeText={bootcamp.acronym === 'HPB' ? 'Foundation' : 'Advanced'}
             duration={bootcamp.facts.find((fact) => fact.label === 'Duration')?.value}
             modulesCount={bootcamp.phases.length}

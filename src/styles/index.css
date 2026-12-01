@@ -907,6 +907,9 @@
     height: auto;
     min-height: 320px;
   }
+  .public-hero-band .public-hero-description {
+    margin-inline: 0 auto;
+  }
   @media (min-width: 640px) {
     .public-hero-band { height: auto; min-height: 380px; }
   }

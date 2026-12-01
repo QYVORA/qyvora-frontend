@@ -389,7 +389,7 @@ Shared title primitive for student/admin dashboards and excluded utility, legal,
 
 **Implementation**: `src/shared/components/marketing/FinalCtaCard.tsx`
 
-`FinalCtaCard` is the single final-CTA owner. It owns one centered `wc-cta` wrapper and gives the `background` variant a full composition with a scrim and a 360px minimum height. Pass the shared scene as `background`. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed.
+`FinalCtaCard` is the single final-CTA owner. It owns one centered `wc-cta` wrapper and defaults to the landing page's shared background, scrim, and 360px/400px responsive minimum height. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed.
 
 ---
 

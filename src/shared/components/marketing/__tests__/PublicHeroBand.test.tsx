@@ -34,6 +34,7 @@ describe('PublicHeroBand', () => {
     expect(header).toHaveAttribute('aria-labelledby', heading.id);
     expect(stack?.className).toContain('items-start');
     expect(stack?.className).toContain('text-left');
+    expect(description).toHaveClass('public-hero-description');
     expect(actionRow).toHaveClass('justify-start');
     expect(actionRow).not.toHaveClass('justify-center');
     expect(heading.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeGreaterThan(0);
