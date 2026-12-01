@@ -15,7 +15,7 @@ export const BETA_PAGE_SEO = {
 
 export const BETA_PAGE_COPY = {
   linkLabel: 'Beta',
-  kicker: 'QYVORA · Beta',
+  kicker: 'Beta',
   title: "Explore what we're building.",
   description:
     'A product discovery page for QYVORA products currently in Beta. Beta status is taken from the official product registry.',

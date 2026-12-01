@@ -2,21 +2,19 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Bug, ShieldCheck, Globe } from 'lucide-react';
 import { UNIFIED_LABS, LAB_FORMAT_SHORT_LABELS } from '@/features/student/data/labs';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
-import { PHASES } from '@/features/marketing/data/learnData';
-import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
+import { BOOTCAMP_LIST } from '@/features/marketing/content/bootcampData';
 import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
-import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
-import PageHero from '@/shared/components/ui/PageHero';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import UnderlineTabs from '@/shared/components/ui/UnderlineTabs';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import SEO from '@/shared/components/SEO';
 import Button from '@/shared/components/ui/Button';
 import CpLogo from '@/shared/components/CpLogo';
+import { cn } from '@/shared/utils/cn';
 
 type TabId = 'labs' | 'bootcamp' | 'simulations' | 'cp';
 
@@ -29,26 +27,31 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
 
 const TAB_CTA_LABELS: Record<TabId, string> = {
   labs: 'Browse labs',
-  bootcamp: 'Explore QOSE',
+  bootcamp: 'Compare bootcamps',
   simulations: 'Open simulations',
   cp: 'About CyberPoints',
 };
 
 const SUGGESTED_CTA: Record<TabId, string> = {
   labs: '/register',
-  bootcamp: '/qose',
+  bootcamp: '/hpb',
   simulations: '/simulations',
   cp: '/cp',
 };
 
+const COMPARISON_ROWS = [
+  { label: 'Level', hpb: 'Beginner', qose: 'Advanced' },
+  { label: 'Timeline', hpb: '6 weeks', qose: '3 months' },
+  { label: 'Entry', hpb: 'No prior security background', qose: 'HPB or equivalent grounding' },
+  { label: 'Outcome', hpb: 'Security foundations', qose: 'Entry-level practitioner' },
+];
+
 const TAB_IDS = TABS.map((tab) => tab.id);
-const QOSE_PHASES = QOSE_BOOTCAMP_CONFIG.phases;
-const QOSE_ROOM_COUNT = QOSE_PHASES.reduce((total, phase) => total + phase.rooms.length, 0);
 
 /**
  * LearnPage — the public learning discovery hub. Tabs surface each content
- * type with real items. Cards link to the item's destination; the footer CTA
- * is the single primary action for the active tab.
+ * type with real items. Bootcamps are presented as two peer programmes with a
+ * shared comparison and curriculum preview.
  */
 const LearnPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -57,79 +60,125 @@ const LearnPage: React.FC = () => {
     TAB_IDS.includes(initialTab as TabId) ? (initialTab as TabId) : 'labs',
   );
 
-  const renderItems = () => {
-    switch (active) {
-      case 'labs':
-        return UNIFIED_LABS.map((lab) => (
+  const renderLabItems = () =>
+    UNIFIED_LABS.map((lab) => (
+      <LearningCard
+        key={lab.id}
+        id={lab.id}
+        type="lab"
+        title={lab.title}
+        description={shortDescription(lab.description)}
+        to={lab.route}
+        difficulty={lab.difficulty}
+        accentColor={lab.accentColor}
+        cpReward={lab.cpReward}
+        lessonsCount={lab.lessonsCount}
+        duration={lab.estimatedMinutes !== undefined ? `${lab.estimatedMinutes} min` : undefined}
+        tags={[
+          LAB_FORMAT_SHORT_LABELS[lab.format],
+          ...(lab.isPremium ? ['Premium'] : []),
+        ]}
+        accessLabel={lab.accessLabel}
+        price={lab.unlockPrice !== undefined ? `${lab.unlockPrice} CP` : undefined}
+        isFree={!lab.isPremium}
+        isPremium={lab.isPremium}
+        actionLabel={lab.isPremium ? 'Unlock lab' : 'View lab'}
+      />
+    ));
+
+  const renderBootcampPanel = () => (
+    <div className="space-y-8">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
+          <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Bootcamps</p>
+          <h2 className="type-h2 mt-2 text-text-primary">Two programmes, one progression</h2>
+          <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+            HPB builds the foundations. QOSE turns those foundations into structured offensive security practice. Choose the stage that matches where you are now.
+          </p>
+        </div>
+        <Button to="/qose" variant="secondary">
+          Explore QOSE
+        </Button>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {BOOTCAMP_LIST.map((bootcamp) => (
           <LearningCard
-            key={lab.id}
-            id={lab.id}
-            type="lab"
-            title={lab.title}
-            description={shortDescription(lab.description)}
-            to={lab.route}
-            difficulty={lab.difficulty}
-            accentColor={lab.accentColor}
-            cpReward={lab.cpReward}
-            lessonsCount={lab.lessonsCount}
-            duration={lab.estimatedMinutes !== undefined ? `${lab.estimatedMinutes} min` : undefined}
-            tags={[LAB_FORMAT_SHORT_LABELS[lab.format]]}
-            actionLabel="View lab"
-          />
-        ));
-      case 'bootcamp':
-        return [
-          <LearningCard
-            key="qose"
+            key={bootcamp.id}
+            id={bootcamp.id}
             type="bootcamp"
-            title={BOOTCAMPS.qose.name}
-            description={BOOTCAMPS.qose.tagline}
-            to={BOOTCAMPS.qose.path}
-            badgeText={BOOTCAMPS.qose.statusLabel}
-            duration={'12 weeks · Online'}
-            lessonsCount={QOSE_ROOM_COUNT}
-            modulesCount={QOSE_PHASES.length}
-            image={BOOTCAMPS.qose.logo}
-            imageAlt={BOOTCAMPS.qose.logoAlt}
-            actionLabel={'Explore QOSE'}
-          />,
-          ...QOSE_PHASES.map((phase, index) => (
-            <LearningCard
-              key={phase.id}
-              type="bootcamp"
-              title={`Phase ${index + 1}: ${phase.title}`}
-              description={phase.rooms[0]?.moduleTitle ?? phase.codename}
-              to={BOOTCAMPS.qose.path}
-              badgeText={phase.codename}
-              lessonsCount={phase.rooms.length}
-              actionLabel={'View rooms'}
-            />
-          )),
-          ...PHASES.map((phase) => {
-            const hpbVariant = `phase${Number(phase.id)}` as HpbVariant;
-            return (
-              <Card key={phase.id} to="/hpb" interactive className="flex min-h-[190px] flex-col gap-3 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden">
-                    <HpbAvatar variant={hpbVariant} className="h-full w-auto max-h-full max-w-full object-contain" />
-                  </div>
-                  <span className="type-meta">Phase {phase.id}</span>
+            title={bootcamp.name}
+            description={bootcamp.tagline}
+            to={bootcamp.path}
+            badgeText={bootcamp.acronym === 'HPB' ? 'Foundation' : 'Advanced'}
+            duration={bootcamp.facts.find((fact) => fact.label === 'Duration')?.value}
+            modulesCount={bootcamp.phases.length}
+            image={bootcamp.logo}
+            imageAlt={bootcamp.logoAlt}
+            actionLabel={bootcamp.acronym === 'HPB' ? 'View HPB' : 'Explore QOSE'}
+          />
+        ))}
+      </div>
+
+      <Card className="overflow-hidden">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {COMPARISON_ROWS.map((row, index) => (
+            <div
+              key={row.label}
+              className={cn(
+                'min-w-0 px-4 py-4',
+                index > 0 && 'border-t border-border-subtle sm:border-t-0',
+                index > 0 && 'sm:border-l',
+                index === 2 && 'sm:border-t sm:border-l-0 lg:border-t-0',
+                index === 3 && 'sm:border-l',
+              )}
+            >
+              <dt className="text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">{row.label}</dt>
+              <dd className="mt-2 space-y-1 text-sm leading-6">
+                <span className="block text-text-primary">HPB · {row.hpb}</span>
+                <span className="block text-text-secondary">QOSE · {row.qose}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
+
+      <div className="space-y-4">
+        <div>
+          <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Curriculum preview</p>
+          <h2 className="type-h2 mt-2 text-text-primary">See how each programme is sequenced</h2>
+          <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+            Phase titles and focus areas only. Full room detail lives on each programme page.
+          </p>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          {BOOTCAMP_LIST.map((bootcamp) => (
+            <Card key={bootcamp.id} className="p-4 md:p-5">
+              <div className="mb-4 flex items-center gap-3">
+                <img src={bootcamp.logo} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain" />
+                <div className="min-w-0">
+                  <h3 className="text-base font-medium text-text-primary">{bootcamp.acronym} curriculum</h3>
+                  <p className="text-sm text-text-muted">{bootcamp.phases.length} phases</p>
                 </div>
-                <h3 className="text-base font-bold text-text-primary">
-                  {phase.name}
-                </h3>
-                <p className="type-body-sm flex-1 line-clamp-3">{phase.desc}</p>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border-subtle pt-3">
-                  <span className="type-meta">Hacker Protocol Bootcamp</span>
-                </div>
-              </Card>
-            );
-          }),
-        ];
-      default:
-        return null;
-    }
-  };
+              </div>
+              <div className="space-y-2">
+                {bootcamp.phases.map((phase, index) => (
+                  <LearningCard
+                    key={`${bootcamp.id}-${phase.title}`}
+                    view="expanded"
+                    title={phase.title}
+                    description={phase.summary}
+                    badgeText={`Phase ${index + 1}`}
+                    showAction={false}
+                  />
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="w-full bg-canvas">
@@ -137,31 +186,58 @@ const LearnPage: React.FC = () => {
         title={"Learn | QYVORA"}
         description={"Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp."}
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHero
-          kicker="QYVORA"
-          title={"Learn | QYVORA".replace(' | QYVORA', '')}
-          description={"Labs, bootcamps, simulations and more. Explore HPB and the QOSE offensive security engineer bootcamp."}
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Learn"
+        title="Choose how you learn"
+        description="Labs, bootcamps, simulations and CyberPoints. Explore HPB and QOSE as two clear stages of one learning path."
+        stats={[
+          { value: '5', label: 'Labs' },
+          { value: '2', label: 'Bootcamps' },
+          { value: '24', label: 'Rooms' },
+        ]}
+        actions={
+          <>
+            <Button to="/learn?tab=labs" variant="primary">
+              Browse labs
+            </Button>
+            <Button to="/learn?tab=bootcamp" variant="secondary">
+              Compare bootcamps
+            </Button>
+          </>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-8 md:pb-24 md:pt-12">
         <UnderlineTabs
           tabs={TABS.map((tab) => ({ value: tab.id, label: tab.label, icon: tab.icon }))}
           value={active}
           onChange={(value) => setActive(value as TabId)}
           ariaLabel="Learn sections"
           idPrefix="learn"
-          className="mb-8 mt-8 sm:mt-10"
+          className="mb-8"
         />
 
-        {(['labs', 'bootcamp'] as TabId[]).includes(active) && (
+        {active === 'labs' && (
           <div
-            key={active}
+            key="labs"
             role="tabpanel"
-            id={`learn-panel-${active}`}
-            aria-labelledby={`learn-tab-${active}`}
+            id="learn-panel-labs"
+            aria-labelledby="learn-tab-labs"
             className="grid gap-6 md:grid-cols-2 xl:grid-cols-4"
           >
-            {renderItems()}
+            {renderLabItems()}
+          </div>
+        )}
+
+        {active === 'bootcamp' && (
+          <div
+            key="bootcamp"
+            role="tabpanel"
+            id="learn-panel-bootcamp"
+            aria-labelledby="learn-tab-bootcamp"
+          >
+            {renderBootcampPanel()}
           </div>
         )}
 
@@ -220,10 +296,21 @@ const LearnPage: React.FC = () => {
           </div>
         )}
 
-        <div className="mt-10">
-          <Button to={SUGGESTED_CTA[active]}>
-            {TAB_CTA_LABELS[active]}
-          </Button>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          {active === 'bootcamp' ? (
+            <>
+              <Button to="/hpb" variant="primary">
+                View HPB
+              </Button>
+              <Button to="/qose" variant="secondary">
+                Explore QOSE
+              </Button>
+            </>
+          ) : (
+            <Button to={SUGGESTED_CTA[active]}>
+              {TAB_CTA_LABELS[active]}
+            </Button>
+          )}
         </div>
       </PublicContainer>
     </div>

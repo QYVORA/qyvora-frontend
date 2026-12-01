@@ -251,3 +251,7 @@ export function executeCommand(input: string, state: TerminalState): CommandResu
     _stateOverride: result._stateOverride,
   };
 }
+
+export function getCommandNames(): string[] {
+  return Object.keys(commandMap).sort();
+}

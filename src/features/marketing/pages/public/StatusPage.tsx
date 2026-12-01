@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clock, RefreshCw } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
@@ -132,25 +132,26 @@ const StatusPage: React.FC = () => {
         title="System Status | QYVORA"
         description="Live status for the QYVORA API, database and chain, plus published incident updates."
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={"QYVORA · Status"}
-          title={"System status"}
-          description={"Live health for the platform services, plus incident updates published by the operations desk. This page refreshes every 60 seconds."}
-          actions={
-            <Button
-              type="button"
-              variant="secondary"
-              size="lg"
-              onClick={() => void loadStatus(true)}
-              loading={refreshing}
-              icon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}
-            >
-              Refresh status
-            </Button>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Status"
+        title="System status"
+        description="Live health for the platform services, plus incident updates published by the operations desk. This page refreshes every 60 seconds."
+        actions={
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            onClick={() => void loadStatus(true)}
+            loading={refreshing}
+            icon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}
+          >
+            Refresh status
+          </Button>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-8" role="status" aria-live="polite">
           {loading && !data ? (
             <Card className="flex flex-col gap-3 p-6 md:p-8">

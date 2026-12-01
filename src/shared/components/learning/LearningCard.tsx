@@ -44,6 +44,7 @@ export interface LearningCardProps {
   onActionClick?: (e: React.MouseEvent) => void;
   owned?: boolean;
   isFree?: boolean;
+  isPremium?: boolean;
   price?: string | number;
   view?: ViewMode;
   className?: string;
@@ -68,8 +69,8 @@ const artworkStageStyle = (accentColor?: string): React.CSSProperties => {
   const theme = rgb ? `${rgb.r}, ${rgb.g}, ${rgb.b}` : '6, 182, 111';
   return {
     backgroundImage: [
-      `radial-gradient(ellipse 55% 50% at 50% 50%, rgba(0, 0, 0, 0.2), transparent 72%)`,
-      `linear-gradient(145deg, rgba(${theme}, 0.16) 0%, rgba(${theme}, 0.06) 50%, rgba(${theme}, 0.02) 100%)`,
+      `radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0, 0, 0, 0.08), transparent 74%)`,
+      `linear-gradient(145deg, rgba(${theme}, 0.30) 0%, rgba(${theme}, 0.13) 52%, rgba(${theme}, 0.05) 100%)`,
     ].join(', '),
   };
 };
@@ -105,6 +106,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   onActionClick,
   owned,
   isFree,
+  isPremium = false,
   price,
   view = 'grid',
   className = '',
@@ -129,11 +131,14 @@ export const LearningCard: React.FC<LearningCardProps> = ({
 
   const containerClasses = [
     'group/card relative rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+    isPremium && !active ? 'border-accent/30' : '',
     active ? 'border-accent/60' : '',
     isExpanded ? 'p-4 md:p-5 gap-3' : 'h-full min-h-[220px]',
     muted ? 'opacity-60 cursor-default' : 'hover:border-accent/40',
     className,
   ].join(' ');
+
+  const showPremiumBadge = isPremium && !tags?.some((tag) => tag.toLowerCase() === 'premium');
 
   const renderDifficulty = () => {
     if (difficulty) {
@@ -237,6 +242,11 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           <div className="min-w-0 flex-1">
             <CardHeader className="mb-1.5 min-w-0 flex-wrap">
               {renderDifficulty()}
+              {showPremiumBadge && (
+                <Badge variant="accent" size="sm" className="shrink-0">
+                  Premium
+                </Badge>
+              )}
               {owned && (
                 <Badge variant="accent" size="sm" className="shrink-0">
                   Owned
@@ -345,6 +355,11 @@ export const LearningCard: React.FC<LearningCardProps> = ({
       <div className="flex flex-1 flex-col p-4 md:p-5">
         <CardHeader className="mb-3 min-w-0 flex-wrap gap-1.5">
           {renderDifficulty()}
+          {showPremiumBadge && (
+            <Badge variant="accent" size="sm" className="shrink-0">
+              Premium
+            </Badge>
+          )}
           {!hasArtwork && owned && (
             <Badge variant="accent" size="sm" className="shrink-0">
               Owned
@@ -356,7 +371,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
             </Badge>
           )}
           {tags?.slice(0, 2).map((tag) => (
-            <Badge key={tag} variant="default" size="sm" className="shrink-0 uppercase tracking-wide">
+            <Badge key={tag} variant="default" size="sm" className="shrink-0">
               {tag}
             </Badge>
           ))}

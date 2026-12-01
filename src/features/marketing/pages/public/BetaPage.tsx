@@ -4,7 +4,7 @@ import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
-import PageHero from '@/shared/components/ui/PageHero';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import Button from '@/shared/components/ui/Button';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
@@ -70,27 +70,27 @@ const ProductCard: React.FC<{ product: PublicProductEntry }> = ({ product }) => 
 const BetaPage: React.FC = () => (
   <div className="w-full bg-canvas">
     <SEO title={BETA_PAGE_SEO.title} description={BETA_PAGE_SEO.description} />
-    <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-      <PageHero
-        kicker={BETA_PAGE_COPY.kicker}
-        title={BETA_PAGE_COPY.title}
-        description={BETA_PAGE_COPY.description}
-        actions={
-          <>
-            <Button to={PUBLIC_ROUTES.qyvoraAi} size="lg">
-              {BETA_PAGE_COPY.actions.qyvoraAi}
-            </Button>
-            <Button to={PUBLIC_ROUTES.tools} variant="secondary" size="lg">
-              {BETA_PAGE_COPY.actions.allTools}
-            </Button>
-          </>
-        }
-      >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span className="type-meta text-text-muted">{BETA_PAGE_COPY.statusSummary}</span>
-        </div>
-      </PageHero>
+    <PublicHeroBand
+      id="hero"
+      kicker={BETA_PAGE_COPY.kicker}
+      title={BETA_PAGE_COPY.title}
+      description={BETA_PAGE_COPY.description}
+      meta={
+        <span className="type-meta text-text-muted">{BETA_PAGE_COPY.statusSummary}</span>
+      }
+      actions={
+        <>
+          <Button to={PUBLIC_ROUTES.qyvoraAi} size="lg">
+            {BETA_PAGE_COPY.actions.qyvoraAi}
+          </Button>
+          <Button to={PUBLIC_ROUTES.tools} variant="secondary" size="lg">
+            {BETA_PAGE_COPY.actions.allTools}
+          </Button>
+        </>
+      }
+    />
 
+    <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
       {BETA_PRODUCT_GROUPS.map((group) => (
         <section key={group.id} aria-labelledby={`beta-${group.id}`} className="mt-12">
           <div className="mb-5">

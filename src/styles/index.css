@@ -843,6 +843,7 @@
   }
 
   /* ── Learning hero band (Phase D) ─────────────────────────────────────── */
+  .hero-band,
   .learning-hero-band {
     --hero-art-rotate: -12deg;
     position: relative;
@@ -853,12 +854,15 @@
     background-image: var(--gradient-hero);
   }
   @media (min-width: 640px) {
+    .hero-band,
     .learning-hero-band { height: 240px; }
   }
   @media (min-width: 1024px) {
+    .hero-band,
     .learning-hero-band { height: 292px; }
   }
 
+  .hero-art,
   .learning-hero-art {
     position: absolute;
     right: -4%;
@@ -875,6 +879,7 @@
   }
 
   @media (max-width: 639px) {
+    .hero-art,
     .learning-hero-art {
       right: -10%;
       top: auto;
@@ -885,6 +890,7 @@
     }
   }
 
+  .hero-shade,
   .learning-hero-shade {
     position: absolute;
     inset: 0;
@@ -895,6 +901,17 @@
       color-mix(in srgb, var(--color-surface) 55%, transparent) 45%,
       transparent 82%
     );
+  }
+
+  .public-hero-band {
+    height: auto;
+    min-height: 320px;
+  }
+  @media (min-width: 640px) {
+    .public-hero-band { height: auto; min-height: 380px; }
+  }
+  @media (min-width: 1024px) {
+    .public-hero-band { height: auto; min-height: 420px; }
   }
 
   /* Learning hero wash — intentional gradient for lab and course page headers. */

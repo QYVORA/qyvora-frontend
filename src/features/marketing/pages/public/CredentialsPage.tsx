@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
@@ -69,22 +69,23 @@ const CredentialsPage: React.FC = () => {
         title="Credentials | QYVORA"
         description="How QYVORA bootcamp credentials work: what they record, how public verification checks the registry and chain, and how revocation is handled."
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker="QYVORA · Credentials"
-          title="Credentials that can be checked"
-          description="A QYVORA credential is more than a PDF. Each one has a public ID, a registry record, and a chain anchor that anyone can verify."
-          actions={
-            <Button
-              to="/verify"
-              size="lg"
-              icon={<Search className="h-4 w-4" aria-hidden="true" />}
-            >
-              Verify a credential
-            </Button>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Credentials"
+        title="Credentials that can be checked"
+        description="A QYVORA credential is more than a PDF. Each one has a public ID, a registry record, and a chain anchor that anyone can verify."
+        actions={
+          <Button
+            to="/verify"
+            size="lg"
+            icon={<Search className="h-4 w-4" aria-hidden="true" />}
+          >
+            Verify a credential
+          </Button>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
           <Card className="flex flex-col gap-5 p-6 md:p-8">
             <div>

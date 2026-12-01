@@ -64,7 +64,7 @@ source file.
 | `SimpleHeading` | `ui/SimpleHeading.tsx` | Compact heading. |
 | `SectionHeader` | `ui/SectionHeader.tsx` | Standard section heading. |
 | `PageHeader` | `ui/PageHeader.tsx` | Page title block. Uses the `type-h1` token. |
-| `PageHero` | `ui/PageHero.tsx` | Full-width public page hero with one `h1` and no width wrapper. |
+| `PageHero` | `ui/PageHero.tsx` | Full-width public page hero with one `h1` and no width wrapper. Legacy; use `PublicHeroBand` for new public pages. |
 | `RuleHeading` | `ui/RuleHeading.tsx` | Heading with rule and optional action. |
 | `FadeIn` | `ui/FadeIn.tsx` | Approved small fade wrapper. |
 | `Skeleton`, `SkeletonCard`, `SkeletonRow`, `SkeletonTable` | `ui/Skeleton.tsx` | Loading placeholders for real page loads. |
@@ -139,7 +139,7 @@ Omitting `purpose` keeps the existing `size`, `variant`, and `className` behavio
 
 | Component | Path | Intended use |
 |---|---|---|
-| `LearningCard` | `learning/LearningCard.tsx` | Canonical lab, course, lesson, and related-item card. |
+| `LearningCard` | `learning/LearningCard.tsx` | Canonical lab, course, lesson, and related-item card. Premium Labs pass `isPremium`, `price`, and `accessLabel` so discovery shows the starting CP unlock price. |
 | `LearningTaskAccordion` | `learning/LearningTaskAccordion.tsx` | Expandable learning steps. |
 | `LearningAccordion` | `learning/LearningAccordion.tsx` | Legacy accordion. Use `LearningTaskAccordion` in new work. |
 | `LearningCatalogue` | `learning/LearningCatalogue.tsx` | Learning catalogue grid. |
@@ -248,6 +248,9 @@ Shared marketing helpers are small. Most marketing pages use feature components 
 | `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
 | `AthenaBoxes` | `AthenaBoxes.tsx` | Decorative loader boxes. Loader use only. |
 | `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Single final-CTA owner. One primary CTA. `background` shows the shared scene. |
+| `PublicHeroBand` | `marketing/PublicHeroBand.tsx` | Full-bleed public hero for all public content pages. Left-aligned kicker, `h1`, description, metadata, stats, and actions. Defaults to the `QyvoraMark` lockup and decorative art; pass `mark`, `heroArt`, or `heroArtSrc` for programme/product identities. |
+| `BootcampPageTemplate` | `src/features/marketing/components/bootcamp/BootcampPageTemplate.tsx` | One seven-section public page shape for HPB and QOSE. Do not build bespoke bootcamp pages. |
+| `QoseEnrolmentPanel` | `src/features/marketing/components/bootcamp/QoseEnrolmentPanel.tsx` | QOSE tuition, dates, and registration block. Use only inside `BootcampPageTemplate`. |
 
 ## Messaging and feedback
 

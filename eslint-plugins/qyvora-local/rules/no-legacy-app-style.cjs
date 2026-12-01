@@ -133,6 +133,11 @@ const TARGET_FILES = [
   'src/shared/components/domain/CpEarningMeter.tsx',
   'src/shared/components/domain/CpShortfall.tsx',
   'src/shared/learning/blocks/LabTaskBlock.tsx',
+  'src/shared/components/marketing/PublicHeroBand.tsx',
+  'src/features/marketing/components/bootcamp/BootcampPageTemplate.tsx',
+  'src/features/marketing/components/bootcamp/QoseEnrolmentPanel.tsx',
+  'src/features/marketing/pages/public/HpbPage.tsx',
+  'src/features/marketing/pages/public/QosePage.tsx',
 ];
 
 const LEGACY_STYLE =

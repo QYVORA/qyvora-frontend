@@ -24,6 +24,7 @@ import {
   type PublicProfileResponse,
 } from './responseSchemas';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
+import { isPremiumLabScenario } from './labPricing';
 
 export type { CpBalance } from './responseSchemas';
 
@@ -93,19 +94,10 @@ export function normalizeCpBalance(
   };
 }
 
-export const PAID_LAB_SCENARIOS = new Set([
-  'privesc-005',
-  'privesc-009',
-  'privesc-010',
-  'sqli-time-1',
-  'wac-bola-1',
-  'api-ssrf-1',
-]);
-
 let catalogCache: { at: number; items: CpCatalogItem[] } | null = null;
 
 export function isPaidLabScenario(scenarioId: string): boolean {
-  return PAID_LAB_SCENARIOS.has(scenarioId);
+  return isPremiumLabScenario(scenarioId);
 }
 
 export function labSku(scenarioId: string): string {

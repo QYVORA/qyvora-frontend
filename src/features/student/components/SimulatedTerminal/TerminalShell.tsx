@@ -6,11 +6,13 @@ import { streamOutput, hasStreamingOutput } from './engine/streaming';
 import { injectBootcampContent } from './context/bootcampContent';
 import { injectCourseContent } from './context/courseContent';
 import { injectLabContent } from './context/labContent';
-import { getDeviceByIp, getHostnameForIp } from '@/features/student/data/fakeNetwork';
-import type { TerminalState, TerminalLine, TerminalContext, VFSNode, ProcessInputResult } from './types';
+import { getHostnameForIp } from '@/features/student/data/fakeNetwork';
+import type { TerminalState, TerminalLine, TerminalContext, VFSNode } from './types';
 import { z } from 'zod';
 import { readStoredJson, writeStoredJson } from '@/shared/utils/safeStorage';
-import { LS_KEY_LINES, LS_KEY_STATE } from './storage';
+import { terminalStorageKeys, type TerminalStorageKeys } from './storage';
+import { findNode, resolvePath } from './engine/filesystem';
+import { getCommandNames } from './engine/commands';
 
 const terminalLineSchema = z.object({
   type: z.enum(['input', 'output', 'error', 'system', 'prompt']),
@@ -55,8 +57,12 @@ const persistedTerminalStateSchema = z.object({
 
 type PersistedTerminalState = z.infer<typeof persistedTerminalStateSchema>;
 
-function saveTerminalData(lines: TerminalLine[], state: TerminalState) {
-  writeStoredJson(LS_KEY_LINES, lines);
+function saveTerminalData(
+  lines: TerminalLine[],
+  state: TerminalState,
+  keys: TerminalStorageKeys,
+) {
+  writeStoredJson(keys.lines, lines);
   const serializable: PersistedTerminalState = {
     cwd: state.cwd,
     user: state.user,
@@ -72,15 +78,15 @@ function saveTerminalData(lines: TerminalLine[], state: TerminalState) {
     discoveredIps: state.discoveredIps,
     allowedCommands: state.allowedCommands,
   };
-  writeStoredJson(LS_KEY_STATE, serializable);
+  writeStoredJson(keys.state, serializable);
 }
 
-function loadTerminalLines(): TerminalLine[] | null {
-  return readStoredJson(LS_KEY_LINES, z.array(terminalLineSchema).nullable(), null);
+function loadTerminalLines(keys: TerminalStorageKeys): TerminalLine[] | null {
+  return readStoredJson(keys.lines, z.array(terminalLineSchema).nullable(), null);
 }
 
-function loadTerminalState(): TerminalState | null {
-  const persisted = readStoredJson(LS_KEY_STATE, persistedTerminalStateSchema.nullable(), null);
+function loadTerminalState(keys: TerminalStorageKeys): TerminalState | null {
+  const persisted = readStoredJson(keys.state, persistedTerminalStateSchema.nullable(), null);
   if (!persisted) return null;
   return {
     ...persisted,
@@ -88,22 +94,27 @@ function loadTerminalState(): TerminalState | null {
   };
 }
 
-function collectTabMatches(root: VFSNode, lastPart: string): string[] {
-  const matches: string[] = [];
-  function walk(node: VFSNode) {
-    if (Reflect.has(node, 'children')) {
-      node.children.forEach((child: VFSNode) => {
-        if (child.name.startsWith(lastPart)) {
-          matches.push(child.name + (child.type === 'dir' ? '/' : ''));
-        }
-        if (child.type === 'dir') {
-          walk(child);
-        }
-      });
-    }
+function collectTabMatches(
+  state: TerminalState,
+  token: string,
+  isCommand: boolean,
+): string[] {
+  if (isCommand) {
+    return getCommandNames().filter((command) => command.startsWith(token));
   }
-  walk(root);
-  return matches;
+
+  const lastSlash = token.lastIndexOf('/');
+  const pathPrefix = lastSlash >= 0 ? token.slice(0, lastSlash + 1) : '';
+  const fragment = lastSlash >= 0 ? token.slice(lastSlash + 1) : token;
+  const directoryPath = lastSlash >= 0 ? pathPrefix || '/' : state.cwd;
+  const directory = findNode(state.root, directoryPath, state.cwd, state.home);
+
+  if (!directory || directory.type !== 'dir') return [];
+
+  return directory.children
+    .filter((child) => child.name.startsWith(fragment))
+    .map((child) => `${pathPrefix}${child.name}${child.type === 'dir' ? '/' : ''}`)
+    .sort();
 }
 
 interface TerminalShellProps {
@@ -117,16 +128,33 @@ interface TerminalShellProps {
   title?: string;
 }
 
-const KALI_BG = '#0c0c0c';
-const KALI_GREEN = '#06B66F';
-const KALI_OUTPUT = '#d4d4d4';
-const KALI_ERROR = '#ff3333';
-const KALI_SYSTEM = '#d4d4d4';
-const KALI_CURSOR = '#06B66F';
-const KALI_TITLE_BG = '#1a1a1a';
-const KALI_BORDER = '#2a2a2a';
-const KALI_DIR = '#569cd6';
-const KALI_EXEC = '#06B66F';
+const TERMINAL_BG = 'var(--color-bg)';
+const TERMINAL_ACCENT = 'var(--color-accent)';
+const TERMINAL_OUTPUT = 'var(--color-text-primary)';
+const TERMINAL_ERROR = 'var(--color-danger)';
+const TERMINAL_SYSTEM = 'var(--color-text-muted)';
+const TERMINAL_CURSOR = 'var(--color-accent)';
+const TERMINAL_TITLE_BG = 'var(--color-bg-alt)';
+const TERMINAL_BORDER = 'var(--color-border-subtle)';
+const TERMINAL_DIR = 'var(--color-info)';
+const TERMINAL_EXEC = 'var(--color-accent)';
+const TERMINAL_WARNING = 'var(--color-warning)';
+
+const ANSI_PATTERN = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
+const stripAnsi = (text: string): string => text.replace(ANSI_PATTERN, '');
+
+function getPromptParts(state: TerminalState) {
+  if (state.inMsfConsole) {
+    return { msf: 'msf6 > ', userHost: '', cwd: '', indicator: '' };
+  }
+  const cwdDisplay = state.cwd === state.home ? '~' : state.cwd.replace(state.home, '~');
+  return {
+    msf: '',
+    userHost: `${state.user}@${state.hostname}`,
+    cwd: cwdDisplay,
+    indicator: state.isRoot ? '#' : '$',
+  };
+}
 
 export const TerminalShell: React.FC<TerminalShellProps> = ({
   context,
@@ -138,8 +166,11 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   noWrap = false,
   title,
 }) => {
-  const savedLines = useRef<TerminalLine[] | null>(loadTerminalLines());
-  const savedState = useRef<TerminalState | null>(savedLines.current ? loadTerminalState() : null);
+  const storageKeys = terminalStorageKeys(context);
+  const savedLines = useRef<TerminalLine[] | null>(loadTerminalLines(storageKeys));
+  const savedState = useRef<TerminalState | null>(
+    savedLines.current ? loadTerminalState(storageKeys) : null,
+  );
 
   const stateRef = useRef<TerminalState>(
     savedState.current ?? createInitialState(context),
@@ -192,7 +223,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   useEffect(() => {
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     saveTimeoutRef.current = setTimeout(() => {
-      saveTerminalData(lines, stateRef.current);
+      saveTerminalData(lines, stateRef.current, storageKeys);
     }, 300);
     return () => { if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current); };
   }, [lines]);
@@ -230,15 +261,20 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [streamingActive, setStreamingActive] = useState(false);
 
-  const [promptTop] = useState('');
+  const stickToBottomRef = useRef(true);
 
   const focusInput = useCallback(() => {
     inputRef.current?.focus({ preventScroll: true });
   }, []);
 
+  const handleOutputScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
+    const el = event.currentTarget;
+    stickToBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 32;
+  }, []);
+
   useEffect(() => {
     const el = containerRef.current;
-    if (el) {
+    if (el && stickToBottomRef.current) {
       requestAnimationFrame(() => {
         el.scrollTop = el.scrollHeight;
       });
@@ -264,6 +300,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   const process = useCallback(async (cmd: string) => {
     const trimmed = cmd.trim();
     if (!trimmed) return;
+    stickToBottomRef.current = true;
 
     const prevDiscoveredIps = stateRef.current.discoveredIps;
     const result = processInput(trimmed, stateRef.current);
@@ -277,7 +314,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
     if (result._exit) {
       stateRef.current = result.newState;
       setLines(prev => [...prev, ...result.lines]);
-      saveTerminalData([...lines, ...result.lines], result.newState);
+      saveTerminalData([...lines, ...result.lines], result.newState, storageKeys);
       onClose?.();
       return;
     }
@@ -341,7 +378,6 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       streamingRef.current = false;
       streamingAbortRef.current = null;
       setStreamingActive(false);
-      saveTerminalData([], stateRef.current);
       setTimeout(() => focusInput(), 50);
     } else {
       setLines(prev => [...prev, ...result.lines]);
@@ -351,6 +387,14 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (e.ctrlKey && e.key === 'c') {
+      const inputSelection = inputRef.current;
+      const hasInputSelection = Boolean(
+        inputSelection && inputSelection.selectionStart !== inputSelection.selectionEnd,
+      );
+      const hasPageSelection = Boolean(window.getSelection()?.toString());
+      if (!streamingRef.current && (hasInputSelection || hasPageSelection)) {
+        return;
+      }
       e.preventDefault();
       e.stopPropagation();
       if (streamingRef.current && streamingAbortRef.current) {
@@ -531,12 +575,13 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
 
       const parts = trimmed.split(/\s+/);
       const lastPart = parts[parts.length - 1];
+      const isCommand = parts.length === 1 && !/\s/.test(input);
 
       const now = Date.now();
       const isDoubleTab = (now - tabTimingRef.current.time < 500) && tabTimingRef.current.prefix === lastPart;
       tabTimingRef.current = { time: now, prefix: lastPart };
 
-      const matches = collectTabMatches(stateRef.current.root, lastPart);
+      const matches = collectTabMatches(stateRef.current, lastPart, isCommand);
 
       if (matches.length === 1) {
         parts[parts.length - 1] = matches[0];
@@ -555,7 +600,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
         }
       }
     }
-  }, [input, process, historyIndex, promptTop, reverseSearchActive, reverseSearchQuery, reverseSearchResults, reverseSearchIdx]);
+  }, [input, process, historyIndex, reverseSearchActive, reverseSearchQuery, reverseSearchResults, reverseSearchIdx]);
 
   useEffect(() => {
     const timer = setTimeout(() => focusInput(), 50);
@@ -566,35 +611,45 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
     isInitialRender.current = false;
   }, []);
 
-  const prefix = getInputPrefix(stateRef.current);
+  const promptParts = getPromptParts(stateRef.current);
 
   return (
-    <div data-theme-persist="dark" className="flex flex-col h-full" style={{ background: KALI_BG }}>
+    <div data-theme-persist="dark" className="flex flex-col h-full" style={{ background: TERMINAL_BG }}>
       {showChrome && (
         <div
-          className="flex items-center justify-between px-2.5 py-1 shrink-0 border-b"
-          style={{ background: KALI_TITLE_BG, borderColor: KALI_BORDER }}
+          className="flex items-center justify-between gap-3 px-3 py-2 shrink-0 border-b"
+          style={{ background: TERMINAL_TITLE_BG, borderColor: TERMINAL_BORDER }}
         >
-          <span className="text-xs font-mono text-white/30 tracking-[0.12em] select-none truncate">
-            {title ?? '_terminal'} <span className="text-white/20">· simulated · type "help"</span>
-          </span>
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-danger/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-warning/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
+            </span>
+            <span className="truncate font-mono text-[11px] text-text-muted select-none">
+              {title ?? 'qyvora@terminal'}
+              <span className="text-text-muted/60"> · simulated shell · type "help"</span>
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
             {onToggleFullscreen && (
               <button
                 onClick={onToggleFullscreen}
-                className="flex items-center justify-center h-8 w-8 md:h-5 md:w-5 rounded-lg hover:bg-white/5 transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent text-white/30 hover:text-white/60"
-                aria-label={isFullscreen ? 'Minimize' : 'Maximize'}
+                className="flex h-9 w-9 items-center justify-center rounded-md text-text-muted transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label={isFullscreen ? 'Minimize terminal' : 'Maximize terminal'}
               >
-                {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
               </button>
             )}
-            <button
-              onClick={() => { saveTerminalData(lines, stateRef.current); onClose?.(); }}
-              className="flex items-center justify-center h-8 w-8 md:h-5 md:w-5 rounded-lg hover:bg-white/5 transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent text-white/30 hover:text-danger"
-              aria-label="Close terminal"
-            >
-              <IconX size={14} />
-            </button>
+            {onClose && (
+              <button
+                onClick={() => { saveTerminalData(lines, stateRef.current, storageKeys); onClose(); }}
+                className="flex h-9 w-9 items-center justify-center rounded-md text-text-muted transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Close terminal"
+              >
+                <IconX size={15} />
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -604,59 +659,70 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
         role="log"
         aria-live="polite"
         aria-label="Terminal output"
-        className={`flex-1 overflow-y-auto ${noWrap ? 'overflow-x-auto' : 'overflow-x-hidden'} px-3 md:px-4 pb-4 pt-1 font-mono text-xs md:text-sm leading-relaxed overscroll-contain`}
+        className={`flex-1 overflow-y-auto ${noWrap ? 'overflow-x-auto' : 'overflow-x-hidden'} px-3 md:px-4 pb-4 pt-2 font-mono text-xs md:text-sm leading-relaxed overscroll-contain`}
         style={{
-          background: KALI_BG,
+          background: TERMINAL_BG,
           scrollbarWidth: 'thin',
-          scrollbarColor: `${KALI_BORDER} transparent`,
+          scrollbarColor: `${TERMINAL_BORDER} transparent`,
         }}
         onClick={focusInput}
+        onScroll={handleOutputScroll}
       >
         {lines.map((line, i) => {
-          const baseOpacity: number | undefined = line.type === 'system' ? 0.5 : 1;
           if (line.type === 'output') {
             const subLines = line.text.split('\n');
             return (
               <div key={i}>
                 {subLines.map((sub, j) => {
-                  let c = KALI_OUTPUT;
-                  if (sub.endsWith('/')) c = KALI_DIR;
-                  else if (sub.endsWith('*')) c = KALI_EXEC;
+                  const lineText = stripAnsi(sub);
+                  let c = TERMINAL_OUTPUT;
+                  if (lineText.endsWith('/') && !lineText.includes('://')) c = TERMINAL_DIR;
+                  else if (lineText.endsWith('*')) c = TERMINAL_EXEC;
                   return (
                     <div key={j} style={{ color: c }} className={`${noWrap ? 'whitespace-pre' : 'whitespace-pre-wrap'}`}>
-                      {sub}
+                      {lineText}
                     </div>
                   );
                 })}
               </div>
             );
           }
-          let color = KALI_GREEN;
-          if (line.type === 'error') color = KALI_ERROR;
-          else if (line.type === 'prompt') color = KALI_GREEN;
-          else if (line.type === 'system') color = KALI_SYSTEM;
-          else color = KALI_OUTPUT;
+          let color = TERMINAL_OUTPUT;
+          if (line.type === 'error') color = TERMINAL_ERROR;
+          else if (line.type === 'prompt') color = TERMINAL_ACCENT;
+          else if (line.type === 'system') color = TERMINAL_SYSTEM;
           return (
             <div
               key={i}
-              style={{ color, opacity: baseOpacity }}
+              style={{ color }}
               className={`${noWrap ? 'whitespace-pre' : 'whitespace-pre-wrap'}`}
             >
-              {line.text}
+              {stripAnsi(line.text)}
             </div>
           );
         })}
         {streamingActive && (
-          <div style={{ color: KALI_GREEN }} className={`${noWrap ? 'whitespace-pre' : 'whitespace-pre-wrap'}`}>
-            <span className="inline-block w-2 h-4 bg-current animate-pulse" />
+          <div style={{ color: TERMINAL_ACCENT }} className={`${noWrap ? 'whitespace-pre' : 'whitespace-pre-wrap'}`}>
+            <span className="inline-block h-[1.15em] w-[0.6em] bg-current motion-safe:animate-pulse" />
           </div>
         )}
         {!streamingActive && (
-          <div className="flex items-center" style={{ color: KALI_GREEN }}>
-            <span className="shrink-0 whitespace-nowrap leading-relaxed">{prefix}</span>
-            {reverseSearchActive && (
-              <span className="shrink-0 whitespace-nowrap leading-relaxed text-warning mr-1">
+          <div className="flex items-center">
+            {reverseSearchActive ? (
+              <span className="mr-1 shrink-0 whitespace-nowrap leading-relaxed" style={{ color: TERMINAL_WARNING }}>
                 (reverse-i-search)`{reverseSearchQuery}':
+              </span>
+            ) : promptParts.msf ? (
+              <span className="shrink-0 whitespace-nowrap leading-relaxed" style={{ color: TERMINAL_ACCENT }}>
+                {promptParts.msf}
+              </span>
+            ) : (
+              <span className="flex shrink-0 items-center whitespace-nowrap leading-relaxed">
+                <span style={{ color: TERMINAL_ACCENT }}>{promptParts.userHost}</span>
+                <span className="text-text-muted">:</span>
+                <span style={{ color: TERMINAL_DIR }}>{promptParts.cwd}</span>
+                <span style={{ color: TERMINAL_OUTPUT }}>{promptParts.indicator}</span>
+                <span>&nbsp;</span>
               </span>
             )}
             <input
@@ -665,8 +731,8 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 bg-transparent border-none outline-none font-mono text-xs md:text-sm p-0 m-0 min-h-0 h-auto leading-relaxed ml-1.5"
-              style={{ color: KALI_GREEN, caretColor: KALI_CURSOR }}
+              className="ml-1 flex-1 bg-transparent border-none outline-none font-mono text-xs md:text-sm p-0 m-0 min-h-0 h-auto leading-relaxed"
+              style={{ color: TERMINAL_OUTPUT, caretColor: TERMINAL_CURSOR }}
               spellCheck={false}
               autoComplete="off"
               aria-label="Terminal input"

@@ -1,4 +1,5 @@
 import type { VFSNode, TerminalState } from '../types';
+import { upsertChild } from '../engine/filesystem';
 
 interface RoomFiles {
   name: string;
@@ -110,16 +111,17 @@ export function injectBootcampContent(
   phaseId?: string,
   roomId?: string,
 ): TerminalState {
-  const root = { ...state.root };
+  const root = state.root;
 
-  let projectsDir = root.children.find(c => c.name === 'home');
-  if (!projectsDir) return state;
-  let homeDir = projectsDir.children.find(c => c.name === 'kali');
-  if (!homeDir) return state;
-  let projectsNode = homeDir.children.find(c => c.name === 'Projects');
+  const homeRoot = root.children.find(c => c.name === 'home');
+  if (!homeRoot) return state;
+  const kaliHome = homeRoot.children.find(c => c.name === 'kali');
+  if (!kaliHome) return state;
+  const projectsNode = kaliHome.children.find(c => c.name === 'Projects');
   if (!projectsNode) return state;
 
-  const roomFiles = (phaseId && roomId && ROOM_FILE_MAP[phaseId][roomId]) || getDefaultFiles(bootcampId, phaseId, roomId);
+  const phaseRooms = phaseId ? ROOM_FILE_MAP[phaseId] : undefined;
+  const roomFiles = (phaseId && roomId && phaseRooms?.[roomId]) || getDefaultFiles(bootcampId, phaseId, roomId);
 
   const bootcampDir: VFSNode = {
     name: 'hpb-targets',
@@ -140,11 +142,23 @@ export function injectBootcampContent(
     size: 4096,
   };
 
-  projectsNode.children = [...projectsNode.children, bootcampDir];
+  const nextProjects = upsertChild(projectsNode, bootcampDir);
+  const nextKaliHome = {
+    ...kaliHome,
+    children: kaliHome.children.map(c => c.name === 'Projects' ? nextProjects : c),
+  };
+  const nextHomeRoot = {
+    ...homeRoot,
+    children: homeRoot.children.map(c => c.name === 'kali' ? nextKaliHome : c),
+  };
+  const nextRoot = {
+    ...root,
+    children: root.children.map(c => c.name === 'home' ? nextHomeRoot : c),
+  };
 
   return {
     ...state,
-    root,
+    root: nextRoot,
     env: {
       ...state.env,
       HPB_TARGETS: '/home/kali/Projects/hpb-targets/targets.txt',

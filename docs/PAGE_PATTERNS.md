@@ -33,8 +33,12 @@ Reference: `MarketplacePage.tsx`, `NotificationsPage.tsx`, admin tab pages.
 
 ## Headers
 
-- **Page header** → `PageHeader` (`src/shared/components/ui/PageHeader.tsx`) with
-  `kicker`, `title`, `description`, optional `metadata` node.
+- **Public hero** → `PublicHeroBand` (`src/shared/components/marketing/PublicHeroBand.tsx`)
+  with `kicker`, `title`, `description`, optional `meta`, `stats`, and `actions`.
+  It owns navbar clearance and defaults to the `QyvoraMark` lockup.
+- **Page header** → `PageHeader` (`src/shared/components/ui/PageHeader.tsx`) for
+  student/admin and excluded utility pages with `kicker`, `title`, `description`,
+  optional `metadata` node.
 - **Section header** → `SectionHeader` (`src/shared/components/ui/SectionHeader.tsx`).
 - **Module header** (profile/dashboard cards) → `ModuleHeader`
   (`src/shared/components/profile/ModuleHeader.tsx`) — muted section heading with

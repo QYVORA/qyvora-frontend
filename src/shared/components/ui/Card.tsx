@@ -5,7 +5,7 @@
  * CardMedia  — card with a top cover image. Used for bootcamps, products, services.
  * CardStat   — compact horizontal stat card. Used for metrics, leaderboard rows.
  *
- * All variants share the same border, radius, background, and shimmer token so
+ * All variants share the same flat surface, 1px border, radius, and padding so
  * every card on the site looks like it belongs to the same family.
  */
 
@@ -46,20 +46,20 @@ export const CardBase: React.FC<CardBaseProps> = ({
   muted,
 }) => {
   const linkTarget = to || href;
+  const interactive = Boolean(linkTarget || onClick) && !muted;
   const base = [
-    'terminal-card group relative flex flex-col overflow-hidden rounded-2xl border bg-bg-card transition-[border-color,box-shadow,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
-    active  ? 'border-accent/60'                         : 'border-accent/50',
-    muted   ? 'opacity-60 cursor-default'                : 'hover:border-accent/60',
+    'group relative flex flex-col overflow-hidden rounded-2xl border bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+    active ? 'border-accent/60' : 'border-border-subtle',
+    muted ? 'opacity-55 cursor-default' : '',
+    interactive ? 'hover:border-text-muted/30' : '',
     className,
   ].join(' ');
 
-  const style = { boxShadow: 'var(--card-shimmer)' };
-
   if (linkTarget && !external) {
-    return <Link to={linkTarget} className={base} style={style}>{children}</Link>;
+    return <Link to={linkTarget} className={base}>{children}</Link>;
   }
   if (linkTarget && external) {
-    return <a href={linkTarget} target="_blank" rel="noopener noreferrer" className={base} style={style}>{children}</a>;
+    return <a href={linkTarget} target="_blank" rel="noopener noreferrer" className={base}>{children}</a>;
   }
   if (onClick) {
     return (
@@ -70,13 +70,13 @@ export const CardBase: React.FC<CardBaseProps> = ({
             e.preventDefault();
             onClick();
           }}
-          className={base} style={style}
+          className={cn(base, 'cursor-pointer')}
         >
         {children}
       </div>
     );
   }
-  return <div className={base} style={style}>{children}</div>;
+  return <div className={base}>{children}</div>;
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -132,9 +132,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
           width={1200}
           height={675}
           loading="lazy"
-          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-            muted ? 'grayscale brightness-50' : ''
-          } ${imageClassName}`}
+          className={`h-full w-full object-cover ${muted ? 'grayscale brightness-50' : ''} ${imageClassName}`}
           onError={(e) => {
             const el = e.currentTarget;
             if (!el.dataset.fallbackApplied) {
@@ -154,7 +152,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
         )}
       </div>
       {/* Body */}
-      <div className="flex flex-1 flex-col p-4">{children}</div>
+      <div className="flex flex-1 flex-col p-[var(--app-card-pad)]">{children}</div>
     </>
   );
 
@@ -193,7 +191,7 @@ export const CardStat: React.FC<CardStatProps> = ({
   accent,
 }) => {
   const inner = (
-    <div className={`flex items-center gap-4 p-5 md:p-4 ${className}`}>
+    <div className={`flex items-center gap-4 p-4 ${className}`}>
       {icon && (
         <div className={`flex h-12 w-12 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-md ${
           accent ? 'bg-accent-dim text-accent' : 'bg-bg text-text-muted'
@@ -218,8 +216,7 @@ export const CardStat: React.FC<CardStatProps> = ({
     return (
       <Link
         to={href}
-        className="group block overflow-hidden card-accent bg-bg-card transition-colors hover:shadow-[var(--card-shadow)]"
-        style={{ boxShadow: 'var(--card-shimmer)' }}
+        className="group block overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:border-text-muted/30"
       >
         {inner}
       </Link>
@@ -227,10 +224,7 @@ export const CardStat: React.FC<CardStatProps> = ({
   }
 
   return (
-    <div
-      className="overflow-hidden card-accent bg-bg-card"
-      style={{ boxShadow: 'var(--card-shimmer)' }}
-    >
+    <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
       {inner}
     </div>
   );

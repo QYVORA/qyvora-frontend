@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
 import SEO from '@/shared/components/SEO';
-import PageHero from '@/shared/components/ui/PageHero';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
@@ -16,20 +16,21 @@ const ServicesPage = () => {
   return (
     <div className="min-h-dvh w-full bg-canvas">
       <SEO {...SERVICES_PAGE_COPY.seo} />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHero
-          {...SERVICES_PAGE_COPY.header}
-          actions={
-            <Button
-              onClick={() => openServiceRequestModal(SERVICES_PAGE_COPY.assessmentSource)}
-              size="lg"
-              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              {REQUEST_ASSESSMENT_LABEL}
-            </Button>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        {...SERVICES_PAGE_COPY.header}
+        actions={
+          <Button
+            onClick={() => openServiceRequestModal(SERVICES_PAGE_COPY.assessmentSource)}
+            size="lg"
+            trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+          >
+            {REQUEST_ASSESSMENT_LABEL}
+          </Button>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((svc) => (
             <ServiceCard key={svc.id} svc={svc} />

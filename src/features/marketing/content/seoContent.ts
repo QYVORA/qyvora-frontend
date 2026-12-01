@@ -24,7 +24,7 @@ export const ABOUT_PAGE_SEO: PageSeoCopy = {
 };
 
 export const ABOUT_PAGE_HEADER: PageHeaderCopy = {
-  kicker: `About ${SITE_CONFIG.brand.name}`,
+  kicker: 'About',
   title: 'Built in Africa, for African defenders.',
   description: `${SITE_CONFIG.brand.nameMeaning} ${SITE_CONFIG.brand.name} is an offensive security training platform and services team. Get to know the people and mission driving it.`,
 };
@@ -52,7 +52,7 @@ export const FAQ_PAGE_COPY: FaqPageCopy = {
       `Answers about ${SITE_CONFIG.brand.name} bootcamps, QOSE dates and tuition, security services, credential verification, tools and support.`,
   },
   header: {
-    kicker: `${SITE_CONFIG.brand.name} · FAQ`,
+    kicker: 'FAQ',
     title: 'Questions, answered',
     description: 'Programmes, pricing, services, credentials and support: the answers people ask for most, with links to the full detail.',
   },
@@ -80,7 +80,7 @@ export const SERVICES_PAGE_COPY: ServicesPageCopy = {
     description: 'Enterprise-grade penetration testing, security assessments, and offensive security training.',
   },
   header: {
-    kicker: `${SITE_CONFIG.brand.name} · Services`,
+    kicker: 'Services',
     title: 'Security Services',
     description: 'Enterprise penetration testing, vulnerability assessments, and custom security training for your organization.',
   },
@@ -108,7 +108,7 @@ export const LEADERSHIP_PAGE_COPY: LeadershipPageCopy = {
     breadcrumbName: 'Leadership',
   },
   header: {
-    kicker: `${SITE_CONFIG.brand.name} · Leadership`,
+    kicker: 'Leadership',
     title: 'Founding & Executive Team',
     description: `The five founding and executive leaders steering ${SITE_CONFIG.brand.name}: responsible for the company's strategic direction, operational excellence, and organizational growth across Africa's cybersecurity landscape.`,
   },
@@ -179,7 +179,7 @@ export const SIMULATIONS_PAGE_COPY: SimulationsPageCopy = {
       `Try ${SITE_CONFIG.brand.name}'s simulation tools live in your browser: ${simulationTitles.join(' and a ')}. No account required.`,
   },
   header: {
-    kicker: `${SITE_CONFIG.brand.name} · Tools`,
+    kicker: 'Simulations',
     title: 'Simulations',
     description: 'Try the tools before you commit. Every simulation runs live in your browser, with no account and no setup.',
   },
@@ -236,7 +236,7 @@ export const HPB_PAGE_COPY: HpbPageCopy = {
     description: 'Learn offensive security techniques with the Hacker Protocol Bootcamp - comprehensive training for cybersecurity professionals.',
     breadcrumbName: 'HPB',
   },
-  heroKicker: `${SITE_CONFIG.brand.name} · Bootcamp`,
+  heroKicker: 'Bootcamp',
   enrollAction: 'Enroll now',
   joinHpbGroupAction: 'Join the HPB group',
   overview: {

@@ -2,7 +2,7 @@ import React from 'react';
 import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
@@ -13,20 +13,21 @@ const FaqPage: React.FC = () => {
   return (
     <div className="w-full bg-canvas">
       <SEO {...FAQ_PAGE_COPY.seo} />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          {...FAQ_PAGE_COPY.header}
-          actions={
-            <Button
-              to="/contact"
-              size="lg"
-              trailingIcon={<MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />}
-            >
-              {FAQ_PAGE_COPY.headerAction}
-            </Button>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        {...FAQ_PAGE_COPY.header}
+        actions={
+          <Button
+            to="/contact"
+            size="lg"
+            trailingIcon={<MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />}
+          >
+            {FAQ_PAGE_COPY.headerAction}
+          </Button>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <nav aria-label={FAQ_PAGE_COPY.categoryNavLabel} className="mt-8 flex flex-wrap gap-2">
           {FAQ_GROUPS.map((group) => (
             <a

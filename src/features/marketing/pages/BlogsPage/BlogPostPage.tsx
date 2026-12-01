@@ -6,7 +6,7 @@ import { IconArrowLeft, IconArrowRight, IconClock } from '@/shared/components/ic
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import { BLOG_POSTS } from './blogContent';
 import { buildBlogPosting } from '@/shared/seo/schema';
 
@@ -26,16 +26,16 @@ const BlogPostPage: React.FC = () => {
   if (!post) {
     return (
       <div className="relative min-h-dvh w-full bg-canvas">
-        <PublicContainer className="flex min-h-dvh items-center py-32">
-          <PageHeader
-            title="Blog Not Found"
-            actions={
-              <Button to="/blogs" variant="primary" size="lg" icon={<IconArrowLeft size={14} />}>
-                Back to Blogs
-              </Button>
-            }
-          />
-        </PublicContainer>
+        <PublicHeroBand
+        id="hero"
+        kicker="Blog"
+        title="Blog Not Found"
+        actions={
+          <Button to="/blogs" variant="primary" size="lg" icon={<IconArrowLeft size={14} />}>
+            Back to Blogs
+          </Button>
+        }
+      />
       </div>
     );
   }
@@ -77,43 +77,36 @@ const BlogPostPage: React.FC = () => {
       />
 
       {/* ── Article Header ── */}
-      <PublicContainer className="pt-24 md:pt-28 lg:pt-32 pb-12 md:pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <PageHeader
-            kicker={
-              <span className="flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent"
-                  >
-                    <Tag className="h-3 w-3" aria-hidden="true" /> {tag}
-                  </span>
-                ))}
+      <PublicHeroBand
+        id="hero"
+        kicker={
+          <span className="flex flex-wrap gap-2">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent"
+              >
+                <Tag className="h-3 w-3" aria-hidden="true" /> {tag}
               </span>
-            }
-            title={post.title}
-            description={post.subtitle}
-            metadata={
-              <span className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-widest text-text-muted">
-                <span className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-accent" aria-hidden="true" /> {post.author.name}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-accent" aria-hidden="true" /> {post.date}
-                </span>
-                <span className="flex items-center gap-2">
-                  <IconClock size={16} className="text-accent" aria-hidden="true" /> {post.readTime}
-                </span>
-              </span>
-            }
-          />
-        </motion.div>
-      </PublicContainer>
+            ))}
+          </span>
+        }
+        title={post.title}
+        description={post.subtitle}
+        meta={
+          <span className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-widest text-text-muted">
+            <span className="flex items-center gap-2">
+              <User className="h-4 w-4 text-accent" aria-hidden="true" /> {post.author.name}
+            </span>
+            <span className="flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-accent" aria-hidden="true" /> {post.date}
+            </span>
+            <span className="flex items-center gap-2">
+              <IconClock size={16} className="text-accent" aria-hidden="true" /> {post.readTime}
+            </span>
+          </span>
+        }
+      />
 
       {/* ── Featured Image ── */}
       <PublicContainer className="mb-12 md:mb-20">

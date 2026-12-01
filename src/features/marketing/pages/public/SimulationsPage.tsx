@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
@@ -21,19 +21,20 @@ const SimulationsPage = () => {
         title={SIMULATIONS_PAGE_COPY.seo.title}
         description={SIMULATIONS_PAGE_COPY.seo.description(SIMULATIONS.map((sim) => sim.title.toLowerCase()))}
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          {...SIMULATIONS_PAGE_COPY.header}
-          actions={
-            <Button
-              to="/register"
-              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              {SIMULATIONS_PAGE_COPY.trainingAction}
-            </Button>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        {...SIMULATIONS_PAGE_COPY.header}
+        actions={
+          <Button
+            to="/register"
+            trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+          >
+            {SIMULATIONS_PAGE_COPY.trainingAction}
+          </Button>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         {SIMULATIONS.length === 0 ? (
           <div
             role="status"

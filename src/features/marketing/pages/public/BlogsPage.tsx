@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Search, FileText, ChevronDown } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import { BLOG_POSTS } from '@/features/marketing/pages/BlogsPage/blogContent';
@@ -48,20 +48,21 @@ const BlogsPage = () => {
   return (
     <div className="min-h-full w-full bg-canvas">
       <SEO title="Blog | QYVORA" description="Latest insights on cybersecurity, ethical hacking, and offensive security in Africa." />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={"QYVORA · Intelligence"}
-          title="Intelligence Reports"
-          description="Security research, walkthroughs, and platform updates from the QYVORA team."
-          metadata={
-            <span className="type-meta inline-flex items-center gap-2">
-              <FileText className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span className="font-bold text-text-primary">{BLOG_POSTS.length}</span>
-              {"Articles"}
-            </span>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Intelligence"
+        title="Intelligence Reports"
+        description="Security research, walkthroughs, and platform updates from the QYVORA team."
+        meta={
+          <span className="type-meta inline-flex items-center gap-2">
+            <FileText className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span className="font-bold text-text-primary">{BLOG_POSTS.length}</span>
+            {"Articles"}
+          </span>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-1.5">

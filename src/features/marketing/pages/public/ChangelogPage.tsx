@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, GitBranch, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
@@ -29,23 +29,24 @@ const ChangelogPage: React.FC = () => (
       title="Tool Changelog & Release Notes | QYVORA"
       description="Current release versions and recent changes across the QYVORA open-source security frameworks, linked to each repository's maintained changelog."
     />
-    <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-      <PageHeader
-        kicker={"QYVORA · Changelog"}
-        title={"Tool releases, tracked in public"}
-        description={"Current versions and recent changes across the QYVORA frameworks. Every row links to the maintained CHANGELOG.md in the repository."}
-        actions={
-          <Button
-            to="/tools"
-            variant="secondary"
-            size="lg"
-            trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-          >
-            Browse the tools
-          </Button>
-        }
-      />
+    <PublicHeroBand
+      id="hero"
+      kicker="Changelog"
+      title="Tool releases, tracked in public"
+      description="Current versions and recent changes across the QYVORA frameworks. Every row links to the maintained CHANGELOG.md in the repository."
+      actions={
+        <Button
+          to="/tools"
+          variant="secondary"
+          size="lg"
+          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+        >
+          Browse the tools
+        </Button>
+      }
+    />
 
+    <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
       <Card className="mt-8 flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:p-6">
         <div>
           <p className="type-label uppercase tracking-[0.12em] text-accent">

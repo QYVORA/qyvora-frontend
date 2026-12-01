@@ -5,7 +5,7 @@ import { IconLock, IconMarketplace } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { ErrorState, BatchPagination } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import EmptyState from '@/shared/components/ui/EmptyState';
@@ -60,31 +60,32 @@ const MarketPage = () => {
   return (
     <div className="min-h-full w-full bg-canvas">
       <SEO title="Zero Day Market - QYVORA" description="Intelligence assets, guides, papers, and tools available for CP." />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={"QYVORA · Market"}
-          title="Zero Day Market"
-          description="Intelligence assets, research papers, guides, and offensive security tools. Available for CP."
-          actions={
-            !user ? (
-              <Button
-                to="/register"
-                trailingIcon={<IconMarketplace className="h-4 w-4" />}
-              >
-                Join to Purchase
-              </Button>
-            ) : (
-              <Button
-                to="/dashboard/marketplace"
-                icon={<ShoppingBag className="h-4 w-4" />}
-                trailingIcon={<ArrowRight className="h-4 w-4" />}
-              >
-                {"Open the CP marketplace"}
-              </Button>
-            )
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Market"
+        title="Zero Day Market"
+        description="Intelligence assets, research papers, guides, and offensive security tools. Available for CP."
+        actions={
+          !user ? (
+            <Button
+              to="/register"
+              trailingIcon={<IconMarketplace className="h-4 w-4" />}
+            >
+              Join to Purchase
+            </Button>
+          ) : (
+            <Button
+              to="/dashboard/marketplace"
+              icon={<ShoppingBag className="h-4 w-4" />}
+              trailingIcon={<ArrowRight className="h-4 w-4" />}
+            >
+              Open the CP marketplace
+            </Button>
+          )
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:w-64">

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import ProfileLink from '@/shared/components/profile/ProfileLink';
 import { ArrowUpRight, MapPin, Users } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { teamData, type TeamMember } from '@/features/marketing/content/teamData';
 import TeamPortrait from '@/features/marketing/components/team/TeamPortrait';
@@ -81,18 +81,19 @@ const LeadershipPage = () => {
   return (
     <div className="min-h-dvh bg-canvas">
       <SEO {...LEADERSHIP_PAGE_COPY.seo} />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          {...LEADERSHIP_PAGE_COPY.header}
-          metadata={
-            <span className="type-meta inline-flex items-center gap-2">
-              <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span className="font-bold text-text-primary">{teamData.length}</span>
-              {LEADERSHIP_PAGE_COPY.metadataLabel}
-            </span>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        {...LEADERSHIP_PAGE_COPY.header}
+        meta={
+          <span className="type-meta inline-flex items-center gap-2">
+            <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span className="font-bold text-text-primary">{teamData.length}</span>
+            {LEADERSHIP_PAGE_COPY.metadataLabel}
+          </span>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <section aria-label={LEADERSHIP_PAGE_COPY.teamSectionLabel} className="mt-12 md:mt-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {teamData.map((member) => (

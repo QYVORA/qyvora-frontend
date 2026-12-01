@@ -17,6 +17,11 @@ import { LABS, type LabDef } from '@/features/student/constants/labs';
 import type { BootcampConfig } from '@/features/student/constants/learningStructure';
 import { COURSES } from '@/features/student/data/courses/courseStructure';
 import type { Course } from '@/features/student/data/courses/courseStructure';
+import {
+  getPremiumLabScenarioCount,
+  getPremiumLabStartingPrice,
+  isPremiumLab,
+} from '@/core/services/labPricing';
 import { LAB_CATALOGUE } from './lab-module-matrix';
 export { HACKER_PROTOCOL_BOOTCAMP_ID } from '@/features/student/constants/bootcampIds';
 
@@ -53,6 +58,12 @@ export interface UnifiedLab {
   access: LabAccess;
   /** Human-readable access requirement when access is restricted. */
   accessLabel?: string;
+  /** Premium Labs contain CP-priced scenarios that must be unlocked. */
+  isPremium?: boolean;
+  /** Lowest CP unlock price across the Lab's premium scenarios. */
+  unlockPrice?: number;
+  /** Number of CP-priced scenarios in the Lab. */
+  premiumScenarioCount?: number;
   bootcampId?: string;
   phaseId?: string;
   phaseTitle?: string;
@@ -126,7 +137,13 @@ export const CONTENT_LABS: UnifiedLab[] = COURSES.map((course) => ({
 export const PRACTICAL_LABS: UnifiedLab[] = LABS.map((lab: LabDef) => {
   const qoseModule = labModuleById.get(lab.id);
   const isQoseLab = Boolean(qoseModule);
+  const premium = isPremiumLab(lab.id);
+  const unlockPrice = getPremiumLabStartingPrice(lab.id);
   const associations = isQoseLab ? [QOSE_ASSOCIATION] : [INDEPENDENT_ASSOCIATION];
+  const accessRequirements = [
+    isQoseLab ? 'QOSE registration required' : '',
+    premium && unlockPrice !== null ? `Premium · ${unlockPrice} CP to unlock` : '',
+  ].filter(Boolean);
 
   return {
     id: lab.id,
@@ -139,10 +156,17 @@ export const PRACTICAL_LABS: UnifiedLab[] = LABS.map((lab: LabDef) => {
     cpReward: lab.cpReward,
     isNew: labStatusById.get(lab.id) === 'new',
     source: 'practical',
-    tags: isQoseLab ? ['QOSE', 'Hands-on'] : ['Independent', 'Hands-on'],
+    tags: [
+      isQoseLab ? 'QOSE' : 'Independent',
+      'Hands-on',
+      ...(premium ? ['Premium'] : []),
+    ],
     associations,
-    access: isQoseLab ? 'paid' : 'open',
-    accessLabel: isQoseLab ? 'QOSE registration required' : undefined,
+    access: isQoseLab || premium ? 'paid' : 'open',
+    accessLabel: accessRequirements.length > 0 ? accessRequirements.join(' · ') : undefined,
+    isPremium: premium,
+    unlockPrice: unlockPrice ?? undefined,
+    premiumScenarioCount: premium ? getPremiumLabScenarioCount(lab.id) : 0,
     bootcampId: isQoseLab ? QOSE_BOOTCAMP_ID : undefined,
   };
 });

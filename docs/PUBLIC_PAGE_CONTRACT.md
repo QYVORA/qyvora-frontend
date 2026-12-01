@@ -8,6 +8,8 @@ This contract defines every public marketing page. A page is not complete until 
 
 Public pages use `PublicShell`. The shell owns `PublicNavigation` and `PublicFooter`. The hero clears its own navbar space.
 
+Every public marketing or content hero uses `PublicHeroBand`. Its default `QyvoraMark` lockup replaces company-name text in kickers, so a kicker is the page or programme name only (`Learn`, `Blog`, `Services`). Auth, utility, legal, tool-doc, simulation detail, transactional, and profile surfaces are excluded. The landing hero is the one custom flagship exception.
+
 Static copy lives in `src/features/marketing/content`. UI components render that copy. Do not hard-code marketing text in the page component.
 
 ## Page definition
@@ -35,7 +37,7 @@ Use these seven sections in this order. Keep the ids stable.
 
 | Order | Section | id | Rule |
 |---|---|---|---|
-| 1 | Hero | `hero` | One `h1`. One primary CTA. No second H1. |
+| 1 | Hero | `hero` | Use `PublicHeroBand` with id `hero`. One `h1`. One primary CTA. No second H1. All copy and actions stay in one left-aligned content stack; the CTA is never centered in the hero and the `h1` stays adjacent to its description. |
 | 2 | Credibility strip | `credibility` | Facts, stats, marks, or approvals. No empty banner. |
 | 3 | Primary content | `primary-content` | Main product or service detail. Use `Card` or `SectionCard`. |
 | 4 | Supporting content | `supporting-content` | Use cases, process, specs, or deeper detail. |

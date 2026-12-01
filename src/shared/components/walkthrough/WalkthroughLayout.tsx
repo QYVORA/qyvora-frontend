@@ -354,6 +354,7 @@ export function WalkthroughLayout({
                       title={terminalConfig.label}
                       isFullscreen={terminalExpanded}
                       onFullscreenChange={setTerminalExpanded}
+                      showChrome={false}
                       className="h-full"
                     />
                   </div>

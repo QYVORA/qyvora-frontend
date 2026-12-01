@@ -5,7 +5,7 @@ import { IconArrowRight, IconArrowLeft, IconCheck } from '@/shared/components/ic
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
 import { SimpleHeading } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
@@ -38,32 +38,33 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
         schemaData={buildService(svc)}
       />
 
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={svc.badge}
-          title={svc.title}
-          description={svc.overview}
-          actions={
-            <>
-              <Button
-                onClick={() => openServiceRequestModal(svc.title)}
-                size="lg"
-                trailingIcon={<IconArrowRight className="h-4 w-4" />}
-              >
-                {REQUEST_ASSESSMENT_LABEL}
-              </Button>
-              <Button
-                to="/services"
-                variant="secondary"
-                size="lg"
-                icon={<IconArrowLeft className="h-4 w-4" />}
-              >
-                All Services
-              </Button>
-            </>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker={svc.badge}
+        title={svc.title}
+        description={svc.overview}
+        actions={
+          <>
+            <Button
+              onClick={() => openServiceRequestModal(svc.title)}
+              size="lg"
+              trailingIcon={<IconArrowRight className="h-4 w-4" />}
+            >
+              {REQUEST_ASSESSMENT_LABEL}
+            </Button>
+            <Button
+              to="/services"
+              variant="secondary"
+              size="lg"
+              icon={<IconArrowLeft className="h-4 w-4" />}
+            >
+              All Services
+            </Button>
+          </>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-12 space-y-16 md:mt-16 md:space-y-20">
           {/* ── SECTION 1: Scope + Pricing ──────────────────────────────
               Clean split-screen: heading left, content right

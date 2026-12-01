@@ -27,6 +27,14 @@ export function addChild(parent: VFSNode, child: VFSNode): VFSNode {
   };
 }
 
+export function upsertChild(parent: VFSNode, child: VFSNode): VFSNode {
+  if (parent.type !== 'dir') return parent;
+  return {
+    ...parent,
+    children: [...parent.children.filter((c) => c.name !== child.name), child],
+  };
+}
+
 export function removeChild(parent: VFSNode, name: string): VFSNode {
   return {
     ...parent,

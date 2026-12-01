@@ -174,9 +174,15 @@ CP rule:
 - Do not pass a raw hex color to a brand component. Let it resolve `var(--color-accent)`.
 - Do not add a CP icon of your own.
 
+Premium Lab rule:
+
+- Scenario unlock prices live in `src/core/services/labPricing.ts`. Server catalogue prices remain authoritative at purchase time; `PREMIUM_LAB_PRICES` is the client fallback and the source for discovery labels.
+- Lab discovery cards show `Premium`, the lowest scenario unlock price, and an `Unlock lab` action. Actual unlocking stays on the scenario or lab walkthrough surface.
+- Derive premium state and prices with `isPremiumLab`, `getPremiumLabStartingPrice`, and `getPremiumLabScenarioPrice`. Do not hardcode price literals in pages.
+
 ## Page hero
 
-Use `PageHero` for a public page header. It is full width by default, has no card surface or visual effect, and uses `type-h1` plus `text-kicker`/`type-body`. Apply `wc-prose` to the description only. Never add a page `max-w-*`.
+Use `PublicHeroBand` for every public marketing or content hero. It is full width, clears the navbar itself, renders the default `QyvoraMark` lockup, and keeps the kicker, `h1`, description, metadata, and actions in one left-aligned stack. Use a plain page or programme kicker (`Learn`, `Blog`, `Services`) instead of `QYVORA · Page`. Pass `mark`, `heroArt`, or `heroArtSrc` only for programme/product identities. `PageHero` is legacy and is limited to excluded surfaces. Never add a page `max-w-*`.
 
 ## Final CTA
 

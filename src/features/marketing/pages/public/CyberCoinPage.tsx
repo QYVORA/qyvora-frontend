@@ -9,8 +9,9 @@ import { usePageDataReady } from '@/shared/components/PageLoader';
 import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 import InlineAlert from '@/shared/components/ui/InlineAlert';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
+import cpHeaderBg from '@/assets/backgrounds/cp-header.webp';
 import ProgrammeCtaCard from '@/features/marketing/components/programmes/ProgrammeCtaCard';
 import CpLogo from '@/shared/components/CpLogo';
 
@@ -34,35 +35,30 @@ const CyberCoinPage: React.FC = () => {
         description="CP: QYVORA's learning verification and spendable learning currency. Earn CP through hands-on labs, then spend it on private labs, deeper hints and cosmetics."
       />
 
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        {/* ── HERO ─────────────────────────────────────────────────────── */}
-        <PageHeader
-          kicker="QYVORA · Economy"
-          title={
-            <span className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center">
-                <CpLogo alt="CP" className="h-full w-full" />
-              </span>
-              <span>{"CyberPoints (CP)"}</span>
-            </span>
-          }
-          description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges, and can unlock private labs, deeper hints and cosmetics."
-          actions={
-            <>
-              <Button
-                size="lg"
-                to="/register"
-                trailingIcon={<IconArrow size={14} />}
-              >
-                {"Start Learning"}
-              </Button>
-              <Button variant="secondary" size="lg" to="/dashboard/wallet">
-                {"Open Wallet"}
-              </Button>
-            </>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Economy"
+        mark={<CpLogo alt="CP" />}
+        heroArtSrc={cpHeaderBg}
+        title="CyberPoints (CP)"
+        description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges, and can unlock private labs, deeper hints and cosmetics."
+        actions={
+          <>
+            <Button
+              size="lg"
+              to="/register"
+              trailingIcon={<IconArrow size={14} />}
+            >
+              Start Learning
+            </Button>
+            <Button variant="secondary" size="lg" to="/dashboard/wallet">
+              Open Wallet
+            </Button>
+          </>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         {/* ── 02 · HOW IT WORKS — The verification process ─────────── */}
         <section className="mt-14 w-full md:mt-20">
           <ScrollReveal>

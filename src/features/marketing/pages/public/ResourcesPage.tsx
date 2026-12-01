@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, BookOpen, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
@@ -79,24 +79,25 @@ const ResourcesPage: React.FC = () => (
       title="Cheat Sheets & Resources | QYVORA"
       description="Practical cheat sheets for the QYVORA frameworks and popular offensive-security tools, maintained in the public qyvora-cheatsheets repository."
     />
-    <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-      <PageHeader
-        kicker={"QYVORA · Resources"}
-        title={"Cheat sheets for operators"}
-        description={"Concise, practical sheets for the QYVORA frameworks and the tools that surround them. Every link opens the maintained Markdown source on GitHub."}
-        actions={
-          <Button
-            href={CHEATSHEET_REPO}
-            external
-            variant="secondary"
-            size="lg"
-            icon={<Github className="h-4 w-4" aria-hidden="true" />}
-          >
-            Open the repository
-          </Button>
-        }
-      />
+    <PublicHeroBand
+      id="hero"
+      kicker="Resources"
+      title="Cheat sheets for operators"
+      description="Concise, practical sheets for the QYVORA frameworks and the tools that surround them. Every link opens the maintained Markdown source on GitHub."
+      actions={
+        <Button
+          href={CHEATSHEET_REPO}
+          external
+          variant="secondary"
+          size="lg"
+          icon={<Github className="h-4 w-4" aria-hidden="true" />}
+        >
+          Open the repository
+        </Button>
+      }
+    />
 
+    <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
       <Card className="mt-8 flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:p-6">
         <div>
           <p className="type-label uppercase tracking-[0.12em] text-accent">

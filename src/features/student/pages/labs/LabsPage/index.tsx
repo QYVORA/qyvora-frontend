@@ -158,14 +158,19 @@ const LabsPage = () => {
             lab.source === 'bootcamp' && phaseVariant && lab.bootcampId !== QOSE_BOOTCAMP_ID ? (
               <HpbAvatar variant={phaseVariant} className="h-14 w-14 shrink-0" />
             ) : undefined,
-          accessLabel: lab.isLocked ? lab.accessLabel : undefined,
+          accessLabel: lab.accessLabel,
+          price: lab.unlockPrice !== undefined ? `${lab.unlockPrice} CP` : undefined,
+          isFree: !lab.isPremium,
+          isPremium: lab.isPremium,
           actionLabel: lab.isLocked
             ? 'Locked'
-            : isCompleted
-              ? 'Review'
-              : progressValue && progressValue > 0
-                ? 'Continue'
-                : 'Start',
+            : lab.isPremium
+              ? 'Unlock lab'
+              : isCompleted
+                ? 'Review'
+                : progressValue && progressValue > 0
+                  ? 'Continue'
+                  : 'Start',
           progress:
             isCompleted ? 100 : progressValue && progressValue > 0 ? progressValue : undefined,
           muted: lab.isLocked,
@@ -231,6 +236,8 @@ const LabsPage = () => {
                   accentColor={item.accentColor ?? ''}
                   tags={item.tags}
                   accessLabel={item.accessLabel}
+                  price={item.price}
+                  isPremium={item.isPremium}
                 />
               );
             }

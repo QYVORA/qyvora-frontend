@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, FlaskConical, PhoneCall, ScrollText, Shield, ShieldCheck } from 'lucide-react';
 import { Card } from '@/shared/components/ui/Card';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import SEO from '@/shared/components/SEO';
 import { ABOUT_NAME_MEANING_COPY, ABOUT_TILES, ABOUT_TRUST_COPY } from '@/features/marketing/content/aboutPageData';
@@ -24,9 +24,9 @@ const AboutPage: React.FC = () => {
   return (
     <div className="w-full bg-canvas">
       <SEO {...ABOUT_PAGE_SEO} />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader {...ABOUT_PAGE_HEADER} />
+      <PublicHeroBand id="hero" {...ABOUT_PAGE_HEADER} />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <section aria-labelledby="about-name-meaning-heading" className="mt-10">
           <Card as="div" className="p-6 md:p-8">
             <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">

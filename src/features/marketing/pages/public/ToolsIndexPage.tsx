@@ -4,7 +4,7 @@ import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import SEO from '@/shared/components/SEO';
 import {
@@ -83,19 +83,19 @@ const ToolsIndexPage: React.FC = () => {
   return (
     <div className="w-full bg-canvas">
       <SEO {...TOOLS_INDEX_PAGE_COPY.seo} />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={TOOLS_INDEX_PAGE_COPY.header.kicker}
-          title={TOOLS_INDEX_PAGE_COPY.header.title}
+      <PublicHeroBand
+        id="hero"
+        kicker={TOOLS_INDEX_PAGE_COPY.header.kicker}
+        title={TOOLS_INDEX_PAGE_COPY.header.title}
+        description={TOOLS_INDEX_PAGE_COPY.header.description(TOOLS.length)}
+        actions={
+          <Button to="/changelog" variant="secondary" size="lg">
+            {TOOLS_INDEX_PAGE_COPY.changelogAction}
+          </Button>
+        }
+      />
 
-          description={TOOLS_INDEX_PAGE_COPY.header.description(TOOLS.length)}
-          actions={
-            <Button to="/changelog" variant="secondary" size="lg">
-              {TOOLS_INDEX_PAGE_COPY.changelogAction}
-            </Button>
-          }
-        />
-
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button

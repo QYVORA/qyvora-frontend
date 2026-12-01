@@ -143,14 +143,21 @@ export function processInput(
   let allStreamLines: string[] | undefined;
 
   let seqPtr: typeof parsed | undefined = parsed;
+  let pipeInput: string | undefined;
   while (seqPtr) {
-    const { result, newState } = executeStage(seqPtr.stage, currentState);
+    const stage = pipeInput === undefined ? seqPtr.stage : { ...seqPtr.stage, stdin: pipeInput };
+    const { result, newState } = executeStage(stage, currentState);
     currentState = newState;
     lastStageResult = result;
 
-    if (result.output) finalOutput = (finalOutput ? finalOutput + '\n' : '') + result.output;
+    if (result.output) {
+      finalOutput = pipeInput === undefined
+        ? (finalOutput ? finalOutput + '\n' : '') + result.output
+        : result.output;
+    }
     if (result.error) finalError = (finalError ? finalError + '\n' : '') + result.error;
     finalExitCode = result.exitCode;
+    pipeInput = seqPtr.operator === '|' ? result.output : undefined;
 
     if (result.streamLines) {
       allStreamLines = result.streamLines;

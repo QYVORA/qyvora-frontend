@@ -30,9 +30,9 @@ backs high-emphasis marketing regions:
 |---|---|---|
 | Landing hero (desktop + mobile scene) | `HeroBlock` | `hero-desktop` (left-aligned scene, `hidden lg:block`), `hero-mobile` (portrait, `object-bottom`) |
 | Featured-learning band | `FeaturedLearningBlock` | `featured-learning-band` (subtle squad patrol) |
-| HPB page header band | `ProgrammeHeroCard` in `HpbPage` | `hpb-header` |
-| QOSE page header band | `ProgrammeHeroCard` in `QosePage` | `qose-header` |
-| CP page header band | `ProgrammeHeroCard` in `CyberCoinPage` | `cp-header` |
+| HPB page header band | `PublicHeroBand` in `BootcampPageTemplate` | official HPB badge, not a generated scene |
+| QOSE page header band | `PublicHeroBand` in `BootcampPageTemplate` | official QOSE badge, not a generated scene |
+| CP page header band | `PublicHeroBand` in `CyberCoinPage` | `cp-header` |
 | Final CTA card (Dobia signs off) | `FinalCtaCard` with `background` | `final-cta-dobia` |
 | Auth hero panel | `AuthHero` | `auth-dobia` (Dobia keeps watch) |
 
@@ -47,12 +47,36 @@ one `wc-cta` wrapper, one `bg-canvas/70` scrim, and a 360px minimum height.
 `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy
 their markup or flatten the card into a strip. Use `FinalCtaCard` for new work.
 
+## Public hero band
+
+`PublicHeroBand` (`src/shared/components/marketing/PublicHeroBand.tsx`) owns the
+hero region for every public marketing and content page with `DottedMapOverlay`,
+a slanted official mark, and a single left-aligned content column. It reuses
+`.hero-band`, `.hero-art`, and `.hero-shade`; `.learning-hero-*` remain aliases
+for learning detail heroes. Auth, utility, legal, tool-doc, simulation detail,
+transactional, and profile surfaces are out of scope. The landing hero remains
+the one custom flagship hero.
+
+`PublicHeroBand` defaults the lockup mark and decorative art to `QyvoraMark`.
+Use the logo instead of a company-name prefix in kickers: `Learn`, `Blog`,
+`Services`, and so on. Pass `mark` for programme or product marks such as
+`BootcampLogo` or `CpLogo`.
+
+Every public hero must keep the kicker, `h1`, description, metadata, stats, and
+actions in one left-aligned stack. The action row is always at the start of the
+content column, never centered in the page. Desktop pages keep the mark and
+description at the left gutter; decorative art never carries content.
+
+Pass `heroArtSrc` for image marks (bootcamp badges, product logos) or `heroArt`
+for inline SVG overrides. Do not add generated background art to a public hero.
+
 ## Accent dotted map overlay
 
 `DottedMapOverlay` reuses `getDottedMapBg` from `src/shared/utils/dottedMap.ts`. It is the only approved non-raster background texture. Use it on high-emphasis headers, not on ordinary cards:
 
 - `ProfileBanner` — profile header only.
 - `LearningHero` — course, lab, and bootcamp detail headers.
+- `PublicHeroBand` — public page heroes with a slanted official mark.
 - `DashboardHero` — the one dominant dashboard banner.
 - Blog `CTA` cards.
 - `CertificateRenderer` — certificate preview at very low opacity.
@@ -115,9 +139,14 @@ they are needed for a feature before using; do not stack them.
 
 - Raster background art is used **only** on the regions listed above;
   everything else stays on flat token surfaces.
-- Programme heroes (`/hpb`, `/qose`, `/cp`) share one composition —
-  `ProgrammeHeroCard` over its own mapped scene. Do not re-inline the
+- All public content heroes share `PublicHeroBand`; do not re-inline the
   `relative overflow-hidden` + `<img>` + `relative` copy pattern on a page.
+- `PageHeader` and `PageHero` are not public page heroes. Use them only on
+  excluded app, utility, legal, or tool surfaces.
+- Public hero content is always left-aligned. Never center the CTA or separate
+  the `h1` from its description on desktop.
+- Never write `QYVORA · Page` kickers. The default `QyvoraMark` lockup replaces
+  the company name; the kicker names only the page or programme.
 - `FinalCtaCard` owns every final CTA panel. Pass the shared scene with
   `background`. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances.
   Do not copy their markup or add a second CTA panel over the same art.

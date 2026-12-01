@@ -6,7 +6,7 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import request from '@/core/services/request';
 import { LeaderboardRow, PodiumCard, useLeaderboard, PERIODS } from '@/shared/components/leaderboard';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
@@ -81,20 +81,21 @@ const LeaderboardPage = () => {
         title={"Leaderboard | QYVORA"}
         description={"Ranking Africa's top cybersecurity operators by CyberPoints earned."}
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={"QYVORA · Operators"}
-          title={"Operator"}
-          description={"Ranking Africa's top cybersecurity operators by CyberPoints earned on the QYVORA Chain."}
-          metadata={
-            <span className="type-meta inline-flex items-center gap-2">
-              <TrendingUp className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span className="font-bold text-text-primary">{Number(total).toLocaleString()}</span>
-              {"Operators"}
-            </span>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Operators"
+        title="Operator"
+        description="Ranking Africa's top cybersecurity operators by CyberPoints earned on the QYVORA Chain."
+        meta={
+          <span className="type-meta inline-flex items-center gap-2">
+            <TrendingUp className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span className="font-bold text-text-primary">{Number(total).toLocaleString()}</span>
+            Operators
+          </span>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 space-y-8">
           <div className="flex flex-wrap items-center gap-2">
             {PERIODS.map((p) => (

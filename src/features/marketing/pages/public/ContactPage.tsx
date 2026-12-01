@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Mail, MessageCircle, Clock, MapPin } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { InlineAlert, Input, Textarea } from '@/shared/components/ui';
@@ -73,18 +73,19 @@ const ContactPage: React.FC = () => {
         title={"Contact | QYVORA"}
         description={"Reach the QYVORA operations desk: email, WhatsApp channel, and the secure message form."}
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker={"QYVORA · Contact"}
-          title={"Contact the Desk"}
-          description={"Establishing a secure channel for inquiries, partnerships, and operational support."}
-          actions={
-            <Button to="/faq" variant="secondary" size="lg">
-              {"Browse the FAQ"}
-            </Button>
-          }
-        />
+      <PublicHeroBand
+        id="hero"
+        kicker="Contact"
+        title="Contact the Desk"
+        description="Establishing a secure channel for inquiries, partnerships, and operational support."
+        actions={
+          <Button to="/faq" variant="secondary" size="lg">
+            Browse the FAQ
+          </Button>
+        }
+      />
 
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           {/* Channel cards */}
           <div className="flex flex-col gap-4">

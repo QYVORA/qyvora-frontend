@@ -55,12 +55,12 @@ const LearningHero: React.FC<LearningHeroProps> = ({
     ) : null;
 
   return (
-    <header className="learning-hero-band">
+    <header className="hero-band">
       <DottedMapOverlay opacity={0.1} />
       {heroArtSrc && (
-        <img src={heroArtSrc} alt="" aria-hidden="true" className="learning-hero-art" />
+        <img src={heroArtSrc} alt="" aria-hidden="true" className="hero-art" />
       )}
-      <div aria-hidden="true" className="learning-hero-shade" />
+      <div aria-hidden="true" className="hero-shade" />
 
       <div className="relative z-10 flex min-h-[inherit] w-full flex-col justify-center gap-5 px-[var(--app-gutter,12px)] py-6 md:py-8">
         {(breadcrumb || defaultBreadcrumb || onBack) && (

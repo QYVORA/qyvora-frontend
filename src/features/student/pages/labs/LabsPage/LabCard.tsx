@@ -13,6 +13,8 @@ interface LabCardProps {
   accentColor: string;
   tags?: string[];
   accessLabel?: string;
+  price?: string | number;
+  isPremium?: boolean;
 }
 
 /**
@@ -46,6 +48,8 @@ const LabCard: React.FC<LabCardProps> = ({
   accentColor,
   tags,
   accessLabel,
+  price,
+  isPremium = false,
 }) => {
   const { user } = useAuth();
 
@@ -54,7 +58,7 @@ const LabCard: React.FC<LabCardProps> = ({
     ? [...getAllCompletedLabIds()].some((scenarioId) => scenarioId.startsWith(prefix))
     : false;
 
-  const actionLabel = completed ? 'Completed' : 'Start';
+  const actionLabel = completed ? 'Completed' : isPremium ? 'Unlock lab' : 'Start';
 
   return (
     <LearningCard
@@ -70,6 +74,9 @@ const LabCard: React.FC<LabCardProps> = ({
       progress={completed ? 100 : undefined}
       tags={tags}
       accessLabel={accessLabel}
+      price={price}
+      isFree={!isPremium}
+      isPremium={isPremium}
     />
   );
 };

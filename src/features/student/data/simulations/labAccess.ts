@@ -1,21 +1,14 @@
-export const ADVANCED_LAB_COSTS: Record<string, number> = {
-  'privesc-005': 150,
-  'privesc-009': 150,
-  'privesc-010': 150,
-  'sqli-time-1': 200,
-  'sqli-second-1': 200,
-  'osint-full-1': 200,
-  'kc-web-1': 300,
-  'pwd-crack-shadow-extract': 150,
-  'pwd-crack-multi-hash': 150,
-  'wac-bola-1': 150,
-  'api-ssrf-1': 200,
-};
+import {
+  PREMIUM_LAB_PRICES,
+  getPremiumLabScenarioPrice,
+  isPremiumLabScenario,
+} from '@/core/services/labPricing';
 
-export const getLabCpCost = (scenarioId: string): number | null => {
-  return ADVANCED_LAB_COSTS[scenarioId] ?? null;
-};
+/** @deprecated Use `PREMIUM_LAB_PRICES` from `@/core/services/labPricing`. */
+export const ADVANCED_LAB_COSTS: Record<string, number> = PREMIUM_LAB_PRICES;
 
-export const isAdvancedLab = (scenarioId: string): boolean => {
-  return scenarioId in ADVANCED_LAB_COSTS;
-};
+export const getLabCpCost = (scenarioId: string): number | null =>
+  getPremiumLabScenarioPrice(scenarioId);
+
+export const isAdvancedLab = (scenarioId: string): boolean =>
+  isPremiumLabScenario(scenarioId);

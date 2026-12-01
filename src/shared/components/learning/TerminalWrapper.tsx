@@ -2,6 +2,7 @@ import React, { useState, useCallback } from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { TerminalShell } from '@/features/student/components/SimulatedTerminal/TerminalShell';
 import type { TerminalContext } from '@/features/student/components/SimulatedTerminal/types';
+import { cn } from '@/shared/utils/cn';
 
 export interface TerminalWrapperProps {
   open: boolean;
@@ -14,10 +15,6 @@ export interface TerminalWrapperProps {
   onFullscreenChange?: (fullscreen: boolean) => void;
   showChrome?: boolean;
   className?: string;
-}
-
-function cn(...classes: (string | boolean | undefined | null)[]): string {
-  return classes.filter(Boolean).join(' ');
 }
 
 export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
@@ -47,14 +44,30 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
     onOpenChange(false);
   }, [onOpenChange]);
 
+  const contextKey = context
+    ? [
+        context.type,
+        context.bootcampId,
+        context.phaseId,
+        context.roomId,
+        context.courseId,
+        context.lessonId,
+        context.labId,
+        context.scenarioId,
+      ]
+        .filter(Boolean)
+        .join(':')
+    : 'global';
+
   const shell = (
     <TerminalShell
+      key={contextKey}
       context={context}
       initialCommands={initialCommands}
-      onClose={handleClose}
-      onToggleFullscreen={handleToggleFullscreen}
+      onClose={mode === 'raw' ? undefined : handleClose}
+      onToggleFullscreen={mode === 'raw' ? undefined : handleToggleFullscreen}
       isFullscreen={isFullscreen}
-      showChrome={showChrome && mode !== 'raw'}
+      showChrome={showChrome}
       title={title}
     />
   );

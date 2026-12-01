@@ -1,4 +1,5 @@
 import type { VFSNode, TerminalState, LabTerminalConfig } from '../types';
+import { upsertChild } from '../engine/filesystem';
 import { applyLabTerminalConfig } from './labTerminalConfig';
 
 interface LabFiles {
@@ -48,14 +49,14 @@ export function injectLabContent(
   _scenarioId?: string,
   config?: LabTerminalConfig,
 ): TerminalState {
-  const root = { ...state.root };
+  const root = state.root;
 
-  let homeDir = root.children.find(c => c.name === 'home');
-  if (!homeDir) return state;
-  let kaliDir = homeDir.children.find(c => c.name === 'kali');
-  if (!kaliDir) return state;
-  let projectsDir = kaliDir.children.find(c => c.name === 'Projects');
-  if (!projectsDir) return state;
+  const homeRoot = root.children.find(c => c.name === 'home');
+  if (!homeRoot) return state;
+  const kaliHome = homeRoot.children.find(c => c.name === 'kali');
+  if (!kaliHome) return state;
+  const projectsNode = kaliHome.children.find(c => c.name === 'Projects');
+  if (!projectsNode) return state;
 
   const labFiles = LAB_FILE_MAP[labId] || getDefaultLabFiles(labId);
 
@@ -78,10 +79,23 @@ export function injectLabContent(
     size: 4096,
   };
 
-  projectsDir.children = [...projectsDir.children, labDir];
+  const nextProjects = upsertChild(projectsNode, labDir);
+  const nextKaliHome = {
+    ...kaliHome,
+    children: kaliHome.children.map(c => c.name === 'Projects' ? nextProjects : c),
+  };
+  const nextHomeRoot = {
+    ...homeRoot,
+    children: homeRoot.children.map(c => c.name === 'kali' ? nextKaliHome : c),
+  };
+  const nextRoot = {
+    ...root,
+    children: root.children.map(c => c.name === 'home' ? nextHomeRoot : c),
+  };
 
   return applyLabTerminalConfig({
     ...state,
+    root: nextRoot,
     cwd: `/home/kali/Projects/${labId}`,
     env: {
       ...state.env,

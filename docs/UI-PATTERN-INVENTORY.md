@@ -369,13 +369,23 @@ Inline error display within pages/cards.
 - One primary CTA (`Button to="/register"`) + one ghost secondary link
 - No canvas, no globe, no marquee — art + clean typography only
 
-### 8b. Page Header (Public inner pages + dashboard)
+### 8b. Public content hero band
+
+**Implementation**: `src/shared/components/marketing/PublicHeroBand.tsx`
+
+```tsx
+<PublicHeroBand id="hero" kicker="Learn" title="Choose a path" />
+```
+
+Default lockup and decorative art are `QyvoraMark`; pass `mark`, `heroArt`, or `heroArtSrc` for programme/product identities. The kicker names the page or programme only. All copy and actions sit in one left-aligned stack. Landing is the only custom flagship hero exception.
+
+### 8c. Page Header (dashboard and excluded surfaces)
 
 **Implementation**: `src/shared/components/ui/PageHeader.tsx`
 
-Shared title primitive used across public inner pages and the student/admin dashboards. There is no `src/shared/components/dashboard/PageHeader.tsx`; dashboard pages import the v2 `ui/PageHeader`. Replaced the former `StudentHeroSection`/`PublicHeroSection`.
+Shared title primitive for student/admin dashboards and excluded utility, legal, and tool surfaces. Public marketing and content pages use `PublicHeroBand` instead. There is no `src/shared/components/dashboard/PageHeader.tsx`; dashboard pages import the v2 `ui/PageHeader`. Replaced the former `StudentHeroSection`/`PublicHeroSection`.
 
-### 8c. Final CTA
+### 8d. Final CTA
 
 **Implementation**: `src/shared/components/marketing/FinalCtaCard.tsx`
 

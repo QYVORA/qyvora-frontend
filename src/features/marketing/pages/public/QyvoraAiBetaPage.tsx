@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Apple, Check, Download, FileArchive, ShieldCheck, Terminal, TriangleAlert } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
@@ -193,64 +193,51 @@ const QyvoraAiBetaPage: React.FC = () => {
   return (
     <div className="w-full bg-canvas">
       <SEO title={QYVORA_AI_BETA_SEO.title} description={QYVORA_AI_BETA_SEO.description} />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:items-center">
-          <PageHeader
-            kicker={QYVORA_AI_BETA_COPY.kicker}
-            title={QYVORA_AI_BETA_COPY.title}
-            description={QYVORA_AI_BETA_COPY.description}
-            metadata={
-              <>
-                <Badge
-                  variant="warning"
-                  pill
-                  className="text-[10px] font-bold uppercase tracking-[0.08em]"
-                >
-                  {QYVORA_AI_BETA_LABEL}
-                </Badge>
-                <Badge variant="accent" pill>
-                  {QYVORA_AI_BETA_COPY.badges.platform}
-                </Badge>
-                <span className="type-meta text-text-muted">
-                  {QYVORA_AI_BETA_COPY.badges.build}
-                </span>
-              </>
-            }
-            actions={
-              <>
-                <Button
-                  onClick={() => setInstallOpen(true)}
-                  icon={<Download className="h-4 w-4" aria-hidden="true" />}
-                  size="lg"
-                >
-                  {QYVORA_AI_BETA_COPY.actions.install}
-                </Button>
-                <Button
-                  href={binaryUrl}
-                  download="qyvora-ai-linux-amd64"
-                  variant="secondary"
-                  size="lg"
-                >
-                  {QYVORA_AI_BETA_COPY.actions.binary}
-                </Button>
-              </>
-            }
-          />
+      <PublicHeroBand
+        id="hero"
+        kicker={QYVORA_AI_BETA_COPY.kicker}
+        title={QYVORA_AI_BETA_COPY.title}
+        description={QYVORA_AI_BETA_COPY.description}
+        heroArtSrc="/images/qyvora-ai-main-logo.webp"
+        meta={
+          <>
+            <Badge
+              variant="warning"
+              pill
+              className="text-[10px] font-bold uppercase tracking-[0.08em]"
+            >
+              {QYVORA_AI_BETA_LABEL}
+            </Badge>
+            <Badge variant="accent" pill>
+              {QYVORA_AI_BETA_COPY.badges.platform}
+            </Badge>
+            <span className="type-meta text-text-muted">
+              {QYVORA_AI_BETA_COPY.badges.build}
+            </span>
+          </>
+        }
+        actions={
+          <>
+            <Button
+              onClick={() => setInstallOpen(true)}
+              icon={<Download className="h-4 w-4" aria-hidden="true" />}
+              size="lg"
+            >
+              {QYVORA_AI_BETA_COPY.actions.install}
+            </Button>
+            <Button
+              href={binaryUrl}
+              download="qyvora-ai-linux-amd64"
+              variant="secondary"
+              size="lg"
+            >
+              {QYVORA_AI_BETA_COPY.actions.binary}
+            </Button>
+          </>
+        }
+      />
 
-          <div className="flex min-h-[240px] items-center justify-center p-6">
-            <picture>
-              <source srcSet="/images/qyvora-ai-main-logo.webp" type="image/webp" />
-              <img
-                src="/images/qyvora-ai-main-logo.png"
-                alt="QYVORA AI logo"
-                width={320}
-                height={320}
-                className="h-auto w-full max-w-[320px] object-contain"
-              />
-            </picture>
-          </div>
-        </div>
-
+      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <Card className="mt-8 flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div className="flex items-start gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-warning/30 bg-warning/10 text-warning">

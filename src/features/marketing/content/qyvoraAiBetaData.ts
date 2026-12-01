@@ -67,7 +67,7 @@ export const QYVORA_AI_BETA_SEO = {
 } as const;
 
 export const QYVORA_AI_BETA_COPY = {
-  kicker: 'QYVORA · Public beta',
+  kicker: 'Public beta',
   title: 'QYVORA AI beta',
   description:
     'A single Linux binary with the QYVORA frameworks embedded for planning, triage, suggestions, and the terminal chat experience.',
