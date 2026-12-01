@@ -32,4 +32,3 @@ Availability and destinations below are derived from the frontend catalogue. Too
 | Good Sam | No verifiable implementation or public route found in this repository | Unverified | Unknown | None | Do not promote pending product verification |
 
 The registry supplies the exact names for all 14 framework tools; descriptive names above are included only where verified by registry summaries. Marketing must use the tool destination for authoritative product detail.
-

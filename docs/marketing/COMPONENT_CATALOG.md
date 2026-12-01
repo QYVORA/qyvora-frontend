@@ -14,4 +14,3 @@
 - **Display/dismissal:** Always shown as part of the home page; not dismissible.
 
 No promotional dialog, popover, toast, or carousel is implemented. Reuse `Card`, `Button`, `InlineCard`, `TopStrip`, and the existing popup/message policy if future verified campaigns need UI.
-

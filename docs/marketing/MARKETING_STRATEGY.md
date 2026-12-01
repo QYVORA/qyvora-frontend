@@ -12,4 +12,3 @@ Use permanent, grouped discovery where it helps visitors choose a next step; kee
 | QYVORA Chain | Context within credentials and CP pages | The chain is a verification capability, not a separate verified public offering. |
 
 No ad modal, toast advertisement, popover, or autoplay rotation is implemented. Campaign frequency and audience controls require a trusted campaign source and reliable enrolment state that the public frontend does not currently have.
-

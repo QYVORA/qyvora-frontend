@@ -21,4 +21,3 @@ Keep the six-block home page and its existing navigation. Expand the existing to
 - Three service offers are in `servicesConfig.ts`: basic web application testing, standard web application testing, and employee cybersecurity bootcamp.
 - QOSE and HPB have public programme pages. Registration state is authoritative in `bootcampData.ts`; any promotion must use that state.
 - Good Sam and a standalone public QYVORA Chain offering could not be verified in the frontend source. Do not market either as a launched product.
-

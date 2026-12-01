@@ -10,4 +10,3 @@
 | Final CTA | Start learning | Existing registration CTA | Existing responsive CTA |
 
 The six existing blocks and ordering are retained. No new route or standalone section is added.
-

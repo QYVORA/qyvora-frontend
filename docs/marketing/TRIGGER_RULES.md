@@ -6,4 +6,3 @@
 - Beta labels and availability are read from product registries and destination pages. Beta must not be described as generally available.
 - No announcement is shown to authenticated users based on guessed client state.
 - There are no competing promotional overlays; `usePopupManager` remains reserved for actual decision dialogs.
-

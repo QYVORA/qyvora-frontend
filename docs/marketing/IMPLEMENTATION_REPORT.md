@@ -15,4 +15,3 @@
 ## Validation
 
 Record the typecheck, lint, test, build, and deploy-related validation results in the delivery summary after execution. Netlify's hosted secret scan must be confirmed by the next deploy.
-
