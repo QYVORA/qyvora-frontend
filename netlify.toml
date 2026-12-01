@@ -6,6 +6,8 @@
 # precedence, so make sure the UI value is not a masked placeholder.
 [build.environment]
   VITE_API_BASE_URL = "https://api.qyvora.org/api"
+  # This is a public API endpoint embedded in the frontend bundle, not a credential.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_BASE_URL"
 
 [context.production.environment]
   VITE_ENABLE_SOURCEMAPS = "false"

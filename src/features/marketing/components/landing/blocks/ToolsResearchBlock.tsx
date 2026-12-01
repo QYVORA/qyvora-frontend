@@ -1,47 +1,80 @@
 import React from 'react';
-import { ArrowRight, Wrench, FlaskConical } from 'lucide-react';
+import { ArrowRight, BookOpen, BrainCircuit, Coins, ShieldCheck, Wrench } from 'lucide-react';
 import { Card } from '@/shared/components/ui/Card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
-import {
-  LANDING_TOOLS_RESEARCH_COPY,
-  LANDING_TOOLS_RESEARCH_TILES,
-} from '@/features/marketing/content/landingContent';
+import { useTranslation, type DashboardTranslationKey } from '@/shared/components/dashboard/useTranslation';
 
-const toolsResearchIcons = {
-  tools: <Wrench className="h-6 w-6" aria-hidden="true" />,
-  research: <FlaskConical className="h-6 w-6" aria-hidden="true" />,
-};
+const discoveryItems = [
+  {
+    title: 'marketing.discovery.tools.title',
+    description: 'marketing.discovery.tools.description',
+    to: '/tools',
+    label: 'marketing.discovery.tools.action',
+    icon: <Wrench className="h-6 w-6" aria-hidden="true" />,
+  },
+  {
+    title: 'marketing.discovery.ai.title',
+    description: 'marketing.discovery.ai.description',
+    to: '/beta/qyvora-ai',
+    label: 'marketing.discovery.ai.action',
+    icon: <BrainCircuit className="h-6 w-6" aria-hidden="true" />,
+  },
+  {
+    title: 'marketing.discovery.services.title',
+    description: 'marketing.discovery.services.description',
+    to: '/services',
+    label: 'marketing.discovery.services.action',
+    icon: <ShieldCheck className="h-6 w-6" aria-hidden="true" />,
+  },
+  {
+    title: 'marketing.discovery.points.title',
+    description: 'marketing.discovery.points.description',
+    to: '/cp',
+    label: 'marketing.discovery.points.action',
+    icon: <Coins className="h-6 w-6" aria-hidden="true" />,
+  },
+  {
+    title: 'marketing.discovery.research.title',
+    description: 'marketing.discovery.research.description',
+    to: '/blogs',
+    label: 'marketing.discovery.research.action',
+    icon: <BookOpen className="h-6 w-6" aria-hidden="true" />,
+  },
+] satisfies { title: DashboardTranslationKey; description: DashboardTranslationKey; label: DashboardTranslationKey; to: string; icon: React.ReactNode }[];
 
 /**
- * ToolsResearchBlock — one compact strip, two destinations: the open-source
- * tool index and the research feed. No eight-tool grid on the landing.
+ * ToolsResearchBlock — a compact discovery directory for products and services
+ * that are not already covered by the learning and pathway sections.
  */
 const ToolsResearchBlock: React.FC = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="w-full bg-canvas">
       <div className="w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
           <div className="mb-10 max-w-2xl">
             <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
-              {LANDING_TOOLS_RESEARCH_COPY.kicker}
+              {t('marketing.discovery.kicker')}
             </p>
             <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
-              {LANDING_TOOLS_RESEARCH_COPY.title}
+              {t('marketing.discovery.title')}
             </h2>
-            <p className="type-body mt-2">{LANDING_TOOLS_RESEARCH_COPY.description}</p>
+            <p className="type-body mt-2">{t('marketing.discovery.description')}</p>
           </div>
         </ScrollReveal>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {LANDING_TOOLS_RESEARCH_TILES.map((tile) => (
-            <Card key={tile.key} to={tile.to} interactive className="flex min-h-[160px] items-center gap-4 p-8">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center text-accent">
-                {toolsResearchIcons[tile.key]}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {discoveryItems.map((item) => (
+            <Card key={item.title} to={item.to} interactive className="flex min-h-[180px] items-start gap-4 p-6">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center text-accent">
+                {item.icon}
               </span>
-              <span className="flex flex-1 items-center justify-between gap-3">
-                <span className="type-meta text-text-secondary">/{tile.to.replace(/^\//, '')}</span>
+              <span className="flex min-w-0 flex-1 flex-col gap-2">
+                <span className="text-base font-bold text-text-primary">{t(item.title)}</span>
+                <span className="type-body text-sm">{t(item.description)}</span>
                 <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">
-                  {tile.cta}
+                  {t(item.label)}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </span>
