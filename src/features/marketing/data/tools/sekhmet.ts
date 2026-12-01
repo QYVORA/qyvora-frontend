@@ -10,7 +10,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'sekhmet',
-  seoTitle: 'SEKHMET — Baseline-Aware, Feedback-Driven Fuzzing & Vulnerability Discovery Framework',
+  seoTitle: 'SEKHMET: Baseline-Aware, Feedback-Driven Fuzzing & Vulnerability Discovery Framework',
   seoDescription:
     'SEKHMET is QYVORA\'s open-source framework for authorized fuzzing and vulnerability discovery. It profiles a target\'s normal behaviour (exit codes, signals, runtime, output variance), mutates structured inputs through an adaptive operator set, executes them via process / HTTP / simulation modes, classifies every result relative to the baseline, deduplicates crashes by SHA-256 signatures, and minimizes interesting inputs into readable reproducers. Full pipeline shipped: baseline → mutate → execute → classify → dedup → feedback → minimize → report. Shell-free execution, authorization gate for remote targets.',
   summary:
@@ -63,7 +63,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'SEKHMET tracks novelty across three coverage dimensions — behavioral, edge and block — and feeds that into power scheduling. When an input reaches somewhere new, the operators that produced it get more budget; when a run plateaus, the schedule shifts. Six strategies are available: `fast`, `explore`, `exploit`, `rare`, `balanced` and `adaptive`.',
+          text: 'SEKHMET tracks novelty across three coverage dimensions: behavioral, edge and block, and feeds that into power scheduling. When an input reaches somewhere new, the operators that produced it get more budget; when a run plateaus, the schedule shifts. Six strategies are available: `fast`, `explore`, `exploit`, `rare`, `balanced` and `adaptive`.',
         },
         {
           kind: 'prose',
@@ -90,7 +90,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'The repository URL is capitalised',
-          text: 'SEKHMET\'s GitHub repository is QYVORA/qyvora-Sekhmet — capital S in Sekhmet. The Go module path is lower-case. If a link 404s, check the capitalisation.',
+          text: 'SEKHMET\'s GitHub repository is QYVORA/qyvora-Sekhmet: capital S in Sekhmet. The Go module path is lower-case. If a link 404s, check the capitalisation.',
         },
         {
           kind: 'commands',
@@ -130,7 +130,7 @@ const doc: ToolDoc = {
           title: 'A campaign, start to finish',
           items: [
             { command: 'sekhmet target set --name example --kind process --cmd "./target" --arg "{fuzz}"', note: 'Register a target. The {fuzz} placeholder is where the mutated input goes.' },
-            { command: 'sekhmet baseline --target ./target --samples 64', note: 'Profile normal behaviour. Do this before fuzzing — it is what makes classification meaningful.' },
+            { command: 'sekhmet baseline --target ./target --samples 64', note: 'Profile normal behaviour. Do this before fuzzing: it is what makes classification meaningful.' },
             { command: 'sekhmet fuzz --target ./target --runs 100000 --jobs 4', note: 'Run the campaign.' },
             { command: 'sekhmet crashes --session <id>', note: 'List deduplicated crashes.' },
             { command: 'sekhmet report --session <id> --format json', note: 'Render the campaign report.' },
@@ -149,7 +149,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'Start with the simulation target',
-          text: 'The simulation target is the fastest way to see a complete campaign — baseline, corpus, findings, dedup, report — without needing a vulnerable binary. Use it to learn the workflow, then point the same commands at a real target.',
+          text: 'The simulation target is the fastest way to see a complete campaign: baseline, corpus, findings, dedup, report, without needing a vulnerable binary. Use it to learn the workflow, then point the same commands at a real target.',
         },
         {
           kind: 'subheading',
@@ -158,7 +158,7 @@ const doc: ToolDoc = {
         {
           kind: 'definitions',
           items: [
-            { term: 'baseline', detail: 'Profile the target\'s normal behaviour — exit codes, signals, runtime, output variance.' },
+            { term: 'baseline', detail: 'Profile the target\'s normal behaviour: exit codes, signals, runtime, output variance.' },
             { term: 'fuzz', detail: 'Run a fuzzing campaign.' },
             { term: 'analyze', detail: 'Classify and summarize a session\'s findings.' },
             { term: 'corpus', detail: 'Manage the seed corpus: import, crops, list.' },
@@ -168,7 +168,7 @@ const doc: ToolDoc = {
             { term: 'session', detail: 'Manage fuzzing sessions: list, show.' },
             { term: 'report', detail: 'Render a campaign report.' },
             { term: 'target', detail: 'Manage targets: set, list, show.' },
-            { term: 'wordlists', detail: 'SecLists integration — list and search without vendoring several gigabytes.' },
+            { term: 'wordlists', detail: 'SecLists integration: list and search without vendoring several gigabytes.' },
             { term: 'capabilities', detail: 'List machine-readable capabilities.' },
             { term: 'version', detail: 'Print version and build information.' },
           ],
@@ -182,7 +182,7 @@ const doc: ToolDoc = {
           items: [
             { term: '--runs', detail: 'Total executions for the campaign.' },
             { term: '--jobs', detail: 'Concurrent workers. Default 4.' },
-            { term: '--execs', detail: 'Executions per input. Default 0 — run each input once.' },
+            { term: '--execs', detail: 'Executions per input. Default 0: run each input once.' },
             { term: '--runtime', detail: 'Wall-clock budget for the campaign.' },
             { term: '--timeout', detail: 'Per-execution timeout. Default 2s.' },
             { term: '--seeds', detail: 'Seed the RNG from a value, to reproduce a campaign exactly.' },
@@ -249,7 +249,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'SecLists without vendoring',
-          text: 'The wordlist integration searches and loads words from SecLists on demand. Several gigabytes of wordlists are not committed to this repository — the tool loads what a campaign actually needs.',
+          text: 'The wordlist integration searches and loads words from SecLists on demand. Several gigabytes of wordlists are not committed to this repository: the tool loads what a campaign actually needs.',
         },
         {
           kind: 'links',

@@ -622,7 +622,7 @@ Query the breach indexes, match leaked emails to employees, extract the password
             question: 'Where would an attacker immediately try leaked leaked credentials?',
             options: [
               'Only on the breach website itself',
-              'VPN, email, GitHub, Jenkins, and Grafana — any service the employee likely reused the password on',
+              'VPN, email, GitHub, Jenkins, and Grafana: any service the employee likely reused the password on',
               'On the registrar\'s portal only',
               'On certificate transparency logs',
             ],
@@ -737,7 +737,7 @@ Run every recon phase in order, then synthesize a single intelligence report tha
             id: 'osint-full-dig-q1',
             question: 'What is the value of a DNS ANY query during recon?',
             options: [
-              'It returns all record types at once — A, MX, NS, TXT — mapping the infrastructure quickly',
+              'It returns all record types at once: A, MX, NS, TXT, mapping the infrastructure quickly',
               'It cracks the DNS zone\'s signing keys',
               'It disables DNSSEC',
               'It bypasses the firewall',
@@ -883,7 +883,7 @@ Run every recon phase in order, then synthesize a single intelligence report tha
               'It needs privileged network access to begin',
             ],
             correctIndex: 1,
-            explanation: 'The technique weaponizes only openly accessible data — no intrusion is required to gather the intelligence.',
+            explanation: 'The technique weaponizes only openly accessible data: no intrusion is required to gather the intelligence.',
           },
         ],
       },

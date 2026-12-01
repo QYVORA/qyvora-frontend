@@ -34,12 +34,12 @@ const CHAIN_LABEL_KEYS: Record<OverviewData['chainReachable'], AdminTranslationK
 
 const formatDate = (value: string): string => {
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString();
+  return Number.isNaN(date.getTime()) ? 'N/A' : date.toLocaleDateString();
 };
 
 const formatDateTime = (value: string): string => {
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString();
+  return Number.isNaN(date.getTime()) ? 'N/A' : date.toLocaleString();
 };
 
 const OverviewTab = ({

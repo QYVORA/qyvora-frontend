@@ -92,7 +92,7 @@ const CommunityPopup: React.FC = () => {
           </span>
         }
         title="Hacker community"
-        description="Join the offensive security circle — missions, labs and operators, in real time."
+        description="Join the offensive security circle: missions, labs and operators, in real time."
         action={
           <>
             <Button

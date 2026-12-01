@@ -120,7 +120,7 @@ export function PracticalExamPanel({ roomId, title = 'Practical exam' }: Practic
                       className="min-w-0 flex-1"
                     >
                       {result.correct ? 'Correct answer accepted.' : 'Not quite'}
-                      {result.message ? ` — ${result.message}` : ''}
+                      {result.message ? `: ${result.message}` : ''}
                     </Notice>
                   )}
                 </div>

@@ -42,8 +42,8 @@ const CallRequestForm: React.FC = () => {
 
     const message = [
       `Topic: ${topic}`,
-      `Organization: ${organization || '—'}`,
-      `Phone / WhatsApp: ${phone || '—'}`,
+      `Organization: ${organization || 'N/A'}`,
+      `Phone / WhatsApp: ${phone || 'N/A'}`,
       `Preferred date: ${preferredDate || 'No preference'}`,
       `Preferred time: ${preferredTime || 'No preference'}${timezone ? ` (${timezone})` : ''}`,
       '',
@@ -54,7 +54,7 @@ const CallRequestForm: React.FC = () => {
       await request.post('/public/contact', {
         name: formData.get('name'),
         email: formData.get('email'),
-        subject: `[Website] Call request — ${topic}`,
+        subject: `[Website] Call request: ${topic}`,
         message,
       });
       setStatus('sent');

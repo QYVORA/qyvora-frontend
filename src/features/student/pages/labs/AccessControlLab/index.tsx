@@ -30,7 +30,7 @@ const AccessControlLab = () => (
     labId="web-access-control"
     title="Broken Access Control"
     accentWord="Lab"
-    description="Exploit IDOR and BOLA access-control flaws to read data that belongs to another user. QOSE-M03 — Web Application Security I."
+    description="Exploit IDOR and BOLA access-control flaws to read data that belongs to another user. QOSE-M03: Web Application Security I."
     icon={<KeyRound className="w-6 h-6" />}
     scenarios={WEB_ACCESS_CONTROL_SCENARIOS}
     relatedLabId="web-access-control"

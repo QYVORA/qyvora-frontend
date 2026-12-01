@@ -12,43 +12,43 @@ const LAYERS: LayerSpec[] = [
     id: 'layer-7',
     label: 'Application',
     explanation:
-      'Layer 7 — the protocols your programs speak: HTTP, DNS, SMTP. This is where the user request is born.',
+      'Layer 7: the protocols your programs speak: HTTP, DNS, SMTP. This is where the user request is born.',
   },
   {
     id: 'layer-6',
     label: 'Presentation',
     explanation:
-      'Layer 6 — translation, encoding and encryption: TLS, JPEG, UTF-8. Turns data into a shared format.',
+      'Layer 6: translation, encoding and encryption: TLS, JPEG, UTF-8. Turns data into a shared format.',
   },
   {
     id: 'layer-5',
     label: 'Session',
     explanation:
-      'Layer 5 — opens, manages and closes the conversation between two machines.',
+      'Layer 5: opens, manages and closes the conversation between two machines.',
   },
   {
     id: 'layer-4',
     label: 'Transport',
     explanation:
-      'Layer 4 — TCP/UDP. Adds ports and decides between reliable delivery (TCP) and fast fire-and-forget (UDP).',
+      'Layer 4: TCP/UDP. Adds ports and decides between reliable delivery (TCP) and fast fire-and-forget (UDP).',
   },
   {
     id: 'layer-3',
     label: 'Network',
     explanation:
-      'Layer 3 — IP. Adds source and destination IP addresses and routes packets between networks.',
+      'Layer 3: IP. Adds source and destination IP addresses and routes packets between networks.',
   },
   {
     id: 'layer-2',
     label: 'Data Link',
     explanation:
-      'Layer 2 — Ethernet/Wi-Fi. Adds MAC addresses so frames travel between devices on the same link.',
+      'Layer 2: Ethernet/Wi-Fi. Adds MAC addresses so frames travel between devices on the same link.',
   },
   {
     id: 'layer-1',
     label: 'Physical',
     explanation:
-      'Layer 1 — the actual wire, fibre or radio. Turns bits into electrical, light or radio signals.',
+      'Layer 1: the actual wire, fibre or radio. Turns bits into electrical, light or radio signals.',
   },
 ];
 
@@ -68,7 +68,7 @@ export const osiModelDiagram: DiagramDefinition = {
   renderer: 'react-flow',
   layout: 'auto',
   title: 'The OSI Model',
-  description: 'Seven layers — data flows down the stack on send and back up on receive.',
+  description: 'Seven layers: data flows down the stack on send and back up on receive.',
   nodes: LAYERS.map((layer, index) => ({
     id: layer.id,
     type: 'component',

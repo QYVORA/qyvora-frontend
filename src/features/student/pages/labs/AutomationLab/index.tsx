@@ -29,7 +29,7 @@ const AutomationLab = () => (
     labId="automation"
     title="Security Automation"
     accentWord="Lab"
-    description="Build a Python port scanner and a Bash HTTP enumerator, then run them. QOSE-M11 — Offensive Security Automation."
+    description="Build a Python port scanner and a Bash HTTP enumerator, then run them. QOSE-M11: Offensive Security Automation."
     icon={<Terminal className="w-6 h-6" />}
     scenarios={AUTOMATION_SCENARIOS}
     relatedLabId="automation"

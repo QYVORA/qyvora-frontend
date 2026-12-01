@@ -41,7 +41,7 @@ const STAGES: StageSpec[] = [
     label: 'Bits',
     sublabel: 'on the wire',
     explanation:
-      'The Physical layer converts the frame into electrical, light or radio signals — 1s and 0s.',
+      'The Physical layer converts the frame into electrical, light or radio signals: 1s and 0s.',
   },
 ];
 
@@ -70,7 +70,7 @@ export const encapsulationDiagram: DiagramDefinition = {
   animation: createNodeSequenceAnimation(
     STAGES.map((stage, index) => ({
       nodeId: stage.id,
-      description: `${index + 1} · ${stage.label} — ${stage.explanation}`,
+      description: `${index + 1} · ${stage.label}: ${stage.explanation}`,
     }))
   ),
   interaction: { selectable: true },

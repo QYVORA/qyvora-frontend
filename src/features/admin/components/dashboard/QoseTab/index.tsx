@@ -61,9 +61,9 @@ const STAGE_LABELS: Record<string, string> = {
 };
 
 const formatDate = (value: string | null): string => {
-  if (!value) return '—';
+  if (!value) return 'N/A';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return 'N/A';
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 };
 

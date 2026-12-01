@@ -111,14 +111,14 @@ username=admin' --&password=
 - \`Action\`, send to Repeater, Intruder, or other tools
 > **Why this matters for hacking:** Interception is the heart of Burp Suite, it lets you modify requests in transit before they reach the server. This enables SQLi injection (\`admin' OR '1'='1\`), parameter tampering (\`?role=admin\`), header manipulation (\`X-Forwarded-For: 127.0.0.1\`), and session hijacking. When testing a login form, intercept the POST request and try injecting special characters in every parameter. The response reveals exactly how the server processes each field.
 
-**Mini-challenge:** Intercept a request to \`http://testphp.vulnweb.com\` and modify the User-Agent header to \`Googlebot/2.1\`. Forward it and observe if the response changes — some servers serve different content to search engine crawlers, revealing hidden functionality.
+**Mini-challenge:** Intercept a request to \`http://testphp.vulnweb.com\` and modify the User-Agent header to \`Googlebot/2.1\`. Forward it and observe if the response changes: some servers serve different content to search engine crawlers, revealing hidden functionality.
 
 - Toggle Intercept on/off with the big "Intercept is on" button
 
 Use the **Target** tab to see the site map, every page and resource Burp has seen.`, { hasQuiz: true, quiz: [
         { id: 'burp-3-q1', question: 'What happens when you intercept a request in Burp?', options: ['The request is permanently deleted', 'Burp pauses the request so you can edit it before it reaches the server', 'Burp sends it straight to the server', 'The server is blocked'], correctIndex: 1, explanation: 'Burp pauses the request in the Intercept tab, letting you modify headers, parameters, or the HTTP method before forwarding it to the server.' },
         { id: 'burp-3-q2', question: 'What is the classic SQL injection payload shown in this lesson?', options: ["admin' OR '1'='1", 'javascript:alert(1)', 'GET /index.html', 'session=abc'], correctIndex: 0, explanation: 'Injecting admin\' OR \'1\'=\'1 into a username parameter is a classic SQL injection that can bypass login authentication.' },
-        { id: 'burp-3-q3', question: 'Which tab shows every page and resource Burp has seen?', options: ['Repeater', 'Intruder', 'Target', 'Decoder'], correctIndex: 2, explanation: 'The Target tab shows the site map — every page and resource the proxy has observed.' },
+        { id: 'burp-3-q3', question: 'Which tab shows every page and resource Burp has seen?', options: ['Repeater', 'Intruder', 'Target', 'Decoder'], correctIndex: 2, explanation: 'The Target tab shows the site map: every page and resource the proxy has observed.' },
       ] }),
 
     l('burp-4', 'Repeater Tool',
@@ -197,7 +197,7 @@ Results are color-coded by response length and status code. Different responses 
 **Rate limiting:** Intruder is fast. Use "Resource pool" to set delays if you don't want to overwhelm the target or get blocked.`, { hasQuiz: true, quiz: [
         { id: 'burp-5-q1', question: 'What is the default Intruder attack type?', options: ['Battering ram', 'Pitchfork', 'Sniper', 'Cluster bomb'], correctIndex: 2, explanation: 'Sniper is the default attack type, testing one payload position at a time with a single payload set.' },
         { id: 'burp-5-q2', question: 'How are payload positions marked in an Intruder request?', options: ['With square brackets', 'With the § characters (e.g., ?id=§1§)', 'With double quotes', 'With asterisks'], correctIndex: 1, explanation: 'Intruder marks payload positions between § characters, e.g., GET /api/user?id=§1§ HTTP/1.1.' },
-        { id: 'burp-5-q3', question: 'When brute-forcing directories with GET /§FUZZ§, what do non-404 responses (200/301/403) indicate?', options: ['The payload list is wrong', 'Possible hidden resources worth investigating', 'A server crash', 'Rate limiting kicked in'], correctIndex: 1, explanation: 'Different status codes and response lengths reveal hidden paths or resources — standard content discovery.' },
+        { id: 'burp-5-q3', question: 'When brute-forcing directories with GET /§FUZZ§, what do non-404 responses (200/301/403) indicate?', options: ['The payload list is wrong', 'Possible hidden resources worth investigating', 'A server crash', 'Rate limiting kicked in'], correctIndex: 1, explanation: 'Different status codes and response lengths reveal hidden paths or resources: standard content discovery.' },
       ] }),
 
     l('burp-6', 'Practical Exercise',
@@ -239,7 +239,7 @@ http://testphp.vulnweb.com
 
 > **Why this matters for hacking:** Practical exercises bridge theory and real-world testing. \`testphp.vulnweb.com\` is deliberately vulnerable, it's a safe environment to practice interception, parameter manipulation, and SQLi detection. In real engagements, the same techniques apply: intercept every form submission, watch for hidden fields, test every parameter for injection. Response length differences in Intruder are one of the most reliable indicators of valid findings.
 
-**Mini-challenge:** Run \`nslookup testphp.vulnweb.com\` then \`ping -c 2 testphp.vulnweb.com\` to verify connectivity before starting. In Burp, explore the site map (Target tab) to understand the application structure before testing — knowing the attack surface is half the battle.
+**Mini-challenge:** Run \`nslookup testphp.vulnweb.com\` then \`ping -c 2 testphp.vulnweb.com\` to verify connectivity before starting. In Burp, explore the site map (Target tab) to understand the application structure before testing: knowing the attack surface is half the battle.
 
 The more you practice with Burp, the more patterns you'll recognize in web applications.`, { hasQuiz: true, quiz: [
         { id: 'burp-6-q1', question: 'What is the difference between Burp Repeater and Intruder?', options: ['Repeater is for manual tests, Intruder for automated', 'Repeater is faster', 'Intruder is for proxy only', 'They do the same thing'], correctIndex: 0, explanation: 'Repeater sends one request at a time for manual testing. Intruder automates many requests with different payloads.' },
@@ -280,7 +280,7 @@ Content-Type: application/xml
 
 > **Why this matters for hacking:** Out-of-band (OOB) testing is the most reliable way to detect blind vulnerabilities. Blind SQLi via time-based delays (SLEEP) is slow and unreliable, network latency can produce false positives. OOB exfiltration via Burp Collaborator or DNS is instant and definitive: if the server makes a DNS lookup to your Collaborator domain, the vulnerability is confirmed. OOB techniques work against XXE, SSRF, blind XSS, and template injection. In professional testing, setting up a Collaborator listener is standard practice for every engagement.
 
-**Mini-challenge:** (Conceptual — requires Burp Professional.) The Collaborator URL pattern is \`http://UNIQUE.burpcollaborator.net\`. In Burp Community (free), you can simulate OOB detection by injecting a collaborator-like URL into a vulnerable parameter and monitoring access logs on a server you control. Understanding the concept is more important than实操 — it's the detection mechanism behind many automated scanner checks.
+**Mini-challenge:** (Conceptual, requires Burp Professional.) The Collaborator URL pattern is \`http://UNIQUE.burpcollaborator.net\`. In Burp Community (free), you can simulate OOB detection by injecting a collaborator-like URL into a vulnerable parameter and monitoring access logs on a server you control. Understanding the concept is more important than实操, it's the detection mechanism behind many automated scanner checks.
 
 **Automated collaborator checks:**
 Many Burp Scanner checks automatically use Collaborator to detect out-of-band vulnerabilities. This is why Burp Professional is so effective at finding blind vulnerabilities.`, { hasQuiz: true, quiz: [
@@ -329,7 +329,7 @@ def handleResponse(req, interesting):
 
 > **Why this matters for hacking:** The BApp Store makes Burp infinitely extensible. Turbo Intruder is significantly faster than the built-in Intruder (hundreds of requests per second vs dozens), critical for large wordlists and time-constrained testing. CO2 adds SQL injection-specific macros. JWT Editor enables token manipulation for JWT attacks (alg confusion, key confusion). In professional engagements, these extensions can make the difference between finding a vulnerability and missing it.
 
-**Mini-challenge:** Open Burp and browse the BApp Store (Extender → BApp Store). Read the descriptions of the top 10 extensions. Identify which ones apply to your testing scenarios. This exploration teaches you what's possible — you don't need to install everything, but knowing what exists is half the battle.
+**Mini-challenge:** Open Burp and browse the BApp Store (Extender → BApp Store). Read the descriptions of the top 10 extensions. Identify which ones apply to your testing scenarios. This exploration teaches you what's possible: you don't need to install everything, but knowing what exists is half the battle.
 
 **Writing your own extensions:**
 Burp extensions can be written in Java, Python (via Jython), or Ruby (via JRuby). The Montoya API (Burp v2023+) provides a modern interface for building extensions.`, { hasQuiz: true, quiz: [
@@ -341,7 +341,7 @@ Burp extensions can be written in Java, Python (via Jython), or Ruby (via JRuby)
     l('burp-9', 'Advanced Burp Techniques',
       `Master these techniques to level up your Burp Suite skills.
 
-**Match and Replace — auto-modify requests:**
+**Match and Replace: auto-modify requests:**
 \`\`\`
 Proxy → Options → Match and Replace
 Automatically modify requests/responses as they pass through:
@@ -355,7 +355,7 @@ Useful for:
 - Bypassing client-side restrictions
 \`\`\`
 
-**Session handling rules — automate authentication:**
+**Session handling rules, automate authentication:**
 \`\`\`
 Proxy → Options → Session Handling Rules
 
@@ -368,7 +368,7 @@ Create a rule that:
 This lets you run Intruder attacks that automatically re-authenticate.
 \`\`\`
 
-**Scope and filtering — reduce noise:**
+**Scope and filtering, reduce noise:**
 \`\`\`bash
 # Set target scope:
 # Target → Scope → "Use advanced scope control"
@@ -379,7 +379,7 @@ This lets you run Intruder attacks that automatically re-authenticate.
 # Show only: requests within scope, certain MIME types, certain status codes
 \`\`\`
 
-**Comparer — spot the difference:**
+**Comparer, spot the difference:**
 \`\`\`
 Use Comparer to:
 - Compare responses from different parameter values
@@ -392,7 +392,7 @@ It highlights the exact differences. \`\`\`
 
 > **Why this matters for hacking:** These advanced techniques separate casual testers from professionals. Match and Replace auto-modifies every request (spoof User-Agent, remove CSP). Session handling rules keep Intruder authenticated for long-running attacks. Scope filtering removes noise so you only see relevant traffic. Comparer is invaluable for blind SQLi detection, sending a true vs false response side by side reveals subtle differences in page content or timing that confirm the injection.
 
-**Mini-challenge:** Configure a Match and Replace rule: Proxy → Options → Match and Replace → Add. Set Match: \`^User-Agent:.*$\` and Replace: \`User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1)\`. Now browse any site — every request from Burp will claim to be Googlebot. This is how testers bypass bot-detection and access crawler-specific content.`, { hasQuiz: true, quiz: [
+**Mini-challenge:** Configure a Match and Replace rule: Proxy → Options → Match and Replace → Add. Set Match: \`^User-Agent:.*$\` and Replace: \`User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1)\`. Now browse any site, every request from Burp will claim to be Googlebot. This is how testers bypass bot-detection and access crawler-specific content.`, { hasQuiz: true, quiz: [
         { id: 'burp-9-q1', question: 'What does a "Match and Replace" rule do?', options: ['Automatically modifies requests/responses as they pass through the proxy', 'Replaces the Burp CA certificate', 'Finds and replaces files on disk', 'Swaps payload positions in Intruder'], correctIndex: 0, explanation: 'Match and Replace (Proxy → Options) auto-modifies traffic in transit, e.g., spoofing a User-Agent or removing CSP headers.' },
         { id: 'burp-9-q2', question: 'What do session handling rules automate?', options: ['Password generation', 'Re-authentication so long-running Intruder attacks stay logged in', 'Port forwarding', 'Subdomain enumeration'], correctIndex: 1, explanation: 'Session handling rules detect a 302 login redirect, post fresh credentials, capture the new cookie, and retry the request automatically.' },
         { id: 'burp-9-q3', question: 'What is the Comparer tool best used for?', options: ['Comparing two responses to spot differences, e.g., blind SQLi true/false detection', 'Comparing VPN speeds', 'Comparing wordlists', 'Comparing browser certificates'], correctIndex: 0, explanation: 'Comparer highlights the exact differences between two responses, ideal for blind SQLi detection by comparing true vs false responses.' },

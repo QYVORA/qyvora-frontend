@@ -238,7 +238,7 @@ const Page: React.FC = () => {
         </div>
       </div>
 
-      <SectionCard title="Gradient tones" icon={<Flame />} description="The only sanctioned gradients — quiet accent mixes, no glow or animation.">
+      <SectionCard title="Gradient tones" icon={<Flame />} description="The only sanctioned gradients: quiet accent mixes, no glow or animation.">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {(['feature', 'hero', 'strip', 'header'] as const).map((tone) => (
             <Card key={tone} tone={tone} className="p-5">
@@ -249,15 +249,15 @@ const Page: React.FC = () => {
         </div>
       </SectionCard>
 
-      <SectionCard title="TwoColumn" icon={<Compass />} description="The one page split — stacks below lg, literal grid templates from lg.">
+      <SectionCard title="TwoColumn" icon={<Compass />} description="The one page split: stacks below lg, literal grid templates from lg.">
         <TwoColumn split="profile">
           <Card className="min-w-0 p-5">
             <p className="type-h3 text-text-primary">Left rail</p>
-            <p className="type-body-sm mt-1 text-text-muted">4fr — identity, rank, trophy.</p>
+            <p className="type-body-sm mt-1 text-text-muted">4fr: identity, rank, trophy.</p>
           </Card>
           <Card className="min-w-0 p-5">
             <p className="type-h3 text-text-primary">Main column</p>
-            <p className="type-body-sm mt-1 text-text-muted">7fr — stats, activity, achievements.</p>
+            <p className="type-body-sm mt-1 text-text-muted">7fr: stats, activity, achievements.</p>
           </Card>
         </TwoColumn>
       </SectionCard>

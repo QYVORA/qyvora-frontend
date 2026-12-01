@@ -43,7 +43,7 @@ const WeeklyBonusCard = ({ engagement }: WeeklyBonusCardProps) => {
         </h2>
         <p className="mt-0.5 truncate text-sm text-text-secondary">
           {unlocked
-            ? 'All weekly objectives complete — bonus awarded.'
+            ? 'All weekly objectives complete: bonus awarded.'
             : `${remainingCp} CP left across ${(steps).length - doneSteps} objective${(steps).length - doneSteps === 1 ? '' : 's'}.`}
         </p>
         <div

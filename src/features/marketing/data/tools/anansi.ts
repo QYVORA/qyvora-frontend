@@ -10,7 +10,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'anansi',
-  seoTitle: 'ANANSI — Web application penetration testing & reconnaissance',
+  seoTitle: 'ANANSI: Web application penetration testing & reconnaissance',
   seoDescription:
     'QYVORA Anansi is an open-source command-line web application penetration testing and reconnaissance tool. It executes a comprehensive 10-phase assessment pipeline against authorized web targets, from subdomain discovery through active exploitation validation. Built for penetration testers, security researchers, and bug bounty hunters, Anansi automates the web application security testing workflow while keeping the operator in control through a terminal-first interface.',
   summary:
@@ -29,7 +29,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'By default it filters noise and prints only what was *found*: live subdomains, responding hosts, valid certificates, missing headers, exposed paths, confirmed takeovers. Passing `--verbose` shows every attempted check, including failures — useful when you need to know what was tried, not just what exists.',
+          text: 'By default it filters noise and prints only what was *found*: live subdomains, responding hosts, valid certificates, missing headers, exposed paths, confirmed takeovers. Passing `--verbose` shows every attempted check, including failures: useful when you need to know what was tried, not just what exists.',
         },
         {
           kind: 'stages',
@@ -114,7 +114,7 @@ const doc: ToolDoc = {
           items: [
             {
               command: 'curl -fsSL https://raw.githubusercontent.com/QYVORA/qyvora-anansi/main/install.sh | bash',
-              note: 'Detects Linux, macOS or Windows-GitBash and amd64/arm64. Installs to ~/.local/bin — no sudo — and adds it to your shell config.',
+              note: 'Detects Linux, macOS or Windows-GitBash and amd64/arm64. Installs to ~/.local/bin: no sudo, and adds it to your shell config.',
             },
             {
               command: 'bash install.sh',
@@ -195,7 +195,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'The default module set is declared once, in `cmd/console.go`, and used both as the `--modules` default and as the console\'s MODULES option — so the flag and the interactive shell can never disagree about what "default" means.',
+          text: 'The default module set is declared once, in `cmd/console.go`, and used both as the `--modules` default and as the console\'s MODULES option, so the flag and the interactive shell can never disagree about what "default" means.',
         },
         {
           kind: 'code',
@@ -430,7 +430,7 @@ var defaultModules = []string{
           kind: 'note',
           variant: 'info',
           title: 'Customising coverage without code',
-          text: 'Add your own fingerprints, path rules and version ranges by editing the files under internal/assets/wordlists/tech/. The chain engine reads classes.txt and chains.txt the same way — both are plain text with a documented line format in their header comments.',
+          text: 'Add your own fingerprints, path rules and version ranges by editing the files under internal/assets/wordlists/tech/. The chain engine reads classes.txt and chains.txt the same way: both are plain text with a documented line format in their header comments.',
         },
       ],
     },
@@ -446,16 +446,16 @@ var defaultModules = []string{
           items: [
             { label: 'main.go', href: 'https://github.com/QYVORA/qyvora-anansi/blob/main/main.go', note: 'Binary entry point. Delegates straight to cmd.Execute().' },
             { label: 'cmd/', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/cmd', note: 'Root command, exploit subcommands, console and shell. Small and readable.' },
-            { label: 'internal/discovery', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/discovery', note: 'Phase 01 — subdomain discovery.' },
-            { label: 'internal/probe', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/probe', note: 'Phase 02 — live host probing.' },
-            { label: 'internal/tls', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/tls', note: 'Phase 03 — certificate analysis.' },
-            { label: 'internal/headers', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/headers', note: 'Phase 04 — security headers and CORS.' },
-            { label: 'internal/paths', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/paths', note: 'Phase 05 — exposed path probing.' },
-            { label: 'internal/techstack', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/techstack', note: 'Phase 06 — deep platform audit.' },
-            { label: 'internal/takeover', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/takeover', note: 'Phase 07 — dangling CNAME detection.' },
-            { label: 'internal/osint', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/osint', note: 'Phase 08 — contact and registrant data.' },
-            { label: 'internal/chain', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/chain', note: 'Phase 09 — exploit-chain assembly.' },
-            { label: 'internal/exploit', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/exploit', note: 'Phase 10 — the exploit state machine.' },
+            { label: 'internal/discovery', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/discovery', note: 'Phase 01: subdomain discovery.' },
+            { label: 'internal/probe', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/probe', note: 'Phase 02: live host probing.' },
+            { label: 'internal/tls', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/tls', note: 'Phase 03: certificate analysis.' },
+            { label: 'internal/headers', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/headers', note: 'Phase 04: security headers and CORS.' },
+            { label: 'internal/paths', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/paths', note: 'Phase 05: exposed path probing.' },
+            { label: 'internal/techstack', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/techstack', note: 'Phase 06: deep platform audit.' },
+            { label: 'internal/takeover', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/takeover', note: 'Phase 07: dangling CNAME detection.' },
+            { label: 'internal/osint', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/osint', note: 'Phase 08: contact and registrant data.' },
+            { label: 'internal/chain', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/chain', note: 'Phase 09: exploit-chain assembly.' },
+            { label: 'internal/exploit', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/exploit', note: 'Phase 10: the exploit state machine.' },
             { label: 'internal/assets/wordlists/', href: 'https://github.com/QYVORA/qyvora-anansi/tree/main/internal/assets/wordlists', note: 'Every data file the phases read. Extensible without code changes.' },
             { label: 'security_test.go', href: 'https://github.com/QYVORA/qyvora-anansi/blob/main/security_test.go', note: 'Repository-level security assertions.' },
           ],

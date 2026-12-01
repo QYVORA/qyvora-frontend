@@ -45,7 +45,7 @@ curl -v https://example.com
 
 > **Why this matters for hacking:** Understanding the full request flow (DNS → TCP → TLS → HTTP) is essential for identifying where attacks can occur. DNS poisoning redirects to malicious servers. MITM attacks intercept the TLS handshake. Session hijacking steals cookies from the HTTP layer. XSS injects malicious content into the response. Each layer is a potential attack surface, and understanding how they interact lets you identify and exploit the weakest link.
 
-**Mini-challenge:** Run \`curl -v https://example.com 2>&1\` and observe every stage: DNS resolution (\`Trying 93.184.216.34\`), TCP connection (\`Connected to\`), TLS handshake (\`SSL connection using\`), HTTP request, and response. Count how many steps happen before you see any content — this is the web request pipeline that every attack must navigate.
+**Mini-challenge:** Run \`curl -v https://example.com 2>&1\` and observe every stage: DNS resolution (\`Trying 93.184.216.34\`), TCP connection (\`Connected to\`), TLS handshake (\`SSL connection using\`), HTTP request, and response. Count how many steps happen before you see any content: this is the web request pipeline that every attack must navigate.
 
 The \`-v\` (verbose) flag shows the full request and response headers, not just the body. This is one of the simplest ways to see the HTTP layer in action and is a habit you should build early.`, { hasQuiz: true, quiz: [
         { id: 'web-1-q1', question: 'What is the correct sequence when a browser visits a website?', options: ['HTTP, DNS, TCP, TLS', 'DNS, TCP, TLS, HTTP', 'TLS, TCP, DNS, HTTP', 'TCP, DNS, HTTP, TLS'], correctIndex: 1, explanation: 'The browser first resolves DNS to get an IP, then establishes TCP, performs TLS handshake, then sends the HTTP request.' },
@@ -91,7 +91,7 @@ curl -I https://example.com
 # See everything
 > **Why this matters for hacking:** HTTP headers are the front line of web security. The \`Host\` header enables virtual hosting but also Host header injection attacks. \`Cookie\` headers carry session tokens, if not marked \`HttpOnly\` and \`Secure\`, they're vulnerable to theft. \`Authorization\` headers expose credentials if sent over HTTP. \`Content-Type\` dictates how the server parses the body, mismatches can lead to parser confusion. Every header is a potential attack vector or defensive control.
 
-**Mini-challenge:** Run \`curl -v -X POST https://httpbin.org/post -H "Content-Type: application/json" -d '{"test":"value"}' 2>&1\` and examine the full request/response. Note how the \`Content-Type\` header tells the server to interpret the body as JSON. Try without headers to see the difference — this teaches you how header manipulation affects server behavior.
+**Mini-challenge:** Run \`curl -v -X POST https://httpbin.org/post -H "Content-Type: application/json" -d '{"test":"value"}' 2>&1\` and examine the full request/response. Note how the \`Content-Type\` header tells the server to interpret the body as JSON. Try without headers to see the difference: this teaches you how header manipulation affects server behavior.
 
             curl -v https://example.com
 \`\`\``, { hasQuiz: true, quiz: [
@@ -162,7 +162,7 @@ Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax
 - \`Secure\`, only sent over HTTPS
 - \`SameSite\`, prevents CSRF attacks
 
-**The Same-Origin Policy** is a browser security feature that prevents scripts from one site accessing data from another. This is why cross-site scripting (XSS) attacks are dangerous — they bypass this policy by running in the context of the target site.
+**The Same-Origin Policy** is a browser security feature that prevents scripts from one site accessing data from another. This is why cross-site scripting (XSS) attacks are dangerous: they bypass this policy by running in the context of the target site.
 
 \`\`\`bash
 # Check if a site uses secure cookies
@@ -214,7 +214,7 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \\
 
 > **Why this matters for hacking:** REST APIs expose the backend logic of web applications. Discovering an API endpoint like \`/api/users\` with no authentication reveals all user data. IDOR vulnerabilities occur when \`/api/users/1\` can be changed to \`/api/users/2\` to access another user's data. API keys in JavaScript source code or network traffic are a common finding in bug bounties. The \`Authorization: Bearer\` header pattern is used by JWT tokens, forgable if the secret is weak.
 
-**Mini-challenge:** Run \`curl -s https://api.github.com/users/octocat | python3 -c "import sys,json; d=json.load(sys.stdin); print(f\\"User: {d['login']}\\nRepos: {d['public_repos']}\\nBio: {d.get('bio','N/A')}\\")"\` to fetch and parse a real API response. Then try \`curl -s -o /dev/null -w "%{http_code}" https://api.github.com/users/nonexistent12345\` to see how APIs handle 404s — understanding error handling is key for API testing.
+**Mini-challenge:** Run \`curl -s https://api.github.com/users/octocat | python3 -c "import sys,json; d=json.load(sys.stdin); print(f\\"User: {d['login']}\\nRepos: {d['public_repos']}\\nBio: {d.get('bio','N/A')}\\")"\` to fetch and parse a real API response. Then try \`curl -s -o /dev/null -w "%{http_code}" https://api.github.com/users/nonexistent12345\` to see how APIs handle 404s, understanding error handling is key for API testing.
 
 **API keys** and tokens are how services authenticate API requests. If you find an exposed API key in JavaScript code or network traffic, you can impersonate that user.`, { hasQuiz: true, quiz: [
         { id: 'web-5-q1', question: 'What format do REST APIs typically return data in?', options: ['XML', 'HTML', 'JSON', 'CSV'], correctIndex: 2, explanation: 'REST APIs typically return JSON (JavaScript Object Notation) as the data format.' },
@@ -250,7 +250,7 @@ fetch('https://bank.com/api/balance')
 // BLOCKED by Same-Origin Policy
 \`\`\`
 
-**CORS headers — how servers allow cross-origin:**
+**CORS headers: how servers allow cross-origin:**
 \`\`\`bash
 # Check CORS headers on a target
 curl -I https://example.com | grep -i "access-control"
@@ -301,7 +301,7 @@ fetch('https://example.com/api/user', {credentials: 'include'})
 - Use \`Vary: Origin\` header for dynamic CORS
 > **Why this matters for hacking:** CORS misconfiguration is a common and critical vulnerability. Reflecting the \`Origin\` header in \`Access-Control-Allow-Origin\` with \`Access-Control-Allow-Credentials: true\` allows any website to make authenticated requests and read the response. This means evil.com can fetch \`bank.com/api/balance\` and exfiltrate the response. The \`OPTIONS\` preflight request reveals what methods and headers are allowed, important for understanding the full attack surface.
 
-**Mini-challenge:** Test CORS on any public API: \`curl -H "Origin: https://evil.com" -sI https://api.github.com 2>/dev/null | grep -i "access-control"\`. Then test with \`-H "Origin: null"\` — some servers reflect the null origin, which is exploitable from sandboxed iframes. This is the exact technique used to discover CORS vulnerabilities.
+**Mini-challenge:** Test CORS on any public API: \`curl -H "Origin: https://evil.com" -sI https://api.github.com 2>/dev/null | grep -i "access-control"\`. Then test with \`-H "Origin: null"\`, some servers reflect the null origin, which is exploitable from sandboxed iframes. This is the exact technique used to discover CORS vulnerabilities.
 
 - Don't rely on CORS alone for security, use proper auth`, { hasQuiz: true, quiz: [
         { id: 'web-6-q1', question: 'What makes a CORS configuration dangerous when combined with Access-Control-Allow-Credentials: true?', options: ['Using HTTPS', 'Reflecting the Origin header back in Access-Control-Allow-Origin', 'Setting the HttpOnly flag', 'Using JSON format'], correctIndex: 1, explanation: 'Reflecting any Origin with credentials allowed means any website can make authenticated cross-origin requests and read the response.' },
@@ -321,16 +321,16 @@ IndexedDB      - Large structured data, async API
 
 **localStorage vs Cookies:**
 \`\`\`javascript
-// localStorage — persists until explicitly deleted
+// localStorage: persists until explicitly deleted
 localStorage.setItem('token', 'abc123');
 localStorage.getItem('token');  // "abc123"
 localStorage.removeItem('token');
 localStorage.clear();
 
-// sessionStorage — cleared when tab closes
+// sessionStorage, cleared when tab closes
 sessionStorage.setItem('temp', 'data');
 
-// Cookies — sent with every HTTP request
+// Cookies, sent with every HTTP request
 document.cookie = "session=abc123; path=/; Secure";
 \`\`\`
 
@@ -385,7 +385,7 @@ curl -s -I https://example.com | grep -i "HttpOnly|Secure|SameSite"
 
 > **Why this matters for hacking:** Client-side storage is a common target for XSS attacks. If an application stores JWT tokens in \`localStorage\`, a single XSS vulnerability gives the attacker access to every authenticated API endpoint. Cookies with \`HttpOnly\` flag protect against this. JavaScript can't read them. The \`document.cookie\` API in the browser console lets you inspect cookies on any page. Understanding the difference between storage mechanisms is essential for both finding and fixing client-side vulnerabilities.
 
-**Mini-challenge:** Open your browser's DevTools (F12) → Console and run: \`console.log('localStorage:', JSON.stringify(localStorage)); console.log('sessionStorage:', JSON.stringify(sessionStorage)); console.log('Cookies:', document.cookie);\` on any site. This reveals what the site stores client-side — you might find API tokens, user data, or session identifiers exposed in JavaScript-accessible storage.
+**Mini-challenge:** Open your browser's DevTools (F12) → Console and run: \`console.log('localStorage:', JSON.stringify(localStorage)); console.log('sessionStorage:', JSON.stringify(sessionStorage)); console.log('Cookies:', document.cookie);\` on any site. This reveals what the site stores client-side, you might find API tokens, user data, or session identifiers exposed in JavaScript-accessible storage.
 
 The rule: tokens in httpOnly cookies (protected from XSS), non-sensitive prefs in localStorage, and never store secrets in client-side storage.`, { hasQuiz: true, quiz: [
         { id: 'web-7-q1', question: 'Which browser storage mechanism is automatically sent with every HTTP request?', options: ['localStorage', 'sessionStorage', 'Cookies', 'IndexedDB'], correctIndex: 2, explanation: 'Cookies are the only storage mechanism that the browser automatically includes in the Cookie header of every request.' },
@@ -468,7 +468,7 @@ openssl dgst -sha384 -binary jquery.min.js | openssl base64 -A
 
 > **Why this matters for hacking:** Browser security features are your guide to finding XSS vulnerabilities. A weak CSP (\`script-src 'self' 'unsafe-inline'\`) allows inline script execution, defeating the purpose of CSP. Missing \`X-Frame-Options\` enables clickjacking. Missing \`X-Content-Type-Options\` allows MIME-type confusion attacks. Checking these headers (\`curl -I\`) is one of the first steps in any web security assessment. The CSP Evaluator tool (csp-evaluator.withgoogle.com) automatically identifies CSP weaknesses.
 
-**Mini-challenge:** Run \`curl -sI https://securityheaders.com 2>/dev/null | grep -iE "strict-transport|content-security|x-frame|x-content|referrer|permissions"\` to check security headers. Each missing header is a potential finding. Then check \`https://example.com\` and compare — this teaches you to audit security posture from a single curl command.
+**Mini-challenge:** Run \`curl -sI https://securityheaders.com 2>/dev/null | grep -iE "strict-transport|content-security|x-frame|x-content|referrer|permissions"\` to check security headers. Each missing header is a potential finding. Then check \`https://example.com\` and compare, this teaches you to audit security posture from a single curl command.
 
 Understanding browser security is essential for both finding XSS and preventing it. Every missing header is a potential vulnerability.`, { hasQuiz: true, quiz: [
         { id: 'web-8-q1', question: 'What does a CSP with script-src \'self\' \'unsafe-inline\' allow?', options: ['External scripts only', 'Inline script execution within the page', 'No scripts at all', 'Only scripts over HTTPS'], correctIndex: 1, explanation: 'unsafe-inline allows inline script tags and event handlers, largely defeating the XSS protection CSP is meant to provide.' },

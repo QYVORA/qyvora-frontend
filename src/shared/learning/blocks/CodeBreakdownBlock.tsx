@@ -153,7 +153,7 @@ export const CodeBreakdownBlockComponent: React.FC<BlockRendererProps<BreakdownB
                     <span className="block truncate text-sm font-semibold text-text-primary">{part.title}</span>
                     <span className="block font-mono text-[10px] text-text-muted">
                       L{part.lines[0]}
-                      {part.lines[1] !== part.lines[0] ? `–${part.lines[1]}` : ''}
+                      {part.lines[1] !== part.lines[0] ? `-${part.lines[1]}` : ''}
                     </span>
                   </span>
                   <ChevronDown

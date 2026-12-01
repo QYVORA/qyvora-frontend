@@ -76,7 +76,7 @@ const OsintLab = () => {
         {
           index: 1,
           number: 2,
-          title: `Target — ${activeChallenge.targetName}`,
+          title: `Target: ${activeChallenge.targetName}`,
           isActive: activeIndex === 1,
           isCompleted: true,
         },

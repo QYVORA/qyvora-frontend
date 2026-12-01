@@ -143,7 +143,7 @@ const GithubConnectionCard: React.FC<GithubConnectionCardProps> = ({
           </div>
           {!passwordSet && (
             <p className="pt-1 text-xs text-text-muted">
-              Set a password before disconnecting — GitHub is your only sign-in method.
+              Set a password before disconnecting: GitHub is your only sign-in method.
             </p>
           )}
         </div>

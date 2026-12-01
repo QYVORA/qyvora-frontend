@@ -64,7 +64,7 @@ export const linuxPermissionsDiagram: DiagramDefinition = {
       {
         id: 'owner',
         duration: 1100,
-        description: '2 · Owner — rwx: read, write, execute.',
+        description: '2 · Owner: rwx: read, write, execute.',
         actions: [
           { type: 'node-state-change', nodeId: 'file', state: 'normal' },
           { type: 'node-state-change', nodeId: 'owner', state: 'active' },
@@ -73,7 +73,7 @@ export const linuxPermissionsDiagram: DiagramDefinition = {
       {
         id: 'group',
         duration: 1100,
-        description: '3 · Group — r-x: read and execute, no write.',
+        description: '3 · Group: r-x: read and execute, no write.',
         actions: [
           { type: 'node-state-change', nodeId: 'owner', state: 'normal' },
           { type: 'node-state-change', nodeId: 'group', state: 'active' },
@@ -82,7 +82,7 @@ export const linuxPermissionsDiagram: DiagramDefinition = {
       {
         id: 'others',
         duration: 1100,
-        description: '4 · Others — r--: read only.',
+        description: '4 · Others: r--: read only.',
         actions: [
           { type: 'node-state-change', nodeId: 'group', state: 'normal' },
           { type: 'node-state-change', nodeId: 'others', state: 'active' },

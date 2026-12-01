@@ -13,8 +13,7 @@ import StepCard from '@/features/student/components/bootcamp-room/StepCard';
 import QuizModal from '@/features/student/components/bootcamp-room/QuizModal';
 import RoomCompletionCelebration from '@/features/student/components/bootcamp-room/RoomCompletionCelebration';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
-import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 import { LearningTaskAccordion } from '@/shared/components/learning/LearningTaskAccordion';
 import type { LearningTask } from '@/shared/components/learning/LearningTaskAccordion';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
@@ -69,7 +68,7 @@ const BootcampRoomPage: React.FC = () => {
   const isQose = String(bootcampId || '').trim().toLowerCase() === 'qose';
   const config = getLearningStructure(bootcampId);
   const backTo = isQose ? `/dashboard/bootcamps/${bootcampId || 'qose'}` : '/dashboard/labs';
-  const bootcampLogo = isQose ? qoseLogo : hpbLogo;
+  const bootcampLogo = isQose ? BOOTCAMP_BRANDING.qose.logo : BOOTCAMP_BRANDING.hpb.logo;
   const navigate = useNavigate();
   const { addToast } = useToast();
 

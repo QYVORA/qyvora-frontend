@@ -24,7 +24,7 @@ export const dnsResolutionDiagram: DiagramDefinition = {
       type: 'dns-server',
       label: 'Resolver',
       position: { x: 340, y: 0 },
-      tooltip: 'Usually your ISP’s resolver — it does the legwork and caches answers.',
+      tooltip: 'Usually your ISP’s resolver: it does the legwork and caches answers.',
       metadata: {
         explanation:
           'The resolver checks its cache first. On a miss it queries other name servers on the client’s behalf.',

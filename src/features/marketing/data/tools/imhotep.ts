@@ -11,9 +11,9 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'imhotep',
-  seoTitle: 'IMHOTEP — Offline Cloud Snapshot Analysis Framework',
+  seoTitle: 'IMHOTEP: Offline Cloud Snapshot Analysis Framework',
   seoDescription:
-    'Imhotep is QYVORA\'s open-source framework for cloud security assessment. It analyzes recorded cloud snapshots (and deterministic simulations) to evaluate IAM posture, storage exposure, network exposure, container posture, secret exposure and misconfigurations — without touching live provider APIs. Shipped v0.10.0: full pipeline, rule engine (IAM/STG/NET/DBE/CNT/SEC rules), evidence system, simulation mode and reporting. Offline snapshot analysis only; live provider collection not implemented and refused. Redaction first: secret material detected, redacted, never stored or printed — only fact of exposure reported. No provider credentials read, required, or embedded.',
+    'Imhotep is QYVORA\'s open-source framework for cloud security assessment. It analyzes recorded cloud snapshots (and deterministic simulations) to evaluate IAM posture, storage exposure, network exposure, container posture, secret exposure and misconfigurations, without touching live provider APIs. Shipped v0.10.0: full pipeline, rule engine (IAM/STG/NET/DBE/CNT/SEC rules), evidence system, simulation mode and reporting. Offline snapshot analysis only; live provider collection not implemented and refused. Redaction first: secret material detected, redacted, never stored or printed, only fact of exposure reported. No provider credentials read, required, or embedded.',
   summary:
     'IMHOTEP runs an eight-stage pipeline: SNAPSHOT (detect provider, region, scope from snapshot file), IAM (analyze identity and access policies for wildcard grants), STORAGE (detect public reads/writes and encryption-at-rest gaps), NETWORK (detect exposed admin ports, databases, compute), CONTAINERS (analyze container/Kubernetes posture and image tags), SECRETS (detect secret material with values redacted), MISCONFIG (detect misconfigurations across snapshot surface), RISK (score severity × confidence × exposure, cap at 100). Fourteen rules: wildcard action granted (high), wildcard resource scope (high), publicly readable storage (high), publicly writable storage (critical), unencrypted storage at rest (medium), administrative port exposed to internet (high), publicly accessible database (critical), publicly exposed compute workload (high), unencrypted database at rest (medium), privileged container capability (high), host network namespace (medium), immutability-breaking image tag (low), container runs as root (medium), hardcoded secret material (critical). Simulation (--sim): acme tenant, 9 assets, risk 76/100 (high).',
 
@@ -30,7 +30,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'The important property is that the snapshot is a description, not a connection. IMHOTEP never contacts a provider API. Whatever collection produced the snapshot — your own tooling, an export, a hand-written file — the assessment itself is a pure read of that document. That makes it usable in an account you cannot log into, and reproducible in CI.',
+          text: 'The important property is that the snapshot is a description, not a connection. IMHOTEP never contacts a provider API. Whatever collection produced the snapshot: your own tooling, an export, a hand-written file, the assessment itself is a pure read of that document. That makes it usable in an account you cannot log into, and reproducible in CI.',
         },
         {
           kind: 'prose',
@@ -53,7 +53,7 @@ const doc: ToolDoc = {
             {
               name: 'Evaluate exposure',
               detail:
-                'Each domain package answers the questions it owns — is this policy public, is this port internet-reachable, does this container run as root — and records the reasoning, not just the verdict.',
+                'Each domain package answers the questions it owns: is this policy public, is this port internet-reachable, does this container run as root, and records the reasoning, not just the verdict.',
             },
             {
               name: 'Apply the rule set',
@@ -73,7 +73,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'Provider-neutral by construction',
-          text: 'Because the tool reads a normalised snapshot rather than a provider API, it is not tied to one cloud. The domain packages describe capabilities — IAM, storage, network, database, containers — rather than a vendor\'s resource names. Adapting it to a new provider means writing a collector, not changing a rule.',
+          text: 'Because the tool reads a normalised snapshot rather than a provider API, it is not tied to one cloud. The domain packages describe capabilities: IAM, storage, network, database, containers, rather than a vendor\'s resource names. Adapting it to a new provider means writing a collector, not changing a rule.',
         },
       ],
     },
@@ -256,7 +256,7 @@ const doc: ToolDoc = {
             {
               label: 'internal/cloud',
               href: 'https://github.com/QYVORA/qyvora-imhotep/tree/main/internal/cloud',
-              note: 'Cloud snapshot normalisation — the provider-neutral core.',
+              note: 'Cloud snapshot normalisation: the provider-neutral core.',
             },
             {
               label: 'internal/iam',

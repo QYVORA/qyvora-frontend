@@ -40,14 +40,14 @@ The \`echo\` command prints text back to you. Use it to confirm the shell is wor
     l('lt-2', 'Navigating the Filesystem',
       `Every file and folder on Linux lives under the root directory \`/\`. Think of it like an upside-down tree starting at \`/\`.
 
-**pwd** — Print Working Directory. Shows where you are:
+**pwd**: Print Working Directory. Shows where you are:
 
 \`\`\`bash
 pwd
 # /home/user
 \`\`\`
 
-**ls** — List files in the current directory:
+**ls**, List files in the current directory:
 
 \`\`\`bash
 ls
@@ -64,7 +64,7 @@ The \`-la\` flag combines \`-l\` (long format) and \`-a\` (show hidden files). H
 > - \`/home\`, user data directories
 > - \`/root\`, the all-powerful admin's home
 
-**cd** — Change Directory:
+**cd**, Change Directory:
 
 \`\`\`bash
 cd Documents    # go into Documents folder
@@ -75,7 +75,7 @@ cd /etc         # absolute path, go directly to /etc
 
 **Absolute paths** start with \`/\` (e.g., \`/home/user/Documents\`). **Relative paths** start from where you are (e.g., \`Documents\`).
 
-**Mini-challenge:** Navigate to \`/etc\` and list its contents. Can you find \`passwd\`? Now navigate to \`/var/log\` and look for log files. Practice moving between directories quickly — you'll do this hundreds of times in real engagements.`,
+**Mini-challenge:** Navigate to \`/etc\` and list its contents. Can you find \`passwd\`? Now navigate to \`/var/log\` and look for log files. Practice moving between directories quickly, you'll do this hundreds of times in real engagements.`,
       { hasQuiz: true, quiz: [
         { id: 'lt-2-q1', question: 'What does `ls -la` show?', options: ['All files including hidden ones in long format', 'Only hidden files', 'Directory tree structure', 'Running processes'], correctIndex: 0, explanation: '`-l` enables long format and `-a` shows hidden files (those starting with a dot).' },
         { id: 'lt-2-q2', question: 'Which directory is world-writable and commonly used for staging exploits?', options: ['/etc', '/var/log', '/tmp', '/home'], correctIndex: 2, explanation: '`/tmp` is world-writable by design, making it a common place to stage tools and payloads.' },
@@ -122,7 +122,7 @@ The \`rm -rf\` command is dangerous. \`-r\` means recursive (deletes folders), \
       { hasTerminal: true, terminalCommands: ['mkdir -p ~/recon/{scans,exploits,loot,notes}', 'echo "target.com" > ~/recon/notes/targets.txt', 'ls -R ~/recon'], terminalTitle: 'lesson-terminal', hasQuiz: true, quiz: [
         { id: 'lt-3-q1', question: 'What does `rm -rf` do?', options: ['Force-deletes files and directories recursively', 'Renames a file', 'Moves files to trash', 'Creates a backup'], correctIndex: 0, explanation: '`-r` means recursive (deletes folders) and `-f` means force (no confirmation). Use with extreme caution.' },
         { id: 'lt-3-q2', question: 'What does `mkdir -p` do?', options: ['Creates nested directories including parent directories', 'Creates an empty file', 'Sets directory permissions', 'Lists directory tree'], correctIndex: 0, explanation: '`-p` creates parent directories as needed, so `mkdir -p a/b/c` creates the entire path.' },
-        { id: 'lt-3-q3', question: 'How do you rename a file using the terminal?', options: ['mv old.txt new.txt', 'rename old.txt new.txt', 'cp old.txt new.txt', 'ren old.txt new.txt'], correctIndex: 0, explanation: '`mv` (move) is also used to rename files — moving a file to a new name in the same directory.' },
+        { id: 'lt-3-q3', question: 'How do you rename a file using the terminal?', options: ['mv old.txt new.txt', 'rename old.txt new.txt', 'cp old.txt new.txt', 'ren old.txt new.txt'], correctIndex: 0, explanation: '`mv` (move) is also used to rename files: moving a file to a new name in the same directory.' },
       ] }),
 
     l('lt-4', 'File Permissions',
@@ -229,7 +229,7 @@ grep -B 3 -A 2 "Failed" /var/log/auth.log
     l('lt-6', 'Process Management',
       `Every running program is a **process**. You can view, prioritize, and kill them.
 
-**ps** — snapshot of current processes:
+**ps**: snapshot of current processes:
 
 \`\`\`bash
 ps aux
@@ -239,14 +239,14 @@ ps aux | grep ssh
 # Find SSH-related processes
 \`\`\`
 
-**top** — live updating view of processes:
+**top**, live updating view of processes:
 
 \`\`\`bash
 top
 # Press 'q' to quit
 \`\`\`
 
-**kill** — terminate a process by its PID:
+**kill**, terminate a process by its PID:
 
 \`\`\`bash
 kill 1234          # gracefully stop PID 1234
@@ -394,7 +394,7 @@ wc -w report.txt    # Count words
 wc -c file.bin      # Count bytes
 \`\`\`
 
-**Nano — the beginner-friendly editor:**
+**Nano: the beginner-friendly editor:**
 
 \`\`\`bash
 # Open a file (creates it if it doesn't exist)
@@ -409,7 +409,7 @@ Inside nano:
 - \`Ctrl+K\`: cut line, \`Ctrl+U\`, paste
 - \`Alt+6\`, copy line
 
-**Vim — the power editor (steeper learning curve, much faster):**
+**Vim, the power editor (steeper learning curve, much faster):**
 
 \`\`\`bash
 # Open a file
@@ -487,7 +487,7 @@ ssh user@192.168.1.100 "ls -la /var/www/"
 ssh -t user@192.168.1.100 "sudo systemctl status apache2"
 \`\`\`
 
-**SSH keys — passwordless login:**
+**SSH keys: passwordless login:**
 \`\`\`bash
 # Generate a key pair (use empty passphrase for automation)
 ssh-keygen -t ed25519 -f ~/.ssh/hacker_key
@@ -499,7 +499,7 @@ ssh-copy-id -i ~/.ssh/hacker_key user@192.168.1.100
 ssh -i ~/.ssh/hacker_key user@192.168.1.100
 \`\`\`
 
-**SSH config file — shortcuts for frequent connections:**
+**SSH config file, shortcuts for frequent connections:**
 \`\`\`bash
 # Edit ~/.ssh/config
 Host target
@@ -612,7 +612,7 @@ find / -size -1k                # smaller than 1KB
 find / -size +1G                # larger than 1GB
 \`\`\`
 
-**Find by time — crucial for forensics:**
+**Find by time: crucial for forensics:**
 \`\`\`bash
 # Files modified in the last 10 minutes
 find /var/log -mmin -10
@@ -720,7 +720,7 @@ TARGET="$HOST$DOMAIN"
 echo $TARGET    # scanme.nmap.org
 \`\`\`
 
-**The PATH variable — where commands live:**
+**The PATH variable, where commands live:**
 \`\`\`bash
 # See your current PATH (colon-separated list)
 echo $PATH
@@ -761,7 +761,7 @@ export PS1="\\[\\e[31m\\]\\u@\\h\\[\\e[0m\\]:\\w\\$ "
 echo 'export PS1="\\u@\\h:\\w\\$ "' >> ~/.bashrc
 \`\`\`
 
-**Aliases — shortcuts for long commands:**
+**Aliases, shortcuts for long commands:**
 \`\`\`bash
 # Create temporary aliases
 alias ll='ls -la --color=auto'
@@ -921,7 +921,7 @@ hostnamectl
 
 > **Why this matters for hacking:** Before you deploy a tool or exfiltrate data, check available disk space with \`df -h\`. A full disk can crash tools and lose results. \`du -sh\` helps you find large log files that might be eating space. And \`uname -a\` reveals the kernel version, the first step in researching kernel exploits. Every operator runs \`uname -a\` and \`cat /etc/os-release\` within seconds of landing on a new box.
 
-**Mini-challenge:** Run \`df -h\` to check disk usage, then \`free -h\` to see memory. Find the top 5 largest files in \`/var\` with \`du -sh /var/* | sort -rh | head -5\`. Finally, run \`uname -a\` and \`cat /etc/os-release\` to identify the system — exactly what you'd do in the first 30 seconds after gaining shell access.
+**Mini-challenge:** Run \`df -h\` to check disk usage, then \`free -h\` to see memory. Find the top 5 largest files in \`/var\` with \`du -sh /var/* | sort -rh | head -5\`. Finally, run \`uname -a\` and \`cat /etc/os-release\` to identify the system: exactly what you'd do in the first 30 seconds after gaining shell access.
 
 This lesson wraps up the Linux Terminal 101 course. You now have the essential skills to navigate, manipulate, and manage a Linux system from the command line, the foundation of all offensive security work.`,
       { hasTerminal: true, terminalCommands: ['df -h', 'free -h', 'uname -a', 'cat /etc/os-release 2>/dev/null || cat /etc/*release 2>/dev/null | head -5'], terminalTitle: 'lesson-terminal', hasQuiz: true, quiz: [

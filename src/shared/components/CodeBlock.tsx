@@ -248,7 +248,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
       )}
       <pre
         role="region"
-        aria-label="Code block — scroll to view full content"
+        aria-label="Code block: scroll to view full content"
         tabIndex={0}
         className={`min-w-0 max-w-full whitespace-pre overflow-x-auto overflow-y-auto overscroll-contain p-4 font-mono text-xs leading-relaxed sm:text-[13px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50 ${maxHeight ?? ''}`}
       >

@@ -1,21 +1,31 @@
-import badgeSrc from '@/assets/bootcamp/HPB-logo.webp';
-const BADGE_PATH = badgeSrc;
+import { resolveBootcampBrand, type BootcampBrandId } from '@/shared/constants/bootcampBranding';
 
 interface BootcampBadgeProps {
-  completed: boolean;
+  completed?: boolean;
+  bootcamp?: BootcampBrandId | string;
   className?: string;
+  /** Hide from assistive tech when a visible label already names the programme. */
+  decorative?: boolean;
 }
 
-const BootcampBadge: React.FC<BootcampBadgeProps> = ({ completed, className = '' }) => {
+const BootcampBadge: React.FC<BootcampBadgeProps> = ({
+  completed = true,
+  bootcamp = 'hpb',
+  className = '',
+  decorative = false,
+}) => {
   if (!completed) return null;
+
+  const brand = resolveBootcampBrand(bootcamp);
 
   return (
     <img
-      src={BADGE_PATH}
-      alt="Hacker Protocol Bootcamp"
-      title="Hacker Protocol Bootcamp"
+      src={brand.badge}
+      alt={decorative ? '' : brand.badgeAlt}
+      aria-hidden={decorative || undefined}
+      title={brand.name}
       width={96}
-      height={64}
+      height={96}
       className={`inline-block object-contain ${className}`}
     />
   );

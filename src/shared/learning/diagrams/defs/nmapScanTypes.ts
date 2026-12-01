@@ -29,7 +29,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
       sublabel: 'SYN-ACK',
       position: { x: 600, y: 0 },
       metadata: {
-        explanation: 'An open port replies with SYN-ACK — a service is listening here.',
+        explanation: 'An open port replies with SYN-ACK: a service is listening here.',
       },
     },
     {
@@ -39,7 +39,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
       sublabel: 'RST',
       position: { x: 600, y: 120 },
       metadata: {
-        explanation: 'A closed port replies with RST — the host is up but nothing listens on that port.',
+        explanation: 'A closed port replies with RST: the host is up but nothing listens on that port.',
       },
     },
     {
@@ -50,7 +50,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
       position: { x: 600, y: 240 },
       metadata: {
         explanation:
-          'A filtered port gives no response at all — a firewall is silently dropping the probe.',
+          'A filtered port gives no response at all: a firewall is silently dropping the probe.',
       },
     },
   ],
@@ -58,7 +58,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
     { id: 'probe', source: 'scanner', target: 'target', type: 'data-flow', label: 'SYN' },
     { id: 'synack', source: 'target', target: 'open', type: 'request-response', label: 'SYN-ACK' },
     { id: 'rst', source: 'target', target: 'closed', type: 'data-flow', label: 'RST' },
-    { id: 'drop', source: 'target', target: 'filtered', type: 'blocked-connection', label: '—' },
+    { id: 'drop', source: 'target', target: 'filtered', type: 'blocked-connection', label: 'N/A' },
   ],
   animation: {
     type: 'state-transition',
@@ -79,7 +79,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
       {
         id: 'open',
         duration: 1100,
-        description: '2 · Open — the target answers with SYN-ACK.',
+        description: '2 · Open: the target answers with SYN-ACK.',
         actions: [
           { type: 'node-state-change', nodeId: 'scanner', state: 'normal' },
           { type: 'node-state-change', nodeId: 'open', state: 'success' },
@@ -89,7 +89,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
       {
         id: 'closed',
         duration: 1100,
-        description: '3 · Closed — the target answers with RST.',
+        description: '3 · Closed: the target answers with RST.',
         actions: [
           { type: 'node-state-change', nodeId: 'open', state: 'normal' },
           { type: 'node-state-change', nodeId: 'closed', state: 'warning' },
@@ -99,7 +99,7 @@ export const nmapScanTypesDiagram: DiagramDefinition = {
       {
         id: 'filtered',
         duration: 1100,
-        description: '4 · Filtered — no reply at all; a firewall is dropping the probe.',
+        description: '4 · Filtered: no reply at all; a firewall is dropping the probe.',
         actions: [
           { type: 'node-state-change', nodeId: 'closed', state: 'normal' },
           { type: 'node-state-change', nodeId: 'filtered', state: 'blocked' },

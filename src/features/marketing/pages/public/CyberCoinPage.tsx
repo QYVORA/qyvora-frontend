@@ -46,7 +46,7 @@ const CyberCoinPage: React.FC = () => {
               <span>{"CyberPoints (CP)"}</span>
             </span>
           }
-          description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges — and can unlock private labs, deeper hints and cosmetics."
+          description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges, and can unlock private labs, deeper hints and cosmetics."
           actions={
             <>
               <Button
@@ -268,7 +268,7 @@ const CyberCoinPage: React.FC = () => {
                 {"Traditional cybersecurity certificates don't prove you can do the work. CP changes that by creating a transparent, verifiable record of every practical task you've completed."}
               </p>
               <p className="type-body mb-6 text-text-secondary">
-                {"Employers, clients, and teams can see exactly what you've accomplished — not just which labs you've completed, but which vulnerabilities you've found, which systems you've secured, and which challenges you've solved."}
+                {"Employers, clients, and teams can see exactly what you've accomplished, not just which labs you've completed, but which vulnerabilities you've found, which systems you've secured, and which challenges you've solved."}
               </p>
               <Button to="/verify" variant="secondary" size="lg">
                 {"Verify a Credential"}

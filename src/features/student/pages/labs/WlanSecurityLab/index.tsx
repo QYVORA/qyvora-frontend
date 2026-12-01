@@ -31,7 +31,7 @@ const WlanSecurityLab = () => (
     labId="wlan-security"
     title="Wireless Security"
     accentWord="Lab"
-    description="Discover access points, assess WLAN configuration, and capture handshakes inside the controlled lab. QOSE-M08 — Wireless Security."
+    description="Discover access points, assess WLAN configuration, and capture handshakes inside the controlled lab. QOSE-M08: Wireless Security."
     icon={<Wifi className="w-6 h-6" />}
     scenarios={WIRELESS_SCENARIOS}
     relatedLabId="wlan-security"

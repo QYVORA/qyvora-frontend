@@ -7,7 +7,7 @@ const AttackPathsLab = () => (
     labId="attack-paths"
     title="Enterprise Attack Paths"
     accentWord="Lab"
-    description="Roast Kerberos tickets and move laterally along a credential-reuse path to the objective. QOSE-M10 — Active Directory, Part 2."
+    description="Roast Kerberos tickets and move laterally along a credential-reuse path to the objective. QOSE-M10: Active Directory, Part 2."
     icon={<Route className="w-6 h-6" />}
     scenarios={ATTACK_PATHS_SCENARIOS}
     relatedLabId="attack-paths"

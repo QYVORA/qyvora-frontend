@@ -6,8 +6,16 @@ import ModuleHeader from './ModuleHeader';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 import { credentialProgram } from '@/core/services/credentials';
 import type { LearnerCredential } from '@/core/services/credentials';
-import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
+
+const PROGRAMME_LOGO = {
+  HPB: BOOTCAMP_BRANDING.hpb.logo,
+  QOSE: BOOTCAMP_BRANDING.qose.logo,
+} as const;
+const PROGRAMME_ALT = {
+  HPB: BOOTCAMP_BRANDING.hpb.logoAlt,
+  QOSE: BOOTCAMP_BRANDING.qose.logoAlt,
+} as const;
 
 export interface CertificatesModuleProps {
   /** The learner's own credentials. Empty when none have been issued. */
@@ -45,8 +53,8 @@ const CredentialRow: React.FC<{ credential: LearnerCredential; index: number; re
     >
       <div className="flex min-w-0 items-center gap-3">
         <img
-          src={program === 'HPB' ? hpbLogo : qoseLogo}
-          alt={program === 'HPB' ? 'Hacker Protocol Bootcamp' : 'QYVORA Offensive Security Engineer Bootcamp'}
+          src={PROGRAMME_LOGO[program]}
+          alt={PROGRAMME_ALT[program]}
           className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
         />
         <div className="min-w-0">

@@ -20,7 +20,7 @@ import {
 const STEPS = [
   {
     title: 'Paste the credential ID',
-    body: 'Every QYVORA certificate prints its credential ID in the footer. Paste it as-is — a full verification link works too.',
+    body: 'Every QYVORA certificate prints its credential ID in the footer. Paste it as-is: a full verification link works too.',
   },
   {
     title: 'Registry and chain check',
@@ -33,7 +33,7 @@ const STEPS = [
 ];
 
 const formatDate = (value?: string) => {
-  if (!value) return '—';
+  if (!value) return 'N/A';
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return value;
   return parsed.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -42,7 +42,7 @@ const formatDate = (value?: string) => {
 const fieldRows = (credential: VerifiedCredential) => [
   { label: 'Recipient', value: credential.recipientName },
   { label: 'Programme', value: credential.programName },
-  { label: 'Cohort', value: credential.cohortIdentifier || '—' },
+  { label: 'Cohort', value: credential.cohortIdentifier || 'N/A' },
   { label: 'Completed', value: formatDate(credential.completionDate) },
   { label: 'Result', value: credential.result },
   { label: 'Issued', value: formatDate(credential.issuedAt) },
@@ -213,7 +213,7 @@ const VerifyPage: React.FC = () => {
               </div>
               <p className="text-sm text-text-secondary">
                 No credential matches <span className="font-mono text-text-primary">{result.credentialId}</span>.
-                Check the ID for typos — it is case-insensitive and also accepts the full
+                Check the ID for typos: it is case-insensitive and also accepts the full
                 verification link.
               </p>
               {result.message && <p className="type-meta text-text-tertiary">{result.message}</p>}
@@ -305,7 +305,7 @@ const VerifyPage: React.FC = () => {
                   title={credential.chainVerified ? 'Anchored on qyvora-chain' : 'Registry record'}
                 >
                   {credential.chainVerified
-                    ? 'The credential hash is anchored on qyvora-chain — the record is tamper-evident.'
+                    ? 'The credential hash is anchored on qyvora-chain: the record is tamper-evident.'
                     : 'This record is served from the issuing registry while chain anchoring is pending.'}
                 </InlineAlert>
               </Card>

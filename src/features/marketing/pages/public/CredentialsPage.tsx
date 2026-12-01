@@ -27,7 +27,7 @@ const VERIFICATION_STEPS = [
   {
     icon: Search,
     title: 'Paste the credential ID',
-    body: 'Every certificate prints its ID in the footer. Anyone can paste it at /verify — no account or approval is required.',
+    body: 'Every certificate prints its ID in the footer. Anyone can paste it at /verify: no account or approval is required.',
   },
   {
     icon: Link2,

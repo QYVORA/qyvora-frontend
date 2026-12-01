@@ -7,7 +7,8 @@ import {
 } from '@/shared/components/icons';
 import { AuthImage, Badge, Button } from '@/shared/components/ui';
 import { Card, CardFooter, CardMeta } from '@/shared/components/ui/Card';
-import HpbAvatar from '@/shared/components/HpbAvatar';
+import BootcampBadge from '@/shared/components/BootcampBadge';
+import { resolveBootcampBrand } from '@/shared/constants/bootcampBranding';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { cn } from '@/shared/utils/cn';
 
@@ -33,6 +34,7 @@ interface Props {
 
 const StudentBootcampCard: React.FC<Props> = ({ data, index = 0, onEnroll, onLocked }) => {
   const { id, title, description, level, duration, priceLabel, img, progress, isEnrolled, isLocked } = data;
+  const brand = resolveBootcampBrand(id);
   const isComplete = progress === 100;
   const statusBadge = isLocked ? (
     <Badge variant="default" size="sm" icon={<IconLock className="h-2.5 w-2.5" />} className="shrink-0">
@@ -80,7 +82,18 @@ const StudentBootcampCard: React.FC<Props> = ({ data, index = 0, onEnroll, onLoc
           {img ? (
             <AuthImage src={img} alt={title} className="h-full w-full object-cover" loading="lazy" />
           ) : (
-            <HpbAvatar variant="phase1" className="h-14 w-14 shrink-0" />
+            <img
+              src={brand.logo}
+              alt={brand.logoAlt}
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
+          )}
+          {img && isComplete && (
+            <span className="absolute left-3 top-3">
+              <BootcampBadge bootcamp={id} decorative className="h-10 w-10" />
+            </span>
           )}
           <div className="absolute right-3 top-3 flex flex-wrap justify-end gap-2">
             {level && (

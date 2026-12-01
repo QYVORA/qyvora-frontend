@@ -109,7 +109,7 @@ The extra \`'\` breaks the string, causing a SQL syntax error. If the applicatio
 
 \`\`\`diagram
 id: sql-injection-flow
-caption: Untrusted input becomes part of the query — that is the whole bug.
+caption: Untrusted input becomes part of the query, that is the whole bug.
 \`\`\`
 
 **Test payloads:**
@@ -271,7 +271,7 @@ No error = that many columns.
 
 > **Why this matters for hacking:** UNION-based extraction is the main event of SQL injection. After finding the column count (via \`ORDER BY\` or \`UNION SELECT NULL\`), you can read any table in the database. The key is matching column types, use \`NULL\` as a placeholder to probe the column count without type mismatches, then replace each \`NULL\` with the data you want to extract. In MySQL, \`information_schema.tables\` and \`information_schema.columns\` are your maps to the entire database.
 
-**Mini-challenge:** Simulate the column-count probe: \`sqlite3 :memory: "SELECT 1,2 UNION SELECT 1,2,3;"\` (note error — wrong column count). Then \`sqlite3 :memory: "SELECT 1,2 UNION SELECT 1,2;"\` (no error — 2 columns). This is the exact probing technique used against web applications.
+**Mini-challenge:** Simulate the column-count probe: \`sqlite3 :memory: "SELECT 1,2 UNION SELECT 1,2,3;"\` (note error, wrong column count). Then \`sqlite3 :memory: "SELECT 1,2 UNION SELECT 1,2;"\` (no error, 2 columns). This is the exact probing technique used against web applications.
 
 Always extract the schema first so you know the table and column names.`,
       { hasQuiz: true, quiz: [
@@ -303,14 +303,14 @@ The \`?\` is a placeholder. The database treats \`username\` as data, not as par
 **In other languages:**
 
 \`\`\`java
-// Java with PreparedStatement — SAFE
+// Java with PreparedStatement: SAFE
 String query = "SELECT * FROM users WHERE username = ?";
 PreparedStatement stmt = conn.prepareStatement(query);
 stmt.setString(1, username);
 \`\`\`
 
 \`\`\`php
-// PHP with PDO — SAFE
+// PHP with PDO, SAFE
 $stmt = $pdo->prepare("SELECT * FROM users WHERE username = ?");
 $stmt->execute([$username]);
 \`\`\`
@@ -418,7 +418,7 @@ Prevention: validate input types strictly. Never pass user input directly into M
 - Automated scanners rarely maintain state across requests
 - Registration code may escape differently than profile code
 
-**Prevention:** Parameterize ALL queries — even those using data from the database.`,
+**Prevention:** Parameterize ALL queries, even those using data from the database.`,
       { hasQuiz: true, quiz: [
         { id: 'sql-9-q1', question: 'How does a second-order SQL injection work?', options: ['The payload is stored in the database first, then triggered later when the data is reused in another query', 'It sends two payloads at once', 'It only works with XML', 'It exploits the second login attempt'], correctIndex: 0, explanation: 'Second-order SQLi stores a payload (e.g. a malicious username at registration) and triggers it later when a different code path reuses that data in a query.' },
         { id: 'sql-9-q2', question: 'Why do automated scanners often miss second-order SQL injection?', options: ['They are too slow', 'They rarely maintain state across requests, so the stored payload is never triggered', 'They only test GET requests', 'They use encryption'], correctIndex: 1, explanation: 'Automated scanners usually fail to maintain state across requests, so they never complete the store-then-trigger chain that second-order attacks require.' },

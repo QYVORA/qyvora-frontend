@@ -73,10 +73,10 @@ describe('prerender — beta product discovery', () => {
     if (typeof result === 'string') throw new Error('expected a PrerenderResult object');
 
     expect(result.html).toContain("Explore what we're building.");
-    expect(result.html).toContain('QYVORA AI beta — BETA');
-    expect(result.html).toContain('AKSUM — BETA');
+    expect(result.html).toContain('QYVORA AI beta: BETA');
+    expect(result.html).toContain('AKSUM: BETA');
     expect(result.html).not.toContain('QYVORA Analytics Tool');
-    expect(result.html).not.toContain('ANANSI —');
+    expect(result.html).not.toContain('ANANSI: BETA');
     expect(result.html).toContain('data-prerender="true"');
     expect(result.html).not.toContain('noindex');
     expect(result.head?.title).toBe(BETA_PAGE_SEO.title);

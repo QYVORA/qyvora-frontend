@@ -112,7 +112,7 @@ const KillChainLab = () => {
           return {
             index: i + 1,
             number: i + 2,
-            title: `${st.phase.name} — Command ${st.cmdIdx + 1}`,
+            title: `${st.phase.name}: Command ${st.cmdIdx + 1}`,
             isActive: activeIndex === i + 1,
             isCompleted: state.isCompleted,
             isLocked: state.isLocked,
@@ -245,7 +245,7 @@ const KillChainLab = () => {
                 <WalkthroughStep
                   key={`${st.phase.id}-${st.cmdIdx}`}
                   stepIndex={i + 1}
-                  title={`${st.phase.name} — Command ${st.cmdIdx + 1}`}
+                  title={`${st.phase.name}: Command ${st.cmdIdx + 1}`}
                   narrative={narrative}
                   commandInstruction={st.command.command}
                   quiz={st.isFirstInPhase ? st.phase.quiz : undefined}

@@ -257,7 +257,7 @@ const QosePaymentResultPage = () => {
                 <div>
                   <h1 className="type-h2 text-text-primary">Payment is processing</h1>
                   <p className="type-body mt-2 text-text-secondary">
-                    Paystack has not confirmed the transaction yet. Keep this page open — we check
+                    Paystack has not confirmed the transaction yet. Keep this page open: we check
                     again every few seconds for up to a minute.
                   </p>
                 </div>
@@ -278,7 +278,7 @@ const QosePaymentResultPage = () => {
                             ? `Your next payment is ${money(registration.nextAmountMinor, registration.currency)} for ${STAGE_LABELS[registration.nextStage || ''] || registration.nextStage}.`
                             : ''
                         }`
-                      : 'Your QOSE registration is confirmed. Keep the reference below — the team will send onboarding details to your email.'}
+                      : 'Your QOSE registration is confirmed. Keep the reference below: the team will send onboarding details to your email.'}
                   </p>
                 </div>
 

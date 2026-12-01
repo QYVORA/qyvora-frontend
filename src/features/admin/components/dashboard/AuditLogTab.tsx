@@ -129,7 +129,7 @@ const AuditLogTab = () => {
                       {entry.correlationId.slice(0, 8)}
                     </button>
                   ) : (
-                    <span className="text-xs font-mono text-text-muted/30">—</span>
+                    <span className="text-xs font-mono text-text-muted/30">N/A</span>
                   )}
                 </span>
               </div>

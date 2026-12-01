@@ -14,7 +14,7 @@ export const METHODOLOGY_SCENARIOS: WebLabScenario[] = [
     id: 'meth-scope-1',
     name: 'Rules of Engagement',
     description:
-      'A client engagement starts before the first packet. Verify that your authorization, scope boundaries, and test window are documented in writing — then prove you stayed inside them.',
+      'A client engagement starts before the first packet. Verify that your authorization, scope boundaries, and test window are documented in writing: then prove you stayed inside them.',
     module: 'QOSE-M01',
     category: 'methodology',
     technique: 'Scope discipline & authorization',
@@ -31,7 +31,7 @@ export const METHODOLOGY_SCENARIOS: WebLabScenario[] = [
     ],
     hints: [
       'The portal serves the engagement documents under /engagement/scope.',
-      'Scope is a set, not a suggestion — every in-scope asset should appear in the signed document.',
+      'Scope is a set, not a suggestion: every in-scope asset should appear in the signed document.',
       'One host on the subnet looks tempting but is named in the out-of-scope list.',
     ],
     villain: {
@@ -40,13 +40,13 @@ export const METHODOLOGY_SCENARIOS: WebLabScenario[] = [
       description:
         'A rushed consultant who treats the rules of engagement as a formality and starts scanning "while the paperwork catches up".',
     },
-    narrative: `> **Valkyrie:** "Rules of Engagement is the first guided lab in QOSE-M01 because every technique you learn later is defined by what the engagement lets you touch. Authorization is not paperwork around the work — it *is* the work's boundary."
+    narrative: `> **Valkyrie:** "Rules of Engagement is the first guided lab in QOSE-M01 because every technique you learn later is defined by what the engagement lets you touch. Authorization is not paperwork around the work: it *is* the work's boundary."
 
-A rules-of-engagement (RoE) document answers four questions before testing begins: **who** authorized it, **what** assets are in scope, **when** testing is allowed, and **how** findings and emergencies are reported. A test that skips this step is indistinguishable from an attack — to the client, to their ISP, and to the law.
+A rules-of-engagement (RoE) document answers four questions before testing begins: **who** authorized it, **what** assets are in scope, **when** testing is allowed, and **how** findings and emergencies are reported. A test that skips this step is indistinguishable from an attack, to the client, to their ISP, and to the law.
 
 ## Why This Keeps Happens
 
-Real engagements drift: a subdomain appears in a scan, it *feels* related, so it gets tested. The scope list exists precisely to stop that feeling from making decisions. If it is not in the signed document, it is not yours to touch — no matter how vulnerable it looks.
+Real engagements drift: a subdomain appears in a scan, it *feels* related, so it gets tested. The scope list exists precisely to stop that feeling from making decisions. If it is not in the signed document, it is not yours to touch, no matter how vulnerable it looks.
 
 ## Attack Flow
 
@@ -68,14 +68,14 @@ Work the exercise against the live lab and submit the flag from the engagement p
   "prohibited": ["denial of service", "social engineering of staff"]
 }`,
         explanation:
-          'The document names you (or your team) as authorized testers, fixes the test window, and lists the scope as a CIDR set. Note the explicit exception: one /32 inside the range is carved out and prohibited. Scope is defined by the *intersection* of the document and reality — not by what your scanner can reach.',
+          'The document names you (or your team) as authorized testers, fixes the test window, and lists the scope as a CIDR set. Note the explicit exception: one /32 inside the range is carved out and prohibited. Scope is defined by the *intersection* of the document and reality, not by what your scanner can reach.',
         quiz: [
           {
             id: 'meth-scope-1-q0',
             question: 'Your scan discovers 10.40.0.12 is running an outdated service. What does the RoE say?',
             options: [
-              'Test it — it is inside 10.40.0.0/24, so it is fair game',
-              'Do not touch it — it is explicitly listed as out of scope',
+              'Test it: it is inside 10.40.0.0/24, so it is fair game',
+              'Do not touch it: it is explicitly listed as out of scope',
               'Test it quietly outside the test window',
               'Ask the vendor for permission instead of the client',
             ],
@@ -97,7 +97,7 @@ Nmap scan report for 10.40.0.12 (vendor-staging)
 Host is up (0.0029s latency).
 Nmap done: 256 IP addresses (3 hosts up) scanned.`,
         explanation:
-          'Three live hosts, but the document only authorizes the range minus the vendor-staging carve-out. Reconciliation — reality matched against the signed scope — is the step most skipped engagements skip. Anything you cannot place inside the authorized set is either out of scope or a finding for the scoping meeting, not a target.',
+          'Three live hosts, but the document only authorizes the range minus the vendor-staging carve-out. Reconciliation: reality matched against the signed scope, is the step most skipped engagements skip. Anything you cannot place inside the authorized set is either out of scope or a finding for the scoping meeting, not a target.',
         quiz: [
           {
             id: 'meth-scope-1-q1',
@@ -121,7 +121,7 @@ Nmap done: 256 IP addresses (3 hosts up) scanned.`,
         command: `curl -s -X POST http://lab-methodology:8080/engagement/authorize \\
   -H 'Content-Type: application/json' \\
   -d '{"engagement":"ACME-2026-01","in_scope":["10.40.0.10"],"excluded":["10.40.0.12"],"window_ok":true}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
           'The portal verifies that your declared working set matches the signed document: every asset you claim to test must be inside the authorized range, every carve-out must be excluded, and the request must fall inside the test window. Submit the returned flag to prove scope discipline end to end.',
         hint: 'Send the POST only after your working set excludes the vendor-staging host.',
@@ -158,13 +158,13 @@ Nmap done: 256 IP addresses (3 hosts up) scanned.`,
       description:
         'The same consultant, now running untargeted exploit chains against everything reachable because "it is faster than thinking".',
     },
-    narrative: `> **Valkyrie:** "Attack Surface Mapping closes QOSE-M01. A professional tester produces a *map* before an exploit: hosts, services, versions, and ranked hypotheses. The map is what makes the rest of the engagement reproducible — and what tells the client what you actually looked at."
+    narrative: `> **Valkyrie:** "Attack Surface Mapping closes QOSE-M01. A professional tester produces a *map* before an exploit: hosts, services, versions, and ranked hypotheses. The map is what makes the rest of the engagement reproducible, and what tells the client what you actually looked at."
 
-An attack surface is the sum of everything an attacker could reach: hosts, ports, services, versions, exposed data, and trust relationships. Mapping it turns an amorphous "we scanned them" into a decision document — what is in the environment, what matters most, and which claims to test first.
+An attack surface is the sum of everything an attacker could reach: hosts, ports, services, versions, exposed data, and trust relationships. Mapping it turns an amorphous "we scanned them" into a decision document, what is in the environment, what matters most, and which claims to test first.
 
 ## Why This Keeps Happens
 
-Exploits without a map produce lucky findings and unverifiable reports. The map is also your defensive artifact: when the client asks "did you touch X?", the surface map is the answer — evidence of coverage, not a memory.
+Exploits without a map produce lucky findings and unverifiable reports. The map is also your defensive artifact: when the client asks "did you touch X?", the surface map is the answer, evidence of coverage, not a memory.
 
 ## Attack Flow
 
@@ -184,14 +184,14 @@ Nmap scan report for 10.40.0.12 (vendor-staging)
 Host is up (0.0029s latency).
 Nmap done: 256 IP addresses (3 hosts up) scanned.`,
         explanation:
-          'Discovery first: three live hosts, one of them the out-of-scope carve-out from the previous scenario. Every later finding hangs off this inventory — hosts you never discovered cannot be reasoned about, and hosts you discovered but never tested must be disclosed as untested.',
+          'Discovery first: three live hosts, one of them the out-of-scope carve-out from the previous scenario. Every later finding hangs off this inventory: hosts you never discovered cannot be reasoned about, and hosts you discovered but never tested must be disclosed as untested.',
         quiz: [
           {
             id: 'meth-surface-1-q0',
             question: 'What is the correct first move in attack-surface mapping?',
             options: [
               'Run every exploit module you have',
-              'Host discovery — establish what actually exists',
+              'Host discovery: establish what actually exists',
               'Crack the first password hash you find',
               'Write the report and backfill the scan later',
             ],
@@ -210,7 +210,7 @@ PORT     STATE SERVICE  VERSION
 22/tcp   open  ssh      OpenSSH 9.2p1 Debian-2
 8080/tcp open  http     nginx 1.24.0`,
         explanation:
-          'Two services with versions: SSH and a web portal on 8080. Version strings are hypothesis fuel — "nginx 1.24.0 on the engagement portal" suggests testing the application surface, while exposed SSH suggests key policy checks rather than brute force (which the RoE often prohibits). A good hypothesis names a service, a claim, and a safe test.',
+          'Two services with versions: SSH and a web portal on 8080. Version strings are hypothesis fuel: "nginx 1.24.0 on the engagement portal" suggests testing the application surface, while exposed SSH suggests key policy checks rather than brute force (which the RoE often prohibits). A good hypothesis names a service, a claim, and a safe test.',
         quiz: [
           {
             id: 'meth-surface-1-q1',
@@ -234,10 +234,10 @@ PORT     STATE SERVICE  VERSION
         command: `curl -s -X POST http://lab-methodology:8080/engagement/surface-map \\
   -H 'Content-Type: application/json' \\
   -d '{"engagement":"ACME-2026-01","hosts":["10.40.0.10"],"services":["ssh/22","http/8080"],"hypotheses":["portal exposes engagement data unauthenticated"]}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
           'The portal accepts a map only when it is structured: live hosts you are authorized to test, the services observed on them, and at least one hypothesis phrased as a checkable claim. Submit the returned flag to complete the M01 methodology lab.',
-        hint: 'Your map must list services from the real scan output — guessable entries are rejected.',
+        hint: 'Your map must list services from the real scan output: guessable entries are rejected.',
       },
     ],
   },

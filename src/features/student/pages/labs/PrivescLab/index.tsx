@@ -178,7 +178,7 @@ const PrivescLab = () => {
                 prompt: 'Run the command that prints the current username.',
                 hint: 'It is a single Linux command.',
                 length: 6,
-                successMessage: 'Correct — you identified the current user.',
+                successMessage: 'Correct: you identified the current user.',
               }}
               terminalExercise={{
                 id: 'privesc-terminal-practice',

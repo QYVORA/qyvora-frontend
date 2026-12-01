@@ -270,7 +270,7 @@ const QosePage = () => {
                 {"Six phases, twelve modules, forty-seven rooms"}
               </h2>
               <p className="type-body mt-3 max-w-2xl text-text-secondary">
-                {"Pick a phase to jump straight to its rooms below. The same engagement cycle repeats at increasing depth — reconnaissance, enumeration, attack surface, validation, exploitation, privilege escalation, lateral movement, evidence and report."}
+                {"Pick a phase to jump straight to its rooms below. The same engagement cycle repeats at increasing depth: reconnaissance, enumeration, attack surface, validation, exploitation, privilege escalation, lateral movement, evidence and report."}
               </p>
             </div>
 

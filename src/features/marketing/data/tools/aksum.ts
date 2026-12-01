@@ -10,7 +10,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'aksum',
-  seoTitle: 'AKSUM — Binary Security Assessment & Reverse-Engineering Platform',
+  seoTitle: 'AKSUM: Binary Security Assessment & Reverse-Engineering Platform',
   seoDescription:
     'Aksum is one of QYVORA\'s eight open-source security frameworks for binary analysis. It takes an ELF executable, identifies it, enumerates its structure, disassembles it, discovers functions, and reports candidate weaknesses as evidence-backed findings with explicit confidence states. The defining design rule is honesty under uncertainty: properties the file does not declare print as unknown; unsupported architectures produce a typed refusal instead of a guess. ELF x86/x86-64 and AArch64 fully supported.',
   summary:
@@ -25,13 +25,13 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'AKSUM is a reverse-engineering assessment tool, not a vulnerability scanner. It reads a binary, builds a model of it, and reports what it observed — with the reasoning attached. Every finding states what was observed, why the rule fired, and what validation would confirm or clear it.',
+          text: 'AKSUM is a reverse-engineering assessment tool, not a vulnerability scanner. It reads a binary, builds a model of it, and reports what it observed, with the reasoning attached. Every finding states what was observed, why the rule fired, and what validation would confirm or clear it.',
         },
         {
           kind: 'note',
           variant: 'info',
           title: 'The honesty rule',
-          text: 'AKSUM never guesses. Properties it cannot determine are reported as `unknown` rather than as a default. Hardening flags are tri-state for exactly this reason — a stripped binary with no NX bit recorded is genuinely unknown, not "no NX".',
+          text: 'AKSUM never guesses. Properties it cannot determine are reported as `unknown` rather than as a default. Hardening flags are tri-state for exactly this reason: a stripped binary with no NX bit recorded is genuinely unknown, not "no NX".',
         },
         {
           kind: 'subheading',
@@ -50,7 +50,7 @@ const doc: ToolDoc = {
             { n: '02', cmd: 'aksum sections / segments / symbols / imports', produces: 'Structural enumeration with permissions, plus classification of security-relevant APIs.' },
             { n: '03', cmd: 'aksum strings', produces: 'Printable strings classified as URL, path, command, crypto or credential. Works on ELF and RAW files.' },
             { n: '04', cmd: 'aksum disassemble', produces: 'Linear-sweep disassembly for x86/x86-64 and AArch64, with branch targets resolved, CET-aware.' },
-            { n: '05', cmd: 'aksum functions', produces: 'Function discovery from three sources — symbols, entry point, call targets — each with provenance and confidence.' },
+            { n: '05', cmd: 'aksum functions', produces: 'Function discovery from three sources: symbols, entry point, call targets, each with provenance and confidence.' },
             { n: '06', cmd: 'aksum calls / cfg', produces: 'The direct-call graph, and per-function basic-block CFGs: blocks, edges, loops, unreachable blocks.' },
             { n: '07', cmd: 'aksum xrefs', produces: 'Cross-references to code addresses (--addr) and data strings (--string), code/data xrefs.' },
             { n: '08', cmd: 'aksum dataflow', produces: 'Call-site argument tracking through registers and stack; PLT stubs resolved to import names.' },
@@ -133,7 +133,7 @@ const doc: ToolDoc = {
             { command: 'aksum analyze ./target', note: 'Run the whole pipeline and print findings.' },
             { command: 'aksum analyze ./target --report report.json --min-severity low', note: 'Write a full schema-versioned report.' },
             { command: 'aksum analyze ./target -f json', note: 'Machine-readable findings on stdout.' },
-            { command: 'aksum binary /usr/bin/ls', note: 'Just the binary properties — format, arch, hardening.' },
+            { command: 'aksum binary /usr/bin/ls', note: 'Just the binary properties: format, arch, hardening.' },
             { command: 'aksum strings ./target -f json', note: 'Extracted strings with their classifications.' },
             { command: 'aksum xrefs --string "Usage"', note: 'Cross-references to a data string.' },
           ],
@@ -167,7 +167,7 @@ aksum [/usr/bin/ls] > quit`,
           kind: 'note',
           variant: 'info',
           title: 'The console is scriptable',
-          text: 'Pipe a script on stdin — `echo \'help\' | aksum` — and prompts are never echoed. Sessions stay side-effect free, which is what makes the console usable from a test harness.',
+          text: 'Pipe a script on stdin: `echo \'help\' | aksum`, and prompts are never echoed. Sessions stay side-effect free, which is what makes the console usable from a test harness.',
         },
         {
           kind: 'subheading',
@@ -212,7 +212,7 @@ aksum [/usr/bin/ls] > quit`,
         },
         {
           kind: 'prose',
-          text: 'Function discovery is multi-source on purpose. Symbols are the strongest source; the entry point and call targets are weaker but catch functions with no symbol at all. Each discovered function records which source found it, and that provenance becomes its confidence — so a function known only because something calls it is visibly weaker than one with a symbol, and `--min-confidence` can filter on exactly that.',
+          text: 'Function discovery is multi-source on purpose. Symbols are the strongest source; the entry point and call targets are weaker but catch functions with no symbol at all. Each discovered function records which source found it, and that provenance becomes its confidence, so a function known only because something calls it is visibly weaker than one with a symbol, and `--min-confidence` can filter on exactly that.',
         },
         {
           kind: 'prose',
@@ -277,7 +277,7 @@ aksum [/usr/bin/ls] > quit`,
             { level: 'OBSERVED', means: 'Read directly from the file. No inference.' },
             { level: 'CANDIDATE', means: 'A concrete signal that needs review. A dangerous import alone lands here.' },
             { level: 'SUSPECTED', means: 'A pattern match that may well be incidental.' },
-            { level: 'VALIDATED', means: 'Corroborated by independent evidence — a statically resolved dangerous call site, for example.' },
+            { level: 'VALIDATED', means: 'Corroborated by independent evidence: a statically resolved dangerous call site, for example.' },
             { level: 'CONFIRMED', means: 'Dynamically exercised. Reserved; no executor is bundled, so nothing reaches this today.' },
           ],
         },
@@ -295,7 +295,7 @@ aksum [/usr/bin/ls] > quit`,
           kind: 'definitions',
           items: [
             { term: 'Confidence', detail: 'One of the five levels above.' },
-            { term: 'Severity', detail: 'info, low, medium, high, critical — potential impact if real.' },
+            { term: 'Severity', detail: 'info, low, medium, high, critical: potential impact if real.' },
             { term: 'Evidence', detail: 'Machine-checkable records of kind property, import, string, segment or callsite, each with a location.' },
             { term: 'Detection reason', detail: 'Why the rule fired.' },
             { term: 'Validation guidance', detail: 'What would confirm or clear the finding.' },

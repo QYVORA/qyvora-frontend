@@ -10,11 +10,11 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'kush',
-  seoTitle: 'KUSH — Offline Malware Sample Analysis Framework',
+  seoTitle: 'KUSH: Offline Malware Sample Analysis Framework',
   seoDescription:
-    'Kush is QYVORA\'s open-source framework for offline malware sample analysis. It ingests sample documents (and deterministic simulations) to hash them, extract metadata, analyze static posture and strings, surface network indicators, extract IOCs and classify threats — without ever executing the sample. Shipped v0.10.0: full pipeline, rule engine (KSH-001..KSH-014), evidence system, simulation mode and reporting. Static sample analysis only; samples never executed on developer host; dynamic execution refused and behavioral data may only come from strongly isolated sandbox. KSH-012 rule exists to record this refusal honestly.',
+    'Kush is QYVORA\'s open-source framework for offline malware sample analysis. It ingests sample documents (and deterministic simulations) to hash them, extract metadata, analyze static posture and strings, surface network indicators, extract IOCs and classify threats, without ever executing the sample. Shipped v0.10.0: full pipeline, rule engine (KSH-001..KSH-014), evidence system, simulation mode and reporting. Static sample analysis only; samples never executed on developer host; dynamic execution refused and behavioral data may only come from strongly isolated sandbox. KSH-012 rule exists to record this refusal honestly.',
   summary:
-    'KUSH runs a nine-stage pipeline: INTAKE (accept sample document, record identity), HASH (compute md5, sha1, sha256 fingerprints), METADATA (extract compiler, architecture, target OS, entropy, packer signals), STATIC (analyze imports, sections, embedded content — nothing executes), STRINGS (extract notable strings, URL/socket literals, encoded launchers), BEHAVIOR (read sandbox observations only; never executes on host), NETWORK (surface C2 domains, IPs, network artifacts), IOC (extract and cross-check IOC set), RISK (score severity × confidence × exposure, cap at 100). Fourteen rules: suspicious process-spawning imports (high), packed/high-entropy binary (medium), unsigned binary (medium), persistent autostart (high), C2 indicators (critical), encoded command launcher (high), embedded staged payload (medium), browser user-agent impersonation (medium), socket imports with process access (medium), verified high-confidence IOC catalog (informational), behavioral anomalies from sandbox (high), dynamic execution on developer host refused (low), process injection primitives (high), writable-and-executable section (medium). Simulation (--sim): packed unsigned invoice-1147_2310.doc.exe, risk 73/100 (high).',
+    'KUSH runs a nine-stage pipeline: INTAKE (accept sample document, record identity), HASH (compute md5, sha1, sha256 fingerprints), METADATA (extract compiler, architecture, target OS, entropy, packer signals), STATIC (analyze imports, sections, embedded content, nothing executes), STRINGS (extract notable strings, URL/socket literals, encoded launchers), BEHAVIOR (read sandbox observations only; never executes on host), NETWORK (surface C2 domains, IPs, network artifacts), IOC (extract and cross-check IOC set), RISK (score severity × confidence × exposure, cap at 100). Fourteen rules: suspicious process-spawning imports (high), packed/high-entropy binary (medium), unsigned binary (medium), persistent autostart (high), C2 indicators (critical), encoded command launcher (high), embedded staged payload (medium), browser user-agent impersonation (medium), socket imports with process access (medium), verified high-confidence IOC catalog (informational), behavioral anomalies from sandbox (high), dynamic execution on developer host refused (low), process injection primitives (high), writable-and-executable section (medium). Simulation (--sim): packed unsigned invoice-1147_2310.doc.exe, risk 73/100 (high).',
 
   sections: [
     {
@@ -27,11 +27,11 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'KUSH is the malware-analysis member of the QYVORA offline assessment family. Where its siblings read an identity directory, a cloud snapshot, an app profile or a forensic case, KUSH reads a malware sample document — a JSON description of a file, its provenance, and the artefacts recovered from it.',
+          text: 'KUSH is the malware-analysis member of the QYVORA offline assessment family. Where its siblings read an identity directory, a cloud snapshot, an app profile or a forensic case, KUSH reads a malware sample document: a JSON description of a file, its provenance, and the artefacts recovered from it.',
         },
         {
           kind: 'prose',
-          text: 'The design constraint is honesty about provenance. KUSH is a static analyser: it reasons about imports, strings, sections and metadata, and it attaches the origin of each observation to the finding. Where a conclusion would require execution — whether a sample actually beacons, whether an encoded launcher does anything — the finding says so and carries the sandbox provenance instead of asserting a behaviour it cannot see.',
+          text: 'The design constraint is honesty about provenance. KUSH is a static analyser: it reasons about imports, strings, sections and metadata, and it attaches the origin of each observation to the finding. Where a conclusion would require execution: whether a sample actually beacons, whether an encoded launcher does anything, the finding says so and carries the sandbox provenance instead of asserting a behaviour it cannot see.',
         },
         {
           kind: 'prose',
@@ -48,7 +48,7 @@ const doc: ToolDoc = {
             {
               name: 'Normalise observations',
               detail:
-                'Hashes, file metadata, section layout, imports and extracted strings are parsed into typed observations under internal/analysis. Nothing is inferred here — this stage only structures what the document states.',
+                'Hashes, file metadata, section layout, imports and extracted strings are parsed into typed observations under internal/analysis. Nothing is inferred here: this stage only structures what the document states.',
               emits: 'analysis.Env',
             },
             {
@@ -302,7 +302,7 @@ func All() []rules.Rule {
         },
         {
           kind: 'prose',
-          text: 'The rule body itself is small. A rule looks up an observation, and if the condition holds it constructs a finding through a shared helper that fills in the derived fields — rule ID, title, category, recommendation and the evidence chain — so every finding is shaped identically regardless of which rule produced it.',
+          text: 'The rule body itself is small. A rule looks up an observation, and if the condition holds it constructs a finding through a shared helper that fills in the derived fields: rule ID, title, category, recommendation and the evidence chain, so every finding is shaped identically regardless of which rule produced it.',
         },
         {
           kind: 'code',
@@ -321,7 +321,7 @@ func newFinding(m rules.Meta, env *analysis.Env, objects []string, attrs map[str
         },
         {
           kind: 'prose',
-          text: 'Confidence defaults to *observed*. A rule that cannot see the behaviour it is describing lowers its confidence rather than asserting it — which is why the behavioural rules KSH-005 and KSH-011 exist alongside KSH-012, the rule that exists specifically to record what the static pass refused to establish.',
+          text: 'Confidence defaults to *observed*. A rule that cannot see the behaviour it is describing lowers its confidence rather than asserting it, which is why the behavioural rules KSH-005 and KSH-011 exist alongside KSH-012, the rule that exists specifically to record what the static pass refused to establish.',
         },
         {
           kind: 'note',
@@ -345,7 +345,7 @@ func newFinding(m rules.Meta, env *analysis.Env, objects []string, attrs map[str
             {
               label: 'internal/malware',
               href: 'https://github.com/QYVORA/qyvora-kush/tree/main/internal/malware',
-              note: 'Indicator derivation — URLs, hosts, addresses, paths, registry keys.',
+              note: 'Indicator derivation: URLs, hosts, addresses, paths, registry keys.',
             },
             {
               label: 'internal/pipeline',
@@ -355,7 +355,7 @@ func newFinding(m rules.Meta, env *analysis.Env, objects []string, attrs map[str
             {
               label: 'internal/config/config.go',
               href: 'https://github.com/QYVORA/qyvora-kush/blob/main/internal/config/config.go',
-              note: 'Every configuration key with its default — the authoritative config reference.',
+              note: 'Every configuration key with its default: the authoritative config reference.',
             },
             {
               label: 'internal/cli',
@@ -368,7 +368,7 @@ func newFinding(m rules.Meta, env *analysis.Env, objects []string, attrs map[str
           kind: 'note',
           variant: 'warning',
           title: 'The committed docs and examples are empty files',
-          text: 'Every file under this repository\'s docs/ directory, plus examples/basic.json, examples/basic.yaml and configs/config.example.yaml, is committed as a zero-byte placeholder. Links to them will open a blank page. The README, the Go source, and the committed reports/result.json are the usable material — and `kush sample --sim` prints a valid input document for you to start from.',
+          text: 'Every file under this repository\'s docs/ directory, plus examples/basic.json, examples/basic.yaml and configs/config.example.yaml, is committed as a zero-byte placeholder. Links to them will open a blank page. The README, the Go source, and the committed reports/result.json are the usable material, and `kush sample --sim` prints a valid input document for you to start from.',
         },
       ],
     },
@@ -477,7 +477,7 @@ func newFinding(m rules.Meta, env *analysis.Env, objects []string, attrs map[str
           kind: 'note',
           variant: 'info',
           title: 'KSH-012 is a finding, not a failure',
-          text: 'It reports that dynamic execution was refused on the developer host. Seeing it in a report is the correct outcome, not a misconfiguration — it is the record that the tool kept its promise.',
+          text: 'It reports that dynamic execution was refused on the developer host. Seeing it in a report is the correct outcome, not a misconfiguration: it is the record that the tool kept its promise.',
         },
         {
           kind: 'subheading',
@@ -567,7 +567,7 @@ func newFinding(m rules.Meta, env *analysis.Env, objects []string, attrs map[str
             {
               label: 'reports/',
               href: 'https://github.com/QYVORA/qyvora-kush/tree/main/reports',
-              note: 'Committed example reports — the fastest way to see real output.',
+              note: 'Committed example reports: the fastest way to see real output.',
             },
           ],
         },

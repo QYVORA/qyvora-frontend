@@ -4,6 +4,7 @@ import { IconDownload, IconShare, IconX } from '@/shared/components/icons';
 import { useInstallPrompt } from '@/core/hooks/usePWA';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import Button from '@/shared/components/ui/Button';
+import { PWA_STATUS_COPY } from '@/shared/content/pwaStatus';
 
 const DISMISS_KEY = 'qyvora_install_dismissed';
 
@@ -65,25 +66,25 @@ const InstallBanner: React.FC = () => {
                 <IconDownload size={20} className="text-accent" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-text-primary">{"Install QYVORA"}</p>
+                <p className="text-sm font-bold text-text-primary">{PWA_STATUS_COPY.install.title}</p>
                 <p className="text-xs text-text-muted mt-0.5">
                   {canPrompt
-                    ? "Run the labs offline, straight from your home screen."
-                    : "Tap share, then add QYVORA to your home screen."}
+                    ? PWA_STATUS_COPY.install.bodyPrompt
+                    : PWA_STATUS_COPY.install.bodyIos}
                 </p>
                 {isIos && !canPrompt && (
                   <p className="text-xs text-text-muted mt-2 inline-flex items-center gap-1.5">
                     <IconShare size={14} className="text-accent shrink-0" />
-                    {"Share"}
+                    {PWA_STATUS_COPY.install.shareLabel}
                     <span aria-hidden="true">{"→"}</span>
-                    {"Add to Home Screen"}
+                    {PWA_STATUS_COPY.install.addLabel}
                   </p>
                 )}
               </div>
               <button
                 onClick={handleDismiss}
                 className="p-2 rounded-md text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] min-h-[44px] min-w-[44px] flex items-center justify-center"
-                aria-label={"Dismiss install prompt"}
+                aria-label={PWA_STATUS_COPY.install.dismissLabel}
               >
                 <IconX size={16} />
               </button>
@@ -91,7 +92,7 @@ const InstallBanner: React.FC = () => {
             {canPrompt && (
               <div className="mt-3 flex justify-end">
                 <Button size="sm" onClick={handleInstall} loading={installing} icon={<IconDownload size={16} />}>
-                  {"Install"}
+                  {PWA_STATUS_COPY.install.action}
                 </Button>
               </div>
             )}

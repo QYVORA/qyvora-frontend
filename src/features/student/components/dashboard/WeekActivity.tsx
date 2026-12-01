@@ -110,7 +110,7 @@ const WeekActivity = ({ visitDates = [], visitDurations = {} }: WeekActivityProp
       <div
         className="flex min-h-[164px] w-full flex-1 items-stretch gap-2 pt-2 md:gap-3"
         role="img"
-        aria-label={`Activity: ${activeDays} of 7 active days this week — ${summaryMinutes} total`}
+        aria-label={`Activity: ${activeDays} of 7 active days this week: ${summaryMinutes} total`}
       >
         {days.map((d) => (
           <DayBar

@@ -42,7 +42,7 @@ export const BETA_PAGE_PRERENDER = {
       heading: 'Frameworks',
       body: `${betaFrameworkCount} frameworks are Beta and available for authorized exploration and testing.`,
       bullets: PUBLIC_BETA_PRODUCTS.filter((product) => product.category === 'Framework').map(
-        (product) => `${product.name} — ${product.status}`,
+        (product) => `${product.name}: ${product.status}`,
       ),
     },
     {
@@ -50,7 +50,7 @@ export const BETA_PAGE_PRERENDER = {
       body: `QYVORA AI is ${qyvoraAiIsBeta ? 'Beta and available for early testing' : 'not currently listed'}.`,
       bullets: PUBLIC_BETA_PRODUCTS.filter(
         (product) => product.category === 'AI and intelligence tools',
-      ).map((product) => `${product.name} — ${product.status}`),
+      ).map((product) => `${product.name}: ${product.status}`),
     },
   ],
   links: [

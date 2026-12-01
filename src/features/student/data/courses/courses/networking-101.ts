@@ -26,7 +26,7 @@ Private IPs are not routable on the internet. Your router translates between pri
 
 \`\`\`diagram
 id: network-topology-basic
-caption: A home or office network — the internet reaches your devices through a firewall, router, and switch.
+caption: A home or office network, the internet reaches your devices through a firewall, router, and switch.
 \`\`\`
 
 Why do hackers need to understand networking? Because every attack travels over a network. To intercept traffic, you need to understand how data moves. To scan targets, you need to know about IP ranges and ports. To exploit services, you need to understand which ports are open and what protocols they speak. Networking is the foundation of everything in cybersecurity.
@@ -124,7 +124,7 @@ caption: SYN → SYN-ACK → ACK must complete before any data flows.
 
 TCP is used for: web (HTTP), email (SMTP), SSH, file transfers (FTP).
 
-**UDP (User Datagram Protocol)** is fast but unreliable. It sends data without checking if it arrived. Like shouting across a room — you hope they heard you.
+**UDP (User Datagram Protocol)** is fast but unreliable. It sends data without checking if it arrived. Like shouting across a room: you hope they heard you.
 
 UDP is used for: video streaming, DNS queries, VoIP, online gaming.
 
@@ -136,7 +136,7 @@ netstat -ulnp   # UDP ports
 
 > **Why this matters for hacking:** The TCP three-way handshake (SYN → SYN-ACK → ACK) is the foundation of reliable network communication, and the basis for SYN flooding as a DoS attack. Understanding TCP flags lets you interpret packet captures, configure firewalls, and craft custom packets. UDP's connectionless nature makes it ideal for DNS and VoIP but also makes it spoofable. In port scanning, the difference between a SYN scan (\`-sS\`, stealthy, half-open) and a TCP connect scan (\`-sT\`, complete handshake, logged) is critical for evasion.
 
-**Mini-challenge:** Run \`ping -c 4 google.com\` to see round-trip times, then \`traceroute -n google.com | head -10\` to see the path. Each hop is a router forwarding your packets — visualizing this path is essential for understanding network topology and identifying where slowdowns or blocks occur.`, { hasQuiz: true, quiz: [
+**Mini-challenge:** Run \`ping -c 4 google.com\` to see round-trip times, then \`traceroute -n google.com | head -10\` to see the path. Each hop is a router forwarding your packets, visualizing this path is essential for understanding network topology and identifying where slowdowns or blocks occur.`, { hasQuiz: true, quiz: [
         { id: 'net-3-q1', question: 'What are the three steps of the TCP three-way handshake?', options: ['SYN → ACK → FIN', 'SYN → SYN-ACK → ACK', 'GET → POST → PUT', 'CONNECT → SEND → CLOSE'], correctIndex: 1, explanation: 'The TCP three-way handshake is SYN → SYN-ACK → ACK, establishing a reliable connection before data transfer.' },
         { id: 'net-3-q2', question: 'Which protocol is used for DNS queries and why?', options: ['TCP, because it is reliable', 'UDP, because it is fast and connectionless', 'ICMP, because it is lightweight', 'HTTP, because it is standardized'], correctIndex: 1, explanation: 'DNS uses UDP on port 53 because DNS queries are small and speed is prioritized over guaranteed delivery.' },
         { id: 'net-3-q3', question: 'What is the difference between a SYN scan (-sS) and a TCP connect scan (-sT)?', options: ['SYN scan completes the full handshake, connect scan does not', 'SYN scan is stealthy and half-open, connect scan completes the handshake', 'There is no difference', 'Connect scan is stealthier'], correctIndex: 1, explanation: 'A SYN scan (-sS) sends a SYN and waits for SYN-ACK but never completes the handshake (half-open), making it stealthier. A connect scan (-sT) completes the full TCP handshake and is more likely to be logged.' },
@@ -179,7 +179,7 @@ caption: Your client asks once; the resolver does all the walking.
 
 > **Why this matters for hacking:** DNS is the backbone of internet navigation, and a frequent attack vector. DNS poisoning redirects users to malicious sites. DNS tunneling exfiltrates data by encoding it in subdomain queries. Zone transfers (\`dig axfr\`) reveal every DNS record for a domain if misconfigured, a goldmine for recon. The \`dig any\` query returns all record types, often revealing subdomains and services not otherwise visible.
 
-**Mini-challenge:** Run \`dig google.com ANY +short\` to see all DNS record types for a domain. Then \`dig google.com MX +short\` to find mail servers. Finally \`dig axfr @ns1.google.com google.com\` (this will fail — Google blocks zone transfers). Understanding which queries succeed vs fail teaches you DNS security posture.
+**Mini-challenge:** Run \`dig google.com ANY +short\` to see all DNS record types for a domain. Then \`dig google.com MX +short\` to find mail servers. Finally \`dig axfr @ns1.google.com google.com\` (this will fail: Google blocks zone transfers). Understanding which queries succeed vs fail teaches you DNS security posture.
 
 **Common DNS records:**
 - **A**: maps domain to IPv4 address
@@ -253,8 +253,8 @@ curl -I https://example.com
 
 > **Why this matters for hacking:** HTTP headers reveal server information (Apache vs Nginx, PHP version, cookies), which guides your attack strategy. Status codes tell you what's accessible - 200 (OK), 403 (forbidden but exists), 404 (not found), 500 (server error). The \`Host\` header is used for virtual hosting, modifying it can access different sites on the same server. Understanding HTTPS (TLS handshake, certificate validation) is essential for intercepting encrypted traffic, a core skill in penetration testing.
 
-**Mini-challenge:** Run \`curl -I https://example.com\` to see response headers. Identify the server type, content type, and any security headers. Then \`curl -v https://example.com 2>&1 | grep -iE "ssl|tls|certificate"\` to examine the TLS handshake details — you'll see the certificate chain and cipher negotiation.`, { hasQuiz: true, quiz: [
-        { id: 'net-5-q1', question: 'What does HTTP status code 403 indicate?', options: ['Not Found', 'Server Error', 'Forbidden — the server understood but refuses to authorize', 'Redirect'], correctIndex: 2, explanation: 'HTTP 403 Forbidden means the server understands the request but refuses to authorize it, unlike 404 which means the resource does not exist.' },
+**Mini-challenge:** Run \`curl -I https://example.com\` to see response headers. Identify the server type, content type, and any security headers. Then \`curl -v https://example.com 2>&1 | grep -iE "ssl|tls|certificate"\` to examine the TLS handshake details, you'll see the certificate chain and cipher negotiation.`, { hasQuiz: true, quiz: [
+        { id: 'net-5-q1', question: 'What does HTTP status code 403 indicate?', options: ['Not Found', 'Server Error', 'Forbidden: the server understood but refuses to authorize', 'Redirect'], correctIndex: 2, explanation: 'HTTP 403 Forbidden means the server understands the request but refuses to authorize it, unlike 404 which means the resource does not exist.' },
         { id: 'net-5-q2', question: 'Which HTTP method is used to send form data or login credentials?', options: ['GET', 'POST', 'PUT', 'DELETE'], correctIndex: 1, explanation: 'POST is used to send data to a server, such as form submissions and login credentials.' },
         { id: 'net-5-q3', question: 'What does HTTPS add on top of HTTP?', options: ['Faster response times', 'SSL/TLS encryption of the entire conversation', 'Support for larger file sizes', 'Automatic data compression'], correctIndex: 1, explanation: 'HTTPS wraps HTTP in SSL/TLS encryption, preventing eavesdropping and tampering with traffic in transit.' },
       ] }),
@@ -296,7 +296,7 @@ nmap -p 22,80,443 scanme.nmap.org
 
 > **Why this matters for hacking:** Ping, traceroute, curl, and nmap are the essential four tools every hacker must know. Ping tells you if a host is alive (\`-c\` limits packets). Traceroute maps the network path and reveals routers. Curl is your HTTP Swiss Army knife for testing endpoints, headers, and methods. Nmap discovers open ports and services. Together, they form the foundation of network reconnaissance, the first phase of any penetration test.
 
-**Mini-challenge:** Run the complete recon sequence on scanme.nmap.org: \`ping -c 2 scanme.nmap.org && traceroute -n scanme.nmap.org | tail -5 && curl -I scanme.nmap.org 2>/dev/null\`. This single command chain covers host discovery, path mapping, and service identification — the three pillars of network recon.
+**Mini-challenge:** Run the complete recon sequence on scanme.nmap.org: \`ping -c 2 scanme.nmap.org && traceroute -n scanme.nmap.org | tail -5 && curl -I scanme.nmap.org 2>/dev/null\`. This single command chain covers host discovery, path mapping, and service identification: the three pillars of network recon.
 
 Practice on \`scanme.nmap.org\` (a legal test target provided by the Nmap project).`, { hasQuiz: true, quiz: [
         { id: 'net-6-q1', question: 'What does the `-c` flag do in the ping command?', options: ['Set packet size', 'Specify count of pings', 'Set timeout', 'Enable flood mode'], correctIndex: 1, explanation: 'ping -c N sends N packets and stops. Without -c, ping runs forever on Linux.' },
@@ -317,7 +317,7 @@ Network portion  |  Host portion
 /24 = 255.255.255.0 = 256 addresses (254 usable)
 \`\`\`
 
-**CIDR notation — from /0 to /32:**
+**CIDR notation, from /0 to /32:**
 \`\`\`bash
 # Common CIDR ranges
 # /8   = 255.0.0.0       = 16,777,214 hosts
@@ -388,7 +388,7 @@ nmap -sn 192.168.1.0/24
 
 > **Why this matters for hacking:** Subnetting knowledge directly impacts scanning efficiency. A /24 (254 hosts) can be scanned quickly with \`nmap -sn 192.168.1.0/24\`. But scanning a /16 (65,534 hosts) requires strategic targeting. Understanding CIDR tells you how many IPs are in a range, what addresses are reserved, and how networks are segmented. In CTFs, finding a /32 (single host) or /30 (2 hosts) tells you something about the network architecture, these are often point-to-point links or specific targets.
 
-**Mini-challenge:** Run \`ipcalc 192.168.1.0/24\` (install with \`sudo apt install ipcalc\`) to see subnet breakdown. If unavailable, compute manually: a /24 has 254 usable hosts (256 - 2). For /28: 16 addresses - 2 (network + broadcast) = 14 usable. Practice converting between CIDR and decimal subnet masks — \`/24 = 255.255.255.0\`, \`/16 = 255.255.0.0\`, \`/8 = 255.0.0.0\`. This mental math saves time during scans.`, { hasQuiz: true, quiz: [
+**Mini-challenge:** Run \`ipcalc 192.168.1.0/24\` (install with \`sudo apt install ipcalc\`) to see subnet breakdown. If unavailable, compute manually: a /24 has 254 usable hosts (256 - 2). For /28: 16 addresses - 2 (network + broadcast) = 14 usable. Practice converting between CIDR and decimal subnet masks, \`/24 = 255.255.255.0\`, \`/16 = 255.255.0.0\`, \`/8 = 255.0.0.0\`. This mental math saves time during scans.`, { hasQuiz: true, quiz: [
         { id: 'net-7-q1', question: 'How many usable host addresses does a /28 subnet provide?', options: ['30', '14', '6', '254'], correctIndex: 1, explanation: 'A /28 has 2^(32-28) = 16 addresses total; subtracting the network and broadcast addresses leaves 14 usable hosts.' },
         { id: 'net-7-q2', question: 'What does CIDR notation /24 mean in decimal subnet mask form?', options: ['255.255.0.0', '255.255.255.0', '255.0.0.0', '255.255.255.128'], correctIndex: 1, explanation: '/24 corresponds to the subnet mask 255.255.255.0 and gives 256 addresses (254 usable).' },
         { id: 'net-7-q3', question: 'Which of these is a private IP range per RFC 1918?', options: ['8.8.8.0/8', '192.168.0.0/16', '172.0.0.0/8', '169.254.0.0/16'], correctIndex: 1, explanation: '192.168.0.0/16 is a private IP range used for home and small office networks; RFC 1918 also includes 10.0.0.0/8 and 172.16.0.0/12.' },
@@ -397,7 +397,7 @@ nmap -sn 192.168.1.0/24
     l('net-8', 'DHCP & NAT',
       `DHCP assigns IP addresses automatically. NAT allows many devices to share one public IP.
 
-**DHCP — Dynamic Host Configuration Protocol:**
+**DHCP: Dynamic Host Configuration Protocol:**
 \`\`\`bash
 # The DORA process:
 # Discover, "Anyone out there? I need an IP!"
@@ -428,7 +428,7 @@ ip route show
 # ipconfig /renew  (request new lease)
 \`\`\`
 
-**NAT — Network Address Translation:**
+**NAT, Network Address Translation:**
 \`\`\`bash
 # NAT types (important for penetration testing):
 # Full Cone NAT    - Any external host can reach you
@@ -447,7 +447,7 @@ hostname -I   # Linux
 
 > **Why this matters for hacking:** DHCP and NAT are fundamental to how networks operate, and both have security implications. A rogue DHCP server can hijack all traffic on a network (DHCP spoofing). NAT obscures internal IP structures, which is why internal recon often starts with identifying the local subnet. Port forwarding through NAT enables external access to internal services, a common misconfiguration. The \`dhclient -r\` command releases your lease, which can be useful when changing networks or troubleshooting.
 
-**Mini-challenge:** Run \`hostname -I\` to see your private IP, then \`curl -s ifconfig.me\` to see your public IP. Compare them — they should differ. Then \`ip route | grep default\` to see your gateway (typically your router's IP). This reveals your network's NAT architecture: private IP → router → public IP.
+**Mini-challenge:** Run \`hostname -I\` to see your private IP, then \`curl -s ifconfig.me\` to see your public IP. Compare them, they should differ. Then \`ip route | grep default\` to see your gateway (typically your router's IP). This reveals your network's NAT architecture: private IP → router → public IP.
 
 **Check NAT and connection tracking:**
 \`\`\`bash
@@ -498,7 +498,7 @@ sudo dhclient -v
     l('net-9', 'Network Security Basics',
       `Understanding firewalls, VPNs, and security concepts is essential for both offense and defense.
 
-**Firewalls — what they block and allow:**
+**Firewalls: what they block and allow:**
 \`\`\`bash
 # Check if a firewall is active (Linux)
 sudo ufw status
@@ -518,7 +518,7 @@ nmap -p 22 scanme.nmap.org
 # LOG    : packet is logged but allowed/blocked
 \`\`\`
 
-**VPN — Virtual Private Network:**
+**VPN, Virtual Private Network:**
 \`\`\`bash
 # VPNs create an encrypted tunnel between two points
 # Types:
@@ -536,7 +536,7 @@ curl -s ifconfig.me
 # (Compare with and without VPN)
 \`\`\`
 
-**TLS/SSL — encryption for the web:**
+**TLS/SSL, encryption for the web:**
 \`\`\`bash
 # Check if a site uses valid TLS
 curl -v https://example.com 2>&1 | grep "SSL connection"
@@ -596,7 +596,7 @@ openssl s_client -connect example.com:443 < /dev/null 2>/dev/null | openssl x509
 
 > **Why this matters for hacking:** Firewalls are the first line of defense, understanding their behavior determines your attack approach. A "filtered" port (DROP) tells you a firewall exists. A "closed" port (REJECT) tells you the service isn't running. VPNs encrypt traffic and change your apparent location, essential for operational security. TLS certificate inspection reveals domain ownership, expiration, and issuing authority, useful for identifying phishing sites. The \`ss -tulnp\` command shows every listening service, critical for identifying exposed services on a system.
 
-**Mini-challenge:** Check your firewall: \`sudo ufw status 2>/dev/null || echo "ufw not installed"\`. Then inspect your TLS connections: \`openssl s_client -connect example.com:443 -servername example.com < /dev/null 2>/dev/null | openssl x509 -noout -subject -dates\`. This shows the certificate subject (who it's issued to) and validity dates — essential for verifying TLS configuration.`, { hasQuiz: true, quiz: [
+**Mini-challenge:** Check your firewall: \`sudo ufw status 2>/dev/null || echo "ufw not installed"\`. Then inspect your TLS connections: \`openssl s_client -connect example.com:443 -servername example.com < /dev/null 2>/dev/null | openssl x509 -noout -subject -dates\`. This shows the certificate subject (who it's issued to) and validity dates, essential for verifying TLS configuration.`, { hasQuiz: true, quiz: [
         { id: 'net-9-q1', question: 'When a port scan reports a port as "filtered", what does that indicate?', options: ['The service is down', 'A firewall is silently dropping packets (DROP)', 'The port accepts connections', 'The service refused the connection'], correctIndex: 1, explanation: 'A "filtered" result from nmap means packets are being dropped (no response), which typically indicates a firewall is present.' },
         { id: 'net-9-q2', question: 'Which interface does OpenVPN typically create on Linux when active?', options: ['eth0', 'wg0', 'tun0', 'wlan0'], correctIndex: 2, explanation: 'OpenVPN creates a virtual interface named tun0; WireGuard creates wg0.' },
         { id: 'net-9-q3', question: 'Which command shows every listening service on your machine?', options: ['ip neighbor show', 'dig +short google.com', 'ss -tulnp', 'openssl s_client'], correctIndex: 2, explanation: 'ss -tulnp lists all listening TCP/UDP ports and the processes bound to them, revealing exposed services.' },

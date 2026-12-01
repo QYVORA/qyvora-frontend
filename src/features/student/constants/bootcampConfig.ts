@@ -80,9 +80,9 @@ We simulate real-world attacks to find security bugs. Once we find them, organis
               instruction:
                 `Valkyrie: "QYVORA operates on three simple pillars:
 
-**Pillar 1 — Education** — Learning the technical skills in this bootcamp.
-**Pillar 2 — Execution** — Applying your skills in real challenges and live exercises.
-**Pillar 3 — Community** — Sharing findings and working with other students.
+**Pillar 1: Education**, Learning the technical skills in this bootcamp.
+**Pillar 2, Execution**, Applying your skills in real challenges and live exercises.
+**Pillar 3, Community**, Sharing findings and working with other students.
 
 *Task:* Write down one specific skill you want to learn in this bootcamp over the next month."`,
               image: 'step-02.webp',
@@ -2685,7 +2685,7 @@ grep -oE "\b([0-9]{1,3}\\.){3}[0-9]{1,3}\b" scan.txt | sort -u
 
 \`\`\`diagram
 id: nmap-scan-types
-caption: Open, closed, and filtered — every scan result is one of these states.
+caption: Open, closed, and filtered, every scan result is one of these states.
 \`\`\`
 
 **Core Scan Archetypes:**
@@ -2849,7 +2849,7 @@ HEAD / HTTP/1.0
 telnet <target_ip> 25
 \`\`\`
 
-*Hacker's Strategy:* If Nmap reports a port as 'Filtered,' it means a firewall is dropping the packets. Try changing your source port to 53 or 88 — firewalls often trust traffic from DNS or Kerberos ports.`,
+*Hacker's Strategy:* If Nmap reports a port as 'Filtered,' it means a firewall is dropping the packets. Try changing your source port to 53 or 88: firewalls often trust traffic from DNS or Kerberos ports.`,
               image: 'step-02.webp',
               quiz: [
                 {
@@ -4062,7 +4062,7 @@ res.send("<h1>Hello " + encodeHTML(req.query.name) + "</h1>");
 
 \`\`\`diagram
 id: sql-injection-flow
-caption: User input becomes part of the query — the flaw is the missing separation.
+caption: User input becomes part of the query, the flaw is the missing separation.
 \`\`\`
 
 **1. Dismantling the Query Logic:**
@@ -4748,7 +4748,7 @@ hydra -L users.txt -p "Password123!" http-post-form \
 - Does it do nothing? (vulnerable to brute force)
 - Does it reveal whether the username exists? (username enumeration)
 
-**Hacker's Insight:** In real engagements, rate limiting is your biggest enemy. If you see a 429 (Too Many Requests) or progressively slower responses, the target has countermeasures. Rotate your IPs using a proxy chain to bypass IP-based throttling — a simple \`--proxy\` flag in Hydra can keep you in the game.
+**Hacker's Insight:** In real engagements, rate limiting is your biggest enemy. If you see a 429 (Too Many Requests) or progressively slower responses, the target has countermeasures. Rotate your IPs using a proxy chain to bypass IP-based throttling: a simple \`--proxy\` flag in Hydra can keep you in the game.
 
 Attempt a brute force on the demo login. Document the application's response to repeated failures. What countermeasures does it have, and how would you bypass them?`,
               image: 'step-01.webp',
@@ -4921,7 +4921,7 @@ Test the demo application for session fixation. Document whether the session tok
 
 **Executive Summary:** One paragraph describing the overall authentication security posture.
 
-**Finding 1 — No Account Lockout:**
+**Finding 1: No Account Lockout:**
 \`\`\`bash
 Title: No Account Lockout on Login Endpoint
 Severity: Medium
@@ -4932,7 +4932,7 @@ Remediation: Implement account lockout after 5-10 failed attempts.
              Implement CAPTCHA or rate limiting on the login endpoint.
 \`\`\`
 
-**Finding 2 — Session Token Not Invalidated on Logout:**
+**Finding 2, Session Token Not Invalidated on Logout:**
 \`\`\`bash
 Title: Session Token Remains Valid After Logout
 Severity: High

@@ -81,7 +81,7 @@ function adaptOne(block: ApiLearningBlock): LearningBlock | null {
       return { ...base, type: 'text', content: [header.join(' | '), ...rows].filter(Boolean).join('\n') };
     }
     case 'file':
-      return { ...base, type: 'text', content: `File: ${text(block.title) || text(block.filename) || text(block.path)}${text(block.description) ? ` — ${text(block.description)}` : ''}` };
+      return { ...base, type: 'text', content: `File: ${text(block.title) || text(block.filename) || text(block.path)}${text(block.description) ? `: ${text(block.description)}` : ''}` };
     case 'exercise':
     case 'task': {
       const instructions = [text(block.instructions), ...list(block.requirements)].filter(Boolean);

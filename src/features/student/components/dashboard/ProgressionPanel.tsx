@@ -97,7 +97,7 @@ export const ProgressionPanel = ({ progression, fallbackLabel }: ProgressionPane
                 {"Current Rank"}
               </span>
               <span className="mt-1 block font-mono text-xl font-black text-text-primary">
-                {currentLabel || '—'}
+                {currentLabel || 'N/A'}
               </span>
             </div>
             <div className="rounded-xl bg-surface-raised p-3.5">
@@ -107,7 +107,7 @@ export const ProgressionPanel = ({ progression, fallbackLabel }: ProgressionPane
                   : "Next Rank"}
               </span>
               <span className="mt-1 block font-mono text-xl font-black text-text-primary">
-                {capped ? '—' : (nextName ?? '—')}
+                {capped ? 'N/A' : (nextName ?? 'N/A')}
               </span>
               {!capped && pointsToNext !== null && (
                 <span className="mt-1 block text-xs font-mono text-text-muted/70">

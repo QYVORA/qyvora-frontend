@@ -184,8 +184,8 @@ const PublicProfile: React.FC = () => {
   return (
     <div className="min-h-dvh w-full bg-canvas">
       <SEO
-        title={`@${handle} — Operator Profile | QYVORA`}
-        description={profile.bio ? profile.bio : `Operator @${handle} on QYVORA — achievements, rank, and activity.`}
+        title={`@${handle}: Operator Profile | QYVORA`}
+        description={profile.bio ? profile.bio : `Operator @${handle} on QYVORA: achievements, rank, and activity.`}
         breadcrumbName={`@${handle}`}
         schemaData={buildPersonProfile({
           handle: profile.username,
@@ -250,7 +250,7 @@ const PublicProfile: React.FC = () => {
               { icon: <User className="h-4 w-4" />, value: rankLabel, label: 'Rank' },
               { icon: <QyvoraMark purpose="metric" />, value: profile.labsCompleted, label: 'Labs' },
               { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
-              { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },
+              { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : 'N/A', label: 'Since' },
             ]} />
           </section>
 

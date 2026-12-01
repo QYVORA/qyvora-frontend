@@ -742,7 +742,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Engagement scoping & rules of engagement",
           "overview": "Define scope, authorisation and rules of engagement for a small target environment.",
           "moduleId": 1,
-          "moduleTitle": "Week 1 — Offensive Security Methodology",
+          "moduleTitle": "Week 1: Offensive Security Methodology",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -769,7 +769,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Target identification & enumeration",
           "overview": "Identify the target environment and enumerate its exposed services and applications.",
           "moduleId": 1,
-          "moduleTitle": "Week 1 — Offensive Security Methodology",
+          "moduleTitle": "Week 1: Offensive Security Methodology",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -796,7 +796,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Attack-surface mapping",
           "overview": "Map the Week-1 target attack surface and document the evidence.",
           "moduleId": 1,
-          "moduleTitle": "Week 1 — Offensive Security Methodology",
+          "moduleTitle": "Week 1: Offensive Security Methodology",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -823,7 +823,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Scope discipline",
           "overview": "Identify the one out-of-scope action among decoys and justify the decision.",
           "moduleId": 1,
-          "moduleTitle": "Week 1 — Offensive Security Methodology",
+          "moduleTitle": "Week 1: Offensive Security Methodology",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -850,7 +850,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Passive recon & OSINT",
           "overview": "Gather passive intelligence on a fictional organisation without touching its systems.",
           "moduleId": 2,
-          "moduleTitle": "Week 2 — Professional Reconnaissance",
+          "moduleTitle": "Week 2: Professional Reconnaissance",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -877,7 +877,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "DNS & subdomain enumeration",
           "overview": "Enumerate domains and subdomains, then resolve them to IP addresses.",
           "moduleId": 2,
-          "moduleTitle": "Week 2 — Professional Reconnaissance",
+          "moduleTitle": "Week 2: Professional Reconnaissance",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -904,7 +904,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Nmap service & HTTP enumeration",
           "overview": "Enumerate services and HTTP endpoints with Nmap and supporting tools.",
           "moduleId": 2,
-          "moduleTitle": "Week 2 — Professional Reconnaissance",
+          "moduleTitle": "Week 2: Professional Reconnaissance",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -931,7 +931,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Blind map",
           "overview": "Build the attack surface from a single seed with no hints.",
           "moduleId": 2,
-          "moduleTitle": "Week 2 — Professional Reconnaissance",
+          "moduleTitle": "Week 2: Professional Reconnaissance",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -965,7 +965,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Burp Suite interception & parameter tampering",
           "overview": "Intercept requests, modify parameters and inspect cookies in Burp Suite.",
           "moduleId": 3,
-          "moduleTitle": "Week 3 — Web Application Security I",
+          "moduleTitle": "Week 3: Web Application Security I",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -992,7 +992,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Session & authentication analysis",
           "overview": "Map authentication behaviour and analyse session handling.",
           "moduleId": 3,
-          "moduleTitle": "Week 3 — Web Application Security I",
+          "moduleTitle": "Week 3: Web Application Security I",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1019,7 +1019,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Access-control / IDOR discovery",
           "overview": "Find access-control and IDOR weaknesses in the lab application.",
           "moduleId": 3,
-          "moduleTitle": "Week 3 — Web Application Security I",
+          "moduleTitle": "Week 3: Web Application Security I",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1046,7 +1046,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Unfamiliar app",
           "overview": "Map a new application with no guidance and record its functionality and auth model.",
           "moduleId": 3,
-          "moduleTitle": "Week 3 — Web Application Security I",
+          "moduleTitle": "Week 3: Web Application Security I",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1073,7 +1073,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "SQL injection validation",
           "overview": "Discover and validate SQL injection in the lab and capture evidence.",
           "moduleId": 4,
-          "moduleTitle": "Week 4 — Web Application Security II",
+          "moduleTitle": "Week 4: Web Application Security II",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1100,7 +1100,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "XSS & CSRF",
           "overview": "Validate cross-site scripting and cross-site request forgery findings.",
           "moduleId": 4,
-          "moduleTitle": "Week 4 — Web Application Security II",
+          "moduleTitle": "Week 4: Web Application Security II",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1127,7 +1127,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Business-logic & access-control failure",
           "overview": "Identify an application whose logic is wrong even though it works as coded.",
           "moduleId": 4,
-          "moduleTitle": "Week 4 — Web Application Security II",
+          "moduleTitle": "Week 4: Web Application Security II",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1154,7 +1154,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Logic first",
           "overview": "Exploit a logic flaw and document the finding and remediation.",
           "moduleId": 4,
-          "moduleTitle": "Week 4 — Web Application Security II",
+          "moduleTitle": "Week 4: Web Application Security II",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1188,7 +1188,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "SSRF",
           "overview": "Validate server-side request forgery against an API-backed application.",
           "moduleId": 5,
-          "moduleTitle": "Week 5 — Advanced Web & API Security",
+          "moduleTitle": "Week 5: Advanced Web & API Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1215,7 +1215,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Command injection",
           "overview": "Discover and validate command injection in a controlled lab.",
           "moduleId": 5,
-          "moduleTitle": "Week 5 — Advanced Web & API Security",
+          "moduleTitle": "Week 5: Advanced Web & API Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1242,7 +1242,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "JWT & API auth bypass",
           "overview": "Analyse JWT handling and API authorisation weaknesses.",
           "moduleId": 5,
-          "moduleTitle": "Week 5 — Advanced Web & API Security",
+          "moduleTitle": "Week 5: Advanced Web & API Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1269,7 +1269,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Triaged target",
           "overview": "Rank several vulnerabilities and justify which to attack first.",
           "moduleId": 5,
-          "moduleTitle": "Week 5 — Advanced Web & API Security",
+          "moduleTitle": "Week 5: Advanced Web & API Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1296,7 +1296,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Service enumeration (SMB/FTP/SSH)",
           "overview": "Enumerate common internal services and record exposed versions and shares.",
           "moduleId": 6,
-          "moduleTitle": "Week 6 — Network Security",
+          "moduleTitle": "Week 6: Network Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1323,7 +1323,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "SNMP & DNS enumeration",
           "overview": "Enumerate SNMP and DNS information on the simulated network.",
           "moduleId": 6,
-          "moduleTitle": "Week 6 — Network Security",
+          "moduleTitle": "Week 6: Network Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1350,7 +1350,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Traffic analysis with Wireshark/Netcat",
           "overview": "Capture and analyse network traffic to understand what is happening on the wire.",
           "moduleId": 6,
-          "moduleTitle": "Week 6 — Network Security",
+          "moduleTitle": "Week 6: Network Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1377,7 +1377,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Segmented network",
           "overview": "Find the reachable path across network segments.",
           "moduleId": 6,
-          "moduleTitle": "Week 6 — Network Security",
+          "moduleTitle": "Week 6: Network Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1411,7 +1411,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Linux privilege escalation",
           "overview": "Enumerate permissions, SUID/SGID, capabilities, cron and writable paths to escalate on Linux.",
           "moduleId": 7,
-          "moduleTitle": "Week 7 — Linux + Windows Security",
+          "moduleTitle": "Week 7: Linux + Windows Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1438,7 +1438,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Windows local privilege escalation",
           "overview": "Enumerate users, services, PowerShell and registry concepts to escalate on Windows.",
           "moduleId": 7,
-          "moduleTitle": "Week 7 — Linux + Windows Security",
+          "moduleTitle": "Week 7: Linux + Windows Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1465,7 +1465,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Two-host evidence chain",
           "overview": "Document an evidence chain across both operating systems.",
           "moduleId": 7,
-          "moduleTitle": "Week 7 — Linux + Windows Security",
+          "moduleTitle": "Week 7: Linux + Windows Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1492,7 +1492,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Two OS, one objective",
           "overview": "Escalate privileges on both hosts to reach the objective.",
           "moduleId": 7,
-          "moduleTitle": "Week 7 — Linux + Windows Security",
+          "moduleTitle": "Week 7: Linux + Windows Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1519,7 +1519,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "AP & client discovery",
           "overview": "Discover access points and clients in the isolated wireless lab.",
           "moduleId": 8,
-          "moduleTitle": "Week 8 — Wireless Security",
+          "moduleTitle": "Week 8: Wireless Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1546,7 +1546,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Capture & analyse WLAN traffic",
           "overview": "Capture and analyse wireless traffic within the controlled lab.",
           "moduleId": 8,
-          "moduleTitle": "Week 8 — Wireless Security",
+          "moduleTitle": "Week 8: Wireless Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1573,7 +1573,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Configuration & authentication assessment",
           "overview": "Assess wireless configuration and authentication weaknesses.",
           "moduleId": 8,
-          "moduleTitle": "Week 8 — Wireless Security",
+          "moduleTitle": "Week 8: Wireless Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1600,7 +1600,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Assess the WLAN",
           "overview": "Produce a constrained wireless assessment entirely within the lab.",
           "moduleId": 8,
-          "moduleTitle": "Week 8 — Wireless Security",
+          "moduleTitle": "Week 8: Wireless Security",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1634,7 +1634,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Domain enumeration",
           "overview": "Enumerate users, groups and computers in a small Active Directory environment.",
           "moduleId": 9,
-          "moduleTitle": "Week 9 — Active Directory, Part 1: Foundations",
+          "moduleTitle": "Week 9: Active Directory, Part 1: Foundations",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1661,7 +1661,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "LDAP & SMB enumeration",
           "overview": "Enumerate the domain over LDAP and SMB and record relationships.",
           "moduleId": 9,
-          "moduleTitle": "Week 9 — Active Directory, Part 1: Foundations",
+          "moduleTitle": "Week 9: Active Directory, Part 1: Foundations",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1688,7 +1688,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "BloodHound mapping",
           "overview": "Collect and map domain relationships with BloodHound.",
           "moduleId": 9,
-          "moduleTitle": "Week 9 — Active Directory, Part 1: Foundations",
+          "moduleTitle": "Week 9: Active Directory, Part 1: Foundations",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1715,7 +1715,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Path to Domain",
           "overview": "Find a privilege path from a standard user to the domain.",
           "moduleId": 9,
-          "moduleTitle": "Week 9 — Active Directory, Part 1: Foundations",
+          "moduleTitle": "Week 9: Active Directory, Part 1: Foundations",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1742,7 +1742,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Kerberos & NTLM concepts in the lab",
           "overview": "Practise Kerberos and NTLM concepts against the lab domain.",
           "moduleId": 10,
-          "moduleTitle": "Week 10 — Active Directory, Part 2 + Enterprise Attack Paths",
+          "moduleTitle": "Week 10: Active Directory, Part 2 + Enterprise Attack Paths",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1769,7 +1769,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "GPO & credential exposure",
           "overview": "Identify Group Policy and credential-exposure weaknesses.",
           "moduleId": 10,
-          "moduleTitle": "Week 10 — Active Directory, Part 2 + Enterprise Attack Paths",
+          "moduleTitle": "Week 10: Active Directory, Part 2 + Enterprise Attack Paths",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1796,7 +1796,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Lateral movement path",
           "overview": "Move laterally through the environment toward the objective.",
           "moduleId": 10,
-          "moduleTitle": "Week 10 — Active Directory, Part 2 + Enterprise Attack Paths",
+          "moduleTitle": "Week 10: Active Directory, Part 2 + Enterprise Attack Paths",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1823,7 +1823,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Undisclosed path",
           "overview": "Discover the full enterprise attack path without being given the route.",
           "moduleId": 10,
-          "moduleTitle": "Week 10 — Active Directory, Part 2 + Enterprise Attack Paths",
+          "moduleTitle": "Week 10: Active Directory, Part 2 + Enterprise Attack Paths",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1857,7 +1857,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Python HTTP/directory enumerator",
           "overview": "Build a Python enumerator for HTTP endpoints and directories.",
           "moduleId": 11,
-          "moduleTitle": "Week 11 — Offensive Security Automation",
+          "moduleTitle": "Week 11: Offensive Security Automation",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1884,7 +1884,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Bash evidence collector",
           "overview": "Automate evidence collection with a Bash pipeline.",
           "moduleId": 11,
-          "moduleTitle": "Week 11 — Offensive Security Automation",
+          "moduleTitle": "Week 11: Offensive Security Automation",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1911,7 +1911,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Report generator",
           "overview": "Generate a simple assessment-report from collected findings.",
           "moduleId": 11,
-          "moduleTitle": "Week 11 — Offensive Security Automation",
+          "moduleTitle": "Week 11: Offensive Security Automation",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1938,7 +1938,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Challenge: Automate the boring",
           "overview": "Replace a manual task with a working script.",
           "moduleId": 11,
-          "moduleTitle": "Week 11 — Offensive Security Automation",
+          "moduleTitle": "Week 11: Offensive Security Automation",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1965,7 +1965,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Specialisation track introductions",
           "overview": "Introduction to reverse engineering, mobile, cloud and exploit development tracks.",
           "moduleId": 12,
-          "moduleTitle": "Week 12 — Advanced Security Exposure + Capstone",
+          "moduleTitle": "Week 12: Advanced Security Exposure + Capstone",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -1992,7 +1992,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Capstone engagement: recon to report",
           "overview": "Conduct the capstone engagement from recon and attack surface to evidence.",
           "moduleId": 12,
-          "moduleTitle": "Week 12 — Advanced Security Exposure + Capstone",
+          "moduleTitle": "Week 12: Advanced Security Exposure + Capstone",
           "estimatedMinutes": 25,
           "steps": [
             {
@@ -2019,7 +2019,7 @@ export const QOSE_LEARNING_STRUCTURE: LearningConfigMeta = {
           "title": "Capstone report & technical presentation",
           "overview": "Produce the full engagement report and deliver the technical presentation.",
           "moduleId": 12,
-          "moduleTitle": "Week 12 — Advanced Security Exposure + Capstone",
+          "moduleTitle": "Week 12: Advanced Security Exposure + Capstone",
           "estimatedMinutes": 25,
           "steps": [
             {

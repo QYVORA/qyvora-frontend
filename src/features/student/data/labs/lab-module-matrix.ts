@@ -227,7 +227,7 @@ export const LAB_MODULE_MATRIX: LabModuleEntry[] = [
   },
   {
     module: 'QOSE-M09',
-    week: 'Weeks 8b–9',
+    week: 'Weeks 8b to 9',
     title: 'Active Directory, Part 1: Foundations',
     track: 'active-directory',
     labs: ['ad-enum'],

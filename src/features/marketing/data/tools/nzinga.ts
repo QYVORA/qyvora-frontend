@@ -11,7 +11,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'nzinga',
-  seoTitle: 'NZINGA — OSINT & Intelligence Framework',
+  seoTitle: 'NZINGA: OSINT & Intelligence Framework',
   seoDescription:
     'Nzinga is QYVORA\'s open-source framework for authorized Open-Source Intelligence (OSINT) and intelligence collection. It collects information from public sources, normalizes it, correlates observations into claims, applies deterministic rules, and produces evidence-backed intelligence reports in terminal, JSON, Markdown, HTML, and YAML. Maintains strict collection boundaries. Shipped August 31, 2026. Seven implemented sources: crt.sh, DNS, WHOIS, GitHub, AbuseIPDB, search (477 dork templates across 12 categories), simulate.',
   summary:
@@ -26,7 +26,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'NZINGA is a collector, not a scanner. Every input it uses is a public source that anyone can query without credentials. Its value is not access — it is normalization and correlation: six sources produce six incompatible shapes of data, and the work is turning them into one entity graph where a hostname observed in a certificate log and the same hostname resolved in DNS are recognizably the same thing.',
+          text: 'NZINGA is a collector, not a scanner. Every input it uses is a public source that anyone can query without credentials. Its value is not access: it is normalization and correlation: six sources produce six incompatible shapes of data, and the work is turning them into one entity graph where a hostname observed in a certificate log and the same hostname resolved in DNS are recognizably the same thing.',
         },
         {
           kind: 'prose',
@@ -36,7 +36,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'Read-mostly, and the gate is authorization',
-          text: 'Every source operation is read-only, reversible, and never changes remote state. What requires authorization is not escalation but permission to collect — the distinction is encoded per-operation in internal/safety, not assumed.',
+          text: 'Every source operation is read-only, reversible, and never changes remote state. What requires authorization is not escalation but permission to collect: the distinction is encoded per-operation in internal/safety, not assumed.',
         },
         {
           kind: 'subheading',
@@ -47,7 +47,7 @@ const doc: ToolDoc = {
           items: [
             { name: 'Collect', detail: 'Query the enabled public sources for the authorized target.' },
             { name: 'Normalize', detail: 'Reshape each source response into the shared observation model.' },
-            { name: 'Graph', detail: 'Build the entity and relationship graph — hosts, certificates, accounts, organisations.' },
+            { name: 'Graph', detail: 'Build the entity and relationship graph: hosts, certificates, accounts, organisations.' },
             { name: 'Correlate', detail: 'Derive claims from the graph. A claim is an inference, and is kept distinct from an observation.' },
             { name: 'Rules', detail: 'Five deterministic rules evaluate the correlated claims.' },
             { name: 'Risk & report', detail: 'Score, then render in any of five formats from the shared session model.' },
@@ -161,7 +161,7 @@ const doc: ToolDoc = {
             { term: 'findings', detail: 'List findings from the current session.' },
             { term: 'graph / relationship', detail: 'Inspect the entity and relationship graph.' },
             { term: 'evidence', detail: 'Show the observations behind a claim or finding.' },
-            { term: 'report', detail: 'Render a report — `report session` for the whole session.' },
+            { term: 'report', detail: 'Render a report: `report session` for the whole session.' },
             { term: 'sources', detail: 'List or show configured public sources.' },
             { term: 'dorks', detail: 'List and show the embedded dork catalogue; `nzinga dork` runs it.' },
             { term: 'target', detail: 'Set and inspect the target.' },
@@ -197,7 +197,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'The gate is enforced in the CLI',
-          text: 'Without authorization, live sources are not executed — the check happens in the CLI before any collector is dispatched, not inside each collector. That is why `-y` works uniformly across `assess` and `collect`, and why the test suite can assert the gate rather than trust it.',
+          text: 'Without authorization, live sources are not executed: the check happens in the CLI before any collector is dispatched, not inside each collector. That is why `-y` works uniformly across `assess` and `collect`, and why the test suite can assert the gate rather than trust it.',
         },
       ],
     },
@@ -221,7 +221,7 @@ const doc: ToolDoc = {
           ],
           rows: [
             { source: 'crt.sh', yields: 'Certificates issued for the domain, and the hostnames in their SANs.' },
-            { source: 'dns', yields: 'Resolution of discovered hostnames — which names actually point somewhere.' },
+            { source: 'dns', yields: 'Resolution of discovered hostnames, which names actually point somewhere.' },
             { source: 'whois', yields: 'Registry metadata: registrant, dates, nameservers.' },
             { source: 'search', yields: 'Opt-in dorked results from a configured provider: curated queries over domain, username or organization targets, marked unverified.' },
             { source: 'github', yields: 'Public accounts, repositories and commit metadata under a username or organisation.' },
@@ -234,7 +234,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Every operation carries metadata describing its class, risk level, target type, whether it needs authorization, whether it needs confirmation, whether it changes remote state, and whether it is reversible. The type exists so the contract is data, not a comment — a collector cannot forget to declare itself.',
+          text: 'Every operation carries metadata describing its class, risk level, target type, whether it needs authorization, whether it needs confirmation, whether it changes remote state, and whether it is reversible. The type exists so the contract is data, not a comment: a collector cannot forget to declare itself.',
         },
         {
           kind: 'code',
@@ -263,7 +263,7 @@ type OperationMetadata struct {
         },
         {
           kind: 'prose',
-          text: 'Correlation is where the tool earns its keep. Two observations of the same entity from different sources become one node; the edges between nodes are relationships with their own provenance. A claim is derived from a set of observations, and a finding is a rule\'s verdict on a claim — so a reader can always walk back from a finding to the raw observations and see exactly what was inferred.',
+          text: 'Correlation is where the tool earns its keep. Two observations of the same entity from different sources become one node; the edges between nodes are relationships with their own provenance. A claim is derived from a set of observations, and a finding is a rule\'s verdict on a claim, so a reader can always walk back from a finding to the raw observations and see exactly what was inferred.',
         },
         {
           kind: 'links',
@@ -310,7 +310,7 @@ type OperationMetadata struct {
           kind: 'note',
           variant: 'info',
           title: 'The docs list four rules; the code registers five',
-          text: 'docs/Rules.md documents OSINT-001..004. The source also registers OSINT-005, which surfaces a correlation claim as risk input. The table above reflects the source. Note also that OSINT-004 is the reason a single unresolvable hostname in NZINGA output should not be read as "this host is not up" — a wildcard resolver answers for names that were never registered.',
+          text: 'docs/Rules.md documents OSINT-001..004. The source also registers OSINT-005, which surfaces a correlation claim as risk input. The table above reflects the source. Note also that OSINT-004 is the reason a single unresolvable hostname in NZINGA output should not be read as "this host is not up": a wildcard resolver answers for names that were never registered.',
         },
         {
           kind: 'subheading',
@@ -318,7 +318,7 @@ type OperationMetadata struct {
         },
         {
           kind: 'prose',
-          text: 'Twelve dork categories ship as YAML under `internal/search/dorks` — 477 templates in all: human-focused `username` (430), `name`, `email` and `employer`; infrastructure-focused `exposed-services`, `exposed-docs`, `login-panels` and `subdomains`; plus `general`, `documents`, `social` and `technology`. The 430 username templates are `site:`/`inurl:` search expressions derived from the MIT-licensed Sherlock project — not profile-URL checks. A custom wordlist loads from `sources.search.custom_wordlist_path` and merges with (or, with `builtin_enabled=false`, replaces) the built-in catalogue. Runs are opt-in, bounded by `--max-queries` (default 25), and the provider is selected with `--provider`. Results are never treated as confirmed: nzinga reports challenges and rate limits instead of bypassing them.',
+          text: 'Twelve dork categories ship as YAML under `internal/search/dorks`: 477 templates in all: human-focused `username` (430), `name`, `email` and `employer`; infrastructure-focused `exposed-services`, `exposed-docs`, `login-panels` and `subdomains`; plus `general`, `documents`, `social` and `technology`. The 430 username templates are `site:`/`inurl:` search expressions derived from the MIT-licensed Sherlock project, not profile-URL checks. A custom wordlist loads from `sources.search.custom_wordlist_path` and merges with (or, with `builtin_enabled=false`, replaces) the built-in catalogue. Runs are opt-in, bounded by `--max-queries` (default 25), and the provider is selected with `--provider`. Results are never treated as confirmed: nzinga reports challenges and rate limits instead of bypassing them.',
         },
         {
           kind: 'subheading',
@@ -346,7 +346,7 @@ type OperationMetadata struct {
           kind: 'note',
           variant: 'info',
           title: 'Extending collection',
-          text: 'A new public source is one more OperationMetadata entry plus one collector behind the same interface. The safety contract, the authorization gate and the correlation layer need no changes — which is the point of encoding the contract as data.',
+          text: 'A new public source is one more OperationMetadata entry plus one collector behind the same interface. The safety contract, the authorization gate and the correlation layer need no changes, which is the point of encoding the contract as data.',
         },
       ],
     },

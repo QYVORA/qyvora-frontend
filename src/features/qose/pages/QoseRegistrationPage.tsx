@@ -98,16 +98,16 @@ const getApiErrorDetails = (error: unknown): ApiErrorDetails => {
 };
 
 const formatDate = (value: string | null | undefined): string => {
-  if (!value) return '—';
+  if (!value) return 'N/A';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return 'N/A';
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 };
 
 const formatDateTime = (value: string | null | undefined): string => {
-  if (!value) return '—';
+  if (!value) return 'N/A';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return 'N/A';
   return date.toLocaleString('en-GB', {
     day: '2-digit',
     month: 'short',

@@ -30,7 +30,7 @@ export const WIRELESS_SCENARIOS: WebLabScenario[] = [
       'Capture the flag from the AP configuration portal',
     ],
     hints: [
-      'Start with a scan of the wireless segment — every AP advertises itself in beacons.',
+      'Start with a scan of the wireless segment: every AP advertises itself in beacons.',
       'Security posture lives in the advertised parameters: cipher, AKM, band, and SSID policy.',
       'The AP configuration portal answers on TCP/8080.',
     ],
@@ -40,9 +40,9 @@ export const WIRELESS_SCENARIOS: WebLabScenario[] = [
       description:
         'An office manager who set up the WLAN with a password written on the whiteboard and never rotated it when staff turned over.',
     },
-    narrative: `> **Valkyrie:** "Wireless Security runs half a week in the curriculum, and this lab is its first exercise: before you capture anything, you *survey*. Every access point broadcasts its own configuration to anyone within radio range — encryption, key management, band, even whether WPS is on. Listening is not intrusion; it is the air interface working as designed."
+    narrative: `> **Valkyrie:** "Wireless Security runs half a week in the curriculum, and this lab is its first exercise: before you capture anything, you *survey*. Every access point broadcasts its own configuration to anyone within radio range: encryption, key management, band, even whether WPS is on. Listening is not intrusion; it is the air interface working as designed."
 
-Wireless discovery has no analog in wired networks: the medium advertises itself. Beacons and probe responses disclose SSID, BSSID, supported rates, cipher suites, and AKM modes. That advertisement is exactly how a security assessment starts — the same data an attacker uses, obtained passively.
+Wireless discovery has no analog in wired networks: the medium advertises itself. Beacons and probe responses disclose SSID, BSSID, supported rates, cipher suites, and AKM modes. That advertisement is exactly how a security assessment starts, the same data an attacker uses, obtained passively.
 
 ## Why This Keeps Happens
 
@@ -63,7 +63,7 @@ Work the exercise inside the simulated wireless lab and submit the flag from the
 9c:b6:d0:10:60:02 corp-guest         11  PSK       CCMP       -51 dBm
 9c:b6:d0:10:60:03 acme-lab-legacy    1   PSK       TKIP/CCMP  -64 dBm`,
         explanation:
-          'Three APs, each advertising its security mode. `corp-secure` uses SAE (WPA3), `corp-guest` uses WPA2-PSK, and `acme-lab-legacy` still offers TKIP — a cipher deprecated for over a decade. The survey alone already ranks your targets: legacy configuration is the hypothesis worth testing first.',
+          'Three APs, each advertising its security mode. `corp-secure` uses SAE (WPA3), `corp-guest` uses WPA2-PSK, and `acme-lab-legacy` still offers TKIP: a cipher deprecated for over a decade. The survey alone already ranks your targets: legacy configuration is the hypothesis worth testing first.',
         quiz: [
           {
             id: 'wire-ap-1-q0',
@@ -76,7 +76,7 @@ Work the exercise inside the simulated wireless lab and submit the flag from the
             ],
             correctIndex: 1,
             explanation:
-              'The 802.11 management frames that announce a network are unencrypted — discovery is reading the medium as specified.',
+              'The 802.11 management frames that announce a network are unencrypted: discovery is reading the medium as specified.',
           },
         ],
       },
@@ -92,7 +92,7 @@ Work the exercise inside the simulated wireless lab and submit the flag from the
   PSK policy:     shared across 34 devices [WARN]
   Verdict:        WEAK`,
         explanation:
-          'Mixed TKIP/CCMP, optional management-frame protection, WPS enabled, and one PSK shared across 34 devices — four independent findings from advertised data alone, no frames injected. This is the assessment half of wireless security: the capture exercise that follows exploits exactly the configuration this report describes.',
+          'Mixed TKIP/CCMP, optional management-frame protection, WPS enabled, and one PSK shared across 34 devices: four independent findings from advertised data alone, no frames injected. This is the assessment half of wireless security: the capture exercise that follows exploits exactly the configuration this report describes.',
         quiz: [
           {
             id: 'wire-ap-1-q1',
@@ -113,9 +113,9 @@ Work the exercise inside the simulated wireless lab and submit the flag from the
         id: 'wire-ap-1-step-2',
         instruction: 'Query the AP configuration portal to capture the flag.',
         command: `curl -s 'http://lab-wireless:8080/ap/config?bssid=9c:b6:d0:10:60:03'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
-          'The portal confirms the weak configuration and releases the flag to testers who identified the right AP from survey data alone. Submit it to complete the M08 discovery scenario — the fix side of this finding is WPA3/SAE, PMF required, WPS off, and per-device credentials via 802.1X.',
+          'The portal confirms the weak configuration and releases the flag to testers who identified the right AP from survey data alone. Submit it to complete the M08 discovery scenario: the fix side of this finding is WPA3/SAE, PMF required, WPS off, and per-device credentials via 802.1X.',
         hint: 'Query by the BSSID your assessment flagged as WEAK.',
       },
     ],
@@ -140,23 +140,23 @@ Work the exercise inside the simulated wireless lab and submit the flag from the
       'Capture the verification flag',
     ],
     hints: [
-      'Monitor-mode capture with a filter on the target BSSID — the handshake follows any client re-association.',
-      'The four messages (M1–M4) carry the nonces and the encrypted proof of the PSK.',
+      'Monitor-mode capture with a filter on the target BSSID: the handshake follows any client re-association.',
+      'The four messages (M1 to M4) carry the nonces and the encrypted proof of the PSK.',
       'The lab portal verifies your demonstration at POST /handshake/verify.',
     ],
     villain: {
       name: 'Iris Kowalczyk',
       alias: 'PSK-for-All',
       description:
-        'The same manager whose whiteboard password has now been on the air for nineteen months — long enough for anyone in range to have recorded it.',
+        'The same manager whose whiteboard password has now been on the air for nineteen months: long enough for anyone in range to have recorded it.',
     },
-    narrative: `> **Valkyrie:** "Handshake Capture is the second M08 exercise. The four-way handshake is where a PSK network *proves* knowledge of the key without transmitting it — and where a passive recorder gets everything needed to verify guesses offline. The handshake is a test vector that never expires."
+    narrative: `> **Valkyrie:** "Handshake Capture is the second M08 exercise. The four-way handshake is where a PSK network *proves* knowledge of the key without transmitting it, and where a passive recorder gets everything needed to verify guesses offline. The handshake is a test vector that never expires."
 
-When a client joins a WPA2-PSK network, AP and client exchange four EAPOL messages: fresh nonces on both sides (ANonce, SNonce), a Message Integrity Code, and an encrypted confirmation. With the capture in hand, anyone can derive the PTK from candidate passphrase + nonces and check the MIC — guessing happens offline, at dictionary speed, without touching the AP again.
+When a client joins a WPA2-PSK network, AP and client exchange four EAPOL messages: fresh nonces on both sides (ANonce, SNonce), a Message Integrity Code, and an encrypted confirmation. With the capture in hand, anyone can derive the PTK from candidate passphrase + nonces and check the MIC, guessing happens offline, at dictionary speed, without touching the AP again.
 
 ## Why This Keeps Happens
 
-The capture is passive and legal on your own networks: monitoring frames requires no interaction with the AP. Weak PSKs then fall to offline cracking because the protocol *design* makes verification cheap for everyone — that is the trade PSK networks make. Rotation or per-user 802.1X are the fixes; length alone only raises the guess count.
+The capture is passive and legal on your own networks: monitoring frames requires no interaction with the AP. Weak PSKs then fall to offline cracking because the protocol *design* makes verification cheap for everyone, that is the trade PSK networks make. Rotation or per-user 802.1X are the fixes; length alone only raises the guess count.
 
 ## Attack Flow
 
@@ -177,7 +177,7 @@ Work the technique against the simulated WLAN and submit the flag from the verif
 [+] EAPOL M4 (MIC)
 [+] 4-way handshake complete -> handshakes.pcap`,
         explanation:
-          'All four EAPOL messages are in the capture: M1/M3 carry the AP nonce, M2/M4 carry the client nonce and integrity codes. The handshake is complete — you never authenticated, never associated, and never sent anything the AP would log as a connection attempt.',
+          'All four EAPOL messages are in the capture: M1/M3 carry the AP nonce, M2/M4 carry the client nonce and integrity codes. The handshake is complete: you never authenticated, never associated, and never sent anything the AP would log as a connection attempt.',
         quiz: [
           {
             id: 'wire-capture-1-q0',
@@ -190,7 +190,7 @@ Work the technique against the simulated WLAN and submit the flag from the verif
             ],
             correctIndex: 1,
             explanation:
-              'The handshake does not reveal the key — it reveals enough material to *test* candidate keys offline at dictionary speed, which is fatal for weak passphrases.',
+              'The handshake does not reveal the key: it reveals enough material to *test* candidate keys offline at dictionary speed, which is fatal for weak passphrases.',
           },
         ],
       },
@@ -200,17 +200,17 @@ Work the technique against the simulated WLAN and submit the flag from the verif
         command: `wlan-verify --pcap handshakes.pcap --bssid 9c:b6:d0:10:60:03 --wordlist lab-wordlist.txt`,
         output: `[*] testing 500 candidate keys ...
 [+] MATCH: 'summer-2019!' derives PTK whose MIC matches EAPOL M2
-[*] verified in 1.8s — offline, no AP contact
+[*] verified in 1.8s: offline, no AP contact
 [!] note: rotation would invalidate this capture but not copies held elsewhere`,
         explanation:
-          'One candidate key reproduces the MIC in the captured M2 — the PSK is confirmed without a single frame sent to the AP. This is the whole risk of PSK networks in one line: the verification loop is offline, silent, and repeatable against every historical capture an adversary holds.',
+          'One candidate key reproduces the MIC in the captured M2: the PSK is confirmed without a single frame sent to the AP. This is the whole risk of PSK networks in one line: the verification loop is offline, silent, and repeatable against every historical capture an adversary holds.',
         quiz: [
           {
             id: 'wire-capture-1-q1',
             question: 'How does the AP detect that its PSK is being cracked offline?',
             options: [
               'It logs each guess automatically',
-              'It cannot — verification never touches the AP',
+              'It cannot: verification never touches the AP',
               'Rate limiting stops dictionary attacks',
               'WPA2 MICs alert the administrator',
             ],
@@ -226,9 +226,9 @@ Work the technique against the simulated WLAN and submit the flag from the verif
         command: `curl -s -X POST http://lab-wireless:8080/handshake/verify \\
   -H 'Content-Type: application/json' \\
   -d '{"bssid":"9c:b6:d0:10:60:03","eapol_messages":4,"verified":true}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
-          'The portal releases the flag to testers who demonstrate a complete, verified handshake capture — proof you understood the mechanism, not just the tool invocation. Submit it to complete the M08 wireless lab.',
+          'The portal releases the flag to testers who demonstrate a complete, verified handshake capture: proof you understood the mechanism, not just the tool invocation. Submit it to complete the M08 wireless lab.',
         hint: 'Your demonstration must report all four EAPOL messages as captured.',
       },
     ],

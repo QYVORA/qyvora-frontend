@@ -1,5 +1,5 @@
 /**
- * theme-init.js — first-paint theme bootstrap.
+ * theme-init.js: first-paint theme bootstrap.
  *
  * Applies the theme before the first paint so the page never flashes the wrong
  * one. Reads the same 'qyvora_theme' key as ThemeContext ('dark'|'light'|
@@ -7,13 +7,13 @@
  *
  * This lives in an external file rather than an inline <script> on purpose: the
  * deployed Content-Security-Policy is `script-src 'self'` (see netlify.toml),
- * which blocks inline execution — the inline version was rejected in the
+ * which blocks inline execution: the inline version was rejected in the
  * browser on every page load.
  *
  * It must stay synchronous and render-blocking: a module or `defer` would run
  * after the first paint and defeat the whole point.
  *
- * LIGHT_THEME_ENABLED: light theme is an unbuilt experiment — every branch
+ * LIGHT_THEME_ENABLED: light theme is an unbuilt experiment, every branch
  * below is retained, but the flag pins the document to dark and normalises any
  * stale stored 'light'/'system' preference. Mirrors the identically named
  * export in src/core/contexts/ThemeContext.tsx.

@@ -287,7 +287,7 @@ export const ReactFlowRenderer = memo<ReactFlowRendererProps>(({
           aria-label="Stop interacting with diagram"
         >
           <span className="diagram-active-dot" aria-hidden="true" />
-          Interacting — Esc to exit
+          Interacting: Esc to exit
         </button>
       )}
     </div>

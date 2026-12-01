@@ -103,7 +103,7 @@ const ResourcesPage: React.FC = () => (
             {"One source of truth"}
           </p>
           <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-            {"The repository is the source of truth. Sheets are written for authorized testing only — use them against systems you own or have written permission to test."}
+            {"The repository is the source of truth. Sheets are written for authorized testing only: use them against systems you own or have written permission to test."}
           </p>
         </div>
         <span className="type-meta shrink-0 text-text-muted">

@@ -64,9 +64,9 @@ In the Wireshark GUI:
 
 **Important concepts:**
 
-**Promiscuous mode** — captured packets not just to/from your machine, but ALL packets the network interface sees. This is how Wireshark sees other devices' traffic on a hub or unswitched network.
+**Promiscuous mode**: captured packets not just to/from your machine, but ALL packets the network interface sees. This is how Wireshark sees other devices' traffic on a hub or unswitched network.
 
-**Monitor mode** (Wi-Fi) — captures wireless packets without associating with a network. This allows you to see all Wi-Fi traffic in range.
+**Monitor mode** (Wi-Fi), captures wireless packets without associating with a network. This allows you to see all Wi-Fi traffic in range.
 
 \`\`\`bash
 # Capture in monitor mode (requires special setup)
@@ -146,7 +146,7 @@ ssh.failed_authentication
 Wireshark highlights matching packets in green. The filter expression is evaluated for each packet, if it's true, the packet is shown.`,
       { hasQuiz: true, quiz: [
         { id: 'ws-3-q1', question: 'Which display filter shows only HTTP traffic?', options: ['http', 'tcp', 'port 80', 'GET'], correctIndex: 0, explanation: 'The `http` filter matches any packet that Wireshark decodes as the HTTP protocol.' },
-        { id: 'ws-3-q2', question: 'How do you find TCP SYN packets (connection initiations)?', options: ['tcp.flags.syn == 1 and tcp.flags.ack == 0', 'tcp.syn == true', 'tcp.start == 1', 'tcp.connect == 1'], correctIndex: 0, explanation: 'SYN-only packets have the SYN flag set and ACK unset — this is the first step of a TCP three-way handshake.' },
+        { id: 'ws-3-q2', question: 'How do you find TCP SYN packets (connection initiations)?', options: ['tcp.flags.syn == 1 and tcp.flags.ack == 0', 'tcp.syn == true', 'tcp.start == 1', 'tcp.connect == 1'], correctIndex: 0, explanation: 'SYN-only packets have the SYN flag set and ACK unset: this is the first step of a TCP three-way handshake.' },
         { id: 'ws-3-q3', question: 'What does `frame.len > 1000` filter for?', options: ['Packets larger than 1000 bytes', 'Packets from frame 1000', 'Packets with 1000 TCP flags', 'Packets with 1000ms latency'], correctIndex: 0, explanation: '`frame.len` is the total length of the captured frame in bytes; this filter finds large packets.' },
       ] }),
 
@@ -195,7 +195,7 @@ Content-Type: text/plain
 FLAG{network_traffic_is_not_private}
 \`\`\`
 
-**HTTP/2 streams** work differently — use "Follow → HTTP/2 Stream" instead.
+**HTTP/2 streams** work differently: use "Follow → HTTP/2 Stream" instead.
 
 > **Why this matters for hacking:** Following TCP streams is one of the most powerful Wireshark features for security analysis. When investigating a breach, reconstructing the TCP stream shows you exactly what data was exchanged, including credentials, session tokens, and file contents sent in plaintext. HTTP streams reveal login forms, API responses, and hidden endpoints. In CTFs, following streams often reveals flags transmitted in network conversations that would be invisible looking at individual packets.
 
@@ -204,7 +204,7 @@ FLAG{network_traffic_is_not_private}
 Following streams is how you find passwords, API keys, and sensitive data transmitted in plaintext. If you find HTTPS traffic, it will be encrypted and unreadable (unless you've configured Wireshark with the SSL/TLS keys).`,
       { hasQuiz: true, quiz: [
         { id: 'ws-4-q1', question: 'What does "Follow TCP Stream" reconstruct?', options: ['The entire conversation between two hosts as readable data', 'Individual packets in sequence', 'DNS query/response pairs', 'ARP cache entries'], correctIndex: 0, explanation: 'Following a TCP stream reassembles the data from both sides of a connection into a single readable view.' },
-        { id: 'ws-4-q2', question: 'What can following an HTTP stream reveal?', options: ['Login forms, credentials, and API responses in plaintext', 'Only file sizes and transfer durations', 'Router hop information', 'MAC addresses of both endpoints'], correctIndex: 0, explanation: 'HTTP streams contain headers, form data, cookies, and response bodies — all visible when reconstructed.' },
+        { id: 'ws-4-q2', question: 'What can following an HTTP stream reveal?', options: ['Login forms, credentials, and API responses in plaintext', 'Only file sizes and transfer durations', 'Router hop information', 'MAC addresses of both endpoints'], correctIndex: 0, explanation: 'HTTP streams contain headers, form data, cookies, and response bodies: all visible when reconstructed.' },
         { id: 'ws-4-q3', question: 'Why can\'t you read HTTPS streams after following them?', options: ['The traffic is encrypted with TLS', 'You need root permissions', 'The stream is too large to display', 'It\'s a Wireshark bug'], correctIndex: 0, explanation: 'HTTPS encrypts the HTTP payload with TLS; without decryption keys, the reconstructed stream shows encrypted garbage.' },
       ] }),
 
@@ -263,11 +263,11 @@ tshark -r capture.pcapng -Y "http.request" -T fields \\
 
 > **Why this matters for hacking:** HTTP analysis in Wireshark is essential for finding plaintext credentials, session tokens, and sensitive data. The \`http.authorization\` filter catches Basic Auth credentials (Base64-encoded but easily decoded). The \`http.request.method == POST\` filter catches form submissions that often contain passwords. In bug bounty hunting, examining HTTP traffic through Wireshark (or Burp) reveals API endpoints, authentication mechanisms, and hidden functionality not visible in the browser's DevTools.
 
-**Mini-challenge:** Run \`curl --user admin:secret123 http://httpbin.org/basic-auth/admin/secret123\` while capturing (\`tshark -i any -c 50 -w /tmp/auth.pcapng\`). Then find the credentials: \`tshark -r /tmp/auth.pcapng -Y "http.authorization" -T fields -e http.authorization 2>/dev/null\`. Decode the Base64 with \`echo "<value>" | base64 -d\` — you'll see \`admin:secret123\`. This is how attackers harvest credentials from network traffic.
+**Mini-challenge:** Run \`curl --user admin:secret123 http://httpbin.org/basic-auth/admin/secret123\` while capturing (\`tshark -i any -c 50 -w /tmp/auth.pcapng\`). Then find the credentials: \`tshark -r /tmp/auth.pcapng -Y "http.authorization" -T fields -e http.authorization 2>/dev/null\`. Decode the Base64 with \`echo "<value>" | base64 -d\`: you'll see \`admin:secret123\`. This is how attackers harvest credentials from network traffic.
 
 This extracts the host, URI, and method from every HTTP request in the capture.`,
       { hasQuiz: true, quiz: [
-        { id: 'ws-5-q1', question: 'What does decoding a Base64 Cookie header reveal?', options: ['A JSON blob with user information', 'A password hash', 'An encryption key', 'Nothing useful'], correctIndex: 0, explanation: 'Base64-encoded cookies often contain JSON data like `{"user":"admin"}` — decode with `echo "value" | base64 -d`.' },
+        { id: 'ws-5-q1', question: 'What does decoding a Base64 Cookie header reveal?', options: ['A JSON blob with user information', 'A password hash', 'An encryption key', 'Nothing useful'], correctIndex: 0, explanation: 'Base64-encoded cookies often contain JSON data like `{"user":"admin"}`, decode with `echo "value" | base64 -d`.' },
         { id: 'ws-5-q2', question: 'Which Wireshark filter finds HTTP POST requests?', options: ['http.request.method == POST', 'http.post', 'http.form.submit', 'http.upload'], correctIndex: 0, explanation: 'The `http.request.method` field contains the HTTP method; filter for `POST` to find form submissions.' },
         { id: 'ws-5-q3', question: 'What security risk do plaintext HTTP POST requests expose?', options: ['Credentials and form data sent unencrypted over the network', 'Only the destination hostname', 'DNS cache information', 'File names on the local disk'], correctIndex: 0, explanation: 'HTTP POST bodies (usernames, passwords, tokens) travel in plaintext, visible to anyone sniffing the network.' },
       ] }),
@@ -277,7 +277,7 @@ This extracts the host, URI, and method from every HTTP request in the capture.`
 
 \`\`\`diagram
 id: arp-spoofing
-caption: ARP spoofing — the man-in-the-middle capture you will hunt for in Wireshark.
+caption: ARP spoofing, the man-in-the-middle capture you will hunt for in Wireshark.
 \`\`\`
 
 **1. Unusual outbound connections:**
@@ -333,7 +333,7 @@ arp.duplicate-address-detected
 
 > **Why this matters for hacking:** Malicious traffic identification is the core skill for blue team analysts. Beaconing traffic to C2 servers is the most common indicator of compromise, regular HTTP/HTTPS requests at consistent intervals (every 60 seconds) to a suspicious domain. DNS tunneling encodes data in subdomain queries (\`base64data.evil.com\`) and bypasses most firewalls. ARP spoofing detection (\`arp.duplicate-address-detected\`) catches man-in-the-middle attacks. In incident response, these Wireshark filters are the first tools you reach for.
 
-**Mini-challenge:** Practice identifying malicious patterns by creating test traffic: run \`while true; do curl -s http://example.com > /dev/null; sleep 2; done\` in background, capture for 10 seconds, then look for regular timing patterns in the packet list. Use \`tshark\` to filter traffic to that destination and observe the consistent intervals — this is exactly what beaconing looks like.
+**Mini-challenge:** Practice identifying malicious patterns by creating test traffic: run \`while true; do curl -s http://example.com > /dev/null; sleep 2; done\` in background, capture for 10 seconds, then look for regular timing patterns in the packet list. Use \`tshark\` to filter traffic to that destination and observe the consistent intervals, this is exactly what beaconing looks like.
 
 The best way to learn is to practice: download public packet captures from malware-traffic-analysis.net and try to identify the malicious traffic yourself.`, { hasQuiz: true, quiz: [
         { id: 'ws-6-q1', question: 'What does beaconing traffic typically look like in Wireshark?', options: ['Random bursts of packets', 'Regular periodic connections at consistent intervals', 'Large single transfers', 'Encrypted HTTPS traffic'], correctIndex: 1, explanation: 'Beaconing is characterized by regular, periodic connections to a C2 server, often every 60 seconds or at another consistent interval.' },
@@ -420,9 +420,9 @@ tshark -r "$PCAP" -T fields -e tcp.dstport 2>/dev/null | \
 
 > **Why this matters for hacking:** TShark is essential for automated forensics at scale. When analyzing a compromised server remotely (no GUI available), TShark is your only option. The \`-T fields\` flag extracts structured data (hosts, URIs, ports) for feeding into other tools (Splunk, custom scripts, spreadsheets). The \`-z io,phs\` (protocol hierarchy) gives a quick overview of what protocols are present, the starting point for any pcap triage. In incident response, a TShark analysis script can triage a 1GB pcap in seconds.
 
-**Mini-challenge:** Run the full triage script against your /tmp/capture.pcapng: \`tshark -r /tmp/capture.pcapng -z io,phs 2>/dev/null\`. This prints the protocol hierarchy — the first step in any pcap analysis. Look for unexpected protocols like FTP, Telnet, or SMB on unusual ports.`,
+**Mini-challenge:** Run the full triage script against your /tmp/capture.pcapng: \`tshark -r /tmp/capture.pcapng -z io,phs 2>/dev/null\`. This prints the protocol hierarchy: the first step in any pcap analysis. Look for unexpected protocols like FTP, Telnet, or SMB on unusual ports.`,
       { hasQuiz: true, quiz: [
-        { id: 'ws-7-q1', question: 'What does `tshark -z io,phs` display?', options: ['Protocol hierarchy statistics showing bandwidth usage per protocol', 'List of IP hosts and traffic volumes', 'All DNS queries in the capture', 'HTTP request/response summary'], correctIndex: 0, explanation: '`io,phs` shows the protocol hierarchy — a tree breakdown of which protocols occupy the most traffic.' },
+        { id: 'ws-7-q1', question: 'What does `tshark -z io,phs` display?', options: ['Protocol hierarchy statistics showing bandwidth usage per protocol', 'List of IP hosts and traffic volumes', 'All DNS queries in the capture', 'HTTP request/response summary'], correctIndex: 0, explanation: '`io,phs` shows the protocol hierarchy: a tree breakdown of which protocols occupy the most traffic.' },
         { id: 'ws-7-q2', question: 'What does the `-T fields` flag do in TShark?', options: ['Extracts specific packet fields as structured output', 'Creates formatted tables', 'Applies display filters', 'Writes captures to disk'], correctIndex: 0, explanation: '`-T fields` outputs selected fields (hosts, URIs, ports) one per line, ideal for scripting and CSV export.' },
         { id: 'ws-7-q3', question: 'What is the recommended first step in any pcap triage?', options: ['View the protocol hierarchy', 'List all DNS queries', 'Check HTTP hosts', 'Examine IP endpoints'], correctIndex: 0, explanation: 'Protocol hierarchy (`-z io,phs`) gives a quick overview of what protocols are present, guiding deeper analysis.' },
       ] }),
@@ -494,10 +494,10 @@ tshark -r capture.pcapng -Y "icmp" -T fields \
 
 > **Why this matters for hacking:** TLS decryption transforms encrypted traffic back into plaintext for analysis. The \`SSLKEYLOGFILE\` environment variable is the easiest method. Firefox and Chrome both support it. This is critical for debugging HTTPS applications and investigating encrypted malware C2 traffic. With the session keys, you can see every request, response, header, and body that would otherwise be opaque. In penetration testing, configuring TLS decryption lets you analyze how an application behaves over HTTPS, revealing API calls and authentication flows that are invisible in encrypted form.
 
-**Mini-challenge:** Set \`export SSLKEYLOGFILE=/tmp/keys.log\`, then run \`curl -o /dev/null -s https://example.com\`. Check if the key file was written: \`cat /tmp/keys.log 2>/dev/null | head -5\`. Modern Firefox/Chrome browsers also support this for all HTTPS traffic — one of the most useful debugging techniques for security testing.`,
+**Mini-challenge:** Set \`export SSLKEYLOGFILE=/tmp/keys.log\`, then run \`curl -o /dev/null -s https://example.com\`. Check if the key file was written: \`cat /tmp/keys.log 2>/dev/null | head -5\`. Modern Firefox/Chrome browsers also support this for all HTTPS traffic: one of the most useful debugging techniques for security testing.`,
       { hasQuiz: true, quiz: [
         { id: 'ws-8-q1', question: 'Which environment variable enables TLS session key logging for browsers?', options: ['SSLKEYLOGFILE', 'TLSKEYLOG', 'DECRYPT_TLS', 'SSLKEYS'], correctIndex: 0, explanation: 'Setting `SSLKEYLOGFILE` before launching Firefox/Chrome causes them to write session keys to that file for Wireshark to use.' },
-        { id: 'ws-8-q2', question: 'Why can\'t server private key decryption work with ECDHE key exchange?', options: ['ECDHE doesn\'t use RSA for key exchange, so the private key can\'t decrypt sessions', 'The key file is too large to process', 'Permissions prevent access to the key', 'Wireshark doesn\'t support ECDHE'], correctIndex: 0, explanation: 'With ECDHE, session keys are negotiated via ephemeral key exchange — the server\'s RSA private key is only used for signing, not encryption.' },
+        { id: 'ws-8-q2', question: 'Why can\'t server private key decryption work with ECDHE key exchange?', options: ['ECDHE doesn\'t use RSA for key exchange, so the private key can\'t decrypt sessions', 'The key file is too large to process', 'Permissions prevent access to the key', 'Wireshark doesn\'t support ECDHE'], correctIndex: 0, explanation: 'With ECDHE, session keys are negotiated via ephemeral key exchange: the server\'s RSA private key is only used for signing, not encryption.' },
         { id: 'ws-8-q3', question: 'In ICMP analysis, what does Type 8 represent?', options: ['Echo request (ping)', 'Echo reply', 'Destination unreachable', 'Time exceeded'], correctIndex: 0, explanation: 'ICMP Type 8 is an echo request; Type 0 is the echo reply. This distinguishes pings sent from pings received.' },
       ] }),
 

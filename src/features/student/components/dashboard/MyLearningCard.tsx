@@ -15,8 +15,8 @@ import { CardFooter, CardHeader } from '@/shared/components/ui/Card';
 import FilterTabs from '@/shared/components/ui/FilterTabs';
 import Button from '@/shared/components/ui/Button';
 import CourseBadge from '@/shared/components/CourseBadge';
-import HpbAvatar from '@/shared/components/HpbAvatar';
 import LabBadge from '@/shared/components/LabBadge';
+import { resolveBootcampBrand } from '@/shared/constants/bootcampBranding';
 import type { UnifiedLab } from '@/features/student/data/labs';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
 import {
@@ -113,20 +113,25 @@ const toBootcampItem = (bootcamp: MyLearningBootcamp): LearningItem => ({
   progress: progressValue(bootcamp.progress),
 });
 
-const LearningIdentity = ({ item }: { item: LearningItem }) => (
-  <span
-    className="flex h-16 w-16 shrink-0 items-center justify-center"
-    aria-hidden="true"
-  >
-    {item.kind === 'course' ? (
-      <CourseBadge courseId={item.id} className="h-12 w-12" />
-    ) : item.kind === 'lab' ? (
-      <LabBadge labId={item.id} className="h-12 w-12" />
-    ) : (
-      <HpbAvatar variant="phase1" size={48} className="h-12 w-12" />
-    )}
-  </span>
-);
+const LearningIdentity = ({ item }: { item: LearningItem }) => {
+  const bootcampId = item.id.startsWith('bootcamp:') ? item.id.slice('bootcamp:'.length) : item.id;
+  const brand = resolveBootcampBrand(bootcampId);
+
+  return (
+    <span
+      className="flex h-16 w-16 shrink-0 items-center justify-center"
+      aria-hidden="true"
+    >
+      {item.kind === 'course' ? (
+        <CourseBadge courseId={item.id} className="h-12 w-12" />
+      ) : item.kind === 'lab' ? (
+        <LabBadge labId={item.id} className="h-12 w-12" />
+      ) : (
+        <img src={brand.logo} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+      )}
+    </span>
+  );
+};
 
 const rowLinkClasses =
   'group flex min-w-0 items-center gap-4 rounded-md p-3 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-5 sm:p-4';

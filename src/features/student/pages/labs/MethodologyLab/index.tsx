@@ -33,7 +33,7 @@ const MethodologyLab = () => (
     labId="methodology"
     title="Engagement Methodology"
     accentWord="Lab"
-    description="Verify scope authorization and build an attack-surface map the way a real assessment demands. QOSE-M01 — Offensive Security Methodology."
+    description="Verify scope authorization and build an attack-surface map the way a real assessment demands. QOSE-M01: Offensive Security Methodology."
     icon={<Scale className="w-6 h-6" />}
     scenarios={METHODOLOGY_SCENARIOS}
     relatedLabId="methodology"

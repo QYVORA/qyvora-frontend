@@ -2,7 +2,7 @@
   "id": "/",
   "name": "QYVORA",
   "short_name": "QYVORA",
-  "description": "Offensive security training for African defenders — labs, bootcamp rooms, courses and network simulators.",
+  "description": "Offensive security training for African defenders: labs, bootcamp rooms, courses and network simulators.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?source=pwa",

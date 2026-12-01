@@ -29,7 +29,7 @@ git --version
 > **Why this matters for hacking:** Version control isn't just for code, it's essential for security tool development, collaboration on open-source exploits, and tracking changes during engagements. Every major security framework (Metasploit, Burp extensions, Nmap scripts) lives on GitHub. Understanding Git lets you clone, modify, and contribute to the tools you'll use daily. In incident response, Git history can reveal what changed and when, crucial evidence in a breach investigation.
 
 **Mini-challenge:** Run \`git --version\` to confirm Git is installed. Then \`git config --global user.name "Your Name"\` and \`git config --global user.email "your@email.com"\` to set up your identity. These are the first steps before any Git workflow.`, { hasQuiz: true, quiz: [
-        { id: 'git-1-q1', question: 'What is the main purpose of version control?', options: ['To make files load faster', 'To track every change to files so you can return to any previous state', 'To automatically fix bugs in code', 'To compress project files'], correctIndex: 1, explanation: 'Version control records every change with a message, letting you revert mistakes and return to any previous state — like a "save game" for code.' },
+        { id: 'git-1-q1', question: 'What is the main purpose of version control?', options: ['To make files load faster', 'To track every change to files so you can return to any previous state', 'To automatically fix bugs in code', 'To compress project files'], correctIndex: 1, explanation: 'Version control records every change with a message, letting you revert mistakes and return to any previous state: like a "save game" for code.' },
         { id: 'git-1-q2', question: 'Why does version control matter to security professionals?', options: ['It creates network traffic', 'Security tools and exploits live on GitHub, and Git history can reveal evidence in a breach investigation', 'It encrypts code', 'It replaces password managers'], correctIndex: 1, explanation: 'Every major security framework lives on GitHub, and Git history can reveal what changed and when during incident response.' },
       ] }),
 
@@ -313,7 +313,7 @@ touch logs/.gitkeep
 
 > **Why this matters for hacking:** A well-configured \`.gitignore\` prevents accidentally committing sensitive files. Security professionals often need to check existing \`.gitignore\` files to see what developers were trying to hide, sometimes the ignored files contain credentials, API keys, or configuration secrets. The \`git check-ignore -v\` command reveals which ignore rule is blocking a file, helping debug tracking issues. In CTFs, finding a \`.gitignore\` that references \`secrets.txt\` or \`*.key\` is a hint that those files exist on the server.
 
-**Mini-challenge:** Create a \`.gitignore\` file with \`echo "secrets.txt" > .gitignore\`, then \`echo "API_KEY=secret" > secrets.txt && git add secrets.txt 2>&1\` — observe that Git refuses to track it. Then verify with \`git check-ignore -v secrets.txt\`. This is the exact workflow for protecting sensitive files.`, { hasQuiz: true, quiz: [
+**Mini-challenge:** Create a \`.gitignore\` file with \`echo "secrets.txt" > .gitignore\`, then \`echo "API_KEY=secret" > secrets.txt && git add secrets.txt 2>&1\`, observe that Git refuses to track it. Then verify with \`git check-ignore -v secrets.txt\`. This is the exact workflow for protecting sensitive files.`, { hasQuiz: true, quiz: [
         { id: 'git-6-q1', question: 'What is the purpose of the .gitignore file?', options: ['To store commit messages', 'To tell Git which files and directories to ignore', 'To configure Git aliases', 'To encrypt repository files'], correctIndex: 1, explanation: '.gitignore specifies which files and directories Git should not track, such as node_modules, secrets, and build outputs.' },
         { id: 'git-6-q2', question: 'Which command reveals which ignore rule is blocking a specific file?', options: ['git status --ignored', 'git check-ignore -v file', 'git log --oneline', 'git diff'], correctIndex: 1, explanation: 'git check-ignore -v <file> prints the matching rule from .gitignore that is blocking the file, helping debug tracking issues.' },
         { id: 'git-6-q3', question: 'How does Git handle empty directories?', options: ['It tracks them automatically', 'It does not track them; you add a .gitkeep file to force tracking', 'It converts them to files', 'It deletes them'], correctIndex: 1, explanation: 'Git does not track empty directories, so a placeholder file like .gitkeep is added to make Git track the directory.' },
@@ -330,7 +330,7 @@ git rebase main
 # This replays your feature commits ON TOP of main
 \`\`\`
 
-**Interactive rebase — squash, reorder, edit commits:**
+**Interactive rebase: squash, reorder, edit commits:**
 \`\`\`bash
 # Rebase last 3 commits interactively
 git rebase -i HEAD~3
@@ -356,7 +356,7 @@ git rebase -i HEAD~5
 # Write a single good commit message
 \`\`\`
 
-**Cherry-pick — pick specific commits:**
+**Cherry-pick, pick specific commits:**
 \`\`\`bash
 # Take a specific commit from another branch
 git cherry-pick abc1234
@@ -444,7 +444,7 @@ git add resolved-file.txt
 git commit -m "Resolve merge conflict in resolved-file.txt"
 \`\`\`
 
-**Git hooks — automate checks:**
+**Git hooks: automate checks:**
 \`\`\`bash
 # Hooks run automatically on certain actions
 # Located in .git/hooks/
@@ -491,8 +491,8 @@ git checkout -b my-custom-list
 
 > **Why this matters for hacking:** The GitHub Flow is the standard collaboration model for security tools. Every tool you'll use, from Metasploit to Burp to Nmap, follows this workflow. Git hooks (\`.git/hooks/pre-commit\`) can automatically check for secrets, run tests, or enforce code style before commits are created. Understanding hooks lets you both implement them as a defense and recognize how other projects enforce quality. The \`git lg\` alias visualizes the entire branch structure, essential for understanding complex repositories.
 
-**Mini-challenge:** Install a real security tool via Git: \`git clone https://github.com/danielmiessler/SecLists.git /tmp/wordlists && cd /tmp/wordlists && git lg | head -20\`. Then check what hooks exist: \`ls -la .git/hooks/\`. This mirrors how professionals maintain their tool arsenal — always pulling the latest versions from GitHub.`, { hasQuiz: true, quiz: [
-        { id: 'git-8-q1', question: 'What is GitHub Flow?', options: ['A workflow of branching from main, making changes, and opening a Pull Request', 'A way to copy folders', 'A type of merge conflict', 'A GitHub billing plan'], correctIndex: 0, explanation: 'GitHub Flow branches from main, commits changes, pushes the branch, and merges via a Pull Request — the standard collaboration model.' },
+**Mini-challenge:** Install a real security tool via Git: \`git clone https://github.com/danielmiessler/SecLists.git /tmp/wordlists && cd /tmp/wordlists && git lg | head -20\`. Then check what hooks exist: \`ls -la .git/hooks/\`. This mirrors how professionals maintain their tool arsenal, always pulling the latest versions from GitHub.`, { hasQuiz: true, quiz: [
+        { id: 'git-8-q1', question: 'What is GitHub Flow?', options: ['A workflow of branching from main, making changes, and opening a Pull Request', 'A way to copy folders', 'A type of merge conflict', 'A GitHub billing plan'], correctIndex: 0, explanation: 'GitHub Flow branches from main, commits changes, pushes the branch, and merges via a Pull Request: the standard collaboration model.' },
         { id: 'git-8-q2', question: 'What are Git hooks?', options: ['Clips that lock branches', 'Scripts that run automatically on certain Git actions, e.g. pre-commit checks for secrets', 'Functions in .gitignore', 'Aliases like git lg'], correctIndex: 1, explanation: 'Git hooks in .git/hooks/ run automatically on actions like pre-commit, and can scan for secrets, run tests, or enforce style.' },
         { id: 'git-8-q3', question: 'How do you keep a forked repository in sync with the original?', options: ['Fork it again', 'Add the original as upstream and pull/merge from it', 'Use git stash', 'Reinstall Git'], correctIndex: 1, explanation: 'You add the original repo as an upstream remote (git remote add upstream <url>), then fetch and merge/rebase from upstream/main.' },
       ] }),

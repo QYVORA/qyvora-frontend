@@ -2,8 +2,7 @@ import React from 'react';
 import { Logo } from '@/shared/components/brand';
 import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
 import { fluid } from './certificateFluid';
-import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 
 export type CertificateProgram = 'HPB' | 'QOSE';
 export type CertificateOrientation = 'portrait' | 'landscape';
@@ -35,10 +34,13 @@ export interface CertificateRendererProps {
   id?: string;
 }
 
-const PROGRAMME_LOGO: Record<CertificateProgram, string> = { HPB: hpbLogo, QOSE: qoseLogo };
+const PROGRAMME_LOGO: Record<CertificateProgram, string> = {
+  HPB: BOOTCAMP_BRANDING.hpb.logo,
+  QOSE: BOOTCAMP_BRANDING.qose.logo,
+};
 const PROGRAMME_LOGO_ALT: Record<CertificateProgram, string> = {
-  HPB: 'Hacker Protocol Bootcamp',
-  QOSE: 'QYVORA Offensive Security Engineer Bootcamp',
+  HPB: BOOTCAMP_BRANDING.hpb.logoAlt,
+  QOSE: BOOTCAMP_BRANDING.qose.logoAlt,
 };
 const PROGRAMME_LABEL: Record<CertificateProgram, string> = {
   HPB: 'Hacker Protocol Bootcamp',

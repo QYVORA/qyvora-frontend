@@ -51,7 +51,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'prior-experience',
         question: 'Do I need prior experience?',
         answer:
-          'No experience is needed for HPB — it starts from how systems, networks and the web actually work. QOSE requires HPB or equivalent grounding in Linux, networking, scripting, reconnaissance and web security.',
+          'No experience is needed for HPB: it starts from how systems, networks and the web actually work. QOSE requires HPB or equivalent grounding in Linux, networking, scripting, reconnaissance and web security.',
         links: [{ label: 'Compare the programmes', to: '/learn' }],
       },
       {

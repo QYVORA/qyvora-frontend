@@ -60,7 +60,7 @@ const SqlInjectionLab = () => {
         {
           index: 1,
           number: 2,
-          title: `Target — ${activeTarget.url}`,
+          title: `Target: ${activeTarget.url}`,
           isActive: activeIndex === 1,
           isCompleted: true,
         },

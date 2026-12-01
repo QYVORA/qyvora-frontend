@@ -43,7 +43,7 @@ export const tlsHandshakeDiagram: DiagramDefinition = {
       {
         id: 'clienthello',
         duration: 1100,
-        description: '1 · ClientHello — supported TLS versions and cipher suites.',
+        description: '1 · ClientHello: supported TLS versions and cipher suites.',
         actions: [
           { type: 'node-state-change', nodeId: 'client', state: 'active' },
           { type: 'edge-animate', edgeId: 'hello', animation: 'flow', direction: 'forward' },
@@ -52,7 +52,7 @@ export const tlsHandshakeDiagram: DiagramDefinition = {
       {
         id: 'serverhello',
         duration: 1100,
-        description: '2 · ServerHello + certificate — the server proves who it is.',
+        description: '2 · ServerHello + certificate: the server proves who it is.',
         actions: [
           { type: 'node-state-change', nodeId: 'server', state: 'active' },
           { type: 'edge-animate', edgeId: 'serverhello', animation: 'flow', direction: 'forward' },
@@ -61,7 +61,7 @@ export const tlsHandshakeDiagram: DiagramDefinition = {
       {
         id: 'keys',
         duration: 1100,
-        description: '3 · Key exchange — both sides derive the same session key.',
+        description: '3 · Key exchange: both sides derive the same session key.',
         actions: [
           { type: 'edge-animate', edgeId: 'keys', animation: 'flow', direction: 'forward' },
         ],
@@ -69,7 +69,7 @@ export const tlsHandshakeDiagram: DiagramDefinition = {
       {
         id: 'finished',
         duration: 1000,
-        description: '4 · Finished — the channel is encrypted; HTTP can flow safely.',
+        description: '4 · Finished: the channel is encrypted; HTTP can flow safely.',
         actions: [
           { type: 'node-state-change', nodeId: 'client', state: 'success' },
           { type: 'node-state-change', nodeId: 'server', state: 'success' },

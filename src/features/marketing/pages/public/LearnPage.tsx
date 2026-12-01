@@ -89,6 +89,8 @@ const LearnPage: React.FC = () => {
             duration={'12 weeks · Online'}
             lessonsCount={QOSE_ROOM_COUNT}
             modulesCount={QOSE_PHASES.length}
+            image={BOOTCAMPS.qose.logo}
+            imageAlt={BOOTCAMPS.qose.logoAlt}
             actionLabel={'Explore QOSE'}
           />,
           ...QOSE_PHASES.map((phase, index) => (

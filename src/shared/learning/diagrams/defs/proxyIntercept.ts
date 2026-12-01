@@ -33,7 +33,7 @@ export const proxyInterceptDiagram: DiagramDefinition = {
       label: 'Server',
       position: { x: 680, y: 0 },
       metadata: {
-        explanation: 'The server sees the request the proxy forwarded — which may be modified.',
+        explanation: 'The server sees the request the proxy forwarded, which may be modified.',
       },
     },
   ],

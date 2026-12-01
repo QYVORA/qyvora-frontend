@@ -334,7 +334,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     lead: "Try the tools before you commit. Every simulation runs live in your browser, with no account and no setup.",
     sections: [
       {
-        heading: 'Browser Terminal — Linux Shell',
+        heading: 'Browser Terminal: Linux Shell',
         body: 'A full Linux shell running in your browser. Navigate a realistic filesystem, inspect permissions, and chain commands with pipes and redirects.',
         bullets: [
           'Realistic Linux filesystem',
@@ -344,7 +344,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
       {
-        heading: 'Network — Visualizer',
+        heading: 'Network: Visualizer',
         body: 'Map live network topologies: hosts, subnets, ports, and services, the same way operators build a picture of a target environment.',
         bullets: [
           'Interactive topology canvas',
@@ -369,27 +369,27 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     sections: [
       {
         heading: 'Web & OSINT',
-        bullets: ['anansi — web application security testing from the terminal', 'nzinga — authorized OSINT collection and correlation'],
+        bullets: ['anansi: web application security testing from the terminal', 'nzinga: authorized OSINT collection and correlation'],
       },
       {
         heading: 'Network & Directory',
-        bullets: ['toha3ee — local and network security assessment', 'shaka — Windows and Active Directory assessment', 'mansa — authorized wireless security assessment'],
+        bullets: ['toha3ee: local and network security assessment', 'shaka: Windows and Active Directory assessment', 'mansa: authorized wireless security assessment'],
       },
       {
         heading: 'Binary & Fuzzing',
-        bullets: ['aksum — binary assessment and reverse engineering', 'kush — offline malware sample analysis', 'sekhmet — baseline-aware fuzzing and vulnerability discovery'],
+        bullets: ['aksum: binary assessment and reverse engineering', 'kush: offline malware sample analysis', 'sekhmet: baseline-aware fuzzing and vulnerability discovery'],
       },
       {
         heading: 'Mobile',
-        bullets: ['jabari — Android device assessment', 'amanirenas — offline iOS and Android app assessment'],
+        bullets: ['jabari: Android device assessment', 'amanirenas: offline iOS and Android app assessment'],
       },
       {
         heading: 'Infrastructure',
-        bullets: ['imhotep — offline cloud snapshot analysis', 'sundiata — identity and access assessment for Active Directory', 'timbuktu — incident response and digital forensics'],
+        bullets: ['imhotep: offline cloud snapshot analysis', 'sundiata: identity and access assessment for Active Directory', 'timbuktu: incident response and digital forensics'],
       },
       {
         heading: 'Shared',
-        bullets: ['qyvora-common — the contract and conformance suite every QYVORA framework is built against'],
+        bullets: ['qyvora-common: the contract and conformance suite every QYVORA framework is built against'],
       },
     ],
     links: [
@@ -435,10 +435,10 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
   },
   '/simulations/terminal': {
-    title: 'Browser Terminal — Linux Shell | QYVORA',
+    title: 'Browser Terminal: Linux Shell | QYVORA',
     description:
       'A full Linux shell running in your browser. Navigate a realistic filesystem, inspect permissions, and chain commands with pipes and redirects.',
-    h1: 'Browser Terminal — Linux Shell',
+    h1: 'Browser Terminal: Linux Shell',
     lead: 'A full Linux shell running in your browser. Navigate a realistic filesystem, inspect permissions, and chain commands with pipes and redirects.',
     sections: [
       {
@@ -458,10 +458,10 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
   },
   '/simulations/network-visualizer': {
-    title: 'Network — Visualizer | QYVORA',
+    title: 'Network: Visualizer | QYVORA',
     description:
       'Map live network topologies: hosts, subnets, ports, and services, the same way operators build a picture of a target environment.',
-    h1: 'Network — Visualizer',
+    h1: 'Network: Visualizer',
     lead: 'Map live network topologies: hosts, subnets, ports, and services, the same way operators build a picture of a target environment.',
     sections: [
       {
@@ -821,7 +821,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
   },
   '/anansi': {
     h1: 'anansi',
-    lead: 'anansi – web application security testing from the terminal. A nine-phase recon pipeline from subdomain discovery to exploit-chain analysis.',
+    lead: 'anansi: web application security testing from the terminal. A nine-phase recon pipeline from subdomain discovery to exploit-chain analysis.',
     sections: [
       {
         heading: 'The nine phases',
@@ -1003,7 +1003,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
   },
   '/mansa': {
     h1: 'mansa',
-    lead: 'Authorized wireless security assessment from the terminal. Discover interfaces, enumerate access points, observe stations, and run the deterministic rule engine with transparent risk scoring — offline with --sim or on declared live scopes.',
+    lead: 'Authorized wireless security assessment from the terminal. Discover interfaces, enumerate access points, observe stations, and run the deterministic rule engine with transparent risk scoring: offline with --sim or on declared live scopes.',
     sections: [
       {
         heading: 'The eight stages',
@@ -1045,14 +1045,14 @@ const routeContent: Partial<Record<string, RouteContent>> = {
   },
   '/amanirenas': {
     h1: 'amanirenas',
-    lead: 'Offline mobile app security assessment from the terminal. Analyze app packages (IPA/APK/AAB) for hardcoded secrets, weak cryptography, insecure endpoint usage and WebView posture — without a device, an emulator or live runtime access.',
+    lead: 'Offline mobile app security assessment from the terminal. Analyze app packages (IPA/APK/AAB) for hardcoded secrets, weak cryptography, insecure endpoint usage and WebView posture, without a device, an emulator or live runtime access.',
     sections: [
       {
         heading: 'Guarantees',
         bullets: [
-          'Offline by design — analyzes only the app package you point it at; live runtime/device collection is refused honestly',
+          'Offline by design: analyzes only the app package you point it at; live runtime/device collection is refused honestly',
           'Six-stage pipeline: intake, metadata, static analysis, configuration, API endpoints and evidence-backed findings',
-          'Deterministic rule engine (AMN-001+) — a rule is a pure function of the read-only environment',
+          'Deterministic rule engine (AMN-001+): a rule is a pure function of the read-only environment',
           'Risk scores are transparent: severity_weight × confidence × exposure, capped at 100',
         ],
       },
@@ -1076,12 +1076,12 @@ const routeContent: Partial<Record<string, RouteContent>> = {
   },
   '/sundiata': {
     h1: 'sundiata',
-    lead: 'Identity & access security assessment for Windows Active Directory from the terminal. Identity discovery, account posture, password policy evaluation and sensitive group membership checks — credentials are redacted at collection time and never stored.',
+    lead: 'Identity & access security assessment for Windows Active Directory from the terminal. Identity discovery, account posture, password policy evaluation and sensitive group membership checks: credentials are redacted at collection time and never stored.',
     sections: [
       {
         heading: 'Guarantees',
         bullets: [
-          'No live collection — identity data is read from captured/recorded sources only; live collection is refused honestly',
+          'No live collection: identity data is read from captured/recorded sources only; live collection is refused honestly',
           'Credentials are redacted at collection time and never written to disk, logs or reports',
           'Deterministic rule engine (SDT-001+) over identity posture, account posture and sensitive memberships',
           'Risk scores are transparent: severity_weight × confidence × exposure, capped at 100',
@@ -1112,7 +1112,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       {
         heading: 'Guarantees',
         bullets: [
-          'Offline only — analyzes recorded case data; live acquisition is refused honestly',
+          'Offline only: analyzes recorded case data; live acquisition is refused honestly',
           'Evidence-backed forensic timeline: every entry carries source, observed_at and integrity',
           'Deterministic rule engine across integrity, artifacts, filesystem, memory, logs and timelines',
           'Risk scores are transparent: severity_weight × confidence × exposure, capped at 100',
@@ -1138,12 +1138,12 @@ const routeContent: Partial<Record<string, RouteContent>> = {
   },
   '/kush': {
     h1: 'kush',
-    lead: 'Offline malware sample analysis from the terminal. Hash samples, extract metadata, analyze static posture and strings, surface network indicators and classify IOCs — without ever executing the sample on the developer host.',
+    lead: 'Offline malware sample analysis from the terminal. Hash samples, extract metadata, analyze static posture and strings, surface network indicators and classify IOCs, without ever executing the sample on the developer host.',
     sections: [
       {
         heading: 'Guarantees',
         bullets: [
-          'Static by design — samples are never executed on the developer host; dynamic execution is refused honestly',
+          'Static by design: samples are never executed on the developer host; dynamic execution is refused honestly',
           'Nine-stage pipeline: intake, hashing, metadata, static, strings, behavior, network, IOC and risk',
           'Deterministic rule engine (KSH-001+) with verified high-confidence IOC catalog',
           'Risk scores are transparent: severity_weight × confidence × exposure, capped at 100',
@@ -1169,12 +1169,12 @@ const routeContent: Partial<Record<string, RouteContent>> = {
   },
   '/imhotep': {
     h1: 'imhotep',
-    lead: 'Offline cloud snapshot analysis from the terminal. Analyze recorded cloud snapshots for IAM posture, storage exposure, network exposure, container posture and misconfigurations — without touching live provider APIs.',
+    lead: 'Offline cloud snapshot analysis from the terminal. Analyze recorded cloud snapshots for IAM posture, storage exposure, network exposure, container posture and misconfigurations, without touching live provider APIs.',
     sections: [
       {
         heading: 'Guarantees',
         bullets: [
-          'Offline by design — reads recorded snapshots only; live provider collection is refused honestly',
+          'Offline by design: reads recorded snapshots only; live provider collection is refused honestly',
           'Secret material is redacted at collection time and never stored or printed',
           'Deterministic rule engine (IAM/STG/NET/DBE/CNT/SEC) across the snapshot surface',
           'Risk scores are transparent: severity_weight × confidence × exposure, capped at 100',

@@ -77,7 +77,7 @@ export const HttpBlockComponent: React.FC<BlockRendererProps<HttpBlock>> = ({ bl
               </span>
               <p className="text-base font-mono text-text-secondary leading-relaxed">
                 {ann.label}
-                {ann.description ? <span className="text-text-muted"> — {ann.description}</span> : null}
+                {ann.description ? <span className="text-text-muted"> N/A {ann.description}</span> : null}
               </p>
             </div>
           ))}

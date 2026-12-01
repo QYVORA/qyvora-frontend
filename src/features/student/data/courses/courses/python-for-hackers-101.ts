@@ -16,7 +16,7 @@ print("Hello, Hacker!")
 
 Save this as \`hello.py\` and run: \`python3 hello.py\`
 
-**Variables** store data — and in security, you'll use them to hold targets, credentials, and scan results:
+**Variables** store data, and in security, you'll use them to hold targets, credentials, and scan results:
 
 \`\`\`python
 name = "Alice"
@@ -128,7 +128,7 @@ print(url[8:])            # "target.com/login", everything from index 8
 
 Think of slicing like cutting a piece of tape: \`string[start:end]\` gives you everything from the start index up to (but not including) the end index. Negative indices count from the end of the string. This is incredibly useful when parsing IP addresses, extracting file extensions, or pulling specific fields from log output.
 
-**f-strings** make formatting easy — they're the modern way to build strings with embedded variables:
+**f-strings** make formatting easy: they're the modern way to build strings with embedded variables:
 
 \`\`\`python
 host = "192.168.1.1"
@@ -202,7 +202,7 @@ scan_results = [
 for result in scan_results:
 > **Why this matters for hacking:** Lists and dictionaries are the data structures behind every security tool. Scan results are lists of dictionaries. Target configurations are dictionaries. Wordlists are lists of strings. Understanding \`for\` loops to iterate, \`.append()\` to build results, and \`.get()\` for safe dictionary access is essential. The \`len()\` function tells you how many items you've collected, used in every tool that counts open ports, found directories, or cracked passwords.
 
-**Mini-challenge:** Run \`python3 -c "targets=[{'ip':'192.168.1.1','ports':[22,80]},{'ip':'10.0.0.1','ports':[443]}]; [print(t['ip'], '→ ports:', ','.join(map(str,t['ports']))) for t in targets]"\` to practice building and iterating a list of target dictionaries — the exact data structure used in real recon tools.
+**Mini-challenge:** Run \`python3 -c "targets=[{'ip':'192.168.1.1','ports':[22,80]},{'ip':'10.0.0.1','ports':[443]}]; [print(t['ip'], '→ ports:', ','.join(map(str,t['ports']))) for t in targets]"\` to practice building and iterating a list of target dictionaries, the exact data structure used in real recon tools.
 
     if result["state"] == "open":
         print(f"Port {result['port']} is OPEN: {result['service']}")
@@ -264,7 +264,7 @@ for port in range(1, 10):
         continue   # skip port 5
 > **Why this matters for hacking:** Conditionals implement your testing logic, "if port is open, check version; elif port is filtered, skip; else note closed." Loops iterate over targets, ports, passwords, and endpoints. The \`range()\` function generates sequences for scanning port ranges (\`range(1, 1024)\` for all privileged ports). \`break\` exits early when you find what you need. \`continue\` skips irrelevant items. Together, these control the flow of every automated security tool.
 
-**Mini-challenge:** Run \`python3 -c "for port in range(1, 1024):\\n    if port == 22 or port == 80 or port == 443:\\n        print(f'{port}: common web/admin port')\\n    elif port > 100 and port < 110:\\n        continue\\n    elif port > 500:\\n        break"\` to practice conditional scanning logic — this mirrors how real port scanners prioritize and filter results.
+**Mini-challenge:** Run \`python3 -c "for port in range(1, 1024):\\n    if port == 22 or port == 80 or port == 443:\\n        print(f'{port}: common web/admin port')\\n    elif port > 100 and port < 110:\\n        continue\\n    elif port > 500:\\n        break"\` to practice conditional scanning logic, this mirrors how real port scanners prioritize and filter results.
 
             print(f"Checking port {port}")
 \`\`\``,
@@ -365,7 +365,7 @@ else:
 \`\`\`
 
 \`\`\`breakdown
-1 | Import the toolbox | what: Loads Python's built-in \`socket\` library. | why: sockets are how Python opens raw TCP connections — the foundation of every custom scanner.
+1 | Import the toolbox | what: Loads Python's built-in \`socket\` library. | why: sockets are how Python opens raw TCP connections, the foundation of every custom scanner.
 3-5 | Define the scanner | what: A function that builds a TCP socket for IPv4. | why: wrapping the logic in a function lets you reuse it for one port or thousands.
 6 | Set a timeout | what: \`settimeout(1)\` gives each connection attempt one second. | why: without a timeout a filtered port can hang the scan for minutes.
 7-9 | Probe and report | what: \`connect_ex\` returns 0 on success, then the socket is closed. | why: \`connect_ex\` reports failures as codes instead of raising, so a closed port never crashes the scan.
@@ -389,7 +389,7 @@ for port in common_ports:
 \`\`\`
 
 \`\`\`breakdown
-1-2 | The ports worth checking | what: 21 FTP — legacy file transfer, often left open; 22 SSH — remote shell, a top brute-force target; 23 Telnet — unencrypted remote login, never expose it; 25 SMTP — mail relay, abused for spam when open; 53 DNS — name resolution, leaks zone info; 80 HTTP — plain web traffic; 110 POP3 — unencrypted mail retrieval; 143 IMAP — mail access; 443 HTTPS — encrypted web traffic; 445 SMB — Windows file sharing, ransomware's favourite; 993/995 secure mail — IMAP/POP3 over TLS; 1433 MSSQL — Microsoft SQL Server; 1521 Oracle — Oracle database listener; 3306 MySQL — MySQL database; 3389 RDP — Windows remote desktop, a common breach point; 5432 PostgreSQL — PostgreSQL database; 8080/8443 alt web — proxies and admin panels. | why: these services most often leak access, so a scanner checks them first.
+1-2 | The ports worth checking | what: 21 FTP, legacy file transfer, often left open; 22 SSH, remote shell, a top brute-force target; 23 Telnet, unencrypted remote login, never expose it; 25 SMTP, mail relay, abused for spam when open; 53 DNS, name resolution, leaks zone info; 80 HTTP, plain web traffic; 110 POP3, unencrypted mail retrieval; 143 IMAP, mail access; 443 HTTPS, encrypted web traffic; 445 SMB, Windows file sharing, ransomware's favourite; 993/995 secure mail, IMAP/POP3 over TLS; 1433 MSSQL, Microsoft SQL Server; 1521 Oracle, Oracle database listener; 3306 MySQL, MySQL database; 3389 RDP, Windows remote desktop, a common breach point; 5432 PostgreSQL, PostgreSQL database; 8080/8443 alt web, proxies and admin panels. | why: these services most often leak access, so a scanner checks them first.
 4-5 | Set the target | what: Stores the host and prints a progress line. | why: showing what is being scanned makes the output easy to trust.
 7-9 | Loop and report | what: Calls \`scan_port\` for every port and prints the hits. | why: the loop turns a single check into a full scan.
 \`\`\`
@@ -429,7 +429,7 @@ Threading lets you scan many ports simultaneously, making the process much faste
     l('py-7', 'File I/O & Error Handling',
       `Reading and writing files is essential for saving scan results, reading wordlists, and logging output. Error handling prevents your scripts from crashing.
 
-**Reading files — start simple:**
+**Reading files: start simple:**
 \`\`\`python
 # Read entire file
 with open("targets.txt", "r") as f:
@@ -515,7 +515,7 @@ passwords = load_wordlist("/usr/share/wordlists/rockyou.txt")
 print(f"[+] Loaded {len(passwords)} passwords")
 \`\`\`
 
-**Practical build-up — a log parser:**
+**Practical build-up, a log parser:**
 \`\`\`python
 # Start simple, then add features
 def parse_auth_log(log_path):
@@ -658,7 +658,7 @@ text = soup.get_text()
 
 **Mini-challenge:** Run \`python3 -c "import requests; r=requests.get('https://httpbin.org/headers', headers={'User-Agent':'Mozilla/5.0'}); print(r.json()['headers']['User-Agent'])"\` to verify User-Agent spoofing. This is the same technique used to evade basic bot detection in web scraping and recon.
 
-**Practical build-up — a simple recon tool:**
+**Practical build-up: a simple recon tool:**
 \`\`\`python
 import requests
 from bs4 import BeautifulSoup

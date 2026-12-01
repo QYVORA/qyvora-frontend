@@ -32,7 +32,7 @@ export const ATTACK_PATHS_SCENARIOS: WebLabScenario[] = [
       'Capture the flag from the KDC portal',
     ],
     hints: [
-      'The directory attribute to look for is DONT_REQ_PREAUTH — check LDAP first.',
+      'The directory attribute to look for is DONT_REQ_PREAUTH: check LDAP first.',
       'An AS-REQ without pre-authentication makes the KDC respond with encrypted material.',
       'The KDC portal on TCP/8080 records roastable-account findings.',
     ],
@@ -44,11 +44,11 @@ export const ATTACK_PATHS_SCENARIOS: WebLabScenario[] = [
     },
     narrative: `> **Valkyrie:** "Enterprise Attack Paths opens M10 with Kerberos the way AS-REP roasting sees it: not password cracking, *configuration* roasting. Pre-authentication exists so an attacker cannot ask the KDC to encrypt a secret on demand. Disable it, and the KDC becomes a free oracle."
 
-Normal Kerberos pre-authentication: the client proves knowledge of its timestamped secret *before* the KDC issues anything. With \`DONT_REQ_PREAUTH\` set — historically for interop with ancient clients — the KDC answers an unauthenticated AS-REQ with a chunk of material encrypted under the account's long-term key. That blob is a permanent, offline-verifiable target: capture once, guess forever.
+Normal Kerberos pre-authentication: the client proves knowledge of its timestamped secret *before* the KDC issues anything. With \`DONT_REQ_PREAUTH\` set: historically for interop with ancient clients, the KDC answers an unauthenticated AS-REQ with a chunk of material encrypted under the account's long-term key. That blob is a permanent, offline-verifiable target: capture once, guess forever.
 
 ## Why This Keeps Happens
 
-Pre-authentication disabling is a documented compatibility workaround with a documented security cost that lives in a field nobody reviews. The result is two or three accounts in every large estate that will happily hand roastable material to anyone who can name them — no exploit, no memory corruption, no logs that look like an attack.
+Pre-authentication disabling is a documented compatibility workaround with a documented security cost that lives in a field nobody reviews. The result is two or three accounts in every large estate that will happily hand roastable material to anyone who can name them, no exploit, no memory corruption, no logs that look like an attack.
 
 ## Attack Flow
 
@@ -71,7 +71,7 @@ sAMAccountName: appliance-sync
 
 # search result: success (0)`,
         explanation:
-          'The LDAP matching rule `1.2.840.113556.1.4.803` (bitwise AND) with `4194304` selects exactly the users whose `DONT_REQ_PREAUTH` flag is set — two accounts, both appliances. Discovery is an authenticated *read*; no exploit has run yet.',
+          'The LDAP matching rule `1.2.840.113556.1.4.803` (bitwise AND) with `4194304` selects exactly the users whose `DONT_REQ_PREAUTH` flag is set: two accounts, both appliances. Discovery is an authenticated *read*; no exploit has run yet.',
         quiz: [
           {
             id: 'apath-asrep-1-q0',
@@ -84,7 +84,7 @@ sAMAccountName: appliance-sync
             ],
             correctIndex: 1,
             explanation:
-              'The flag removes the pre-authentication step, so the KDC encrypts a response on demand for anyone who can name the account — the raw material AS-REP roasting feeds on.',
+              'The flag removes the pre-authentication step, so the KDC encrypts a response on demand for anyone who can name the account: the raw material AS-REP roasting feeds on.',
           },
         ],
       },
@@ -98,9 +98,9 @@ $krb5asrep$23$svc-report@CORP.QYVORA.LAB:6c4e1c9e...d82f$<snip>
 [*] Got AS-REP hash for appliance-sync (no pre-auth required):
 $krb5asrep$23$appliance-sync@CORP.QYVORA.LAB:91ab7740...c104$<snip>
 
-[*] 2 roastable accounts, 0 errors — all obtained unauthenticated`,
+[*] 2 roastable accounts, 0 errors: all obtained unauthenticated`,
         explanation:
-          'No credentials were used: the KDC answered each AS-REQ with material encrypted under the account\'s real password hash. Those `$krb5asrep$` blobs are the *attack* — offline guessing at whatever speed your hardware allows, against service accounts whose passwords are rarely rotated.',
+          'No credentials were used: the KDC answered each AS-REQ with material encrypted under the account\'s real password hash. Those `$krb5asrep$` blobs are the *attack*: offline guessing at whatever speed your hardware allows, against service accounts whose passwords are rarely rotated.',
         quiz: [
           {
             id: 'apath-asrep-1-q1',
@@ -113,7 +113,7 @@ $krb5asrep$23$appliance-sync@CORP.QYVORA.LAB:91ab7740...c104$<snip>
             ],
             correctIndex: 1,
             explanation:
-              'The blob is a one-way test vector under the account\'s key — guesses cost nothing, contact nothing, and never expire until the password changes.',
+              'The blob is a one-way test vector under the account\'s key: guesses cost nothing, contact nothing, and never expire until the password changes.',
           },
         ],
       },
@@ -123,10 +123,10 @@ $krb5asrep$23$appliance-sync@CORP.QYVORA.LAB:91ab7740...c104$<snip>
         command: `curl -s -X POST http://lab-attack-paths:8080/kdc/roastable \\
   -H 'Content-Type: application/json' \\
   -d '{"accounts":["svc-report","appliance-sync"],"attribute":"DONT_REQ_PREAUTH","asrep_returned":2}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
-          'The portal validates that you identified the roastable set through the directory attribute and actually retrieved AS-REP material for each. Submit the returned flag to complete the first M10 scenario — the fix side: clear `DONT_REQ_PREAUTH` on all but accounts whose legacy protocol truly requires it, then rotate those passwords.',
-        hint: 'Both named accounts must appear — one is not enough.',
+          'The portal validates that you identified the roastable set through the directory attribute and actually retrieved AS-REP material for each. Submit the returned flag to complete the first M10 scenario: the fix side: clear `DONT_REQ_PREAUTH` on all but accounts whose legacy protocol truly requires it, then rotate those passwords.',
+        hint: 'Both named accounts must appear: one is not enough.',
       },
     ],
   },
@@ -150,7 +150,7 @@ $krb5asrep$23$appliance-sync@CORP.QYVORA.LAB:91ab7740...c104$<snip>
       'Capture the flag by demonstrating the complete path',
     ],
     hints: [
-      'Passwords reused across hosts are the default, not the exception — test the recovered credential systematically.',
+      'Passwords reused across hosts are the default, not the exception: test the recovered credential systematically.',
       'Remote services worth testing in the lab: SMB (445), RDP (3389), WinRM (5985).',
       'The portal records completed chains at POST /path/complete.',
     ],
@@ -158,15 +158,15 @@ $krb5asrep$23$appliance-sync@CORP.QYVORA.LAB:91ab7740...c104$<snip>
       name: 'Priya Raghunathan',
       alias: 'One Password Everywhere',
       description:
-        'A platform engineer who set the same administrative password on the app server, the jump host, and the backup node — because her deployment script depended on it.',
+        'A platform engineer who set the same administrative password on the app server, the jump host, and the backup node, because her deployment script depended on it.',
     },
-    narrative: `> **Valkyrie:** "The second M10 exercise is lateral movement: the quiet middle of every enterprise breach. Access rarely starts with Domain Admins; it *arrives* there — one reused credential at a time, through services that were designed exactly to let one host authenticate to another."
+    narrative: `> **Valkyrie:** "The second M10 exercise is lateral movement: the quiet middle of every enterprise breach. Access rarely starts with Domain Admins; it *arrives* there: one reused credential at a time, through services that were designed exactly to let one host authenticate to another."
 
-Credential reuse turns a single foothold into a graph walk. Password-based auth between hosts (SMB, RDP, WinRM, SQL) means one recovered secret tests against every reachable endpoint. Each success is a hop; hops chain until the objective. None of the hops is an exploit — they are the protocols working as configured.
+Credential reuse turns a single foothold into a graph walk. Password-based auth between hosts (SMB, RDP, WinRM, SQL) means one recovered secret tests against every reachable endpoint. Each success is a hop; hops chain until the objective. None of the hops is an exploit, they are the protocols working as configured.
 
 ## Why This Keeps Happens
 
-Automation wants static credentials: scripts, services, scheduled tasks, and appliances store passwords so machines can authenticate as machines. When humans reuse those passwords interactively — or set one password "for the estate" — every host the credential touches becomes the same host to an attacker. Tiering (different credentials per tier) exists precisely to break this graph.
+Automation wants static credentials: scripts, services, scheduled tasks, and appliances store passwords so machines can authenticate as machines. When humans reuse those passwords interactively, or set one password "for the estate", every host the credential touches becomes the same host to an attacker. Tiering (different credentials per tier) exists precisely to break this graph.
 
 ## Attack Flow
 
@@ -182,9 +182,9 @@ Work the technique against the lab network and submit the flag with your complet
 [+] app-01 (10.80.0.20)   SMB    ACCEPT   (local Administrators)
 [+] jump-01 (10.80.0.30)  WinRM  ACCEPT   (Remote Management Users)
 [-] lab-attack-paths (10.80.0.10) SMB  REJECTED (domain policy)
-[*] 2 accepting hosts found — chain candidates: app-01, jump-01`,
+[*] 2 accepting hosts found: chain candidates: app-01, jump-01`,
         explanation:
-          'One credential, two accepting hosts: the platform engineer\'s reused password works on the application server over SMB and on the jump host over WinRM. Note the domain controller *rejected* it — tiering worked there, which is exactly why attackers move through the un-tiered middle instead of at the crown jewels.',
+          'One credential, two accepting hosts: the platform engineer\'s reused password works on the application server over SMB and on the jump host over WinRM. Note the domain controller *rejected* it: tiering worked there, which is exactly why attackers move through the un-tiered middle instead of at the crown jewels.',
         quiz: [
           {
             id: 'apath-lateral-1-q0',
@@ -197,7 +197,7 @@ Work the technique against the lab network and submit the flag with your complet
             ],
             correctIndex: 0,
             explanation:
-              'Each hop is sideways — authenticating from one host to another with a valid secret — until the accumulated path reaches higher privilege than the start.',
+              'Each hop is sideways: authenticating from one host to another with a valid secret, until the accumulated path reaches higher privilege than the start.',
           },
         ],
       },
@@ -207,13 +207,13 @@ Work the technique against the lab network and submit the flag with your complet
         command: `evil-winrm -i 10.80.0.20 -u svc-report -H <snip> \\
   -c 'hostname; whoami /groups | findstr /i "admin"'`,
         output: `Host: APP-01
-nt authority\\system? no — corp\\svc-report
+nt authority\\system? no: corp\\svc-report
 BUILTIN\\Administrators              Enabled group
-corp\\Domain Admins                  — not a member
+corp\\Domain Admins, not a member
 
-[+] foothold on app-01 established — 1 hop from start, objective not yet reached`,
+[+] foothold on app-01 established, 1 hop from start, objective not yet reached`,
         explanation:
-          'You are local Administrator on app-01 — enough to read its secrets and pivot, not enough to stop. The interesting material on a hop host is what it can authenticate *as* elsewhere: stored credentials, sessions, scheduled tasks. That is where the next hop\'s secret comes from.',
+          'You are local Administrator on app-01: enough to read its secrets and pivot, not enough to stop. The interesting material on a hop host is what it can authenticate *as* elsewhere: stored credentials, sessions, scheduled tasks. That is where the next hop\'s secret comes from.',
         quiz: [
           {
             id: 'apath-lateral-1-q1',
@@ -236,9 +236,9 @@ corp\\Domain Admins                  — not a member
         command: `curl -s -X POST http://lab-attack-paths:8080/path/complete \\
   -H 'Content-Type: application/json' \\
   -d '{"start":"foothold","hops":["app-01","jump-01"],"objective":"10.80.0.30","services":["smb","winrm"],"credential":"svc-report"}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
-          'The portal validates the chain — every hop must be a real edge with the right service and credential — then releases the flag. Submit it to complete the M10 attack-paths lab and the full QOSE lab coverage set.',
+          'The portal validates the chain: every hop must be a real edge with the right service and credential, then releases the flag. Submit it to complete the M10 attack-paths lab and the full QOSE lab coverage set.',
         hint: 'Both intermediate hosts must be listed in hop order, service per hop as probed.',
       },
     ],

@@ -11,11 +11,11 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'qyvora-common',
-  seoTitle: 'QYVORA-COMMON — The Shared Machine Contract',
+  seoTitle: 'QYVORA-COMMON: The Shared Machine Contract',
   seoDescription:
     'QYVORA-COMMON defines the minimum machine contract every QYVORA framework honours: identity blocks, a JSONL event envelope, canonical result and finding shapes, standard exit codes, and a conformance runner that verifies real binaries by shelling out to them. Three supporting repositories: qyvora-tui (shared CLI helpers v0.11.0; interactive session retired), qyvora-common (machine contract + conformance harness, reference-only), qyvora-dist (distribution definitions for all 14). Frameworks implement the contract natively without importing this module to maintain independence.',
   summary:
-    'QYVORA-COMMON is the layer that makes fourteen separate tools behave like one toolkit. It defines the minimum contract every framework honours — identity blocks, a shared JSONL event envelope, canonical result and finding shapes, standard exit codes and semver version rules — and ships a conformance runner that verifies a real binary against it. The frameworks do not import this module. Each implements the contract natively, and the runner shells out to the actual binary to check. Roughly 560 lines across three files (contract/contract.go 141 lines, conformance/runner.go 279 lines, cmd/ 139 lines), zero runtime dependencies. Frameworks covered: 14 (Amina, Anansi, TOHA3EE, Jabari, Aksum, Nzinga, Shaka, Sekhmet, Mansa, Amanirenas, Sundiata, Timbuktu, Kush, Imhotep).',
+    'QYVORA-COMMON is the layer that makes fourteen separate tools behave like one toolkit. It defines the minimum contract every framework honours: identity blocks, a shared JSONL event envelope, canonical result and finding shapes, standard exit codes and semver version rules, and ships a conformance runner that verifies a real binary against it. The frameworks do not import this module. Each implements the contract natively, and the runner shells out to the actual binary to check. Roughly 560 lines across three files (contract/contract.go 141 lines, conformance/runner.go 279 lines, cmd/ 139 lines), zero runtime dependencies. Frameworks covered: 14 (Amina, Anansi, TOHA3EE, Jabari, Aksum, Nzinga, Shaka, Sekhmet, Mansa, Amanirenas, Sundiata, Timbuktu, Kush, Imhotep).',
 
   sections: [
     {
@@ -36,7 +36,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'The reason is independence. A framework that imported the contract package would gain a version coupling to it — a change here would ripple into fourteen repositories. Native implementation means each tool can evolve its own internals while its machine-facing surface stays conformant, and the runner is what actually holds that surface honest.',
+          text: 'The reason is independence. A framework that imported the contract package would gain a version coupling to it: a change here would ripple into fourteen repositories. Native implementation means each tool can evolve its own internals while its machine-facing surface stays conformant, and the runner is what actually holds that surface honest.',
         },
         {
           kind: 'prose',
@@ -60,17 +60,17 @@ const doc: ToolDoc = {
             { label: 'Module', value: 'github.com/QYVORA/qyvora-common', mono: true },
             { label: 'Go directive', value: '1.26', mono: true },
             { label: 'Repository size', value: 'contract/contract.go 141 lines, conformance/runner.go 279 lines, cmd/ 139 lines', mono: true },
-            { label: 'Frameworks covered', value: '14 — every QYVORA tool binary', mono: true },
-            { label: 'Runtime dependencies', value: 'none — standard library only', mono: true },
+            { label: 'Frameworks covered', value: '14: every QYVORA tool binary', mono: true },
+            { label: 'Runtime dependencies', value: 'none: standard library only', mono: true },
             { label: 'Licence', value: 'No LICENSE file is committed', mono: true },
-            { label: 'README', value: 'None — the package documentation is the documentation', mono: true },
+            { label: 'README', value: 'None: the package documentation is the documentation', mono: true },
           ],
         },
         {
           kind: 'note',
           variant: 'info',
           title: 'A small repository on purpose',
-          text: 'Roughly 560 lines across three files, with no README, no LICENSE and no dependencies. If you are looking for somewhere to start reading the toolkit, this is the smallest complete file in it — contract/contract.go is a good fifteen minutes, and it tells you what every other tool is expected to look like from the outside.',
+          text: 'Roughly 560 lines across three files, with no README, no LICENSE and no dependencies. If you are looking for somewhere to start reading the toolkit, this is the smallest complete file in it: contract/contract.go is a good fifteen minutes, and it tells you what every other tool is expected to look like from the outside.',
         },
       ],
     },
@@ -148,7 +148,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'The type is called FindFinding',
-          text: 'The finding record type is named `FindFinding`, not `Finding`. That is not a typo in this page — it is the name in the source, and it exists to avoid colliding with the `Find` command vocabulary the frameworks share.',
+          text: 'The finding record type is named `FindFinding`, not `Finding`. That is not a typo in this page: it is the name in the source, and it exists to avoid colliding with the `Find` command vocabulary the frameworks share.',
         },
         {
           kind: 'subheading',
@@ -169,7 +169,7 @@ const doc: ToolDoc = {
           rows: [
             { code: '0', name: 'ExitSuccess', meaning: 'Success.' },
             { code: '1', name: 'ExitRuntime', meaning: 'Runtime failure during an otherwise valid run.' },
-            { code: '2', name: 'ExitUsage', meaning: 'Usage error — an unknown flag or command.' },
+            { code: '2', name: 'ExitUsage', meaning: 'Usage error: an unknown flag or command.' },
             { code: '3', name: 'ExitUnsupported', meaning: 'Unsupported or declined. Authorization declines use this code by convention.' },
             { code: '130', name: 'ExitInterrupted', meaning: 'Interrupted (128 + SIGINT).' },
           ],
@@ -205,11 +205,11 @@ type Result struct {
       blocks: [
         {
           kind: 'prose',
-          text: 'The runner never imports framework code. It builds each framework\'s real binary, executes it, and inspects what comes back — so a check exercises exactly what an orchestrator would see, not what the framework intends.',
+          text: 'The runner never imports framework code. It builds each framework\'s real binary, executes it, and inspects what comes back, so a check exercises exactly what an orchestrator would see, not what the framework intends.',
         },
         {
           kind: 'prose',
-          text: 'Discovery scans a directory for `qyvora-*` entries, excluding this repository, and keeps the ones it recognises. It then works out how to build each: `./cmd/<name>` when that directory holds non-test Go files, otherwise the repository root. That is why the three tools with root entry points — anansi, aksum and mansa — need no special handling.',
+          text: 'Discovery scans a directory for `qyvora-*` entries, excluding this repository, and keeps the ones it recognises. It then works out how to build each: `./cmd/<name>` when that directory holds non-test Go files, otherwise the repository root. That is why the three tools with root entry points: anansi, aksum and mansa, need no special handling.',
         },
         {
           kind: 'subheading',
@@ -233,7 +233,7 @@ type Result struct {
             },
             {
               term: 'unknown-cmd-exit-2',
-              detail: 'An unknown command exits 2 — but only where the CLI shape allows it to be told apart from a target positional.',
+              detail: 'An unknown command exits 2, but only where the CLI shape allows it to be told apart from a target positional.',
             },
             {
               term: 'capabilities',
@@ -264,14 +264,14 @@ type Result struct {
             { key: 'caps', label: 'Capabilities probed' },
           ],
           rows: [
-            { tool: 'aksum', version: 'version --format json', caps: 'No — documented gap' },
-            { tool: 'anansi', version: 'version -o json', caps: 'No — documented gap' },
-            { tool: 'toha3ee', version: 'version -o json', caps: 'No — documented gap' },
+            { tool: 'aksum', version: 'version --format json', caps: 'No: documented gap' },
+            { tool: 'anansi', version: 'version -o json', caps: 'No: documented gap' },
+            { tool: 'toha3ee', version: 'version -o json', caps: 'No: documented gap' },
             { tool: 'jabari', version: 'version -o json', caps: 'Yes' },
-            { tool: 'nzinga', version: 'version -o json', caps: 'No — documented gap' },
+            { tool: 'nzinga', version: 'version -o json', caps: 'No: documented gap' },
             { tool: 'mansa', version: 'version -o json', caps: 'Yes' },
-            { tool: 'shaka', version: 'version -o json', caps: 'No — documented gap' },
-            { tool: 'sekhmet', version: 'version -o json', caps: 'No — documented gap' },
+            { tool: 'shaka', version: 'version -o json', caps: 'No: documented gap' },
+            { tool: 'sekhmet', version: 'version -o json', caps: 'No: documented gap' },
             { tool: 'kush, amanirenas, sundiata, timbuktu, imhotep', version: 'version -o json', caps: 'Yes' },
             { tool: 'amina', version: 'version -o json', caps: 'Yes' },
           ],
@@ -286,7 +286,7 @@ type Result struct {
           kind: 'note',
           variant: 'info',
           title: 'SHAKA has a capabilities command but is not probed for one',
-          text: 'SHAKA documents both `shaka capabilities` and `shaka tools`. Its conformance descriptor has no CapJSON entry, so the check passes with the "documented gap" note rather than exercising the command. That is a gap in the descriptor, not an absence of the feature — and it is the kind of thing this repository exists to surface.',
+          text: 'SHAKA documents both `shaka capabilities` and `shaka tools`. Its conformance descriptor has no CapJSON entry, so the check passes with the "documented gap" note rather than exercising the command. That is a gap in the descriptor, not an absence of the feature, and it is the kind of thing this repository exists to surface.',
         },
         {
           kind: 'links',

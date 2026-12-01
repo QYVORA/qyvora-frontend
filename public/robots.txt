@@ -1,4 +1,4 @@
-# QYVORA — https://qyvora.org
+# QYVORA: https://qyvora.org
 #
 # Public marketing pages, tool documentation and blog posts are open to crawlers.
 # Everything below is either a student/dashboard surface or an auth flow; none of

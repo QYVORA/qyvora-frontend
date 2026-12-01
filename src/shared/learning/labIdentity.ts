@@ -54,7 +54,7 @@ const buildCurriculumLabRef = (
     kind: 'curriculum',
     id: `${source.id}:${module}:${room}`,
     title,
-    displayLabel: `Lab ${room} — ${title}`,
+    displayLabel: `Lab ${room}: ${title}`,
     badgeSlug,
     legacyRoomId: room,
     bootcampId: source.id,

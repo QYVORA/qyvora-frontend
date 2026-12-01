@@ -71,7 +71,7 @@ export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        aria-label={`${achievement.title} (${achievement.category}) — View details`}
+        aria-label={`${achievement.title} (${achievement.category}): View details`}
         aria-haspopup="dialog"
         aria-expanded={open}
         className={`relative flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${SIZES[size]} ${className}`}

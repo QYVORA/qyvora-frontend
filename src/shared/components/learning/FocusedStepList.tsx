@@ -56,7 +56,7 @@ function FocusedStepRow({ item, onSelect }: FocusedStepRowProps) {
       type="button"
       onClick={() => onSelect(item.index)}
       disabled={locked}
-      aria-label={`${String(item.number).padStart(2, '0')} ${item.title}${locked ? ` — ${statusText}` : ''}`}
+      aria-label={`${String(item.number).padStart(2, '0')} ${item.title}${locked ? `: ${statusText}` : ''}`}
       className={cn(
         'group w-full flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors min-h-[48px]',
         locked

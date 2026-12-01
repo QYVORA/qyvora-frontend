@@ -30,7 +30,7 @@ export const WEB_ACCESS_CONTROL_SCENARIOS: WebLabScenario[] = [
       'Capture the flag from the exposed document',
     ],
     hints: [
-      'You are authenticated as user 1042 — the id in the URL is the only thing separating you from another account.',
+      'You are authenticated as user 1042: the id in the URL is the only thing separating you from another account.',
       'IDs are sequential. Try the ids immediately around your own.',
       'The response body is the invoice; the flag sits in the invoice memo field.',
     ],
@@ -40,13 +40,13 @@ export const WEB_ACCESS_CONTROL_SCENARIOS: WebLabScenario[] = [
       description:
         'A backend engineer who shipped an invoice API with an object lookup and no ownership check, because "the frontend already hides the button".',
     },
-    narrative: `> **Valkyrie:** "Dana Whitfield shipped the Meridian billing portal in two sprints. The invoice endpoint looks the ID up by number and returns the document. There is an authentication check — you must be logged in — but there is no *authorisation* check. The server never asks whether the invoice is yours."
+    narrative: `> **Valkyrie:** "Dana Whitfield shipped the Meridian billing portal in two sprints. The invoice endpoint looks the ID up by number and returns the document. There is an authentication check: you must be logged in, but there is no *authorisation* check. The server never asks whether the invoice is yours."
 
-Access control has two halves and they are constantly confused: **authentication** ("who are you?") and **authorisation** ("are you allowed to touch this?"). Meridian gets the first half right and skips the second. That is **IDOR** — insecure direct object reference.
+Access control has two halves and they are constantly confused: **authentication** ("who are you?") and **authorisation** ("are you allowed to touch this?"). Meridian gets the first half right and skips the second. That is **IDOR**, insecure direct object reference.
 
 ## Why Sequential IDs Are the Worst Case
 
-When object ids are sequential integers, an attacker does not need to guess a secret — they only need to count. Your own invoice is \`1042\`; the next customer's is \`1043\`. The endpoint happily returns whatever you ask for.
+When object ids are sequential integers, an attacker does not need to guess a secret, they only need to count. Your own invoice is \`1042\`; the next customer's is \`1043\`. The endpoint happily returns whatever you ask for.
 
 ## Attack Flow
 
@@ -61,7 +61,7 @@ Read each step, then reproduce it against the live lab and submit the flag from 
   'http://lab-web-access-control:8080/invoices?id=1042'`,
         output: `{ "id": 1042, "owner": "you", "total": "1,240.00", "memo": "Q2 platform fees" }`,
         explanation:
-          'Your authenticated session returns your own invoice. The `id` is a plain sequential integer in a GET parameter — a textbook IDOR candidate. Note that the application does not use an unguessable reference like a UUID; the only barrier is the login check.',
+          'Your authenticated session returns your own invoice. The `id` is a plain sequential integer in a GET parameter: a textbook IDOR candidate. Note that the application does not use an unguessable reference like a UUID; the only barrier is the login check.',
         quiz: [
           {
             id: 'wac-idor-1-q0',
@@ -91,7 +91,7 @@ done`,
 { "id": 1043, "owner": "m.abara", "total": "12,600.00", "memo": "Security audit" }
 { "id": 1044, "owner": "you", "total": "410.00", "memo": "Support" }`,
         explanation:
-          'Every id resolves to a real invoice. Requests 1040, 1041 and 1043 belong to other customers and are returned in full. The server applies no ownership filter — it simply looks the record up by primary key.',
+          'Every id resolves to a real invoice. Requests 1040, 1041 and 1043 belong to other customers and are returned in full. The server applies no ownership filter: it simply looks the record up by primary key.',
         quiz: [
           {
             id: 'wac-idor-1-q1',
@@ -113,7 +113,7 @@ done`,
         instruction: 'Open the flagged invoice and capture the flag from its memo.',
         command: `curl -s -b 'session=',"$(cat session.txt)" \\
   'http://lab-web-access-control:8080/invoices?id=1047'`,
-        output: `{ "id": 1047, "owner": "admin", "total": "0.00", "memo": "<redacted — returned by the live lab>" }`,
+        output: `{ "id": 1047, "owner": "admin", "total": "0.00", "memo": "<redacted, returned by the live lab>" }`,
         explanation:
           'The admin invoice contains the lab flag in its `memo` field. The live container returns the real value here; the walkthrough redacts it on purpose so the flag never ships in the client bundle. Run the request against your connected lab, copy the flag, and submit it below.',
       },
@@ -123,7 +123,7 @@ done`,
     id: 'wac-bola-1',
     name: 'Fleetline Orders API',
     description:
-      'A REST API authorises on the token but resolves orders by id alone. Swap the id in a mobile API call to read another tenant\'s order — the API equivalent of IDOR, known as BOLA.',
+      'A REST API authorises on the token but resolves orders by id alone. Swap the id in a mobile API call to read another tenant\'s order: the API equivalent of IDOR, known as BOLA.',
     module: 'QOSE-M03',
     category: 'web-access-control',
     technique: 'BOLA (API1)',
@@ -139,7 +139,7 @@ done`,
       'Capture the flag hidden in the order metadata',
     ],
     hints: [
-      'The API uses a bearer token, not cookies — but it still resolves the order purely by id.',
+      'The API uses a bearer token, not cookies, but it still resolves the order purely by id.',
       'Order ids are sequential. The challenging part is that the response is JSON, so inspect the whole body, not just the status code.',
       'The flag is under the order metadata for the admin tenant order.',
     ],
@@ -149,9 +149,9 @@ done`,
       description:
         'An API lead who assumed that "valid token" meant "valid access", and wired the order service to look records up by id without a tenant filter.',
     },
-    narrative: `> **Valkyrie:** "Fleetline rebuilt billing as a REST API with bearer tokens. Priya Raman was proud of the auth middleware — every route rejects requests without a valid token. What she missed is that a valid token is not the same as *permission to this object*. The order service looks up by order id and never scopes the query to the tenant on the token."
+    narrative: `> **Valkyrie:** "Fleetline rebuilt billing as a REST API with bearer tokens. Priya Raman was proud of the auth middleware: every route rejects requests without a valid token. What she missed is that a valid token is not the same as *permission to this object*. The order service looks up by order id and never scopes the query to the tenant on the token."
 
-This is **BOLA** — Broken Object Level Authorisation, the number-one API risk. It is IDOR wearing a REST costume.
+This is **BOLA**, Broken Object Level Authorisation, the number-one API risk. It is IDOR wearing a REST costume.
 
 ## Why Tokens Make It Worse
 
@@ -170,7 +170,7 @@ Work the technique against the live lab and submit the flag from the admin order
   'http://lab-web-access-control:8080/api/v1/orders?limit=5'`,
         output: `{ "orders": [ { "id": 5510, "tenant": "your-co", "status": "paid" } ], "next": 5511 }`,
         explanation:
-          'The list endpoint is scoped correctly — it returns only your tenant\'s orders. This is deliberate: the bug is in the *single-object* route, not the collection route. Attackers enumerate objects precisely because list endpoints are safe and detail endpoints are not.',
+          'The list endpoint is scoped correctly: it returns only your tenant\'s orders. This is deliberate: the bug is in the *single-object* route, not the collection route. Attackers enumerate objects precisely because list endpoints are safe and detail endpoints are not.',
         quiz: [
           {
             id: 'wac-bola-1-q0',
@@ -221,7 +221,7 @@ order 5513 -> 404`,
         instruction: 'Read the admin tenant order and capture the flag.',
         command: `curl -s -H "Authorization: Bearer $TOKEN" \\
   'http://lab-web-access-control:8080/api/v1/orders/5512'`,
-        output: `{ "id": 5512, "tenant": "platform-admin", "status": "paid", "metadata": { "note": "<redacted — returned by the live lab>" } }`,
+        output: `{ "id": 5512, "tenant": "platform-admin", "status": "paid", "metadata": { "note": "<redacted, returned by the live lab>" } }`,
         explanation:
           'The admin order carries the lab flag in `metadata.note`. Against your connected lab this value is real; it is redacted here so no flag ever lives in the frontend. Submit it below to complete the scenario.',
       },

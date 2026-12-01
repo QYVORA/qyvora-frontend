@@ -10,7 +10,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'jabari',
-  seoTitle: 'JABARI — Android Security Assessment Framework',
+  seoTitle: 'JABARI: Android Security Assessment Framework',
   seoDescription:
     'Jabari is QYVORA\'s open-source framework for authorized Android device security assessment. It assesses a device connected over USB (via ADB) or a specific network-reachable address. Foundation implemented: core pipeline, rule engine (AND-001…AND-010, AND-012), evidence system, reporting, and offline static APK analysis. Runtime instrumentation planned. Transport abstraction supports USB (ADB), known-IP, and offline static (local APK file) targets. Authorization required for all assessments.',
   summary:
@@ -185,7 +185,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Evidence is hashed and attached to the finding, so the same observation produces the same hash on every run. That is what makes a JABARI report reproducible — a reader can confirm the evidence behind a finding rather than taking the finding on trust.',
+          text: 'Evidence is hashed and attached to the finding, so the same observation produces the same hash on every run. That is what makes a JABARI report reproducible: a reader can confirm the evidence behind a finding rather than taking the finding on trust.',
         },
         {
           kind: 'table',
@@ -250,7 +250,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'warning',
           title: 'The README understates the rule count',
-          text: 'The README describes the initial rule set as AND-001 … AND-007. The source registers eleven: AND-001 through AND-010 plus AND-012. AND-011 is absent from the source, so the ID sequence has a gap — the table above is what the binary actually evaluates, not what the README claims.',
+          text: 'The README describes the initial rule set as AND-001 … AND-007. The source registers eleven: AND-001 through AND-010 plus AND-012. AND-011 is absent from the source, so the ID sequence has a gap: the table above is what the binary actually evaluates, not what the README claims.',
         },
         {
           kind: 'subheading',

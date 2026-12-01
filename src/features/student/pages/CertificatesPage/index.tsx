@@ -27,13 +27,15 @@ import {
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import PageBody from '@/shared/components/layout/PageBody';
 import SEO from '@/shared/components/SEO';
-import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 
-const PROGRAMME_LOGO = { HPB: hpbLogo, QOSE: qoseLogo } as const;
+const PROGRAMME_LOGO = {
+  HPB: BOOTCAMP_BRANDING.hpb.logo,
+  QOSE: BOOTCAMP_BRANDING.qose.logo,
+} as const;
 const PROGRAMME_ALT = {
-  HPB: 'Hacker Protocol Bootcamp',
-  QOSE: 'QYVORA Offensive Security Engineer Bootcamp',
+  HPB: BOOTCAMP_BRANDING.hpb.logoAlt,
+  QOSE: BOOTCAMP_BRANDING.qose.logoAlt,
 } as const;
 
 const formatDate = (value: string): string => {
@@ -134,7 +136,7 @@ const CertificatesPage = () => {
             hideText
             kicker="Achievements"
             title="Certificates"
-            description="Your verifiable credentials — view, verify and download each certificate of completion."
+            description="Your verifiable credentials: view, verify and download each certificate of completion."
           />
 
           {error ? (

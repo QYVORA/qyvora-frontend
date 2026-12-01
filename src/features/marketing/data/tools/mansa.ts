@@ -9,7 +9,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'mansa',
-  seoTitle: 'MANSA — Wireless security assessment framework',
+  seoTitle: 'MANSA: Wireless security assessment framework',
   seoDescription:
     'Mansa is QYVORA\'s open-source framework for authorized wireless security assessment. It discovers and enumerates wireless access points and stations, analyzes WLAN security configurations, and produces evidence-backed findings with transparent risk scoring. Mansa runs as both a one-shot CLI and a shared interactive console with identical commands.',
   summary:
@@ -24,7 +24,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'Mansa is a WLAN assessment framework, not a Wi-Fi scanner. Scanning, enumeration and station observation feed a rule engine that reasons about encryption, access-point configuration and radio conditions — the findings are analysis, not a list of SSIDs.',
+          text: 'Mansa is a WLAN assessment framework, not a Wi-Fi scanner. Scanning, enumeration and station observation feed a rule engine that reasons about encryption, access-point configuration and radio conditions: the findings are analysis, not a list of SSIDs.',
         },
         {
           kind: 'prose',
@@ -63,7 +63,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'The event log is an exact trace',
-          text: 'At every stage Mansa appends to the session\'s Stages slice, so the stored event log and stage list always match what actually ran. Each stage emits stage.started on entry and stage.completed on success — or stage.completed at level error on failure. A successful `assess --sim` produces exactly 17 events, starting with scan.started and ending with the report stage.',
+          text: 'At every stage Mansa appends to the session\'s Stages slice, so the stored event log and stage list always match what actually ran. Each stage emits stage.started on entry and stage.completed on success, or stage.completed at level error on failure. A successful `assess --sim` produces exactly 17 events, starting with scan.started and ending with the report stage.',
         },
       ],
     },
@@ -97,7 +97,7 @@ const doc: ToolDoc = {
             { label: 'Module', value: 'github.com/QYVORA/qyvora-mansa', mono: true },
             { label: 'Binary', value: 'mansa', mono: true },
             { label: 'Canonical entry point', value: 'main.go (root)', mono: true },
-            { label: 'Duplicate entry point', value: 'cmd/mansa/main.go — byte-for-byte equivalent, unused by the Makefile', mono: true },
+            { label: 'Duplicate entry point', value: 'cmd/mansa/main.go: byte-for-byte equivalent, unused by the Makefile', mono: true },
             { label: 'Licence', value: 'MIT (LICENSE and NOTICE committed)', mono: true },
             { label: 'Build flags', value: '-trimpath -ldflags "-s -w" with version injected', mono: true },
           ],
@@ -106,7 +106,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'There are two main.go files',
-          text: 'The repository has a root main.go and a cmd/mansa/main.go. Both call cli.Execute() and both compile; the Makefile builds the root one. If you are reading the source to understand the entry point, read the root file — the cmd/ copy is a leftover and its package comment is slightly out of date.',
+          text: 'The repository has a root main.go and a cmd/mansa/main.go. Both call cli.Execute() and both compile; the Makefile builds the root one. If you are reading the source to understand the entry point, read the root file: the cmd/ copy is a leftover and its package comment is slightly out of date.',
         },
         {
           kind: 'subheading',
@@ -197,7 +197,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'Why --sim is the default recommendation',
-          text: 'Simulation mode is fully deterministic — two runs with the same interface produce identical access points, stations, observations and findings. It is authorized by default, works offline, and needs no radio. That makes it the right mode for learning the tool, for CI, and for scripted smoke tests. Use live mode when you are assessing a real environment you are authorized to test.',
+          text: 'Simulation mode is fully deterministic: two runs with the same interface produce identical access points, stations, observations and findings. It is authorized by default, works offline, and needs no radio. That makes it the right mode for learning the tool, for CI, and for scripted smoke tests. Use live mode when you are assessing a real environment you are authorized to test.',
         },
       ],
     },
@@ -214,7 +214,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Live capture is delegated to `iw` rather than implemented in Go. That keeps the framework out of monitor-mode and raw-packet territory: the binary shells out, and the rules operate on normalized data. Simulation mode substitutes a fixed dataset at the same boundary, which is exactly why the rules cannot tell the two apart — and why they are testable without hardware.',
+          text: 'Live capture is delegated to `iw` rather than implemented in Go. That keeps the framework out of monitor-mode and raw-packet territory: the binary shells out, and the rules operate on normalized data. Simulation mode substitutes a fixed dataset at the same boundary, which is exactly why the rules cannot tell the two apart, and why they are testable without hardware.',
         },
         {
           kind: 'prose',
@@ -244,7 +244,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'Twenty-one rules ship in the box. They fall into three groups: encryption and authentication posture, access-point configuration, and radio-environment conditions — with a fourth, smaller set covering observed station behaviour.',
+          text: 'Twenty-one rules ship in the box. They fall into three groups: encryption and authentication posture, access-point configuration, and radio-environment conditions, with a fourth, smaller set covering observed station behaviour.',
         },
         {
           kind: 'table',
@@ -281,13 +281,13 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'The ID sequence has gaps',
-          text: 'WLAN-019 and WLAN-022 through WLAN-029 are not registered. The IDs are stable identifiers rather than an index, so a gap in the sequence is expected — it does not indicate a missing rule.',
+          text: 'WLAN-019 and WLAN-022 through WLAN-029 are not registered. The IDs are stable identifiers rather than an index, so a gap in the sequence is expected: it does not indicate a missing rule.',
         },
         {
           kind: 'note',
           variant: 'info',
           title: 'WLAN-021 and WLAN-011 are not the same finding',
-          text: 'WLAN-011 reports overlapping 2.4 GHz channels between specific access points — an interference problem. WLAN-021 reports a dense 2.4 GHz deployment — a capacity and planning problem. They can fire together, and they have different remediations.',
+          text: 'WLAN-011 reports overlapping 2.4 GHz channels between specific access points: an interference problem. WLAN-021 reports a dense 2.4 GHz deployment, a capacity and planning problem. They can fire together, and they have different remediations.',
         },
         {
           kind: 'subheading',

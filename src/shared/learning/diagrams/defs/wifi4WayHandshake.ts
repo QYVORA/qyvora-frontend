@@ -66,7 +66,7 @@ export const wifi4WayHandshakeDiagram: DiagramDefinition = {
       {
         id: 'm4',
         duration: 1000,
-        description: '4 · Client confirms — encryption is now active.',
+        description: '4 · Client confirms: encryption is now active.',
         actions: [
           { type: 'node-state-change', nodeId: 'client', state: 'success' },
           { type: 'node-state-change', nodeId: 'ap', state: 'success' },

@@ -173,7 +173,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
     if (context?.type === 'lab') {
       initial.push({
         type: 'system',
-        text: context.config?.notice ?? 'Simulated lab environment — commands run locally; no real OS isolation.',
+        text: context.config?.notice ?? 'Simulated lab environment: commands run locally; no real OS isolation.',
       });
     }
 

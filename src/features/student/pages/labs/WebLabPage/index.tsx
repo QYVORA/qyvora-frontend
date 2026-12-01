@@ -66,7 +66,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
         {
           index: 1,
           number: 2,
-          title: `Target — ${activeScenario.name}`,
+          title: `Target: ${activeScenario.name}`,
           isActive: activeIndex === 1,
           isCompleted: true,
         },
@@ -228,7 +228,7 @@ const WebLabPage: React.FC<WebLabPageProps> = ({
             <WalkthroughStep
               stepIndex={(activeScenario.steps).length + 1}
               title="Mission Debrief"
-              narrative={`## ${activeScenario.technique} Complete\n\nYou successfully executed the **${activeScenario.technique}** technique against ${activeScenario.name}.\n\n### Key Takeaways\n\n${activeScenario.objectives.map((o) => `- ${o}`).join('\n')}\n\n### What to Remember\n\nEvery finding follows the same discipline: understand, discover, validate, exploit in the lab, collect evidence, and report. The flag you captured proves the exploit worked — now write it up as you would in a real assessment.`}
+              narrative={`## ${activeScenario.technique} Complete\n\nYou successfully executed the **${activeScenario.technique}** technique against ${activeScenario.name}.\n\n### Key Takeaways\n\n${activeScenario.objectives.map((o) => `- ${o}`).join('\n')}\n\n### What to Remember\n\nEvery finding follows the same discipline: understand, discover, validate, exploit in the lab, collect evidence, and report. The flag you captured proves the exploit worked: now write it up as you would in a real assessment.`}
               reflection={`What did you learn about ${activeScenario.technique}? How would you defend against it?`}
               isLocked={!allDone}
               isCompleted={allDone}

@@ -304,7 +304,7 @@ Confirm our current privileges, hunt for SUID binaries, then abuse the one Marcu
               'The binary runs in a sandboxed environment',
             ],
             correctIndex: 0,
-            explanation: 'SUID (Set User ID) makes a binary run with the file owner\'s permissions — that is how passwd lets regular users write to /etc/shadow.',
+            explanation: 'SUID (Set User ID) makes a binary run with the file owner\'s permissions, that is how passwd lets regular users write to /etc/shadow.',
           },
           {
             id: 'kc-int-phase-4-q2',

@@ -22,8 +22,7 @@
  * The values below are the links configured for each programme.
  */
 
-import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 
 const envUrl = (value: unknown): string | undefined => {
@@ -142,15 +141,15 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     overview:
       'A beginner-focused cybersecurity training programme that teaches participants to think like security professionals through structured learning, practical exercises and guided problem solving. HPB is built on one principle: understand systems before learning tools.',
     audience:
-      'Beginners and early-stage learners with no prior security background. No tool experience is assumed — the programme starts from how systems, networks and web technologies actually work.',
+      'Beginners and early-stage learners with no prior security background. No tool experience is assumed: the programme starts from how systems, networks and web technologies actually work.',
     status: 'open',
     statusLabel: 'Open for enrollment',
     statusNote:
       'HPB is running. Enrollment is available and the curriculum is live.',
-    logo: hpbLogo,
+    logo: BOOTCAMP_BRANDING.hpb.logo,
     logoWidth: LOGO_SIZE.width,
     logoHeight: LOGO_SIZE.height,
-    logoAlt: 'Hacker Protocol Bootcamp logo',
+    logoAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
     facts: [
       { label: 'Level', value: 'Beginner' },
       { label: 'Duration', value: '6 weeks' },
@@ -163,7 +162,7 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
       'Observation skills, problem solving and analytical reasoning',
       'Computer networking, DNS, IP addressing and reconnaissance',
       'Linux and terminal mastery',
-      'Web and backend systems — HTTP, authentication and APIs',
+      'Web and backend systems: HTTP, authentication and APIs',
       'Psychology and social engineering',
     ],
     phases: [
@@ -180,7 +179,7 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
       {
         title: 'Linux & Terminal Mastery',
         summary:
-          'File systems, user management, permissions, processes and command-line navigation — cd, ls, cat, chmod and ps.',
+          'File systems, user management, permissions, processes and command-line navigation: cd, ls, cat, chmod and ps.',
       },
       {
         title: 'Web & Backend Systems',
@@ -204,7 +203,7 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     path: '/qose',
     tagline: 'Three months from Hacker Protocol Bootcamp foundations to structured, authorized assessment work.',
     overview:
-      'A practical-first offensive security programme that turns Hacker Protocol Bootcamp graduates into entry-level offensive-security practitioners capable of conducting structured, authorized security assessments. QOSE is not HPB 2.0 — it begins where HPB ends, with one premise: you know the tools, now learn how to conduct an engagement.',
+      'A practical-first offensive security programme that turns Hacker Protocol Bootcamp graduates into entry-level offensive-security practitioners capable of conducting structured, authorized security assessments. QOSE is not HPB 2.0: it begins where HPB ends, with one premise: you know the tools, now learn how to conduct an engagement.',
     audience:
       'Learners who have completed the Hacker Protocol Bootcamp or hold equivalent grounding in the Linux terminal, networking, scripting, reconnaissance, web security, OSINT and basic privilege escalation. Delivery is online, on Kali Linux with VMs and containerized labs.',
     // The published window remains reporting metadata; registration is open
@@ -212,10 +211,10 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     get status() { return getQoseRegistrationState().status; },
     get statusLabel() { return getQoseRegistrationState().statusLabel; },
     get statusNote() { return getQoseRegistrationState().statusNote; },
-    logo: qoseLogo,
+    logo: BOOTCAMP_BRANDING.qose.logo,
     logoWidth: LOGO_SIZE.width,
     logoHeight: LOGO_SIZE.height,
-    logoAlt: 'QYVORA Offensive Security Engineer Bootcamp logo',
+    logoAlt: BOOTCAMP_BRANDING.qose.logoAlt,
     facts: [
       { label: 'Registration', value: 'Grace period open · deadline 14 Dec 2026' },
       { label: 'Classes begin', value: '1 December 2026' },
@@ -225,7 +224,7 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
       { label: 'Prerequisite', value: 'Hacker Protocol Bootcamp' },
     ],
     covers: [
-      'Offensive security operations — engagement lifecycle, scope, authorization and rules of engagement',
+      'Offensive security operations: engagement lifecycle, scope, authorization and rules of engagement',
       'Professional reconnaissance and attack-surface mapping',
       'Web application security',
       'Network and systems security',

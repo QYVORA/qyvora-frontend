@@ -9,7 +9,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'shaka',
-  seoTitle: 'SHAKA — Windows / Active Directory Security Assessment Framework',
+  seoTitle: 'SHAKA: Windows / Active Directory Security Assessment Framework',
   seoDescription:
     'SHAKA is QYVORA\'s open-source framework for authorized Microsoft Active Directory / Windows security assessment. It discovers a domain and its domain controllers, enumerates directory objects, models relationships as a graph, analyzes authentication and trust configuration, produces security findings backed by evidence, scores risk, and renders evidence-driven reports. The framework is directory-centric and deliberately disciplined: it assesses only the authorized target environment, requires explicit authorization for live targets, and ships a deterministic offline demo (--sim).',
   summary:
@@ -28,13 +28,13 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'The output is a relationship graph plus a set of findings. The graph is the primary artifact — users, groups, computers, OUs and trusts as typed nodes, membership and trust as edges — because most directory findings are properties of the graph, not of a single object. A user is not misconfigured in isolation; they are misconfigured *relative to what they can reach*.',
+          text: 'The output is a relationship graph plus a set of findings. The graph is the primary artifact: users, groups, computers, OUs and trusts as typed nodes, membership and trust as edges, because most directory findings are properties of the graph, not of a single object. A user is not misconfigured in isolation; they are misconfigured *relative to what they can reach*.',
         },
         {
           kind: 'note',
           variant: 'warning',
           title: 'What SHAKA is not',
-          text: 'Not a mass scanner — scope is one specified domain plus the trusts that domain declares. Not an unauthorized-access tool — every run passes an authorization gate and there is no command path that proceeds without one. Not an exploitation framework — the foundation release is read-only discovery, enumeration and analysis.',
+          text: 'Not a mass scanner: scope is one specified domain plus the trusts that domain declares. Not an unauthorized-access tool, every run passes an authorization gate and there is no command path that proceeds without one. Not an exploitation framework, the foundation release is read-only discovery, enumeration and analysis.',
         },
         {
           kind: 'subheading',
@@ -61,7 +61,7 @@ const doc: ToolDoc = {
             {
               name: 'CORRELATE',
               detail:
-                'Complete the relationship graph — nodes, edges and trusts. Every edge is derived from evidence, never manufactured.',
+                'Complete the relationship graph: nodes, edges and trusts. Every edge is derived from evidence, never manufactured.',
             },
             {
               name: 'ANALYZE',
@@ -169,7 +169,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Every one-shot command is available in the console, and the console is not a separate feature set — the two modes share the same command tree. `assess`, `findings`, `graph`, `report`, `help` and `exit` all work identically either way.',
+          text: 'Every one-shot command is available in the console, and the console is not a separate feature set: the two modes share the same command tree. `assess`, `findings`, `graph`, `report`, `help` and `exit` all work identically either way.',
         },
         {
           kind: 'subheading',
@@ -183,7 +183,7 @@ const doc: ToolDoc = {
             { term: 'enumerate', detail: 'Run discovery and enumeration for a target.' },
             { term: 'analyze', detail: 'Run the rule engine and attack-path analysis over a saved session.' },
             { term: 'report', detail: 'Re-render the report from a saved session at any time.' },
-            { term: 'graph', detail: 'Inspect the relationship graph — nodes, edges, shortest paths.' },
+            { term: 'graph', detail: 'Inspect the relationship graph: nodes, edges, shortest paths.' },
             { term: 'findings', detail: 'List findings from the current or a saved session.' },
             { term: 'target', detail: 'Manage targets: add, list, select, remove.' },
             { term: 'tools', detail: 'List available tools with risk and authorization metadata.' },
@@ -233,7 +233,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'The design separates transport from analysis. `internal/directory` wraps LDAP — connection, bind, search, paging, normalization — so the pipeline never imports an LDAP library directly. `internal/ldap` underneath is a hand-rolled LDAP/BER client. Swapping the directory backend means implementing one interface, not rewriting six stages.',
+          text: 'The design separates transport from analysis. `internal/directory` wraps LDAP: connection, bind, search, paging, normalization, so the pipeline never imports an LDAP library directly. `internal/ldap` underneath is a hand-rolled LDAP/BER client. Swapping the directory backend means implementing one interface, not rewriting six stages.',
         },
         {
           kind: 'prose',
@@ -245,7 +245,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Risk scoring is transparent: severity × confidence × exposure, computed per finding and per target. No learned model, no black box — the inputs are visible in the finding itself, so a reader can disagree with a score without guessing why.',
+          text: 'Risk scoring is transparent: severity × confidence × exposure, computed per finding and per target. No learned model, no black box: the inputs are visible in the finding itself, so a reader can disagree with a score without guessing why.',
         },
         {
           kind: 'table',
@@ -282,7 +282,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'Eighteen rules ship in the box, split across two prefixes. All eighteen are defined in `internal/rules/builtin/builtin.go` and are deterministic — the same directory always produces the same findings.',
+          text: 'Eighteen rules ship in the box, split across two prefixes. All eighteen are defined in `internal/rules/builtin/builtin.go` and are deterministic: the same directory always produces the same findings.',
         },
         {
           kind: 'table',
@@ -316,7 +316,7 @@ const doc: ToolDoc = {
           kind: 'note',
           variant: 'info',
           title: 'ADM-001 and ADM-014 are not duplicates',
-          text: 'ADM-001 catches direct privileged membership, including the adminCount attribute on users. ADM-014 catches the same condition reached indirectly — a user nested inside a group that is itself nested inside a privileged group. Direct and transitive privilege are separate findings, because the remediation differs: one is an ACL question, the other a group-hygiene question.',
+          text: 'ADM-001 catches direct privileged membership, including the adminCount attribute on users. ADM-014 catches the same condition reached indirectly: a user nested inside a group that is itself nested inside a privileged group. Direct and transitive privilege are separate findings, because the remediation differs: one is an ACL question, the other a group-hygiene question.',
         },
         {
           kind: 'subheading',

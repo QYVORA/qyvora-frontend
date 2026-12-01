@@ -109,7 +109,7 @@ const TemplatesPage: React.FC = () => {
           Certificate Templates
         </h1>
         <p className="mt-2 text-text-secondary">
-          Two certificate templates ship with the platform — QOSE and HPB. Configure the active
+          Two certificate templates ship with the platform: QOSE and HPB. Configure the active
           template and preview it live, or show both side by side.
         </p>
       </div>
@@ -193,8 +193,8 @@ const TemplatesPage: React.FC = () => {
               value={orientation}
               onChange={(e) => setOrientation(e.target.value as 'portrait' | 'landscape')}
               options={[
-                { value: 'landscape', label: 'Landscape — US Letter 11 × 8.5 in (Recommended)' },
-                { value: 'portrait', label: 'Portrait — US Letter 8.5 × 11 in' },
+                { value: 'landscape', label: 'Landscape: US Letter 11 × 8.5 in (Recommended)' },
+                { value: 'portrait', label: 'Portrait: US Letter 8.5 × 11 in' },
               ]}
             />
           </div>

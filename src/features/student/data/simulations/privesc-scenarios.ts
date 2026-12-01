@@ -63,7 +63,7 @@ Start by listing files and checking where you are. The filesystem tells the stor
           title: 'Chapter 2: The Rogue Binary',
           narrative: `> **Valkyrie:** "Good recon. Now let's dig deeper. The admin notes mention a tool called 'find' with SUID permissions."
 
-**SUID (Set User ID)** is a special permission bit. When a binary has SUID set, it runs with the privileges of the **file owner** — not the user who executed it. That's why the standard \`passwd\` command can modify the root-owned shadow file: it runs as root even when a normal user invokes it.
+**SUID (Set User ID)** is a special permission bit. When a binary has SUID set, it runs with the privileges of the **file owner**, not the user who executed it. That's why the standard \`passwd\` command can modify the root-owned shadow file: it runs as root even when a normal user invokes it.
 
 Dr. Vasquez was clever, she used a legitimate tool as her backdoor. SUID binaries are dangerous when misconfigured, because they hand an unprivileged user a way to run code as root. If \`find\` has the SUID bit set and is owned by root, any command we pass to it, including one we choose, executes as root.
 

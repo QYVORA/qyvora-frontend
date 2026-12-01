@@ -1,5 +1,5 @@
 /**
- * sw.js — QYVORA service worker
+ * sw.js: QYVORA service worker
  *
  * Caching model (see docs/PWA.md):
  *   - App shell precached on install so a cold offline start can boot the SPA.
@@ -20,8 +20,8 @@
  * *behaviour* changes without a rebuild.
  */
 
-// Both values below are rewritten at build time by vite-plugin-sw-precache.ts —
-// the dev defaults keep this file valid JavaScript when served unprocessed.
+// Both values below are rewritten at build time by vite-plugin-sw-precache.ts.
+// The dev defaults keep this file valid JavaScript when served unprocessed.
 const CACHE_VERSION = 'dev';
 const BUILD_ASSETS = [];
 const SHELL_CACHE = `qyvora-shell-${CACHE_VERSION}`;
@@ -34,7 +34,7 @@ const SHELL_URL = '/index.html';
 /** Network-only prefixes: dynamic, authenticated, or revalidation-sensitive. */
 const NETWORK_ONLY_PREFIXES = ['/api/', '/uploads/'];
 
-/** Never cached — the worker script and manifest must always be revalidated. */
+/** Never cached: the worker script and manifest must always be revalidated. */
 const NETWORK_ONLY_PATHS = new Set(['/sw.js', '/manifest.webmanifest', OFFLINE_URL]);
 
 /** App shell: everything needed to boot the SPA while offline. */
@@ -54,7 +54,7 @@ const PRECACHE_URLS = [
   ...BUILD_ASSETS,
 ];
 
-/** Navigation network timeout — fall back to cache rather than hang. */
+/** Navigation network timeout: fall back to cache rather than hang. */
 const NAV_TIMEOUT_MS = 4000;
 
 self.addEventListener('install', (event) => {
@@ -67,7 +67,7 @@ self.addEventListener('install', (event) => {
           try {
             await cache.put(url, await fetch(url, { cache: 'reload' }));
           } catch {
-            /* asset unavailable at install time — runtime caching will pick it up */
+            /* asset unavailable at install time: runtime caching will pick it up */
           }
         })
       );
@@ -98,7 +98,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Cross-origin (Google Fonts, etc.) — leave it to the network and the HTTP cache.
+  // Cross-origin (Google Fonts, etc.): leave it to the network and the HTTP cache.
   if (url.origin !== self.location.origin) return;
 
   const { pathname } = url;
@@ -117,7 +117,7 @@ self.addEventListener('fetch', (event) => {
 /**
  * Navigation: network-first with a timeout, then the cached app shell, then the
  * offline page. Serving the shell (rather than the last HTML document) keeps the
- * SPA alive offline — the client router owns the route.
+ * SPA alive offline: the client router owns the route.
  */
 async function handleNavigation(request) {
   try {
@@ -159,7 +159,7 @@ async function staleWhileRevalidate(request) {
     (await caches.match(request, { cacheName: RUNTIME_CACHE }));
 
   // `.catch` here is what keeps a failed refresh from surfacing as an
-  // unhandled rejection — the cached response is already on its way to the page.
+  // unhandled rejection: the cached response is already on its way to the page.
   const refresh = fetch(request)
     .then(async (response) => {
       if (response && response.ok && response.type === 'basic') {

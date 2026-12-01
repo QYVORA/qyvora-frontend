@@ -68,7 +68,7 @@ const toStatusLevel = (value: unknown): StatusLevel =>
   value === 'operational' || value === 'degraded' || value === 'outage' ? value : 'unknown';
 
 const formatDateTime = (value: string | null) => {
-  if (!value) return '—';
+  if (!value) return 'N/A';
   return new Date(value).toLocaleString('en-GB', {
     dateStyle: 'medium',
     timeStyle: 'short',

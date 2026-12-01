@@ -8,7 +8,7 @@ export const LESSONS: Lesson[] = [
     l('wc-1', 'Command Prompt vs PowerShell',
       `Windows has two command-line interfaces: **Command Prompt (CMD)** and **PowerShell**. CMD is the traditional tool, while PowerShell is more modern and powerful. Understanding both is essential, the vast majority of enterprise environments run Windows, from corporate offices to government agencies. If you want to work in cybersecurity or IT, Windows command-line skills are non-negotiable.
 
-**Why the command line matters for security:** GUIs are great for everyday tasks, but the command line gives you direct access to the operating system's internals. Many security tools, penetration testing frameworks, and automation scripts operate through the command line. When you're doing incident response or forensics, you often can't rely on a graphical interface — you need to know the commands by heart.
+**Why the command line matters for security:** GUIs are great for everyday tasks, but the command line gives you direct access to the operating system's internals. Many security tools, penetration testing frameworks, and automation scripts operate through the command line. When you're doing incident response or forensics, you often can't rely on a graphical interface: you need to know the commands by heart.
 
 **Key differences from Linux:** If you've used Linux, you'll notice some important differences right away. Windows uses **drive letters** (like \`C:\`, \`D:\`) instead of a single root directory \`/\`. Paths use **backslashes** (\`\\\`) instead of forward slashes (\`/\`). For example, a file path on Windows looks like \`C:\\Users\\YourName\\Desktop\\file.txt\` while on Linux it would be \`/home/user/Desktop/file.txt\`.
 
@@ -170,7 +170,7 @@ The \`| findstr\` command is CMD's equivalent of \`grep\`. It filters text outpu
 
 **Why automation matters in security:** When you're performing a penetration test or responding to an incident, you often need to run the same sequence of commands repeatedly. Writing them into a script ensures you don't forget a step, can reproduce your actions for documentation, and can execute them quickly under pressure.
 
-**Understanding batch file structure:** A batch file is simply a text file with a \`.bat\` extension containing CMD commands that execute in order, line by line. The \`@echo off\` line at the top prevents the commands themselves from being printed — only the output shows. This makes the script output cleaner and easier to read.
+**Understanding batch file structure:** A batch file is simply a text file with a \`.bat\` extension containing CMD commands that execute in order, line by line. The \`@echo off\` line at the top prevents the commands themselves from being printed, only the output shows. This makes the script output cleaner and easier to read.
 
 Create a file called \`scan.bat\`:
 
@@ -213,9 +213,9 @@ Scripting turns manual tasks into automated workflows, a core skill for any Wind
     l('wc-6', 'PowerShell Deep Dive',
       `PowerShell is far more powerful than CMD because it works with **objects** instead of plain text. When CMD gives you a line of text, PowerShell gives you a structured object with properties and methods that you can filter, sort, and manipulate programmatically. This makes PowerShell the preferred tool for system administration, automation, and security operations.
 
-**When to use PowerShell vs CMD:** Use CMD for quick, simple commands where you just need text output. Use PowerShell when you need to process data — filtering lists, generating reports, or automating complex tasks. In security work, PowerShell is essential for log analysis, incident response, and building sophisticated tools.
+**When to use PowerShell vs CMD:** Use CMD for quick, simple commands where you just need text output. Use PowerShell when you need to process data: filtering lists, generating reports, or automating complex tasks. In security work, PowerShell is essential for log analysis, incident response, and building sophisticated tools.
 
-**The basics — CMD compatibility:**
+**The basics, CMD compatibility:**
 \`\`\`powershell
 # These work in both CMD and PowerShell
 dir
@@ -241,7 +241,7 @@ Get-Content          # Also: cat, type
 
 The **Verb-Noun naming convention** is PowerShell's signature feature. Every cmdlet follows the pattern \`Verb-Noun\`, the verb tells you what action is being performed (Get, Set, Start, Stop), and the noun tells you what object it acts on (Process, Service, ChildItem). Once you learn this pattern, you can predict the name of commands you've never used before. For example, if you know \`Get-Service\` lists services, you can guess that \`Stop-Service\` stops them.
 
-**Working with objects — PowerShell's superpower:**
+**Working with objects, PowerShell's superpower:**
 \`\`\`powershell
 # Get processes, filter, and format
 Get-Process | Where-Object CPU -gt 10 | Sort-Object CPU -Descending
@@ -256,7 +256,7 @@ Get-Process | Export-Csv processes.csv
 Get-Service | ConvertTo-Html -Property Name, Status > services.html
 \`\`\`
 
-**Filtering and selecting — build up from simple to complex:**
+**Filtering and selecting, build up from simple to complex:**
 \`\`\`powershell
 # Simple: get all running services
 Get-Service | Where-Object Status -eq "Running"
@@ -303,7 +303,7 @@ Add-Content -Path C:\\temp\\targets.txt -Value "192.168.1.2"
 
 > **Why this matters for hacking:** PowerShell's object-oriented nature makes it far more powerful than CMD for security operations. Where CMD gives you text that you must parse with \`findstr\`, PowerShell gives you objects you can filter, sort, and export with built-in cmdlets. The \`Get-Process | Where-Object\` pattern is the equivalent of \`tasklist | findstr\` but with structured data, you can sort by memory, filter by CPU, and export to CSV or HTML for reports. The Remote PowerShell (\`Enter-PSSession\`) capability allows managing remote machines, which is essential for incident response across an enterprise network. Understanding PowerShell is a prerequisite for modern Windows security work.
 
-**Mini-challenge:** (Conceptual — requires Windows.) The Verb-Noun naming convention (\`Get-Process\`, \`Stop-Service\`, \`Set-Location\`) lets you predict command names. Try: if \`Get-Service\` lists services and \`Stop-Service\` stops one, what do you think \`Start-Service\` does? This pattern recognition accelerates learning PowerShell. On Linux, install PowerShell Core: \`sudo apt install powershell\`.
+**Mini-challenge:** (Conceptual, requires Windows.) The Verb-Noun naming convention (\`Get-Process\`, \`Stop-Service\`, \`Set-Location\`) lets you predict command names. Try: if \`Get-Service\` lists services and \`Stop-Service\` stops one, what do you think \`Start-Service\` does? This pattern recognition accelerates learning PowerShell. On Linux, install PowerShell Core: \`sudo apt install powershell\`.
 
 **Practical progression:**
 \`\`\`powershell
@@ -328,7 +328,7 @@ Import-Csv big-processes.csv
     l('wc-7', 'Windows Service & Process Management',
       `Managing services and processes is critical for understanding what's running on a Windows system. Every program that executes on Windows is a process, and many of those processes are Windows services, background programs that start with the system and run without user interaction.
 
-**Why understanding processes matters for security:** Malware often hides among legitimate processes or registers itself as a Windows service to maintain persistence — meaning it automatically restarts after a reboot. By understanding how processes and services work, you can identify suspicious activity, detect unauthorized software, and understand how an attacker might maintain access to a compromised system.
+**Why understanding processes matters for security:** Malware often hides among legitimate processes or registers itself as a Windows service to maintain persistence, meaning it automatically restarts after a reboot. By understanding how processes and services work, you can identify suspicious activity, detect unauthorized software, and understand how an attacker might maintain access to a compromised system.
 
 **Persistence mechanisms:** Attackers use several techniques to survive system reboots: registering malicious Windows services, creating scheduled tasks, modifying startup registry keys, and exploiting legitimate services by injecting code into them. Learning to audit services and processes is your first line of defense against these techniques.
 
@@ -408,7 +408,7 @@ Set-Service -Name wuauserv -StartupType Automatic
 Set-Service -Name wuauserv -StartupType Disabled
 \`\`\`
 
-**Scheduled tasks — what runs automatically:**
+**Scheduled tasks, what runs automatically:**
 \`\`\`cmd
 # List scheduled tasks
 schtasks
@@ -442,7 +442,7 @@ sc query wuauserv | findstr STATE
             schtasks /QUERY /FO TABLE | findstr "Daily"
 \`\`\``,
       { hasQuiz: true, quiz: [
-        { id: 'wc-7-q1', question: 'What does `taskkill /T` do?', options: ['Kills a process and all its child processes (process tree)', 'Force-kills a process immediately', 'Lists all running tasks', 'Creates a scheduled task'], correctIndex: 0, explanation: '`/T` terminates the entire process tree — the target process and any processes it spawned.' },
+        { id: 'wc-7-q1', question: 'What does `taskkill /T` do?', options: ['Kills a process and all its child processes (process tree)', 'Force-kills a process immediately', 'Lists all running tasks', 'Creates a scheduled task'], correctIndex: 0, explanation: '`/T` terminates the entire process tree: the target process and any processes it spawned.' },
         { id: 'wc-7-q2', question: 'What does `sc query state= running` show?', options: ['Only currently running services', 'All services regardless of state', 'Only stopped services', 'Process details for each service'], correctIndex: 0, explanation: '`state= running` filters the service query to show only services that are currently active.' },
         { id: 'wc-7-q3', question: 'What is a common persistence technique using Windows services?', options: ['Registering a malicious service to auto-start on boot', 'Installing Windows updates', 'Running disk cleanup', 'Changing user passwords'], correctIndex: 0, explanation: 'Attackers create or modify services to run automatically at startup, maintaining access across reboots.' },
       ] }),
@@ -450,7 +450,7 @@ sc query wuauserv | findstr STATE
     l('wc-8', 'Registry & System Configuration',
       `The Windows Registry is a hierarchical database that stores configuration settings for the operating system, hardware, installed software, and user preferences. Understanding it is essential for both system configuration and digital forensics.
 
-**Why the registry matters for forensics:** The registry records a massive amount of activity on a Windows system — what programs have been installed, what files have been opened, what USB devices have been connected, what network drives have been mapped, and what programs run automatically at startup. For a forensic investigator, the registry is one of the most valuable sources of evidence on a compromised system.
+**Why the registry matters for forensics:** The registry records a massive amount of activity on a Windows system, what programs have been installed, what files have been opened, what USB devices have been connected, what network drives have been mapped, and what programs run automatically at startup. For a forensic investigator, the registry is one of the most valuable sources of evidence on a compromised system.
 
 **Common attack vectors through the registry:** Attackers frequently abuse the registry to gain persistence (surviving reboots), escalate privileges, disable security features, and hide their activity. The \`Run\` and \`RunOnce\` keys are especially popular because any program listed there starts automatically when a user logs in. Attackers also modify file associations to launch malicious programs when you open common file types.
 
@@ -573,7 +573,7 @@ set MYVAR=value
 echo %MYVAR%
 \`\`\`
 
-**WMIC — Windows Management Instrumentation (powerful querying):**
+**WMIC, Windows Management Instrumentation (powerful querying):**
 \`\`\`cmd
 # WMI is being deprecated but still works on most systems
 
@@ -598,7 +598,7 @@ wmic bios get SerialNumber,Manufacturer
 
 > **Why this matters for hacking:** Windows Registry forensics is one of the most valuable skills in incident response. The \`Run\` keys (HKLM\\...\\Run, HKCU\\...\\Run) show startup programs, malware often adds itself here for persistence. The \`USBSTOR\` key lists every USB device ever connected, evidence of data exfiltration. The \`Uninstall\` key lists installed software, useful for identifying unauthorized tools. The \`RecentDocs\` key shows recently opened files. \`WMI\` queries (\`wmic os get Caption,Version\`) are powerful for system reconnaissance. Understanding these locations helps both attackers find persistence and defenders detect it.
 
-**Mini-challenge:** (Conceptual — requires Windows.) On a Windows machine, run \`reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\` to see what starts automatically. Then \`wmic os get Caption,Version\` to see OS info. If you don't have Windows, study the command structure: \`reg query <key>\` queries registry, \`reg query <key> /s\` recurses subkeys, \`reg export <key> file.reg\` exports.
+**Mini-challenge:** (Conceptual, requires Windows.) On a Windows machine, run \`reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\` to see what starts automatically. Then \`wmic os get Caption,Version\` to see OS info. If you don't have Windows, study the command structure: \`reg query <key>\` queries registry, \`reg query <key> /s\` recurses subkeys, \`reg export <key> file.reg\` exports.
 
 **Important note about WMIC:** Microsoft has deprecated the WMIC command-line tool in recent versions of Windows, and it may be removed entirely in future releases. However, it still works on most systems in use today, and you'll encounter it in existing scripts and documentation. For new work, Microsoft recommends using **PowerShell cmdlets** (like \`Get-CimInstance\`) or the **CIM cmdlets** which provide the same functionality in a modern, object-oriented way. In security contexts, WMIC is still valuable because many legacy systems and tools still use it, and understanding it helps you read older scripts and documentation.
 
@@ -620,7 +620,7 @@ echo %TEMP%
 \`\`\``,
       { hasQuiz: true, quiz: [
         { id: 'wc-8-q1', question: 'Which registry hive stores system-wide settings?', options: ['HKEY_LOCAL_MACHINE (HKLM)', 'HKEY_CURRENT_USER (HKCU)', 'HKEY_CLASSES_ROOT (HKCR)', 'HKEY_CURRENT_CONFIG (HKCC)'], correctIndex: 0, explanation: 'HKLM contains settings that apply to the entire system, including all users.' },
-        { id: 'wc-8-q2', question: 'What do the `Run` keys in the Windows registry control?', options: ['Programs that start automatically at login', 'File type associations', 'User passwords', 'Network configuration'], correctIndex: 0, explanation: 'The `Run` and `RunOnce` keys launch programs automatically when a user logs in — a common malware persistence vector.' },
+        { id: 'wc-8-q2', question: 'What do the `Run` keys in the Windows registry control?', options: ['Programs that start automatically at login', 'File type associations', 'User passwords', 'Network configuration'], correctIndex: 0, explanation: 'The `Run` and `RunOnce` keys launch programs automatically when a user logs in: a common malware persistence vector.' },
         { id: 'wc-8-q3', question: 'Which environment variable points to the user\'s home directory?', options: ['%USERPROFILE%', '%WINDIR%', '%TEMP%', '%APPDATA%'], correctIndex: 0, explanation: '`%USERPROFILE%` resolves to `C:\\Users\\<username>`, the user\'s home directory.' },
       ] }),
 ];

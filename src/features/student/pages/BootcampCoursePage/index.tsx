@@ -14,7 +14,7 @@ import { usePageDataReady } from '@/shared/components/PageLoader';
 import { LearningAccordion, LearningFilterStrip } from '@/shared/components/learning';
 import type { LearningAccordionItem } from '@/shared/components/learning/LearningAccordion';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
-import hpbLogo from '@/assets/bootcamp/HPB-logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 import type { Course, Module, Room } from '@/features/student/components/bootcamp-course/types';
 import { asArray } from '@/shared/utils/safeData';
 
@@ -199,7 +199,7 @@ const BootcampCourse: React.FC = () => {
       <div className="min-h-full bg-canvas">
         <SEO
           title={course?.title || 'Bootcamp'}
-          description={`Journey progress for ${course?.title || 'Bootcamp'} — ${progressNum}% complete.`}
+          description={`Journey progress for ${course?.title || 'Bootcamp'}: ${progressNum}% complete.`}
           noindex
         />
 
@@ -209,8 +209,8 @@ const BootcampCourse: React.FC = () => {
           description={syncError || 'One programme overview. Open any task to enter the protected room.'}
           backTo="/dashboard"
           backLabel="Back to Dashboard"
-          icon={<img src={hpbLogo} alt="" />}
-          heroArtSrc={hpbLogo}
+          icon={<img src={BOOTCAMP_BRANDING.hpb.logo} alt="" />}
+          heroArtSrc={BOOTCAMP_BRANDING.hpb.logo}
           stats={[
             { label: 'progress', value: `${progressNum}%`, accent: true },
             { label: 'rooms', value: `${doneRooms}/${totalRooms}` },

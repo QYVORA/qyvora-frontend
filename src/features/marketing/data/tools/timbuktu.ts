@@ -10,7 +10,7 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'timbuktu',
-  seoTitle: 'TIMBUKTU — Incident Response & Digital Forensics Framework',
+  seoTitle: 'TIMBUKTU: Incident Response & Digital Forensics Framework',
   seoDescription:
     'Timbuktu is QYVORA\'s open-source framework for incident response and digital forensics. It analyzes recorded forensic case files (and deterministic simulations) to verify evidence integrity, identify artifacts, analyze filesystem and memory surfaces, review logs, build evidence-backed timelines and extract indicators of compromise. Shipped v0.10.0: full pipeline, rule engine (DFI-001..DFI-013), evidence system, simulation mode and reporting. Offline case-file analysis only; live host acquisition not implemented and refused. Chain of custody first: every evidence item carries content hash; DFI-001 fires when declared hash fails verification. Evidence never modified.',
   summary:
@@ -156,7 +156,7 @@ const doc: ToolDoc = {
           title: 'Reading the results back',
           items: [
             { command: 'timbuktu findings', note: 'List the findings from the most recent run.' },
-            { command: 'timbuktu evidence', note: 'Inspect the evidence chain — this is where integrity verification is recorded.' },
+            { command: 'timbuktu evidence', note: 'Inspect the evidence chain: this is where integrity verification is recorded.' },
             { command: 'timbuktu report -o json', note: 'Re-render the stored report from disk.' },
             { command: 'timbuktu rules', note: 'List the rule set with default severities.' },
             { command: 'timbuktu capabilities -o json', note: 'The machine-readable capability manifest.' },

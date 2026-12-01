@@ -14,7 +14,7 @@ export const AD_ENUM_SCENARIOS: WebLabScenario[] = [
     id: 'ad-ldap-1',
     name: 'Anonymous LDAP Bind',
     description:
-      'The lab domain controller answers LDAP binds without credentials. Enumerate users, groups, and the accounts that never change passwords — then capture the flag the directory exposes to unauthenticated readers.',
+      'The lab domain controller answers LDAP binds without credentials. Enumerate users, groups, and the accounts that never change passwords: then capture the flag the directory exposes to unauthenticated readers.',
     module: 'QOSE-M09',
     category: 'ad-enum',
     technique: 'LDAP enumeration',
@@ -40,13 +40,13 @@ export const AD_ENUM_SCENARIOS: WebLabScenario[] = [
       description:
         'A domain administrator who disabled "secure LDAP only" during a migration weekend in 2023 and never restored the setting.',
     },
-    narrative: `> **Valkyrie:** "Active Directory Part 1 opens with the cheapest recon there is: LDAP. The directory exists to answer questions — who exists, what they belong to, which machines they touch. When a domain controller accepts unauthenticated binds, every question an attacker wants is available before a single credential is used."
+    narrative: `> **Valkyrie:** "Active Directory Part 1 opens with the cheapest recon there is: LDAP. The directory exists to answer questions, who exists, what they belong to, which machines they touch. When a domain controller accepts unauthenticated binds, every question an attacker wants is available before a single credential is used."
 
-LDAP is the address book of the Windows domain. A bind establishes who you are; some servers still allow *anonymous* binds, where "who you are" is nobody — and queries still succeed. From there, user objects (sAMAccountName, description, memberOf), groups, SPNs, and machine accounts paint a map of the environment: joinable groups, stale accounts, and where privilege concentrates.
+LDAP is the address book of the Windows domain. A bind establishes who you are; some servers still allow *anonymous* binds, where "who you are" is nobody, and queries still succeed. From there, user objects (sAMAccountName, description, memberOf), groups, SPNs, and machine accounts paint a map of the environment: joinable groups, stale accounts, and where privilege concentrates.
 
 ## Why This Keeps Happens
 
-Anonymous binds were normal in early Active Directory deployments and many networks never revisited them. The directory also leaks through *authenticated* low-privilege queries — a domain user can read most of it by default. Enumeration is not a breach; it is the protocol working. Hardening (anonymous access off, tiered read permissions) is what changes the answer.
+Anonymous binds were normal in early Active Directory deployments and many networks never revisited them. The directory also leaks through *authenticated* low-privilege queries, a domain user can read most of it by default. Enumeration is not a breach; it is the protocol working. Hardening (anonymous access off, tiered read permissions) is what changes the answer.
 
 ## Attack Flow
 
@@ -67,7 +67,7 @@ namingContexts: CN=Configuration,DC=corp,DC=qyvora,DC=lab
 # search result: success (0)
 # anonymous bind accepted`,
         explanation:
-          'The server answered a query with no credentials and disclosed its naming contexts — the roots of everything it holds. That single response tells you enumeration will work and gives you the base DN for every filter that follows. A hardened directory refuses the bind or returns nothing without credentials.',
+          'The server answered a query with no credentials and disclosed its naming contexts: the roots of everything it holds. That single response tells you enumeration will work and gives you the base DN for every filter that follows. A hardened directory refuses the bind or returns nothing without credentials.',
         quiz: [
           {
             id: 'ad-ldap-1-q0',
@@ -80,7 +80,7 @@ namingContexts: CN=Configuration,DC=corp,DC=qyvora,DC=lab
             ],
             correctIndex: 1,
             explanation:
-              'Anonymous bind acceptance means no authentication gate exists for reads — every subsequent query inherits that exposure.',
+              'Anonymous bind acceptance means no authentication gate exists for reads: every subsequent query inherits that exposure.',
           },
         ],
       },
@@ -100,7 +100,7 @@ sAMAccountName: jmartin
 description: Left the company 2025-11
 memberOf: CN=Remote Desktop Users,CN=Users,DC=corp,DC=qyvora,DC=lab`,
         explanation:
-          'The directory just told you the two accounts that matter most: a service account inside **Domain Admins** with a non-expiring password, and a disabled-in-principle account belonging to someone who left. Both descriptions are self-incriminating because humans write them for other admins — and LDAP delivers them to anyone who can read.',
+          'The directory just told you the two accounts that matter most: a service account inside **Domain Admins** with a non-expiring password, and a disabled-in-principle account belonging to someone who left. Both descriptions are self-incriminating because humans write them for other admins, and LDAP delivers them to anyone who can read.',
         quiz: [
           {
             id: 'ad-ldap-1-q1',
@@ -113,7 +113,7 @@ memberOf: CN=Remote Desktop Users,CN=Users,DC=corp,DC=qyvora,DC=lab`,
             ],
             correctIndex: 1,
             explanation:
-              'Descriptions are unstructured admin notes — "password never expires", "left the company" — exactly the operational context an attacker ranks targets by.',
+              'Descriptions are unstructured admin notes: "password never expires", "left the company", exactly the operational context an attacker ranks targets by.',
           },
         ],
       },
@@ -123,7 +123,7 @@ memberOf: CN=Remote Desktop Users,CN=Users,DC=corp,DC=qyvora,DC=lab`,
         command: `curl -s -X POST http://lab-ad-enum:8080/enum/record \\
   -H 'Content-Type: application/json' \\
   -d '{"base_dn":"DC=corp,DC=qyvora,DC=lab","bind":"anonymous","users":247,"notable":["svc-backup in Domain Admins","stale jmartin account"]}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
           'The portal accepts an enumeration record only when it reflects the real directory: the naming context you bound to, object counts, and at least one notable finding drawn from attributes you actually read. Submit the returned flag to complete the M09 LDAP scenario.',
         hint: 'The notable findings must come from the attributes returned in step 1.',
@@ -150,7 +150,7 @@ memberOf: CN=Remote Desktop Users,CN=Users,DC=corp,DC=qyvora,DC=lab`,
       'Capture the flag from the graph analysis portal',
     ],
     hints: [
-      'Use the collection with your current low-privilege context — no local admin needed for the default path.',
+      'Use the collection with your current low-privilege context: no local admin needed for the default path.',
       'In BloodHound, search for your foothold user and run "Shortest Path to Domain Admins".',
       'The portal verifies your path description at POST /graph/path.',
     ],
@@ -158,15 +158,15 @@ memberOf: CN=Remote Desktop Users,CN=Users,DC=corp,DC=qyvora,DC=lab`,
       name: 'Curtis Odum',
       alias: 'Group Nesting',
       description:
-        'A domain administrator who built access "temporarily" by nesting groups four levels deep — and lost track of what that granted.',
+        'A domain administrator who built access "temporarily" by nesting groups four levels deep, and lost track of what that granted.',
     },
     narrative: `> **Valkyrie:** "Charting the Domain is the second M09 exercise. BloodHound turns thousands of LDAP and ACL relationships into a graph and answers the only question that matters: *from where I sit, what is the shortest chain of relationships to Domain Admins?* Enumerating objects is data; the graph is a plan."
 
-Active Directory privilege is relational: group membership, ACL grants, session history, service principal names, delegation. Each edge is legitimate on its own — an admin who needs backup access, a group nested into another group for a project. The graph exists because humans cannot hold those chains in their heads, and because attackers reason in chains, not in objects.
+Active Directory privilege is relational: group membership, ACL grants, session history, service principal names, delegation. Each edge is legitimate on its own: an admin who needs backup access, a group nested into another group for a project. The graph exists because humans cannot hold those chains in their heads, and because attackers reason in chains, not in objects.
 
 ## Why This Keeps Happens
 
-Access is granted forward and rarely revoked backward. Group nesting, "Domain Admins on this one server" exceptions, and forgotten service accounts accumulate into paths nobody designed. The collection itself is mostly *reads* — the same queries any authenticated user can make — which is why graphable exposure is the default, not an edge case.
+Access is granted forward and rarely revoked backward. Group nesting, "Domain Admins on this one server" exceptions, and forgotten service accounts accumulate into paths nobody designed. The collection itself is mostly *reads*, the same queries any authenticated user can make, which is why graphable exposure is the default, not an edge case.
 
 ## Attack Flow
 
@@ -185,7 +185,7 @@ INFO: Starting LDAP collection against DC=corp,DC=qyvora,DC=lab
 INFO: Enumerated 247 users, 38 groups, 61 computers, 4 OUs
 INFO: Collection completed in 43s -> collected.zip`,
         explanation:
-          'One command produced a complete picture: users, groups, computers, ACLs, sessions, and trust data — all from queries your low-privilege account is *permitted* to make. The zip is raw relationship data; the graph appears when it is ingested.',
+          'One command produced a complete picture: users, groups, computers, ACLs, sessions, and trust data, all from queries your low-privilege account is *permitted* to make. The zip is raw relationship data; the graph appears when it is ingested.',
         quiz: [
           {
             id: 'ad-bloodhound-1-q0',
@@ -198,7 +198,7 @@ INFO: Collection completed in 43s -> collected.zip`,
             ],
             correctIndex: 1,
             explanation:
-              'Default AD permissions let authenticated users read most objects and their relationships — the collection is protocol-conformant reads, not exploitation.',
+              'Default AD permissions let authenticated users read most objects and their relationships: the collection is protocol-conformant reads, not exploitation.',
           },
         ],
       },
@@ -214,14 +214,14 @@ INFO: Collection completed in 43s -> collected.zip`,
     -> MemberOf: DOMAIN-ADMINS
 Edge count: 3 relationships, 4 nodes`,
         explanation:
-          'The graph found what object-by-object reading almost never does: `jmartin` — the stale account from the LDAP scenario — reaches Domain Admins through three legitimate relationships. RDP rights on one workstation, a service account with an active session on it, and that service account\'s privileged group membership. Every edge was granted for a reason; the path was not.',
+          'The graph found what object-by-object reading almost never does: `jmartin`, the stale account from the LDAP scenario, reaches Domain Admins through three legitimate relationships. RDP rights on one workstation, a service account with an active session on it, and that service account\'s privileged group membership. Every edge was granted for a reason; the path was not.',
         quiz: [
           {
             id: 'ad-bloodhound-1-q1',
             question: 'Why does the graph find this path when humans miss it?',
             options: [
               'The graph has access to hidden data',
-              'Each edge was granted individually for a legitimate reason — the composition is what nobody reviewed',
+              'Each edge was granted individually for a legitimate reason: the composition is what nobody reviewed',
               'Humans cannot read LDAP output',
               'BloodHound guesses missing edges',
             ],
@@ -237,9 +237,9 @@ Edge count: 3 relationships, 4 nodes`,
         command: `curl -s -X POST http://lab-ad-enum:8080/graph/path \\
   -H 'Content-Type: application/json' \\
   -d '{"start":"JMARTIN@CORP.QYVORA.LAB","end":"DOMAIN ADMINS@CORP.QYVORA.LAB","hops":3,"via":["REMOTE-DESKTOP-USERS","WS-FINANCE","SVC-BACKUP"]}'`,
-        output: `<redacted — captured from the lab target and submitted to the platform for verification>`,
+        output: `<redacted: captured from the lab target and submitted to the platform for verification>`,
         explanation:
-          'The portal validates your submitted path against the lab graph — start node, end node, and the intermediate relationships must match real edges. Submit the returned flag to complete the M09 BloodHound scenario; M10 picks up where this path ends: exploiting the chain.',
+          'The portal validates your submitted path against the lab graph: start node, end node, and the intermediate relationships must match real edges. Submit the returned flag to complete the M09 BloodHound scenario; M10 picks up where this path ends: exploiting the chain.',
         hint: 'The intermediate groups/hosts must be exactly the ones your query returned.',
       },
     ],

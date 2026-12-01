@@ -69,7 +69,7 @@ export const arpSpoofingDiagram: DiagramDefinition = {
       {
         id: 'man-in-the-middle',
         duration: 1200,
-        description: '3 · Traffic now flows through the attacker — a man-in-the-middle.',
+        description: '3 · Traffic now flows through the attacker: a man-in-the-middle.',
         actions: [
           { type: 'node-state-change', nodeId: 'victim', state: 'compromised' },
           { type: 'node-state-change', nodeId: 'gateway', state: 'compromised' },

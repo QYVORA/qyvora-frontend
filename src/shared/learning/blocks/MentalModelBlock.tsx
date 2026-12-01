@@ -41,7 +41,7 @@ export const MentalModelBlockComponent: React.FC<BlockRendererProps<MentalModelB
                         <div key={ci} className="flex items-center gap-2 pl-2">
                           <ArrowDown className="w-3 h-3 text-accent shrink-0" aria-hidden="true" />
                           <span className="text-xs font-mono text-text-muted">
-                            {conn.label ? <>{conn.label} — </> : null}
+                            {conn.label ? <>{conn.label} N/A </> : null}
                             {target?.label ?? conn.to}
                           </span>
                         </div>

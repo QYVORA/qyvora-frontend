@@ -1,7 +1,7 @@
 import type { LabTerminalConfig } from '@/features/student/components/SimulatedTerminal/types';
 
 const SIMULATED_NOTICE =
-  'Simulated lab environment — commands run in QYVORA’s local terminal model; no real OS isolation.';
+  'Simulated lab environment: commands run in QYVORA’s local terminal model; no real OS isolation.';
 
 export const LAB_TERMINAL_CONFIGS: Record<string, LabTerminalConfig> = {
   privesc: {

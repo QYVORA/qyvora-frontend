@@ -5,6 +5,7 @@ import Button from '@/shared/components/ui/Button';
 import InstallBanner from './InstallBanner';
 import { useOnlineStatus, useServiceWorkerUpdate } from '@/core/hooks/usePWA';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
+import { PWA_STATUS_COPY } from '@/shared/content/pwaStatus';
 
 /**
  * UpdateCard — a new build finished downloading and is waiting.
@@ -38,15 +39,15 @@ const UpdateCard: React.FC = () => {
           <IconRefresh size={20} className="text-accent" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-text-primary">{"Update ready"}</p>
+          <p className="text-sm font-bold text-text-primary">{PWA_STATUS_COPY.update.title}</p>
           <p className="text-xs text-text-muted mt-0.5">
-            {"A new build of QYVORA is installed. Reload to switch to it."}
+            {PWA_STATUS_COPY.update.body}
           </p>
         </div>
       </div>
       <div className="mt-3 flex justify-end">
         <Button size="sm" onClick={handleUpdate} loading={reloading} icon={<IconRefresh size={16} />}>
-          {"Reload"}
+          {PWA_STATUS_COPY.update.action}
         </Button>
       </div>
     </motion.div>
@@ -71,8 +72,8 @@ const OfflineCard: React.FC = () => {
     >
       <IconWifiOff size={16} className="text-warning shrink-0" />
       <p className="text-xs text-text-secondary">
-        <span className="font-bold uppercase tracking-normal text-warning mr-2">{"// OFFLINE"}</span>
-        {"Cached rooms keep working — progress syncs when you reconnect."}
+        <span className="font-bold uppercase tracking-normal text-warning mr-2">{PWA_STATUS_COPY.offline.label}</span>
+        {PWA_STATUS_COPY.offline.body}
       </p>
     </motion.div>
   );

@@ -31,7 +31,7 @@ export const AUTOMATION_SCENARIOS: WebLabScenario[] = [
     hints: [
       'A connect scan is just `socket.connect_ex` and a timeout.',
       'Use `concurrent.futures.ThreadPoolExecutor` so the scan does not take a minute.',
-      'One of the open ports is not a standard service — read its banner.',
+      'One of the open ports is not a standard service: read its banner.',
     ],
     villain: {
       name: 'The Ops Team',
@@ -39,13 +39,13 @@ export const AUTOMATION_SCENARIOS: WebLabScenario[] = [
       description:
         'An operations team that has never automated a single check and insists that "a technician will run through the list by hand".',
     },
-    narrative: `> **Valkyrie:** "Automation is the difference between an analyst and a technician. A technician runs one command and waits. An analyst writes the command once and lets it run across the whole range. This module is not a programming class — it is about making your offensive work faster and more reliable."
+    narrative: `> **Valkyrie:** "Automation is the difference between an analyst and a technician. A technician runs one command and waits. An analyst writes the command once and lets it run across the whole range. This module is not a programming class: it is about making your offensive work faster and more reliable."
 
 A **port scanner** is the canonical first tool. It teaches the loop every automation project shares: take input, do a network operation, collect the result, format it for a human. Write it once in Python and you will reuse the pattern for enumerators, collectors and report generators.
 
 ## Why a Connect Scan First
 
-A plain TCP connect scan is slow but correct — it completes the three-way handshake and tells you exactly what a normal client would see. Concurrency fixes the slowness. Start correct, then make it fast; not the other way round.
+A plain TCP connect scan is slow but correct, it completes the three-way handshake and tells you exactly what a normal client would see. Concurrency fixes the slowness. Start correct, then make it fast; not the other way round.
 
 ## Attack Flow
 
@@ -75,14 +75,14 @@ PY
 python3 scan.py`,
         output: `open: [22, 80, 2200]`,
         explanation:
-          'The scanner found SSH (22), HTTP (80) and an unusual service on **2200**. The concurrency keeps a 1024-port sweep under a few seconds. Notice the tool prints a clean, parseable result — that discipline is what lets you chain it into later stages.',
+          'The scanner found SSH (22), HTTP (80) and an unusual service on **2200**. The concurrency keeps a 1024-port sweep under a few seconds. Notice the tool prints a clean, parseable result, that discipline is what lets you chain it into later stages.',
         quiz: [
           {
             id: 'auto-portscanner-1-q0',
             question: 'Why is a TCP connect scan a reasonable first tool to build?',
             options: [
               'It is the fastest possible scan',
-              'It is simple and unambiguous — it completes the handshake exactly like a normal client',
+              'It is simple and unambiguous: it completes the handshake exactly like a normal client',
               'It evades all firewalls',
               'It does not require a network connection',
             ],
@@ -103,7 +103,7 @@ print(s.recv(256).decode(errors="replace"))
 s.close()
 PY`,
         output: `AUTOMATION-SVC/1.0 ready
-flag: <redacted — returned by the live lab>`,
+flag: <redacted, returned by the live lab>`,
         explanation:
           'The service on port 2200 greets every connection with a banner that includes the lab flag. Banner grabbing is the natural second half of a scanner: open ports are only interesting once you know what answers on them. The live container returns the real flag; it is redacted here so no flag ships in the frontend.',
         quiz: [
@@ -129,7 +129,7 @@ flag: <redacted — returned by the live lab>`,
 # The banner above is what the live lab returns.
 # Copy the flag value and submit it below.
 PY`,
-        output: `automation/port-scanner — flag captured`,
+        output: `automation/port-scanner: flag captured`,
         explanation:
           'Submitting the flag verifies you built a working scanner and reached the service. The flag lives server-side; the client never sees its value.',
       },
@@ -157,7 +157,7 @@ PY`,
     hints: [
       'A loop plus `curl -s -o /dev/null -w "%{http_code}"` is enough to enumerate.',
       'Filter for a 200 among the 404s instead of reading every line.',
-      'The hidden path is an admin console — read its body, not just its status.',
+      'The hidden path is an admin console: read its body, not just its status.',
     ],
     villain: {
       name: 'The Ops Team',
@@ -198,7 +198,7 @@ done < words.txt`,
         output: `200 /admin
 200 /robots.txt`,
         explanation:
-          'The loop requests each candidate and prints only the 200s. Two paths stand out: `robots.txt` (always worth reading — it often lists paths the author wanted to hide) and `/admin`. Filtering instead of dumping every status code is what makes the output useful.',
+          'The loop requests each candidate and prints only the 200s. Two paths stand out: `robots.txt` (always worth reading, it often lists paths the author wanted to hide) and `/admin`. Filtering instead of dumping every status code is what makes the output useful.',
         quiz: [
           {
             id: 'auto-httpenum-1-q0',
@@ -221,7 +221,7 @@ done < words.txt`,
         command: `curl -s 'http://10.10.0.10/admin'`,
         output: `<!doctype html>
 <h1>Automation Lab Console</h1>
-<p>flag: <redacted — returned by the live lab></p>`,
+<p>flag: <redacted, returned by the live lab></p>`,
         explanation:
           'The `/admin` console is reachable without authentication and prints the lab flag in its body. The live container returns the real value; it is redacted here so no flag ships in the frontend. Copy the flag and submit it below.',
         quiz: [
@@ -236,7 +236,7 @@ done < words.txt`,
             ],
             correctIndex: 1,
             explanation:
-              'No exploit was needed — the path was simply hidden. Automation turned a tedious manual search into a repeatable check.',
+              'No exploit was needed: the path was simply hidden. Automation turned a tedious manual search into a repeatable check.',
           },
         ],
       },
@@ -245,7 +245,7 @@ done < words.txt`,
         instruction: 'Submit the flag from the admin console.',
         command: `# The /admin body above is what the live lab returns.
 # Copy the flag value and submit it below.`,
-        output: `automation/http-enum — flag captured`,
+        output: `automation/http-enum: flag captured`,
         explanation:
           'Submitting the flag verifies the enumerator works and reached the hidden path. As always, the flag is verified server-side.',
       },

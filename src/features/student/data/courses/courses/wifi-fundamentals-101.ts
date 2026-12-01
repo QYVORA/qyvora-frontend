@@ -156,7 +156,7 @@ sudo wash -i wlan0mon
 **Mini-challenge:** If you have a wireless adapter supporting monitor mode: \`sudo airmon-ng start wlan0 2>/dev/null && sudo airodump-ng wlan0mon 2>/dev/null | head -20\`. If not available, study the command syntax: \`sudo airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w capture wlan0mon\`. Understanding the command structure prepares you for when you have the right hardware.
 
 **WPS (Wi-Fi Protected Setup)** is a feature that allows PIN-based connection. Many routers have WPS enabled, and the PIN can be brute-forced with tools like \`reaver\` or \`bully\`.`, { hasQuiz: true, quiz: [
-        { id: 'wf-4-q1', question: 'What does the PWR column in airodump-ng output indicate?', options: ['Password strength', 'Signal strength — higher value means closer to the access point', 'Encryption type', 'Number of data packets captured'], correctIndex: 1, explanation: 'PWR shows signal strength in dBm. Values closer to 0 (less negative) indicate a stronger signal and closer proximity.' },
+        { id: 'wf-4-q1', question: 'What does the PWR column in airodump-ng output indicate?', options: ['Password strength', 'Signal strength: higher value means closer to the access point', 'Encryption type', 'Number of data packets captured'], correctIndex: 1, explanation: 'PWR shows signal strength in dBm. Values closer to 0 (less negative) indicate a stronger signal and closer proximity.' },
         { id: 'wf-4-q2', question: 'What is the design flaw in WPS that makes it vulnerable to brute-force attacks?', options: ['It uses WEP encryption', 'The 8-digit PIN is validated in two separate halves, reducing entropy to 11,000 attempts', 'It sends passwords in plaintext', 'It does not use any encryption'], correctIndex: 1, explanation: 'WPS validates the first 4 digits separately from the last 3 (+ checksum), reducing the search space from 10^8 to just 11,000 combinations.' },
       ] }),
 
@@ -230,7 +230,7 @@ tshark -r capture-01.cap -Y "eapol" 2>/dev/null
 
 > **Why this matters for hacking:** The deauth attack exploits an unencrypted management frame in WPA2, any device on the same channel can forge a deauthentication packet that appears to come from the access point. The client disconnects and reconnects automatically, generating the 4-way handshake. The \`aireplay-ng -0 0\` command sends continuous deauth frames until stopped. This is the most common technique for capturing WPA2 handshakes for offline cracking. WPA3's Protected Management Frames (PMF) encrypts these frames, preventing deauth attacks.
 
-**Mini-challenge:** (Conceptual — requires wireless hardware in monitor mode.) Study the command chain: \`airmon-ng start wlan0\` → \`airodump-ng wlan0mon\` → \`aireplay-ng -0 2 -a BSSID\`. The -0 (deauth count) of 2 is usually sufficient. Understanding this chain is essential for wireless security testing. Verify captured handshake with \`aircrack-ng capture-01.cap | grep WPA\` or \`tshark -r capture-01.cap -Y "eapol"\`. EAPOL frames = the 4-way handshake messages.
+**Mini-challenge:** (Conceptual, requires wireless hardware in monitor mode.) Study the command chain: \`airmon-ng start wlan0\` → \`airodump-ng wlan0mon\` → \`aireplay-ng -0 2 -a BSSID\`. The -0 (deauth count) of 2 is usually sufficient. Understanding this chain is essential for wireless security testing. Verify captured handshake with \`aircrack-ng capture-01.cap | grep WPA\` or \`tshark -r capture-01.cap -Y "eapol"\`. EAPOL frames = the 4-way handshake messages.
 
 **Why this matters:**
 - The captured handshake can be cracked offline (no network connection needed)
@@ -283,7 +283,7 @@ nmcli dev wifi list | grep -E "WPA2|WPA3"
 **Mini-challenge:** (Conceptual) Compare the two capture methods: deauth attack requires a client (more intrusive, leaves evidence), PMKID requires only an AP (less intrusive, no deauth). In authorized penetration tests, PMKID capture is preferred because it doesn't disrupt network operations. Understanding which technique to use in which scenario is the mark of a professional tester.
 
 Always use WPA3-only mode if all your devices support it.`, { hasQuiz: true, quiz: [
-        { id: 'wf-7-q1', question: 'What is the main advantage of the PMKID attack over traditional handshake capture?', options: ['It works on WPA3 networks', 'It can capture the hash without any client connected to the network', 'It cracks passwords faster', 'It works only on 5 GHz networks'], correctIndex: 1, explanation: 'The PMKID is transmitted by the AP during association, so no connected client is needed — making it less intrusive.' },
+        { id: 'wf-7-q1', question: 'What is the main advantage of the PMKID attack over traditional handshake capture?', options: ['It works on WPA3 networks', 'It can capture the hash without any client connected to the network', 'It cracks passwords faster', 'It works only on 5 GHz networks'], correctIndex: 1, explanation: 'The PMKID is transmitted by the AP during association, so no connected client is needed: making it less intrusive.' },
         { id: 'wf-7-q2', question: 'What vulnerability exists in WPA3 Transition Mode (dual WPA2/WPA3)?', options: ['It uses weak AES encryption', 'Clients can be forced to downgrade to WPA2', 'It requires a RADIUS server', 'It does not support 5 GHz'], correctIndex: 1, explanation: 'In Transition Mode, an attacker can deploy a rogue AP that only supports WPA2, forcing clients to fall back to the weaker protocol.' },
       ] }),
 
@@ -341,7 +341,7 @@ hashcat -m 22000 hash.hc22000 -a 3 ?u?l?l?l?d?d?d?d?d
 
 > **Why this matters for hacking:** The deauth attack exploits an unencrypted management frame in WPA2, any device on the same channel can forge a deauthentication packet that appears to come from the access point. The client disconnects and reconnects automatically, generating the 4-way handshake. The \`aireplay-ng -0 0\` command sends continuous deauth frames until stopped. This is the most common technique for capturing WPA2 handshakes for offline cracking. WPA3's Protected Management Frames (PMF) encrypts these frames, preventing deauth attacks.
 
-**Mini-challenge:** (Conceptual — requires wireless hardware in monitor mode.) Study the command chain: \`airmon-ng start wlan0\` enables monitor mode, \`airodump-ng\` discovers targets, \`aireplay-ng -0 2 -a BSSID\` sends 2 deauth packets. The -0 (deauth count) of 2 is usually sufficient — 0 sends continuously. Understanding this chain is essential for wireless security testing.
+**Mini-challenge:** (Conceptual, requires wireless hardware in monitor mode.) Study the command chain: \`airmon-ng start wlan0\` enables monitor mode, \`airodump-ng\` discovers targets, \`aireplay-ng -0 2 -a BSSID\` sends 2 deauth packets. The -0 (deauth count) of 2 is usually sufficient, 0 sends continuously. Understanding this chain is essential for wireless security testing.
 
 **Realistic expectations:**
 - Weak passwords (< 8 chars, dictionary words): cracked in seconds

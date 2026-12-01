@@ -28,7 +28,7 @@ const ProductCard: React.FC<{ product: PublicProductEntry }> = ({ product }) => 
     <Card
       {...targetProps}
       interactive={hasDestination}
-      ariaLabel={`${product.name} — ${product.status}`}
+      ariaLabel={`${product.name}: ${product.status}`}
       className="flex h-full flex-col gap-5 p-6"
     >
       <div className="flex items-start justify-between gap-3">

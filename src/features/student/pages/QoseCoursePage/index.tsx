@@ -16,7 +16,7 @@ import {
 import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import type { Course, Module } from '@/features/student/components/bootcamp-course/types';
 import { asArray } from '@/shared/utils/safeData';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 
 const QOSE_BOOTCAMP_ID = 'qose';
 
@@ -156,8 +156,8 @@ const QoseCoursePage = () => {
           description="Registration is required before the QOSE programme and lab map open."
           backTo="/dashboard"
           backLabel="Back to Dashboard"
-          icon={<img src={qoseLogo} alt="" />}
-          heroArtSrc={qoseLogo}
+          icon={<img src={BOOTCAMP_BRANDING.qose.logo} alt="" />}
+          heroArtSrc={BOOTCAMP_BRANDING.qose.logo}
         >
           <EmptyState
             icon={<Lock className="h-6 w-6" aria-hidden="true" />}
@@ -179,7 +179,7 @@ const QoseCoursePage = () => {
     <div className="min-h-full bg-canvas">
       <SEO
         title="QOSE programme"
-        description={`QOSE 12-week programme — ${progress}% complete.`}
+        description={`QOSE 12-week programme: ${progress}% complete.`}
         noindex
       />
       <LearningWorkspaceShell
@@ -188,8 +188,8 @@ const QoseCoursePage = () => {
         description="Twelve weeks, six phases, one engagement cycle. Complete each room checkpoint to unlock the next step."
         backTo="/dashboard"
         backLabel="Back to Dashboard"
-        icon={<img src={qoseLogo} alt="" />}
-        heroArtSrc={qoseLogo}
+        icon={<img src={BOOTCAMP_BRANDING.qose.logo} alt="" />}
+        heroArtSrc={BOOTCAMP_BRANDING.qose.logo}
         stats={[
           { label: 'progress', value: `${progress}%`, accent: true },
           { label: 'phases', value: `${phaseViews.filter((phase) => phase.completed).length}/${phaseViews.length}` },
@@ -216,8 +216,8 @@ const QoseCoursePage = () => {
                 type="bootcamp"
                 title={phase.title}
                 description={phase.codename}
-                image={qoseLogo}
-                imageAlt="QOSE badge"
+                image={BOOTCAMP_BRANDING.qose.logo}
+                imageAlt={BOOTCAMP_BRANDING.qose.badgeAlt}
                 view="expanded"
                 progress={phase.progress}
                 badgeText={phase.completed ? 'Complete' : 'In progress'}

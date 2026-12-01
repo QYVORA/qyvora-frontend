@@ -13,7 +13,7 @@ export const tcpThreeWayHandshakeDiagram: DiagramDefinition = {
       type: 'client',
       label: 'Client',
       position: { x: 0, y: 0 },
-      tooltip: 'The machine that starts the connection — your browser or a tool like netcat.',
+      tooltip: 'The machine that starts the connection: your browser or a tool like netcat.',
       metadata: {
         explanation:
           'The client initiates the connection. It picks a random starting sequence number so both sides can track the bytes they send.',
@@ -46,7 +46,7 @@ export const tcpThreeWayHandshakeDiagram: DiagramDefinition = {
       {
         id: 'syn',
         duration: 1200,
-        description: '1 · Client → Server: SYN — “Can we talk?”',
+        description: '1 · Client → Server: SYN, “Can we talk?”',
         actions: [
           { type: 'node-state-change', nodeId: 'client', state: 'active' },
           { type: 'edge-animate', edgeId: 'syn', animation: 'flow', direction: 'forward' },
@@ -55,7 +55,7 @@ export const tcpThreeWayHandshakeDiagram: DiagramDefinition = {
       {
         id: 'synack',
         duration: 1200,
-        description: '2 · Server → Client: SYN-ACK — “Yes, and I am ready.”',
+        description: '2 · Server → Client: SYN-ACK, “Yes, and I am ready.”',
         actions: [
           { type: 'node-state-change', nodeId: 'client', state: 'normal' },
           { type: 'node-state-change', nodeId: 'server', state: 'active' },
@@ -65,7 +65,7 @@ export const tcpThreeWayHandshakeDiagram: DiagramDefinition = {
       {
         id: 'ack',
         duration: 1200,
-        description: '3 · Client → Server: ACK — “Great, let us begin.”',
+        description: '3 · Client → Server: ACK, “Great, let us begin.”',
         actions: [
           { type: 'node-state-change', nodeId: 'server', state: 'normal' },
           { type: 'edge-animate', edgeId: 'ack', animation: 'flow', direction: 'forward' },
@@ -74,7 +74,7 @@ export const tcpThreeWayHandshakeDiagram: DiagramDefinition = {
       {
         id: 'established',
         duration: 900,
-        description: 'Connection established — data can now flow.',
+        description: 'Connection established: data can now flow.',
         actions: [
           { type: 'node-state-change', nodeId: 'client', state: 'success' },
           { type: 'node-state-change', nodeId: 'server', state: 'success' },

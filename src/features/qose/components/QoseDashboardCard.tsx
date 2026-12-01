@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import qoseLogo from '@/assets/bootcamp/QOSE-Logo.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 import { Button, Card } from '@/shared/components/ui';
 import { asArray } from '@/shared/utils/safeData';
 import {
@@ -88,7 +88,7 @@ const QoseDashboardCard = () => {
       <div className="flex min-w-0 items-start gap-4">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center">
           <img
-            src={qoseLogo}
+            src={BOOTCAMP_BRANDING.qose.logo}
             alt=""
             width={48}
             height={48}

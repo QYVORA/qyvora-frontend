@@ -192,7 +192,7 @@ const Profile: React.FC = () => {
               { icon: <User className="h-4 w-4" />, value: rankLabel, label: 'Rank' },
               { icon: <Bug className="h-4 w-4" />, value: profile.labsCompleted, label: 'Labs' },
               { icon: <TrendingUp className="h-4 w-4" />, value: profile.lifetimeXp.toLocaleString(), label: 'Lifetime XP' },
-              { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : '—', label: 'Since' },
+              { icon: <Calendar className="h-4 w-4" />, value: profile.joinDate ? new Date(profile.joinDate).getFullYear() : 'N/A', label: 'Since' },
             ]} />
           </section>
 

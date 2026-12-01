@@ -35,7 +35,7 @@ const demoUnit: LearningUnit = {
     {
       type: 'text',
       id: 'demo-intro',
-      content: '# Welcome to Learning V2\n\nThis is a **TextBlock** — it supports Markdown for backward compatibility. The system renders GitHub Flavored Markdown including:\n\n- Bold and *italic*\n- Lists and `inline code`\n- Links and more',
+      content: '# Welcome to Learning V2\n\nThis is a **TextBlock**: it supports Markdown for backward compatibility. The system renders GitHub Flavored Markdown including:\n\n- Bold and *italic*\n- Lists and `inline code`\n- Links and more',
     },
     {
       type: 'concept',
@@ -202,7 +202,7 @@ export default function LearningBlocksDemoPage() {
               <strong className="text-text-secondary">Architecture:</strong> 21 block types, 21 components implemented
             </p>
             <p>
-              <strong className="text-text-secondary">Status:</strong> ✅ Production ready — live on courses, labs & bootcamps
+              <strong className="text-text-secondary">Status:</strong> ✅ Production ready: live on courses, labs & bootcamps
             </p>
             <p>
               <strong className="text-text-secondary">Docs:</strong> See{' '}

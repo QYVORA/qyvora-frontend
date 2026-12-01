@@ -10,11 +10,11 @@ import type { ToolDoc } from './types';
  */
 const doc: ToolDoc = {
   slug: 'amina',
-  seoTitle: 'AMINA — Operational Security & Host Exposure Assessment Framework',
+  seoTitle: 'AMINA: Operational Security & Host Exposure Assessment Framework',
   seoDescription:
-    'Amina is QYVORA\'s open-source framework for operational security and host exposure assessment. It answers one question — what does this machine reveal? — by systematically collecting evidence about identity disclosure, network and remote-access exposure, software provenance, binary integrity, credential material, filesystem leakage, developer identity, cloud identity, metadata, persistence and OS hardening, then turning that evidence into deterministic, machine-readable findings with an explicit risk score.',
+    'Amina is QYVORA\'s open-source framework for operational security and host exposure assessment. It answers one question: what does this machine reveal?, by systematically collecting evidence about identity disclosure, network and remote-access exposure, software provenance, binary integrity, credential material, filesystem leakage, developer identity, cloud identity, metadata, persistence and OS hardening, then turning that evidence into deterministic, machine-readable findings with an explicit risk score.',
   summary:
-    'AMINA examines the machine it is already running on — local host only, read-only by construction. A nine-stage pipeline runs 23 collectors and 52 rules, correlates identity disclosures, scores risk, and renders terminal, JSON, YAML, Markdown or HTML output. Version v0.10.0 ships a checksum-verified one-liner installer and prebuilt binaries for Linux, macOS and Windows (amd64 and arm64); Android/Termux installs from source. Simulation mode (`amina --simulate`) exercises the identical rule set offline, and self-update (`amina update`) is the single operation that writes to the host.',
+    'AMINA examines the machine it is already running on: local host only, read-only by construction. A nine-stage pipeline runs 23 collectors and 52 rules, correlates identity disclosures, scores risk, and renders terminal, JSON, YAML, Markdown or HTML output. Version v0.10.0 ships a checksum-verified one-liner installer and prebuilt binaries for Linux, macOS and Windows (amd64 and arm64); Android/Termux installs from source. Simulation mode (`amina --simulate`) exercises the identical rule set offline, and self-update (`amina update`) is the single operation that writes to the host.',
   sections: [
     {
       id: 'overview',
@@ -30,7 +30,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'The design constraint is honesty. Credentials found on disk are reported as salted fingerprints, locations and lengths — the value is discarded by the collector that read it, so a report can be shared without sharing the secret. Partial reports are explicit: a collector that cannot read something records why, and the report lists what it did not see.',
+          text: 'The design constraint is honesty. Credentials found on disk are reported as salted fingerprints, locations and lengths: the value is discarded by the collector that read it, so a report can be shared without sharing the secret. Partial reports are explicit: a collector that cannot read something records why, and the report lists what it did not see.',
         },
         {
           kind: 'stages',
@@ -102,14 +102,14 @@ const doc: ToolDoc = {
             { label: 'Entry package', value: './cmd/amina', mono: true },
             { label: 'Binary', value: 'amina', mono: true },
             { label: 'Platforms', value: 'Linux, macOS, Windows (amd64 + arm64)', mono: true },
-            { label: 'Android', value: 'Termux — built from source; no prebuilt' },
+            { label: 'Android', value: 'Termux: built from source; no prebuilt' },
           ],
         },
         {
           kind: 'note',
           variant: 'info',
           title: 'Version reporting',
-          text: '`amina version` prints the version (e.g. `v0.10.0`); `amina version -o json` is the contract\'s machine-readable identity. Amina has no `--version`-only contract — the `version` subcommand is the canonical probe.',
+          text: '`amina version` prints the version (e.g. `v0.10.0`); `amina version -o json` is the contract\'s machine-readable identity. Amina has no `--version`-only contract: the `version` subcommand is the canonical probe.',
         },
       ],
     },
@@ -178,7 +178,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Determinism is tested rather than asserted. Findings are sorted by a fixed key, the report ID is derived from report content, and the only volatile field is wall-clock duration — two runs of the same fixture produce byte-identical output, which is what makes reports diffable, cacheable and signable.',
+          text: 'Determinism is tested rather than asserted. Findings are sorted by a fixed key, the report ID is derived from report content, and the only volatile field is wall-clock duration: two runs of the same fixture produce byte-identical output, which is what makes reports diffable, cacheable and signable.',
         },
         {
           kind: 'prose',

@@ -592,8 +592,8 @@ export const QOSE_BOOTCAMP_CONFIG: BootcampConfig = {
       'Entering the Profession',
       'QOSE-P01',
       [
-        ...withModule(1, 'Week 1 — Offensive Security Methodology', MODULE_1),
-        ...withModule(2, 'Week 2 — Professional Reconnaissance', MODULE_2),
+        ...withModule(1, 'Week 1: Offensive Security Methodology', MODULE_1),
+        ...withModule(2, 'Week 2: Professional Reconnaissance', MODULE_2),
       ],
     ),
     phase(
@@ -601,8 +601,8 @@ export const QOSE_BOOTCAMP_CONFIG: BootcampConfig = {
       'Security Foundations',
       'QOSE-P02',
       [
-        ...withModule(3, 'Week 3 — Web Application Security I', MODULE_3),
-        ...withModule(4, 'Week 4 — Web Application Security II', MODULE_4),
+        ...withModule(3, 'Week 3: Web Application Security I', MODULE_3),
+        ...withModule(4, 'Week 4: Web Application Security II', MODULE_4),
       ],
     ),
     phase(
@@ -610,8 +610,8 @@ export const QOSE_BOOTCAMP_CONFIG: BootcampConfig = {
       'Offensive Security Foundations',
       'QOSE-P03',
       [
-        ...withModule(5, 'Week 5 — Advanced Web & API Security', MODULE_5),
-        ...withModule(6, 'Week 6 — Network Security', MODULE_6),
+        ...withModule(5, 'Week 5: Advanced Web & API Security', MODULE_5),
+        ...withModule(6, 'Week 6: Network Security', MODULE_6),
       ],
     ),
     phase(
@@ -619,8 +619,8 @@ export const QOSE_BOOTCAMP_CONFIG: BootcampConfig = {
       'Core Technical Domains',
       'QOSE-P04',
       [
-        ...withModule(7, 'Week 7 — Linux + Windows Security', MODULE_7),
-        ...withModule(8, 'Week 8 — Wireless Security', MODULE_8),
+        ...withModule(7, 'Week 7: Linux + Windows Security', MODULE_7),
+        ...withModule(8, 'Week 8: Wireless Security', MODULE_8),
       ],
     ),
     phase(
@@ -628,8 +628,8 @@ export const QOSE_BOOTCAMP_CONFIG: BootcampConfig = {
       'Advanced Offensive Operations',
       'QOSE-P05',
       [
-        ...withModule(9, 'Week 9 — Active Directory, Part 1: Foundations', MODULE_9),
-        ...withModule(10, 'Week 10 — Active Directory, Part 2 + Enterprise Attack Paths', MODULE_10),
+        ...withModule(9, 'Week 9: Active Directory, Part 1: Foundations', MODULE_9),
+        ...withModule(10, 'Week 10: Active Directory, Part 2 + Enterprise Attack Paths', MODULE_10),
       ],
     ),
     phase(
@@ -637,8 +637,8 @@ export const QOSE_BOOTCAMP_CONFIG: BootcampConfig = {
       'Career Acceleration',
       'QOSE-P06',
       [
-        ...withModule(11, 'Week 11 — Offensive Security Automation', MODULE_11),
-        ...withModule(12, 'Week 12 — Advanced Security Exposure + Capstone', MODULE_12),
+        ...withModule(11, 'Week 11: Offensive Security Automation', MODULE_11),
+        ...withModule(12, 'Week 12: Advanced Security Exposure + Capstone', MODULE_12),
       ],
     ),
   ],

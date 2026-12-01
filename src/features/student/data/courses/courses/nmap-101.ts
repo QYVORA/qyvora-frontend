@@ -33,7 +33,7 @@ nmap scanme.nmap.org
 
 This scans the 1000 most common ports. The results show which ports are open and their associated services.
 
-**Try it yourself:** Run \`nmap --version\` to confirm Nmap is installed, then \`nmap scanme.nmap.org\` for your first scan. The output shows open ports and services — the starting point for any network assessment.`,
+**Try it yourself:** Run \`nmap --version\` to confirm Nmap is installed, then \`nmap scanme.nmap.org\` for your first scan. The output shows open ports and services: the starting point for any network assessment.`,
       { hasTerminal: true, terminalCommands: ['nmap --version', 'nmap scanme.nmap.org'], terminalTitle: 'lesson-terminal', hasQuiz: true, quiz: [
         { id: 'nm-1-q1', question: 'Which command checks if Nmap is installed?', options: ['nmap --help', 'nmap --version', 'nmap -V', 'which nmap'], correctIndex: 1, explanation: 'nmap --version displays the installed Nmap version and confirms it is available.' },
         { id: 'nm-1-q2', question: 'What does scanme.nmap.org provide?', options: ['A paid scanning service', 'A legal target provided by the Nmap project for testing', 'A real company website', 'A default gateway'], correctIndex: 1, explanation: 'scanme.nmap.org is a host provided by the Nmap project specifically for legal testing and practice.' },
@@ -43,7 +43,7 @@ This scans the 1000 most common ports. The results show which ports are open and
     l('nm-2', 'Basic Scanning',
       `Nmap offers different scan types for different situations.
 
-**Ping sweep** — discover live hosts on a network:
+**Ping sweep**: discover live hosts on a network:
 
 \`\`\`bash
 # Find which hosts are online (ICMP echo)
@@ -327,7 +327,7 @@ id: nmap-scan-types
 caption: The three port states you will see in every scan result.
 \`\`\`
 
-**ACK scan — map firewall rules:**
+**ACK scan: map firewall rules:**
 \`\`\`bash
 # ACK scan, never identifies open ports, but maps firewall rules
 nmap -sA target.com

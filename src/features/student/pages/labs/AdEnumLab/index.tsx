@@ -33,7 +33,7 @@ const AdEnumLab = () => (
     labId="ad-enum"
     title="AD Enumeration"
     accentWord="Lab"
-    description="Map a Windows domain over LDAP and chart attack paths with BloodHound. QOSE-M09 — Active Directory, Part 1."
+    description="Map a Windows domain over LDAP and chart attack paths with BloodHound. QOSE-M09: Active Directory, Part 1."
     icon={<FolderTree className="w-6 h-6" />}
     scenarios={AD_ENUM_SCENARIOS}
     relatedLabId="ad-enum"

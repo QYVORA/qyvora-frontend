@@ -54,7 +54,7 @@ export const FAQ_PAGE_COPY: FaqPageCopy = {
   header: {
     kicker: `${SITE_CONFIG.brand.name} · FAQ`,
     title: 'Questions, answered',
-    description: 'Programmes, pricing, services, credentials and support — the answers people ask for most, with links to the full detail.',
+    description: 'Programmes, pricing, services, credentials and support: the answers people ask for most, with links to the full detail.',
   },
   headerAction: 'Ask the desk',
   categoryNavLabel: 'FAQ categories',
@@ -110,7 +110,7 @@ export const LEADERSHIP_PAGE_COPY: LeadershipPageCopy = {
   header: {
     kicker: `${SITE_CONFIG.brand.name} · Leadership`,
     title: 'Founding & Executive Team',
-    description: `The five founding and executive leaders steering ${SITE_CONFIG.brand.name} — responsible for the company's strategic direction, operational excellence, and organizational growth across Africa's cybersecurity landscape.`,
+    description: `The five founding and executive leaders steering ${SITE_CONFIG.brand.name}: responsible for the company's strategic direction, operational excellence, and organizational growth across Africa's cybersecurity landscape.`,
   },
   metadataLabel: 'Leadership positions',
   teamSectionLabel: 'Leadership team',
