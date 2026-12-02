@@ -17,8 +17,8 @@ interface PublicShellProps {
 /**
  * PublicShell — the calm public shell (landing + marketing pages). Fixed
  * navigation, natural document flow (`<Outlet />` sections own their own
- * clearance), compact footer. Consent and community cards stay in document flow;
- * only true dialogs use the shared popup queue.
+ * clearance), compact footer. The consent card is pinned to the bottom-left
+ * corner; only true dialogs use the shared popup queue.
  *
  * No page-level max-width containers; content spans the viewport with the
  * standard gutters (`px-3 md:px-4 lg:px-6`).
@@ -43,12 +43,12 @@ const PublicShell: React.FC<PublicShellProps> = ({
             {featureNotice}
           </TopStrip>
         )}
-        <ConsentBanner />
         <Outlet />
         <CommunityPopup />
       </main>
       <PublicFooter />
       <PwaStatus />
+      <ConsentBanner />
       {overlayHosts}
     </>
   );

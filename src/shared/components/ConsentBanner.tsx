@@ -99,83 +99,88 @@ const ConsentBanner: React.FC = React.memo(() => {
   if (!isVisible) return null;
 
   return (
-    <div className="px-[var(--app-gutter,12px)] py-3" data-consent-inline="true">
-      <Notice type="info" title={t('consent.title')}>
-        <div className="flex flex-col gap-4">
-          <div>
-            <p>{t('consent.description')}</p>
-            <p className="mt-1">
-              <Link to="/cookies" className="font-bold text-accent hover:underline">
-                {t('consent.cookiePolicy')}
-              </Link>
-              {" · "}
-              <Link to="/privacy" className="font-bold text-accent hover:underline">
-                {t('consent.privacyPolicy')}
-              </Link>
-            </p>
-          </div>
+    <div
+      data-consent-floating="true"
+      className="pointer-events-none fixed inset-x-3 bottom-4 z-consent pb-[env(safe-area-inset-bottom,0px)] md:inset-x-auto md:bottom-6 md:left-6 md:w-[26rem]"
+    >
+      <div className="pointer-events-auto">
+        <Notice type="info" title={t('consent.title')}>
+          <div className="flex flex-col gap-4">
+            <div>
+              <p>{t('consent.description')}</p>
+              <p className="mt-1">
+                <Link to="/cookies" className="font-bold text-accent hover:underline">
+                  {t('consent.cookiePolicy')}
+                </Link>
+                {" · "}
+                <Link to="/privacy" className="font-bold text-accent hover:underline">
+                  {t('consent.privacyPolicy')}
+                </Link>
+              </p>
+            </div>
 
-          {showDetails && (
-            <div className="space-y-1 border-t border-border-subtle pt-3">
-              <Toggle
-                label={t('consent.necessaryLabel')}
-                description={t('consent.necessaryDescription')}
-                checked
-                disabled
-                onCheckedChange={() => undefined}
-              />
-              <Toggle
-                label={t('consent.functionalLabel')}
-                description={t('consent.functionalDescription')}
-                checked={prefs.functional}
-                onCheckedChange={() => toggleCategory('functional')}
-              />
-              <Toggle
-                label={t('consent.analyticsLabel')}
-                description={t('consent.analyticsDescription')}
-                checked={prefs.analytics}
-                onCheckedChange={() => toggleCategory('analytics')}
+            {showDetails && (
+              <div className="space-y-1 border-t border-border-subtle pt-3">
+                <Toggle
+                  label={t('consent.necessaryLabel')}
+                  description={t('consent.necessaryDescription')}
+                  checked
+                  disabled
+                  onCheckedChange={() => undefined}
+                />
+                <Toggle
+                  label={t('consent.functionalLabel')}
+                  description={t('consent.functionalDescription')}
+                  checked={prefs.functional}
+                  onCheckedChange={() => toggleCategory('functional')}
+                />
+                <Toggle
+                  label={t('consent.analyticsLabel')}
+                  description={t('consent.analyticsDescription')}
+                  checked={prefs.analytics}
+                  onCheckedChange={() => toggleCategory('analytics')}
+                />
+              </div>
+            )}
+
+            <div className="flex flex-col gap-2 sm:flex-row">
+              {showDetails ? (
+                <>
+                  <Button className="sm:flex-1" variant="secondary" onClick={handleNecessaryOnly}>
+                    {t('consent.necessaryOnly')}
+                  </Button>
+                  <Button className="sm:flex-1" onClick={handleSavePreferences}>
+                    {t('consent.save')}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button className="sm:flex-1" onClick={handleAcceptAll}>
+                    {t('consent.acceptAll')}
+                  </Button>
+                  <Button
+                    className="sm:flex-1"
+                    variant="secondary"
+                    icon={<Info size={14} aria-hidden="true" />}
+                    onClick={() => setShowDetails(true)}
+                  >
+                    {t('consent.customize')}
+                  </Button>
+                  <Button className="sm:flex-1" variant="secondary" onClick={handleNecessaryOnly}>
+                    {t('consent.necessaryOnly')}
+                  </Button>
+                </>
+              )}
+              <Button
+                variant="ghost"
+                ariaLabel={t('consent.dismiss')}
+                icon={<X size={14} aria-hidden="true" />}
+                onClick={handleDismiss}
               />
             </div>
-          )}
-
-          <div className="flex flex-col gap-2 sm:flex-row">
-            {showDetails ? (
-              <>
-                <Button className="sm:flex-1" variant="secondary" onClick={handleNecessaryOnly}>
-                  {t('consent.necessaryOnly')}
-                </Button>
-                <Button className="sm:flex-1" onClick={handleSavePreferences}>
-                  {t('consent.save')}
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button className="sm:flex-1" onClick={handleAcceptAll}>
-                  {t('consent.acceptAll')}
-                </Button>
-                <Button
-                  className="sm:flex-1"
-                  variant="secondary"
-                  icon={<Info size={14} aria-hidden="true" />}
-                  onClick={() => setShowDetails(true)}
-                >
-                  {t('consent.customize')}
-                </Button>
-                <Button className="sm:flex-1" variant="secondary" onClick={handleNecessaryOnly}>
-                  {t('consent.necessaryOnly')}
-                </Button>
-              </>
-            )}
-            <Button
-              variant="ghost"
-              ariaLabel={t('consent.dismiss')}
-              icon={<X size={14} aria-hidden="true" />}
-              onClick={handleDismiss}
-            />
           </div>
-        </div>
-      </Notice>
+        </Notice>
+      </div>
     </div>
   );
 });

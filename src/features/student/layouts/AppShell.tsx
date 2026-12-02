@@ -22,7 +22,7 @@ import { recordRecentLearningPath } from '@/features/student/utils/savedLabs';
  * 
  * Mobile (<lg): Topbar with hamburger + full-screen overlay sidebar
  * - Hamburger menu opens full-screen mobile sidebar
- * - Sidebar has collapsible sections for Practice, Compete, Develop
+ * - Sidebar has collapsible sections for Practice, CP, Develop and Account
  * 
  * Learning pages use the same topbar on every viewport; no second desktop rail
  * or bottom navigation is mounted here.
@@ -118,10 +118,10 @@ const AppShell: FC<AppShellProps> = ({
               {featureNotice}
             </TopStrip>
           )}
-          <ConsentBanner />
           <Outlet />
         </div>
         <PwaStatus />
+        <ConsentBanner />
         <UsernameChangeModal />
 
         {/* Full terminal modal — for standalone terminal access */}

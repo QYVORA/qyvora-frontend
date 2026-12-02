@@ -31,7 +31,7 @@ describe('ConsentBanner', () => {
     vi.useRealTimers();
   });
 
-  it('renders as an inline notice with optional toggles starting off', () => {
+  it('renders as a floating bottom-corner notice with optional toggles starting off', () => {
     renderBanner();
 
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
@@ -43,7 +43,15 @@ describe('ConsentBanner', () => {
     const notice = screen.getByRole('status');
     expect(notice).toHaveAttribute('data-message-type', 'info');
     expect(notice.className).not.toMatch(/\b(?:fixed|absolute|z-\w+|shadow|backdrop-blur)\b/);
-    expect(document.querySelector('[data-consent-inline="true"]')).toBeInTheDocument();
+
+    const host = document.querySelector('[data-consent-floating="true"]');
+    expect(host).toBeInTheDocument();
+    expect(host?.className).toContain('fixed');
+    expect(host?.className).toContain('z-consent');
+    expect(host?.className).toContain('bottom-4');
+    expect(host?.className).toContain('inset-x-3');
+    expect(host?.className).toContain('md:left-6');
+    expect(host?.className).toContain('md:bottom-6');
     expect(popupManager.usePopupManager).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
