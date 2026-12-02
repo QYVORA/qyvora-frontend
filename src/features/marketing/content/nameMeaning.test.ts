@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { prerender } from '../../../prerender';
 import { ABOUT_NAME_MEANING_COPY } from './aboutPageData';
-import { LANDING_HERO_COPY } from './landingContent';
 import { ABOUT_PAGE_HEADER, ABOUT_PAGE_SEO } from './seoContent';
 import { SITE_CONFIG } from './siteConfig';
 import { PATHS } from '../../../shared/config/indexableRoutes';
@@ -13,7 +12,6 @@ const CANONICAL_MEANING = 'QYVORA means Question Your Vulnerabilities, Own Risk,
 describe('QYVORA name meaning', () => {
   it('uses the canonical phrase as the brand source', () => {
     expect(SITE_CONFIG.brand.nameMeaning).toBe(CANONICAL_MEANING);
-    expect(LANDING_HERO_COPY.kicker).toBe(CANONICAL_MEANING);
   });
 
   it('carries the canonical phrase into About and SEO copy', () => {

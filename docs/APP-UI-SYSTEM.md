@@ -10,7 +10,9 @@ This file governs visual system rules. `COMPONENT_CATALOG.md` lists components. 
 
 ## Navigation
 
-`SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h` height, black surface, 1px bottom border, logo left, icon-above-label items, shared `NavDropdown` groups, and hide-on-scroll. `PublicNavigation` and `StudentDesktopTopbar` only supply items and the right cluster. `AvatarMenu` owns signed-in account actions. `MobileMenu` is the one hamburger drawer. There is no bottom navigation.
+`SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h` height, black surface, 1px bottom border, logo left, icon-above-label items, shared `NavDropdown` groups, and hide-on-scroll. `PublicNavigation` and `StudentDesktopTopbar` only supply items and the right cluster. `AvatarMenu` owns signed-in account actions. Public mobile uses `MobileMenu`; the student dashboard mobile uses the full-screen `StudentSidebar`. There is no bottom navigation.
+
+`NavChild` is recursive: nested levels open as separate portal flyout panels beside their parent, flip left when viewport space runs out, and close one level at a time via ArrowLeft/Escape. Mobile renders the same hierarchy as nested expandable sections inside `MobileMenu`.
 
 The bar hides on scroll down and returns on scroll up. It stays visible while a menu, dialog, or focused control is inside the bar. Reset the bar on route change. Never reintroduce navbar scroll-invert behavior.
 

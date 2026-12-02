@@ -32,7 +32,27 @@ const renderSidebar = (path: string, onClose: () => void = vi.fn()) => {
   return { onClose };
 };
 
-describe('StudentSidebar CP navigation', () => {
+describe('StudentSidebar navigation', () => {
+  it('uses the same group labels and children as the desktop topbar', async () => {
+    const user = userEvent.setup();
+    renderSidebar('/dashboard');
+
+    expect(screen.getByRole('link', { name: 'Labs' })).toHaveAttribute('href', '/dashboard/labs');
+    expect(screen.getByRole('link', { name: 'Certificates' })).toHaveAttribute('href', '/dashboard/certificates');
+    expect(screen.queryByRole('button', { name: /^Learn$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Compete$/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Practice' }));
+    const practice = within(document.getElementById('mobile-nav-practice') as HTMLElement);
+    expect(practice.getByRole('link', { name: 'Bootcamp' })).toHaveAttribute('href', '/dashboard/bootcamps');
+    expect(practice.getByRole('link', { name: 'Competitive' })).toHaveAttribute('href', '/dashboard/competitive');
+
+    await user.click(screen.getByRole('button', { name: 'Develop' }));
+    const develop = within(document.getElementById('mobile-nav-develop') as HTMLElement);
+    expect(develop.getByRole('link', { name: 'Network' })).toHaveAttribute('href', '/dashboard/networks');
+    expect(develop.getByRole('link', { name: 'Terminal' })).toHaveAttribute('href', '/dashboard/tools/terminal');
+  });
+
   it('exposes the CP group with four destinations and no duplicate Marketplace under Account', async () => {
     const user = userEvent.setup();
     renderSidebar('/dashboard');

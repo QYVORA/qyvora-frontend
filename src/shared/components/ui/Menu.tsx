@@ -1,10 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import type { RefObject } from 'react';
 import { cn } from '@/shared/utils/cn';
-import { useAnchoredPosition } from '@/shared/hooks/useAnchoredPosition';
+import { useAnchoredPosition, type AnchoredPlacement } from '@/shared/hooks/useAnchoredPosition';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { MOTION_DURATION, MOTION_EASE } from '@/shared/lib/motion';
 
@@ -19,6 +19,9 @@ interface MenuProps {
   portal?: boolean;
   anchorRef?: RefObject<HTMLElement | null>;
   align?: 'start' | 'end';
+  placement?: AnchoredPlacement;
+  treeId?: string;
+  onArrowLeft?: () => void;
   onPointerEnterMenu?: () => void;
   onPointerLeaveMenu?: () => void;
 }
@@ -36,6 +39,9 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
       portal = false,
       anchorRef,
       align = 'start',
+      placement = 'bottom',
+      treeId,
+      onArrowLeft,
       onPointerEnterMenu,
       onPointerLeaveMenu,
     },
@@ -48,11 +54,16 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
       internalRef,
       {
         align,
+        placement,
         enabled: portal && open && Boolean(anchorRef),
         width: 240,
         height: 320,
       },
     );
+
+    const returnFocusToTrigger = useCallback(() => {
+      if (labelledBy) document.getElementById(labelledBy)?.focus();
+    }, [labelledBy]);
 
     useEffect(() => {
       if (!open) return;
@@ -61,16 +72,19 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
 
       const onPointerDown = (event: PointerEvent) => {
         const target = event.target as Node;
-        if (internalRef.current && !internalRef.current.contains(target) &&
-            !(target instanceof Element && target.closest('[data-menu-trigger]'))) {
-          onClose();
+        if (internalRef.current?.contains(target)) return;
+        if (target instanceof Element && target.closest('[data-menu-trigger]')) return;
+        if (treeId && target instanceof Element) {
+          const treePanel = target.closest('[data-menu-tree]');
+          if (treePanel?.getAttribute('data-menu-tree') === treeId) return;
         }
+        onClose();
       };
       const onKey = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          onClose();
-        }
+        if (event.defaultPrevented || event.key !== 'Escape') return;
+        event.preventDefault();
+        onClose();
+        returnFocusToTrigger();
       };
       document.addEventListener('pointerdown', onPointerDown);
       document.addEventListener('keydown', onKey);
@@ -78,9 +92,23 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
         document.removeEventListener('pointerdown', onPointerDown);
         document.removeEventListener('keydown', onKey);
       };
-    }, [open, onClose, autoFocusFirst]);
+    }, [open, onClose, autoFocusFirst, treeId, returnFocusToTrigger]);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+        returnFocusToTrigger();
+        return;
+      }
+      if (event.key === 'ArrowLeft' && onArrowLeft) {
+        event.preventDefault();
+        event.stopPropagation();
+        onArrowLeft();
+        return;
+      }
+
       const items = Array.from(
         internalRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])') ?? [],
       );
@@ -118,12 +146,13 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
             id={id}
             role="menu"
             aria-labelledby={labelledBy}
+            data-menu-tree={treeId}
             onKeyDown={onKeyDown}
             onPointerEnter={onPointerEnterMenu}
             onPointerLeave={onPointerLeaveMenu}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+            initial={prefersReducedMotion ? false : placement === 'right' ? { opacity: 0, x: -6, scale: 0.98 } : { opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : placement === 'right' ? { opacity: 0, x: -6, scale: 0.98 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: prefersReducedMotion ? 0 : MOTION_DURATION.fast, ease: MOTION_EASE.smooth }}
             style={anchoredPosition ?? undefined}
             className={cn(
@@ -154,6 +183,14 @@ interface MenuItemProps {
   danger?: boolean;
   disabled?: boolean;
   trailing?: React.ReactNode;
+  buttonId?: string;
+  buttonRef?: React.Ref<HTMLButtonElement>;
+  onKeyDown?: React.KeyboardEventHandler<HTMLButtonElement>;
+  onMouseEnter?: React.MouseEventHandler<HTMLButtonElement>;
+  onMouseLeave?: React.MouseEventHandler<HTMLButtonElement>;
+  ariaHasPopup?: React.AriaAttributes['aria-haspopup'];
+  ariaExpanded?: boolean;
+  ariaControls?: string;
 }
 
 const itemClass = (danger?: boolean) =>
@@ -174,6 +211,14 @@ export const MenuItem: React.FC<MenuItemProps> = ({
   danger,
   disabled,
   trailing,
+  buttonId,
+  buttonRef,
+  onKeyDown,
+  onMouseEnter,
+  onMouseLeave,
+  ariaHasPopup,
+  ariaExpanded,
+  ariaControls,
 }) => {
   const content = (
     <>
@@ -199,10 +244,18 @@ export const MenuItem: React.FC<MenuItemProps> = ({
   }
   return (
     <button
+      ref={buttonRef}
+      id={buttonId}
       type="button"
       role="menuitem"
       disabled={disabled}
       onClick={onClick}
+      onKeyDown={onKeyDown}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      aria-haspopup={ariaHasPopup}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
       className={cn(itemClass(danger), disabled && 'cursor-not-allowed opacity-45')}
     >
       {content}

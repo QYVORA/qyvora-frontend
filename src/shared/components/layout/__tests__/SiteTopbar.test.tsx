@@ -126,6 +126,45 @@ describe('SiteTopbar', () => {
     await waitFor(() => expect(screen.queryByRole('menuitem', { name: 'Labs' })).not.toBeInTheDocument());
   });
 
+  it('opens nested items in a separate flyout with ArrowRight and closes one level with Escape', async () => {
+    const nestedItems = [
+      {
+        key: 'practice',
+        label: 'Practice',
+        icon: ShieldCheck,
+        children: [
+          {
+            key: 'products',
+            label: 'Products',
+            icon: BookOpen,
+            children: [{ label: 'QYVORA AI', to: '/beta/qyvora-ai' }],
+          },
+        ],
+      },
+    ];
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <SiteTopbar items={nestedItems} activeMatcher={() => false} />
+      </MemoryRouter>,
+    );
+
+    const trigger = screen.getByRole('button', { name: /Practice/i });
+    await user.click(trigger);
+    await waitFor(() => {
+      expect(screen.getByRole('menuitem', { name: 'Products' })).toHaveFocus();
+    });
+    await user.keyboard('{ArrowRight}');
+
+    expect(screen.getByRole('menuitem', { name: 'QYVORA AI' })).toHaveAttribute('href', '/beta/qyvora-ai');
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('menuitem', { name: 'QYVORA AI' })).not.toBeInTheDocument();
+    });
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  });
+
   it('calls the mobile menu trigger', async () => {
     const onMobileMenuOpen = vi.fn();
     const user = userEvent.setup();

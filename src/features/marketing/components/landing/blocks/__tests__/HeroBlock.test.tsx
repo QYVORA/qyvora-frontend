@@ -32,6 +32,17 @@ describe('HeroBlock', () => {
     expect(github.querySelector('svg')).not.toBeNull();
   });
 
+  it('does not repeat the brand lockup or name meaning in the hero', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <HeroBlock stats={null} />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector('.logo-wrap')).toBeNull();
+    expect(screen.queryByText(/QYVORA means/i)).not.toBeInTheDocument();
+  });
+
   it('starts GitHub OAuth from the secondary CTA', () => {
     render(
       <MemoryRouter>

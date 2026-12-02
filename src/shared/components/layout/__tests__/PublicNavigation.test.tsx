@@ -49,11 +49,16 @@ describe('PublicNavigation', () => {
     expect(cta.compareDocumentPosition(hamburger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('renders tool registry logos in the tools dropdown', async () => {
+  it('opens the tools domains in a separate flyout panel', async () => {
     const user = userEvent.setup();
     renderNav();
 
     await user.click(screen.getByRole('button', { name: /Tools/i }));
+    const aiItem = await screen.findByRole('menuitem', { name: /QYVORA AI/i });
+    expect(within(aiItem).getByRole('img', { name: 'QYVORA AI logo' })).toHaveAttribute('src', '/images/qyvora-ai-main-logo.webp');
+
+    const domain = screen.getByRole('menuitem', { name: /Web & OSINT/i });
+    await user.click(domain);
 
     const toolItem = await screen.findByRole('menuitem', { name: /anansi/i });
     expect(within(toolItem).getByRole('img', { name: 'anansi logo' })).toHaveAttribute('src');
@@ -64,9 +69,26 @@ describe('PublicNavigation', () => {
     renderNav();
 
     await user.click(screen.getByRole('button', { name: /Tools/i }));
+    await user.click(await screen.findByRole('menuitem', { name: /Web & OSINT/i }));
 
     expect(await screen.findByRole('menuitem', { name: /anansi/i })).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: /qyvora-common/i })).not.toBeInTheDocument();
+  });
+
+  it('uses the official CyberPoints logo in the Learn dropdown', async () => {
+    const user = userEvent.setup();
+    renderNav();
+
+    await user.click(screen.getByRole('button', { name: /Learn/i }));
+
+    expect(await screen.findByRole('img', { name: 'CyberPoints logo' })).toHaveAttribute('src');
+  });
+
+  it('marks only the owning group active for the QYVORA AI route', () => {
+    renderNav('/beta/qyvora-ai');
+
+    expect(screen.getByRole('button', { name: /Tools/i })).toHaveClass('text-text-primary');
+    expect(screen.getByRole('link', { name: 'Beta' })).toHaveClass('text-text-secondary');
   });
 
   it('shows the avatar menu for logged-in visitors', async () => {
@@ -121,6 +143,7 @@ describe('PublicNavigation', () => {
     await user.click(screen.getByRole('button', { name: /Open menu/i }));
     const dialog = screen.getByRole('dialog', { name: 'Menu' });
     await user.click(within(dialog).getByRole('button', { name: /Tools/i }));
+    await user.click(within(dialog).getByRole('button', { name: /Web & OSINT/i }));
 
     expect(within(dialog).getByRole('img', { name: 'anansi logo' })).toHaveAttribute('src');
   });

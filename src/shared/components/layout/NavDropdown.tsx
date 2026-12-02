@@ -1,17 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import Menu, { MenuItem } from '@/shared/components/ui/Menu';
 import { topbarDropdownTriggerClass, topbarNavIconClass } from './topbarStyles';
 
 export interface NavChild {
+  key?: string;
   label: string;
-  to: string;
+  to?: string;
   description?: string;
   icon?: LucideIcon;
   image?: string;
   imageAlt?: string;
+  children?: NavChild[];
 }
 
 export interface NavItem {
@@ -20,6 +22,7 @@ export interface NavItem {
   to?: string;
   icon: LucideIcon;
   children?: NavChild[];
+  exact?: boolean;
 }
 
 interface NavDropdownProps {
@@ -33,6 +36,31 @@ interface NavChildVisualProps {
   child: NavChild;
   className?: string;
 }
+
+const routePath = (to?: string): string => to?.split(/[?#]/, 1)[0] ?? '';
+
+export const getNavChildKey = (child: NavChild): string =>
+  child.key ?? child.to ?? child.label;
+
+export const isNavPathActive = (pathname: string, to?: string): boolean => {
+  const path = routePath(to);
+  if (!path) return false;
+  return pathname === path || pathname.startsWith(`${path}/`);
+};
+
+const collectNavChildPaths = (child: NavChild): string[] => [
+  ...(child.to ? [child.to] : []),
+  ...(child.children ?? []).flatMap(collectNavChildPaths),
+];
+
+export const isNavChildActive = (child: NavChild, pathname: string): boolean =>
+  collectNavChildPaths(child).some((to) => isNavPathActive(pathname, to));
+
+export const isNavItemActive = (item: NavItem, pathname: string): boolean => {
+  if (item.exact) return pathname === routePath(item.to);
+  return [item.to ?? '', ...(item.children ?? []).flatMap(collectNavChildPaths)]
+    .some((to) => isNavPathActive(pathname, to));
+};
 
 export const NavChildVisual: React.FC<NavChildVisualProps> = ({ child, className }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -58,39 +86,279 @@ export const NavChildVisual: React.FC<NavChildVisualProps> = ({ child, className
     return <Icon className={cn('h-5 w-5 shrink-0 text-accent', className)} aria-hidden="true" />;
   }
 
-  return <span className={cn('h-7 w-7 shrink-0 rounded-md bg-surface', className)} aria-hidden="true" />;
+  return null;
 };
 
-const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenChange }) => {
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const hoverTimer = useRef<number | undefined>(undefined);
-  const openedByHover = useRef(false);
-  const id = `site-nav-${item.key}-menu`;
-  const Icon = item.icon;
+const NavChildLabel: React.FC<{ child: NavChild; emphasis?: boolean }> = ({ child, emphasis }) => (
+  <span className="block min-w-0">
+    <span className={cn('block truncate', emphasis ? 'font-medium' : 'font-normal')}>
+      {child.label}
+    </span>
+    {child.description && (
+      <span className="mt-0.5 block whitespace-normal text-xs font-normal leading-snug text-text-muted">
+        {child.description}
+      </span>
+    )}
+  </span>
+);
 
-  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+interface NavMenuLevelProps {
+  items: NavChild[];
+  treeId: string;
+  level: number;
+  onNavigate: () => void;
+  cancelRootClose: () => void;
+  scheduleRootClose: () => void;
+  cancelAncestorClose?: () => void;
+}
+
+const NavMenuLevel: React.FC<NavMenuLevelProps> = ({
+  items,
+  treeId,
+  level,
+  onNavigate,
+  cancelRootClose,
+  scheduleRootClose,
+  cancelAncestorClose,
+}) => {
+  const [openKey, setOpenKey] = useState<string | null>(null);
+
+  return (
+    <>
+      {items.map((child) => {
+        const key = getNavChildKey(child);
+        if (child.children?.length) {
+          return (
+            <NavSubmenu
+              key={key}
+              child={child}
+              treeId={treeId}
+              level={level}
+              open={openKey === key}
+              onOpenChange={(open) =>
+                setOpenKey((current) => (open ? key : current === key ? null : current))
+              }
+              onNavigate={onNavigate}
+              cancelRootClose={cancelRootClose}
+              scheduleRootClose={scheduleRootClose}
+              cancelAncestorClose={cancelAncestorClose}
+            />
+          );
+        }
+        if (!child.to) return null;
+        return (
+          <MenuItem
+            key={key}
+            to={child.to}
+            icon={<NavChildVisual child={child} />}
+            onClick={onNavigate}
+          >
+            <NavChildLabel child={child} emphasis />
+          </MenuItem>
+        );
+      })}
+    </>
+  );
+};
+
+interface NavSubmenuProps {
+  child: NavChild;
+  treeId: string;
+  level: number;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onNavigate: () => void;
+  cancelRootClose: () => void;
+  scheduleRootClose: () => void;
+  cancelAncestorClose?: () => void;
+}
+
+const NavSubmenu: React.FC<NavSubmenuProps> = ({
+  child,
+  treeId,
+  level,
+  open,
+  onOpenChange,
+  onNavigate,
+  cancelRootClose,
+  scheduleRootClose,
+  cancelAncestorClose,
+}) => {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const openTimer = useRef<number | undefined>(undefined);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openedByHover = useRef(false);
+  const safeKey = getNavChildKey(child).replace(/[^a-zA-Z0-9_-]/g, '-');
+  const menuId = `${treeId}-${level}-${safeKey}`;
+  const triggerId = `${menuId}-trigger`;
+
+  useEffect(() => () => {
+    window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
+  }, []);
 
   const canHover = () =>
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  const cancelOpen = () => window.clearTimeout(openTimer.current);
+  const cancelClose = () => window.clearTimeout(closeTimer.current);
+
   const openOnHover = () => {
     if (!canHover()) return;
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => {
+    cancelOpen();
+    cancelClose();
+    openTimer.current = window.setTimeout(() => {
       openedByHover.current = true;
       onOpenChange(true);
     }, 120);
   };
 
-  const cancelClose = () => window.clearTimeout(hoverTimer.current);
+  const closeOnHover = () => {
+    if (!canHover()) return;
+    cancelOpen();
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => onOpenChange(false), 200);
+  };
+
+  const handleMenuEnter = () => {
+    cancelClose();
+    cancelAncestorClose?.();
+    cancelRootClose();
+  };
+
+  const handleMenuLeave = () => {
+    closeOnHover();
+    scheduleRootClose();
+  };
+
+  const cancelAncestorChain = () => {
+    cancelClose();
+    cancelAncestorClose?.();
+  };
+
+  return (
+    <div className="relative">
+      <MenuItem
+        buttonId={triggerId}
+        buttonRef={triggerRef}
+        icon={<NavChildVisual child={child} />}
+        onClick={() => {
+          openedByHover.current = false;
+          onOpenChange(!open);
+        }}
+        onMouseEnter={openOnHover}
+        onMouseLeave={() => {
+          cancelOpen();
+          if (open) closeOnHover();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && open) {
+            event.preventDefault();
+            event.stopPropagation();
+            onOpenChange(false);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            event.stopPropagation();
+            openedByHover.current = false;
+            onOpenChange(true);
+          } else if (event.key === 'ArrowLeft' && open) {
+            event.preventDefault();
+            event.stopPropagation();
+            onOpenChange(false);
+          }
+        }}
+        ariaHasPopup="menu"
+        ariaExpanded={open}
+        ariaControls={menuId}
+        trailing={<ChevronRight className="h-4 w-4" aria-hidden="true" />}
+      >
+        <NavChildLabel child={child} emphasis />
+      </MenuItem>
+
+      <Menu
+        id={menuId}
+        open={open}
+        onClose={() => onOpenChange(false)}
+        autoFocusFirst={!openedByHover.current}
+        portal
+        anchorRef={triggerRef}
+        placement="right"
+        treeId={treeId}
+        labelledBy={triggerId}
+        onPointerEnterMenu={handleMenuEnter}
+        onPointerLeaveMenu={handleMenuLeave}
+        onArrowLeft={() => {
+          onOpenChange(false);
+          triggerRef.current?.focus();
+        }}
+        className="w-[300px] max-w-[calc(100vw-1rem)]"
+      >
+        {child.to && (
+          <MenuItem
+            to={child.to}
+            icon={<NavChildVisual child={child} />}
+            onClick={onNavigate}
+          >
+            <span className="block truncate font-medium">All {child.label}</span>
+          </MenuItem>
+        )}
+        <NavMenuLevel
+          items={child.children ?? []}
+          treeId={treeId}
+          level={level + 1}
+          onNavigate={onNavigate}
+          cancelRootClose={cancelRootClose}
+          scheduleRootClose={scheduleRootClose}
+          cancelAncestorClose={cancelAncestorChain}
+        />
+      </Menu>
+    </div>
+  );
+};
+
+const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenChange }) => {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const openTimer = useRef<number | undefined>(undefined);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openedByHover = useRef(false);
+  const id = `site-nav-${item.key}-menu`;
+  const treeId = `site-nav-tree-${item.key.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  const Icon = item.icon;
+
+  useEffect(() => () => {
+    window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
+  }, []);
+
+  const canHover = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const cancelClose = () => {
+    window.clearTimeout(closeTimer.current);
+    window.clearTimeout(openTimer.current);
+  };
+
+  const openOnHover = () => {
+    if (!canHover()) return;
+    cancelClose();
+    openTimer.current = window.setTimeout(() => {
+      openedByHover.current = true;
+      onOpenChange(true);
+    }, 120);
+  };
 
   const closeOnHover = () => {
     if (!canHover()) return;
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => onOpenChange(false), 160);
+    window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => onOpenChange(false), 180);
   };
+
+  const closeMenu = () => onOpenChange(false);
 
   return (
     <div className="relative" onMouseEnter={openOnHover} onMouseLeave={closeOnHover}>
@@ -99,7 +367,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         id={`${id}-trigger`}
         type="button"
         data-menu-trigger
-        aria-haspopup="true"
+        aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => {
@@ -111,6 +379,10 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
             event.preventDefault();
             openedByHover.current = false;
             onOpenChange(true);
+          } else if (event.key === 'Escape' && open) {
+            event.preventDefault();
+            event.stopPropagation();
+            onOpenChange(false);
           }
         }}
         className={topbarDropdownTriggerClass(active, open)}
@@ -135,33 +407,25 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
       <Menu
         id={id}
         open={open}
-        onClose={() => onOpenChange(false)}
+        onClose={closeMenu}
         autoFocusFirst={!openedByHover.current}
         portal
         anchorRef={triggerRef}
         align="start"
+        treeId={treeId}
         onPointerEnterMenu={cancelClose}
         onPointerLeaveMenu={closeOnHover}
         labelledBy={`${id}-trigger`}
         className="w-[320px] max-w-[calc(100vw-1rem)]"
       >
-        {item.children?.map((child) => (
-          <MenuItem
-            key={child.to}
-            to={child.to}
-            icon={<NavChildVisual child={child} />}
-            onClick={() => onOpenChange(false)}
-          >
-            <span className="block min-w-0">
-              <span className="block truncate font-medium">{child.label}</span>
-              {child.description && (
-                <span className="mt-0.5 block text-xs font-normal text-text-muted">
-                  {child.description}
-                </span>
-              )}
-            </span>
-          </MenuItem>
-        ))}
+        <NavMenuLevel
+          items={item.children ?? []}
+          treeId={treeId}
+          level={0}
+          onNavigate={closeMenu}
+          cancelRootClose={cancelClose}
+          scheduleRootClose={closeOnHover}
+        />
       </Menu>
     </div>
   );

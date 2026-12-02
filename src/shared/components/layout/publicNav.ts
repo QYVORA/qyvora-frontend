@@ -34,6 +34,8 @@ export const PUBLIC_AI_LINK = {
   label: 'QYVORA AI beta',
   to: PUBLIC_ROUTES.qyvoraAi,
   icon: Sparkles,
+  image: '/images/qyvora-ai-main-logo.webp',
+  imageAlt: 'QYVORA AI logo',
 } as const;
 
 export const PUBLIC_PRIMARY_LINKS: PublicPrimaryLink[] = [

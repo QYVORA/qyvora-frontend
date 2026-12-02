@@ -77,9 +77,9 @@ source file.
 |---|---|---|
 | `SiteTopbar` | `layout/SiteTopbar.tsx` | Single shared topbar for public and app surfaces. |
 | `PublicNavigation` | `layout/PublicNavigation.tsx` | Public topbar wrapper. |
-| `MobileMenu` | `layout/MobileMenu.tsx` | Shared hamburger drawer. |
+| `MobileMenu` | `layout/MobileMenu.tsx` | Shared hamburger drawer; renders recursive nav levels as nested expandable sections. |
 | `AvatarMenu` | `layout/AvatarMenu.tsx` | Signed-in account menu. |
-| `NavDropdown` | `layout/NavDropdown.tsx` | Topbar group menu. |
+| `NavDropdown` | `layout/NavDropdown.tsx` | Topbar group menu; recursive `NavChild` levels render as cascading flyout panels. |
 | `PublicFooter` | `layout/PublicFooter.tsx` | Public footer. |
 | `AuthFormLayout` | `layout/AuthFormLayout.tsx` | Two-column auth shell. |
 | `PageBody` | `layout/PageBody.tsx` | Main content wrapper for app pages. |

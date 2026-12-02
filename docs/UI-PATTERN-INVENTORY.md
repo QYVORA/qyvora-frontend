@@ -314,25 +314,38 @@ Inline error display within pages/cards.
 
 ### 7a. Public Navigation
 
-**Implementation**: `src/shared/components/layout/PublicNavigation.tsx`
+**Implementation**: `src/shared/components/layout/PublicNavigation.tsx` (thin wrapper) + `SiteTopbar.tsx`, `NavDropdown.tsx`, `Menu.tsx`
 
-- `React.memo`, `fixed inset-x-0 top-0 z-nav h-[80px]`
-- Inner: `w-full px-3 md:px-4 lg:px-6 flex items-center justify-between`
-- Logo/actions: `z-nav-overlay`
-- Mobile drawer: `z-sheet-overlay` overlay (scroll-locked, Escape closes, focus moves into panel)
-- Five flat nav links (Learn, Tools, Research, Services, About) — **no borders on links**; borders stay on badges/status indicators only
-- One contextual CTA + `LanguageSwitcher`
+- One shared `SiteTopbar` serves public and app surfaces; public items are Dashboard/account-aware but share the same bar
+- Items: Learn, Services, Tools, Beta, Blogs, Resources, About — **no borders on links**; borders stay on badges/status indicators only
+- Dropdowns: Learn (Labs, Bootcamp, Simulations, CyberPoints), Services (All + three services), Tools (All tools, QYVORA AI, then canonical tool domains)
+- Tools are grouped by `TOOL_DOMAIN_ORDER` / `TOOL_DOMAIN_LABELS` from `src/features/marketing/data/tools/registry.ts`; each domain opens its own flyout of public, non-`INTERNAL` tools
+- Official product art: QYVORA AI uses `/images/qyvora-ai-main-logo.webp`; CyberPoints uses `src/assets/branding/logos/cyber-points-logo.webp`; simulations use the terminal/network emblems
+- Active state is recursive through `isNavItemActive`; parents highlight when a descendant route matches
+- Mobile drawer: `MobileMenu` under `z-sheet-overlay` (scroll-locked, Escape closes, focus returns to trigger); nested items expand in place with clear parent/child levels
 - Skip link: `#main-content`
 
 ### 7b. Student Topbar
 
+**Implementation**: `src/features/student/components/layout/StudentDesktopTopbar.tsx` (shared `SiteTopbar` wrapper) + `StudentSidebar`
+
 - Fixed, `z-nav`, `h-24 md:h-28`; clearance `pt-[calc(6rem+env(safe-area-inset-top))] md:pt-[calc(7rem+env(safe-area-inset-top))]`
-- Desktop (`lg+`): horizontal primary navigation — Dashboard, Learn, Practice dropdown, Complete, Develop dropdown
-- Right utilities: fullscreen (`lg+`), notifications, streak, profile
-- Mobile/tablet (`<lg`): hamburger + notifications + streak + profile; hamburger opens `StudentSidebar` as a full-screen `fixed inset-0 z-sheet` dialog covering the topbar
-- No desktop sidebar and no student bottom navigation; learning pages use the same topbar
-- Practice dropdown: Bootcamp, Labs, Competitive. Develop dropdown: Network, Terminal
+- Desktop (`lg+`): Dashboard, Labs, Practice (Bootcamp, Competitive), Certificates, CP (Earn, Shop, Wallet, Marketplace), Develop (Network, Terminal)
+- Right utilities: search, notifications, streak, profile/account; routes resolve through `STUDENT_ROUTES`
+- Mobile/tablet (`<lg`): shared topbar + hamburger opens the full-screen `StudentSidebar`; groups use the same labels and children as desktop, plus an Account group
+- No desktop rail, no student bottom navigation; learning pages use the same topbar
 - Skip link: `#main-content`
+
+### 7e. Cascading Flyout Menus
+
+**Implementation**: `src/shared/components/layout/NavDropdown.tsx` + `src/shared/components/ui/Menu.tsx` + `src/shared/hooks/useAnchoredPosition.ts`
+
+- `NavChild` is recursive (`children?`); each level renders as its own portal panel beside its parent item
+- `useAnchoredPosition` supports `placement: 'bottom' | 'right'`, flipping to the left when right-side viewport space is insufficient and clamping vertically
+- Pointer: 120ms open / 180ms root close / 200ms nested close delays; entering a related panel cancels pending close; same `data-menu-tree` pointer events are ignored by the document dismissal
+- Keyboard: ArrowDown/Up move items, ArrowRight opens child panels, ArrowLeft and Escape close only the active level, Enter/Space activate, focus returns to the trigger
+- ARIA: trigger `aria-haspopup="menu"` + `aria-expanded` + `aria-controls`; menus use `role="menu"` and items `role="menuitem"`
+- Selecting any destination closes the whole menu tree
 
 ### 7c. Admin Topbar
 

@@ -1,15 +1,27 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import type { LucideIcon } from 'lucide-react';
 import {
+  Binary,
   BookOpen,
+  Boxes,
+  Briefcase,
+  Bug,
   ChevronDown,
   CircleUserRound,
   FlaskConical,
+  Globe,
   GraduationCap,
   LayoutDashboard,
+  LayoutGrid,
+  Library,
   LogOut,
+  Network,
+  Server,
   Settings,
+  Shield,
   ShieldCheck,
+  Smartphone,
   User,
   Wrench,
 } from 'lucide-react';
@@ -18,7 +30,12 @@ import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
 import { Avatar } from '@/shared/components/ui';
 import { Logo } from '@/shared/components/brand';
 import { cn } from '@/shared/utils/cn';
-import { TOOLS } from '@/features/marketing/data/tools/registry';
+import {
+  TOOLS,
+  TOOL_DOMAIN_LABELS,
+  TOOL_DOMAIN_ORDER,
+  type ToolDomain,
+} from '@/features/marketing/data/tools/registry';
 import { getToolReadiness } from '@/features/marketing/data/products/registry';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
@@ -28,30 +45,46 @@ import type { NavChild, NavItem } from './SiteTopbar';
 import MobileMenu from './MobileMenu';
 import AvatarMenu from './AvatarMenu';
 import { PUBLIC_AI_LINK, PUBLIC_BETA_LINK } from './publicNav';
+import { isNavItemActive } from './NavDropdown';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
+import cyberPointsLogo from '@/assets/branding/logos/cyber-points-logo.webp';
+
+const TOOL_DOMAIN_ICONS: Record<ToolDomain, LucideIcon> = {
+  'web-osint': Globe,
+  'network-directory': Network,
+  'binary-fuzzing': Binary,
+  mobile: Smartphone,
+  infrastructure: Server,
+  shared: Boxes,
+};
 
 const TOOL_CHILDREN: NavChild[] = [
-  {
-    label: PUBLIC_BETA_LINK.label,
-    to: PUBLIC_BETA_LINK.to,
-    icon: PUBLIC_BETA_LINK.icon,
-    description: 'Explore products approved for public use or testing.',
-  },
+  { label: 'All tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
   {
     label: PUBLIC_AI_LINK.label,
     to: PUBLIC_AI_LINK.to,
-    icon: PUBLIC_AI_LINK.icon,
+    image: PUBLIC_AI_LINK.image,
+    imageAlt: PUBLIC_AI_LINK.imageAlt,
     description: 'Download the public QYVORA AI beta.',
   },
-  { label: 'All tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
-  ...TOOLS.filter((tool) => getToolReadiness(tool.slug) !== 'INTERNAL').map((tool) => ({
-    label: tool.name,
-    to: tool.path,
-    description: tool.summary,
-    image: tool.logo,
-    imageAlt: `${tool.name} logo`,
-    icon: Wrench,
-  })),
+  ...TOOL_DOMAIN_ORDER.flatMap((domain): NavChild[] => {
+    const tools = TOOLS.filter(
+      (tool) => tool.domain === domain && getToolReadiness(tool.slug) !== 'INTERNAL',
+    );
+    if (tools.length === 0) return [];
+    return [{
+      key: domain,
+      label: TOOL_DOMAIN_LABELS[domain],
+      icon: TOOL_DOMAIN_ICONS[domain],
+      children: tools.map((tool) => ({
+        label: tool.name,
+        to: tool.path,
+        description: tool.summary,
+        image: tool.logo,
+        imageAlt: `${tool.name} logo`,
+      })),
+    }];
+  }),
 ];
 
 const PUBLIC_ITEMS: NavItem[] = [
@@ -61,22 +94,22 @@ const PUBLIC_ITEMS: NavItem[] = [
     to: PUBLIC_ROUTES.learn,
     icon: BookOpen,
     children: [
-      { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: BookOpen },
+      { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: Bug },
       { label: 'Bootcamp', to: PUBLIC_ROUTES.bootcamp, icon: GraduationCap },
       { label: 'Simulations', to: PUBLIC_ROUTES.simulations, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
-      { label: 'CyberPoints', to: PUBLIC_ROUTES.cyberPoints, icon: ShieldCheck },
+      { label: 'CyberPoints', to: PUBLIC_ROUTES.cyberPoints, image: cyberPointsLogo, imageAlt: 'CyberPoints logo' },
     ],
   },
   {
     key: 'services',
     label: 'Services',
     to: PUBLIC_ROUTES.services,
-    icon: ShieldCheck,
+    icon: Briefcase,
     children: [
-      { label: 'All services', to: PUBLIC_ROUTES.services },
-      { label: 'Basic web app pentest', to: PUBLIC_ROUTES.serviceBasicWebPentest },
-      { label: 'Standard web app pentest', to: PUBLIC_ROUTES.serviceStandardWebPentest },
-      { label: 'Employee bootcamp', to: PUBLIC_ROUTES.serviceEmployeeBootcamp },
+      { label: 'All services', to: PUBLIC_ROUTES.services, icon: LayoutGrid },
+      { label: 'Basic web app pentest', to: PUBLIC_ROUTES.serviceBasicWebPentest, icon: Shield },
+      { label: 'Standard web app pentest', to: PUBLIC_ROUTES.serviceStandardWebPentest, icon: ShieldCheck },
+      { label: 'Employee bootcamp', to: PUBLIC_ROUTES.serviceEmployeeBootcamp, icon: GraduationCap },
     ],
   },
   {
@@ -91,21 +124,14 @@ const PUBLIC_ITEMS: NavItem[] = [
     label: PUBLIC_BETA_LINK.label,
     to: PUBLIC_BETA_LINK.to,
     icon: PUBLIC_BETA_LINK.icon,
+    exact: true,
   },
   { key: 'blogs', label: 'Blogs', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
-  { key: 'resources', label: 'Resources', to: PUBLIC_ROUTES.resources, icon: GraduationCap },
+  { key: 'resources', label: 'Resources', to: PUBLIC_ROUTES.resources, icon: Library },
   { key: 'about', label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
 ];
 
-const routePath = (to: string): string => to.split(/[?#]/, 1)[0] ?? '';
-
-const isActive = (item: NavItem, pathname: string) => {
-  const paths = [item.to, ...(item.children ?? []).map((child) => child.to)]
-    .filter((to): to is string => Boolean(to))
-    .map(routePath);
-
-  return paths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
-};
+const isActive = (item: NavItem, pathname: string) => isNavItemActive(item, pathname);
 
 const MOBILE_ACCOUNT_LINKS = [
   { key: 'dashboard', label: 'Dashboard', to: STUDENT_ROUTES.dashboard, icon: LayoutDashboard },

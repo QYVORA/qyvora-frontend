@@ -20,6 +20,7 @@ import SiteTopbar from '@/shared/components/layout/SiteTopbar';
 import type { NavItem } from '@/shared/components/layout/SiteTopbar';
 import AvatarMenu from '@/shared/components/layout/AvatarMenu';
 import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
+import { STUDENT_ROUTES } from '@/shared/config/routes';
 import StudentSearchDialog from './StudentSearchDialog';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import networkHubIcon from '@/assets/simulations/network-hub-icon.png';
@@ -31,34 +32,34 @@ interface StudentDesktopTopbarProps {
 }
 
 const CP_ROUTES = [
-  '/dashboard/earn',
-  '/dashboard/shop',
-  '/dashboard/wallet',
-  '/dashboard/marketplace',
+  STUDENT_ROUTES.earn,
+  STUDENT_ROUTES.shop,
+  STUDENT_ROUTES.wallet,
+  STUDENT_ROUTES.marketplace,
 ] as const;
 
 const DASHBOARD_ITEMS: NavItem[] = [
-  { key: 'dashboard', label: 'Dashboard', to: '/dashboard', icon: Home },
-  { key: 'labs', label: 'Labs', to: '/dashboard/labs', icon: BookOpen },
+  { key: 'dashboard', label: 'Dashboard', to: STUDENT_ROUTES.dashboard, icon: Home },
+  { key: 'labs', label: 'Labs', to: STUDENT_ROUTES.labs, icon: BookOpen },
   {
     key: 'practice',
     label: 'Practice',
     icon: Swords,
     children: [
-      { label: 'Bootcamp', to: '/dashboard/bootcamps', icon: ShieldCheck },
-      { label: 'Competitive', to: '/dashboard/competitive', icon: Swords },
+      { label: 'Bootcamp', to: STUDENT_ROUTES.bootcamps, icon: ShieldCheck },
+      { label: 'Competitive', to: STUDENT_ROUTES.competitive, icon: Swords },
     ],
   },
-  { key: 'certificates', label: 'Certificates', to: '/dashboard/certificates', icon: Award },
+  { key: 'certificates', label: 'Certificates', to: STUDENT_ROUTES.certificates, icon: Award },
   {
     key: 'cp',
     label: 'CP',
     icon: Coins,
     children: [
-      { label: 'Earn', to: '/dashboard/earn', icon: Coins },
-      { label: 'Shop', to: '/dashboard/shop', icon: ShoppingBag },
-      { label: 'Wallet', to: '/dashboard/wallet', icon: Wallet },
-      { label: 'Marketplace', to: '/dashboard/marketplace', icon: Store },
+      { label: 'Earn', to: STUDENT_ROUTES.earn, icon: Coins },
+      { label: 'Shop', to: STUDENT_ROUTES.shop, icon: ShoppingBag },
+      { label: 'Wallet', to: STUDENT_ROUTES.wallet, icon: Wallet },
+      { label: 'Marketplace', to: STUDENT_ROUTES.marketplace, icon: Store },
     ],
   },
   {
@@ -66,8 +67,8 @@ const DASHBOARD_ITEMS: NavItem[] = [
     label: 'Develop',
     icon: TerminalIcon,
     children: [
-      { label: 'Network', to: '/dashboard/networks', image: networkHubIcon, imageAlt: 'QYVORA network hub icon' },
-      { label: 'Terminal', to: '/dashboard/tools/terminal', image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
+      { label: 'Network', to: STUDENT_ROUTES.networks, image: networkHubIcon, imageAlt: 'QYVORA network hub icon' },
+      { label: 'Terminal', to: STUDENT_ROUTES.terminal, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
     ],
   },
 ];
@@ -80,15 +81,19 @@ const isActive = (item: NavItem, pathname: string) => {
     return CP_ROUTES.some((route) => matchesRoute(pathname, route));
   }
   if (item.key === 'labs') {
-    return pathname.startsWith('/dashboard/labs') || pathname.startsWith('/dashboard/courses');
+    return matchesRoute(pathname, STUDENT_ROUTES.labs) || matchesRoute(pathname, STUDENT_ROUTES.courses);
   }
   if (item.key === 'practice') {
-    return pathname.startsWith('/dashboard/bootcamps') || pathname.startsWith('/dashboard/competitive');
+    return matchesRoute(pathname, STUDENT_ROUTES.bootcamps) || matchesRoute(pathname, STUDENT_ROUTES.competitive);
   }
   if (item.key === 'develop') {
-    return pathname.startsWith('/dashboard/networks') || pathname.startsWith('/dashboard/tools');
+    return (
+      matchesRoute(pathname, STUDENT_ROUTES.networks) ||
+      matchesRoute(pathname, STUDENT_ROUTES.terminal) ||
+      matchesRoute(pathname, STUDENT_ROUTES.networkVisualizer)
+    );
   }
-  if (item.key === 'dashboard') return pathname === '/dashboard';
+  if (item.key === 'dashboard') return pathname === STUDENT_ROUTES.dashboard;
   return pathname.startsWith(item.to ?? '');
 };
 
@@ -132,7 +137,7 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
         activeMatcher={isActive}
         onMobileMenuOpen={onMobileMenuOpen}
         mobileMenuOpen={mobileMenuOpen}
-        logoTo="/dashboard"
+        logoTo={STUDENT_ROUTES.dashboard}
         logoLabel="QYVORA dashboard"
         logoSize="sm"
         rightSlot={

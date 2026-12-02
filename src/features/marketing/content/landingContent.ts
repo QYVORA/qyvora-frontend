@@ -1,7 +1,4 @@
-import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
-
 export interface LandingHeroCopy {
-  kicker: string;
   platformLabel: string;
   tagline: string;
   rotatingPhrases: string[];
@@ -12,7 +9,6 @@ export interface LandingHeroCopy {
 }
 
 export const LANDING_HERO_COPY: LandingHeroCopy = {
-  kicker: SITE_CONFIG.brand.nameMeaning,
   platformLabel: "Africa's Offensive Security Platform",
   tagline: 'Train like a hacker,',
   rotatingPhrases: [

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Home,
   BookOpen,
-  ShieldCheck,
+  Award,
   Swords,
   User,
   Settings,
@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Flame,
   Coins,
+  Terminal,
   Trophy,
 } from 'lucide-react';
 import { useAuth } from '@/core/contexts/AuthContext';
@@ -21,6 +22,7 @@ import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import { Logo } from '@/shared/components/brand';
+import { AUTH_ROUTES, STUDENT_ROUTES } from '@/shared/config/routes';
 import { Avatar } from '@/shared/components/ui';
 import { CompactStatCard } from '@/shared/components/ui/CompactStatCard';
 import { formatCompact } from '@/shared/utils/formatCompact';
@@ -47,43 +49,47 @@ const NAV_ROWS: NavRow[] = [
     key: 'dashboard',
     label: 'Dashboard',
     icon: Home,
-    to: '/dashboard',
+    to: STUDENT_ROUTES.dashboard,
   },
   {
-    key: 'learn',
-    label: 'Learn',
+    key: 'labs',
+    label: 'Labs',
     icon: BookOpen,
-    children: [
-      { key: 'labs', label: 'Labs', to: '/dashboard/labs' },
-    ],
+    to: STUDENT_ROUTES.labs,
   },
   {
     key: 'practice',
     label: 'Practice',
-    icon: ShieldCheck,
+    icon: Swords,
     children: [
-      { key: 'bootcamp', label: 'Bootcamp', to: '/dashboard/bootcamps' },
-      { key: 'networks', label: 'Network', to: '/dashboard/networks' },
-      { key: 'terminal', label: 'Terminal', to: '/dashboard/tools/terminal' },
+      { key: 'bootcamp', label: 'Bootcamp', to: STUDENT_ROUTES.bootcamps },
+      { key: 'competitive', label: 'Competitive', to: STUDENT_ROUTES.competitive },
     ],
   },
   {
-    key: 'compete',
-    label: 'Compete',
-    icon: Swords,
-    children: [
-      { key: 'competitive', label: 'Competitive', to: '/dashboard/competitive' },
-    ],
+    key: 'certificates',
+    label: 'Certificates',
+    icon: Award,
+    to: STUDENT_ROUTES.certificates,
   },
   {
     key: 'cp',
     label: 'CP',
     icon: Coins,
     children: [
-      { key: 'earn', label: 'Earn', to: '/dashboard/earn' },
-      { key: 'shop', label: 'Shop', to: '/dashboard/shop' },
-      { key: 'wallet', label: 'Wallet', to: '/dashboard/wallet' },
-      { key: 'marketplace', label: 'Marketplace', to: '/dashboard/marketplace' },
+      { key: 'earn', label: 'Earn', to: STUDENT_ROUTES.earn },
+      { key: 'shop', label: 'Shop', to: STUDENT_ROUTES.shop },
+      { key: 'wallet', label: 'Wallet', to: STUDENT_ROUTES.wallet },
+      { key: 'marketplace', label: 'Marketplace', to: STUDENT_ROUTES.marketplace },
+    ],
+  },
+  {
+    key: 'develop',
+    label: 'Develop',
+    icon: Terminal,
+    children: [
+      { key: 'networks', label: 'Network', to: STUDENT_ROUTES.networks },
+      { key: 'terminal', label: 'Terminal', to: STUDENT_ROUTES.terminal },
     ],
   },
   {
@@ -91,21 +97,20 @@ const NAV_ROWS: NavRow[] = [
     label: 'Account',
     icon: User,
     children: [
-      { key: 'profile', label: 'Profile', to: '/dashboard/profile' },
-      { key: 'certificates', label: 'Certificates', to: '/dashboard/certificates' },
-      { key: 'notifications', label: 'Notifications', to: '/dashboard/notifications', badgeKey: 'notifications' },
-      { key: 'settings', label: 'Settings', to: '/dashboard/settings' },
+      { key: 'profile', label: 'Profile', to: STUDENT_ROUTES.profile },
+      { key: 'notifications', label: 'Notifications', to: STUDENT_ROUTES.notifications, badgeKey: 'notifications' },
+      { key: 'settings', label: 'Settings', to: STUDENT_ROUTES.settings },
     ],
   },
 ];
 
 const ACCOUNT_ITEMS = [
-  { key: 'profile', label: 'View Profile', icon: User, to: '/dashboard/profile' },
-  { key: 'settings', label: 'Settings', icon: Settings, to: '/dashboard/settings' },
+  { key: 'profile', label: 'View Profile', icon: User, to: STUDENT_ROUTES.profile },
+  { key: 'settings', label: 'Settings', icon: Settings, to: STUDENT_ROUTES.settings },
 ] as const;
 
 const matchesPath = (pathname: string, to: string) => {
-  if (to === '/dashboard') return pathname === '/dashboard';
+  if (to === STUDENT_ROUTES.dashboard) return pathname === STUDENT_ROUTES.dashboard;
   return pathname === to || pathname.startsWith(`${to}/`);
 };
 
@@ -233,7 +238,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
     await logout();
     clearToasts();
     addToast('Signed out successfully.', 'info');
-    navigate('/login');
+    navigate(AUTH_ROUTES.login);
     onMobileClose?.();
   };
 
@@ -326,7 +331,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
         <NavLink
           key={row.key}
           to={row.to}
-          end={row.to === '/dashboard'}
+          end={row.to === STUDENT_ROUTES.dashboard}
           onClick={handleNavClick}
           className={rowClass}
         >

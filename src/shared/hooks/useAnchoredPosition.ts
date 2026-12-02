@@ -5,8 +5,11 @@ export interface AnchoredPosition {
   left: number;
 }
 
+export type AnchoredPlacement = 'bottom' | 'right';
+
 interface UseAnchoredPositionOptions {
   align?: 'start' | 'end';
+  placement?: AnchoredPlacement;
   width?: number;
   height?: number;
   offset?: number;
@@ -20,6 +23,7 @@ export const useAnchoredPosition = (
   panelRef: RefObject<HTMLElement | null>,
   {
     align = 'end',
+    placement = 'bottom',
     width = 240,
     height = 240,
     offset = 8,
@@ -35,6 +39,25 @@ export const useAnchoredPosition = (
     const anchorRect = anchor.getBoundingClientRect();
     const panelWidth = panelRef.current?.offsetWidth || width;
     const panelHeight = panelRef.current?.offsetHeight || height;
+
+    if (placement === 'right') {
+      const maxTop = Math.max(VIEWPORT_GUTTER, window.innerHeight - panelHeight - VIEWPORT_GUTTER);
+      const rightLeft = anchorRect.right + offset;
+      const leftLeft = anchorRect.left - panelWidth - offset;
+      const hasRightSpace = rightLeft + panelWidth <= window.innerWidth - VIEWPORT_GUTTER;
+      const hasLeftSpace = leftLeft >= VIEWPORT_GUTTER;
+      const preferredLeft = hasRightSpace ? rightLeft : hasLeftSpace ? leftLeft : rightLeft;
+
+      setPosition({
+        top: Math.min(Math.max(VIEWPORT_GUTTER, anchorRect.top), maxTop),
+        left: Math.min(
+          Math.max(VIEWPORT_GUTTER, preferredLeft),
+          Math.max(VIEWPORT_GUTTER, window.innerWidth - panelWidth - VIEWPORT_GUTTER),
+        ),
+      });
+      return;
+    }
+
     const maxLeft = Math.max(VIEWPORT_GUTTER, window.innerWidth - panelWidth - VIEWPORT_GUTTER);
     const desiredLeft = align === 'end' ? anchorRect.right - panelWidth : anchorRect.left;
     const left = Math.min(Math.max(VIEWPORT_GUTTER, desiredLeft), maxLeft);
@@ -45,7 +68,7 @@ export const useAnchoredPosition = (
       : Math.max(VIEWPORT_GUTTER, Math.min(below, window.innerHeight - panelHeight - VIEWPORT_GUTTER));
 
     setPosition({ top, left });
-  }, [align, anchorRef, height, offset, panelRef, width]);
+  }, [align, anchorRef, height, offset, panelRef, placement, width]);
 
   useLayoutEffect(() => {
     if (!enabled) {
