@@ -1,5 +1,5 @@
-import type React from 'react';
-import { IconNetwork, IconTerminal } from '@/shared/components/icons';
+import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
+import networkHubIcon from '@/assets/simulations/network-hub-icon.png';
 
 /**
  * PUBLIC SIMULATION CATALOGUE — single source of truth.
@@ -20,7 +20,9 @@ export interface PublicSimulation {
   kind: SimulationKind;
   /** Absolute public path, e.g. `/simulations/terminal`. */
   slug: string;
-  icon: React.ComponentType<{ className?: string }>;
+  /** Official supplied artwork, imported unmodified from the repo root. */
+  logo: string;
+  logoAlt: string;
   /** Short title for cards and listings. */
   title: string;
   /** Second half of the detail-page H1, e.g. "Browser Terminal Linux Shell". */
@@ -44,7 +46,8 @@ export const SIMULATIONS: PublicSimulation[] = [
     id: 'terminal',
     kind: 'terminal',
     slug: '/simulations/terminal',
-    icon: IconTerminal,
+    logo: terminalEmblem,
+    logoAlt: 'QYVORA terminal emblem',
     title: 'Browser Terminal',
     titleAccent: 'Linux Shell',
     tag: 'Linux Shell',
@@ -89,7 +92,8 @@ enum4linux / smbclient / searchsploit / binwalk`,
     id: 'network',
     kind: 'network',
     slug: '/simulations/network-visualizer',
-    icon: IconNetwork,
+    logo: networkHubIcon,
+    logoAlt: 'QYVORA network hub icon',
     title: 'Network',
     titleAccent: 'Visualizer',
     tag: 'Topology Mapper',

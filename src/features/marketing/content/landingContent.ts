@@ -24,7 +24,7 @@ export const LANDING_HERO_COPY: LandingHeroCopy = {
   body: 'Hands-on labs, attack challenges, and the Hacker Protocol Bootcamp. Every skill you earn is verified and recorded in CyberPoints.',
   primaryCta: 'Register for Free',
   secondaryCta: 'Continue with GitHub',
-  trainedLabel: 'professionals trained',
+  trainedLabel: 'HPB professionals registered',
 };
 
 export const LANDING_HERO_LONGEST_PHRASE: string = LANDING_HERO_COPY.rotatingPhrases.reduce<string>(
@@ -130,6 +130,7 @@ export interface LandingFeaturedLearningCopy {
   bootcampDescription: string;
   enterBootcamp: string;
   qoseTitle: string;
+  qoseBadge: string;
   qoseDescription: (phaseCount: number, roomCount: number) => string;
   qoseDuration: string;
   exploreQose: string;
@@ -163,11 +164,12 @@ export const LANDING_FEATURED_LEARNING_COPY: LandingFeaturedLearningCopy = {
   featuredBadge: 'Featured bootcamp',
   phasesLabel: 'phases',
   bootcampTitle: 'Hacker Protocol Bootcamp',
-  bootcampDescription: 'A guided path from first terminal to first exploit: mindset, Linux, networking, web, and social engineering.',
+  bootcampDescription: 'A free, beginner-first path from first terminal to first exploit.',
   enterBootcamp: 'Enter the bootcamp',
   qoseTitle: 'QOSE Bootcamp',
+  qoseBadge: 'Advanced bootcamp',
   qoseDescription: (phaseCount, roomCount) =>
-    `Twelve weeks of offensive security engineering: ${phaseCount} phases, ${roomCount} rooms and a capstone.`,
+    `${phaseCount} phases, ${roomCount} guided rooms and a capstone engagement for HPB graduates.`,
   qoseDuration: '12 weeks',
   exploreQose: 'Explore QOSE',
   labsLabel: 'Labs',
@@ -220,7 +222,7 @@ export const LANDING_PROOF_COPY: LandingProofCopy = {
 
 export const LANDING_PROOF_METRIC_LABELS = {
   studentsEnrolled: 'Students enrolled',
-  professionalsTrained: 'Professionals trained',
+  professionalsTrained: 'HPB professionals registered',
   bootcampLaunches: 'Bootcamp launches',
   zeroDayProducts: 'Zero-day products',
   vulnerabilitiesIdentified: 'Vulnerabilities identified',

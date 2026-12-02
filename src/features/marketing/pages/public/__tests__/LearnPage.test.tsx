@@ -36,9 +36,9 @@ describe('LearnPage lab cards', () => {
     renderLearn('labs');
 
     for (const lab of LABS) {
-      const artwork = screen.getByRole('img', { name: `${lab.title} artwork` });
-      expect(artwork).toHaveAttribute('src', getLabBadgeImage(lab.id));
-      expect(screen.getByRole('heading', { name: lab.title })).toBeTruthy();
+      const artwork = screen.getAllByRole('img', { name: `${lab.title} artwork` });
+      expect(artwork.some((node) => node.getAttribute('src') === getLabBadgeImage(lab.id))).toBe(true);
+      expect(screen.getAllByRole('heading', { name: lab.title }).length).toBeGreaterThan(0);
     }
   });
 

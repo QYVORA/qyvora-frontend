@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRight, Bug, ShieldCheck, Globe } from 'lucide-react';
-import { UNIFIED_LABS, LAB_FORMAT_SHORT_LABELS } from '@/features/student/data/labs';
+import { ArrowRight, Bug, ShieldCheck } from 'lucide-react';
+import { UNIFIED_LABS, PRACTICAL_LABS, LAB_FORMAT_SHORT_LABELS, QOSE_BOOTCAMP_ID, type UnifiedLab } from '@/features/student/data/labs';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
 import { BOOTCAMP_LIST } from '@/features/marketing/content/bootcampData';
 import { Card } from '@/shared/components/ui/Card';
@@ -14,6 +14,7 @@ import ScrollReveal from '@/shared/components/ScrollReveal';
 import SEO from '@/shared/components/SEO';
 import Button from '@/shared/components/ui/Button';
 import CpLogo from '@/shared/components/CpLogo';
+import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import { cn } from '@/shared/utils/cn';
 
 type TabId = 'labs' | 'bootcamp' | 'simulations' | 'cp';
@@ -21,7 +22,7 @@ type TabId = 'labs' | 'bootcamp' | 'simulations' | 'cp';
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
   { id: 'labs', label: 'Labs', icon: <Bug className="h-4 w-4" aria-hidden="true" /> },
   { id: 'bootcamp', label: 'Bootcamp', icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'simulations', label: 'Simulations', icon: <Globe className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'simulations', label: 'Simulations', icon: <img src={terminalEmblem} alt="" aria-hidden="true" className="h-4 w-4 object-contain" /> },
   { id: 'cp', label: 'CyberPoints', icon: <CpLogo className="h-4 w-4" alt="CyberPoints logo" /> },
 ];
 
@@ -38,6 +39,9 @@ const SUGGESTED_CTA: Record<TabId, string> = {
   simulations: '/simulations',
   cp: '/cp',
 };
+
+const QOSE_HIGHLIGHT_IDS = new Set(['killchain', 'api-security', 'web-access-control', 'attack-paths']);
+const QOSE_HIGHLIGHT_LABS = PRACTICAL_LABS.filter((lab) => QOSE_HIGHLIGHT_IDS.has(lab.id));
 
 const COMPARISON_ROWS = [
   { label: 'Level', hpb: 'Beginner', qose: 'Advanced' },
@@ -60,31 +64,33 @@ const LearnPage: React.FC = () => {
     TAB_IDS.includes(initialTab as TabId) ? (initialTab as TabId) : 'labs',
   );
 
-  const renderLabItems = () =>
-    UNIFIED_LABS.map((lab) => (
-      <LearningCard
-        key={lab.id}
-        id={lab.id}
-        type="lab"
-        title={lab.title}
-        description={shortDescription(lab.description)}
-        to={lab.route}
-        difficulty={lab.difficulty}
-        accentColor={lab.accentColor}
-        cpReward={lab.cpReward}
-        lessonsCount={lab.lessonsCount}
-        duration={lab.estimatedMinutes !== undefined ? `${lab.estimatedMinutes} min` : undefined}
-        tags={[
-          LAB_FORMAT_SHORT_LABELS[lab.format],
-          ...(lab.isPremium ? ['Premium'] : []),
-        ]}
-        accessLabel={lab.accessLabel}
-        price={lab.unlockPrice !== undefined ? `${lab.unlockPrice} CP` : undefined}
-        isFree={!lab.isPremium}
-        isPremium={lab.isPremium}
-        actionLabel={lab.isPremium ? 'Unlock lab' : 'View lab'}
-      />
-    ));
+  const renderLabCard = (lab: UnifiedLab) => (
+    <LearningCard
+      key={lab.id}
+      id={lab.id}
+      type="lab"
+      title={lab.title}
+      description={shortDescription(lab.description)}
+      to={lab.route}
+      difficulty={lab.difficulty}
+      accentColor={lab.accentColor}
+      cpReward={lab.cpReward}
+      lessonsCount={lab.lessonsCount}
+      duration={lab.estimatedMinutes !== undefined ? `${lab.estimatedMinutes} min` : undefined}
+      tags={[
+        LAB_FORMAT_SHORT_LABELS[lab.format],
+        ...(lab.bootcampId === QOSE_BOOTCAMP_ID ? ['QOSE'] : []),
+        ...(lab.isPremium ? ['Premium'] : []),
+      ]}
+      accessLabel={lab.accessLabel}
+      price={lab.unlockPrice !== undefined ? `${lab.unlockPrice} CP` : undefined}
+      isFree={lab.access === 'open'}
+      isPremium={lab.isPremium}
+      actionLabel={lab.isPremium ? 'Unlock lab' : lab.access === 'paid' ? 'QOSE required' : 'View lab'}
+    />
+  );
+
+  const renderLabItems = () => UNIFIED_LABS.map((lab) => renderLabCard(lab));
 
   const renderBootcampPanel = () => (
     <div className="space-y-8">
@@ -225,9 +231,39 @@ const LearnPage: React.FC = () => {
             role="tabpanel"
             id="learn-panel-labs"
             aria-labelledby="learn-tab-labs"
-            className="grid gap-6 md:grid-cols-2 xl:grid-cols-4"
+            className="space-y-10"
           >
-            {renderLabItems()}
+            <section aria-labelledby="learn-qose-labs-heading">
+              <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                <div className="min-w-0">
+                  <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">QOSE and premium labs</p>
+                  <h2 id="learn-qose-labs-heading" className="type-h2 mt-2 text-text-primary">
+                    Advanced labs that require QOSE or CP
+                  </h2>
+                  <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+                    These labs sit in the QOSE track or unlock with CyberPoints. QOSE registration is required for the full programme path; premium scenarios show their CP unlock price.
+                  </p>
+                </div>
+                <Button to="/qose" variant="secondary" className="shrink-0">
+                  Explore QOSE
+                </Button>
+              </div>
+              <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                {QOSE_HIGHLIGHT_LABS.map((lab) => renderLabCard(lab))}
+              </div>
+            </section>
+
+            <section aria-labelledby="learn-all-labs-heading">
+              <div className="mb-6">
+                <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">All labs</p>
+                <h2 id="learn-all-labs-heading" className="type-h2 mt-2 text-text-primary">
+                  Browse the full lab catalogue
+                </h2>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                {renderLabItems()}
+              </div>
+            </section>
           </div>
         )}
 
@@ -250,22 +286,30 @@ const LearnPage: React.FC = () => {
             className="grid gap-6 md:grid-cols-2 xl:grid-cols-4"
           >
             {SIMULATIONS.map((sim) => {
-              const Icon = sim.icon;
               return (
-                <Card key={sim.id} to={sim.slug} interactive className="flex min-h-[190px] flex-col gap-3 p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center text-accent">
-                      <Icon className="h-7 w-7" aria-hidden="true" />
-                    </span>
-                    <span className="type-meta">Live demo</span>
-                  </div>
-                  <h3 className="text-base font-bold text-text-primary">
-                    {sim.title}
-                  </h3>
-                  <p className="type-body-sm flex-1 line-clamp-3">{sim.description}</p>
-                  <div className="flex items-center gap-2 pt-3 text-sm font-bold text-accent">
-                    {"Open simulation"}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Card key={sim.id} to={sim.slug} interactive className="relative flex min-h-[190px] flex-col gap-3 overflow-hidden p-6">
+                  <img src={sim.logo} alt="" aria-hidden="true" className="learning-hero-art" />
+                  <div className="relative z-content-raised flex h-full flex-col gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-14 w-14 shrink-0 items-center justify-center">
+                        <img
+                          src={sim.logo}
+                          alt={`${sim.title} ${sim.titleAccent} logo`}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-11 w-11 object-contain"
+                        />
+                      </span>
+                      <span className="type-meta">Live demo</span>
+                    </div>
+                    <h3 className="text-base font-bold text-text-primary">
+                      {sim.title}
+                    </h3>
+                    <p className="type-body-sm flex-1 line-clamp-3">{sim.description}</p>
+                    <div className="flex items-center gap-2 pt-3 text-sm font-bold text-accent">
+                      {"Open simulation"}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </div>
                   </div>
                 </Card>
               );

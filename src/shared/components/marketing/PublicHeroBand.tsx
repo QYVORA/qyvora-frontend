@@ -1,5 +1,5 @@
 import React from 'react';
-import QyvoraMark from '@/shared/components/brand/QyvoraMark';
+import { Logo, QyvoraMark } from '@/shared/components/brand';
 import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
 import { cn } from '@/shared/utils/cn';
 
@@ -45,7 +45,8 @@ const PublicHeroBand: React.FC<PublicHeroBandProps> = ({
   const generatedId = React.useId();
   const headingId = titleId ?? generatedId;
   const descriptionId = `${headingId}-description`;
-  const resolvedMark = mark === undefined ? <QyvoraMark /> : mark;
+  const usesDefaultLogo = mark === undefined;
+  const resolvedMark = usesDefaultLogo ? <Logo size="md" /> : mark;
   const resolvedHeroArt = heroArt === undefined && !heroArtSrc ? <QyvoraMark /> : heroArt;
   const hasLockup = Boolean(resolvedMark || kicker || status);
 
@@ -75,9 +76,15 @@ const PublicHeroBand: React.FC<PublicHeroBandProps> = ({
           {hasLockup && (
             <div className="flex w-full min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
               {resolvedMark && (
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center sm:h-16 sm:w-16 [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full">
-                  {resolvedMark}
-                </span>
+                usesDefaultLogo ? (
+                  <span className="flex shrink-0 items-center">
+                    {resolvedMark}
+                  </span>
+                ) : (
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center sm:h-16 sm:w-16 [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full">
+                    {resolvedMark}
+                  </span>
+                )
               )}
               <div className="flex min-w-0 flex-col items-start gap-2">
                 {kicker && (

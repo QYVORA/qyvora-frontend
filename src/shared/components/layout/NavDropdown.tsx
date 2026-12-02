@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import Menu, { MenuItem } from '@/shared/components/ui/Menu';
-import { topbarNavIconClass, topbarNavItemClass } from './topbarStyles';
+import { topbarDropdownTriggerClass, topbarNavIconClass } from './topbarStyles';
 
 export interface NavChild {
   label: string;
@@ -113,7 +113,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
             onOpenChange(true);
           }
         }}
-        className={topbarNavItemClass(active)}
+        className={topbarDropdownTriggerClass(active, open)}
       >
         <Icon className={topbarNavIconClass(active)}
           strokeWidth={2}
@@ -121,10 +121,14 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         />
         <span className="flex items-center gap-1.5 whitespace-nowrap">
           {item.label}
-          <ChevronDown
-            className={cn('h-3.5 w-3.5 text-accent transition-transform duration-fast ease-smooth', open && 'rotate-180')}
-            aria-hidden="true"
-          />
+          <span
+            className={cn(
+              'flex h-5 w-5 items-center justify-center rounded-full bg-accent/10 text-accent transition-transform duration-fast ease-smooth',
+              open && 'rotate-180',
+            )}
+          >
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
         </span>
       </button>
 

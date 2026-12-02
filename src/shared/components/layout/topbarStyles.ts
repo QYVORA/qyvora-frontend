@@ -17,3 +17,10 @@ export const topbarNavItemClass = (active: boolean) =>
 
 export const topbarNavIconClass = (active: boolean) =>
   `h-6 w-6 shrink-0 text-accent transition-transform duration-200 ${active ? 'scale-110' : ''}`;
+
+export const topbarDropdownTriggerClass = (active: boolean, open: boolean) =>
+  [
+    topbarNavItemClass(active),
+    'relative min-w-[96px] bg-surface hover:bg-surface-raised',
+    open ? 'bg-surface-raised text-text-primary' : '',
+  ].join(' ');

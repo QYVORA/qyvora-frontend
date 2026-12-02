@@ -21,6 +21,8 @@ import type { NavItem } from '@/shared/components/layout/SiteTopbar';
 import AvatarMenu from '@/shared/components/layout/AvatarMenu';
 import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
 import StudentSearchDialog from './StudentSearchDialog';
+import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
+import networkHubIcon from '@/assets/simulations/network-hub-icon.png';
 import TopbarSearch from './TopbarSearch';
 
 interface StudentDesktopTopbarProps {
@@ -64,8 +66,8 @@ const DASHBOARD_ITEMS: NavItem[] = [
     label: 'Develop',
     icon: TerminalIcon,
     children: [
-      { label: 'Network', to: '/dashboard/networks', icon: ShieldCheck },
-      { label: 'Terminal', to: '/dashboard/tools/terminal', icon: TerminalIcon },
+      { label: 'Network', to: '/dashboard/networks', image: networkHubIcon, imageAlt: 'QYVORA network hub icon' },
+      { label: 'Terminal', to: '/dashboard/tools/terminal', image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
     ],
   },
 ];
@@ -132,6 +134,7 @@ const StudentDesktopTopbar: React.FC<StudentDesktopTopbarProps> = ({
         mobileMenuOpen={mobileMenuOpen}
         logoTo="/dashboard"
         logoLabel="QYVORA dashboard"
+        logoSize="sm"
         rightSlot={
           <>
             <div className="hidden xl:block">

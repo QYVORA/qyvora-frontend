@@ -28,6 +28,7 @@ import type { NavChild, NavItem } from './SiteTopbar';
 import MobileMenu from './MobileMenu';
 import AvatarMenu from './AvatarMenu';
 import { PUBLIC_AI_LINK, PUBLIC_BETA_LINK } from './publicNav';
+import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 
 const TOOL_CHILDREN: NavChild[] = [
   {
@@ -62,7 +63,7 @@ const PUBLIC_ITEMS: NavItem[] = [
     children: [
       { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: BookOpen },
       { label: 'Bootcamp', to: PUBLIC_ROUTES.bootcamp, icon: GraduationCap },
-      { label: 'Simulations', to: PUBLIC_ROUTES.simulations, icon: FlaskConical },
+      { label: 'Simulations', to: PUBLIC_ROUTES.simulations, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
       { label: 'CyberPoints', to: PUBLIC_ROUTES.cyberPoints, icon: ShieldCheck },
     ],
   },

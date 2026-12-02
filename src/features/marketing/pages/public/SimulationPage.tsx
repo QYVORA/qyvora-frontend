@@ -23,15 +23,17 @@ const SimulationPage = () => {
   const sim = getSimulationBySlug(slug);
   if (!sim) return <Navigate to="/simulations" replace />;
 
-  const Icon = sim.icon;
-
   // Sibling simulations for the related-content listing at the page bottom.
   const otherSimulations = SIMULATIONS.filter((s) => s.id !== sim.id).map((s) => ({
     to: s.slug,
     title: s.title,
     subtitle: s.description,
     badge: s.tag,
-    icon: React.createElement(s.icon, { className: 'w-16 h-16' }),
+    icon: React.createElement('img', {
+      src: s.logo,
+      alt: `${s.title} ${s.titleAccent} logo`,
+      className: 'h-16 w-16 object-contain',
+    }),
   }));
 
   const openDemo = () => {
@@ -77,8 +79,12 @@ const SimulationPage = () => {
               <section className="w-full" aria-label={sim.demoTitle}>
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
                   <div className="flex flex-col gap-5">
-                    <span className="flex h-12 w-12 items-center justify-center md:h-14 md:w-14">
-                      <Icon className="h-6 w-6 text-accent md:h-7 md:w-7" aria-hidden="true" />
+                    <span className="flex h-14 w-14 items-center justify-center md:h-16 md:w-16">
+                      <img
+                        src={sim.logo}
+                        alt={`${sim.title} ${sim.titleAccent} logo`}
+                        className="h-12 w-12 object-contain md:h-14 md:w-14"
+                      />
                     </span>
                     <SimpleHeading
                       compact
