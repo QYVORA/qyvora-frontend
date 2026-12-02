@@ -31,6 +31,11 @@ Thumbs.db
 
 # background image sources (large PNGs); webp builds are committed
 src/assets/backgrounds/*.png
+# service + CP emblem sources (large PNGs); webp builds are committed
+src/assets/services/*.png
+src/assets/branding/logos/cp-emblem.png
+# simulation webp twins are generated from committed PNGs and never imported
+src/assets/simulations/*.webp
 .diagram-fix-backup-*/
 error.md
 tree.txt

@@ -12,8 +12,8 @@ import InlineAlert from '@/shared/components/ui/InlineAlert';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import cpHeaderBg from '@/assets/backgrounds/cp-header.webp';
+import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 import ProgrammeCtaCard from '@/features/marketing/components/programmes/ProgrammeCtaCard';
-import CpLogo from '@/shared/components/CpLogo';
 
 /**
  * CyberCoinPage — CP is QYVORA's learning verification and credential ecosystem.
@@ -38,7 +38,7 @@ const CyberCoinPage: React.FC = () => {
       <PublicHeroBand
         id="hero"
         kicker="Economy"
-        mark={<CpLogo alt="CP" />}
+        mark={<img src={cpEmblem} alt="CyberPoints (CP) emblem" />}
         heroArtSrc={cpHeaderBg}
         title="CyberPoints (CP)"
         description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges, and can unlock private labs, deeper hints and cosmetics."

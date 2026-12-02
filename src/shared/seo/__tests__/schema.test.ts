@@ -104,6 +104,7 @@ describe('buildService', () => {
     accentWord: 'Testing',
     badge: 'Comprehensive',
     icon: null as unknown as ServiceConfig['icon'],
+    art: '/assets/service-standard.webp',
     overview: 'A deep, full-application assessment.',
     price: '$600 - $1,000 USD',
     priceLocal: 'GH₵8,000 - GH₵14,000',

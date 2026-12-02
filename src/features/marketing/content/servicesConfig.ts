@@ -1,5 +1,8 @@
 import type { LucideIcon } from 'lucide-react';
 import { Shield, ShieldCheck, GraduationCap } from 'lucide-react';
+import basicPentestArt from '@/assets/services/basic-pentest.webp';
+import standardPentestArt from '@/assets/services/standard-pentest.webp';
+import employeeBootcampArt from '@/assets/services/employee-bootcamp.webp';
 
 export interface ServiceDeliverable {
   label: string;
@@ -25,6 +28,8 @@ export interface ServiceConfig {
   accentWord?: string;
   badge: string;
   icon: LucideIcon;
+  /** Service artwork used by the listing card and the detail hero band. */
+  art: string;
   overview: string;
   price: string;
   priceLocal: string;
@@ -51,6 +56,7 @@ export const SERVICES: ServiceConfig[] = [
     accentWord: 'Testing',
     badge: 'Essential',
     icon: Shield,
+    art: basicPentestArt,
     overview:
       'A focused assessment of your application\u2019s most critical pages: fast, thorough, and built around the OWASP Top 10.',
     price: '$300 - $500 USD',
@@ -110,6 +116,7 @@ export const SERVICES: ServiceConfig[] = [
     accentWord: 'Testing',
     badge: 'Comprehensive',
     icon: ShieldCheck,
+    art: standardPentestArt,
     overview:
       'A deep, full-application assessment covering authentication, authorization, business logic, and everything in between.',
     price: '$600 - $1,000 USD',
@@ -191,6 +198,7 @@ export const SERVICES: ServiceConfig[] = [
     accentWord: 'Bootcamp',
     badge: 'Training',
     icon: GraduationCap,
+    art: employeeBootcampArt,
     overview:
       'Build a security-aware workforce with hands-on training your employees will actually retain.',
     price: 'Custom quotation',
