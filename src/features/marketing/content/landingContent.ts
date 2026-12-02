@@ -146,6 +146,7 @@ export interface LandingFeaturedLearningCopy {
   simulationsDescription: string;
   simulationsCountLabel: string;
   simulationsAvailability: string;
+  exploreSimulations: string;
   cyberPointsLabel: string;
   cyberPointsTitle: string;
   cyberPointsDescription: string;
@@ -182,6 +183,7 @@ export const LANDING_FEATURED_LEARNING_COPY: LandingFeaturedLearningCopy = {
   simulationsDescription: 'Interactive browser-based reproductions of offensive workflows.',
   simulationsCountLabel: 'simulations',
   simulationsAvailability: 'run instantly',
+  exploreSimulations: 'Open simulations',
   cyberPointsLabel: 'Cyber Points',
   cyberPointsTitle: 'Prove it on-chain',
   cyberPointsDescription: 'Every verified achievement earns CP, a verifiable record of your skill.',

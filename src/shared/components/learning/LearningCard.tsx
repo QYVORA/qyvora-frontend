@@ -34,6 +34,8 @@ export interface LearningCardProps {
   imageAlt?: string;
   /** Official programme artwork used as the slanted background in card media. */
   heroArtSrc?: string;
+  /** Additional official artwork rendered as layered, slanted card media. */
+  backgroundArtworks?: string[];
   icon?: React.ReactNode;
   tags?: string[];
   accessLabel?: string;
@@ -54,28 +56,28 @@ export interface LearningCardProps {
   active?: boolean;
 }
 
-const hexToRgb = (hex?: string) => {
-  if (!hex) return null;
-  const normalized = hex.replace('#', '').trim();
-  const full = normalized.length === 3
-    ? normalized.split('').map((c) => c + c).join('')
-    : normalized;
-  if (full.length !== 6) return null;
-  const value = Number.parseInt(full, 16);
-  if (Number.isNaN(value)) return null;
-  return { r: (value >> 16) & 255, g: (value >> 8) & 255, b: value & 255 };
-};
+const ART_LAYERS = [
+  'right-[-8%] top-[-18%] h-[138%] -rotate-12 opacity-30',
+  'right-[22%] bottom-[-22%] h-[96%] rotate-[14deg] opacity-20',
+  'right-[-18%] bottom-[-30%] h-[78%] rotate-[28deg] opacity-[0.14]',
+  'right-[36%] top-[4%] h-[62%] -rotate-[24deg] opacity-[0.10]',
+];
 
-const artworkStageStyle = (accentColor?: string): React.CSSProperties => {
-  const rgb = hexToRgb(accentColor);
-  const theme = rgb ? `${rgb.r}, ${rgb.g}, ${rgb.b}` : '6, 182, 111';
-  return {
-    backgroundImage: [
-      `radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0, 0, 0, 0.08), transparent 74%)`,
-      `linear-gradient(145deg, rgba(${theme}, 0.30) 0%, rgba(${theme}, 0.13) 52%, rgba(${theme}, 0.05) 100%)`,
-    ].join(', '),
-  };
-};
+const LearningCardArtwork: React.FC<{ images: string[]; label: string }> = ({ images, label }) => (
+  <div className="absolute inset-0 overflow-hidden bg-canvas">
+    {images.slice(0, ART_LAYERS.length).map((src, index) => (
+      <img
+        key={`${src}-${index}`}
+        src={src}
+        alt={index === 0 ? label : ''}
+        loading="lazy"
+        decoding="async"
+        className={`pointer-events-none absolute w-auto max-w-none select-none object-contain ${ART_LAYERS[index]}`}
+      />
+    ))}
+    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-transparent" />
+  </div>
+);
 
 export const LearningCard: React.FC<LearningCardProps> = ({
   id,
@@ -89,7 +91,6 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   difficulty,
   badge,
   badgeText,
-  accentColor,
   cpReward,
   duration,
   lessonsCount,
@@ -98,6 +99,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   image,
   imageAlt = '',
   heroArtSrc,
+  backgroundArtworks,
   icon,
   tags,
   accessLabel,
@@ -120,7 +122,12 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   const isExpanded = view === 'expanded';
   const badgeAsset = id ? getLabBadgeAsset(id) : undefined;
   const artworkSrc = image || badgeAsset?.image;
-  const artworkAlt = imageAlt || (artworkSrc ? `${title} artwork` : '');
+  const mediaArtwork = Array.from(new Set([
+    ...(artworkSrc ? [artworkSrc] : []),
+    ...(heroArtSrc ? [heroArtSrc] : []),
+    ...(backgroundArtworks ?? []),
+  ]));
+  const artworkAlt = imageAlt || (mediaArtwork.length > 0 ? `${title} artwork` : '');
   const isInteractiveEventTarget = (target: EventTarget | null) =>
     target instanceof Element &&
     Boolean(target.closest('button, a, input, textarea, select, [role="button"], label, [contenteditable="true"]'));
@@ -218,6 +225,19 @@ export const LearningCard: React.FC<LearningCardProps> = ({
         />
       );
     }
+    if (mediaArtwork.length > 0) {
+      return (
+        <img
+          src={mediaArtwork[0]}
+          alt={artworkAlt}
+          width={compact ? 96 : 640}
+          height={compact ? 96 : 400}
+          loading="lazy"
+          decoding="async"
+          className={compact ? 'h-full w-full object-contain' : 'h-full w-full object-contain p-6 sm:p-8'}
+        />
+      );
+    }
     if (icon) {
       return (
         <div className={compact ? 'flex h-14 w-14 shrink-0 items-center justify-center text-accent' : 'flex h-full w-full items-center justify-center p-8 text-accent [&_svg]:h-20 [&_svg]:w-20'}>
@@ -228,17 +248,14 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     return null;
   };
 
-  const hasArtwork = Boolean(badge || artworkSrc || icon || heroArtSrc);
+  const hasArtwork = Boolean(badge || artworkSrc || icon || heroArtSrc || backgroundArtworks?.length);
 
   if (isExpanded) {
     const expandedContent = (
       <>
         <div className="flex items-start gap-4">
           {hasArtwork && (
-            <div
-              className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-surface-raised sm:h-24 sm:w-24"
-              style={artworkStageStyle(accentColor)}
-            >
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-canvas sm:h-24 sm:w-24">
               {renderArtwork(true)}
             </div>
           )}
@@ -337,21 +354,14 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   const gridContent = (
     <>
       {hasArtwork && (
-        <div
-          className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-surface-raised"
-          style={artworkStageStyle(accentColor)}
-        >
-          {heroArtSrc && (
-            <img
-              src={heroArtSrc}
-              alt=""
-              aria-hidden="true"
-              className="learning-hero-art"
-            />
+        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-canvas">
+          {mediaArtwork.length > 0 ? (
+            <LearningCardArtwork images={mediaArtwork} label={artworkAlt} />
+          ) : (
+            <div className="relative z-content-raised h-full w-full">
+              {renderArtwork(false)}
+            </div>
           )}
-          <div className="relative z-content-raised h-full w-full">
-            {renderArtwork(false)}
-          </div>
           {owned && (
             <span className="absolute top-3 right-3 z-raised rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
               Owned

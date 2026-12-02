@@ -43,7 +43,7 @@ const ProofBlock: React.FC<ProofBlockProps> = ({ stats }) => {
     { label: LANDING_PROOF_METRIC_LABELS.cpPoolSize, value: formatNumber(s?.cpPoolSize ?? 0), icon: <CpLogo className="h-6 w-6" aria-hidden="true" />, to: LANDING_PROOF_CP_PATH },
   ];
 
-  const cardClass = 'relative rounded-md border border-border-subtle bg-canvas p-6';
+  const cardClass = 'relative rounded-2xl border border-border-subtle bg-canvas p-[var(--app-card-pad)]';
 
   return (
     <section className="w-full bg-surface">

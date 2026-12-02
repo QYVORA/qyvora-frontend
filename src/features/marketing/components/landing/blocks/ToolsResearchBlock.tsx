@@ -1,5 +1,8 @@
 import React from 'react';
-import { ArrowRight, BookOpen, BrainCircuit, Coins, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import anansiLogo from '@/assets/anansi/anansi-main-logo.webp';
+import CpLogo from '@/shared/components/CpLogo';
+import { QyvoraMark } from '@/shared/components/brand/QyvoraMark';
 import { Card } from '@/shared/components/ui/Card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { useTranslation, type DashboardTranslationKey } from '@/shared/components/dashboard/useTranslation';
@@ -10,37 +13,37 @@ const discoveryItems = [
     description: 'marketing.discovery.tools.description',
     to: '/tools',
     label: 'marketing.discovery.tools.action',
-    icon: <Wrench className="h-6 w-6" aria-hidden="true" />,
+    visual: <img src={anansiLogo} alt="" aria-hidden="true" className="h-10 w-auto object-contain" />,
   },
   {
     title: 'marketing.discovery.ai.title',
     description: 'marketing.discovery.ai.description',
     to: '/beta/qyvora-ai',
     label: 'marketing.discovery.ai.action',
-    icon: <BrainCircuit className="h-6 w-6" aria-hidden="true" />,
+    visual: <img src="/images/qyvora-ai-main-logo.webp" alt="" aria-hidden="true" className="h-10 w-auto object-contain" />,
   },
   {
     title: 'marketing.discovery.services.title',
     description: 'marketing.discovery.services.description',
     to: '/services',
     label: 'marketing.discovery.services.action',
-    icon: <ShieldCheck className="h-6 w-6" aria-hidden="true" />,
+    visual: <QyvoraMark className="h-10 w-10" />,
   },
   {
     title: 'marketing.discovery.points.title',
     description: 'marketing.discovery.points.description',
     to: '/cp',
     label: 'marketing.discovery.points.action',
-    icon: <Coins className="h-6 w-6" aria-hidden="true" />,
+    visual: <CpLogo className="h-10 w-10" alt="" />,
   },
   {
     title: 'marketing.discovery.research.title',
     description: 'marketing.discovery.research.description',
     to: '/blogs',
     label: 'marketing.discovery.research.action',
-    icon: <BookOpen className="h-6 w-6" aria-hidden="true" />,
+    visual: <BookOpen className="h-8 w-8" aria-hidden="true" />,
   },
-] satisfies { title: DashboardTranslationKey; description: DashboardTranslationKey; label: DashboardTranslationKey; to: string; icon: React.ReactNode }[];
+] satisfies { title: DashboardTranslationKey; description: DashboardTranslationKey; label: DashboardTranslationKey; to: string; visual: React.ReactNode }[];
 
 /**
  * ToolsResearchBlock — a compact discovery directory for products and services
@@ -66,9 +69,9 @@ const ToolsResearchBlock: React.FC = () => {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {discoveryItems.map((item) => (
-            <Card key={item.title} to={item.to} interactive className="flex min-h-[180px] items-start gap-4 p-6">
+            <Card key={item.title} to={item.to} interactive className="flex min-h-[200px] items-start gap-4 p-6">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center text-accent">
-                {item.icon}
+                {item.visual}
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-2">
                 <span className="text-base font-bold text-text-primary">{t(item.title)}</span>

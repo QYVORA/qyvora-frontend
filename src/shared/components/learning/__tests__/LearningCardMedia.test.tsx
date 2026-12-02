@@ -15,4 +15,22 @@ describe('LearningCard media rules', () => {
     expect(region).toHaveClass('aspect-[16/9]');
     expect(image).toHaveClass('object-contain');
   });
+
+  it('layers extra background artwork without a colour gradient stage', () => {
+    const { container } = render(
+      <LearningCard
+        title="Labs"
+        backgroundArtworks={['/one.webp', '/two.webp', '/three.webp']}
+      />,
+    );
+
+    const media = container.querySelectorAll('img');
+    const region = Array.from(container.querySelectorAll('div')).find((element) =>
+      element.className.includes('aspect-[16/9]'),
+    );
+
+    expect(media).toHaveLength(3);
+    expect(region).toHaveClass('bg-canvas');
+    expect(region).not.toHaveAttribute('style');
+  });
 });

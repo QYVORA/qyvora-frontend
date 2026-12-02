@@ -65,16 +65,13 @@ describe('LabCard', () => {
     expect(screen.queryByText('01')).toBeNull();
   });
 
-  it('gives the image stage a muted gradient themed to the badge accent', () => {
+  it('renders the image stage on a flat canvas without a colour gradient', () => {
     renderCard({ accentColor: '#FBBF24' });
     const stage = Array.from(screen.getByRole('link').querySelectorAll('div')).find((element) =>
       element.className.includes('aspect-[16/9]'),
     );
-    const style = stage?.getAttribute('style') ?? '';
 
-    const alphas = Array.from(style.matchAll(/rgba\(251, 191, 36, 0\.(\d+)\)/g), (match) => Number(match[1]));
-    expect(style).toContain('linear-gradient');
-    expect(alphas.length).toBeGreaterThan(0);
-    expect(Math.max(...alphas) / 100).toBeLessThanOrEqual(0.16);
+    expect(stage).toHaveClass('bg-canvas');
+    expect(stage).not.toHaveAttribute('style');
   });
 });
