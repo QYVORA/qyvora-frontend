@@ -124,6 +124,7 @@ const LearnPage: React.FC = () => {
             image={bootcamp.logo}
             imageAlt={bootcamp.logoAlt}
             actionLabel={bootcamp.acronym === 'HPB' ? 'View HPB' : 'Explore QOSE'}
+            bootcampPricing={bootcamp.pricing}
           />
         ))}
       </div>

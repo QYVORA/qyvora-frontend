@@ -85,6 +85,15 @@ export interface BootcampPhase {
   summary: string;
 }
 
+export interface BootcampPricing {
+  isFree: boolean;
+  amount?: string;
+  currency?: string;
+  installments?: number;
+  label: string;
+  installmentBreakdown?: string;
+}
+
 export interface Bootcamp {
   id: 'hpb' | 'qose';
   /** Official programme name. */
@@ -109,6 +118,8 @@ export interface Bootcamp {
   whatsappUrl: string;
   /** Primary CTA label. Pre-registration programmes open the access modal. */
   ctaLabel: string;
+  /** Pricing information for the bootcamp. */
+  pricing: BootcampPricing;
 }
 
 const LOGO_SIZE = { width: 1254, height: 1254 } as const;
@@ -195,6 +206,10 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     ethics: ETHICS_COMMON,
     whatsappUrl: BOOTCAMP_WHATSAPP_URLS.hpb,
     ctaLabel: 'Enroll now',
+    pricing: {
+      isFree: true,
+      label: 'Free',
+    },
   },
   qose: {
     id: 'qose',
@@ -267,6 +282,14 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     ethics: ETHICS_COMMON,
     whatsappUrl: BOOTCAMP_WHATSAPP_URLS.qose,
     get ctaLabel() { return getQoseRegistrationState().ctaLabel; },
+    pricing: {
+      isFree: false,
+      amount: 'GH₵800',
+      currency: 'GHS',
+      installments: 3,
+      label: 'Paid',
+      installmentBreakdown: 'GH₵800 · 3 instalments',
+    },
   },
 };
 

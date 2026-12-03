@@ -54,6 +54,13 @@ export interface LearningCardProps {
   className?: string;
   muted?: boolean;
   active?: boolean;
+  /** Pricing information for bootcamps - shows paid badge and price details */
+  bootcampPricing?: {
+    isFree: boolean;
+    label: string;
+    amount?: string;
+    installmentBreakdown?: string;
+  };
 }
 
 const ART_LAYERS = [
@@ -117,6 +124,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   className = '',
   muted = false,
   active = false,
+  bootcampPricing,
 }) => {
   const linkTarget = to || href;
   const isExpanded = view === 'expanded';
@@ -137,7 +145,8 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     Boolean(duration) ||
     Boolean(lessonsCount) ||
     Boolean(modulesCount) ||
-    (price !== undefined && !isFree);
+    (price !== undefined && !isFree) ||
+    Boolean(bootcampPricing?.installmentBreakdown);
 
   const containerClasses = [
     'group/card relative rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] flex flex-col text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
@@ -149,6 +158,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   ].join(' ');
 
   const showPremiumBadge = isPremium && !tags?.some((tag) => tag.toLowerCase() === 'premium');
+  const showPaidBadge = bootcampPricing && !bootcampPricing.isFree;
 
   const renderDifficulty = () => {
     if (difficulty) {
@@ -261,6 +271,11 @@ export const LearningCard: React.FC<LearningCardProps> = ({
           )}
           <div className="min-w-0 flex-1">
             <CardHeader className="mb-1.5 min-w-0 flex-wrap">
+              {showPaidBadge && (
+                <Badge variant="warning" size="sm" className="shrink-0">
+                  {bootcampPricing.label}
+                </Badge>
+              )}
               {renderDifficulty()}
               {showPremiumBadge && (
                 <Badge variant="accent" size="sm" className="shrink-0">
@@ -290,6 +305,11 @@ export const LearningCard: React.FC<LearningCardProps> = ({
               <p className="mt-1 text-xs sm:text-sm text-text-muted leading-relaxed text-text-secondary line-clamp-2">
                 {description}
               </p>
+            )}
+            {bootcampPricing && bootcampPricing.installmentBreakdown && (
+              <div className="mt-2 rounded-md border border-border-subtle bg-surface-raised px-3 py-2">
+                <p className="text-sm font-medium text-text-primary">{bootcampPricing.installmentBreakdown}</p>
+              </div>
             )}
             {accessLabel && (
               <p className="mt-1 text-[12px] font-medium text-warning">{accessLabel}</p>
@@ -377,6 +397,11 @@ export const LearningCard: React.FC<LearningCardProps> = ({
 
       <div className="flex flex-1 flex-col p-4 md:p-5">
         <CardHeader className="mb-3 min-w-0 flex-wrap gap-1.5">
+          {showPaidBadge && (
+            <Badge variant="warning" size="sm" className="shrink-0">
+              {bootcampPricing.label}
+            </Badge>
+          )}
           {renderDifficulty()}
           {showPremiumBadge && (
             <Badge variant="accent" size="sm" className="shrink-0">
@@ -409,6 +434,13 @@ export const LearningCard: React.FC<LearningCardProps> = ({
             {description}
           </p>
         )}
+        
+        {bootcampPricing && bootcampPricing.installmentBreakdown && (
+          <div className="mb-3 rounded-md border border-border-subtle bg-surface-raised px-3 py-2">
+            <p className="text-sm font-medium text-text-primary">{bootcampPricing.installmentBreakdown}</p>
+          </div>
+        )}
+        
         {accessLabel && (
           <p className="mb-3 text-[12px] font-medium text-warning">{accessLabel}</p>
         )}

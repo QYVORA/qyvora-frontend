@@ -71,6 +71,7 @@ const LandingBootcampCard: React.FC<{
     duration={bootcampFact(bootcamp, 'Duration')}
     modulesCount={bootcamp.phases.length}
     actionLabel={ctaLabel}
+    bootcampPricing={bootcamp.pricing}
   />
 );
 
