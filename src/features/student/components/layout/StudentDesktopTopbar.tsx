@@ -24,6 +24,7 @@ import { STUDENT_ROUTES } from '@/shared/config/routes';
 import StudentSearchDialog from './StudentSearchDialog';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import networkHubIcon from '@/assets/simulations/network-hub-icon.png';
+import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 import TopbarSearch from './TopbarSearch';
 
 interface StudentDesktopTopbarProps {
@@ -55,11 +56,12 @@ const DASHBOARD_ITEMS: NavItem[] = [
     key: 'cp',
     label: 'CP',
     icon: Coins,
+    image: cpEmblem,
     children: [
-      { label: 'Earn', to: STUDENT_ROUTES.earn, icon: Coins },
-      { label: 'Shop', to: STUDENT_ROUTES.shop, icon: ShoppingBag },
-      { label: 'Wallet', to: STUDENT_ROUTES.wallet, icon: Wallet },
-      { label: 'Marketplace', to: STUDENT_ROUTES.marketplace, icon: Store },
+      { label: 'Earn', to: STUDENT_ROUTES.earn, icon: Coins, image: cpEmblem, imageAlt: 'CyberPoints logo' },
+      { label: 'Shop', to: STUDENT_ROUTES.shop, icon: ShoppingBag, image: cpEmblem, imageAlt: 'CyberPoints logo' },
+      { label: 'Wallet', to: STUDENT_ROUTES.wallet, icon: Wallet, image: cpEmblem, imageAlt: 'CyberPoints logo' },
+      { label: 'Marketplace', to: STUDENT_ROUTES.marketplace, icon: Store, image: cpEmblem, imageAlt: 'CyberPoints logo' },
     ],
   },
   {

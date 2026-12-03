@@ -21,6 +21,7 @@ export interface NavItem {
   label: string;
   to?: string;
   icon: LucideIcon;
+  image?: string;
   children?: NavChild[];
   exact?: boolean;
 }
@@ -87,6 +88,34 @@ export const NavChildVisual: React.FC<NavChildVisualProps> = ({ child, className
   }
 
   return null;
+};
+
+interface NavItemVisualProps {
+  item: NavItem;
+  className?: string;
+}
+
+export const NavItemVisual: React.FC<NavItemVisualProps> = ({ item, className }) => {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [item.image]);
+
+  if (item.image && !imageFailed) {
+    return (
+      <img
+        src={item.image}
+        alt=""
+        aria-hidden="true"
+        onError={() => setImageFailed(true)}
+        className={cn('object-contain', className)}
+      />
+    );
+  }
+
+  const Icon = item.icon;
+  return <Icon className={className} aria-hidden="true" />;
 };
 
 const NavChildLabel: React.FC<{ child: NavChild; emphasis?: boolean }> = ({ child, emphasis }) => (
@@ -325,7 +354,6 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
   const openedByHover = useRef(false);
   const id = `site-nav-${item.key}-menu`;
   const treeId = `site-nav-tree-${item.key.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-  const Icon = item.icon;
 
   useEffect(() => () => {
     window.clearTimeout(openTimer.current);
@@ -387,10 +415,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         }}
         className={topbarDropdownTriggerClass(active, open)}
       >
-        <Icon className={topbarNavIconClass(active)}
-          strokeWidth={2}
-          aria-hidden="true"
-        />
+        <NavItemVisual item={item} className={topbarNavIconClass(active)} />
         <span className="flex items-center gap-1.5 whitespace-nowrap">
           {item.label}
           <span

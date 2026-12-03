@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu as MenuIcon } from 'lucide-react';
 import { Logo, type LogoSize } from '@/shared/components/brand';
 import { useScrollDirection } from '@/shared/hooks/useScrollDirection';
-import NavDropdown from './NavDropdown';
+import NavDropdown, { NavItemVisual } from './NavDropdown';
 import type { NavItem } from './NavDropdown';
 import { topbarNavIconClass, topbarNavItemClass, topbarTileClass } from './topbarStyles';
 
@@ -130,11 +130,7 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
                   to={item.to ?? '/'}
                   className={() => topbarNavItemClass(active)}
                 >
-                  <item.icon
-                    className={topbarNavIconClass(active)}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
+                  <NavItemVisual item={item} className={topbarNavIconClass(active)} />
                   <span className="whitespace-nowrap">{item.label}</span>
                 </NavLink>
               );

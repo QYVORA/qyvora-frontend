@@ -5,6 +5,7 @@ import { cn } from '@/shared/utils/cn';
 import { useScrollLock } from '@/core/hooks/useScrollLock';
 import {
   NavChildVisual,
+  NavItemVisual,
   getNavChildKey,
   isNavChildActive,
   isNavPathActive,
@@ -273,7 +274,6 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
             <p className="mb-3 mt-7 px-6 text-[14px] text-text-muted">{title}</p>
             <nav aria-label={title} className="px-3">
               {items.map((item) => {
-                const Icon = item.icon;
                 const isExpanded = expanded.has(item.key);
                 const active = activeMatcher ? activeMatcher(item, pathname) : false;
                 if (item.children?.length) {
@@ -291,10 +291,9 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                             : 'text-text-primary hover:bg-surface-raised',
                         )}
                       >
-                        <Icon
+                        <NavItemVisual
+                          item={item}
                           className="h-[26px] w-[26px] shrink-0 text-accent"
-                          strokeWidth={2}
-                          aria-hidden="true"
                         />
                         <span className="flex-1 truncate">{item.label}</span>
                         <ChevronDown
@@ -352,10 +351,9 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                   >
                     {() => (
                       <>
-                        <Icon
+                        <NavItemVisual
+                          item={item}
                           className="h-[26px] w-[26px] shrink-0 text-accent"
-                          strokeWidth={2}
-                          aria-hidden="true"
                         />
                         <span className="flex-1 truncate">{item.label}</span>
                       </>
@@ -404,7 +402,6 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
 
         <nav aria-label={title} className="flex-1 overflow-y-auto px-2 py-3">
           {items.map((item) => {
-            const Icon = item.icon;
             const isExpanded = expanded.has(item.key);
             if (item.children?.length) {
               return (
@@ -416,7 +413,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                     onClick={() => toggleExpanded(item.key)}
                     className="flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 text-base text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                   >
-                    <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
+                    <NavItemVisual item={item} className="h-5 w-5 text-accent" />
                     <span className="flex-1 text-left">{item.label}</span>
                     <ChevronDown
                       className={cn('h-4 w-4 transition-transform', isExpanded && 'rotate-180')}
@@ -474,12 +471,12 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
               >
                 {({ isActive }) => (
                   <>
-                    <Icon
+                    <NavItemVisual
+                      item={item}
                       className={cn(
                         'h-5 w-5 text-accent transition-transform duration-200',
                         isActive && 'scale-110',
                       )}
-                      aria-hidden="true"
                     />
                     {item.label}
                   </>

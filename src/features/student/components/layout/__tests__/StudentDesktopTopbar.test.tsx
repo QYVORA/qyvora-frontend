@@ -118,10 +118,10 @@ describe('StudentDesktopTopbar', () => {
     await user.click(cp);
 
     expect(cp).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('menuitem', { name: 'Earn' })).toHaveAttribute('href', '/dashboard/earn');
-    expect(screen.getByRole('menuitem', { name: 'Shop' })).toHaveAttribute('href', '/dashboard/shop');
-    expect(screen.getByRole('menuitem', { name: 'Wallet' })).toHaveAttribute('href', '/dashboard/wallet');
-    expect(screen.getByRole('menuitem', { name: 'Marketplace' })).toHaveAttribute('href', '/dashboard/marketplace');
+    expect(screen.getByRole('menuitem', { name: /Earn/i })).toHaveAttribute('href', '/dashboard/earn');
+    expect(screen.getByRole('menuitem', { name: /Shop/i })).toHaveAttribute('href', '/dashboard/shop');
+    expect(screen.getByRole('menuitem', { name: /Wallet/i })).toHaveAttribute('href', '/dashboard/wallet');
+    expect(screen.getByRole('menuitem', { name: /Marketplace/i })).toHaveAttribute('href', '/dashboard/marketplace');
   });
 
   it('marks the CP group active on nested CP paths', () => {
