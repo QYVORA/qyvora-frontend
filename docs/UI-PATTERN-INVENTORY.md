@@ -320,7 +320,7 @@ Inline error display within pages/cards.
 - Items: Learn, Services, Tools, Beta, Blogs, Resources, About — **no borders on links**; borders stay on badges/status indicators only
 - Dropdowns: Learn (Labs, Bootcamp, Simulations, CyberPoints), Services (All + three services), Tools (All tools, QYVORA AI, then canonical tool domains)
 - Tools are grouped by `TOOL_DOMAIN_ORDER` / `TOOL_DOMAIN_LABELS` from `src/features/marketing/data/tools/registry.ts`; each domain opens its own flyout of public, non-`INTERNAL` tools
-- Official product art: QYVORA AI uses `/images/qyvora-ai-main-logo.webp`; CyberPoints uses `src/assets/branding/logos/cyber-points-logo.webp`; simulations use the terminal/network emblems
+- Official product art: QYVORA AI uses `/images/qyvora-ai-main-logo.webp`; CyberPoints uses `src/assets/branding/logos/cp-emblem.webp` (via `CpLogo`); simulations use the terminal/network emblems
 - Active state is recursive through `isNavItemActive`; parents highlight when a descendant route matches
 - Mobile drawer: `MobileMenu` under `z-sheet-overlay` (scroll-locked, Escape closes, focus returns to trigger); nested items expand in place with clear parent/child levels
 - Skip link: `#main-content`

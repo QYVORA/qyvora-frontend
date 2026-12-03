@@ -42,7 +42,7 @@ describe('LabCard', () => {
   it('renders CP reward with the official logo', () => {
     const { container } = renderCard();
     expect(screen.getByRole('img', { name: '150 CP' })).toBeInTheDocument();
-    expect(container.querySelector('img[src*="cyber-points-logo"]')).toBeInTheDocument();
+    expect(container.querySelector('img[src*="cp-emblem"]')).toBeInTheDocument();
   });
 
   it('renders Start button', () => {

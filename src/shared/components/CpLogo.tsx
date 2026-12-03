@@ -1,5 +1,5 @@
 import React from 'react';
-import cyberPointsLogo from '@/assets/branding/logos/cyber-points-logo.webp';
+import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 
 interface CpLogoProps {
   className?: string;
@@ -8,7 +8,7 @@ interface CpLogoProps {
 
 const CpLogo: React.FC<CpLogoProps> = ({ className = 'w-4 h-4', alt = 'Cyber Points' }) => (
   <img
-    src={cyberPointsLogo}
+    src={cpEmblem}
     alt={alt}
     width={16}
     height={16}

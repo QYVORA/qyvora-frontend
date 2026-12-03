@@ -45,7 +45,7 @@ describe('LearnPage lab cards', () => {
   it('uses the official CP logo for lab CP rewards', () => {
     const { container } = renderLearn('labs');
 
-    const rewardLogos = container.querySelectorAll('img[src*="cyber-points-logo"]');
+    const rewardLogos = container.querySelectorAll('img[src*="cp-emblem"]');
     expect(rewardLogos.length).toBeGreaterThan(0);
     expect(screen.getAllByRole('img', { name: / CP$/ }).length).toBeGreaterThan(0);
   });
@@ -56,7 +56,7 @@ describe('LearnPage lab cards', () => {
     const logos = screen.getAllByRole('img', { name: 'CyberPoints logo' });
     expect(logos.length).toBeGreaterThanOrEqual(2);
     for (const logo of logos) {
-      expect(logo.getAttribute('src')).toContain('cyber-points-logo');
+      expect(logo.getAttribute('src')).toContain('cp-emblem');
     }
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'learn-tab-cp');
   });
