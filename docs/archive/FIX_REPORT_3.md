@@ -1,3 +1,5 @@
+ARCHIVED. See docs/BUTTON_SYSTEM.md, docs/SYSTEM_STATUS_PAGES.md, docs/PUBLIC_CONTENT_TAXONOMY.md.
+
 # FIX_REPORT_3
 
 ## Summary

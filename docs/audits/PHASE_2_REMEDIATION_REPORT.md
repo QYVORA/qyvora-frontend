@@ -2,7 +2,7 @@
 
 ## Scope
 
-This report covers every finding in `AUDIT_REPORT.md` and the latest landing hero CTA request.
+This report covers every finding in [`AUDIT_REPORT.md`](../archive/AUDIT_REPORT.md) and the latest landing hero CTA request.
 
 The work used these rules:
 
@@ -19,7 +19,7 @@ No approval stops were needed between Phase 2 tasks.
 
 | Area | Result | Commit |
 |---|---|---|
-| Phase 1 audit | `AUDIT_REPORT.md` created | `aae249ceb` |
+| Phase 1 audit | `AUDIT_REPORT.md` created (now `docs/archive/AUDIT_REPORT.md`) | `aae249ceb` |
 | Shared `Button` contract | Violations fixed | `507142124` |
 | Landing hero CTA | Refactor completed | `b69eb0e40` |
 | Source maps | Production output now has no maps | `ed032c42d` |
@@ -92,7 +92,7 @@ Updated active indexes and references:
 
 - `AGENTS.md`
 - `docs/README.md`
-- `docs/APP-UI-RESTYLE-AUDIT.md`
+- `APP-UI-RESTYLE-AUDIT.md`
 - `docs/BOOTCAMP.md`
 - `docs/CERTIFICATES.md`
 - `docs/COMPONENT_IMPLEMENTATION_GUIDE.md`

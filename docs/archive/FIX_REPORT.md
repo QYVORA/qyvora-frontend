@@ -1,3 +1,5 @@
+ARCHIVED. See docs/APP-UI-SYSTEM.md, docs/COMPONENT_CATALOG.md, docs/MESSAGING_SYSTEM.md.
+
 # FIX_REPORT
 
 ## Summary

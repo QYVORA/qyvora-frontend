@@ -1,6 +1,6 @@
 # QYVORA Frontend Documentation
 
-> Last updated: 2026-11-27
+> Last updated: 2026-12-03
 
 Start here. Read the documents in this order before you change UI.
 
@@ -23,6 +23,11 @@ Start here. Read the documents in this order before you change UI.
 15. **[SYSTEM_STATUS_PAGES.md](SYSTEM_STATUS_PAGES.md)** - Config-driven error and utility page rules.
 16. **[PUBLIC_CONTENT_TAXONOMY.md](PUBLIC_CONTENT_TAXONOMY.md)** - Resource, tool, blog, and beta classification rules.
 
+## Project status
+
+- **[ROADMAP.md](ROADMAP.md)** - Live product roadmap and current priorities.
+- **[KNOWN_ISSUES.md](KNOWN_ISSUES.md)** - Open issues a developer should know before touching related code.
+
 ## Precedence
 
 `APP-UI-SYSTEM.md` wins for visual rules. `AGENTS.md` wins for operational rules. Code wins when a document is stale. Update the document after the code change.
@@ -31,6 +36,9 @@ Start here. Read the documents in this order before you change UI.
 
 Use the topic files in this folder for architecture, API, auth, routing, learning systems, PWA, SEO, testing, and deployment. Start with the reading order above for UI work.
 
-Historical audit, design, component, learning, and session summaries live in [`archive/`](archive/). Each archived file starts with an `ARCHIVED. See ...` line naming its current keeper docs.
+Two subfolders hold work that is no longer part of the live documentation set:
+
+- [`archive/`](archive/) - superseded design, component, learning, session, and one-off fix/audit reports. Each archived file starts with an `ARCHIVED. See ...` line naming its current keeper docs.
+- [`audits/`](audits/) - point-in-time audit and remediation reports that were reconciled against the code and then retired. Each starts with an `ARCHIVED. See ...` line naming its current keeper docs.
 
 Landing pathway artwork prompts live in `LANDING_PATHWAY_LEARN_IMAGE_PROMPT.md`, `LANDING_PATHWAY_PRACTICE_IMAGE_PROMPT.md`, and `LANDING_PATHWAY_WORK_IMAGE_PROMPT.md`.

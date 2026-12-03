@@ -3,7 +3,7 @@
 > **Status:** 📋 PLANNED - Design Complete, Not Yet Implemented  
 > **Design Phase:** Complete (449 lines)  
 > **Implementation Phase:** Not Started  
-> **See Also:** `_ROADMAP.md` for implementation timeline
+> **See Also:** [`ROADMAP.md`](ROADMAP.md) for implementation timeline
 
 ## ⚠️ Implementation Status
 

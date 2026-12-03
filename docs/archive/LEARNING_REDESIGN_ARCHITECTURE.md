@@ -1,3 +1,5 @@
+ARCHIVED. See docs/LEARNING_SYSTEM.md, docs/LEARNING_V2_STATUS.md, docs/LEARNING_V2_IMPLEMENTATION_GUIDE.md.
+
 # QYVORA Learning System Redesign - Architecture Design
 
 **Status:** Phase 2 - Architecture Design  

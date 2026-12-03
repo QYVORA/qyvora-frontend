@@ -1,3 +1,5 @@
+ARCHIVED. See docs/APP-UI-SYSTEM.md, docs/UI-PATTERN-INVENTORY.md, docs/UI-PRINCIPLES.md, AGENTS.md.
+
 # QYVORA — Navigation, Menus, Buttons & UI Consistency Audit and Implementation
 
 ## 1. OBJECTIVE

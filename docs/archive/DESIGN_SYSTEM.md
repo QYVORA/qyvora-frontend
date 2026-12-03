@@ -2,7 +2,7 @@ ARCHIVED. See docs/APP-UI-SYSTEM.md, docs/TOKENS.md, docs/COMPONENT_CATALOG.md, 
 
 # Design System
 
-> **Source of truth:** [App UI System v2](APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. Where this summary differs, v2 wins.
+> **Source of truth:** [App UI System v2](../APP-UI-SYSTEM.md) governs public and app surfaces for font family, weight, case and radius. Where this summary differs, v2 wins.
 
 
 > **Status:** ✅ IMPLEMENTED  

@@ -1,7 +1,7 @@
 # Learning Content Architecture V2
 
 > **Status:** Phase 2 ✅ ARCHITECTURE COMPLETE  
-> **See Also:** `LEARNING_CONTENT_ARCHITECTURE_AUDIT.md` (Phase 1 audit)
+> **See Also:** [`audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`](audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md) (Phase 1 audit)
 
 ## Overview
 

@@ -1,3 +1,5 @@
+ARCHIVED. See docs/APP-UI-SYSTEM.md, docs/COMPONENT_CATALOG.md, docs/UI-PATTERN-INVENTORY.md.
+
 # QYVORA Frontend UI Audit
 
 Audit root: `/home/wsuits6/WORK/QYVORA/core/qyvora-frontend`

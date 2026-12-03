@@ -324,8 +324,12 @@ public/
 └── robots.txt
 
 docs/
-├── CTF_PLAN.md
-└── frontend-audits/            # Architecture notes and implementation audit docs
+├── README.md                   # Documentation index and reading order
+├── ROADMAP.md                  # Live product roadmap
+├── KNOWN_ISSUES.md             # Open issues, reconciled against current code
+├── audits/                     # Retired point-in-time audit and remediation reports
+├── archive/                    # Superseded design/component/learning/session docs
+└── CTF_PLAN.md
 ```
 
 ## Routes
