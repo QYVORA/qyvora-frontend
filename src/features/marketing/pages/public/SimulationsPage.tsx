@@ -24,6 +24,19 @@ const SimulationsPage = () => {
       <PublicHeroBand
         id="hero"
         {...SIMULATIONS_PAGE_COPY.header}
+        heroArt={
+          <div className="flex items-center justify-center gap-5 sm:gap-8">
+            {SIMULATIONS.map((sim) => (
+              <img
+                key={sim.id}
+                src={sim.logo}
+                alt=""
+                decoding="async"
+                className="h-20 w-20 object-contain sm:h-28 sm:w-28"
+              />
+            ))}
+          </div>
+        }
         actions={
           <Button
             to="/register"
