@@ -33,7 +33,18 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     margin: '0px 0px -100px 0px', // Trigger slightly before element enters viewport
   });
 
+  // Disable animations on mobile OR when user prefers reduced motion
   const noAnimation = prefersReducedMotion || isMobile;
+  
+  // Always show content after a timeout as a safety fallback (prevents permanent blank sections)
+  const [fallbackVisible, setFallbackVisible] = React.useState(false);
+  React.useEffect(() => {
+    if (!noAnimation && !isInView) {
+      const timer = setTimeout(() => setFallbackVisible(true), 2000);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [noAnimation, isInView]);
 
   const variants = React.useMemo(() => ({
     hidden: {
@@ -63,7 +74,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
       ref={ref}
       className={className}
       initial={noAnimation ? 'visible' : 'hidden'}
-      animate={noAnimation || isInView ? 'visible' : 'hidden'}
+      animate={noAnimation || isInView || fallbackVisible ? 'visible' : 'hidden'}
       variants={variants}
     >
       {children}
