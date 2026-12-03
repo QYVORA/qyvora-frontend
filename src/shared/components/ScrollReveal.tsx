@@ -27,7 +27,11 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   const prefersReducedMotion = useReducedMotion();
   const { isMobile } = useAdaptiveUi();
   const ref = React.useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount });
+  const isInView = useInView(ref, { 
+    once: true, 
+    amount,
+    margin: '0px 0px -100px 0px', // Trigger slightly before element enters viewport
+  });
 
   const noAnimation = prefersReducedMotion || isMobile;
 
@@ -58,7 +62,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     <motion.div
       ref={ref}
       className={className}
-      initial={false}
+      initial={noAnimation ? 'visible' : 'hidden'}
       animate={noAnimation || isInView ? 'visible' : 'hidden'}
       variants={variants}
     >
