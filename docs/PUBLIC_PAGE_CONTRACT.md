@@ -42,8 +42,8 @@ Use these seven sections in this order. Keep the ids stable.
 | 3 | Primary content | `primary-content` | Main product or service detail. Use `Card` or `SectionCard`. |
 | 4 | Supporting content | `supporting-content` | Use cases, process, specs, or deeper detail. |
 | 5 | FAQ | `faq` | Real questions and answers. Link to related pages where useful. |
-| 6 | Related products | `related-products` | Use `LearningCard` for learning items. Use `Card` for other products. |
-| 7 | Final CTA | `final-cta` | One primary action. Place it directly before the footer. |
+| 6 | Related products | `related-products` | Render through `RelatedContentSection` (a `LearningCard` grid). Give every item real artwork: service `art`, simulation `logo`, bootcamp logo, or lab badge via `getLabBadgeImage`. LearningCard's `image`/`backgroundArtworks` produce the slanted media treatment automatically. Always before the final CTA. |
+| 7 | Final CTA | `final-cta` | One primary action via `FinalCtaCard`. Place it directly before the footer. |
 
 Do not add another section between these sections. If content does not fit, add it inside a supporting section.
 
@@ -53,6 +53,8 @@ Do not add another section between these sections. If content does not fit, add 
 - Full width by default. Use `px-3 md:px-4 lg:px-6`.
 - No page `max-w-*`.
 - Use `wc-*` only for prose, code, and terminal content. Do not add `wc-cta` to page shells.
+- Section descriptions under a heading use `max-w-prose`, never `.wc-prose` (which is `margin-inline: auto` and would center them).
+- Related-content blocks own no padding of their own: they sit inside the page's `PublicContainer` and `space-y-*` stack.
 - Use `min-h-dvh` for content sections. Never use a fixed `h-dvh`.
 - Use `Card` and `SectionCard` for surfaces. Use `LearningCard` for learning items.
 - All cards are full width inside their grid cell. All cards use `rounded-2xl`.

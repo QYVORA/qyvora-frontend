@@ -242,8 +242,8 @@ Shared marketing helpers are small. Most marketing pages use feature components 
 | Component | Path | Intended use |
 |---|---|---|
 | `ScenarioCard` | `ScenarioCard.tsx` | Scenario or use-case card. |
-| `RelatedContent` | `RelatedContent.tsx` | Related courses, labs, and rooms. |
-| `RelatedContentSection` | `RelatedContentSection.tsx` | Related content section. |
+| `RelatedContent` | `RelatedContent.tsx` | Student-side related courses, labs, and HPB rooms. Renders `LearningCard` with `id` so official badge art fills the slanted media. |
+| `RelatedContentSection` | `RelatedContentSection.tsx` | Public related/suggestion block (simulation details, service tiers). Heading + `LearningCard` grid, no padding of its own. Pass `image` for the slanted artwork. |
 | `TypewriterText` | `TypewriterText.tsx` | Small typed text effect. Use only where approved. |
 | `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
 | `AthenaBoxes` | `AthenaBoxes.tsx` | Decorative loader boxes. Loader use only. |

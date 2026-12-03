@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Apple, Check, Download, FileArchive, ShieldCheck, Terminal, TriangleAlert } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import Button from '@/shared/components/ui/Button';
@@ -405,26 +406,13 @@ const QyvoraAiBetaPage: React.FC = () => {
           </div>
         </section>
 
-        <section aria-labelledby="beta-feedback-title" className="mt-12">
-          <Card className="flex flex-col gap-3 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-            <div>
-              <h2
-                id="beta-feedback-title"
-                className="type-h3 font-bold tracking-tight text-text-primary"
-              >
-                {QYVORA_AI_BETA_COPY.feedback.title}
-              </h2>
-              <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-                {QYVORA_AI_BETA_COPY.feedback.description}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <ShieldCheck className="h-6 w-6 text-accent" aria-hidden="true" />
-              <Button to={PUBLIC_ROUTES.contact} variant="secondary">
-                {QYVORA_AI_BETA_COPY.feedback.action}
-              </Button>
-            </div>
-          </Card>
+        <section aria-label={QYVORA_AI_BETA_COPY.feedback.title} className="mt-12">
+          <FinalCtaCard
+            title={QYVORA_AI_BETA_COPY.feedback.title}
+            description={QYVORA_AI_BETA_COPY.feedback.description}
+            primaryLabel={QYVORA_AI_BETA_COPY.feedback.action}
+            primaryHref={PUBLIC_ROUTES.contact}
+          />
         </section>
       </PublicContainer>
       <InstallDialog open={installOpen} onOpenChange={setInstallOpen} />

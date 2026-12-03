@@ -25,10 +25,10 @@ export function RelatedContent({ courses = [], labs = [], hpbRooms = [], title }
   return (
     <section className="space-y-6">
       <div>
-        <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-text-primary mb-2">
+        <h2 className="type-h2 text-text-primary mb-2">
           {title || 'Related Content'}
         </h2>
-        <p className="text-xs md:text-sm text-text-muted font-mono">
+        <p className="type-body-sm text-text-secondary">
           Continue learning this topic across other parts of the platform
         </p>
       </div>
@@ -40,6 +40,7 @@ export function RelatedContent({ courses = [], labs = [], hpbRooms = [], title }
           return (
             <ScrollReveal key={`${item.type}-${item.id}`} direction="up" amount={0.1}>
               <LearningCard
+                id={item.id}
                 title={item.title}
                 description={item.subtitle}
                 to={item.route}

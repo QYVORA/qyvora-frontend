@@ -48,6 +48,7 @@ Use `SectionCard` for each major section. Use `Card` for grouped items.
 - Use one `h2` per section.
 - Use short paragraphs and lists.
 - Use `wc-prose` only for long prose. Do not add `wc-cta`.
+- Section descriptions use `max-w-prose`, not `wc-prose`.
 - Use `CodeBlock` for commands. Use `Terminal` for terminal output.
 - Use domain components for domain marks.
 
@@ -89,15 +90,17 @@ Do not show price, tier, or subscription fields.
 
 ## RelatedProducts
 
+- Render the block with `RelatedContentSection` (`src/shared/components/RelatedContentSection.tsx`). It owns the heading and the `LearningCard` grid, and no padding of its own.
+- Give every item real artwork: `image` for logos, art, and photos; `backgroundArtworks` for layered slanted media; `icon` only when no asset exists.
 - Use `LearningCard` for courses, labs, and HPB rooms.
-- Use `Card` for other products.
 - Use `Badge` for status labels.
 - Show no more than three items.
 - Link only to live routes.
+- Always place this section **before** `FinalCta`.
 
 ## FinalCta
 
-Use one `FinalCtaCard` section after RelatedProducts. See `COMPONENT_IMPLEMENTATION_GUIDE.md` for its defaults.
+Use one `FinalCtaCard` section after RelatedProducts. See `COMPONENT_IMPLEMENTATION_GUIDE.md` for its defaults. Every public route ends this way, including nested tool docs and simulation detail pages.
 
 - Use full width. No page `max-w-*`.
 - Use one primary CTA.

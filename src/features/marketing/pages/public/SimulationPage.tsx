@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Play, Zap } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
 import SEO from '@/shared/components/SEO';
 import CodeBlock from '@/shared/components/CodeBlock';
 import PageHeader from '@/shared/components/ui/PageHeader';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { SimpleHeading } from '@/shared/components/ui';
@@ -26,14 +27,10 @@ const SimulationPage = () => {
   // Sibling simulations for the related-content listing at the page bottom.
   const otherSimulations = SIMULATIONS.filter((s) => s.id !== sim.id).map((s) => ({
     to: s.slug,
-    title: s.title,
+    title: `${s.title} ${s.titleAccent}`,
     subtitle: s.description,
     badge: s.tag,
-    icon: React.createElement('img', {
-      src: s.logo,
-      alt: `${s.title} ${s.titleAccent} logo`,
-      className: 'h-16 w-16 object-contain',
-    }),
+    image: s.logo,
   }));
 
   const openDemo = () => {
@@ -111,7 +108,7 @@ const SimulationPage = () => {
                     {demoError && (
                       <p
                         role="alert"
-                        className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 font-mono text-sm text-danger"
+                        className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 font-mono text-sm text-danger"
                       >
                         {demoError}
                       </p>
@@ -142,7 +139,7 @@ const SimulationPage = () => {
                     {sim.features.map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface px-4 py-3"
+                        className="flex items-start gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3"
                       >
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                           <Zap className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -166,6 +163,17 @@ const SimulationPage = () => {
             </ScrollReveal>
 
             <RelatedContentSection items={otherSimulations} />
+
+            <div className="mt-12">
+              <FinalCtaCard
+                title="Ready to start training?"
+                description="Create a free account and open the simulator in the browser. No install, no setup."
+                primaryLabel="Start training"
+                primaryHref="/register"
+                secondaryLabel="Browse simulations"
+                secondaryHref="/simulations"
+              />
+            </div>
           </div>
         </PublicContainer>
 

@@ -46,7 +46,7 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({ id, kicker, title, desc
       {title}
     </h2>
     {description && (
-      <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+      <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
         {description}
       </p>
     )}
@@ -286,11 +286,12 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
               {copy.related.items.map((item) => (
                 <LearningCard
                   key={item.to}
-                  type={item.image ? 'bootcamp' : 'resource'}
+                  type={item.image || item.artworks?.length ? 'bootcamp' : 'resource'}
                   title={item.title}
                   description={item.description}
                   to={item.to}
                   image={item.image}
+                  backgroundArtworks={item.artworks}
                   badgeText={item.badgeText}
                   actionLabel="View"
                 />

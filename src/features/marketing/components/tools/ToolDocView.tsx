@@ -1,4 +1,5 @@
 import React from 'react';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import SEO from '@/shared/components/SEO';
 import DocBlocks from './DocBlocks';
 import DocHeader from './DocHeader';
@@ -84,6 +85,16 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
         ))}
 
         <DocPager slug={tool.slug} />
+
+        <FinalCtaCard
+          title="Browse the full tool catalogue."
+          description="Every QYVORA tool ships with public documentation, release notes and a maintained changelog."
+          primaryLabel="Open the tool catalogue"
+          primaryHref="/tools"
+          secondaryLabel="View resources"
+          secondaryHref="/resources"
+        />
+
         <DocColophon />
       </article>
     </>

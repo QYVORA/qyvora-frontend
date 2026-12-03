@@ -38,7 +38,7 @@ interface SimpleHeadingProps {
 const SimpleHeading: React.FC<SimpleHeadingProps> = ({
   text,
   className = '',
-  align = 'center',
+  align = 'left',
   compact = false,
   accentWords = 0,
   accentText,

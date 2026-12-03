@@ -5,8 +5,8 @@ import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import { Card } from '@/shared/components/ui/Card';
 import { FAQ_GROUPS } from '@/features/marketing/content/faqData';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { FAQ_PAGE_COPY } from '@/features/marketing/content/seoContent';
 
 const FaqPage: React.FC = () => {
@@ -91,27 +91,17 @@ const FaqPage: React.FC = () => {
           ))}
         </div>
 
-        <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
-            <p className="type-label uppercase tracking-[0.12em] text-accent">
-              {FAQ_PAGE_COPY.support.kicker}
-            </p>
-            <h2 className="type-h3 mt-1 font-bold tracking-tight text-text-primary">
-              {FAQ_PAGE_COPY.support.title}
-            </h2>
-            <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-              {FAQ_PAGE_COPY.support.description}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button to="/contact" size="lg">
-              {FAQ_PAGE_COPY.support.primaryCta}
-            </Button>
-            <Button to="/contact#book-a-call" variant="secondary" size="lg">
-              {FAQ_PAGE_COPY.support.secondaryCta}
-            </Button>
-          </div>
-        </Card>
+        <div className="mt-12">
+          <FinalCtaCard
+            kicker={FAQ_PAGE_COPY.support.kicker}
+            title={FAQ_PAGE_COPY.support.title}
+            description={FAQ_PAGE_COPY.support.description}
+            primaryLabel={FAQ_PAGE_COPY.support.primaryCta}
+            primaryHref="/contact"
+            secondaryLabel={FAQ_PAGE_COPY.support.secondaryCta}
+            secondaryHref="/contact#book-a-call"
+          />
+        </div>
       </PublicContainer>
     </div>
   );

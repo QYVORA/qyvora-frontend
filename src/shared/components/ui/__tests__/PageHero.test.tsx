@@ -17,17 +17,17 @@ describe('PageHero', () => {
     expect(root.className).not.toMatch(/max-w-/);
     expect(screen.getByRole('heading', { level: 1 })).toHaveClass('type-h1');
     expect(screen.getByText('Learning')).toHaveClass('text-kicker');
-    expect(screen.getByText('Hands-on labs for every level.')).toHaveClass('wc-prose');
+    expect(screen.getByText('Hands-on labs for every level.')).toHaveClass('max-w-prose');
   });
 
-  it('keeps wc-prose off actions and children', () => {
+  it('keeps max-w-prose off actions and children', () => {
     render(
       <PageHero title="Page title" actions={<a href="/learn">Browse learning</a>}>
         <p>Extra context</p>
       </PageHero>,
     );
 
-    expect(screen.getByRole('link', { name: 'Browse learning' })).not.toHaveClass('wc-prose');
-    expect(screen.getByText('Extra context')).not.toHaveClass('wc-prose');
+    expect(screen.getByRole('link', { name: 'Browse learning' })).not.toHaveClass('max-w-prose');
+    expect(screen.getByText('Extra context')).not.toHaveClass('max-w-prose');
   });
 });

@@ -1,11 +1,11 @@
 import React from 'react';
-import { ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COURSES } from '@/features/student/data/courses/courseStructure';
 import { LABS } from '@/features/student/constants/labs';
 import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
 import type { Bootcamp } from '@/features/marketing/content/bootcampData';
-import { QOSE_BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
+import { SERVICES, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
 import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import { getLabBadgeImage } from '@/shared/learning/labBadges';
@@ -14,90 +14,70 @@ import Button from '@/shared/components/ui/Button';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/content/landingContent';
 
-const QOSE_ROOM_COUNT = QOSE_BOOTCAMP_CONFIG.phases.reduce((total, phase) => total + phase.rooms.length, 0);
 const FOUNDATIONS_ART = COURSES.slice(0, 4).map((course) => getLabBadgeImage(course.id)).filter((src): src is string => Boolean(src));
 const ATTACK_ART = LABS.slice(0, 4).map((lab) => getLabBadgeImage(lab.id)).filter((src): src is string => Boolean(src));
 
 const bootcampFact = (bootcamp: Bootcamp, label: string) =>
   bootcamp.facts.find((fact) => fact.label === label)?.value;
 
-interface LandingBootcampCardProps {
+/**
+ * Horizontal service promo. The service artwork fills the card behind a flat
+ * canvas scrim so the copy stays readable — same treatment as FinalCtaCard.
+ */
+const ServicePromoStrip: React.FC<{ service: ServiceConfig }> = ({ service }) => (
+  <Card
+    to={service.path}
+    interactive
+    className="relative overflow-hidden md:col-span-2"
+  >
+    <img
+      src={service.art}
+      alt=""
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+    />
+    <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
+    <div className="relative flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
+      <div className="min-w-0">
+        <span className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
+          {service.badge}
+        </span>
+        <h3 className="type-h3 mt-1.5 text-text-primary">{service.title}</h3>
+        <p className="type-body-sm mt-1 max-w-prose">{service.overview}</p>
+      </div>
+      <span className="flex min-h-[48px] shrink-0 items-center gap-2 text-sm font-bold text-accent">
+        {LANDING_FEATURED_LEARNING_COPY.serviceStripAction}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </span>
+    </div>
+  </Card>
+);
+
+const LandingBootcampCard: React.FC<{
   bootcamp: Bootcamp;
   badgeLabel: string;
-  description: string;
   ctaLabel: string;
-  icon: React.ReactNode;
-  accent?: boolean;
-}
-
-const LandingBootcampCard: React.FC<LandingBootcampCardProps> = ({
-  bootcamp,
-  badgeLabel,
-  description,
-  ctaLabel,
-  icon,
-  accent = false,
-}) => {
-  const duration = bootcampFact(bootcamp, 'Duration');
-  const price = bootcampFact(bootcamp, 'Cost') ?? bootcampFact(bootcamp, 'Tuition');
-  const visiblePhases = bootcamp.phases.slice(0, 4);
-  const remainingPhases = bootcamp.phases.length - visiblePhases.length;
-
-  return (
-    <Card
-      to={bootcamp.path}
-      interactive
-      className={`relative flex min-h-[340px] flex-col justify-between gap-6 overflow-hidden rounded-2xl border bg-surface p-6 md:col-span-2 md:min-h-[400px] md:p-8 ${
-        accent ? 'border-accent/30' : 'border-border-subtle'
-      }`}
-    >
-      <img src={bootcamp.logo} alt="" aria-hidden="true" className="learning-hero-art" />
-
-      <div className="relative flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 py-1 text-[12px] font-medium text-accent">
-          {icon}
-          {badgeLabel}
-        </span>
-        <span className="type-meta">
-          {bootcamp.phases.length} {LANDING_FEATURED_LEARNING_COPY.phasesLabel}
-        </span>
-        {duration && <span className="type-meta">{duration}</span>}
-        {price && <span className={`type-meta ${accent ? 'text-accent' : 'text-text-tertiary'}`}>{price}</span>}
-      </div>
-
-      <div className="relative flex flex-col gap-3">
-        <h3 className="type-h2 max-w-xl font-bold text-text-primary">
-          {bootcamp.name}
-        </h3>
-        <p className="type-body max-w-lg line-clamp-2">{description}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {visiblePhases.map((phase, index) => (
-            <span
-              key={`${bootcamp.id}-${phase.title}`}
-              className="rounded-md border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-text-tertiary"
-            >
-              {String(index + 1).padStart(2, '0')} {phase.title}
-            </span>
-          ))}
-          {remainingPhases > 0 && (
-            <span className="rounded-md border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-text-muted">
-              +{remainingPhases} more
-            </span>
-          )}
-          <span className="ml-1 flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
-            {ctaLabel}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </div>
-      </div>
-    </Card>
-  );
-};
+}> = ({ bootcamp, badgeLabel, ctaLabel }) => (
+  <LearningCard
+    type="bootcamp"
+    id={bootcamp.id}
+    title={bootcamp.name}
+    description={bootcamp.tagline}
+    to={bootcamp.path}
+    heroArtSrc={bootcamp.logo}
+    image={bootcamp.logo}
+    imageAlt={bootcamp.logoAlt}
+    badgeText={badgeLabel}
+    duration={bootcampFact(bootcamp, 'Duration')}
+    modulesCount={bootcamp.phases.length}
+    actionLabel={ctaLabel}
+  />
+);
 
 /**
  * FeaturedLearningBlock — the full learning ecosystem on one landing section.
- * QOSE and Hacker Protocol Bootcamp are stacked as peer full-width programme
- * cards; courses, labs, simulations and Cyber Points follow as destination cards.
+ * Programme, course, lab, simulation and Cyber Points cards share the
+ * canonical LearningCard shape; horizontal service promos separate each pair.
  */
 const FeaturedLearningBlock: React.FC = () => {
   return (
@@ -131,22 +111,16 @@ const FeaturedLearningBlock: React.FC = () => {
           <LandingBootcampCard
             bootcamp={BOOTCAMPS.qose}
             badgeLabel={LANDING_FEATURED_LEARNING_COPY.qoseBadge}
-            description={LANDING_FEATURED_LEARNING_COPY.qoseDescription(
-              BOOTCAMPS.qose.phases.length,
-              QOSE_ROOM_COUNT,
-            )}
             ctaLabel={LANDING_FEATURED_LEARNING_COPY.exploreQose}
-            icon={<ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />}
-            accent
           />
 
           <LandingBootcampCard
             bootcamp={BOOTCAMPS.hpb}
             badgeLabel={LANDING_FEATURED_LEARNING_COPY.featuredBadge}
-            description={LANDING_FEATURED_LEARNING_COPY.bootcampDescription}
             ctaLabel={LANDING_FEATURED_LEARNING_COPY.enterBootcamp}
-            icon={<GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />}
           />
+
+          <ServicePromoStrip service={SERVICES[0]} />
 
           <LearningCard
             type="course"
@@ -170,6 +144,8 @@ const FeaturedLearningBlock: React.FC = () => {
             actionLabel={LANDING_FEATURED_LEARNING_COPY.exploreLabs}
           />
 
+          <ServicePromoStrip service={SERVICES[1]} />
+
           <LearningCard
             type="product"
             title={LANDING_FEATURED_LEARNING_COPY.simulationsTitle}
@@ -185,7 +161,7 @@ const FeaturedLearningBlock: React.FC = () => {
           <Card
             to="/cp"
             interactive
-            className="flex flex-col gap-4 p-[var(--app-card-pad)] sm:flex-row sm:items-center md:col-span-2"
+            className="flex h-full flex-col gap-4 p-[var(--app-card-pad)]"
           >
             <span className="flex h-16 w-16 shrink-0 items-center justify-center">
               <CpLogo className="h-14 w-auto object-contain" alt="" />
@@ -195,9 +171,9 @@ const FeaturedLearningBlock: React.FC = () => {
               <h3 className="type-h3 font-bold text-text-primary">
                 {LANDING_FEATURED_LEARNING_COPY.cyberPointsTitle}
               </h3>
-              <p className="type-body-sm">{LANDING_FEATURED_LEARNING_COPY.cyberPointsDescription}</p>
+              <p className="type-body-sm mt-1">{LANDING_FEATURED_LEARNING_COPY.cyberPointsDescription}</p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-4 sm:flex-col sm:items-end">
+            <div className="mt-auto flex flex-wrap items-center gap-4">
               <span className="type-meta">{LANDING_FEATURED_LEARNING_COPY.cyberPointsAvailability}</span>
               <span className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
                 {LANDING_FEATURED_LEARNING_COPY.exploreCp}
@@ -205,6 +181,8 @@ const FeaturedLearningBlock: React.FC = () => {
               </span>
             </div>
           </Card>
+
+          <ServicePromoStrip service={SERVICES[2]} />
         </div>
 
         <div className="mt-8">

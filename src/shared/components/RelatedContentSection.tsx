@@ -2,86 +2,61 @@
  * RelatedContentSection.tsx
  * Location: src/shared/components/RelatedContentSection.tsx
  *
- * Sibling-content listing for content-specific public pages (tool pages,
- * simulation details, bootcamp phases, service tiers). Mirrors the
- * "Keep Reading" pattern on the blog detail page so every detail page ends
- * with the same wayfinding block before the final CTA.
+ * Sibling-content listing for content-specific public pages (simulation
+ * details, service tiers). Renders the canonical LearningCard so every detail
+ * page ends with the same wayfinding block before the final CTA. When an item
+ * carries artwork it is rendered through the shared slanted card-media
+ * treatment rather than a bespoke cover box.
+ *
+ * The section owns no horizontal or vertical padding: it is always placed
+ * inside a PublicContainer or a `space-y-*` stack that sets the rhythm.
  */
 
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { IconArrowRight } from '@/shared/components/icons';
+import LearningCard from '@/shared/components/learning/LearningCard';
 
 export interface RelatedItem {
   to: string;
   title: string;
   subtitle?: string;
   badge?: string;
-  /** Cover image — rendered in the 16/9 visual slot when provided. */
+  /** Cover artwork — rendered through the shared slanted card media. */
   image?: string;
   /** Icon fallback for items without imagery (tool marks, phase glyphs). */
   icon?: React.ReactNode;
 }
 
 interface RelatedContentSectionProps {
-  /** Optional heading override; defaults to the translated "Keep Reading". */
+  /** Optional heading override; defaults to "Keep Reading". */
   title?: string;
   items: RelatedItem[];
 }
 
 const RelatedContentSection: React.FC<RelatedContentSectionProps> = ({ title, items }) => {
-
-  if ((items).length === 0) return null;
+  if (items.length === 0) return null;
 
   return (
     <section aria-labelledby="related-content-heading">
-      <div className={`w-full px-3 md:px-4 lg:px-6 py-16 md:py-24`}>
-        <h2 id="related-content-heading" className="text-2xl md:text-3xl mb-10 font-black uppercase tracking-tight">
-          {title ?? "Keep Reading"}
-        </h2>
-        <div className={`grid grid-cols-1 ${(items).length > 1 ? 'md:grid-cols-2' : ''} gap-8`}>
-          {(items).map((item) => (
-            <Link
-              key={item.to + item.title}
-              to={item.to}
-              className="group block terminal-card rounded-2xl border border-border bg-bg-card overflow-hidden transition-[border-color,box-shadow] duration-[var(--dur-slow)] ease-[var(--ease-smooth)] hover:border-accent/40"
-              style={{ boxShadow: 'var(--card-shimmer)' }}
-            >
-              <div className="relative aspect-[16/9] overflow-hidden bg-accent/5 flex items-center justify-center">
-                {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                ) : (
-                  <span className="w-24 h-24 md:w-28 md:h-28 flex items-center justify-center text-accent transition-transform duration-500 group-hover:scale-105">
-                    {item.icon}
-                  </span>
-                )}
-              </div>
-              <div className="p-6">
-                {item.badge && (
-                  <div className="mb-3">
-                    <span className="text-xs font-black uppercase tracking-widest px-2 py-0.5 rounded-full border border-border/50 bg-bg-elevated text-text-muted">
-                      {item.badge}
-                    </span>
-                  </div>
-                )}
-                <h3 className="text-xl font-black uppercase tracking-tight text-text-primary mb-2 break-words">
-                  {item.title}
-                </h3>
-                {item.subtitle && (
-                  <p className="text-xs text-text-muted leading-relaxed line-clamp-2">{item.subtitle}</p>
-                )}
-                <div className="mt-4 flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-accent group-hover:gap-2.5 transition-[gap]">
-                  {"View"} <IconArrowRight size={12} />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <h2
+        id="related-content-heading"
+        className="type-h2 mb-6 text-text-primary md:mb-10"
+      >
+        {title ?? 'Keep Reading'}
+      </h2>
+      <div className={`grid grid-cols-1 gap-4 ${items.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {items.map((item) => (
+          <LearningCard
+            key={`${item.to}-${item.title}`}
+            type="resource"
+            title={item.title}
+            description={item.subtitle}
+            to={item.to}
+            badgeText={item.badge}
+            image={item.image}
+            icon={item.icon}
+            actionLabel="View"
+          />
+        ))}
       </div>
     </section>
   );

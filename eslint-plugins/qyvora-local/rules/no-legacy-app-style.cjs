@@ -138,6 +138,11 @@ const TARGET_FILES = [
   'src/features/marketing/components/bootcamp/QoseEnrolmentPanel.tsx',
   'src/features/marketing/pages/public/HpbPage.tsx',
   'src/features/marketing/pages/public/QosePage.tsx',
+  'src/shared/components/RelatedContentSection.tsx',
+  'src/shared/components/RelatedContent.tsx',
+  'src/features/marketing/pages/BlogsPage/BlogPostPage.tsx',
+  'src/features/marketing/components/services/ServiceDetailPage.tsx',
+  'src/features/marketing/pages/public/SimulationPage.tsx',
 ];
 
 const LEGACY_STYLE =

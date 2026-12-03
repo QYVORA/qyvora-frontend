@@ -43,7 +43,7 @@ const Page: React.FC = () => {
         </p>
       </header>
 
-      <SectionCard title="Page hero" icon={<Flag />} description="Full width by default. Only the description uses wc-prose.">
+      <SectionCard title="Page hero" icon={<Flag />} description="Full width by default. Only the description uses max-w-prose.">
         <PageHero
           kicker="Learning"
           title="Build practical security skills"

@@ -12,6 +12,7 @@ import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { Card } from '@/shared/components/ui/Card';
 
 const RECORD_FIELDS = [
@@ -197,25 +198,16 @@ const CredentialsPage: React.FC = () => {
           </div>
         </section>
 
-        <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
-            <p className="type-label uppercase tracking-[0.12em] text-accent">
-              Ready to check one?
-            </p>
-            <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-              Paste the credential ID from the certificate footer. Verification is public and
-              requires no account.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button to="/verify" size="lg">
-              Verify a credential
-            </Button>
-            <Button to="/contact" variant="secondary" size="lg">
-              Ask about a credential
-            </Button>
-          </div>
-        </Card>
+        <div className="mt-12">
+          <FinalCtaCard
+            title="Ready to check one?"
+            description="Paste the credential ID from the certificate footer. Verification is public and requires no account."
+            primaryLabel="Verify a credential"
+            primaryHref="/verify"
+            secondaryLabel="Ask about a credential"
+            secondaryHref="/contact"
+          />
+        </div>
       </PublicContainer>
     </div>
   );

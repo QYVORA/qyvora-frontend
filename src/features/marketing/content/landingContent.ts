@@ -150,6 +150,7 @@ export interface LandingFeaturedLearningCopy {
   cyberPointsAvailability: string;
   exploreCp: string;
   browseLearning: string;
+  serviceStripAction: string;
 }
 
 export const LANDING_FEATURED_LEARNING_COPY: LandingFeaturedLearningCopy = {
@@ -188,6 +189,7 @@ export const LANDING_FEATURED_LEARNING_COPY: LandingFeaturedLearningCopy = {
   cyberPointsAvailability: 'earned everywhere',
   exploreCp: 'Explore CP',
   browseLearning: 'Browse learning',
+  serviceStripAction: 'View details',
 };
 
 export interface LandingFinalCtaCopy {

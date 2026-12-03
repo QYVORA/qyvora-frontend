@@ -5,6 +5,7 @@ import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { Card } from '@/shared/components/ui/Card';
 import {
   CHEATSHEET_REPO,
@@ -173,9 +174,9 @@ const ResourcesPage: React.FC = () => (
 
       <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
         <div>
-          <p className="type-label uppercase tracking-[0.12em] text-accent">
+          <h2 className="type-h3 font-bold tracking-tight text-text-primary">
             {QYVORA_AI_BETA_COPY.resourceLabel}
-          </p>
+          </h2>
           <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
             {QYVORA_AI_BETA_COPY.resourceDescription}
           </p>
@@ -189,23 +190,14 @@ const ResourcesPage: React.FC = () => (
         </Button>
       </Card>
 
-      <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-        <div>
-          <p className="type-label uppercase tracking-[0.12em] text-accent">
-            {"Looking for release notes?"}
-          </p>
-          <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-            {"The tool changelog tracks current release versions and links every framework to its maintained changelog."}
-          </p>
-        </div>
-        <Button
-          to="/changelog"
-          size="lg"
-          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-        >
-          Read the changelog
-        </Button>
-      </Card>
+      <div className="mt-12">
+        <FinalCtaCard
+          title="Looking for release notes?"
+          description="The tool changelog tracks current release versions and links every framework to its maintained changelog."
+          primaryLabel="Read the changelog"
+          primaryHref="/changelog"
+        />
+      </div>
     </PublicContainer>
   </div>
 );

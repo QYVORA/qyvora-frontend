@@ -2,13 +2,14 @@ import React, { Suspense, lazy } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Calendar, User, Tag } from 'lucide-react';
-import { IconArrowLeft, IconArrowRight, IconClock } from '@/shared/components/icons';
+import { IconArrowLeft, IconClock } from '@/shared/components/icons';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import { BLOG_POSTS } from './blogContent';
 import { buildBlogPosting } from '@/shared/seo/schema';
+import LearningCard from '@/shared/components/learning/LearningCard';
 
 const HackerProtocolBootcampBlog = lazy(() => import('./HackerProtocolBootcampBlog').then(m => ({ default: m.HackerProtocolBootcampBlog })));
 const AnansiCliBlog = lazy(() => import('./AnansiCliBlog').then(m => ({ default: m.AnansiCliBlog })));
@@ -94,7 +95,7 @@ const BlogPostPage: React.FC = () => {
         title={post.title}
         description={post.subtitle}
         meta={
-          <span className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-widest text-text-muted">
+          <span className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
             <span className="flex items-center gap-2">
               <User className="h-4 w-4 text-accent" aria-hidden="true" /> {post.author.name}
             </span>
@@ -153,43 +154,22 @@ const BlogPostPage: React.FC = () => {
       {otherPosts.length > 0 && (
         <section>
           <PublicContainer className="py-16 md:py-24">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-10">
+            <h2 className="type-h2 mb-6 text-text-primary md:mb-10">
               Keep Reading
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {otherPosts.map((other) => (
-                <Link
+                <LearningCard
                   key={other.id}
+                  type="resource"
+                  title={other.title}
+                  description={other.subtitle}
                   to={`/blogs/${other.slug}`}
-                  className="group block terminal-card rounded-2xl border border-border bg-bg-card overflow-hidden transition-[border-color,box-shadow] duration-[var(--dur-slow)] ease-[var(--ease-smooth)] hover:border-accent/40"
-                  style={{ boxShadow: 'var(--card-shimmer)' }}
-                >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-accent/5">
-                    <img
-                      src={other.image}
-                      alt={other.title}
-                      width={1536}
-                      height={1024}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 mb-3 overflow-hidden">
-                      {other.tags.map((tag) => (
-                        <span key={tag} className="text-xs font-bold uppercase tracking-widest text-accent">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <h3 className="text-xl font-bold tracking-tight text-text-primary mb-2 break-words">
-                      {other.title}
-                    </h3>
-                    <div className="mt-4 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent group-hover:gap-2.5 transition-[gap]">
-                      Read <IconArrowRight size={12} />
-                    </div>
-                  </div>
-                </Link>
+                  image={other.image}
+                  imageAlt={other.title}
+                  tags={other.tags.slice(0, 2)}
+                  actionLabel="Read"
+                />
               ))}
             </div>
           </PublicContainer>

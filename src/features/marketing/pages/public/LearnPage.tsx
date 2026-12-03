@@ -9,6 +9,7 @@ import { LearningCard } from '@/shared/components/learning/LearningCard';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import UnderlineTabs from '@/shared/components/ui/UnderlineTabs';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import SEO from '@/shared/components/SEO';
@@ -98,7 +99,7 @@ const LearnPage: React.FC = () => {
         <div className="min-w-0">
           <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Bootcamps</p>
           <h2 className="type-h2 mt-2 text-text-primary">Two programmes, one progression</h2>
-          <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+          <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
             HPB builds the foundations. QOSE turns those foundations into structured offensive security practice. Choose the stage that matches where you are now.
           </p>
         </div>
@@ -154,7 +155,7 @@ const LearnPage: React.FC = () => {
         <div>
           <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Curriculum preview</p>
           <h2 className="type-h2 mt-2 text-text-primary">See how each programme is sequenced</h2>
-          <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+          <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
             Phase titles and focus areas only. Full room detail lives on each programme page.
           </p>
         </div>
@@ -240,7 +241,7 @@ const LearnPage: React.FC = () => {
                   <h2 id="learn-qose-labs-heading" className="type-h2 mt-2 text-text-primary">
                     Advanced labs that require QOSE or CP
                   </h2>
-                  <p className="wc-prose mt-2 text-sm leading-7 text-text-secondary md:text-base">
+                  <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
                     These labs sit in the QOSE track or unlock with CyberPoints. QOSE registration is required for the full programme path; premium scenarios show their CP unlock price.
                   </p>
                 </div>
@@ -341,21 +342,15 @@ const LearnPage: React.FC = () => {
           </div>
         )}
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          {active === 'bootcamp' ? (
-            <>
-              <Button to="/hpb" variant="primary">
-                View HPB
-              </Button>
-              <Button to="/qose" variant="secondary">
-                Explore QOSE
-              </Button>
-            </>
-          ) : (
-            <Button to={SUGGESTED_CTA[active]}>
-              {TAB_CTA_LABELS[active]}
-            </Button>
-          )}
+        <div className="mt-12">
+          <FinalCtaCard
+            title="Your first module is minutes away."
+            description="Pick a lab, a bootcamp or a simulation and start in the browser. No setup, no prerequisites."
+            primaryLabel={TAB_CTA_LABELS[active]}
+            primaryHref={SUGGESTED_CTA[active]}
+            secondaryLabel="Create a free account"
+            secondaryHref="/register"
+          />
         </div>
       </PublicContainer>
     </div>

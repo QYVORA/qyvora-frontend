@@ -16,6 +16,12 @@ This file governs visual system rules. `COMPONENT_CATALOG.md` lists components. 
 
 The bar hides on scroll down and returns on scroll up. It stays visible while a menu, dialog, or focused control is inside the bar. Reset the bar on route change. Never reintroduce navbar scroll-invert behavior.
 
+### Nav item artwork
+
+- Nav items render icon-above-label. When an entity has a square logo asset (bootcamp, CP), pass `NavItem.image` / `NavChild.image` so `NavItemVisual` renders it with `object-contain`. Never stretch a wide service illustration into the 28px slot.
+- Child items keep their `imageAlt` (accessibility test asserts it); parent triggers and decorative lockups use `alt=""` plus `aria-hidden`.
+- Prefer the dedicated asset (`cp-emblem.webp`, `BOOTCAMP_BRANDING.*.logo`) over a `lucide-react` glyph when one exists.
+
 ## Background rule
 
 Use only `#000000` backgrounds on v2 surfaces.
@@ -196,6 +202,7 @@ Use `Button` for every CTA.
 - Use `wrap` only for a long label that must stay visible.
 - Give each CTA a live destination. `primaryHref="#"` is not allowed.
 - Use `FinalCtaCard` from `src/shared/components/marketing/FinalCtaCard.tsx` for the final CTA.
+- Every public page ends with exactly one `FinalCtaCard`, including nested tool docs and simulation detail routes. Place it directly before the footer, after the related-products section.
 
 ## Layout
 
@@ -206,6 +213,7 @@ Use `Button` for every CTA.
 - Sticky rails use `top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]`.
 - Use `min-h-dvh` for content sections. Never use a fixed `h-dvh`.
 - Use `wc-*` only for prose, code, and terminal content. See `TYPOGRAPHY.md`.
+- Section descriptions under a heading use `max-w-prose` (Tailwind). Never `.wc-prose`: it is `margin-inline: auto`, which centers the description under a left-aligned heading. Left-align with `max-w-prose` instead.
 
 ### Gutters and rhythm
 
@@ -292,6 +300,7 @@ Use this order: loader, skeleton, empty, error, partial.
 - Use `object-contain` for logos and image marks.
 - Use `object-cover` for media images.
 - Do not draw a new QYVORA mark.
+- Card artwork (slanted `LearningCardArtwork` layers) and hero art use `object-contain`; only photographic covers use `object-cover`.
 
 ## Domain components and CP rule
 

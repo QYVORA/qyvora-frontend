@@ -5,7 +5,7 @@ interface PageHeroProps {
   /** Tiny uppercase eyebrow rendered above the title. */
   kicker?: React.ReactNode;
   title: React.ReactNode;
-  /** One short sentence. The only child constrained by `wc-prose`. */
+  /** One short sentence. The only child constrained by `max-w-prose`. */
   description?: React.ReactNode;
   actions?: React.ReactNode;
   children?: React.ReactNode;
@@ -14,7 +14,7 @@ interface PageHeroProps {
 
 /**
  * Full-width public page hero. No card surface, gradient, glow, or width
- * wrapper beyond the `wc-prose` description.
+ * wrapper beyond the `max-w-prose` description.
  */
 const PageHero: React.FC<PageHeroProps> = ({
   kicker,
@@ -40,7 +40,7 @@ const PageHero: React.FC<PageHeroProps> = ({
         {title}
       </h1>
       {description && (
-        <p className="wc-prose type-body text-text-secondary">{description}</p>
+        <p className="max-w-prose type-body text-text-secondary">{description}</p>
       )}
       {actions && (
         <div className="flex flex-wrap items-center gap-3">{actions}</div>

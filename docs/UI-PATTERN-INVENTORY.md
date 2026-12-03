@@ -402,7 +402,18 @@ Shared title primitive for student/admin dashboards and excluded utility, legal,
 
 **Implementation**: `src/shared/components/marketing/FinalCtaCard.tsx`
 
-`FinalCtaCard` is the single final-CTA owner. It owns one centered `wc-cta` wrapper and defaults to the landing page's shared background, scrim, and 360px/400px responsive minimum height. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed.
+`FinalCtaCard` is the single final-CTA owner. It owns one centered `wc-cta` wrapper and defaults to the landing page's shared background, scrim, and 360px/400px responsive minimum height. `FinalCtaBlock` and `ProgrammeCtaCard` are legacy page instances. Do not copy their markup. `primaryHref="#"` is not allowed. Every public route ends with one `FinalCtaCard`, including nested tool docs and simulation detail pages; it always sits after the related-products section.
+
+### 8e. Related content section
+
+**Implementation**: `src/shared/components/RelatedContentSection.tsx` (public), `src/shared/components/RelatedContent.tsx` (student)
+
+Both are thin wrappers over `LearningCard`. The public one takes `RelatedItem[]` (`to`, `title`, `subtitle`, `badge`, `image`, `icon`); it owns a `type-h2` heading (default "Keep Reading") and a responsive grid, and adds no horizontal or vertical padding because callers already provide a `PublicContainer` and a `space-y-*` stack.
+
+- Pass `image` whenever an asset exists (service `art`, simulation `logo`, programme logo, lab badge via `getLabBadgeImage`). `LearningCard` turns it into the slanted `LearningCardArtwork` layers automatically.
+- `icon` is the fallback only when no artwork exists.
+- The student `RelatedContent` passes `id` so `getLabBadgeAsset` resolves the official badge.
+- Order is fixed: related content, then `FinalCtaCard`.
 
 ---
 
@@ -466,7 +477,7 @@ Applied as className on component root or inner wrapper. Never ad-hoc `max-w-*` 
 
 | Class | Max-width | Usage |
 |-------|-----------|-------|
-| `.wc-prose` | `42rem` | Narrative text, lesson body |
+| `.wc-prose` | `42rem` | Narrative text, lesson body. Section descriptions under a heading use Tailwind `max-w-prose` instead, because `wc-prose` auto-centers. |
 | `.wc-cta` | `64rem` | Final CTA and programme cards. `FinalCtaCard` applies it internally. |
 | `.wc-code` | `52rem` | Code blocks, fenced code |
 | `.wc-terminal` | `56rem` | Terminal/CLI displays |

@@ -1,5 +1,14 @@
 import type { Bootcamp } from './bootcampData';
 import { BOOTCAMPS } from './bootcampData';
+import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
+import { getLabBadgeImage } from '@/shared/learning/labBadges';
+import { LABS } from '@/features/student/constants/labs';
+
+const PUBLIC_LAB_ARTWORKS: string[] = LABS.slice(0, 4)
+  .map((lab) => getLabBadgeImage(lab.id))
+  .filter((src): src is string => Boolean(src));
+
+const CP_ARTWORKS: string[] = [cpEmblem];
 
 export interface BootcampPageFaq {
   question: string;
@@ -11,6 +20,8 @@ export interface BootcampPageRelated {
   description: string;
   to: string;
   image?: string;
+  /** Layered slanted artwork shown behind the card media. */
+  artworks?: string[];
   badgeText: string;
 }
 
@@ -113,12 +124,14 @@ export const BOOTCAMP_PAGE_COPY: Record<Bootcamp['id'], BootcampPageCopy> = {
           title: 'Public labs',
           description: 'Short, focused labs for practising individual techniques on authorized targets.',
           to: '/learn?tab=labs',
+          artworks: PUBLIC_LAB_ARTWORKS,
           badgeText: '5 labs',
         },
         {
           title: 'CyberPoints',
           description: 'A verifiable record of completed achievements across labs and bootcamp rooms.',
           to: '/cp',
+          artworks: CP_ARTWORKS,
           badgeText: 'Rewards',
         },
       ],
@@ -188,12 +201,14 @@ export const BOOTCAMP_PAGE_COPY: Record<Bootcamp['id'], BootcampPageCopy> = {
           title: 'Public labs',
           description: 'Short, focused labs for practising individual techniques on authorized targets.',
           to: '/learn?tab=labs',
+          artworks: PUBLIC_LAB_ARTWORKS,
           badgeText: '5 labs',
         },
         {
           title: 'CyberPoints',
           description: 'A verifiable record of completed achievements across labs and bootcamp rooms.',
           to: '/cp',
+          artworks: CP_ARTWORKS,
           badgeText: 'Rewards',
         },
       ],

@@ -48,6 +48,7 @@ import { PUBLIC_AI_LINK, PUBLIC_BETA_LINK } from './publicNav';
 import { isNavItemActive } from './NavDropdown';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 
 const TOOL_DOMAIN_ICONS: Record<ToolDomain, LucideIcon> = {
   'web-osint': Globe,
@@ -95,7 +96,13 @@ const PUBLIC_ITEMS: NavItem[] = [
     icon: BookOpen,
     children: [
       { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: Bug },
-      { label: 'Bootcamp', to: PUBLIC_ROUTES.bootcamp, icon: GraduationCap },
+      {
+        label: 'Bootcamp',
+        to: PUBLIC_ROUTES.bootcamp,
+        icon: GraduationCap,
+        image: BOOTCAMP_BRANDING.hpb.logo,
+        imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
+      },
       { label: 'Simulations', to: PUBLIC_ROUTES.simulations, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
       { label: 'CyberPoints', to: PUBLIC_ROUTES.cyberPoints, image: cpEmblem, imageAlt: 'CyberPoints logo' },
     ],

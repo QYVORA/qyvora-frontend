@@ -1,7 +1,7 @@
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import OutputBlock from '@/shared/components/blog/OutputBlock';
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Globe, FileCode, Download, Zap } from 'lucide-react';
+import { Globe, FileCode } from 'lucide-react';
 import { IconSearch, IconLock, IconShield, IconWarning, IconCheck } from '@/shared/components/icons';
 import { Section, Body, TerminalBlock, Heading, Highlight, PhaseCard } from './shared';
 
@@ -202,30 +202,14 @@ anansi target.com`} />
 
       {/* ── CTA ── */}
       <Section>
-        <div className="p-8 md:p-12 rounded-2xl border border-accent/20 bg-accent/5">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-            Own the Perimeter
-          </h2>
-          <p className="text-base md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed mb-8">
-            Download Anansi CLI, scan your first target, and see what six phases of intelligence look like in under two minutes. No sign-up required.
-          </p>
-          <div className="flex flex-col sm:flex-row items-start gap-4">
-            <a
-              href="https://github.com/QYVORA/qyvora-anansi"
-              target="_blank"
-               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-accent text-on-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
-            >
-              <Download className="w-5 h-5" /> Download Now
-            </a>
-            <Link
-              to="/anansi"
-              className="inline-flex items-center gap-3 border border-accent/30 text-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:bg-accent/5 active:scale-95 transition-[background-color,transform] duration-[var(--dur-base)]"
-            >
-              Learn More <Zap className="w-5 h-5" />
-            </Link>
-          </div>
-        </div>
+        <FinalCtaCard
+          title="Own the Perimeter"
+          description="Download Anansi CLI, scan your first target, and see what six phases of intelligence look like in under two minutes. No sign-up required."
+          primaryLabel="Download Now"
+          primaryHref="https://github.com/QYVORA/qyvora-anansi"
+          secondaryLabel="Learn More"
+          secondaryHref="/anansi"
+        />
       </Section>
     </div>
   );

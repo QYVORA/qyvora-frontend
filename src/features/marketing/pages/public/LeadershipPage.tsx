@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import ProfileLink from '@/shared/components/profile/ProfileLink';
 import { ArrowUpRight, MapPin, Users } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { teamData, type TeamMember } from '@/features/marketing/content/teamData';
 import TeamPortrait from '@/features/marketing/components/team/TeamPortrait';
@@ -104,25 +104,12 @@ const LeadershipPage = () => {
 
         {/* Link to complete team directory */}
         <section className="mt-14 md:mt-20">
-          <div className="rounded-2xl border border-border-subtle bg-surface p-8 md:p-12">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div className="flex-1">
-                <h2 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
-                  {LEADERSHIP_PAGE_COPY.completeTeam.title}
-                </h2>
-                <p className="mt-2 type-body text-text-secondary">
-                  {LEADERSHIP_PAGE_COPY.completeTeam.description}
-                </p>
-              </div>
-              <Link
-                to="/team"
-                className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface-raised px-6 py-3 text-sm font-bold uppercase tracking-widest text-text-primary transition-colors hover:border-accent/40 hover:text-accent"
-              >
-                {LEADERSHIP_PAGE_COPY.completeTeam.action}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
+          <FinalCtaCard
+            title={LEADERSHIP_PAGE_COPY.completeTeam.title}
+            description={LEADERSHIP_PAGE_COPY.completeTeam.description}
+            primaryLabel={LEADERSHIP_PAGE_COPY.completeTeam.action}
+            primaryHref="/team"
+          />
         </section>
       </PublicContainer>
     </div>

@@ -5,6 +5,7 @@ import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { Card } from '@/shared/components/ui/Card';
 import { TOOLS, type ToolEntry } from '@/features/marketing/data/tools/registry';
 import { TOOL_RELEASE_NOTES } from '@/features/marketing/content/toolChangelogData';
@@ -206,23 +207,14 @@ const ChangelogPage: React.FC = () => (
         </div>
       </section>
 
-      <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-        <div>
-          <p className="type-label uppercase tracking-[0.12em] text-accent">
-            {"Need the commands?"}
-          </p>
-          <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-            {"The resources page collects the cheat sheets for every framework and the tools around them."}
-          </p>
+      <div className="mt-12">
+          <FinalCtaCard
+            title="Need the commands?"
+            description="The resources page collects the cheat sheets for every framework and the tools around them."
+            primaryLabel="Open resources"
+            primaryHref="/resources"
+          />
         </div>
-        <Button
-          to="/resources"
-          size="lg"
-          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-        >
-          Open resources
-        </Button>
-      </Card>
     </PublicContainer>
   </div>
 );

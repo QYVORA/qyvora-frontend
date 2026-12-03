@@ -6,6 +6,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import request from '@/core/services/request';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 
@@ -297,19 +298,14 @@ const StatusPage: React.FC = () => {
           </section>
         )}
 
-        <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
-            <p className="type-label uppercase tracking-[0.12em] text-accent">
-              {"Seeing a problem?"}
-            </p>
-            <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-              {"If something looks wrong and it is not listed here, report it to the operations desk."}
-            </p>
-          </div>
-          <Button to="/contact" size="lg">
-            Contact the desk
-          </Button>
-        </Card>
+        <div className="mt-12">
+          <FinalCtaCard
+            title="Seeing a problem?"
+            description="If something looks wrong and it is not listed here, report it to the operations desk."
+            primaryLabel="Contact the desk"
+            primaryHref="/contact"
+          />
+        </div>
       </PublicContainer>
     </div>
   );

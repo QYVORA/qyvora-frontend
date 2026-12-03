@@ -28,6 +28,7 @@ const ProgrammeCtaCard: React.FC<ProgrammeCtaCardProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
       />
+      <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
       <div className="relative flex min-h-[360px] flex-col items-start justify-center gap-5 px-6 py-12 md:min-h-[400px] md:items-center md:px-10 md:py-14 md:text-center">
         <CardHeader className="flex-col items-start gap-1 md:items-center">
           <span className="block text-kicker font-bold uppercase tracking-[0.3em] text-accent">

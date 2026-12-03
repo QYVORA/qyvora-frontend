@@ -25,6 +25,7 @@ import StudentSearchDialog from './StudentSearchDialog';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import networkHubIcon from '@/assets/simulations/network-hub-icon.png';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 import TopbarSearch from './TopbarSearch';
 
 interface StudentDesktopTopbarProps {
@@ -47,7 +48,13 @@ const DASHBOARD_ITEMS: NavItem[] = [
     label: 'Practice',
     icon: Swords,
     children: [
-      { label: 'Bootcamp', to: STUDENT_ROUTES.bootcamps, icon: ShieldCheck },
+      {
+        label: 'Bootcamp',
+        to: STUDENT_ROUTES.bootcamps,
+        icon: ShieldCheck,
+        image: BOOTCAMP_BRANDING.hpb.logo,
+        imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
+      },
       { label: 'Competitive', to: STUDENT_ROUTES.competitive, icon: Swords },
     ],
   },

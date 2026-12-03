@@ -15,19 +15,14 @@ import ScrollReveal from '@/shared/components/ScrollReveal';
 import RelatedContentSection, { type RelatedItem } from '@/shared/components/RelatedContentSection';
 
 const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
-  const Icon = svc.icon;
-
   // Sibling services for the related-content listing.
-  const otherServices: RelatedItem[] = SERVICES.filter((s) => s.id !== svc.id).map((s) => {
-    const SvcIcon = s.icon;
-    return {
-      to: s.path,
-      title: s.title,
-      subtitle: s.overview,
-      badge: s.badge,
-      icon: <SvcIcon className="h-16 w-16" strokeWidth={1.25} />,
-    };
-  });
+  const otherServices: RelatedItem[] = SERVICES.filter((s) => s.id !== svc.id).map((s) => ({
+    to: s.path,
+    title: s.title,
+    subtitle: s.overview,
+    badge: s.badge,
+    image: s.art,
+  }));
 
   return (
     <div className="min-h-dvh w-full bg-canvas">
@@ -98,7 +93,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                   {svc.price && (
                     <div className="border-t border-border-subtle pt-6">
                       <div className="mb-2 flex items-center gap-2">
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-text-muted">
+                        <span className="text-tiny font-bold uppercase tracking-[0.12em] text-text-muted">
                           Pricing
                         </span>
                       </div>
@@ -142,7 +137,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                 {svc.included.map((item) => (
                   <div
                     key={item}
-                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface px-4 py-3"
+                    className="flex items-start gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3"
                   >
                     <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                       <IconCheck className="h-4 w-4 text-accent" />
@@ -155,7 +150,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
               </div>
 
               {svc.highlight && (
-                <div className="rounded-xl border border-accent/30 bg-accent/5 px-5 py-4">
+                <div className="rounded-2xl border border-accent/30 bg-accent/5 px-5 py-4">
                   <div className="flex items-start gap-3">
                     <Shield className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                     <p className="flex-1 font-mono text-sm leading-relaxed text-accent md:text-base">
@@ -188,7 +183,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                   {svc.methodology.steps?.map((step, idx) => (
                     <div
                       key={step.title}
-                      className="flex gap-4 rounded-xl border border-border-subtle bg-surface p-5"
+                      className="flex gap-4 rounded-2xl border border-border-subtle bg-surface p-5"
                     >
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-sm font-bold text-accent">
                         {idx + 1}
@@ -228,7 +223,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                 {svc.benefits.map((benefit) => (
                   <div
                     key={benefit}
-                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface px-4 py-3"
+                    className="flex items-start gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3"
                   >
                     <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                       <Target className="h-4 w-4 text-accent" />
@@ -265,15 +260,15 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                   {svc.deliverables.map((deliverable) => (
                     <div
                       key={deliverable.label}
-                      className="flex gap-3 rounded-xl border border-border-subtle bg-surface p-4"
+                      className="flex gap-3 rounded-2xl border border-border-subtle bg-surface p-4"
                     >
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center">
                         <FileText className="h-4 w-4 text-accent" />
                       </div>
                       <div className="flex-1">
-                        <h3 className="mb-1.5 text-xs font-bold uppercase tracking-widest text-text-primary">
+                        <p className="mb-1.5 type-label text-text-primary">
                           {deliverable.label}
-                        </h3>
+                        </p>
                         <p className="text-sm leading-relaxed text-text-secondary">
                           {deliverable.desc}
                         </p>
@@ -284,6 +279,9 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
               </div>
             </div>
           </ScrollReveal>
+
+          {/* ── Related services ─────────────────────────────────────────── */}
+          <RelatedContentSection items={otherServices} />
 
           <ScrollReveal>
             <FinalCtaCard
@@ -298,9 +296,6 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
               background={finalCtaDobia}
             />
           </ScrollReveal>
-
-          {/* ── Related services ─────────────────────────────────────────── */}
-          <RelatedContentSection items={otherServices} />
         </div>
       </PublicContainer>
     </div>

@@ -1,7 +1,6 @@
 import React from 'react';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { Terminal } from '@/shared/components/blog/Terminal';
-import { DottedMapOverlay } from '@/shared/components/ui';
-import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
 
 export const Section = ({ children }: { children: React.ReactNode }) => (
@@ -64,26 +63,7 @@ export const BulletList = ({ items }: { items: { icon: React.ReactNode; text: Re
 );
 
 export const CTA = ({ title, desc, href, label }: { title: string; desc: string; href: string; label: string }) => (
-  <Card className="relative w-full overflow-hidden border-accent/40 px-6 py-14 md:px-12 md:py-16">
-    <DottedMapOverlay className="rounded-2xl" />
-    <div className="relative">
-      <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-        {title}
-      </h2>
-      <p className="text-sm md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed md:leading-[2] mb-8 md:mb-10">
-        {desc}
-      </p>
-      {href.startsWith('/') ? (
-        <Button to={href} size="lg" wrap>
-          {label}
-        </Button>
-      ) : (
-        <Button href={href} external size="lg" wrap>
-          {label}
-        </Button>
-      )}
-    </div>
-  </Card>
+  <FinalCtaCard title={title} description={desc} primaryLabel={label} primaryHref={href} />
 );
 
 export const Divider = () => (

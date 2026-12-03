@@ -1,6 +1,6 @@
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Globe, Users, Lightbulb, TrendingUp } from 'lucide-react';
 import { IconShield, IconTerminal, IconNetwork, IconTarget } from '@/shared/components/icons';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
@@ -289,20 +289,12 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
 
       {/* ── CTA ── */}
       <Section>
-        <div className="p-8 md:p-12 rounded-2xl border border-accent/20 bg-accent/5">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-            Ready for the 2026 Cohort?
-          </h2>
-          <p className="text-base md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed mb-8">
-            Hacker Protocol Bootcamp - 2026 Cohort is live now. Phase 01 is open to everyone. No prerequisites, no application, no cost.
-          </p>
-          <Link
-            to="/hpb"
-            className="inline-flex items-center gap-3 bg-accent text-on-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
-          >
-            <IconTarget size={20} /> Begin Phase 01
-          </Link>
-        </div>
+        <FinalCtaCard
+          title="Ready for the 2026 Cohort?"
+          description="Hacker Protocol Bootcamp - 2026 Cohort is live now. Phase 01 is open to everyone. No prerequisites, no application, no cost."
+          primaryLabel="Begin Phase 01"
+          primaryHref="/hpb"
+        />
       </Section>
     </div>
   );

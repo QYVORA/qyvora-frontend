@@ -1,8 +1,8 @@
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Globe, Users, Map, Flag } from 'lucide-react';
-import { IconShield, IconTerminal, IconNetwork, IconTarget, IconSearch, IconLeaderboard } from '@/shared/components/icons';
+import { IconShield, IconTerminal, IconNetwork, IconSearch, IconLeaderboard } from '@/shared/components/icons';
 import { Section, Heading, Body, Highlight } from './shared';
 import sopt4Img from '@/assets/team/sopt4.webp';
 import img01 from '@/assets/blog/01-hpb-2026-online-class-screenshot.webp';
@@ -221,20 +221,12 @@ export const Hpb2026CaseStudy: React.FC = () => {
 
       {/* ── CTA ── */}
       <Section>
-        <div className="p-8 md:p-12 rounded-2xl border border-accent/20 bg-accent/5">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-            Ready for the Next Cohort?
-          </h2>
-          <p className="text-base md:text-lg text-text-secondary font-mono max-w-2xl leading-relaxed mb-8">
-            Hacker Protocol Bootcamp is open to everyone. No prerequisites, no application, no cost. Start Phase 01 today.
-          </p>
-          <Link
-            to="/hpb"
-            className="inline-flex items-center gap-3 bg-accent text-on-accent font-bold uppercase tracking-[0.12em] rounded-xl px-10 py-4 text-sm hover:brightness-110 active:scale-95 transition-[filter,transform] duration-[var(--dur-base)]"
-          >
-            <IconTarget size={20} /> Begin Phase 01
-          </Link>
-        </div>
+        <FinalCtaCard
+          title="Ready for the Next Cohort?"
+          description="Hacker Protocol Bootcamp is open to everyone. No prerequisites, no application, no cost. Start Phase 01 today."
+          primaryLabel="Begin Phase 01"
+          primaryHref="/hpb"
+        />
       </Section>
     </div>
   );
