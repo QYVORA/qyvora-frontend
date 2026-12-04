@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { BookOpen, Github, Library, Menu } from 'lucide-react';
 import { getToolByPath, TOOLS, TOOL_DOMAIN_LABELS, TOOL_DOMAIN_ORDER } from '@/features/marketing/data/tools/registry';
 import { useScrollDirection } from '@/shared/hooks/useScrollDirection';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 import MobileMenu from '@/shared/components/layout/MobileMenu';
 import type { NavItem } from '@/shared/components/layout/NavDropdown';
 
@@ -23,7 +24,12 @@ const DocsMobileNav: React.FC = () => {
     resetKey: location.pathname,
   });
 
-  const menuItems: NavItem[] = TOOL_DOMAIN_ORDER.map((domain) => ({
+  const menuItems: NavItem[] = [{
+    key: 'docs-home',
+    label: 'Documentation home',
+    to: PUBLIC_ROUTES.docs,
+    icon: BookOpen,
+  }, ...TOOL_DOMAIN_ORDER.map((domain) => ({
     key: domain,
     label: TOOL_DOMAIN_LABELS[domain],
     icon: Library,
@@ -32,7 +38,7 @@ const DocsMobileNav: React.FC = () => {
       to: tool.path,
       icon: BookOpen,
     })),
-  })).filter((item) => item.children.length > 0);
+  })).filter((item) => item.children.length > 0)];
 
   const isDomainActive = (item: NavItem, pathname: string) =>
     TOOLS.some((tool) => tool.domain === item.key && tool.path === pathname);

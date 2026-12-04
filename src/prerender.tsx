@@ -398,6 +398,19 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
     ],
   },
+  '/docs': {
+    title: 'Technical Documentation | QYVORA',
+    description: 'Browse technical documentation, setup guides, command references, and security notes for QYVORA tools.',
+    h1: 'QYVORA documentation',
+    lead: 'Technical guides and references for the QYVORA open-source security toolkit. Choose a project to read its documentation.',
+    sections: [
+      {
+        heading: 'Tool documentation',
+        body: 'Browse each tool’s overview, installation instructions, usage, configuration, and security guidance from its dedicated documentation page.',
+      },
+    ],
+    links: TOOLS.map((tool) => ({ label: `${tool.displayName} documentation`, href: tool.path })),
+  },
   '/beta': {
     ...BETA_PAGE_PRERENDER,
   },
@@ -1511,6 +1524,26 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     links: [
       { label: 'Contact the desk', href: '/contact' },
       { label: 'Security', href: '/security' },
+    ],
+  },
+  '/chain': {
+    title: 'QYVORA Chain | QYVORA',
+    description: 'Learn how QYVORA Chain records learning milestones and CyberPoints, and view its current public health status.',
+    h1: 'QYVORA Chain',
+    lead: 'A tamper-evident ledger that records important learning milestones and CyberPoints activity across QYVORA.',
+    sections: [
+      {
+        heading: 'Learning records with integrity checks',
+        body: 'QYVORA Chain is a private Proof-of-Authority ledger, not a cryptocurrency. It records learning events and CyberPoints activity in hash-linked blocks that can be checked for integrity.',
+      },
+      {
+        heading: 'What the chain records',
+        bullets: ['Room and module completion events', 'CyberPoints rewards, minting, spending, and transfers', 'Credential-related events and verification references'],
+      },
+    ],
+    links: [
+      { label: 'View QYVORA system status', href: '/status' },
+      { label: 'Learn about CyberPoints', href: '/cp' },
     ],
   },
   '/sitemap': {

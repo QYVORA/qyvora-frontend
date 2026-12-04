@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Github, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
+import { BookOpen, Github, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
 import { Logo, QyvoraMark } from '@/shared/components/brand';
 import { ToolMark } from '@/shared/components/domain';
 import Input from '@/shared/components/ui/Input';
@@ -17,6 +17,7 @@ import {
   type ToolEntry,
 } from '@/features/marketing/data/tools/registry';
 import { getToolDoc } from '@/features/marketing/data/tools';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
 const rowBase =
   'relative flex min-h-[48px] items-center rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
@@ -125,6 +126,22 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
         >
           {collapsed ? <QyvoraMark className="h-7 w-7" /> : <Logo size="sm" />}
         </Link>
+      </div>
+
+      <div className="px-3 pt-3">
+        <NavLink
+          to={PUBLIC_ROUTES.docs}
+          end
+          aria-label="Documentation home"
+          className={({ isActive }) => cn(
+            rowBase,
+            collapsed ? 'h-12 w-12 justify-center px-0' : 'w-full gap-2.5 px-3 py-2',
+            isActive ? rowActive : rowIdle,
+          )}
+        >
+          <BookOpen className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          {!collapsed && <span className="min-w-0 flex-1 truncate text-sm font-bold">Documentation home</span>}
+        </NavLink>
       </div>
 
       {/* Filter */}

@@ -57,6 +57,7 @@ export const PUBLIC_FOOTER_COLUMNS: PublicFooterColumn[] = [
       { key: 'qose', label: 'QOSE', to: PUBLIC_ROUTES.qose },
       { key: 'simulations', label: 'Simulations', to: PUBLIC_ROUTES.simulations },
       { key: 'tools', label: 'All tools', to: PUBLIC_ROUTES.tools },
+      { key: 'docs', label: 'Documentation library', to: PUBLIC_ROUTES.docs },
       { key: 'services', label: 'Services', to: PUBLIC_ROUTES.services },
     ],
   },

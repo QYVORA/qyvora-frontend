@@ -87,12 +87,12 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
         <DocPager slug={tool.slug} />
 
         <FinalCtaCard
-          title="Browse the full tool catalogue."
-          description="Every QYVORA tool ships with public documentation, release notes and a maintained changelog."
-          primaryLabel="Open the tool catalogue"
-          primaryHref="/tools"
-          secondaryLabel="View resources"
-          secondaryHref="/resources"
+          title="Browse the documentation library."
+          description="Find technical guides and references across the QYVORA toolkit, or return to the product catalogue."
+          primaryLabel="Open documentation library"
+          primaryHref="/docs"
+          secondaryLabel="Tool catalogue"
+          secondaryHref="/tools"
         />
 
         <DocColophon />

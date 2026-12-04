@@ -60,6 +60,7 @@ const TOOL_DOMAIN_ICONS: Record<ToolDomain, LucideIcon> = {
 };
 
 const TOOL_CHILDREN: NavChild[] = [
+  { label: 'Documentation library', to: PUBLIC_ROUTES.docs, icon: BookOpen, description: 'Browse guides and references for the QYVORA tools.' },
   { label: 'All tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
   {
     label: PUBLIC_AI_LINK.label,

@@ -40,6 +40,7 @@ Africa’s offensive security platform: bootcamps, labs and enterprise penetrati
 ## Utilities
 
 - Open-source tools: https://qyvora.org/tools
+- Technical documentation: https://qyvora.org/docs
 - Beta: https://qyvora.org/beta
 - QYVORA AI beta: https://qyvora.org/beta/qyvora-ai
 - Zero Day Market: https://qyvora.org/zero-day-market
@@ -49,6 +50,7 @@ Africa’s offensive security platform: bootcamps, labs and enterprise penetrati
 - Tool changelog: https://qyvora.org/changelog
 - Credentials: https://qyvora.org/credentials
 - System status: https://qyvora.org/status
+- QYVORA Chain: https://qyvora.org/chain
 - Human-readable sitemap: https://qyvora.org/sitemap
 
 ## Open-source tools

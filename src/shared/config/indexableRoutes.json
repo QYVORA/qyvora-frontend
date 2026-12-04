@@ -48,6 +48,14 @@
     "priority": "0.80"
   },
   {
+    "path": "/docs",
+    "label": "Technical documentation",
+    "category": "utility",
+    "lastmod": "2026-12-04",
+    "changefreq": "weekly",
+    "priority": "0.70"
+  },
+  {
     "path": "/beta",
     "label": "Beta",
     "category": "utility",
@@ -366,6 +374,14 @@
     "lastmod": "2026-11-05",
     "changefreq": "daily",
     "priority": "0.40"
+  },
+  {
+    "path": "/chain",
+    "label": "QYVORA Chain",
+    "category": "utility",
+    "lastmod": "2026-12-04",
+    "changefreq": "weekly",
+    "priority": "0.50"
   },
   {
     "path": "/sitemap",

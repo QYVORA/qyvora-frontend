@@ -37,6 +37,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://qyvora.org/docs</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
     <loc>https://qyvora.org/beta</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -275,6 +281,12 @@
     <lastmod>2026-11-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://qyvora.org/chain</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.50</priority>
   </url>
   <url>
     <loc>https://qyvora.org/sitemap</loc>

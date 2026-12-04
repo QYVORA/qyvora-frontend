@@ -67,6 +67,7 @@ const EmployeeBootcampPage = lazy(() => import('../features/marketing/pages/publ
 const LeaderboardPage   = lazy(() => import('../features/marketing/pages/public/LeaderboardPage'));
 const MarketPage        = lazy(() => import('../features/marketing/pages/public/MarketPage'));
 const ToolsIndexPage    = lazy(() => import('../features/marketing/pages/public/ToolsIndexPage'));
+const DocsIndexPage     = lazy(() => import('../features/marketing/pages/public/DocsIndexPage'));
 const LearnPage         = lazy(() => import('../features/marketing/pages/public/LearnPage'));
 const AboutPage         = lazy(() => import('../features/marketing/pages/public/AboutPage'));
 const BlogsPage         = lazy(() => import('../features/marketing/pages/public/BlogsPage'));
@@ -83,6 +84,7 @@ const CoursePage        = lazy(() => import('../features/marketing/pages/public/
 const VerifyPage        = lazy(() => import('../features/marketing/pages/public/VerifyPage'));
 const CredentialsPage   = lazy(() => import('../features/marketing/pages/public/CredentialsPage'));
 const StatusPage        = lazy(() => import('../features/marketing/pages/public/StatusPage'));
+const ChainPage         = lazy(() => import('../features/marketing/pages/public/ChainPage'));
 const SitemapPage       = lazy(() => import('../features/marketing/pages/public/SitemapPage'));
 const QyvoraAiBetaPage  = lazy(() => import('../features/marketing/pages/public/QyvoraAiBetaPage'));
 
@@ -311,6 +313,7 @@ export const AppRouter = () => {
               catch-all so static segments win the match */}
           <Route path="/credentials" element={<Wrap scope="Credentials"><CredentialsPage /></Wrap>} />
           <Route path="/status" element={<Wrap scope="System Status"><StatusPage /></Wrap>} />
+          <Route path="/chain" element={<Wrap scope="QYVORA Chain"><ChainPage /></Wrap>} />
           <Route path="/status/:state" element={<Wrap scope="System Status"><SystemStatusRoutePage /></Wrap>} />
           <Route path="/sitemap" element={<Wrap scope="Sitemap"><SitemapPage /></Wrap>} />
           <Route path="/beta" element={<Wrap scope="Beta"><BetaPage /></Wrap>} />
@@ -330,6 +333,7 @@ export const AppRouter = () => {
 
         {/* ── Tool documentation routes (docs shell, not the public shell) ─ */}
         <Route element={<DocsShell />}>
+          <Route path="/docs" element={<Wrap scope="Documentation Index"><DocsIndexPage /></Wrap>} />
           <Route path="/anansi" element={<Wrap scope="Anansi">{toolDoc('anansi')}</Wrap>} />
           <Route path="/toha3ee" element={<Wrap scope="Toha3ee">{toolDoc('toha3ee')}</Wrap>} />
           <Route path="/jabari" element={<Wrap scope="Jabari">{toolDoc('jabari')}</Wrap>} />

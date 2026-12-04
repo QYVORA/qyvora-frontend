@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Library } from 'lucide-react';
 import { TOOLS, type ToolEntry } from '@/features/marketing/data/tools/registry';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
 interface DocPagerProps {
   slug: string;
@@ -101,7 +102,7 @@ const DocPager: React.FC<DocPagerProps> = ({ slug }) => {
 
 export default DocPager;
 
-/** Slim docs footer: a way back to the toolkit index and the docs index. */
+/** Slim docs footer: a way back to the toolkit and documentation indexes. */
 export const DocColophon: React.FC = () => (
   <footer className="mt-10 flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
     <p className="font-mono text-xs text-text-muted">
@@ -115,10 +116,10 @@ export const DocColophon: React.FC = () => (
       .
     </p>
     <Link
-      to="/tools"
+      to={PUBLIC_ROUTES.docs}
       className="font-mono text-xs text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      All tools
+      Documentation library
     </Link>
   </footer>
 );
