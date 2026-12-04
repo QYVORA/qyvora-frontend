@@ -1,3 +1,13 @@
+import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
+import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
+import anansiLogo from '@/assets/anansi/anansi-main-logo.webp';
+import nzingaLogo from '@/assets/nzinga/nzinga-main-logo.webp';
+import sekhmetLogo from '@/assets/sekhmet/sekhmet-main-logo.webp';
+import shakaLogo from '@/assets/shaka/shaka-main-logo.webp';
+import { SIMULATIONS } from '@/features/marketing/data/simulationsData';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
+import { getLabBadgeImage } from '@/shared/learning/labBadges';
+
 export interface LandingHeroCopy {
   platformLabel: string;
   tagline: string;
@@ -28,7 +38,7 @@ export const LANDING_HERO_LONGEST_PHRASE: string = LANDING_HERO_COPY.rotatingPhr
   '',
 );
 
-export type LandingPathwayKey = 'learn' | 'practice' | 'work';
+export type LandingPathwayKey = 'learn' | 'practice' | 'prove';
 
 export interface LandingPathway {
   key: LandingPathwayKey;
@@ -37,9 +47,29 @@ export interface LandingPathway {
   desc: string;
   cta: string;
   category: string;
-  artwork: string;
-  artworkAlt: string;
+  /** Real site artwork layered as the slanted, faded card banner. */
+  artworks: string[];
 }
+
+const learnArtwork = (labId: string): string | undefined => getLabBadgeImage(labId);
+
+const LEARN_PATHWAY_ARTWORKS = [
+  learnArtwork('linux-terminal-101'),
+  BOOTCAMP_BRANDING.hpb.logo,
+  learnArtwork('networking-101'),
+  BOOTCAMP_BRANDING.qose.logo,
+  learnArtwork('burp-suite-101'),
+  learnArtwork('nmap-101'),
+].filter((src): src is string => Boolean(src));
+
+const PRACTICE_PATHWAY_ARTWORKS = [
+  SIMULATIONS[0].logo,
+  anansiLogo,
+  SIMULATIONS[1].logo,
+  sekhmetLogo,
+  nzingaLogo,
+  shakaLogo,
+];
 
 export const LANDING_PATHWAYS: LandingPathway[] = [
   {
@@ -49,8 +79,7 @@ export const LANDING_PATHWAYS: LandingPathway[] = [
     desc: 'Master foundations with self-paced labs covering Linux, networking, web security, and exploitation, one skill at a time.',
     cta: 'Browse learning',
     category: 'Foundations',
-    artwork: '/images/pathways/qyvora-learn-pathway.svg',
-    artworkAlt: 'Illustration of a learner completing a security lab',
+    artworks: LEARN_PATHWAY_ARTWORKS,
   },
   {
     key: 'practice',
@@ -59,18 +88,16 @@ export const LANDING_PATHWAYS: LandingPathway[] = [
     desc: 'Execute real exploits in simulated attack labs. Capture flags and chain vulnerabilities in production-mirror environments.',
     cta: 'Browse labs',
     category: 'Attack labs',
-    artwork: '/images/pathways/qyvora-practice-pathway.svg',
-    artworkAlt: 'Illustration of a terminal connected to an isolated security lab',
+    artworks: PRACTICE_PATHWAY_ARTWORKS,
   },
   {
-    key: 'work',
-    to: '/services',
-    title: 'Work with us',
-    desc: 'Penetration testing, red team exercises, and security awareness training for African organizations, scoped to your stack.',
-    cta: 'Start an engagement',
-    category: 'Professional services',
-    artwork: '/images/pathways/qyvora-work-pathway.svg',
-    artworkAlt: 'Illustration of a security team reviewing assessment findings',
+    key: 'prove',
+    to: '/cp',
+    title: 'Prove',
+    desc: 'Every completed lab, room, and challenge earns CyberPoints. Each credential is anchored on QYVORA Chain as a tamper-evident record of what you can do.',
+    cta: 'Explore CyberPoints',
+    category: 'Verified credentials',
+    artworks: [cpEmblem, chainLogo, cpEmblem, chainLogo],
   },
 ];
 

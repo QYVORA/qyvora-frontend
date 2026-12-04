@@ -8,12 +8,51 @@ import { useSwipeNav } from '@/core/hooks/useSwipeNav';
 import {
   LANDING_PATHS_COPY,
   LANDING_PATHWAYS,
+  type LandingPathway,
 } from '@/features/marketing/content/landingContent';
 
 const slideVariants = {
   enter: (dir: number) => ({ x: dir > 0 ? 48 : -48, opacity: 0 }),
   center: { x: 0, opacity: 1 },
   exit: (dir: number) => ({ x: dir > 0 ? -48 : 48, opacity: 0 }),
+};
+
+const ART_LAYERS = [
+  'left-[-10%] top-[-14%] h-[84%] -rotate-12 opacity-50',
+  'right-[-12%] top-[-6%] h-[74%] rotate-[14deg] opacity-40',
+  'left-[0%] bottom-[-22%] h-[66%] rotate-[20deg] opacity-30',
+  'right-[2%] bottom-[-24%] h-[70%] -rotate-[18deg] opacity-25',
+  'left-[30%] top-[18%] h-[48%] -rotate-[6deg] opacity-20',
+  'right-[32%] top-[24%] h-[44%] rotate-[8deg] opacity-[0.16]',
+] as const;
+
+/** Layered, slanted, faded site artwork behind the pathway card. */
+const PathwayArtwork: React.FC<{ pathway: LandingPathway }> = ({ pathway }) => {
+  const layers = pathway.artworks.slice(0, ART_LAYERS.length);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-canvas">
+      {layers.map((src, index) => (
+        <img
+          key={`${pathway.key}-${index}`}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className={`pointer-events-none absolute w-auto max-w-none select-none object-contain ${ART_LAYERS[index]}`}
+        />
+      ))}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/70 via-transparent to-canvas/60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-canvas/80 to-transparent"
+      />
+    </div>
+  );
 };
 
 const PathBlock: React.FC = () => {
@@ -81,7 +120,7 @@ const PathBlock: React.FC = () => {
           className="relative overflow-x-clip"
         >
           <div
-            className="h-[520px] overflow-hidden rounded-2xl border border-border-subtle bg-canvas md:h-[440px]"
+            className="h-[580px] overflow-hidden rounded-2xl border border-border-subtle bg-canvas md:h-[440px]"
             {...swipeHandlers}
           >
             <AnimatePresence mode="wait" custom={direction} initial={false}>
@@ -99,18 +138,8 @@ const PathBlock: React.FC = () => {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="grid h-full grid-cols-1 lg:grid-cols-2"
               >
-                <div className="relative flex items-center justify-center overflow-hidden border-b border-border-subtle bg-surface-raised/40 p-8 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
-                  <div className="relative flex h-full w-full max-w-[420px] items-center justify-center">
-                    <img
-                      src={active.artwork}
-                      alt={active.artworkAlt}
-                      width={640}
-                      height={480}
-                      loading="lazy"
-                      decoding="async"
-                      className="max-h-[260px] w-full object-contain sm:max-h-[320px] lg:max-h-[360px]"
-                    />
-                  </div>
+                <div className="relative h-[210px] overflow-hidden border-b border-border-subtle bg-canvas sm:h-[260px] lg:h-auto lg:border-b-0 lg:border-r">
+                  <PathwayArtwork pathway={active} />
                 </div>
 
                 <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 md:p-10 lg:p-12">
