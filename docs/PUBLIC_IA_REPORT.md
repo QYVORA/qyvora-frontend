@@ -130,8 +130,9 @@ Branch: `public-ia-restructure` (from `master`)
 - `npm run build`: PASS (Vite build + prerender; 73 prerendered pages).
 
 ### Manual checklist (for a human in a browser)
-- [ ] `/` nav shows Learn, Services, Tools, QYVORA AI, Blog, Resources, About with no
-      “Beta” label; QYVORA AI uses the logo, desktop dropdowns and mobile menu both work.
+- [ ] `/` nav shows Learn, Services, Tools, Docs, Platform, Company, Blog; group labels
+      link to their hubs and open dropdowns; `Qyvora AI` is Title Case and lives under
+      Platform.
 - [ ] Legacy paths 301/redirect: `/hpb`, `/qose`, `/simulations`, `/blogs`, `/team`,
       `/leadership`, `/zero-day-market`, `/beta`, and `/<tool>` (15 tools).
 - [ ] `/tools` and `/tools/:slug` render catalog landings; `/docs` renders the public hub.
@@ -139,7 +140,32 @@ Branch: `public-ia-restructure` (from `master`)
 - [ ] `/learn/simulations` and `/learn/simulations/terminal|network-visualizer` render.
 - [ ] `/blog` and `/blog/:slug` render; `/market`, `/ai`, `/chain`, `/status`, `/about/team`
       render with hero + final CTA.
+- [ ] `/chain` hero uses the QYVORA Chain logo as its hero art and lockup mark.
 - [ ] 360px mobile: nav menu, catalog grids, and CTAs do not overflow.
+
+## Phase 7 — Nav/footer taxonomy and Chain hero
+
+### Changes
+- Top navigation is now Learn · Services · Tools · Docs · Platform · Company · Blog.
+  Learn/Services/Tools/Docs/Company labels are real links to their hubs with a separate
+  chevron for the dropdown; Platform remains a menu-only group because there is no
+  standalone Platform hub page.
+- `Tools` contains only the 15 tool docs (grouped by domain) and `All tools`; docs, AI,
+  Chain, CyberPoints, Zero-Day Market, and Leaderboard moved to their own groups.
+- `QYVORA AI` labels are now `Qyvora AI`; tool labels are Title Case (`Anansi`,
+  `QYVORA Common`), and nav labels match footer labels.
+- Removed dead `PUBLIC_PRIMARY_LINKS`, duplicate `PUBLIC_BETA_LINK`, and the extra
+  top-level AI entry; `PUBLIC_AI_LINK` is the single AI nav source.
+- Footer mirrors the nav in five columns (Learn, Docs & Resources, Platform, Company,
+  Trust) and moves the six legal policies into a separate Legal row.
+- `/chain` hero now uses `qyvora-chain-logo.webp` as the hero art, matching AI and
+  CyberPoints pages that style their heroes with their own logo.
+
+### Verification
+- `npm run typecheck`: PASS.
+- `npm run lint`: PASS.
+- `npm run test`: PASS (201 files; 1035 passed, 1 skipped).
+- `npm run build`: PASS.
 
 ## Backend follow-ups (report only, no backend edits)
 

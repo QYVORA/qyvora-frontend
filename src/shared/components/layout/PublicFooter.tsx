@@ -7,7 +7,7 @@ import Button from '@/shared/components/ui/Button';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
 import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/shared/config/routes';
 import { SOCIAL_LINKS } from './socialLinks';
-import { PUBLIC_FOOTER_COLUMNS } from './publicNav';
+import { PUBLIC_FOOTER_COLUMNS, PUBLIC_LEGAL_LINKS } from './publicNav';
 import ComplianceIsoIcon from '@/shared/components/icons/ComplianceIsoIcon';
 import ComplianceSoc2Icon from '@/shared/components/icons/ComplianceSoc2Icon';
 import ComplianceGdprIcon from '@/shared/components/icons/ComplianceGdprIcon';
@@ -51,7 +51,7 @@ const PublicFooter: React.FC = React.memo(() => {
               {PUBLIC_FOOTER_COLUMNS.map((col) => (
                 <div key={col.title}>
                   <h3 className="type-label text-accent">{col.title}</h3>
-                  <ul className={`mt-3 grid gap-x-3 gap-y-1 ${col.title === 'Trust' ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
+                  <ul className="mt-3 grid grid-cols-1 gap-x-3 gap-y-1">
                     {col.links.map((link) => (
                       <li key={link.key}>
                         <Link
@@ -67,18 +67,18 @@ const PublicFooter: React.FC = React.memo(() => {
               ))}
             </nav>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 lg:justify-end">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
                 to={AUTH_ROUTES.register}
                 size="sm"
                 trailingIcon={<IconArrowRight size={14} aria-hidden="true" />}
               >
-                {"Join the platform"}
+                {"Join"}
               </Button>
               <PwaInstallButton
                 variant="ghost"
                 size="sm"
-                label="Download App"
+                label="Download"
                 className="justify-start"
               />
               <a
@@ -127,6 +127,19 @@ const PublicFooter: React.FC = React.memo(() => {
             ))}
           </ul>
         </div>
+
+        <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Legal">
+          {PUBLIC_LEGAL_LINKS.map((link) => (
+            <li key={link.key}>
+              <Link
+                to={link.to}
+                className="inline-flex py-1 text-[15px] text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-5 flex flex-col gap-5 border-t border-border-subtle pt-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-1" aria-label="QYVORA on social media">

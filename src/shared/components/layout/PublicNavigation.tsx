@@ -9,19 +9,23 @@ import {
   Bug,
   ChevronDown,
   CircleUserRound,
+  FileText,
   FlaskConical,
   Globe,
   GraduationCap,
+  HelpCircle,
   LayoutDashboard,
   LayoutGrid,
   Library,
   LogOut,
+  Mail,
   Network,
   Server,
   Settings,
   Shield,
   ShieldCheck,
   Smartphone,
+  Trophy,
   User,
   Wrench,
 } from 'lucide-react';
@@ -44,7 +48,7 @@ import SiteTopbar from './SiteTopbar';
 import type { NavChild, NavItem } from './SiteTopbar';
 import MobileMenu from './MobileMenu';
 import AvatarMenu from './AvatarMenu';
-import { PUBLIC_AI_LINK, PUBLIC_BETA_LINK } from './publicNav';
+import { PUBLIC_AI_LINK } from './publicNav';
 import { isNavItemActive } from './NavDropdown';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
@@ -59,17 +63,19 @@ const TOOL_DOMAIN_ICONS: Record<ToolDomain, LucideIcon> = {
   shared: Boxes,
 };
 
+const titleCase = (value: string): string =>
+  value
+    .split('-')
+    .map((part) => {
+      const lower = part.toLowerCase();
+      if (lower === 'qyvora') return 'QYVORA';
+      return `${lower.charAt(0).toUpperCase()}${lower.slice(1)}`;
+    })
+    .join(' ');
+
 const TOOL_CHILDREN: NavChild[] = [
-  { label: 'Documentation library', to: PUBLIC_ROUTES.docs, icon: BookOpen, description: 'Browse guides and references for the QYVORA tools.' },
   { label: 'All tools', to: PUBLIC_ROUTES.tools, icon: Wrench },
-  {
-    label: PUBLIC_AI_LINK.label,
-    to: PUBLIC_AI_LINK.to,
-    image: PUBLIC_AI_LINK.image,
-    imageAlt: PUBLIC_AI_LINK.imageAlt,
-    description: 'Download the public QYVORA AI beta.',
-  },
-  ...TOOL_DOMAIN_ORDER.flatMap((domain): NavChild[] => {
+  ...TOOL_DOMAIN_ORDER.filter((domain) => domain !== 'shared').flatMap((domain): NavChild[] => {
     const tools = TOOLS.filter(
       (tool) => tool.domain === domain && getToolReadiness(tool.slug) !== 'INTERNAL',
     );
@@ -78,66 +84,107 @@ const TOOL_CHILDREN: NavChild[] = [
       key: domain,
       label: TOOL_DOMAIN_LABELS[domain],
       icon: TOOL_DOMAIN_ICONS[domain],
-      children: tools.map((tool) => ({
-        label: tool.name,
-        to: tool.path,
-        description: tool.summary,
-        image: tool.logo,
-        imageAlt: `${tool.name} logo`,
-      })),
+      children: tools.map((tool) => {
+        const label = titleCase(tool.name);
+        return {
+          label,
+          to: tool.path,
+          description: tool.summary,
+          image: tool.logo,
+          imageAlt: `${label} logo`,
+        };
+      }),
     }];
   }),
 ];
 
+const LEARN_CHILDREN: NavChild[] = [
+  {
+    label: 'HPB Bootcamp',
+    to: PUBLIC_ROUTES.bootcamp,
+    image: BOOTCAMP_BRANDING.hpb.logo,
+    imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
+    description: 'Hacker Protocol Bootcamp',
+  },
+  {
+    label: 'QOSE Bootcamp',
+    to: PUBLIC_ROUTES.qose,
+    image: BOOTCAMP_BRANDING.qose.logo,
+    imageAlt: BOOTCAMP_BRANDING.qose.logoAlt,
+    description: 'QYVORA Offensive Security Engineer Bootcamp',
+  },
+  {
+    label: 'Simulations',
+    to: PUBLIC_ROUTES.simulations,
+    image: terminalEmblem,
+    imageAlt: 'QYVORA terminal emblem',
+    description: 'Practise in browser-based attack simulations.',
+  },
+  { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: Bug, description: 'Hands-on labs and challenges.' },
+];
+
+const SERVICE_CHILDREN: NavChild[] = [
+  { label: 'Basic Web App Pentest', to: PUBLIC_ROUTES.serviceBasicWebPentest, icon: Shield },
+  { label: 'Standard Web App Pentest', to: PUBLIC_ROUTES.serviceStandardWebPentest, icon: ShieldCheck },
+  { label: 'Employee Bootcamp', to: PUBLIC_ROUTES.serviceEmployeeBootcamp, icon: GraduationCap },
+];
+
+const DOC_CHILDREN: NavChild[] = [
+  { label: 'Documentation', to: PUBLIC_ROUTES.docs, icon: FileText, description: 'Guides and references for the QYVORA platform.' },
+  { label: 'Cheat sheets', to: PUBLIC_ROUTES.resources, icon: Library },
+  { label: 'Changelog', to: PUBLIC_ROUTES.changelog, icon: FileText },
+];
+
+const PLATFORM_CHILDREN: NavChild[] = [
+  {
+    label: PUBLIC_AI_LINK.label,
+    to: PUBLIC_AI_LINK.to,
+    image: PUBLIC_AI_LINK.image,
+    imageAlt: PUBLIC_AI_LINK.imageAlt,
+    description: 'Download the public Qyvora AI beta.',
+  },
+  {
+    label: 'QYVORA Chain',
+    to: PUBLIC_ROUTES.chain,
+    icon: Network,
+    description: 'Tamper-evident learning and CyberPoints records.',
+  },
+  {
+    label: 'CyberPoints',
+    to: PUBLIC_ROUTES.cyberPoints,
+    image: cpEmblem,
+    imageAlt: 'CyberPoints logo',
+    description: 'Earn, spend, and verify CyberPoints.',
+  },
+  {
+    label: 'Zero-Day Market',
+    to: PUBLIC_ROUTES.zeroDayMarket,
+    icon: Bug,
+    description: 'Browse zero-day research listings.',
+  },
+  {
+    label: 'Leaderboard',
+    to: PUBLIC_ROUTES.leaderboard,
+    icon: Trophy,
+    description: 'See top learners and operators.',
+  },
+];
+
+const COMPANY_CHILDREN: NavChild[] = [
+  { label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
+  { label: 'Team', to: PUBLIC_ROUTES.team, icon: User },
+  { label: 'Contact', to: PUBLIC_ROUTES.contact, icon: Mail },
+  { label: 'FAQ', to: PUBLIC_ROUTES.faq, icon: HelpCircle },
+];
+
 const PUBLIC_ITEMS: NavItem[] = [
-  {
-    key: 'learn',
-    label: 'Learn',
-    to: PUBLIC_ROUTES.learn,
-    icon: BookOpen,
-    children: [
-      { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: Bug },
-      {
-        label: 'Bootcamp',
-        to: PUBLIC_ROUTES.learnBootcamps,
-        icon: GraduationCap,
-        image: BOOTCAMP_BRANDING.hpb.logo,
-        imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
-      },
-      { label: 'Simulations', to: PUBLIC_ROUTES.learnSimulations, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
-      { label: 'CyberPoints', to: PUBLIC_ROUTES.learnCyberPoints, image: cpEmblem, imageAlt: 'CyberPoints logo' },
-    ],
-  },
-  {
-    key: 'services',
-    label: 'Services',
-    to: PUBLIC_ROUTES.services,
-    icon: Briefcase,
-    children: [
-      { label: 'All services', to: PUBLIC_ROUTES.services, icon: LayoutGrid },
-      { label: 'Basic web app pentest', to: PUBLIC_ROUTES.serviceBasicWebPentest, icon: Shield },
-      { label: 'Standard web app pentest', to: PUBLIC_ROUTES.serviceStandardWebPentest, icon: ShieldCheck },
-      { label: 'Employee bootcamp', to: PUBLIC_ROUTES.serviceEmployeeBootcamp, icon: GraduationCap },
-    ],
-  },
-  {
-    key: 'tools',
-    label: 'Tools',
-    to: PUBLIC_ROUTES.tools,
-    icon: Wrench,
-    children: TOOL_CHILDREN,
-  },
-  {
-    key: PUBLIC_BETA_LINK.key,
-    label: PUBLIC_BETA_LINK.label,
-    to: PUBLIC_BETA_LINK.to,
-    icon: PUBLIC_BETA_LINK.icon,
-    image: PUBLIC_BETA_LINK.image,
-    exact: true,
-  },
+  { key: 'learn', label: 'Learn', to: PUBLIC_ROUTES.learn, icon: BookOpen, children: LEARN_CHILDREN },
+  { key: 'services', label: 'Services', to: PUBLIC_ROUTES.services, icon: Briefcase, children: SERVICE_CHILDREN },
+  { key: 'tools', label: 'Tools', to: PUBLIC_ROUTES.tools, icon: Wrench, children: TOOL_CHILDREN },
+  { key: 'docs', label: 'Docs', to: PUBLIC_ROUTES.docs, icon: FileText, exact: true, children: DOC_CHILDREN },
+  { key: 'platform', label: 'Platform', icon: LayoutGrid, children: PLATFORM_CHILDREN },
+  { key: 'company', label: 'Company', to: PUBLIC_ROUTES.about, icon: CircleUserRound, children: COMPANY_CHILDREN },
   { key: 'blogs', label: 'Blog', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
-  { key: 'resources', label: 'Resources', to: PUBLIC_ROUTES.resources, icon: Library },
-  { key: 'about', label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
 ];
 
 const isActive = (item: NavItem, pathname: string) => isNavItemActive(item, pathname);

@@ -49,19 +49,41 @@ describe('PublicNavigation', () => {
     expect(cta.compareDocumentPosition(hamburger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  it('links group labels to their hubs', () => {
+    renderNav();
+
+    expect(screen.getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/learn');
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services');
+    expect(screen.getByRole('link', { name: 'Tools' })).toHaveAttribute('href', '/tools');
+    expect(screen.getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs');
+    expect(screen.getByRole('link', { name: 'Company' })).toHaveAttribute('href', '/about');
+  });
+
   it('opens the tools domains in a separate flyout panel', async () => {
     const user = userEvent.setup();
     renderNav();
 
     await user.click(screen.getByRole('button', { name: /Tools/i }));
-    const aiItem = await screen.findByRole('menuitem', { name: /QYVORA AI/i });
-    expect(within(aiItem).getByRole('img', { name: 'QYVORA AI logo' })).toHaveAttribute('src', '/images/qyvora-ai-main-logo.webp');
-
     const domain = screen.getByRole('menuitem', { name: /Web & OSINT/i });
     await user.click(domain);
 
-    const toolItem = await screen.findByRole('menuitem', { name: /anansi/i });
-    expect(within(toolItem).getByRole('img', { name: 'anansi logo' })).toHaveAttribute('src');
+    const toolItem = await screen.findByRole('menuitem', { name: /Anansi/i });
+    expect(within(toolItem).getByRole('img', { name: 'Anansi logo' })).toHaveAttribute('src');
+  });
+
+  it('keeps tools, docs, and AI in separate groups', async () => {
+    const user = userEvent.setup();
+    renderNav();
+
+    await user.click(screen.getByRole('button', { name: /Tools/i }));
+
+    expect(screen.getByRole('menuitem', { name: 'All tools' })).toHaveAttribute('href', '/tools');
+    expect(screen.queryByRole('menuitem', { name: /Qyvora AI/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /Documentation/i })).not.toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    await user.click(screen.getByRole('button', { name: /Platform/i }));
+    expect(await screen.findByRole('menuitem', { name: /Qyvora AI/i })).toHaveAttribute('href', '/ai');
   });
 
   it('omits internal products from the tools dropdown', async () => {
@@ -71,23 +93,28 @@ describe('PublicNavigation', () => {
     await user.click(screen.getByRole('button', { name: /Tools/i }));
     await user.click(await screen.findByRole('menuitem', { name: /Web & OSINT/i }));
 
-    expect(await screen.findByRole('menuitem', { name: /anansi/i })).toBeInTheDocument();
+    expect(await screen.findByRole('menuitem', { name: /Anansi/i })).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: /qyvora-common/i })).not.toBeInTheDocument();
   });
 
-  it('uses the official CyberPoints logo in the Learn dropdown', async () => {
+  it('uses the official CyberPoints logo in the Platform dropdown', async () => {
     const user = userEvent.setup();
     renderNav();
 
-    await user.click(screen.getByRole('button', { name: /Learn/i }));
+    await user.click(screen.getByRole('button', { name: /Platform/i }));
 
     expect(await screen.findByRole('img', { name: 'CyberPoints logo' })).toHaveAttribute('src');
   });
 
-  it('marks only the owning group active for the QYVORA AI route', () => {
+  it('marks the owning group active for the Qyvora AI route', async () => {
+    const user = userEvent.setup();
     renderNav('/ai');
 
-    expect(screen.getByRole('link', { name: 'QYVORA AI' })).toHaveClass('text-text-primary');
+    const trigger = screen.getByRole('button', { name: /Platform/i });
+    expect(trigger).toHaveClass('text-text-primary');
+
+    await user.click(trigger);
+    expect(await screen.findByRole('menuitem', { name: /Qyvora AI/i })).toHaveAttribute('href', '/ai');
   });
 
   it('shows the avatar menu for logged-in visitors', async () => {
@@ -144,7 +171,7 @@ describe('PublicNavigation', () => {
     await user.click(within(dialog).getByRole('button', { name: /Tools/i }));
     await user.click(within(dialog).getByRole('button', { name: /Web & OSINT/i }));
 
-    expect(within(dialog).getByRole('img', { name: 'anansi logo' })).toHaveAttribute('src');
+    expect(within(dialog).getByRole('img', { name: 'Anansi logo' })).toHaveAttribute('src');
   });
 
   it('omits the dashboard item when already inside the dashboard', async () => {

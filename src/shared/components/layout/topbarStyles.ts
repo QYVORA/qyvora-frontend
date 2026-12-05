@@ -18,6 +18,23 @@ export const topbarNavItemClass = (active: boolean) =>
 export const topbarNavIconClass = (active: boolean) =>
   `h-6 w-6 shrink-0 text-accent transition-transform duration-200 ${active ? 'scale-110' : ''}`;
 
+export const topbarSplitLinkClass = (active: boolean) =>
+  [
+    'flex h-14 min-w-[72px] flex-col items-center justify-center gap-2 rounded-l-md pl-3 pr-1',
+    'text-base font-medium transition-colors',
+    focusRing,
+    active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
+  ].join(' ');
+
+export const topbarSplitTriggerClass = (active: boolean, open: boolean) =>
+  [
+    'flex h-14 w-7 shrink-0 items-center justify-center rounded-r-md',
+    'text-accent transition-colors hover:bg-surface-raised hover:text-text-primary',
+    focusRing,
+    active || open ? 'text-text-primary' : '',
+    open ? 'bg-surface-raised' : '',
+  ].join(' ');
+
 export const topbarDropdownTriggerClass = (active: boolean, open: boolean) =>
   [
     topbarNavItemClass(active),

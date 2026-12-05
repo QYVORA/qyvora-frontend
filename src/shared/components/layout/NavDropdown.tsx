@@ -1,9 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import Menu, { MenuItem } from '@/shared/components/ui/Menu';
-import { topbarDropdownTriggerClass, topbarNavIconClass } from './topbarStyles';
+import {
+  topbarDropdownTriggerClass,
+  topbarNavIconClass,
+  topbarSplitLinkClass,
+  topbarSplitTriggerClass,
+} from './topbarStyles';
 
 export interface NavChild {
   key?: string;
@@ -351,7 +357,14 @@ const NavSubmenu: React.FC<NavSubmenuProps> = ({
   );
 };
 
+const hasChildLinkForItem = (item: NavItem): boolean =>
+  Boolean(
+    item.to &&
+    item.children?.some((child) => child.to === item.to && !child.children?.length),
+  );
+
 const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenChange }) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const openTimer = useRef<number | undefined>(undefined);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -392,46 +405,86 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
 
   const closeMenu = () => onOpenChange(false);
 
+  const triggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      openedByHover.current = false;
+      onOpenChange(true);
+    } else if (event.key === 'Escape' && open) {
+      event.preventDefault();
+      event.stopPropagation();
+      onOpenChange(false);
+    }
+  };
+
   return (
-    <div className="relative" onMouseEnter={openOnHover} onMouseLeave={closeOnHover}>
-      <button
-        ref={triggerRef}
-        id={`${id}-trigger`}
-        type="button"
-        data-menu-trigger
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => {
-          openedByHover.current = false;
-          onOpenChange(!open);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowDown') {
-            event.preventDefault();
-            openedByHover.current = false;
-            onOpenChange(true);
-          } else if (event.key === 'Escape' && open) {
-            event.preventDefault();
-            event.stopPropagation();
-            onOpenChange(false);
-          }
-        }}
-        className={topbarDropdownTriggerClass(active, open)}
-      >
-        <NavItemVisual item={item} className={topbarNavIconClass(active)} />
-        <span className="flex items-center gap-1.5 whitespace-nowrap">
-          {item.label}
-          <span
-            className={cn(
-              'flex h-5 w-5 items-center justify-center rounded-full bg-accent/10 text-accent transition-transform duration-fast ease-smooth',
-              open && 'rotate-180',
-            )}
+    <div
+      ref={wrapperRef}
+      className="relative flex items-stretch"
+      onMouseEnter={openOnHover}
+      onMouseLeave={closeOnHover}
+    >
+      {item.to ? (
+        <>
+          <NavLink to={item.to} onClick={closeMenu} className={topbarSplitLinkClass(active)}>
+            <NavItemVisual item={item} className={topbarNavIconClass(active)} />
+            <span className="whitespace-nowrap">{item.label}</span>
+          </NavLink>
+          <button
+            ref={triggerRef}
+            id={`${id}-trigger`}
+            type="button"
+            data-menu-trigger
+            aria-haspopup="menu"
+            aria-expanded={open}
+            aria-controls={id}
+            aria-label={`${item.label} menu`}
+            onClick={() => {
+              openedByHover.current = false;
+              onOpenChange(!open);
+            }}
+            onKeyDown={triggerKeyDown}
+            className={topbarSplitTriggerClass(active, open)}
           >
-            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            <ChevronDown
+              className={cn(
+                'h-4 w-4 transition-transform duration-fast ease-smooth',
+                open && 'rotate-180',
+              )}
+              aria-hidden="true"
+            />
+          </button>
+        </>
+      ) : (
+        <button
+          ref={triggerRef}
+          id={`${id}-trigger`}
+          type="button"
+          data-menu-trigger
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => {
+            openedByHover.current = false;
+            onOpenChange(!open);
+          }}
+          onKeyDown={triggerKeyDown}
+          className={topbarDropdownTriggerClass(active, open)}
+        >
+          <NavItemVisual item={item} className={topbarNavIconClass(active)} />
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
+            {item.label}
+            <span
+              className={cn(
+                'flex h-5 w-5 items-center justify-center rounded-full bg-accent/10 text-accent transition-transform duration-fast ease-smooth',
+                open && 'rotate-180',
+              )}
+            >
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
           </span>
-        </span>
-      </button>
+        </button>
+      )}
 
       <Menu
         id={id}
@@ -439,7 +492,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         onClose={closeMenu}
         autoFocusFirst={!openedByHover.current}
         portal
-        anchorRef={triggerRef}
+        anchorRef={wrapperRef}
         align="start"
         treeId={treeId}
         onPointerEnterMenu={cancelClose}
@@ -447,6 +500,11 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
         labelledBy={`${id}-trigger`}
         className="w-[320px] max-w-[calc(100vw-1rem)]"
       >
+        {item.to && !hasChildLinkForItem(item) && (
+          <MenuItem to={item.to} icon={<NavItemVisual item={item} />} onClick={closeMenu}>
+            <span className="block truncate font-medium">All {item.label}</span>
+          </MenuItem>
+        )}
         <NavMenuLevel
           items={item.children ?? []}
           treeId={treeId}
