@@ -138,7 +138,7 @@ describe('BootcampCoursePage', () => {
     renderPage();
 
     expect(await screen.findByText('Bootcamp access required')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /View enrolment/i })).toHaveAttribute('href', '/qose');
+    expect(screen.getByRole('link', { name: /View enrolment/i })).toHaveAttribute('href', '/learn/qose');
     expect(screen.queryByText('Introduction to Offensive Security')).not.toBeInTheDocument();
   });
 });

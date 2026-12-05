@@ -17,6 +17,7 @@ import Button from '@/shared/components/ui/Button';
 import CpLogo from '@/shared/components/CpLogo';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import { cn } from '@/shared/utils/cn';
+import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/shared/config/routes';
 
 type TabId = 'labs' | 'bootcamp' | 'simulations' | 'cp';
 
@@ -35,10 +36,10 @@ const TAB_CTA_LABELS: Record<TabId, string> = {
 };
 
 const SUGGESTED_CTA: Record<TabId, string> = {
-  labs: '/register',
-  bootcamp: '/hpb',
-  simulations: '/simulations',
-  cp: '/cp',
+  labs: AUTH_ROUTES.register,
+  bootcamp: PUBLIC_ROUTES.bootcamp,
+  simulations: PUBLIC_ROUTES.simulations,
+  cp: PUBLIC_ROUTES.cyberPoints,
 };
 
 const QOSE_HIGHLIGHT_IDS = new Set(['killchain', 'api-security', 'web-access-control', 'attack-paths']);
@@ -59,11 +60,9 @@ const TAB_IDS = TABS.map((tab) => tab.id);
  * shared comparison and curriculum preview.
  */
 const LearnPage: React.FC = () => {
-  const [searchParams] = useSearchParams();
-  const initialTab = searchParams.get('tab');
-  const [active, setActive] = React.useState<TabId>(() =>
-    TAB_IDS.includes(initialTab as TabId) ? (initialTab as TabId) : 'labs',
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get('tab');
+  const active: TabId = TAB_IDS.includes(requestedTab as TabId) ? requestedTab as TabId : 'labs';
 
   const renderLabCard = (lab: UnifiedLab) => (
     <LearningCard
@@ -103,7 +102,7 @@ const LearnPage: React.FC = () => {
             HPB builds the foundations. QOSE turns those foundations into structured offensive security practice. Choose the stage that matches where you are now.
           </p>
         </div>
-        <Button to="/qose" variant="secondary">
+        <Button to={PUBLIC_ROUTES.qose} variant="secondary">
           Explore QOSE
         </Button>
       </div>
@@ -207,10 +206,10 @@ const LearnPage: React.FC = () => {
         ]}
         actions={
           <>
-            <Button to="/learn?tab=labs" variant="primary">
+            <Button to={PUBLIC_ROUTES.labs} variant="primary">
               Browse labs
             </Button>
-            <Button to="/learn?tab=bootcamp" variant="secondary">
+            <Button to={PUBLIC_ROUTES.learnBootcamps} variant="secondary">
               Compare bootcamps
             </Button>
           </>
@@ -221,7 +220,11 @@ const LearnPage: React.FC = () => {
         <UnderlineTabs
           tabs={TABS.map((tab) => ({ value: tab.id, label: tab.label, icon: tab.icon }))}
           value={active}
-          onChange={(value) => setActive(value as TabId)}
+          onChange={(value) => {
+            const next = new URLSearchParams(searchParams);
+            next.set('tab', value);
+            setSearchParams(next);
+          }}
           ariaLabel="Learn sections"
           idPrefix="learn"
           className="mb-8"
@@ -246,7 +249,7 @@ const LearnPage: React.FC = () => {
                     These labs sit in the QOSE track or unlock with CyberPoints. QOSE registration is required for the full programme path; premium scenarios show their CP unlock price.
                   </p>
                 </div>
-                <Button to="/qose" variant="secondary" className="shrink-0">
+                <Button to={PUBLIC_ROUTES.qose} variant="secondary" className="shrink-0">
                   Explore QOSE
                 </Button>
               </div>
@@ -326,7 +329,7 @@ const LearnPage: React.FC = () => {
             aria-labelledby="learn-tab-cp"
           >
             <ScrollReveal>
-              <Card to="/cp" interactive className="flex min-h-[160px] flex-col gap-3 p-6">
+            <Card to={PUBLIC_ROUTES.cyberPoints} interactive className="flex min-h-[160px] flex-col gap-3 p-6">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center">
                   <CpLogo className="h-9 w-9" alt="CyberPoints logo" />
                 </span>

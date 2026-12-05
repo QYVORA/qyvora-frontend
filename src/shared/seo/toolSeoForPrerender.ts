@@ -32,6 +32,7 @@ export async function loadToolSeo(slug: string): Promise<ToolSeoMeta | undefined
 
 /** The prerenderer addresses pages by path rather than by slug. */
 export async function loadToolSeoByPath(path: string): Promise<ToolSeoMeta | undefined> {
-  const slug = path.replace(/^\/+|\/+$/g, '');
+  const normalized = path.replace(/\/+$/, '');
+  const slug = normalized.replace(/^(?:\/docs)?\/tools\//, '').replace(/^\//, '');
   return slug ? loadToolSeo(slug) : undefined;
 }

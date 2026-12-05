@@ -8,7 +8,7 @@
     "priority": "1.00"
   },
   {
-    "path": "/hpb",
+    "path": "/learn/hpb",
     "label": "Hacker Protocol Bootcamp",
     "category": "learning",
     "lastmod": "2026-08-04",
@@ -32,7 +32,7 @@
     "priority": "0.80"
   },
   {
-    "path": "/blogs",
+    "path": "/blog",
     "label": "Blog",
     "category": "blog",
     "lastmod": "2026-08-04",
@@ -56,15 +56,7 @@
     "priority": "0.70"
   },
   {
-    "path": "/beta",
-    "label": "Beta",
-    "category": "utility",
-    "lastmod": "2026-11-26",
-    "changefreq": "weekly",
-    "priority": "0.80"
-  },
-  {
-    "path": "/beta/qyvora-ai",
+    "path": "/ai",
     "label": "QYVORA AI beta",
     "category": "utility",
     "lastmod": "2026-11-25",
@@ -72,7 +64,7 @@
     "priority": "0.80"
   },
   {
-    "path": "/simulations",
+    "path": "/learn/simulations",
     "label": "Simulations",
     "category": "learning",
     "lastmod": "2026-08-04",
@@ -80,7 +72,7 @@
     "priority": "0.80"
   },
   {
-    "path": "/simulations/terminal",
+    "path": "/learn/simulations/terminal",
     "label": "Browser terminal",
     "category": "learning",
     "lastmod": "2026-08-04",
@@ -88,7 +80,7 @@
     "priority": "0.70"
   },
   {
-    "path": "/simulations/network-visualizer",
+    "path": "/learn/simulations/network-visualizer",
     "label": "Network visualizer",
     "category": "learning",
     "lastmod": "2026-08-04",
@@ -97,7 +89,7 @@
   },
   {
     "path": "/services/basic-web-application-pentest",
-    "label": "Basic web application penetration testing",
+    "label": "Basic web app pentest",
     "category": "service",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
@@ -105,7 +97,7 @@
   },
   {
     "path": "/services/standard-web-application-pentest",
-    "label": "Standard web application penetration testing",
+    "label": "Standard web app pentest",
     "category": "service",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
@@ -113,267 +105,379 @@
   },
   {
     "path": "/services/employee-cybersecurity-bootcamp",
-    "label": "Employee cybersecurity bootcamp",
+    "label": "Employee security bootcamp",
     "category": "service",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
     "priority": "0.70"
   },
   {
-    "path": "/blogs/hpb-2026-cohort-case-study",
+    "path": "/blog/hpb-2026-cohort-case-study",
     "label": "HPB 2026 cohort case study",
     "category": "blog",
-    "lastmod": "2026-07-10",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/hacker-protocol-bootcamp",
-    "label": "Hacker Protocol Bootcamp",
-    "category": "blog",
-    "lastmod": "2026-06-20",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/anansi-cli",
-    "label": "Anansi CLI",
-    "category": "blog",
-    "lastmod": "2026-06-20",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/africa-cybersecurity-ecosystem",
-    "label": "Africa's cybersecurity ecosystem",
-    "category": "blog",
-    "lastmod": "2026-06-21",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/attackers-discover-companies",
-    "label": "How attackers discover companies",
-    "category": "blog",
-    "lastmod": "2026-06-22",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/africa-needs-cybersecurity-professionals",
-    "label": "Africa needs cybersecurity professionals",
-    "category": "blog",
-    "lastmod": "2026-06-23",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/mapping-attack-surfaces",
-    "label": "Mapping attack surfaces",
-    "category": "blog",
-    "lastmod": "2026-06-24",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/blogs/future-cybersecurity-africa",
-    "label": "The future of cybersecurity in Africa",
-    "category": "blog",
-    "lastmod": "2026-06-25",
-    "changefreq": "monthly",
-    "priority": "0.60"
-  },
-  {
-    "path": "/zero-day-market",
-    "label": "Zero Day Market",
-    "category": "utility",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
     "priority": "0.70"
   },
   {
-    "path": "/toha3ee",
-    "label": "toha3ee",
-    "category": "tool",
+    "path": "/blog/hacker-protocol-bootcamp",
+    "label": "Hacker Protocol Bootcamp",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/anansi",
-    "label": "anansi",
-    "category": "tool",
+    "path": "/blog/anansi-cli",
+    "label": "Anansi CLI",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/jabari",
-    "label": "jabari",
-    "category": "tool",
+    "path": "/blog/africa-cybersecurity-ecosystem",
+    "label": "Africa's cybersecurity ecosystem",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/aksum",
-    "label": "aksum",
-    "category": "tool",
+    "path": "/blog/attackers-discover-companies",
+    "label": "How attackers discover companies",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/shaka",
-    "label": "shaka",
-    "category": "tool",
+    "path": "/blog/africa-needs-cybersecurity-professionals",
+    "label": "Africa needs cybersecurity professionals",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/nzinga",
-    "label": "nzinga",
-    "category": "tool",
+    "path": "/blog/mapping-attack-surfaces",
+    "label": "Mapping attack surfaces",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/sekhmet",
-    "label": "sekhmet",
-    "category": "tool",
+    "path": "/blog/future-cybersecurity-africa",
+    "label": "Future of cybersecurity in Africa",
+    "category": "blog",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/mansa",
-    "label": "mansa",
-    "category": "tool",
+    "path": "/market",
+    "label": "Zero-day market",
+    "category": "utility",
     "lastmod": "2026-08-04",
-    "changefreq": "monthly",
-    "priority": "0.60"
+    "changefreq": "weekly",
+    "priority": "0.70"
   },
   {
-    "path": "/amanirenas",
-    "label": "amanirenas",
+    "path": "/tools/anansi",
+    "label": "ANANSI",
     "category": "tool",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/sundiata",
-    "label": "sundiata",
+    "path": "/tools/toha3ee",
+    "label": "Toha3ee",
     "category": "tool",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/timbuktu",
-    "label": "timbuktu",
+    "path": "/tools/jabari",
+    "label": "Jabari",
     "category": "tool",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/kush",
-    "label": "kush",
+    "path": "/tools/aksum",
+    "label": "Aksum",
     "category": "tool",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/imhotep",
-    "label": "imhotep",
+    "path": "/tools/shaka",
+    "label": "Shaka",
     "category": "tool",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/qyvora-common",
-    "label": "qyvora-common",
+    "path": "/tools/nzinga",
+    "label": "NZINGA",
     "category": "tool",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/amina",
-    "label": "amina",
+    "path": "/tools/sekhmet",
+    "label": "Sekhmet",
     "category": "tool",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-10-03",
     "changefreq": "monthly",
-    "priority": "0.60"
+    "priority": "0.70"
   },
   {
-    "path": "/team",
+    "path": "/tools/mansa",
+    "label": "Mansa",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/amanirenas",
+    "label": "Amanirenas",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/amina",
+    "label": "Amina",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/sundiata",
+    "label": "Sundiata",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/timbuktu",
+    "label": "Timbuktu",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/kush",
+    "label": "Kush",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/imhotep",
+    "label": "Imhotep",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/tools/qyvora-common",
+    "label": "QYVORA Common",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/anansi",
+    "label": "ANANSI docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/toha3ee",
+    "label": "Toha3ee docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/jabari",
+    "label": "Jabari docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/aksum",
+    "label": "Aksum docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/shaka",
+    "label": "Shaka docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/nzinga",
+    "label": "Nzinga docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/sekhmet",
+    "label": "Sekhmet docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/mansa",
+    "label": "Mansa docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/amanirenas",
+    "label": "Amanirenas docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/amina",
+    "label": "Amina docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/sundiata",
+    "label": "Sundiata docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/timbuktu",
+    "label": "Timbuktu docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/kush",
+    "label": "Kush docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/imhotep",
+    "label": "Imhotep docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/docs/tools/qyvora-common",
+    "label": "QYVORA Common docs",
+    "category": "tool",
+    "lastmod": "2026-10-03",
+    "changefreq": "monthly",
+    "priority": "0.70"
+  },
+  {
+    "path": "/about/team",
     "label": "Team",
     "category": "company",
     "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.50"
-  },
-  {
-    "path": "/leadership",
-    "label": "Leadership",
-    "category": "company",
-    "lastmod": "2026-11-25",
-    "changefreq": "monthly",
-    "priority": "0.50"
+    "priority": "0.60"
   },
   {
     "path": "/leaderboard",
     "label": "Leaderboard",
     "category": "utility",
     "lastmod": "2026-08-04",
-    "changefreq": "weekly",
-    "priority": "0.70"
+    "changefreq": "daily",
+    "priority": "0.60"
   },
   {
     "path": "/faq",
     "label": "FAQ",
-    "category": "utility",
-    "lastmod": "2026-11-05",
+    "category": "company",
+    "lastmod": "2026-08-04",
     "changefreq": "monthly",
     "priority": "0.50"
   },
   {
     "path": "/resources",
-    "label": "Cheat sheets and resources",
+    "label": "Resources",
     "category": "utility",
-    "lastmod": "2026-11-05",
+    "lastmod": "2026-10-24",
     "changefreq": "monthly",
     "priority": "0.60"
   },
   {
     "path": "/changelog",
-    "label": "Tool changelog",
+    "label": "Changelog",
     "category": "utility",
-    "lastmod": "2026-11-05",
+    "lastmod": "2026-10-24",
     "changefreq": "weekly",
     "priority": "0.50"
   },
   {
     "path": "/credentials",
     "label": "Credentials",
-    "category": "utility",
-    "lastmod": "2026-11-05",
+    "category": "company",
+    "lastmod": "2026-11-02",
     "changefreq": "monthly",
-    "priority": "0.50"
+    "priority": "0.60"
   },
   {
     "path": "/status",
     "label": "System status",
     "category": "utility",
-    "lastmod": "2026-11-05",
+    "lastmod": "2026-12-04",
     "changefreq": "daily",
-    "priority": "0.40"
+    "priority": "0.50"
   },
   {
     "path": "/chain",
@@ -381,55 +485,55 @@
     "category": "utility",
     "lastmod": "2026-12-04",
     "changefreq": "weekly",
-    "priority": "0.50"
+    "priority": "0.60"
   },
   {
     "path": "/sitemap",
-    "label": "Human-readable sitemap",
+    "label": "Sitemap",
     "category": "utility",
-    "lastmod": "2026-11-05",
+    "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.20"
+    "priority": "0.30"
   },
   {
     "path": "/terms",
     "label": "Terms of service",
     "category": "legal",
-    "lastmod": "2026-08-04",
+    "lastmod": "2026-11-05",
     "changefreq": "yearly",
     "priority": "0.30"
   },
   {
-    "path": "/qose",
-    "label": "Offensive Security Engineer Bootcamp",
+    "path": "/learn/qose",
+    "label": "QOSE bootcamp",
     "category": "learning",
-    "lastmod": "2026-10-03",
-    "changefreq": "monthly",
-    "priority": "0.60"
+    "lastmod": "2026-11-20",
+    "changefreq": "weekly",
+    "priority": "0.80"
   },
   {
     "path": "/about",
     "label": "About",
     "category": "company",
-    "lastmod": "2026-10-03",
+    "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.50"
+    "priority": "0.70"
   },
   {
     "path": "/contact",
     "label": "Contact",
     "category": "company",
-    "lastmod": "2026-10-03",
-    "changefreq": "yearly",
-    "priority": "0.40"
+    "lastmod": "2026-08-04",
+    "changefreq": "monthly",
+    "priority": "0.70"
   },
   {
     "path": "/cp",
     "label": "CyberPoints",
-    "category": "learning",
-    "lastmod": "2026-10-03",
+    "category": "utility",
+    "lastmod": "2026-08-04",
     "changefreq": "monthly",
-    "priority": "0.50"
+    "priority": "0.60"
   },
   {
     "path": "/privacy",

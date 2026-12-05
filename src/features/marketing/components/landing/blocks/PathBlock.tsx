@@ -5,6 +5,7 @@ import ScrollReveal from '@/shared/components/ScrollReveal';
 import Button from '@/shared/components/ui/Button';
 import IconButton from '@/shared/components/ui/IconButton';
 import { useSwipeNav } from '@/core/hooks/useSwipeNav';
+import { useAutoPlay } from '@/core/hooks/useAutoPlay';
 import {
   LANDING_PATHS_COPY,
   LANDING_PATHWAYS,
@@ -80,6 +81,8 @@ const PathBlock: React.FC = () => {
 
   const swipeHandlers = useSwipeNav({ onPrevious: prev, onNext: next });
 
+  const autoplay = useAutoPlay({ onNext: next, duration: 6500, disabled: Boolean(prefersReducedMotion) || total < 2 });
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -118,6 +121,7 @@ const PathBlock: React.FC = () => {
           aria-roledescription="carousel"
           aria-label="Platform pathways"
           className="relative overflow-x-clip"
+          {...autoplay.containerProps}
         >
           <div
             className="h-[580px] overflow-hidden rounded-2xl border border-border-subtle bg-canvas md:h-[440px]"

@@ -126,6 +126,7 @@ interface TerminalShellProps {
   showChrome?: boolean;
   noWrap?: boolean;
   title?: string;
+  username?: string;
 }
 
 const TERMINAL_BG = 'var(--color-bg)';
@@ -142,6 +143,32 @@ const TERMINAL_WARNING = 'var(--color-warning)';
 
 const ANSI_PATTERN = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
 const stripAnsi = (text: string): string => text.replace(ANSI_PATTERN, '');
+const ANSI_COLORS: Record<string, string> = {
+  '0': TERMINAL_OUTPUT, '1': TERMINAL_OUTPUT, '30': 'var(--color-text-muted)',
+  '31': 'var(--color-danger)', '32': TERMINAL_ACCENT, '33': TERMINAL_WARNING,
+  '34': TERMINAL_DIR, '35': 'var(--color-code-path)', '36': 'var(--color-info)',
+  '90': 'var(--color-text-muted)', '91': 'var(--color-danger)', '92': TERMINAL_ACCENT,
+  '93': TERMINAL_WARNING, '94': TERMINAL_DIR, '95': 'var(--color-code-path)',
+  '96': 'var(--color-info)',
+};
+
+function renderAnsi(text: string): React.ReactNode[] {
+  const parts: React.ReactNode[] = [];
+  const pattern = new RegExp(`${String.fromCharCode(27)}\\[([0-9;]*)m`, 'g');
+  let cursor = 0;
+  let color = TERMINAL_OUTPUT;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > cursor) parts.push(<span key={`${cursor}-text`} style={{ color }}>{text.slice(cursor, match.index)}</span>);
+    const codes = match[1].split(';');
+    if (codes.includes('0')) color = TERMINAL_OUTPUT;
+    const code = [...codes].reverse().find((value) => ANSI_COLORS[value]);
+    if (code) color = ANSI_COLORS[code];
+    cursor = pattern.lastIndex;
+  }
+  if (cursor < text.length) parts.push(<span key={`${cursor}-text`} style={{ color }}>{text.slice(cursor)}</span>);
+  return parts;
+}
 
 function getPromptParts(state: TerminalState) {
   if (state.inMsfConsole) {
@@ -165,6 +192,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   showChrome = true,
   noWrap = false,
   title,
+  username = 'kali',
 }) => {
   const storageKeys = terminalStorageKeys(context);
   const savedLines = useRef<TerminalLine[] | null>(loadTerminalLines(storageKeys));
@@ -173,7 +201,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   );
 
   const stateRef = useRef<TerminalState>(
-    savedState.current ?? createInitialState(context),
+    savedState.current ? { ...savedState.current, user: username, env: { ...savedState.current.env, USER: username } } : createInitialState(context, username),
   );
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -303,7 +331,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
     stickToBottomRef.current = true;
 
     const prevDiscoveredIps = stateRef.current.discoveredIps;
-    const result = processInput(trimmed, stateRef.current);
+    const result = processInput(cmd, stateRef.current);
 
     if (result._clearLine) {
       stateRef.current = result.newState;
@@ -674,13 +702,9 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
             return (
               <div key={i}>
                 {subLines.map((sub, j) => {
-                  const lineText = stripAnsi(sub);
-                  let c = TERMINAL_OUTPUT;
-                  if (lineText.endsWith('/') && !lineText.includes('://')) c = TERMINAL_DIR;
-                  else if (lineText.endsWith('*')) c = TERMINAL_EXEC;
                   return (
-                    <div key={j} style={{ color: c }} className={`${noWrap ? 'whitespace-pre' : 'whitespace-pre-wrap'}`}>
-                      {lineText}
+                    <div key={j} className={`${noWrap ? 'whitespace-pre' : 'whitespace-pre-wrap'}`}>
+                      {renderAnsi(sub)}
                     </div>
                   );
                 })}

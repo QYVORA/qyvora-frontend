@@ -12,7 +12,7 @@ const StatRow = ({ icon, label, value }: { icon: React.ReactNode; label: string;
       {icon}
     </div>
     <div className="min-w-0">
-      <div className="text-xs font-bold uppercase tracking-widest text-text-muted">{label}</div>
+      <div className="text-xs font-bold uppercase tracking-[0.08em] text-text-muted">{label}</div>
       <div className="text-base md:text-lg font-bold text-text-primary break-words">{value}</div>
     </div>
   </div>
@@ -165,17 +165,17 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
           {FIVE_PHASES.map((p) => (
             <div
               key={p.variant}
-              className="p-5 md:p-6 rounded-xl border border-border/50 bg-bg-card flex flex-col sm:flex-row gap-5 md:gap-6 items-start hover:border-accent/50 transition-colors"
+              className="p-5 md:p-6 rounded-2xl border border-border-subtle bg-bg-card flex flex-col sm:flex-row gap-5 md:gap-6 items-start hover:border-accent/50 transition-colors"
             >
               <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden md:h-36 md:w-36">
                 <HpbAvatar variant={p.variant} className="h-full w-auto max-h-full max-w-full" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-3 mb-2 flex-wrap">
-                  <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                  <span className="text-xs font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-full border border-border-subtle bg-surface text-accent">
                     Phase {p.phase}
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
+                  <span className="text-xs font-bold uppercase tracking-[0.08em] text-text-muted">
                     {p.rooms} rooms
                   </span>
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: p.color }} aria-hidden="true" />
@@ -183,7 +183,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
                 <h3 className="text-lg md:text-xl font-bold tracking-tight text-text-primary mb-3">
                   {p.title}
                 </h3>
-                <p className="text-xs md:text-sm font-mono text-text-secondary leading-[2] md:leading-[2.2] break-words">
+                <p className="text-xs md:text-sm font-sans text-text-secondary leading-[2] md:leading-[2.2] break-words">
                   {p.desc}
                 </p>
               </div>
@@ -251,34 +251,34 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
           Three principles drive everything about the HPB:
         </Body>
         <div className="space-y-6 my-8">
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-start gap-4">
               <IconTarget size={24} className="text-accent mt-1 shrink-0" />
               <div className="min-w-0">
                 <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Signal Over Noise</h3>
-                <p className="text-sm font-mono text-text-secondary leading-[2]">
+                <p className="text-sm font-sans text-text-secondary leading-[2]">
                   Every room teaches exactly one concept. No fluff, no filler, no "watch this 45-minute video." You learn by doing, and you prove it by solving.
                 </p>
               </div>
             </div>
           </div>
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-start gap-4">
               <TrendingUp className="w-6 h-6 text-accent mt-1 shrink-0" />
               <div className="min-w-0">
                 <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Progressive Complexity</h3>
-                <p className="text-sm font-mono text-text-secondary leading-[2]">
+                <p className="text-sm font-sans text-text-secondary leading-[2]">
                   Each phase gates behind the previous one. You can't skip ahead because understanding the foundation is non-negotiable. Mastery is the only shortcut.
                 </p>
               </div>
             </div>
           </div>
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-start gap-4">
               <Lightbulb className="w-6 h-6 text-accent mt-1 shrink-0" />
               <div className="min-w-0">
                 <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Real-World Relevance</h3>
-                <p className="text-sm font-mono text-text-secondary leading-[2]">
+                <p className="text-sm font-sans text-text-secondary leading-[2]">
                   Every room is based on a real vulnerability class or attack technique. You're not solving abstract puzzles, you're learning skills that map directly to bug bounties, pentest engagements, and red team operations.
                 </p>
               </div>
@@ -293,7 +293,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
           title="Ready for the 2026 Cohort?"
           description="Hacker Protocol Bootcamp - 2026 Cohort is live now. Phase 01 is open to everyone. No prerequisites, no application, no cost."
           primaryLabel="Begin Phase 01"
-          primaryHref="/hpb"
+          primaryHref="/learn/hpb"
         />
       </Section>
     </div>

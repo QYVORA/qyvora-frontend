@@ -4,7 +4,7 @@ import networkHubIcon from '@/assets/simulations/network-hub-icon.png';
 /**
  * PUBLIC SIMULATION CATALOGUE — single source of truth.
  *
- * Both `/simulations` and `/simulations/:slug` render from this file so the
+ * Both `/learn/simulations` and `/learn/simulations/:slug` render from this file so the
  * listing and the detail page can never disagree about a title, description,
  * or capability list. `SIMULATIONS` is re-exported from SimulationsPage
  * because LearnPage imports it from there.
@@ -18,7 +18,7 @@ export type SimulationKind = 'terminal' | 'network';
 export interface PublicSimulation {
   id: SimulationId;
   kind: SimulationKind;
-  /** Absolute public path, e.g. `/simulations/terminal`. */
+  /** Absolute public path, e.g. `/learn/simulations/terminal`. */
   slug: string;
   /** Official supplied artwork, imported unmodified from the repo root. */
   logo: string;
@@ -45,7 +45,7 @@ export const SIMULATIONS: PublicSimulation[] = [
   {
     id: 'terminal',
     kind: 'terminal',
-    slug: '/simulations/terminal',
+    slug: '/learn/simulations/terminal',
     logo: terminalEmblem,
     logoAlt: 'QYVORA terminal emblem',
     title: 'Browser Terminal',
@@ -91,7 +91,7 @@ enum4linux / smbclient / searchsploit / binwalk`,
   {
     id: 'network',
     kind: 'network',
-    slug: '/simulations/network-visualizer',
+    slug: '/learn/simulations/network-visualizer',
     logo: networkHubIcon,
     logoAlt: 'QYVORA network hub icon',
     title: 'Network',
@@ -140,6 +140,6 @@ wifi  bluetooth`,
   },
 ];
 
-/** Resolve a `/simulations/:slug` param to its catalogue entry. */
+/** Resolve a `/learn/simulations/:slug` param to its catalogue entry. */
 export const getSimulationBySlug = (slug: string | undefined): PublicSimulation | undefined =>
-  SIMULATIONS.find((sim) => sim.slug === `/simulations/${slug ?? ''}`);
+  SIMULATIONS.find((sim) => sim.slug === `/learn/simulations/${slug ?? ''}`);

@@ -13,7 +13,7 @@ const renderHero = (props: Partial<ComponentProps<typeof PublicHeroBand>> = {}) 
         kicker="Programmes"
         title="Choose a path"
         description="Hero description"
-        actions={<Button to="/hpb">Take action</Button>}
+        actions={<Button to="/learn/hpb">Take action</Button>}
         {...props}
       />
     </MemoryRouter>,

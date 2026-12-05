@@ -2,6 +2,7 @@ import ProfileLink from '@/shared/components/profile/ProfileLink';
 import { ArrowUpRight, MapPin, Users } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { teamData, type TeamMember } from '@/features/marketing/content/teamData';
 import TeamPortrait from '@/features/marketing/components/team/TeamPortrait';
@@ -101,6 +102,17 @@ const TeamPage = () => (
             <TeamMemberCard key={member.id} member={member} />
           ))}
         </div>
+      </section>
+
+      <section aria-label="Work with QYVORA" className="mt-12 md:mt-16">
+        <FinalCtaCard
+          title="Want to build with this team?"
+          description="Explore our services or reach out to discuss training, assessments, and partnerships."
+          primaryLabel="Talk to the team"
+          primaryHref="/contact"
+          secondaryLabel="Explore services"
+          secondaryHref="/services"
+        />
       </section>
     </PublicContainer>
   </div>

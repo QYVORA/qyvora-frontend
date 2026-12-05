@@ -51,7 +51,7 @@ const PublicFooter: React.FC = React.memo(() => {
               {PUBLIC_FOOTER_COLUMNS.map((col) => (
                 <div key={col.title}>
                   <h3 className="type-label text-accent">{col.title}</h3>
-                  <ul className="mt-3 space-y-1">
+                  <ul className={`mt-3 grid gap-x-3 gap-y-1 ${col.title === 'Trust' ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
                     {col.links.map((link) => (
                       <li key={link.key}>
                         <Link
@@ -67,7 +67,7 @@ const PublicFooter: React.FC = React.memo(() => {
               ))}
             </nav>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3 lg:justify-end">
               <Button
                 to={AUTH_ROUTES.register}
                 size="sm"

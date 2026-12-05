@@ -7,18 +7,18 @@ import { resolvePath, findNode, addChild, updateNodeAtPath } from './filesystem'
 import { pathBasename, pathDirname } from './filesystem';
 import { applyLabTerminalConfig } from '../context/labTerminalConfig';
 
-export function createInitialState(context?: TerminalContext): TerminalState {
+export function createInitialState(context?: TerminalContext, username = 'kali'): TerminalState {
   const root = buildDefaultFilesystem();
 
   return applyLabTerminalConfig({
     cwd: '/home/kali',
-    user: 'kali',
+    user: username,
     hostname: 'kali',
     home: '/home/kali',
     env: {
       PATH: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
       HOME: '/home/kali',
-      USER: 'kali',
+      USER: username,
       SHELL: '/bin/bash',
       TERM: 'xterm-256color',
       EDITOR: 'nano',

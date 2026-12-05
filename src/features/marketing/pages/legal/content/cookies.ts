@@ -16,7 +16,7 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'Scope',
       shortTitle: 'Scope',
-      body: 'This policy explains how QYVORA uses cookies and similar browser storage (including localStorage and sessionStorage) on qyvora.org and the QYVORA platform. It should be read with our Privacy Policy, which explains how we handle personal data more broadly.',
+      body: 'This policy explains how QYVORA uses cookies and browser storage, including localStorage and sessionStorage, on qyvora.org and the platform. Our Privacy Policy explains how we handle personal data.',
       bullets: [
         'Cookies are small text files stored by your browser. Browser storage works in a similar way but can hold more data and is not sent with every request.',
         'Some storage is essential for the platform to work. Other categories are optional and can be turned off.',
@@ -27,8 +27,8 @@ export const cookiePolicy: LegalDocument = {
       shortTitle: 'Necessary',
       body: 'These are required to keep you signed in, protect your session, and remember your privacy choices. They cannot be switched off through our banner because the platform cannot work without them.',
       bullets: [
-        'Authentication: an HTTP-only refresh-token cookie set by the API, plus the `qyvora_auth_session_hint` local-storage flag used to restore your session state.',
-        'Security: the `qyvora_csrf_token` value used for cross-site request forgery protection, and server-side security and rate-limit records.',
+        'Sign-in: an HTTP-only refresh-token cookie set by the API. “HTTP-only” means page scripts cannot read it. The `qyvora_auth_session_hint` browser value helps restore your session.',
+        'Security: the `qyvora_csrf_token` value helps block requests made from another site without your permission. We also keep security records and records that help limit repeated requests.',
         'Consent: `qyvora_cookie_preferences` stores your category choices and `qyvora_consent_dismissed` records that the banner was dismissed.',
         'These items may be set even before you interact with the consent banner because they are required to deliver the service you requested.',
       ],
@@ -39,14 +39,14 @@ export const cookiePolicy: LegalDocument = {
       body: 'These remember choices that make the platform easier to use. They are off until you opt in, and turning them off may reset preferences or lose local progress.',
       bullets: [
         'Appearance and layout: `qyvora_theme` (light or dark mode), `qyvora:docs-rail-collapsed`, and `qyvora:admin-sidebar-collapsed`.',
-        'Product preferences: `qyvora_install_dismissed` (PWA install prompt) and `qyvora_tour_acknowledged` (onboarding tour).',
+        'Product preferences: `qyvora_install_dismissed` (the prompt to install the site as an app) and `qyvora_tour_acknowledged` (the onboarding tour).',
         'Learning progress stored in your browser: `qyvora_course_progress_*`, `qyvora_lab_progress`, bootcamp "viewed steps" markers, simulated-terminal state, and card-deck progress. Account-linked progress is stored on our servers instead.',
       ],
     },
     {
       title: 'Analytics and performance',
       shortTitle: 'Analytics',
-      body: 'These help us understand whether pages load correctly and improve performance. They are off until you allow the analytics category.',
+      body: 'These help us see whether pages load correctly and make them faster. They stay off until you allow analytics.',
       bullets: [
         '`qyvora_landing_cache_v3` caches public landing-page content in your browser to speed up repeat visits; prefetched image caching is gated by the same choice.',
         'Aggregated performance diagnostics such as load timing and error rates. We do not use third-party advertising or cross-site tracking cookies.',
@@ -55,7 +55,7 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'How long items last',
       shortTitle: 'Duration',
-      body: 'Session items last until you close your browser or sign out. Persistent items stay until they expire or you clear them. The refresh-token cookie is rotated when your session is refreshed and is cleared on sign-out.',
+      body: 'Session items last until you close your browser or sign out. Other items stay until they expire or you clear them. We replace the refresh-token cookie when your session renews and remove it when you sign out.',
       bullets: [
         'Preference and consent items remain until you clear browser storage or change your choices.',
         'Performance cache entries are versioned and replaced when the site is updated or the cache expires.',
@@ -75,7 +75,7 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'Third-party services',
       shortTitle: 'Third parties',
-      body: 'Some features rely on third-party services that may set their own cookies when you interact with them, such as GitHub when you choose to sign in with GitHub. We do not control those cookies; their providers\' policies apply.',
+      body: 'Some features use other services that may set their own cookies. For example, GitHub may set cookies when you sign in with GitHub. The provider’s policy applies to those cookies.',
       bullets: [
         'We do not allow third-party advertising networks to set tracking cookies on our pages.',
       ],
@@ -83,7 +83,7 @@ export const cookiePolicy: LegalDocument = {
     {
       title: 'Do Not Track and Global Privacy Control',
       shortTitle: 'DNT / GPC',
-      body: 'Browsers may send "Do Not Track" or Global Privacy Control signals. Because we already gate optional analytics behind your consent and do not run advertising trackers, we treat those signals as consistent with the choices you make in our banner.',
+      body: 'Browsers can send “Do Not Track” or Global Privacy Control signals. We keep optional analytics off until you agree and do not use advertising trackers. These signals align with the privacy choices in our banner.',
       bullets: [],
     },
     {

@@ -80,7 +80,7 @@ const QosePage = () => {
                 {registration.ctaLabel}
               </Button>
             )}
-            <Button to="/hpb" variant="secondary" size="lg">
+            <Button to="/learn/hpb" variant="secondary" size="lg">
               Prerequisite: HPB
             </Button>
           </>

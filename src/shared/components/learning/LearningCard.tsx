@@ -382,6 +382,17 @@ export const LearningCard: React.FC<LearningCardProps> = ({
               {renderArtwork(false)}
             </div>
           )}
+          {type === 'lab' && artworkSrc && (
+            <div className="pointer-events-none absolute inset-0 z-content-raised flex items-center justify-center" aria-hidden="true">
+              <img
+                src={artworkSrc}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-[72%] w-auto max-w-[34%] object-contain"
+              />
+            </div>
+          )}
           {owned && (
             <span className="absolute top-3 right-3 z-raised rounded-md bg-accent/10 px-2 py-0.5 text-[12px] font-medium text-accent">
               Owned

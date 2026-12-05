@@ -70,7 +70,7 @@ export const ls: CommandHandler = (args, state) => {
   const sortBySize = flags.has('-S');
   const sortByTime = flags.has('-t');
   const onePerLine = flags.has('-1');
-  const color = flags.has('--color') || flags.has('--color=auto') || flags.has('--color=always');
+  const color = !args.includes('--color=never');
   const dirs = flags.has('-d');
 
   if (dirs) {

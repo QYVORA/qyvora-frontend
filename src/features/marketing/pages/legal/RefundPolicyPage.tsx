@@ -22,7 +22,7 @@ const RefundPolicyPage: React.FC = () => (
       related={[
         { label: 'Terms of Service', to: '/terms' },
         { label: 'Privacy Policy', to: '/privacy' },
-        { label: 'QOSE programme', to: '/qose' },
+        { label: 'QOSE programme', to: '/learn/qose' },
       ]}
     />
   </>

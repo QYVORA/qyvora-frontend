@@ -130,7 +130,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
 
       <div className="px-3 pt-3">
         <NavLink
-          to={PUBLIC_ROUTES.docs}
+          to='/docs'
           end
           aria-label="Documentation home"
           className={({ isActive }) => cn(
@@ -190,7 +190,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                     {collapsed ? (
                       <Tooltip content={tool.displayName} side="right">
                         <NavLink
-                          to={tool.path}
+                          to={`/docs/tools/${tool.slug}`}
                           aria-label={tool.displayName}
                           aria-current={isActive ? 'page' : undefined}
                           className={cn(
@@ -205,7 +205,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                       </Tooltip>
                     ) : (
                       <NavLink
-                        to={tool.path}
+                        to={`/docs/tools/${tool.slug}`}
                         aria-current={isActive ? 'page' : undefined}
                         className={cn(
                           rowBase,

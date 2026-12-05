@@ -17,7 +17,7 @@ const StatRow = ({ icon, label, value }: { icon: React.ReactNode; label: string;
       {icon}
     </div>
     <div className="min-w-0">
-      <div className="text-xs font-bold uppercase tracking-widest text-text-muted">{label}</div>
+      <div className="text-xs font-bold uppercase tracking-[0.08em] text-text-muted">{label}</div>
       <div className="text-base md:text-lg font-bold text-text-primary break-words">{value}</div>
     </div>
   </div>
@@ -27,7 +27,7 @@ const Screenshot = ({ src, alt, caption }: { src: string; alt: string; caption: 
   <div className="my-10 rounded-2xl overflow-hidden border border-border/20">
     <img src={src} alt={alt} width={1200} height={675} className="w-full object-cover" loading="lazy" />
     <div className="px-5 py-3 bg-bg-card">
-      <p className="text-xs font-mono text-text-muted">{caption}</p>
+      <p className="text-xs font-sans text-text-muted">{caption}</p>
     </div>
   </div>
 );
@@ -102,24 +102,24 @@ export const Hpb2026CaseStudy: React.FC = () => {
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
-          <div className="p-5 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-5 rounded-2xl border border-border-subtle bg-surface">
             <Map className="w-6 h-6 text-accent mb-3" />
             <h3 className="text-sm font-bold uppercase tracking-wider mb-2 break-words">IP Geolocation</h3>
-            <p className="text-xs font-mono text-text-secondary leading-[2] break-words">
+            <p className="text-xs font-sans text-text-secondary leading-[2] break-words">
               Participants learned to trace IP addresses to physical locations, analyse ISP ownership, and correlate geolocation data with threat intelligence feeds.
             </p>
           </div>
-          <div className="p-5 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-5 rounded-2xl border border-border-subtle bg-surface">
             <IconSearch size={24} className="text-accent mb-3" />
             <h3 className="text-sm font-bold uppercase tracking-wider mb-2 break-words">Shodan</h3>
-            <p className="text-xs font-mono text-text-secondary leading-[2] break-words">
+            <p className="text-xs font-sans text-text-secondary leading-[2] break-words">
               Deep dive into Shodan for internet-wide device discovery, identifying exposed industrial control systems, open databases, and misconfigured servers.
             </p>
           </div>
-          <div className="p-5 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-5 rounded-2xl border border-border-subtle bg-surface">
             <Flag className="w-6 h-6 text-accent mb-3" />
             <h3 className="text-sm font-bold uppercase tracking-wider mb-2 break-words">CTF Competition</h3>
-            <p className="text-xs font-mono text-text-secondary leading-[2] break-words">
+            <p className="text-xs font-sans text-text-secondary leading-[2] break-words">
               A capture-the-flag competition where participants applied everything they learned in a timed, competitive environment with real attack scenarios.
             </p>
           </div>
@@ -144,7 +144,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
         </Body>
 
         <div className="space-y-6 my-8">
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5 flex flex-col md:flex-row items-center md:items-start gap-5 md:gap-6">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface flex flex-col md:flex-row items-center md:items-start gap-5 md:gap-6">
             <img
               src={sopt4Img}
               alt="sopt4"
@@ -154,17 +154,17 @@ export const Hpb2026CaseStudy: React.FC = () => {
             />
             <div className="min-w-0">
               <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">sopt4. Our COO</h3>
-              <p className="text-sm font-mono text-text-secondary leading-[2]">
+              <p className="text-sm font-sans text-text-secondary leading-[2]">
                 Among the participants, one stood out not just for technical ability but for <Highlight>leadership, discipline, and vision</Highlight>. <Highlight>sopt4</Highlight> demonstrated an exceptional understanding of offensive security concepts and the operational maturity to lead. After the bootcamp, we recruited sopt4 as QYVORA's <Highlight>Chief Operating Officer (COO)</Highlight>, a testament to the calibre of talent the HPB pipeline can identify and develop.
               </p>
             </div>
           </div>
 
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5 flex flex-col md:flex-row items-start gap-4 md:gap-6">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface flex flex-col md:flex-row items-start gap-4 md:gap-6">
             <IconLeaderboard size={32} className="text-accent shrink-0" />
             <div className="min-w-0">
               <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">Verifiable Credentials</h3>
-              <p className="text-sm font-mono text-text-secondary leading-[2]">
+              <p className="text-sm font-sans text-text-secondary leading-[2]">
                 Every participant who completed rooms earned <Highlight>CyberPoints (CP)</Highlight> recorded on QYVORA's Proof-of-Authority blockchain. These are not certificates, they are <Highlight>tamper-proof, independently verifiable on-chain credentials</Highlight> that participants can present to employers as proof of capability.
               </p>
             </div>
@@ -225,7 +225,7 @@ export const Hpb2026CaseStudy: React.FC = () => {
           title="Ready for the Next Cohort?"
           description="Hacker Protocol Bootcamp is open to everyone. No prerequisites, no application, no cost. Start Phase 01 today."
           primaryLabel="Begin Phase 01"
-          primaryHref="/hpb"
+          primaryHref="/learn/hpb"
         />
       </Section>
     </div>

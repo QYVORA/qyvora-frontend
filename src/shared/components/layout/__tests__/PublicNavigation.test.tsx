@@ -85,10 +85,9 @@ describe('PublicNavigation', () => {
   });
 
   it('marks only the owning group active for the QYVORA AI route', () => {
-    renderNav('/beta/qyvora-ai');
+    renderNav('/ai');
 
-    expect(screen.getByRole('button', { name: /Tools/i })).toHaveClass('text-text-primary');
-    expect(screen.getByRole('link', { name: 'Beta' })).toHaveClass('text-text-secondary');
+    expect(screen.getByRole('link', { name: 'QYVORA AI' })).toHaveClass('text-text-primary');
   });
 
   it('shows the avatar menu for logged-in visitors', async () => {
@@ -113,7 +112,7 @@ describe('PublicNavigation', () => {
     const dialog = screen.getByRole('dialog', { name: 'Menu' });
     expect(within(dialog).getByRole('link', { name: /QYVORA home/i })).toHaveAttribute('href', '/');
     expect(within(dialog).getByRole('button', { name: /Learn/i })).toHaveClass('min-h-[64px]');
-    expect(within(dialog).getByRole('link', { name: 'Blogs' })).toHaveAttribute('href', '/blogs');
+    expect(within(dialog).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog');
 
     await user.click(within(dialog).getByRole('button', { name: /operator/i }));
     expect(within(dialog).getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');

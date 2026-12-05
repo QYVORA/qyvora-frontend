@@ -67,26 +67,26 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
       { label: 'Learn', href: '/learn' },
       { label: 'Services', href: '/services' },
-      { label: 'anansi', href: '/anansi' },
-      { label: 'toha3ee', href: '/toha3ee' },
-      { label: 'shaka', href: '/shaka' },
-      { label: 'nzinga', href: '/nzinga' },
-      { label: 'jabari', href: '/jabari' },
-      { label: 'aksum', href: '/aksum' },
-      { label: 'sekhmet', href: '/sekhmet' },
-      { label: 'mansa', href: '/mansa' },
-      { label: 'amanirenas', href: '/amanirenas' },
-      { label: 'sundiata', href: '/sundiata' },
-      { label: 'timbuktu', href: '/timbuktu' },
-      { label: 'kush', href: '/kush' },
-      { label: 'imhotep', href: '/imhotep' },
-      { label: 'Zero Day Market', href: '/zero-day-market' },
-      { label: 'Blog', href: '/blogs' },
-      { label: 'Team', href: '/team' },
-      { label: 'Leadership', href: '/leadership' },
+      { label: 'anansi', href: '/docs/tools/anansi' },
+      { label: 'toha3ee', href: '/docs/tools/toha3ee' },
+      { label: 'shaka', href: '/docs/tools/shaka' },
+      { label: 'nzinga', href: '/docs/tools/nzinga' },
+      { label: 'jabari', href: '/docs/tools/jabari' },
+      { label: 'aksum', href: '/docs/tools/aksum' },
+      { label: 'sekhmet', href: '/docs/tools/sekhmet' },
+      { label: 'mansa', href: '/docs/tools/mansa' },
+      { label: 'amanirenas', href: '/docs/tools/amanirenas' },
+      { label: 'sundiata', href: '/docs/tools/sundiata' },
+      { label: 'timbuktu', href: '/docs/tools/timbuktu' },
+      { label: 'kush', href: '/docs/tools/kush' },
+      { label: 'imhotep', href: '/docs/tools/imhotep' },
+      { label: 'Zero Day Market', href: '/market' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Team', href: '/about/team' },
+      { label: 'Leadership', href: '/about/team' },
       { label: 'Leaderboard', href: '/leaderboard' },
       { label: 'Terms of Service', href: '/terms' },
     ],
@@ -221,7 +221,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
     links: [
       { label: 'Terms of Service', href: '/terms' },
-      { label: 'QOSE programme', href: '/qose' },
+      { label: 'QOSE programme', href: '/learn/qose' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -319,14 +319,14 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
-      { label: 'QOSE Bootcamp', href: '/qose' },
-      { label: 'Simulations', href: '/simulations' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
+      { label: 'QOSE Bootcamp', href: '/learn/qose' },
+      { label: 'Simulations', href: '/learn/simulations' },
       { label: 'Services', href: '/services' },
-      { label: 'Zero Day Market', href: '/zero-day-market' },
+      { label: 'Zero Day Market', href: '/market' },
     ],
   },
-  '/simulations': {
+  '/learn/simulations': {
     title: 'Simulations | QYVORA',
     description:
       "Try QYVORA's simulation tools live in your browser: browser terminal and a network visualizer. No account required.",
@@ -355,10 +355,10 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Browser Terminal', href: '/simulations/terminal' },
-      { label: 'Network', href: '/simulations/network-visualizer' },
+      { label: 'Browser Terminal', href: '/learn/simulations/terminal' },
+      { label: 'Network', href: '/learn/simulations/network-visualizer' },
       { label: 'Learn', href: '/learn' },
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
     ],
   },
   '/tools': {
@@ -394,8 +394,8 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
     links: [
       { label: 'Learn', href: '/learn' },
-      { label: 'Simulations', href: '/simulations' },
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'Simulations', href: '/learn/simulations' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
     ],
   },
   '/docs': {
@@ -411,10 +411,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
     links: TOOLS.map((tool) => ({ label: `${tool.displayName} documentation`, href: tool.path })),
   },
-  '/beta': {
-    ...BETA_PAGE_PRERENDER,
-  },
-  '/beta/qyvora-ai': {
+  '/ai': {
     ...QYVORA_AI_BETA_PRERENDER,
   },
   '/about': {
@@ -429,11 +426,11 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Team', href: '/team' },
+      { label: 'Team', href: '/about/team' },
       { label: 'Security & compliance', href: '/security' },
       { label: 'Privacy Policy', href: '/privacy' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Blog', href: '/blogs' },
+      { label: 'Blog', href: '/blog' },
     ],
   },
   '/contact': {
@@ -444,10 +441,10 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     links: [
       { label: 'About QYVORA', href: '/about' },
       { label: 'Services', href: '/services' },
-      { label: 'Blog', href: '/blogs' },
+      { label: 'Blog', href: '/blog' },
     ],
   },
-  '/simulations/terminal': {
+  '/learn/simulations/terminal': {
     title: 'Browser Terminal: Linux Shell | QYVORA',
     description:
       'A full Linux shell running in your browser. Navigate a realistic filesystem, inspect permissions, and chain commands with pipes and redirects.',
@@ -465,12 +462,12 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Network Visualizer', href: '/simulations/network-visualizer' },
-      { label: 'All simulations', href: '/simulations' },
+      { label: 'Network Visualizer', href: '/learn/simulations/network-visualizer' },
+      { label: 'All simulations', href: '/learn/simulations' },
       { label: 'Learn', href: '/learn' },
     ],
   },
-  '/simulations/network-visualizer': {
+  '/learn/simulations/network-visualizer': {
     title: 'Network: Visualizer | QYVORA',
     description:
       'Map live network topologies: hosts, subnets, ports, and services, the same way operators build a picture of a target environment.',
@@ -488,12 +485,12 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Browser Terminal', href: '/simulations/terminal' },
-      { label: 'All simulations', href: '/simulations' },
+      { label: 'Browser Terminal', href: '/learn/simulations/terminal' },
+      { label: 'All simulations', href: '/learn/simulations' },
       { label: 'Learn', href: '/learn' },
     ],
   },
-  '/hpb': {
+  '/learn/hpb': {
     title: 'Hacker Protocol Bootcamp | QYVORA',
     description: 'Learn offensive security techniques with the Hacker Protocol Bootcamp - comprehensive training for cybersecurity professionals.',
     h1: 'Hacker Protocol Bootcamp',
@@ -667,7 +664,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
     links: [{ label: 'All Services', href: '/services' }],
   },
-  '/blogs': {
+  '/blog': {
     title: 'Blog | QYVORA',
     description: 'Latest insights on cybersecurity, ethical hacking, and offensive security in Africa.',
     h1: 'Intelligence Reports',
@@ -679,17 +676,17 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Hacker Protocol Bootcamp - 2026 Cohort', href: '/blogs/hacker-protocol-bootcamp' },
-      { label: 'Anansi CLI: Attack Surface Intelligence from the Terminal', href: '/blogs/anansi-cli' },
-      { label: 'Building Africa\'s Cybersecurity Ecosystem', href: '/blogs/africa-cybersecurity-ecosystem' },
-      { label: 'How Attackers Actually Discover Companies on the Internet', href: '/blogs/attackers-discover-companies' },
-      { label: 'Why Africa Needs 100,000 More Cybersecurity Professionals', href: '/blogs/africa-needs-cybersecurity-professionals' },
-      { label: 'What We Learned From Mapping Real-World Attack Surfaces', href: '/blogs/mapping-attack-surfaces' },
-      { label: 'The Future of Cybersecurity in Africa', href: '/blogs/future-cybersecurity-africa' },
-      { label: 'HPB 2026 Cohort. Case Study', href: '/blogs/hpb-2026-cohort-case-study' },
+      { label: 'Hacker Protocol Bootcamp - 2026 Cohort', href: '/blog/hacker-protocol-bootcamp' },
+      { label: 'Anansi CLI: Attack Surface Intelligence from the Terminal', href: '/blog/anansi-cli' },
+      { label: 'Building Africa\'s Cybersecurity Ecosystem', href: '/blog/africa-cybersecurity-ecosystem' },
+      { label: 'How Attackers Actually Discover Companies on the Internet', href: '/blog/attackers-discover-companies' },
+      { label: 'Why Africa Needs 100,000 More Cybersecurity Professionals', href: '/blog/africa-needs-cybersecurity-professionals' },
+      { label: 'What We Learned From Mapping Real-World Attack Surfaces', href: '/blog/mapping-attack-surfaces' },
+      { label: 'The Future of Cybersecurity in Africa', href: '/blog/future-cybersecurity-africa' },
+      { label: 'HPB 2026 Cohort. Case Study', href: '/blog/learn/hpb-2026-cohort-case-study' },
     ],
   },
-  '/blogs/hacker-protocol-bootcamp': {
+  '/blog/hacker-protocol-bootcamp': {
     title: 'Hacker Protocol Bootcamp | QYVORA Blog',
     description: 'How we designed a bootcamp that turns curious minds into offensive security operators, one phase at a time.',
     h1: 'Hacker Protocol Bootcamp - 2026 Cohort',
@@ -700,9 +697,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 8 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/anansi-cli': {
+  '/blog/anansi-cli': {
     title: 'Anansi CLI | QYVORA Blog',
     description: 'A philosophy-driven walkthrough of the Anansi CLI: what it does, why it exists, and how to wield it.',
     h1: 'Anansi CLI: Attack Surface Intelligence from the Terminal',
@@ -713,9 +710,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 8 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/africa-cybersecurity-ecosystem': {
+  '/blog/africa-cybersecurity-ecosystem': {
     title: 'Africa\'s Cybersecurity Ecosystem | QYVORA Blog',
     description: 'Why we are building a homegrown offensive security company for the African context, from education to tooling to services.',
     h1: 'Building Africa\'s Cybersecurity Ecosystem: Why QYVORA Exists',
@@ -726,9 +723,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 7 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/attackers-discover-companies': {
+  '/blog/attackers-discover-companies': {
     title: 'How Attackers Discover Companies | QYVORA Blog',
     description: 'Learn how attackers map your attack surface using CT logs, DNS brute-force, and automated discovery, and how to defend against it.',
     h1: 'How Attackers Actually Discover Companies on the Internet',
@@ -739,9 +736,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 8 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/africa-needs-cybersecurity-professionals': {
+  '/blog/africa-needs-cybersecurity-professionals': {
     title: 'Africa Needs Cybersecurity Professionals | QYVORA Blog',
     description: 'Africa faces a critical cybersecurity talent shortage. We break down the numbers and the pathway to closing the gap.',
     h1: 'Why Africa Needs 100,000 More Cybersecurity Professionals',
@@ -752,9 +749,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 7 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/mapping-attack-surfaces': {
+  '/blog/mapping-attack-surfaces': {
     title: 'Mapping Attack Surfaces | QYVORA Blog',
     description: 'Real findings from real attack surface assessments: shadow assets, exposed secrets, and misconfigurations we see everywhere.',
     h1: 'What We Learned From Mapping Real-World Attack Surfaces',
@@ -765,9 +762,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 8 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/future-cybersecurity-africa': {
+  '/blog/future-cybersecurity-africa': {
     title: 'The Future of Cybersecurity in Africa | QYVORA Blog',
     description: 'AI, automation, and Africa\'s unique opportunity to leapfrog legacy security models into a more resilient future.',
     h1: 'The Future of Cybersecurity in Africa: AI, Talent, and Innovation',
@@ -778,9 +775,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), June 2026, 7 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/blogs/hpb-2026-cohort-case-study': {
+  '/blog/learn/hpb-2026-cohort-case-study': {
     title: 'HPB 2026 Cohort Case Study | QYVORA Blog',
     description: 'How the HPB 2026 Cohort produced operators proved Africa\'s talent pipeline works.',
     h1: 'HPB 2026 Cohort - Case Study',
@@ -791,9 +788,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Written by WSUITS6 (Alhassan Osman Wunpini), July 2026, 10 min read.',
       },
     ],
-    links: [{ label: 'All Blog Posts', href: '/blogs' }],
+    links: [{ label: 'All Blog Posts', href: '/blog' }],
   },
-  '/zero-day-market': {
+  '/market': {
     title: 'Zero Day Market | QYVORA',
     description: 'Intelligence assets, guides, papers, and tools available for CP.',
     h1: 'Zero Day Market',
@@ -806,7 +803,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
     links: [{ label: 'Leaderboard', href: '/leaderboard' }],
   },
-  '/qose': {
+  '/learn/qose': {
     title: 'Offensive Security Engineer Bootcamp (QOSE) | QYVORA',
     // Keep static/prerendered copy aligned with the canonical Cohort 1 dates,
     // grace-period registration and 12-week delivery model.
@@ -828,11 +825,11 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
       { label: 'Learn', href: '/learn' },
     ],
   },
-  '/anansi': {
+  '/docs/tools/anansi': {
     h1: 'anansi',
     lead: 'anansi: web application security testing from the terminal. A nine-phase recon pipeline from subdomain discovery to exploit-chain analysis.',
     sections: [
@@ -865,11 +862,11 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'toha3ee', href: '/toha3ee' },
-      { label: 'nzinga', href: '/nzinga' },
+      { label: 'toha3ee', href: '/docs/tools/toha3ee' },
+      { label: 'nzinga', href: '/docs/tools/nzinga' },
     ],
   },
-  '/toha3ee': {
+  '/docs/tools/toha3ee': {
     h1: 'toha3ee',
     lead: 'Local & network security assessment framework written in Go. Ten module categories spanning recon, enumeration, OSINT, auth, web, switch, wireless, MITM and post-exploitation, driven from an interactive REPL.',
     sections: [
@@ -897,9 +894,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'anansi', href: '/anansi' }],
+    links: [{ label: 'anansi', href: '/docs/tools/anansi' }],
   },
-  '/jabari': {
+  '/docs/tools/jabari': {
     h1: 'jabari',
     lead: 'Android security assessment from the terminal. Connect via USB or Wi-Fi (ADB) to evaluate device posture, application hardening, and system exposures with reproducible evidence.',
     sections: [
@@ -932,9 +929,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'aksum', href: '/aksum' }],
+    links: [{ label: 'aksum', href: '/docs/tools/aksum' }],
   },
-  '/aksum': {
+  '/docs/tools/aksum': {
     h1: 'aksum',
     lead: 'Binary security assessment from the terminal. A ten-stage pipeline from identification and disassembly to dataflow-corroborated findings, with confidence states that only escalate when independent evidence agrees.',
     sections: [
@@ -971,9 +968,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'jabari', href: '/jabari' }],
+    links: [{ label: 'jabari', href: '/docs/tools/jabari' }],
   },
-  '/sekhmet': {
+  '/docs/tools/sekhmet': {
     h1: 'sekhmet',
     lead: 'Baseline-aware fuzzing from the terminal. Profile a target\u2019s normal behaviour first, then mutate, execute and classify crashes, hangs and anomalies against that profile instead of fuzzing blindly.',
     sections: [
@@ -1012,9 +1009,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'jabari', href: '/jabari' }],
+    links: [{ label: 'jabari', href: '/docs/tools/jabari' }],
   },
-  '/mansa': {
+  '/docs/tools/mansa': {
     h1: 'mansa',
     lead: 'Authorized wireless security assessment from the terminal. Discover interfaces, enumerate access points, observe stations, and run the deterministic rule engine with transparent risk scoring: offline with --sim or on declared live scopes.',
     sections: [
@@ -1054,9 +1051,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'sekhmet', href: '/sekhmet' }],
+    links: [{ label: 'sekhmet', href: '/docs/tools/sekhmet' }],
   },
-  '/amanirenas': {
+  '/docs/tools/amanirenas': {
     h1: 'amanirenas',
     lead: 'Offline mobile app security assessment from the terminal. Analyze app packages (IPA/APK/AAB) for hardcoded secrets, weak cryptography, insecure endpoint usage and WebView posture, without a device, an emulator or live runtime access.',
     sections: [
@@ -1085,9 +1082,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'imhotep', href: '/imhotep' }],
+    links: [{ label: 'imhotep', href: '/docs/tools/imhotep' }],
   },
-  '/sundiata': {
+  '/docs/tools/sundiata': {
     h1: 'sundiata',
     lead: 'Identity & access security assessment for Windows Active Directory from the terminal. Identity discovery, account posture, password policy evaluation and sensitive group membership checks: credentials are redacted at collection time and never stored.',
     sections: [
@@ -1116,9 +1113,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'timbuktu', href: '/timbuktu' }],
+    links: [{ label: 'timbuktu', href: '/docs/tools/timbuktu' }],
   },
-  '/timbuktu': {
+  '/docs/tools/timbuktu': {
     h1: 'timbuktu',
     lead: 'Incident response and digital forensics from the terminal. Analyze offline case data: source integrity, artifact identification, filesystem lifecycle, memory postmortems, log analysis and evidence-backed timelines.',
     sections: [
@@ -1147,9 +1144,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'kush', href: '/kush' }],
+    links: [{ label: 'kush', href: '/docs/tools/kush' }],
   },
-  '/kush': {
+  '/docs/tools/kush': {
     h1: 'kush',
     lead: 'Offline malware sample analysis from the terminal. Hash samples, extract metadata, analyze static posture and strings, surface network indicators and classify IOCs, without ever executing the sample on the developer host.',
     sections: [
@@ -1178,9 +1175,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'sundiata', href: '/sundiata' }],
+    links: [{ label: 'sundiata', href: '/docs/tools/sundiata' }],
   },
-  '/imhotep': {
+  '/docs/tools/imhotep': {
     h1: 'imhotep',
     lead: 'Offline cloud snapshot analysis from the terminal. Analyze recorded cloud snapshots for IAM posture, storage exposure, network exposure, container posture and misconfigurations, without touching live provider APIs.',
     sections: [
@@ -1209,9 +1206,9 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         ],
       },
     ],
-    links: [{ label: 'amanirenas', href: '/amanirenas' }],
+    links: [{ label: 'amanirenas', href: '/docs/tools/amanirenas' }],
   },
-  '/shaka': {
+  '/docs/tools/shaka': {
     h1: 'shaka',
     lead: 'Windows & Microsoft Active Directory security assessment from the terminal. Domain discovery, directory enumeration, relationship graphs, privilege analysis and evidence-driven findings with an offline simulator.',
     sections: [
@@ -1248,11 +1245,11 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'aksum', href: '/aksum' },
-      { label: 'nzinga', href: '/nzinga' },
+      { label: 'aksum', href: '/docs/tools/aksum' },
+      { label: 'nzinga', href: '/docs/tools/nzinga' },
     ],
   },
-  '/nzinga': {
+  '/docs/tools/nzinga': {
     h1: 'nzinga',
     lead: 'Authorized open-source intelligence from the terminal. Public-source collection, cross-source correlation, and evidence-backed reporting with an offline simulator.',
     sections: [
@@ -1288,11 +1285,11 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'anansi', href: '/anansi' },
-      { label: 'toha3ee', href: '/toha3ee' },
+      { label: 'anansi', href: '/docs/tools/anansi' },
+      { label: 'toha3ee', href: '/docs/tools/toha3ee' },
     ],
   },
-  '/amina': {
+  '/docs/tools/amina': {
     h1: 'amina',
     lead: 'Operational security and host exposure assessment: identity disclosure, remote-access exposure, software provenance, credential material and OS hardening.',
     sections: [
@@ -1315,7 +1312,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'anansi', href: '/anansi' },
+      { label: 'anansi', href: '/docs/tools/anansi' },
       { label: 'qyvora-common', href: '/qyvora-common' },
     ],
   },
@@ -1350,35 +1347,15 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
       { label: 'Learn', href: '/learn' },
-      { label: 'anansi', href: '/anansi' },
+      { label: 'anansi', href: '/docs/tools/anansi' },
       { label: 'Leaderboard', href: '/leaderboard' },
     ],
   },
-  '/team': {
+  '/about/team': {
     title: 'Team | QYVORA',
-    description: 'Meet the QYVORA leadership team building Africa\'s offensive security platform.',
-    h1: 'Our Team',
-    lead: 'The QYVORA leadership team building Africa\'s offensive security platform.',
-    sections: [
-      {
-        heading: 'Leadership',
-        bullets: [
-          'CEO - Chief Executive Officer',
-          'COO - Chief Operating Officer',
-          'CMO - Chief Marketing Officer',
-        ],
-      },
-    ],
-    links: [
-      { label: 'Leadership', href: '/leadership' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
-  '/leadership': {
-    title: 'Leadership | QYVORA',
-    description: 'QYVORA\'s founding and executive leadership team driving the company\'s vision and operations.',
+    description: 'Meet the QYVORA leadership and team building Africa\'s offensive security ecosystem.',
     h1: 'Founding & Executive Team',
     lead: 'The founding and executive leaders steering QYVORA across Africa\'s cybersecurity landscape.',
     sections: [
@@ -1392,7 +1369,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'Full Team Directory', href: '/team' },
+      { label: 'Full Team Directory', href: '/about/team' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -1407,7 +1384,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
         body: 'Operators earn CP through bootcamp phases, content labs, attack labs, and competitive events. The leaderboard ranks them by total CP earned.',
       },
     ],
-    links: [{ label: 'Zero Day Market', href: '/zero-day-market' }],
+    links: [{ label: 'Zero Day Market', href: '/market' }],
   },
   '/faq': {
     title: 'FAQ | QYVORA',
@@ -1430,8 +1407,8 @@ const routeContent: Partial<Record<string, RouteContent>> = {
       },
     ],
     links: [
-      { label: 'QOSE', href: '/qose' },
-      { label: 'Hacker Protocol Bootcamp', href: '/hpb' },
+      { label: 'QOSE', href: '/learn/qose' },
+      { label: 'Hacker Protocol Bootcamp', href: '/learn/hpb' },
       { label: 'Credentials', href: '/credentials' },
       { label: 'Contact', href: '/contact' },
     ],
@@ -1502,7 +1479,7 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
     links: [
       { label: 'Verify a credential', href: '/verify' },
-      { label: 'QOSE', href: '/qose' },
+      { label: 'QOSE', href: '/learn/qose' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -1615,6 +1592,53 @@ const routeContent: Partial<Record<string, RouteContent>> = {
     ],
   },
 };
+
+// Ensure every registry tool has prerendered body content at both its docs
+// route and its marketing landing route, even when no bespoke copy exists yet.
+for (const tool of TOOLS) {
+  if (!routeContent[tool.path]) {
+    routeContent[tool.path] = {
+      h1: tool.displayName,
+      lead: `${tool.name}: ${tool.summary}`,
+      sections: [
+        {
+          heading: 'Overview',
+          body: tool.summary,
+        },
+        {
+          heading: 'Get started',
+          bullets: [
+            `Read the ${tool.displayName} documentation for install and usage.`,
+            'Every tool is open source and ships with a deterministic offline simulation where available.',
+          ],
+        },
+      ],
+      links: [
+        { label: `${tool.displayName} documentation`, href: tool.path },
+        { label: 'All tools', href: '/tools' },
+      ],
+    };
+  }
+
+  const landing = `/tools/${tool.slug}`;
+  if (!routeContent[landing]) {
+    routeContent[landing] = {
+      h1: tool.displayName,
+      lead: `${tool.summary} Read the documentation, install guide, and command reference.`,
+      sections: [
+        { heading: 'Overview', body: tool.summary },
+        {
+          heading: 'Documentation',
+          body: `Full install, configuration, and usage reference for ${tool.displayName}.`,
+        },
+      ],
+      links: [
+        { label: `${tool.displayName} documentation`, href: tool.path },
+        { label: 'All tools', href: '/tools' },
+      ],
+    };
+  }
+}
 
 function renderBody(content: RouteContent): string {
   const sections = (content.sections || [])

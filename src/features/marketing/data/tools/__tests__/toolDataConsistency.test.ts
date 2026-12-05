@@ -33,7 +33,7 @@ describe('active tool data consistency', () => {
     expect(new Set(TOOLS.map((tool) => tool.name)).size).toBe(TOOLS.length);
     for (const tool of TOOLS) {
       expect(docFor(tool.slug).slug).toBe(tool.slug);
-      expect(tool.path).toBe(`/${tool.slug}`);
+      expect(tool.path).toBe(`/docs/tools/${tool.slug}`);
     }
   });
 

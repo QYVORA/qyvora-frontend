@@ -43,8 +43,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
         answer:
           'Start with the Hacker Protocol Bootcamp if you are new to security. QOSE begins where HPB ends, so it is the next step after HPB or equivalent foundational experience.',
         links: [
-          { label: 'Hacker Protocol Bootcamp', to: '/hpb' },
-          { label: 'QOSE', to: '/qose' },
+          { label: 'Hacker Protocol Bootcamp', to: '/learn/hpb' },
+          { label: 'QOSE', to: '/learn/qose' },
         ],
       },
       {
@@ -79,14 +79,14 @@ export const FAQ_GROUPS: FaqGroup[] = [
         question: 'Is the Hacker Protocol Bootcamp free?',
         answer:
           'Yes. HPB is free. It runs for six weeks across five modules and nineteen rooms, with live sessions, labs, assignments and a CTF.',
-        links: [{ label: 'See the HPB curriculum', to: '/hpb' }],
+        links: [{ label: 'See the HPB curriculum', to: '/learn/hpb' }],
       },
       {
         id: 'hpb-enrol',
         question: 'How do I enrol in HPB?',
         answer:
           'Open the HPB page and choose “Enroll now”. The enrollment dialog takes you to the platform registration flow, and the community group carries the schedule and session links.',
-        links: [{ label: 'Go to HPB', to: '/hpb' }],
+        links: [{ label: 'Go to HPB', to: '/learn/hpb' }],
       },
       {
         id: 'qose-dates',
@@ -115,8 +115,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
         answer:
           'You can join with equivalent grounding in the Linux terminal, networking, scripting, reconnaissance, web security, OSINT and basic privilege escalation. If you are starting from zero, take HPB first.',
         links: [
-          { label: 'Start with HPB', to: '/hpb' },
-          { label: 'QOSE requirements', to: '/qose' },
+          { label: 'Start with HPB', to: '/learn/hpb' },
+          { label: 'QOSE requirements', to: '/learn/qose' },
         ],
       },
       {

@@ -127,7 +127,7 @@ export interface LandingToolsResearchTile {
 
 export const LANDING_TOOLS_RESEARCH_TILES: LandingToolsResearchTile[] = [
   { key: 'tools', to: '/tools', cta: 'Browse the tools' },
-  { key: 'research', to: '/blogs', cta: 'Read the research' },
+  { key: 'research', to: '/blog', cta: 'Read the research' },
 ];
 
 export interface LandingToolsResearchCopy {

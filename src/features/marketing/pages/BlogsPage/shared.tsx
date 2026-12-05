@@ -12,7 +12,7 @@ export const Section = ({ children }: { children: React.ReactNode }) => (
 export { Heading, SubHeading } from '@/shared/components/courses/markdown/typography';
 
 export const Body = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-sm md:text-base text-text-secondary font-mono leading-[2] md:leading-[2.2] mb-6 md:mb-8 last:mb-0">
+  <p className="text-sm md:text-base text-text-secondary font-sans leading-[2] md:leading-[2.2] mb-6 md:mb-8 last:mb-0">
     {children}
   </p>
 );
@@ -31,8 +31,8 @@ export const PhaseCard = ({ icon: Icon, name, desc }: { icon: React.ElementType;
       <Icon size={20} className="text-accent" />
     </div>
     <div className="min-w-0">
-      <div className="mb-1 text-sm font-bold uppercase tracking-wider text-text-primary">{name}</div>
-      <div className="break-words text-xs font-mono leading-relaxed text-text-secondary">{desc}</div>
+      <div className="mb-1 text-base font-bold text-text-primary">{name}</div>
+      <div className="break-words text-sm font-sans leading-7 text-text-secondary">{desc}</div>
     </div>
   </Card>
 );
@@ -42,8 +42,8 @@ export const FeatureCard = ({ icon: Icon, title, desc }: { icon: React.ElementTy
     <div className="flex items-start gap-4">
       <Icon size={24} className="mt-1 shrink-0 text-accent" />
       <div className="min-w-0">
-        <h3 className="mb-2 break-words text-base md:text-lg font-bold uppercase tracking-wider text-text-primary md:mb-3">{title}</h3>
-        <p className="text-xs md:text-sm font-mono text-text-secondary leading-[2] md:leading-[2.2]">
+        <h3 className="mb-2 break-words text-base font-bold text-text-primary md:mb-3 md:text-lg">{title}</h3>
+        <p className="text-sm font-sans leading-7 text-text-secondary md:text-base md:leading-8">
           {desc}
         </p>
       </div>
@@ -52,7 +52,7 @@ export const FeatureCard = ({ icon: Icon, title, desc }: { icon: React.ElementTy
 );
 
 export const BulletList = ({ items }: { items: { icon: React.ReactNode; text: React.ReactNode }[] }) => (
-  <ul className="space-y-4 md:space-y-5 my-8 md:my-10 text-sm md:text-base font-mono text-text-secondary leading-[2] md:leading-[2.2]">
+  <ul className="space-y-4 md:space-y-5 my-8 md:my-10 text-sm md:text-base font-sans text-text-secondary leading-[2] md:leading-[2.2]">
     {(items).map((item, i) => (
       <li key={i} className="flex items-start gap-3 md:gap-4">
         <span className="mt-0.5 shrink-0">{item.icon}</span>

@@ -141,6 +141,11 @@ const TARGET_FILES = [
   'src/shared/components/RelatedContentSection.tsx',
   'src/shared/components/RelatedContent.tsx',
   'src/features/marketing/pages/BlogsPage/BlogPostPage.tsx',
+  'src/features/marketing/pages/BlogsPage/shared.tsx',
+  'src/features/marketing/pages/BlogsPage/AnansiCliBlog.tsx',
+  'src/features/marketing/pages/BlogsPage/FutureCybersecurityAfricaBlog.tsx',
+  'src/features/marketing/pages/BlogsPage/HackerProtocolBootcampBlog.tsx',
+  'src/features/marketing/pages/BlogsPage/Hpb2026CaseStudy.tsx',
   'src/features/marketing/components/services/ServiceDetailPage.tsx',
   'src/features/marketing/pages/public/SimulationPage.tsx',
 ];

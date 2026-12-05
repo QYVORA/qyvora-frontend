@@ -48,3 +48,103 @@ Branch: `public-ia-restructure` (from `master`)
 - Subdomain redirects must move to apex 301s and cover all paths; docs subdomain needs `/` and `/*` rules.
 - `DocsIndexPage.tsx` currently has 4 lint warnings; fix when touched.
 - `public/sitemap.xml` is static now; Phase 1 must switch to generated sitemap from manifest.
+
+## Phase 1 — Route manifest and SEO generation
+
+### Changes
+- Added `src/shared/config/publicRoutes.ts` as the single public route manifest:
+  `id`, `path`, `template`, `shell`, `navGroup`, `navLabel`, indexability, SEO, sitemap
+  hints, and category. Tool docs (`/docs/tools/:slug`) and tool landings (`/tools/:slug`)
+  are generated from a single 15-tool slug list.
+- Added `scripts/generate-public-route-manifest.mjs`, which transpiles the manifest and
+  writes `src/shared/config/indexableRoutes.json`.
+- `src/shared/config/indexableRoutes.ts` now derives `ROUTES`, `PATHS`, and
+  `NON_INDEXABLE_PUBLIC_ROUTES` from the manifest instead of hand-maintained arrays.
+- `src/shared/config/routes.ts`: `toolRoute()` now returns `/docs/tools/<slug>`; added
+  `toolLandingRoute()`; moved public path constants to the target IA.
+- `package.json`: `generate:seo` now runs `generate:manifest` first, so
+  `indexableRoutes.json`, `public/sitemap.xml`, and `public/llms.txt` are always
+  regenerated from the same source during `prebuild`.
+- `src/prerender.tsx` and `src/features/marketing/content/sitemapData.ts` consume the
+  new paths; tool body content is generated for every registry tool at both `/tools/:slug`
+  and `/docs/tools/:slug`.
+
+### Verification
+- Manifest = 73 indexable routes (tool docs and tool landings included).
+- `public/sitemap.xml` and `public/llms.txt` regenerated from the manifest.
+
+## Phase 2 — Route moves and redirects
+
+### Changes
+- `src/app/router.tsx` mounts the new IA: learning under `/learn`, docs hub `/docs` in
+  `PublicShell`, per-tool docs `/docs/tools/:slug` in `DocsShell`, tool landings at
+  `/tools/:slug`, blog `/blog`, market `/market`, AI `/ai`, team `/about/team`.
+- Added `src/shared/config/publicRedirects.ts` with client-side fallbacks for legacy paths.
+- `public/_redirects` now carries 301s for all moved routes, all 15 tool docs, and
+  dormant apex `301!` rules for the `chain.`, `status.`, `ai.`, and `docs.` hosts.
+- `/qose/payment/callback` remains a live alias because the backend still generates it;
+  the canonical QOSE return is `/learn/qose/payment/callback`.
+- Fixed a bulk-replacement regression in the simulation catalogue: `sim.slug` is
+  `/learn/simulations/<slug>` and `getSimulationBySlug()` now matches that form.
+
+## Phase 3 — Shared catalog templates
+
+### Changes
+- Added `src/shared/components/catalog/CatalogCard.tsx` (reuses the Card/design-system
+  treatment: surface, border, logo/media area, tag, description, CTA, focus ring).
+- Migrated `ToolsIndexPage.tsx` and `DocsIndexPage.tsx` to `PublicHeroBand` +
+  `CatalogCard` + `FinalCtaCard`.
+- Removed the old DocsIndex lint warnings; docs cards now read `doc.summary` safely.
+
+## Phase 4 — New and upgraded pages
+
+### Changes
+- Added `src/features/marketing/pages/public/ToolLandingPage.tsx`: generated-style landing
+  for all 15 tools (hero mark, capabilities, related tools, docs CTA).
+- `/learn` hub (`LearnPage.tsx`) links to the moved HPB/QOSE/simulations/CyberPoints routes.
+- `/about/team` merges the team directory and leadership framing; `/team` and `/leadership`
+  redirect there. Added a `FinalCtaCard`.
+- `/chain` uses the real `qyvora-chain-logo.webp` mark and adds a final CTA plus `/status`.
+- `/ai` is the canonical QYVORA AI page; `/beta` and `/beta/qyvora-ai` redirect to it.
+- `/docs` is a public hub; individual tool docs remain in the docs shell.
+
+## Phase 5 — Navigation, SEO, and documentation
+
+### Changes
+- `publicNav.ts` / `PublicNavigation.tsx`: AI entry now uses the QYVORA AI logo and the
+  label `QYVORA AI` (no “Beta”), blog nav label is `Blog`.
+- `src/shared/seo/schema.ts`: breadcrumb labels updated for `/learn/*`, `/blog`,
+  `/market`, `/about/team`, and `/docs/tools/*`; blog `@id` now `/blog/<slug>`.
+- `src/shared/seo/toolSeoForPrerender.ts` resolves `/docs/tools/<slug>` and
+  `/tools/<slug>` (previously assumed a bare `/<slug>` path).
+- `docs/ROUTING.md` documents the new route table and legacy aliases.
+- Added dated notes to
+  `knowledge/qyvora-docs/00-company-records/SUBDOMAINS.md` and
+  `DOMAIN-AND-URL-RECORD.md` recording the 2026-12-05 public IA change.
+
+## Phase 6 — Verification
+
+### Automated
+- `npm run lint`: PASS (0 errors, 0 warnings).
+- `npm run test`: PASS (201 test files; 1033 passed, 1 skipped).
+- `npm run build`: PASS (Vite build + prerender; 73 prerendered pages).
+
+### Manual checklist (for a human in a browser)
+- [ ] `/` nav shows Learn, Services, Tools, QYVORA AI, Blog, Resources, About with no
+      “Beta” label; QYVORA AI uses the logo, desktop dropdowns and mobile menu both work.
+- [ ] Legacy paths 301/redirect: `/hpb`, `/qose`, `/simulations`, `/blogs`, `/team`,
+      `/leadership`, `/zero-day-market`, `/beta`, and `/<tool>` (15 tools).
+- [ ] `/tools` and `/tools/:slug` render catalog landings; `/docs` renders the public hub.
+- [ ] `/docs/tools/:slug` renders inside the docs shell with correct title/canonical.
+- [ ] `/learn/simulations` and `/learn/simulations/terminal|network-visualizer` render.
+- [ ] `/blog` and `/blog/:slug` render; `/market`, `/ai`, `/chain`, `/status`, `/about/team`
+      render with hero + final CTA.
+- [ ] 360px mobile: nav menu, catalog grids, and CTAs do not overflow.
+
+## Backend follow-ups (report only, no backend edits)
+
+- `core/qyvora-backend/src/modules/qose/services/qose-public.service.ts` builds the
+  callback as `${frontend}/qose/payment/callback`; the canonical public return is now
+  `/learn/qose/payment/callback` (legacy alias still works).
+- `core/qyvora-backend/.env.example` and `docs/PAYSTACK.md` / `API_REFERENCE.md` still
+  reference the old QOSE callback URL.

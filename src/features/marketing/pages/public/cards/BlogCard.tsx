@@ -10,7 +10,7 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => (
-  <Card as="article" to={`/blogs/${post.slug}`} className="group flex h-full min-w-0 flex-col overflow-hidden">
+  <Card as="article" to={`/blog/${post.slug}`} className="group flex h-full min-w-0 flex-col overflow-hidden">
     {post.image && (
       <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-border/50 bg-accent/5">
         <AuthImage

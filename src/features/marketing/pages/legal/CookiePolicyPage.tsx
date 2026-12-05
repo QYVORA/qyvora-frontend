@@ -2,7 +2,7 @@ import React from 'react';
 import SEO from '@/shared/components/SEO';
 import CookiePreferencesButton from '@/shared/components/ui/CookiePreferencesButton';
 import LegalDocumentPage from './LegalDocumentPage';
-import { cookiePolicy } from './content/cookiePolicy';
+import { cookiePolicy } from './content/cookies';
 
 const CookiePolicyPage: React.FC = () => (
   <>

@@ -626,7 +626,7 @@ const QoseRegistrationPage = () => {
             </Card>
 
             <div>
-              <Button variant="ghost" size="sm" onClick={() => navigate('/qose')}>
+              <Button variant="ghost" size="sm" onClick={() => navigate('/learn/qose')}>
                 View programme details
               </Button>
             </div>

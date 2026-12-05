@@ -10,71 +10,84 @@ Africa’s offensive security platform: bootcamps, labs and enterprise penetrati
 
 ## Learning
 
-- Hacker Protocol Bootcamp: https://qyvora.org/hpb
+- Hacker Protocol Bootcamp: https://qyvora.org/learn/hpb
 - Learn: https://qyvora.org/learn
-- Simulations: https://qyvora.org/simulations
-- Browser terminal: https://qyvora.org/simulations/terminal
-- Network visualizer: https://qyvora.org/simulations/network-visualizer
-- Offensive Security Engineer Bootcamp: https://qyvora.org/qose
-- CyberPoints: https://qyvora.org/cp
+- Simulations: https://qyvora.org/learn/simulations
+- Browser terminal: https://qyvora.org/learn/simulations/terminal
+- Network visualizer: https://qyvora.org/learn/simulations/network-visualizer
+- QOSE bootcamp: https://qyvora.org/learn/qose
 
 ## Services
 
 - Security services: https://qyvora.org/services
-- Basic web application penetration testing: https://qyvora.org/services/basic-web-application-pentest
-- Standard web application penetration testing: https://qyvora.org/services/standard-web-application-pentest
-- Employee cybersecurity bootcamp: https://qyvora.org/services/employee-cybersecurity-bootcamp
+- Basic web app pentest: https://qyvora.org/services/basic-web-application-pentest
+- Standard web app pentest: https://qyvora.org/services/standard-web-application-pentest
+- Employee security bootcamp: https://qyvora.org/services/employee-cybersecurity-bootcamp
 
 ## Blog
 
-- Blog: https://qyvora.org/blogs
-- HPB 2026 cohort case study: https://qyvora.org/blogs/hpb-2026-cohort-case-study
-- Hacker Protocol Bootcamp: https://qyvora.org/blogs/hacker-protocol-bootcamp
-- Anansi CLI: https://qyvora.org/blogs/anansi-cli
-- Africa's cybersecurity ecosystem: https://qyvora.org/blogs/africa-cybersecurity-ecosystem
-- How attackers discover companies: https://qyvora.org/blogs/attackers-discover-companies
-- Africa needs cybersecurity professionals: https://qyvora.org/blogs/africa-needs-cybersecurity-professionals
-- Mapping attack surfaces: https://qyvora.org/blogs/mapping-attack-surfaces
-- The future of cybersecurity in Africa: https://qyvora.org/blogs/future-cybersecurity-africa
+- Blog: https://qyvora.org/blog
+- HPB 2026 cohort case study: https://qyvora.org/blog/hpb-2026-cohort-case-study
+- Hacker Protocol Bootcamp: https://qyvora.org/blog/hacker-protocol-bootcamp
+- Anansi CLI: https://qyvora.org/blog/anansi-cli
+- Africa's cybersecurity ecosystem: https://qyvora.org/blog/africa-cybersecurity-ecosystem
+- How attackers discover companies: https://qyvora.org/blog/attackers-discover-companies
+- Africa needs cybersecurity professionals: https://qyvora.org/blog/africa-needs-cybersecurity-professionals
+- Mapping attack surfaces: https://qyvora.org/blog/mapping-attack-surfaces
+- Future of cybersecurity in Africa: https://qyvora.org/blog/future-cybersecurity-africa
 
 ## Utilities
 
 - Open-source tools: https://qyvora.org/tools
 - Technical documentation: https://qyvora.org/docs
-- Beta: https://qyvora.org/beta
-- QYVORA AI beta: https://qyvora.org/beta/qyvora-ai
-- Zero Day Market: https://qyvora.org/zero-day-market
+- QYVORA AI beta: https://qyvora.org/ai
+- Zero-day market: https://qyvora.org/market
 - Leaderboard: https://qyvora.org/leaderboard
-- FAQ: https://qyvora.org/faq
-- Cheat sheets and resources: https://qyvora.org/resources
-- Tool changelog: https://qyvora.org/changelog
-- Credentials: https://qyvora.org/credentials
+- Resources: https://qyvora.org/resources
+- Changelog: https://qyvora.org/changelog
 - System status: https://qyvora.org/status
 - QYVORA Chain: https://qyvora.org/chain
-- Human-readable sitemap: https://qyvora.org/sitemap
+- Sitemap: https://qyvora.org/sitemap
+- CyberPoints: https://qyvora.org/cp
 
 ## Open-source tools
 
-- toha3ee: https://qyvora.org/toha3ee
-- anansi: https://qyvora.org/anansi
-- jabari: https://qyvora.org/jabari
-- aksum: https://qyvora.org/aksum
-- shaka: https://qyvora.org/shaka
-- nzinga: https://qyvora.org/nzinga
-- sekhmet: https://qyvora.org/sekhmet
-- mansa: https://qyvora.org/mansa
-- amanirenas: https://qyvora.org/amanirenas
-- sundiata: https://qyvora.org/sundiata
-- timbuktu: https://qyvora.org/timbuktu
-- kush: https://qyvora.org/kush
-- imhotep: https://qyvora.org/imhotep
-- qyvora-common: https://qyvora.org/qyvora-common
-- amina: https://qyvora.org/amina
+- ANANSI: https://qyvora.org/tools/anansi
+- Toha3ee: https://qyvora.org/tools/toha3ee
+- Jabari: https://qyvora.org/tools/jabari
+- Aksum: https://qyvora.org/tools/aksum
+- Shaka: https://qyvora.org/tools/shaka
+- NZINGA: https://qyvora.org/tools/nzinga
+- Sekhmet: https://qyvora.org/tools/sekhmet
+- Mansa: https://qyvora.org/tools/mansa
+- Amanirenas: https://qyvora.org/tools/amanirenas
+- Amina: https://qyvora.org/tools/amina
+- Sundiata: https://qyvora.org/tools/sundiata
+- Timbuktu: https://qyvora.org/tools/timbuktu
+- Kush: https://qyvora.org/tools/kush
+- Imhotep: https://qyvora.org/tools/imhotep
+- QYVORA Common: https://qyvora.org/tools/qyvora-common
+- ANANSI docs: https://qyvora.org/docs/tools/anansi
+- Toha3ee docs: https://qyvora.org/docs/tools/toha3ee
+- Jabari docs: https://qyvora.org/docs/tools/jabari
+- Aksum docs: https://qyvora.org/docs/tools/aksum
+- Shaka docs: https://qyvora.org/docs/tools/shaka
+- Nzinga docs: https://qyvora.org/docs/tools/nzinga
+- Sekhmet docs: https://qyvora.org/docs/tools/sekhmet
+- Mansa docs: https://qyvora.org/docs/tools/mansa
+- Amanirenas docs: https://qyvora.org/docs/tools/amanirenas
+- Amina docs: https://qyvora.org/docs/tools/amina
+- Sundiata docs: https://qyvora.org/docs/tools/sundiata
+- Timbuktu docs: https://qyvora.org/docs/tools/timbuktu
+- Kush docs: https://qyvora.org/docs/tools/kush
+- Imhotep docs: https://qyvora.org/docs/tools/imhotep
+- QYVORA Common docs: https://qyvora.org/docs/tools/qyvora-common
 
 ## Company
 
-- Team: https://qyvora.org/team
-- Leadership: https://qyvora.org/leadership
+- Team: https://qyvora.org/about/team
+- FAQ: https://qyvora.org/faq
+- Credentials: https://qyvora.org/credentials
 - About: https://qyvora.org/about
 - Contact: https://qyvora.org/contact
 

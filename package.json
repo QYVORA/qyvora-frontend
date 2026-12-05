@@ -9,7 +9,7 @@
     "build": "vite build",
     "build:debug": "VITE_ENABLE_SOURCEMAPS=true npm run build",
     "prebuild": "npm run generate:seo",
-    "generate:seo": "node scripts/generate-seo-assets.mjs",
+    "generate:seo": "npm run generate:manifest && node scripts/generate-seo-assets.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "eslint . --ext .js,.jsx,.cjs,.ts,.tsx",
@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "icons:pwa": "node scripts/generate-pwa-icons.mjs",
     "icons:favicon": "node scripts/generate-favicon.mjs",
-    "og:image": "node scripts/generate-og-image.mjs"
+    "og:image": "node scripts/generate-og-image.mjs",
+    "generate:manifest": "node scripts/generate-public-route-manifest.mjs"
   },
   "dependencies": {
     "@fontsource/ubuntu": "^5.3.0",

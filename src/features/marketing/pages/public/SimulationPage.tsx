@@ -22,7 +22,7 @@ const SimulationPage = () => {
   const [demoError, setDemoError] = useState<string | null>(null);
 
   const sim = getSimulationBySlug(slug);
-  if (!sim) return <Navigate to="/simulations" replace />;
+  if (!sim) return <Navigate to="/learn/simulations" replace />;
 
   // Sibling simulations for the related-content listing at the page bottom.
   const otherSimulations = SIMULATIONS.filter((s) => s.id !== sim.id).map((s) => ({
@@ -60,7 +60,7 @@ const SimulationPage = () => {
                   {"Start Training"}
                 </Button>
                 <Button
-                  to="/simulations"
+                  to="/learn/simulations"
                   variant="secondary"
                   icon={<ArrowLeft className="h-4 w-4" />}
                 >
@@ -171,7 +171,7 @@ const SimulationPage = () => {
                 primaryLabel="Start training"
                 primaryHref="/register"
                 secondaryLabel="Browse simulations"
-                secondaryHref="/simulations"
+                secondaryHref="/learn/simulations"
               />
             </div>
           </div>

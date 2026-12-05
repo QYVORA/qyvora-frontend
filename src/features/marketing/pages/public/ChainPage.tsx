@@ -6,8 +6,10 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
+import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import request from '@/core/services/request';
 import { asArray, asRecord } from '@/shared/utils/safeData';
+import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
 
 type ServiceStatus = 'operational' | 'degraded' | 'outage' | 'unknown';
 
@@ -73,6 +75,7 @@ const ChainPage: React.FC = () => {
       <PublicHeroBand
         id="hero"
         kicker="QYVORA platform"
+        mark={<img src={chainLogo} alt="QYVORA Chain logo" className="h-14 w-14 object-contain sm:h-16 sm:w-16" />}
         title="QYVORA Chain"
         description="A tamper-evident ledger that records important learning milestones and CyberPoints activity across QYVORA."
         actions={(
@@ -126,7 +129,7 @@ const ChainPage: React.FC = () => {
                 </div>
               </div>
             ) : null}
-            <a href="https://status.qyvora.org" className="mt-auto inline-flex min-h-11 items-center text-sm font-bold text-accent hover:text-text-primary">
+            <a href="/status" className="mt-auto inline-flex min-h-11 items-center text-sm font-bold text-accent hover:text-text-primary">
               View full QYVORA system status
             </a>
           </Card>
@@ -152,6 +155,16 @@ const ChainPage: React.FC = () => {
         <p className="type-label mt-8 max-w-3xl text-text-muted">
           This page provides a high-level overview and service health. It does not expose personal account histories, balances, validator credentials, or the chain write interface.
         </p>
+        <div className="mt-14">
+          <FinalCtaCard
+            title="Need the full platform picture?"
+            description="Check system status or explore the QYVORA platform."
+            primaryLabel="View system status"
+            primaryHref="/status"
+            secondaryLabel="Explore tools"
+            secondaryHref="/tools"
+          />
+        </div>
       </PublicContainer>
     </div>
   );

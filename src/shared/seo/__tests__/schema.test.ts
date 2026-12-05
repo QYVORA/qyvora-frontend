@@ -18,30 +18,32 @@ describe('buildAutoBreadcrumbs', () => {
   });
 
   it('builds a trail for top-level routes', () => {
-    expect(buildAutoBreadcrumbs('/blogs')).toEqual([
+    expect(buildAutoBreadcrumbs('/blog')).toEqual([
       { name: 'Home', item: '/' },
-      { name: 'Blogs', item: '/blogs' },
+      { name: 'Blog', item: '/blog' },
     ]);
     expect(buildAutoBreadcrumbs('/learn')).toEqual([
       { name: 'Home', item: '/' },
       { name: 'Learn', item: '/learn' },
     ]);
-    expect(buildAutoBreadcrumbs('/hpb')).toEqual([
+    expect(buildAutoBreadcrumbs('/learn/hpb')).toEqual([
       { name: 'Home', item: '/' },
-      { name: 'Hacker Protocol Bootcamp', item: '/hpb' },
+      { name: 'Learn', item: '/learn' },
+      { name: 'Hacker Protocol Bootcamp', item: '/learn/hpb' },
     ]);
   });
 
   it('uses the leaf label for child routes', () => {
-    expect(buildAutoBreadcrumbs('/blogs/anansi-cli', 'Anansi CLI: Attack Surface Intelligence')).toEqual([
+    expect(buildAutoBreadcrumbs('/blog/anansi-cli', 'Anansi CLI: Attack Surface Intelligence')).toEqual([
       { name: 'Home', item: '/' },
-      { name: 'Blogs', item: '/blogs' },
-      { name: 'Anansi CLI: Attack Surface Intelligence', item: '/blogs/anansi-cli' },
+      { name: 'Blog', item: '/blog' },
+      { name: 'Anansi CLI: Attack Surface Intelligence', item: '/blog/anansi-cli' },
     ]);
-    expect(buildAutoBreadcrumbs('/simulations/terminal', 'Browser Terminal')).toEqual([
+    expect(buildAutoBreadcrumbs('/learn/simulations/terminal', 'Browser Terminal')).toEqual([
       { name: 'Home', item: '/' },
-      { name: 'Simulations', item: '/simulations' },
-      { name: 'Browser Terminal', item: '/simulations/terminal' },
+      { name: 'Learn', item: '/learn' },
+      { name: 'Simulations', item: '/learn/simulations' },
+      { name: 'Browser Terminal', item: '/learn/simulations/terminal' },
     ]);
   });
 
@@ -88,7 +90,7 @@ describe('buildBlogPosting', () => {
     const schema = buildBlogPosting(post);
     expect(schema['@type']).toBe('BlogPosting');
     expect(schema.image).toEqual([`${SITE_URL}/assets/blog-anansi.webp`]);
-    expect(schema.mainEntityOfPage['@id']).toBe(`${SITE_URL}/blogs/anansi-cli`);
+    expect(schema.mainEntityOfPage['@id']).toBe(`${SITE_URL}/blog/anansi-cli`);
     expect(schema.author).toEqual({ '@type': 'Person', name: 'WSUITS6', alternateName: 'Alhassan Osman Wunpini' });
     expect(schema.keywords).toBe('Tooling, Recon');
     expect(schema.datePublished).toBe('2026-06-20');

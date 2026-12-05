@@ -13,7 +13,7 @@ describe('FinalCtaCard', () => {
           primaryLabel="Browse labs"
           primaryHref="/learn?tab=labs"
           secondaryLabel="See the beta download"
-          secondaryHref="/beta/qyvora-ai"
+          secondaryHref="/ai"
         />
       </MemoryRouter>,
     );
@@ -31,7 +31,7 @@ describe('FinalCtaCard', () => {
     expect(primary).toHaveAttribute('data-variant', 'primary');
     expect(screen.getByRole('link', { name: 'See the beta download' })).toHaveAttribute(
       'href',
-      '/beta/qyvora-ai',
+      '/ai',
     );
     expect(
       screen.getAllByRole('link').filter((link) => link.getAttribute('data-variant') === 'primary'),

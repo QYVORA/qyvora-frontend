@@ -36,14 +36,14 @@ export const ABOUT_NAME_MEANING_COPY: AboutNameMeaningCopy = {
 export const ABOUT_TILES: AboutTile[] = [
   {
     key: 'team',
-    to: '/team',
+    to: '/about/team',
     title: 'The team',
     desc: `Discover everyone working at ${SITE_CONFIG.brand.name} across leadership, security, and engineering.`,
     cta: 'Meet the team',
   },
   {
     key: 'leadership',
-    to: '/leadership',
+    to: '/about/team',
     title: 'Leadership',
     desc: `The five founding and executive leaders steering ${SITE_CONFIG.brand.name}'s mission and operations.`,
     cta: 'Meet the leadership',

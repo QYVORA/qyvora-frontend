@@ -27,24 +27,24 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-center gap-3 mb-4">
               <IconWarning size={20} className="text-danger" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Attacker Advantage</h3>
             </div>
-            <ul className="space-y-3 text-sm font-mono text-text-secondary leading-relaxed">
+            <ul className="space-y-3 text-sm font-sans text-text-secondary leading-relaxed">
               <li className="flex items-start gap-2">• AI-generated phishing emails with perfect grammar and context</li>
               <li className="flex items-start gap-2">• Automated vulnerability discovery at machine speed</li>
               <li className="flex items-start gap-2">• Deepfake audio and video for social engineering</li>
               <li className="flex items-start gap-2">• Adaptive malware that evades signature detection</li>
             </ul>
           </div>
-          <div className="p-6 rounded-xl border border-accent/10 bg-accent/5">
+          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-center gap-3 mb-4">
               <IconShield size={20} className="text-accent" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Defender Advantage</h3>
             </div>
-            <ul className="space-y-3 text-sm font-mono text-text-secondary leading-relaxed">
+            <ul className="space-y-3 text-sm font-sans text-text-secondary leading-relaxed">
               <li className="flex items-start gap-2">• AI-powered SOC triage that filters 99% of false positives</li>
               <li className="flex items-start gap-2">• Behavioural analytics detecting anomalies in real-time</li>
               <li className="flex items-start gap-2">• Automated incident response at machine speed</li>
@@ -202,7 +202,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
         <CTA
           title="Help Build the Future"
           desc="Whether you are a student, a professional, an investor, or an organisation, there is a role for you in building Africa's cybersecurity future. Start where you are, with what you have."
-          href="/hpb"
+          href="/learn/hpb"
           label="Get Involved"
         />
       </Section>

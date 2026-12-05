@@ -2,7 +2,6 @@ import React, { useId } from 'react';
 import { useParams } from 'react-router-dom';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
-import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 import {
   SYSTEM_STATUS_ACTION_ICONS,
@@ -11,12 +10,6 @@ import {
   type SystemStatusKey,
   normalizeSystemStatusKey,
 } from '@/shared/config/systemStatus';
-
-const TONE_CLASSES: Record<'default' | 'warning' | 'danger', string> = {
-  default: 'border-accent/30 bg-accent/5 text-accent',
-  warning: 'border-warning/30 bg-warning/5 text-warning',
-  danger: 'border-danger/30 bg-danger/5 text-danger',
-};
 
 interface SystemStatusPageProps {
   state: SystemStatusKey;
@@ -28,6 +21,7 @@ const SystemStatusPage: React.FC<SystemStatusPageProps> = ({ state, onRetry, seo
   const titleId = useId();
   const config = SYSTEM_STATUS_CONFIG[state];
   const StatusIcon = config.icon;
+  const isHttpStatus = /^\d{3}$/.test(state);
   const RetryIcon = SYSTEM_STATUS_ACTION_ICONS.retry;
   const OpenIcon = SYSTEM_STATUS_ACTION_ICONS.open;
 
@@ -72,41 +66,28 @@ const SystemStatusPage: React.FC<SystemStatusPageProps> = ({ state, onRetry, seo
         />
       )}
       <PublicContainer className="flex min-h-dvh items-center py-24 md:py-28 lg:py-32">
-        <div className="my-auto w-full">
-          <Card className="w-full rounded-2xl border-border-subtle p-6 md:p-10">
-            <div className="grid items-start gap-8 md:grid-cols-[1fr_auto]">
-              <div className="min-w-0">
-                <p className="text-tiny font-bold uppercase tracking-[0.12em] text-accent">
-                  {config.eyebrow}
-                </p>
-                <h1 id={titleId} className="type-h1 mt-2 text-text-primary">
-                  {config.title}
-                </h1>
-                <p className="type-body mt-4 text-text-secondary">{config.description}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  {renderAction(config.primary, true)}
-                  {config.secondary && renderAction(config.secondary, false)}
-                </div>
-              </div>
-              <div
-                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASSES[config.tone]}`}
-                aria-hidden="true"
-              >
-                <StatusIcon className="h-10 w-10" strokeWidth={1.5} />
-              </div>
+        <div className="my-auto grid w-full items-center gap-6 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-10 lg:gap-16">
+          <div className="min-w-0 border-b border-border-subtle pb-6 md:border-b-0 md:border-r md:pb-0 md:pr-8 lg:pr-12">
+            <p className={isHttpStatus
+              ? 'font-mono text-[clamp(5rem,18vw,15rem)] font-bold leading-[0.82] tracking-[-0.08em] tabular-nums text-text-primary'
+              : 'text-3xl font-bold leading-tight text-text-primary md:text-5xl'} aria-hidden="true">
+              {state}
+            </p>
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-accent">
+              <StatusIcon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+              <p className="text-tiny font-bold uppercase tracking-[0.12em]">{config.eyebrow}</p>
             </div>
-
-            {config.hints && config.hints.length > 0 && (
-              <div className="mt-8 grid gap-3 border-t border-border-subtle pt-6 sm:grid-cols-2">
-                {config.hints.map((hint) => (
-                  <div key={hint.title} className="rounded-md border border-border-subtle bg-bg p-4">
-                    <h2 className="text-sm font-bold text-text-primary">{hint.title}</h2>
-                    <p className="type-body-sm mt-2 text-text-secondary">{hint.description}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
+            <h1 id={titleId} className="type-h1 mt-3 text-text-primary">
+              {config.title}
+            </h1>
+            <p className="type-body mt-4 max-w-prose text-text-secondary">{config.description}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {renderAction(config.primary, true)}
+              {config.secondary && renderAction(config.secondary, false)}
+            </div>
+          </div>
         </div>
       </PublicContainer>
     </div>

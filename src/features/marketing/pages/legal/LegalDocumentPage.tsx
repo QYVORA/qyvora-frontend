@@ -39,15 +39,15 @@ const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({ doc, actions, rel
             actions={actions}
             metadata={
               <span className="type-meta inline-flex flex-wrap items-center gap-x-5 gap-y-2">
-                <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
+                <span className="text-tiny font-medium uppercase tracking-[0.08em] text-text-muted">
                   Effective{' '}
                   <span className="font-bold text-text-primary">{doc.effectiveDate}</span>
                 </span>
-                <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
+                <span className="text-tiny font-medium uppercase tracking-[0.08em] text-text-muted">
                   Updated{' '}
                   <span className="font-bold text-text-primary">{doc.lastUpdated}</span>
                 </span>
-                <span className="text-xs font-bold uppercase tracking-widest text-text-muted">
+                <span className="text-tiny font-medium uppercase tracking-[0.08em] text-text-muted">
                   Jurisdiction{' '}
                   <span className="font-bold text-text-primary">{doc.jurisdiction}</span>
                 </span>
@@ -59,31 +59,32 @@ const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({ doc, actions, rel
 
         <PublicContainer>
           <div className="mt-12 pb-12 md:mt-16 md:pb-16 lg:pb-20">
+            <div className="wc-prose">
             {doc.sections.map((section, idx) => (
               <section
                 key={idx}
                 id={`${doc.slug}-${idx + 1}`}
-                className="doc-anchor py-10 md:py-12"
+                className="doc-anchor border-t border-border-subtle py-8 md:py-10"
               >
-                <h2 className="flex items-baseline gap-4 text-xl font-semibold tracking-tight text-text-primary md:text-2xl">
-                  <span className="shrink-0 font-mono text-sm font-medium text-accent">
+                <h2 className="flex items-baseline gap-4 text-xl font-bold text-text-primary md:text-2xl">
+                  <span className="shrink-0 font-mono text-sm font-medium tabular-nums text-accent">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span>{section.title}</span>
                 </h2>
 
                 {section.body && (
-                  <p className="mt-5 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
+                  <p className="mt-4 text-base leading-7 text-text-secondary md:text-lg md:leading-8">
                     {section.body}
                   </p>
                 )}
 
                 {section.bullets.length > 0 && (
-                  <ul className="mt-5 flex max-w-[72ch] flex-col gap-3">
+                  <ul className="mt-4 flex flex-col gap-3">
                     {section.bullets.map((bullet, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-3 text-sm leading-7 text-text-secondary md:text-base md:leading-8"
+                        className="flex items-start gap-3 text-base leading-7 text-text-secondary md:text-lg md:leading-8"
                       >
                         <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                         <span>{bullet}</span>
@@ -93,6 +94,7 @@ const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({ doc, actions, rel
                 )}
               </section>
             ))}
+            </div>
 
             {related && related.length > 0 && (
               <nav aria-label="Related policies" className="mt-8 pt-2">

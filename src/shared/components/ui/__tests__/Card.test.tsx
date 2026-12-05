@@ -9,13 +9,13 @@ describe('Card', () => {
   it('forwards ariaLabel to router links', () => {
     render(
       <MemoryRouter>
-        <Card to="/beta" ariaLabel="Beta product discovery">
+        <Card to="/ai" ariaLabel="AI product discovery">
           Beta
         </Card>
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('link', { name: 'Beta product discovery' })).toHaveAttribute('href', '/beta');
+    expect(screen.getByRole('link', { name: 'AI product discovery' })).toHaveAttribute('href', '/ai');
   });
 
   it('forwards ariaLabel to anchor links', () => {

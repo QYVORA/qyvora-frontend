@@ -8,7 +8,7 @@ export const acceptableUsePolicy: LegalDocument = {
   kicker: 'Legal · Community',
   title: 'Acceptable Use & Community Guidelines',
   summary:
-    'The standards we expect from everyone using QYVORA\u2019s platform, labs, programmes, and community channels.',
+    'Rules for using QYVORA’s site, labs, bootcamps, and community spaces safely and respectfully.',
   effectiveDate: '5 November 2026',
   lastUpdated: 'November 2026',
   jurisdiction: 'Republic of Ghana',
@@ -25,10 +25,10 @@ export const acceptableUsePolicy: LegalDocument = {
     {
       title: 'Authorized use only',
       shortTitle: 'Authorization',
-      body: 'QYVORA teaches offensive security. That makes authorization non-negotiable.',
+      body: 'QYVORA teaches offensive security. You must have permission before testing any system.',
       bullets: [
         'Only test systems you own or have explicit, written permission to test.',
-        'Lab exercises must be performed only against the in-scope lab environment. Do not point lab tools at real third-party systems, public websites, or other learners.',
+        'Use lab exercises only on the systems listed in the lab instructions. Do not point lab tools at public websites, other people’s systems, or other learners.',
         'Do not use skills, tools, or knowledge from QYVORA to gain unauthorized access, cause damage, or commit any offence.',
         'Do not attack QYVORA infrastructure, other learners\u2019 accounts, or the credential registry.',
       ],
@@ -39,8 +39,8 @@ export const acceptableUsePolicy: LegalDocument = {
       body: 'The community works only if people can learn without being harassed, exposed, or undermined.',
       bullets: [
         'No harassment, threats, hate speech, discrimination, or targeted abuse.',
-        'No doxxing, sharing private information, or publishing someone\u2019s personal data without permission.',
-        'No sharing other learners\u2019 work, flags, solutions, or assessment answers in a way that undermines learning or assessment integrity.',
+        'Do not share someone’s private information or publish their personal data without permission. This is sometimes called doxxing.',
+        'Do not share another learner’s work, challenge answers, or solutions in a way that gives someone an unfair advantage in an assessment.',
         'No impersonation of QYVORA staff, instructors, moderators, or other learners.',
       ],
     },
@@ -50,12 +50,12 @@ export const acceptableUsePolicy: LegalDocument = {
       body: 'The following are not permitted on or through QYVORA services:',
       bullets: [
         'Illegal activity, malware distribution, extortion, fraud, or trafficking in stolen data or access.',
-        'Spam, unsolicited advertising, pyramid schemes, or repetitive low-value posting.',
-        'Scraping, automated crawling, or bulk data collection without written permission.',
-        'Circumventing access controls, paywalls, rate limits, or account restrictions.',
+        'Spam, unwanted advertising, pyramid schemes, or repeated off-topic posts.',
+        'Collecting large amounts of site data with scripts, without written permission.',
+        'Getting around access rules, payment requirements, request limits, or account restrictions.',
         'Sharing account credentials or allowing multiple people to use one account.',
-        'Uploading content that infringes intellectual property, privacy, or other rights.',
-        'Interfering with the platform, labs, or other learners\u2019 use, including denial-of-service activity.',
+        'Uploading content that violates copyright, privacy, or other people’s rights.',
+        'Disrupting the platform, labs, or other learners’ use. This includes flooding a service with traffic to make it unavailable.',
         'Using QYVORA tools or training in a way that violates the law or the rights of others.',
       ],
     },
@@ -73,7 +73,7 @@ export const acceptableUsePolicy: LegalDocument = {
     {
       title: 'Confidentiality and responsible disclosure',
       shortTitle: 'Disclosure',
-      body: 'If you discover a vulnerability in QYVORA systems, follow our Security and Responsible Disclosure policy. Do not test, exploit, or publish it without following that process.',
+      body: 'If you find a security weakness in QYVORA systems, follow our Security and Responsible Disclosure policy. Do not test it further or publish it outside that process.',
       bullets: [
         'Do not access, retain, or share other people\u2019s data beyond what is needed to demonstrate an issue.',
         'Report security issues privately and give us a reasonable opportunity to fix them.',

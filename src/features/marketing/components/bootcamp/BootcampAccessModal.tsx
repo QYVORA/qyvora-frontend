@@ -107,7 +107,7 @@ const BootcampAccessModalHost: React.FC = () => {
           <div className="flex flex-col gap-3">
             {isOpenForEnrollment ? (
               <Button
-                to={bootcamp.id === 'qose' ? '/qose' : '/register'}
+                to={bootcamp.id === 'qose' ? '/learn/qose' : '/register'}
                 size="lg"
                 className="w-full"
                 trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}

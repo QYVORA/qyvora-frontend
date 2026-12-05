@@ -1,14 +1,18 @@
-export const toolRoute = (slug: string): string => `/${slug}`;
+export const toolRoute = (slug: string): string => `/docs/tools/${slug}`;
+export const toolLandingRoute = (slug: string): string => `/tools/${slug}`;
 
 export const PUBLIC_ROUTES = {
   home: '/',
   learn: '/learn',
   labs: '/learn?tab=labs',
-  bootcamp: '/hpb',
-  qose: '/qose',
-  simulations: '/simulations',
-  simulationTerminal: '/simulations/terminal',
-  simulationNetworkVisualizer: '/simulations/network-visualizer',
+  learnBootcamps: '/learn?tab=bootcamp',
+  learnSimulations: '/learn?tab=simulations',
+  learnCyberPoints: '/learn?tab=cp',
+  bootcamp: '/learn/hpb',
+  qose: '/learn/qose',
+  simulations: '/learn/simulations',
+  simulationTerminal: '/learn/simulations/terminal',
+  simulationNetworkVisualizer: '/learn/simulations/network-visualizer',
   cyberPoints: '/cp',
   services: '/services',
   serviceBasicWebPentest: '/services/basic-web-application-pentest',
@@ -31,13 +35,14 @@ export const PUBLIC_ROUTES = {
   timbuktu: toolRoute('timbuktu'),
   kush: toolRoute('kush'),
   qyvoraCommon: toolRoute('qyvora-common'),
-  blogs: '/blogs',
+  blog: '/blog',
+  blogs: '/blog',
   resources: '/resources',
   about: '/about',
-  team: '/team',
-  leadership: '/leadership',
+  team: '/about/team',
+  leadership: '/about/team',
   leaderboard: '/leaderboard',
-  zeroDayMarket: '/zero-day-market',
+  zeroDayMarket: '/market',
   contact: '/contact',
   faq: '/faq',
   changelog: '/changelog',
@@ -55,7 +60,7 @@ export const PUBLIC_ROUTES = {
   acceptableUse: '/acceptable-use',
   sitemap: '/sitemap',
   beta: '/beta',
-  qyvoraAi: '/beta/qyvora-ai',
+  qyvoraAi: '/ai',
 } as const;
 
 export const AUTH_ROUTES = {

@@ -70,6 +70,10 @@ export function buildDefaultFilesystem(): VFSNode {
     createNode('proc', 'dir', { permissions: 'dr-xr-xr-x', owner: 'root', group: 'root', size: 0 }),
     createNode('sys', 'dir', { permissions: 'dr-xr-xr-x', owner: 'root', group: 'root', size: 0 }),
     createNode('dev', 'dir', { permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 0 }),
+    createNode('initrd.img', 'file', { permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 0 }),
+    createNode('initrd.img.old', 'file', { permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 0 }),
+    createNode('vmlinuz', 'file', { permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 0 }),
+    createNode('vmlinuz.old', 'file', { permissions: '-rw-r--r--', owner: 'root', group: 'root', size: 0 }),
   ];
 
   const etc = root.children.find(c => c.name === 'etc');
@@ -89,6 +93,25 @@ export function buildDefaultFilesystem(): VFSNode {
     createNode('share', 'dir', { permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 4096 }),
     createNode('lib', 'dir', { permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 4096 }),
   ];
+  const usrBin = usr.children.find((child) => child.name === 'bin');
+  if (usrBin) {
+    const binaries = ['apt', 'bash', 'cat', 'curl', 'find', 'git', 'grep', 'ip', 'less', 'ls', 'nmap', 'python3', 'ssh', 'sudo', 'tree', 'vim', 'whoami'];
+    usrBin.children = binaries.map((name) => createNode(name, 'file', {
+      permissions: '-rwxr-xr-x', owner: 'root', group: 'root', executable: true, size: 4096,
+    }));
+  }
+  const bin = root.children.find((child) => child.name === 'bin');
+  if (bin) {
+    bin.children = ['bash', 'cat', 'chmod', 'cp', 'echo', 'grep', 'ls', 'mkdir', 'mv', 'rm', 'sh', 'touch'].map((name) => createNode(name, 'file', {
+      permissions: '-rwxr-xr-x', owner: 'root', group: 'root', executable: true, size: 4096,
+    }));
+  }
+  const varDir = root.children.find((child) => child.name === 'var');
+  if (varDir) {
+    varDir.children = ['cache', 'lib', 'log', 'tmp'].map((name) => createNode(name, 'dir', {
+      permissions: 'drwxr-xr-x', owner: 'root', group: 'root', size: 4096,
+    }));
+  }
 
   return root;
 }

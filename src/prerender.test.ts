@@ -4,7 +4,6 @@ import { resolve } from 'node:path';
 import { PRERENDER_ROUTE_PATHS, prerender } from './prerender';
 import { PATHS, NON_INDEXABLE_PUBLIC_ROUTES, ROUTES } from './shared/config/indexableRoutes';
 import { SITE_CONFIG } from './features/marketing/content/siteConfig';
-import { BETA_PAGE_SEO } from './features/marketing/content/betaData';
 import {
   QYVORA_AI_BETA_EMBEDDED_FRAMEWORKS_COPY,
   QYVORA_AI_BETA_LABEL,
@@ -23,12 +22,12 @@ const readFile = (relativePath: string): string =>
 
 const absoluteUrl = (path: string): string => `${SITE_URL}${path === '/' ? '/' : path}`;
 
-describe('prerender — /nzinga', () => {
+describe('prerender — /docs/tools/nzinga', () => {
   it('emits prerendered body and head for the Nzinga tool route', async () => {
     const result = await prerender({
       ssr: true,
-      url: '/nzinga',
-      route: { url: '/nzinga' },
+      url: '/docs/tools/nzinga',
+      route: { url: '/docs/tools/nzinga' },
     });
 
     expect(typeof result).toBe('object');
@@ -52,56 +51,12 @@ describe('prerender — /nzinga', () => {
     expect(nameMeaning?.props.content).toBe(SITE_CONFIG.brand.nameMeaning);
 
     const canonical = elements.find((el) => el.type === 'link' && el.props.rel === 'canonical');
-    expect(canonical?.props.href).toContain('/nzinga');
+    expect(canonical?.props.href).toContain('/docs/tools/nzinga');
   });
 
-  it('lists /nzinga in the indexable route manifest', () => {
-    expect(PRERENDER_ROUTE_PATHS).toContain('/nzinga');
-    expect(readFile('public/sitemap.xml')).toContain(`<loc>${absoluteUrl('/nzinga')}</loc>`);
-  });
-});
-
-describe('prerender — beta product discovery', () => {
-  it('emits indexable metadata and crawler-visible product statuses', async () => {
-    const result = await prerender({
-      ssr: true,
-      url: PUBLIC_ROUTES.beta,
-      route: { url: PUBLIC_ROUTES.beta },
-    });
-
-    expect(typeof result).toBe('object');
-    if (typeof result === 'string') throw new Error('expected a PrerenderResult object');
-
-    expect(result.html).toContain("Explore what we're building.");
-    expect(result.html).toContain('QYVORA AI beta: BETA');
-    expect(result.html).toContain('AKSUM: BETA');
-    expect(result.html).not.toContain('QYVORA Analytics Tool');
-    expect(result.html).not.toContain('ANANSI: BETA');
-    expect(result.html).toContain('data-prerender="true"');
-    expect(result.html).not.toContain('noindex');
-    expect(result.head?.title).toBe(BETA_PAGE_SEO.title);
-
-    const elements = Array.from(result.head?.elements ?? []);
-    const robots = elements.find((el) => el.type === 'meta' && el.props.name === 'robots');
-    expect(robots?.props.content).not.toContain('noindex');
-
-    const canonical = elements.find((el) => el.type === 'link' && el.props.rel === 'canonical');
-    expect(canonical?.props.href).toContain(PUBLIC_ROUTES.beta);
-  });
-
-  it('ships the beta route in navigation and sitemap sources', () => {
-    expect(PRERENDER_ROUTE_PATHS).toContain(PUBLIC_ROUTES.beta);
-    expect(readFile('public/sitemap.xml')).toContain(`<loc>${absoluteUrl(PUBLIC_ROUTES.beta)}</loc>`);
-
-    const configSources = [
-      'src/shared/components/layout/publicNav.ts',
-      'src/shared/components/layout/PublicNavigation.tsx',
-      'src/features/marketing/content/sitemapData.ts',
-    ];
-
-    for (const source of configSources) {
-      expect(readFile(source), source).toMatch(/beta|PUBLIC_BETA_LINK/);
-    }
+  it('lists /docs/tools/nzinga in the indexable route manifest', () => {
+    expect(PRERENDER_ROUTE_PATHS).toContain('/docs/tools/nzinga');
+    expect(readFile('public/sitemap.xml')).toContain(`<loc>${absoluteUrl('/docs/tools/nzinga')}</loc>`);
   });
 });
 
@@ -227,13 +182,10 @@ describe('indexable route manifest', () => {
   });
 
   it('covers every tool registry route', () => {
-    const manifestToolRoutes = ROUTES.filter((route) => route.category === 'tool').map(
-      (route) => route.path,
-    );
-
-    expect(manifestToolRoutes.sort()).toEqual(TOOLS.map((tool) => tool.path).sort());
     for (const tool of TOOLS) {
       expect(PATHS, tool.path).toContain(tool.path);
+      expect(PATHS, `/tools/${tool.slug}`).toContain(`/tools/${tool.slug}`);
+      expect(readFile('public/sitemap.xml')).toContain(`<loc>${absoluteUrl(tool.path)}</loc>`);
     }
   });
 
@@ -243,9 +195,9 @@ describe('indexable route manifest', () => {
 
     const privatePrefixes = [
       '/verify',
-      '/qose/payment/callback',
+      '/learn/qose/payment/callback',
       '/courses',
-      '/simulations/:slug',
+      '/learn/simulations/:slug',
       '/login',
       '/register',
       '/auth/callback',
@@ -265,9 +217,9 @@ describe('indexable route manifest', () => {
       expect.arrayContaining([
         '/verify',
         '/verify/:credentialId',
-        '/qose/payment/callback',
-        '/courses/*',
-        '/:handle',
+        '/learn/qose/payment/callback',
+        '/blog/:slug',
+        '/learn/simulations/:slug',
       ]),
     );
   });

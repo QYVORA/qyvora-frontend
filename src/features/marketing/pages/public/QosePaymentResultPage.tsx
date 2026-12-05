@@ -459,7 +459,7 @@ const QosePaymentResultPage = () => {
             )}
 
             <div className="flex flex-wrap gap-3">
-              <Button to="/qose" variant="secondary">Back to QOSE</Button>
+              <Button to="/learn/qose" variant="secondary">Back to QOSE</Button>
               <Button to="/">Go to homepage</Button>
             </div>
           </Card>

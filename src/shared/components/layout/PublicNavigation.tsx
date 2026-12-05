@@ -99,13 +99,13 @@ const PUBLIC_ITEMS: NavItem[] = [
       { label: 'Labs', to: PUBLIC_ROUTES.labs, icon: Bug },
       {
         label: 'Bootcamp',
-        to: PUBLIC_ROUTES.bootcamp,
+        to: PUBLIC_ROUTES.learnBootcamps,
         icon: GraduationCap,
         image: BOOTCAMP_BRANDING.hpb.logo,
         imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
       },
-      { label: 'Simulations', to: PUBLIC_ROUTES.simulations, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
-      { label: 'CyberPoints', to: PUBLIC_ROUTES.cyberPoints, image: cpEmblem, imageAlt: 'CyberPoints logo' },
+      { label: 'Simulations', to: PUBLIC_ROUTES.learnSimulations, image: terminalEmblem, imageAlt: 'QYVORA terminal emblem' },
+      { label: 'CyberPoints', to: PUBLIC_ROUTES.learnCyberPoints, image: cpEmblem, imageAlt: 'CyberPoints logo' },
     ],
   },
   {
@@ -132,9 +132,10 @@ const PUBLIC_ITEMS: NavItem[] = [
     label: PUBLIC_BETA_LINK.label,
     to: PUBLIC_BETA_LINK.to,
     icon: PUBLIC_BETA_LINK.icon,
+    image: PUBLIC_BETA_LINK.image,
     exact: true,
   },
-  { key: 'blogs', label: 'Blogs', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
+  { key: 'blogs', label: 'Blog', to: PUBLIC_ROUTES.blogs, icon: FlaskConical },
   { key: 'resources', label: 'Resources', to: PUBLIC_ROUTES.resources, icon: Library },
   { key: 'about', label: 'About', to: PUBLIC_ROUTES.about, icon: CircleUserRound },
 ];

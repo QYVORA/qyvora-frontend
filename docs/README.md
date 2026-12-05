@@ -1,6 +1,6 @@
 # QYVORA Frontend Documentation
 
-> Last updated: 2026-12-03
+> Last updated: 2026-12-04
 
 Start here. Read the documents in this order before you change UI.
 
@@ -35,6 +35,8 @@ Start here. Read the documents in this order before you change UI.
 ## Other documentation
 
 Use the topic files in this folder for architecture, API, auth, routing, learning systems, PWA, SEO, testing, and deployment. Start with the reading order above for UI work.
+
+- **[SUBDOMAIN-HANDOFF.md](SUBDOMAIN-HANDOFF.md)** - Current Cloudflare/Netlify state, frontend host routing, pushed commit, live route verification, and deferred staging steps.
 
 Two subfolders hold work that is no longer part of the live documentation set:
 

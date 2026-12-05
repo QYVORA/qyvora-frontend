@@ -147,7 +147,7 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     id: 'hpb',
     name: 'Hacker Protocol Bootcamp',
     acronym: 'HPB',
-    path: '/hpb',
+    path: '/learn/hpb',
     tagline: 'Beginner cybersecurity training that builds thinkers before operators.',
     overview:
       'A beginner-focused cybersecurity training programme that teaches participants to think like security professionals through structured learning, practical exercises and guided problem solving. HPB is built on one principle: understand systems before learning tools.',
@@ -215,7 +215,7 @@ export const BOOTCAMPS: Record<Bootcamp['id'], Bootcamp> = {
     id: 'qose',
     name: 'Offensive Security Engineer Bootcamp',
     acronym: 'QOSE',
-    path: '/qose',
+    path: '/learn/qose',
     tagline: 'Three months from Hacker Protocol Bootcamp foundations to structured, authorized assessment work.',
     overview:
       'A practical-first offensive security programme that turns Hacker Protocol Bootcamp graduates into entry-level offensive-security practitioners capable of conducting structured, authorized security assessments. QOSE is not HPB 2.0: it begins where HPB ends, with one premise: you know the tools, now learn how to conduct an engagement.',

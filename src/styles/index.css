@@ -870,7 +870,7 @@
     height: 150%;
     width: auto;
     max-width: none;
-    transform: translateY(-50%) rotate(var(--hero-art-rotate)) scale(1.25);
+    transform: translateY(-50%) rotate(var(--hero-art-rotate, -12deg)) scale(1.25);
     object-fit: contain;
     opacity: 0.26;
     pointer-events: none;
@@ -886,7 +886,7 @@
       bottom: -8%;
       height: 110%;
       opacity: 0.18;
-      transform: rotate(var(--hero-art-rotate)) scale(1.1);
+      transform: rotate(var(--hero-art-rotate, -12deg)) scale(1.1);
     }
   }
 

@@ -23,7 +23,7 @@ export const SITEMAP_GROUPS: SitemapGroup[] = [
       { label: 'Simulations', to: PUBLIC_ROUTES.simulations },
       { label: 'Tools', to: PUBLIC_ROUTES.tools },
       { label: 'Documentation library', to: PUBLIC_ROUTES.docs },
-      { label: BETA_PAGE_COPY.linkLabel, to: PUBLIC_ROUTES.beta },
+      { label: QYVORA_AI_BETA_COPY.linkLabel, to: PUBLIC_ROUTES.qyvoraAi },
       { label: QYVORA_AI_BETA_COPY.linkLabel, to: PUBLIC_ROUTES.qyvoraAi },
       { label: 'Cheat sheets', to: PUBLIC_ROUTES.resources },
       { label: 'Changelog', to: PUBLIC_ROUTES.changelog },

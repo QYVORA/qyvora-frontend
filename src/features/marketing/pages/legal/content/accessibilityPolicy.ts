@@ -8,7 +8,7 @@ export const accessibilityPolicy: LegalDocument = {
   kicker: 'Trust · Accessibility',
   title: 'Accessibility Statement',
   summary:
-    'QYVORA\u2019s commitment to making the platform and learning materials usable by as many people as possible.',
+    'How QYVORA supports people who use different devices and accessibility tools, and how to report a barrier.',
   effectiveDate: '5 November 2026',
   lastUpdated: 'November 2026',
   jurisdiction: 'Republic of Ghana',
@@ -16,9 +16,9 @@ export const accessibilityPolicy: LegalDocument = {
     {
       title: 'Our commitment',
       shortTitle: 'Commitment',
-      body: 'QYVORA wants its platform, programmes, and public information to be usable by people with different abilities, devices, and connection speeds. We treat accessibility as part of building a serious security platform, not as an afterthought.',
+      body: 'QYVORA aims to make its platform, programmes, and public information work for people with different abilities, devices, and connection speeds. We include accessibility in how we build and improve the service.',
       bullets: [
-        'We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA for our public pages and core learning flows.',
+        'We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA for public pages and core learning tasks. These guidelines set standards for accessible websites.',
         'Accessibility work is ongoing. Where we fall short, we want to hear about it so we can fix it.',
       ],
     },
@@ -27,12 +27,12 @@ export const accessibilityPolicy: LegalDocument = {
       shortTitle: 'What we do',
       body: 'Our current practices include the following.',
       bullets: [
-        'Semantic HTML, labelled form controls, and logical heading structure.',
+        'Page structure that screen readers can understand, with labelled forms and headings in the right order.',
         'Keyboard navigation for interactive controls, with visible focus indicators and a skip link to main content.',
         'Colour contrast checks and a design system that does not rely on colour alone to convey meaning.',
         'Support for reduced-motion preferences, with animation reduced or removed where requested.',
         'Responsive layouts that work on small screens and at increased text sizes.',
-        'Alternative text for meaningful images and accessible names for icon-only controls.',
+        'Text descriptions for meaningful images and clear names for controls that show only an icon.',
         'Captions or transcripts for recorded sessions where they are available; live-session support can be arranged on request.',
       ],
     },
@@ -60,7 +60,7 @@ export const accessibilityPolicy: LegalDocument = {
     {
       title: 'Compatibility',
       shortTitle: 'Compatibility',
-      body: 'The platform is designed for current versions of major browsers on desktop and mobile, and for common screen readers and keyboard-only navigation. Older browsers or unusual configurations may not provide the full experience.',
+      body: 'The platform is designed for current desktop and mobile browsers, common screen readers, and keyboard-only use. Older browsers or unusual setups may not support every feature.',
       bullets: [
         'If you need a specific format, such as a plain-text or large-print version of a policy or programme document, ask us and we will try to provide it.',
       ],

@@ -8,6 +8,8 @@ Tokens live in `:root` in `src/styles/index.css`. There is no per-surface scope 
 
 This file governs visual system rules. `COMPONENT_CATALOG.md` lists components. `COMPONENT_IMPLEMENTATION_GUIDE.md` gives exact implementation rules. `PUBLIC_PAGE_CONTRACT.md` governs public page structure.
 
+User-facing wording across all surfaces follows [QYVORA Content Style](CONTENT_STYLE.md).
+
 ## Navigation
 
 `SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h` height, black surface, 1px bottom border, logo left, icon-above-label items, shared `NavDropdown` groups, and hide-on-scroll. `PublicNavigation` and `StudentDesktopTopbar` only supply items and the right cluster. `AvatarMenu` owns signed-in account actions. Public mobile uses `MobileMenu`; the student dashboard mobile uses the full-screen `StudentSidebar`. There is no bottom navigation.

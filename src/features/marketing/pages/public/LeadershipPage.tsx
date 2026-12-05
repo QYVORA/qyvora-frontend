@@ -108,7 +108,7 @@ const LeadershipPage = () => {
             title={LEADERSHIP_PAGE_COPY.completeTeam.title}
             description={LEADERSHIP_PAGE_COPY.completeTeam.description}
             primaryLabel={LEADERSHIP_PAGE_COPY.completeTeam.action}
-            primaryHref="/team"
+            primaryHref="/about/team"
           />
         </section>
       </PublicContainer>

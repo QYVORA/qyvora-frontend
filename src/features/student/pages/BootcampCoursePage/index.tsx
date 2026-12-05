@@ -183,7 +183,7 @@ const BootcampCourse: React.FC = () => {
               description="Your account does not have an active seat. Complete enrolment or check your payment status to unlock the programme."
               action={
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                  <Button to="/qose">View enrolment</Button>
+                  <Button to="/learn/qose">View enrolment</Button>
                   <Button to="/dashboard/settings" variant="secondary">Account settings</Button>
                 </div>
               }

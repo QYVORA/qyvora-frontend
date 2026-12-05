@@ -8,7 +8,7 @@ export const refundPolicy: LegalDocument = {
   kicker: 'Legal · Payments',
   title: 'Refund & Cancellation Policy',
   summary:
-    'How cancellations, refunds, and instalment payments work for QYVORA bootcamps, labs, and professional services.',
+    'When QYVORA can refund a payment, how to cancel, and how bootcamp instalments work.',
   effectiveDate: '5 November 2026',
   lastUpdated: 'November 2026',
   jurisdiction: 'Republic of Ghana',
@@ -25,7 +25,7 @@ export const refundPolicy: LegalDocument = {
     {
       title: 'Bootcamp tuition and instalments',
       shortTitle: 'Instalments',
-      body: 'QOSE is a three-month programme with a total tuition of GH\u20b5800, paid in three instalments. The first instalment is GH\u20b5300 and confirms your place in the cohort; the remaining two instalments are set out on the QOSE programme page.',
+      body: 'QOSE lasts three months and costs GH\u20b5800 in total, paid in three instalments. The first instalment is GH\u20b5300 and reserves your place. The QOSE programme page lists the other two payments.',
       bullets: [
         'Paying the first instalment reserves your seat for the published cohort start date.',
         'Each later instalment unlocks the next stage of the programme. You keep access to material you have already completed even if you do not continue.',
@@ -36,7 +36,7 @@ export const refundPolicy: LegalDocument = {
     {
       title: 'Cancelling before the programme starts',
       shortTitle: 'Before start',
-      body: 'If you cancel before the published cohort start date, contact us as soon as possible. We will refund the tuition you have paid for content that has not started, less any non-recoverable payment-processing costs, unless applicable law requires a different outcome.',
+      body: 'If you cancel before the published start date, contact us as soon as possible. We will refund payments for content that has not started, minus payment-processing fees we cannot recover, unless the law requires a different outcome.',
       bullets: [
         'Request the cancellation in writing from the email address on your registration.',
         'Include your full name, programme, and payment reference so we can locate the payment.',
@@ -46,7 +46,7 @@ export const refundPolicy: LegalDocument = {
     {
       title: 'Cancelling after the programme starts',
       shortTitle: 'After start',
-      body: 'Once a stage has started, the instalment for that stage is non-refundable because access to the curriculum, labs, and instruction has already been provided. Future instalments that are not yet due can be cancelled.',
+      body: 'Once a stage starts, its instalment cannot usually be refunded because you have access to its lessons, labs, and teaching. You can cancel instalments that are not yet due.',
       bullets: [
         'If you have paid ahead for a future month that has not started, you may request a refund of that unused month.',
         'Missed live sessions do not create a refund entitlement, but you keep access to recordings and materials where they are provided.',
@@ -56,7 +56,7 @@ export const refundPolicy: LegalDocument = {
     {
       title: 'Labs and digital content',
       shortTitle: 'Labs',
-      body: 'Self-paced labs and digital materials are delivered immediately on purchase. Because access cannot be returned, they are generally non-refundable once you have started the lab, except where the law requires a refund or where the content is materially defective.',
+      body: 'You get access to self-paced labs and digital materials as soon as you buy them. They usually cannot be refunded after you start, unless the law requires it or the content has a serious fault.',
       bullets: [
         'If you are charged in error or cannot access a lab you paid for, contact us and we will investigate and correct it.',
         'If a lab is withdrawn before you start, we will refund the amount you paid for it.',

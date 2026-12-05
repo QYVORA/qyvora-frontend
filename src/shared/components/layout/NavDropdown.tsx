@@ -301,7 +301,11 @@ const NavSubmenu: React.FC<NavSubmenuProps> = ({
         ariaHasPopup="menu"
         ariaExpanded={open}
         ariaControls={menuId}
-        trailing={<ChevronRight className="h-4 w-4" aria-hidden="true" />}
+        trailing={(
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent/10 text-accent">
+            <ChevronRight className={cn('h-3.5 w-3.5 transition-transform duration-fast ease-smooth', open && 'rotate-90')} aria-hidden="true" />
+          </span>
+        )}
       >
         <NavChildLabel child={child} emphasis />
       </MenuItem>

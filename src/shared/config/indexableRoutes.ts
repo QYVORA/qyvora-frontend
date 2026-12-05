@@ -1,4 +1,4 @@
-import manifest from './indexableRoutes.json';
+import { INDEXABLE_PUBLIC_ROUTES, INDEXABLE_PUBLIC_PATHS, NON_INDEXABLE_PUBLIC_ROUTE_PATHS } from './publicRoutes';
 
 export type IndexableRouteCategory =
   | 'home'
@@ -21,28 +21,23 @@ export interface IndexableRoute {
   priority: string;
 }
 
-/** The single source of truth for indexable, prerendered public routes. */
-export const ROUTES: readonly IndexableRoute[] = manifest as IndexableRoute[];
+export const ROUTES: readonly IndexableRoute[] = INDEXABLE_PUBLIC_ROUTES.map((r) => ({
+  path: r.path,
+  label: r.label ?? r.id,
+  category: (r.category ?? 'utility') as IndexableRouteCategory,
+  lastmod: r.lastmod ?? '2026-08-04',
+  changefreq: (r.changefreq ?? 'monthly') as ChangeFrequency,
+  priority: r.priority ?? '0.50',
+}));
 
-/** Manifest paths in the exact order used for prerendering and the sitemap. */
-export const PATHS: readonly string[] = ROUTES.map((route) => route.path);
+export const PATHS: readonly string[] = INDEXABLE_PUBLIC_PATHS;
 
-/**
- * Public or public-shell routes that must never be prerendered, listed in the
- * sitemap, or linked from llms.txt. Patterns use router syntax (`:param`) and
- * path wildcards (`/*`) where the route is dynamic or a route family.
- */
 export const NON_INDEXABLE_PUBLIC_ROUTES: readonly string[] = [
-  '/verify',
-  '/verify/:credentialId',
-  '/status/:state',
-  '/qose/payment/callback',
+  ...NON_INDEXABLE_PUBLIC_ROUTE_PATHS,
   '/courses',
   '/courses/*',
   '/courses/:courseId',
-  '/simulations/:slug',
-  '/blogs/:slug',
-  '/blogs/hacker-protocol-book',
+  '/blog/hacker-protocol-book',
   '/leaderboard/all',
   '/@:handle',
   '/:handle',

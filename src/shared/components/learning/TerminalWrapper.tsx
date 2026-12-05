@@ -3,6 +3,7 @@ import * as RadixDialog from '@radix-ui/react-dialog';
 import { TerminalShell } from '@/features/student/components/SimulatedTerminal/TerminalShell';
 import type { TerminalContext } from '@/features/student/components/SimulatedTerminal/types';
 import { cn } from '@/shared/utils/cn';
+import { useAuth } from '@/core/contexts/AuthContext';
 
 export interface TerminalWrapperProps {
   open: boolean;
@@ -15,6 +16,7 @@ export interface TerminalWrapperProps {
   onFullscreenChange?: (fullscreen: boolean) => void;
   showChrome?: boolean;
   className?: string;
+  onExit?: () => void;
 }
 
 export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
@@ -28,7 +30,9 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
   onFullscreenChange,
   showChrome = true,
   className,
+  onExit,
 }) => {
+  const { user } = useAuth();
   const [internalFullscreen, setInternalFullscreen] = useState(false);
   const isFullscreen = controlledFullscreen ?? internalFullscreen;
 
@@ -64,11 +68,12 @@ export const TerminalWrapper: React.FC<TerminalWrapperProps> = ({
       key={contextKey}
       context={context}
       initialCommands={initialCommands}
-      onClose={mode === 'raw' ? undefined : handleClose}
+      onClose={mode === 'raw' ? onExit : handleClose}
       onToggleFullscreen={mode === 'raw' ? undefined : handleToggleFullscreen}
       isFullscreen={isFullscreen}
       showChrome={showChrome}
       title={title}
+      username={user?.username || 'kali'}
     />
   );
 

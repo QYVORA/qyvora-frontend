@@ -166,7 +166,7 @@ const QoseCoursePage = () => {
             action={
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Button to="/dashboard/qose">View QOSE registration</Button>
-                <Button to="/qose" variant="secondary">QOSE programme page</Button>
+                <Button to="/learn/qose" variant="secondary">QOSE programme page</Button>
               </div>
             }
           />

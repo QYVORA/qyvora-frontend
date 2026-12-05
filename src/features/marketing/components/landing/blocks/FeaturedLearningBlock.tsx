@@ -151,7 +151,7 @@ const FeaturedLearningBlock: React.FC = () => {
             type="product"
             title={LANDING_FEATURED_LEARNING_COPY.simulationsTitle}
             description={LANDING_FEATURED_LEARNING_COPY.simulationsDescription}
-            to="/simulations"
+            to="/learn/simulations"
             backgroundArtworks={SIMULATIONS.map((sim) => sim.logo)}
             tags={[LANDING_FEATURED_LEARNING_COPY.simulationsLabel]}
             lessonsCount={`${SIMULATIONS.length} ${LANDING_FEATURED_LEARNING_COPY.simulationsCountLabel}`}

@@ -137,7 +137,7 @@ describe('SiteTopbar', () => {
             key: 'products',
             label: 'Products',
             icon: BookOpen,
-            children: [{ label: 'QYVORA AI', to: '/beta/qyvora-ai' }],
+            children: [{ label: 'QYVORA AI', to: '/ai' }],
           },
         ],
       },
@@ -156,7 +156,7 @@ describe('SiteTopbar', () => {
     });
     await user.keyboard('{ArrowRight}');
 
-    expect(screen.getByRole('menuitem', { name: 'QYVORA AI' })).toHaveAttribute('href', '/beta/qyvora-ai');
+    expect(screen.getByRole('menuitem', { name: 'QYVORA AI' })).toHaveAttribute('href', '/ai');
 
     await user.keyboard('{Escape}');
     await waitFor(() => {

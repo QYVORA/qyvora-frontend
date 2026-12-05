@@ -10,7 +10,7 @@ import { SIMULATIONS_PAGE_COPY } from '@/features/marketing/content/seoContent';
 /**
  * Re-exported for backwards compatibility: LearnPage imports the catalogue
  * from this module. The data itself now lives in `simulationsData.ts` so the
- * listing and `/simulations/:slug` cannot drift apart.
+ * listing and `/learn/simulations/:slug` cannot drift apart.
  */
 export { SIMULATIONS };
 

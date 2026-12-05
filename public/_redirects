@@ -1,8 +1,39 @@
 /favicon.ico    /favicon.png    301
 /apple-touch-icon.png    /icons/apple-touch-icon.png    301
 
-# Domain-specific entry routes. These hosts must also be assigned to this site.
-https://status.qyvora.org/  https://status.qyvora.org/status  302!
-https://chain.qyvora.org/   https://chain.qyvora.org/chain    302!
-https://docs.qyvora.org/    https://docs.qyvora.org/docs      302!
-https://ai.qyvora.org/      https://ai.qyvora.org/beta/qyvora-ai 302!
+# Public IA redirects (moved routes). Keep before SPA fallback behavior.
+/hpb                 /learn/hpb                 301
+/qose                /learn/qose                301
+/simulations         /learn/simulations         301
+/simulations/*       /learn/simulations/:splat  301
+/beta/qyvora-ai      /ai                        301
+/beta                /ai                        301
+/zero-day-market     /market                    301
+/blogs               /blog                      301
+/blogs/*             /blog/:splat               301
+/team                /about/team                301
+/leadership          /about/team                301
+
+# Tool docs moved to /docs/tools/:slug
+/anansi        /docs/tools/anansi        301
+/toha3ee       /docs/tools/toha3ee       301
+/jabari        /docs/tools/jabari        301
+/aksum         /docs/tools/aksum         301
+/shaka         /docs/tools/shaka         301
+/nzinga        /docs/tools/nzinga        301
+/sekhmet       /docs/tools/sekhmet       301
+/mansa         /docs/tools/mansa         301
+/amanirenas    /docs/tools/amanirenas    301
+/amina         /docs/tools/amina         301
+/sundiata      /docs/tools/sundiata      301
+/timbuktu      /docs/tools/timbuktu      301
+/kush          /docs/tools/kush          301
+/imhotep       /docs/tools/imhotep       301
+/qyvora-common /docs/tools/qyvora-common 301
+
+# Subdomain vanity entry points (apex canonical).
+https://chain.qyvora.org/*   https://qyvora.org/chain    301!
+https://status.qyvora.org/*  https://qyvora.org/status   301!
+https://ai.qyvora.org/*      https://qyvora.org/ai       301!
+https://docs.qyvora.org/     https://qyvora.org/docs     301!
+https://docs.qyvora.org/*    https://qyvora.org/docs/:splat  301!

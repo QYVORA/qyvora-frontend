@@ -32,7 +32,7 @@ const BlogPostPage: React.FC = () => {
         kicker="Blog"
         title="Blog Not Found"
         actions={
-          <Button to="/blogs" variant="primary" size="lg" icon={<IconArrowLeft size={14} />}>
+          <Button to="/blog" variant="primary" size="lg" icon={<IconArrowLeft size={14} />}>
             Back to Blogs
           </Button>
         }
@@ -95,7 +95,7 @@ const BlogPostPage: React.FC = () => {
         title={post.title}
         description={post.subtitle}
         meta={
-          <span className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
+          <span className="flex flex-wrap items-center gap-6 font-sans text-xs uppercase tracking-[0.12em] text-text-muted">
             <span className="flex items-center gap-2">
               <User className="h-4 w-4 text-accent" aria-hidden="true" /> {post.author.name}
             </span>
@@ -130,7 +130,7 @@ const BlogPostPage: React.FC = () => {
 
       {/* ── Article Body ── */}
       <PublicContainer className="pb-32">
-        <article className="max-w-none">
+        <article className="wc-prose">
           <Suspense fallback={null}>
             {renderContent()}
           </Suspense>
@@ -139,12 +139,12 @@ const BlogPostPage: React.FC = () => {
         {/* ── Footer Nav ── */}
         <div className="mt-24 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <Link
-            to="/blogs"
+            to="/blog"
             className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-text-muted hover:text-accent transition-colors"
           >
             <IconArrowLeft size={16} /> Back to all blogs
           </Link>
-          <span className="text-xs font-mono text-text-muted">
+          <span className="text-xs font-sans text-text-muted">
             QYVORA // {post.date}
           </span>
         </div>
@@ -164,7 +164,7 @@ const BlogPostPage: React.FC = () => {
                   type="resource"
                   title={other.title}
                   description={other.subtitle}
-                  to={`/blogs/${other.slug}`}
+                  to={`/blog/${other.slug}`}
                   image={other.image}
                   imageAlt={other.title}
                   tags={other.tags.slice(0, 2)}

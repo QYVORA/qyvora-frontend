@@ -18,7 +18,7 @@ const discoveryItems = [
   {
     title: 'marketing.discovery.ai.title',
     description: 'marketing.discovery.ai.description',
-    to: '/beta/qyvora-ai',
+    to: '/ai',
     label: 'marketing.discovery.ai.action',
     visual: <img src="/images/qyvora-ai-main-logo.webp" alt="" aria-hidden="true" className="h-10 w-auto object-contain" />,
   },
@@ -39,7 +39,7 @@ const discoveryItems = [
   {
     title: 'marketing.discovery.research.title',
     description: 'marketing.discovery.research.description',
-    to: '/blogs',
+    to: '/blog',
     label: 'marketing.discovery.research.action',
     visual: <BookOpen className="h-8 w-8" aria-hidden="true" />,
   },

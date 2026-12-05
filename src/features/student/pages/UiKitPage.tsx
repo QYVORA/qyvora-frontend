@@ -63,7 +63,7 @@ const Page: React.FC = () => {
           primaryLabel="Browse labs"
           primaryHref="/learn?tab=labs"
           secondaryLabel="See the beta download"
-          secondaryHref="/beta/qyvora-ai"
+          secondaryHref="/ai"
         />
       </SectionCard>
 

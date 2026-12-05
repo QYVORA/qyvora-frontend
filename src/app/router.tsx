@@ -32,6 +32,8 @@ import { SystemStatusRoutePage } from '@/shared/components/system/SystemStatusPa
 // ─── Tool documentation ───────────────────────────────────────────────────────
 import ToolDocView from '@/features/marketing/components/tools/ToolDocView';
 import { getToolDoc } from '@/features/marketing/data/tools';
+import { TOOLS } from '@/features/marketing/data/tools/registry';
+import { resolvePublicRedirect } from '@/shared/config/publicRedirects';
 
 /**
  * Renders one tool's documentation document. Paths are written out per route
@@ -67,6 +69,7 @@ const EmployeeBootcampPage = lazy(() => import('../features/marketing/pages/publ
 const LeaderboardPage   = lazy(() => import('../features/marketing/pages/public/LeaderboardPage'));
 const MarketPage        = lazy(() => import('../features/marketing/pages/public/MarketPage'));
 const ToolsIndexPage    = lazy(() => import('../features/marketing/pages/public/ToolsIndexPage'));
+const ToolLandingPage   = lazy(() => import('../features/marketing/pages/public/ToolLandingPage'));
 const DocsIndexPage     = lazy(() => import('../features/marketing/pages/public/DocsIndexPage'));
 const LearnPage         = lazy(() => import('../features/marketing/pages/public/LearnPage'));
 const AboutPage         = lazy(() => import('../features/marketing/pages/public/AboutPage'));
@@ -250,6 +253,11 @@ const AdminShellGate = ({ children }: { children: ReactNode }) => {
 // ─── Router ───────────────────────────────────────────────────────────────────
 export const AppRouter = () => {
   const location = useLocation();
+  const legacyRedirect = resolvePublicRedirect(location.pathname);
+
+  if (legacyRedirect) {
+    return <Navigate to={`${legacyRedirect}${location.search}${location.hash}`} replace />;
+  }
 
   return (
     <div className="min-h-dvh flex flex-col relative">
@@ -283,8 +291,9 @@ export const AppRouter = () => {
           <Route path="/acceptable-use" element={<Wrap scope="Acceptable Use & Community Guidelines"><AcceptableUsePage /></Wrap>} />
           
           {/* Public marketing pages (formerly redirects to landing sections) */}
-          <Route path="/hpb" element={<Wrap scope="HPB"><HpbPage /></Wrap>} />
-          <Route path="/qose" element={<Wrap scope="QOSE"><QosePage /></Wrap>} />
+          <Route path="/learn/hpb" element={<Wrap scope="HPB"><HpbPage /></Wrap>} />
+          <Route path="/learn/qose" element={<Wrap scope="QOSE"><QosePage /></Wrap>} />
+          <Route path="/learn/qose/payment/callback" element={<Wrap scope="QOSE Payment"><QosePaymentResultPage /></Wrap>} />
           <Route path="/qose/payment/callback" element={<Wrap scope="QOSE Payment"><QosePaymentResultPage /></Wrap>} />
           <Route path="/learn" element={<Wrap scope="Learn"><LearnPage /></Wrap>} />
           <Route path="/courses" element={<Navigate to="/learn?tab=labs" replace />} />
@@ -296,13 +305,14 @@ export const AppRouter = () => {
           <Route path="/leaderboard" element={<Wrap scope="Leaderboard"><LeaderboardPage /></Wrap>} />
           <Route path="/leaderboard/all" element={<Navigate to="/leaderboard" replace />} />
           <Route path="/tools" element={<Wrap scope="Tools"><ToolsIndexPage /></Wrap>} />
+          <Route path="/tools/:slug" element={<Wrap scope="Tool"><ToolLandingPage /></Wrap>} />
           <Route path="/about" element={<Wrap scope="About"><AboutPage /></Wrap>} />
-          <Route path="/zero-day-market" element={<Wrap scope="Market"><MarketPage /></Wrap>} />
-          <Route path="/blogs" element={<Wrap scope="Blogs"><BlogsPage /></Wrap>} />
-          <Route path="/team" element={<Wrap scope="Team"><TeamPage /></Wrap>} />
-          <Route path="/leadership" element={<Wrap scope="Leadership"><LeadershipPage /></Wrap>} />
-          <Route path="/simulations" element={<Wrap scope="Simulations"><SimulationsPage /></Wrap>} />
-          <Route path="/simulations/:slug" element={<Wrap scope="Simulation"><SimulationPage /></Wrap>} />
+          <Route path="/docs" element={<Wrap scope="Documentation Index"><DocsIndexPage /></Wrap>} />
+          <Route path="/market" element={<Wrap scope="Market"><MarketPage /></Wrap>} />
+          <Route path="/blog" element={<Wrap scope="Blogs"><BlogsPage /></Wrap>} />
+          <Route path="/about/team" element={<Wrap scope="Team"><TeamPage /></Wrap>} />
+          <Route path="/learn/simulations" element={<Wrap scope="Simulations"><SimulationsPage /></Wrap>} />
+          <Route path="/learn/simulations/:slug" element={<Wrap scope="Simulation"><SimulationPage /></Wrap>} />
           <Route path="/cp" element={<Wrap scope="CyberPoints"><CyberCoinPage /></Wrap>} />
           <Route path="/contact" element={<Wrap scope="Contact"><ContactPage /></Wrap>} />
           <Route path="/faq" element={<Wrap scope="FAQ"><FaqPage /></Wrap>} />
@@ -316,16 +326,16 @@ export const AppRouter = () => {
           <Route path="/chain" element={<Wrap scope="QYVORA Chain"><ChainPage /></Wrap>} />
           <Route path="/status/:state" element={<Wrap scope="System Status"><SystemStatusRoutePage /></Wrap>} />
           <Route path="/sitemap" element={<Wrap scope="Sitemap"><SitemapPage /></Wrap>} />
-          <Route path="/beta" element={<Wrap scope="Beta"><BetaPage /></Wrap>} />
-          <Route path="/beta/qyvora-ai" element={<Wrap scope="QYVORA AI Beta"><QyvoraAiBetaPage /></Wrap>} />
+          <Route path="/ai" element={<Wrap scope="QYVORA AI Beta"><QyvoraAiBetaPage /></Wrap>} />
+          <Route path="/beta" element={<Navigate to="/ai" replace />} />
           <Route path="/verify" element={<Wrap scope="Credential Verification"><VerifyPage /></Wrap>} />
           <Route path="/verify/:credentialId" element={<Wrap scope="Credential Verification"><VerifyPage /></Wrap>} />
           
           {/* Legacy slug redirect — "hacker-protocol-book" → "hacker-protocol-bootcamp" */}
-          <Route path="/blogs/hacker-protocol-book" element={<Navigate to="/blogs/hacker-protocol-bootcamp" replace />} />
+          <Route path="/blog/hacker-protocol-book" element={<Navigate to="/blog/hacker-protocol-bootcamp" replace />} />
 
           {/* Blog post route (individual posts still accessible) */}
-          <Route path="/blogs/:slug" element={<Wrap scope="Blog"><BlogPostPage /></Wrap>} />
+          <Route path="/blog/:slug" element={<Wrap scope="Blog"><BlogPostPage /></Wrap>} />
 
           {/* Public profile route — captures /@handle and legacy /handle */}
           <Route path="/:handle" element={<Wrap scope="Profile"><PublicProfilePage /></Wrap>} />
@@ -333,22 +343,9 @@ export const AppRouter = () => {
 
         {/* ── Tool documentation routes (docs shell, not the public shell) ─ */}
         <Route element={<DocsShell />}>
-          <Route path="/docs" element={<Wrap scope="Documentation Index"><DocsIndexPage /></Wrap>} />
-          <Route path="/anansi" element={<Wrap scope="Anansi">{toolDoc('anansi')}</Wrap>} />
-          <Route path="/toha3ee" element={<Wrap scope="Toha3ee">{toolDoc('toha3ee')}</Wrap>} />
-          <Route path="/jabari" element={<Wrap scope="Jabari">{toolDoc('jabari')}</Wrap>} />
-          <Route path="/aksum" element={<Wrap scope="Aksum">{toolDoc('aksum')}</Wrap>} />
-          <Route path="/shaka" element={<Wrap scope="Shaka">{toolDoc('shaka')}</Wrap>} />
-          <Route path="/nzinga" element={<Wrap scope="Nzinga">{toolDoc('nzinga')}</Wrap>} />
-          <Route path="/sekhmet" element={<Wrap scope="Sekhmet">{toolDoc('sekhmet')}</Wrap>} />
-          <Route path="/mansa" element={<Wrap scope="Mansa">{toolDoc('mansa')}</Wrap>} />
-          <Route path="/amanirenas" element={<Wrap scope="Amanirenas">{toolDoc('amanirenas')}</Wrap>} />
-          <Route path="/amina" element={<Wrap scope="Amina">{toolDoc('amina')}</Wrap>} />
-          <Route path="/sundiata" element={<Wrap scope="Sundiata">{toolDoc('sundiata')}</Wrap>} />
-          <Route path="/timbuktu" element={<Wrap scope="Timbuktu">{toolDoc('timbuktu')}</Wrap>} />
-          <Route path="/kush" element={<Wrap scope="Kush">{toolDoc('kush')}</Wrap>} />
-          <Route path="/imhotep" element={<Wrap scope="Imhotep">{toolDoc('imhotep')}</Wrap>} />
-          <Route path="/qyvora-common" element={<Wrap scope="QYVORA Common">{toolDoc('qyvora-common')}</Wrap>} />
+          {TOOLS.map((tool) => (
+            <Route key={tool.slug} path={`/docs/tools/${tool.slug}`} element={<Wrap scope={tool.displayName}>{toolDoc(tool.slug)}</Wrap>} />
+          ))}
         </Route>
 
         {/* ── Auth routes ───────── */}

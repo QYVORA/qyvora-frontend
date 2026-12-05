@@ -68,6 +68,7 @@ Do not add another section between these sections. If content does not fit, add 
 - Use `text-kicker` for overlines. Overlines may be uppercase only at 12px or smaller.
 - Body copy uses Ubuntu. Code, paths, commands, and terminal output use JetBrains Mono.
 - Use short paragraphs. Use active voice.
+- Follow the site-wide [QYVORA Content Style](CONTENT_STYLE.md) for plain language, headings, lists, and readability.
 - Use `useTranslation()` for all user-facing strings.
 - Use `Badge` for short status labels. Do not use a heading as a kicker.
 
