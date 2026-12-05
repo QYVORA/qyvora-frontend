@@ -304,7 +304,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
           {rankDisplay}
         </span>
       </span>
-      <DropdownChevron open={accountOpen} size="lg" />
+      <DropdownChevron open={accountOpen} />
     </button>
   );
 
@@ -345,7 +345,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
         >
           <Icon className="h-[26px] w-[26px] shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
           <span className={labelClass}>{row.label}</span>
-          <DropdownChevron open={expanded} size="lg" />
+          <DropdownChevron open={expanded} />
         </button>
 
         {expanded && row.children?.length ? (
@@ -417,7 +417,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
 
   const renderSidebarContent = () => (
     <>
-      <div className="flex h-[120px] shrink-0 items-center justify-between px-5">
+      <div className="flex h-[var(--app-topbar-h,4rem)] shrink-0 items-center justify-between border-b border-border-subtle px-[var(--app-gutter,12px)]">
         <Link
           to="/dashboard"
           onClick={handleNavClick}
@@ -431,9 +431,9 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
           type="button"
           onClick={onMobileClose}
           aria-label="Close menu"
-          className="flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
         >
-          <X className="h-7 w-7" aria-hidden="true" />
+          <X className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
 

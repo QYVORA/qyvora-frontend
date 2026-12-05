@@ -17,6 +17,7 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import { useFullscreen } from '@/shared/hooks/useFullscreen';
 import { LIGHT_THEME_ENABLED, useThemeContext } from '@/core/contexts/ThemeContext';
+import { cn } from '@/shared/utils/cn';
 import {
   Avatar,
   Badge,
@@ -76,16 +77,21 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
-        className="relative flex h-14 items-center gap-2 rounded-md pl-1.5 pr-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <Avatar name={userDisplayName} size={40} />
-        <DropdownChevron open={open} />
-        {unread > 0 && (
-          <span
-            className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-accent"
-            aria-label={`${unread} unread notifications`}
-          />
+        className={cn(
+          'relative flex h-14 items-center gap-1.5 rounded-md pl-1.5 pr-2 transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+          open && 'bg-surface-raised text-text-primary',
         )}
+      >
+        <span className="relative shrink-0">
+          <Avatar name={userDisplayName} size={40} />
+          {unread > 0 && (
+            <span
+              className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-accent"
+              aria-label={`${unread} unread notifications`}
+            />
+          )}
+        </span>
+        <DropdownChevron open={open} />
       </button>
 
       <Menu

@@ -252,15 +252,15 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
           aria-label={title}
           className="fixed inset-0 z-sheet flex h-dvh w-full flex-col overflow-hidden bg-canvas pt-[var(--app-safe-top,0px)] lg:hidden"
         >
-          <div className="flex h-[120px] shrink-0 items-center justify-between px-5">
-            {brand ?? <span />}
+          <div className="flex h-[var(--app-topbar-h,4rem)] shrink-0 items-center justify-between border-b border-border-subtle px-[var(--app-gutter,12px)]">
+            <div className="min-w-0 flex-1">{brand ?? <span />}</div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
             >
-              <X className="h-7 w-7" aria-hidden="true" />
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
 
@@ -291,7 +291,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                           className="h-[26px] w-[26px] shrink-0 text-accent"
                         />
                         <span className="flex-1 truncate">{item.label}</span>
-                        <DropdownChevron open={isExpanded} size="lg" />
+                        <DropdownChevron open={isExpanded} />
                       </button>
                       {isExpanded && (
                         <div id={`mobile-nav-${item.key}`}>
@@ -404,7 +404,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                   >
                     <NavItemVisual item={item} className="h-5 w-5 text-accent" />
                     <span className="flex-1 text-left">{item.label}</span>
-                    <DropdownChevron open={isExpanded} size="sm" />
+                    <DropdownChevron open={isExpanded} />
                   </button>
                   {isExpanded && (
                     <div

@@ -269,7 +269,7 @@ const PublicNavigation: React.FC = () => {
             {user.rank || 'Member'}
           </span>
         </span>
-        <DropdownChevron open={accountOpen} size="lg" />
+        <DropdownChevron open={accountOpen} />
       </button>
 
       {accountOpen && (
