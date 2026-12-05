@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
+import { DropdownChevron } from '@/shared/components/ui';
 import Menu, { MenuItem } from '@/shared/components/ui/Menu';
 import {
   topbarDropdownTriggerClass,
@@ -446,13 +447,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
             onKeyDown={triggerKeyDown}
             className={topbarSplitTriggerClass(active, open)}
           >
-            <ChevronDown
-              className={cn(
-                'h-4 w-4 transition-transform duration-fast ease-smooth',
-                open && 'rotate-180',
-              )}
-              aria-hidden="true"
-            />
+            <DropdownChevron open={open} />
           </button>
         </>
       ) : (
@@ -474,14 +469,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
           <NavItemVisual item={item} className={topbarNavIconClass(active)} />
           <span className="flex items-center gap-1.5 whitespace-nowrap">
             {item.label}
-            <span
-              className={cn(
-                'flex h-5 w-5 items-center justify-center rounded-full bg-accent/10 text-accent transition-transform duration-fast ease-smooth',
-                open && 'rotate-180',
-              )}
-            >
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+            <DropdownChevron open={open} />
           </span>
         </button>
       )}

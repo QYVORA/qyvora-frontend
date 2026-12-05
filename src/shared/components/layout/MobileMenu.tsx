@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
+import { DropdownChevron } from '@/shared/components/ui';
 import { useScrollLock } from '@/core/hooks/useScrollLock';
 import {
   NavChildVisual,
@@ -94,13 +95,7 @@ const MobileNavChildren: React.FC<MobileNavChildrenProps> = ({
               >
                 <NavChildVisual child={child} className={iconClass} />
                 <span className="min-w-0 flex-1 truncate">{child.label}</span>
-                <ChevronDown
-                  className={cn(
-                    'h-5 w-5 shrink-0 text-text-muted transition-transform duration-150',
-                    isExpanded && 'rotate-180',
-                  )}
-                  aria-hidden="true"
-                />
+                <DropdownChevron open={isExpanded} />
               </button>
               {isExpanded && (
                 <div id={mobileNodeId(key)}>
@@ -296,13 +291,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                           className="h-[26px] w-[26px] shrink-0 text-accent"
                         />
                         <span className="flex-1 truncate">{item.label}</span>
-                        <ChevronDown
-                          className={cn(
-                            'h-6 w-6 shrink-0 text-text-muted transition-transform duration-150',
-                            isExpanded && 'rotate-180',
-                          )}
-                          aria-hidden="true"
-                        />
+                        <DropdownChevron open={isExpanded} size="lg" />
                       </button>
                       {isExpanded && (
                         <div id={`mobile-nav-${item.key}`}>
@@ -415,10 +404,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                   >
                     <NavItemVisual item={item} className="h-5 w-5 text-accent" />
                     <span className="flex-1 text-left">{item.label}</span>
-                    <ChevronDown
-                      className={cn('h-4 w-4 transition-transform', isExpanded && 'rotate-180')}
-                      aria-hidden="true"
-                    />
+                    <DropdownChevron open={isExpanded} size="sm" />
                   </button>
                   {isExpanded && (
                     <div

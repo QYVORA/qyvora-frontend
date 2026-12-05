@@ -4,7 +4,6 @@ import {
   BadgeCheck,
   Bell,
   BookOpen,
-  ChevronDown,
   LayoutDashboard,
   LogOut,
   Maximize,
@@ -18,7 +17,14 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import { useFullscreen } from '@/shared/hooks/useFullscreen';
 import { LIGHT_THEME_ENABLED, useThemeContext } from '@/core/contexts/ThemeContext';
-import { Avatar, Badge, Menu, MenuItem, MenuSeparator } from '@/shared/components/ui';
+import {
+  Avatar,
+  Badge,
+  DropdownChevron,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+} from '@/shared/components/ui';
 import { formatCompact } from '@/shared/utils/formatCompact';
 
 export interface AvatarMenuStats {
@@ -73,10 +79,7 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         className="relative flex h-14 items-center gap-2 rounded-md pl-1.5 pr-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Avatar name={userDisplayName} size={40} />
-        <ChevronDown
-          className={`h-[18px] w-[18px] text-text-muted transition-transform ${open ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
+        <DropdownChevron open={open} />
         {unread > 0 && (
           <span
             className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-accent"

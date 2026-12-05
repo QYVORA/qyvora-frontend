@@ -7,6 +7,7 @@ describe('ui shared primitive exports', () => {
     expect(ui.PageHeader).toBeDefined();
     expect(ui.Card).toBeDefined();
     expect(ui.CardMedia).toBeDefined();
+    expect(ui.DropdownChevron).toBeDefined();
   });
 
   it('exports the message primitives', () => {

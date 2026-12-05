@@ -7,7 +7,6 @@ import {
   Boxes,
   Briefcase,
   Bug,
-  ChevronDown,
   CircleUserRound,
   FileText,
   FlaskConical,
@@ -31,9 +30,8 @@ import {
 } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
-import { Avatar } from '@/shared/components/ui';
+import { Avatar, DropdownChevron } from '@/shared/components/ui';
 import { Logo } from '@/shared/components/brand';
-import { cn } from '@/shared/utils/cn';
 import {
   TOOLS,
   TOOL_DOMAIN_LABELS,
@@ -271,13 +269,7 @@ const PublicNavigation: React.FC = () => {
             {user.rank || 'Member'}
           </span>
         </span>
-        <ChevronDown
-          className={cn(
-            'h-6 w-6 shrink-0 text-text-muted transition-transform duration-150',
-            accountOpen && 'rotate-180',
-          )}
-          aria-hidden="true"
-        />
+        <DropdownChevron open={accountOpen} size="lg" />
       </button>
 
       {accountOpen && (

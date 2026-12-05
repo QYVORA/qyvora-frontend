@@ -51,4 +51,6 @@ export type { FieldProps } from './Field';
 export { default as Switch } from './Switch';
 export { default as OptionTile } from './OptionTile';
 export { default as Avatar } from './Avatar';
+export { default as DropdownChevron } from './DropdownChevron';
+export type { DropdownChevronProps } from './DropdownChevron';
 export { default as Menu, MenuItem, MenuSeparator, MenuLabel } from './Menu';

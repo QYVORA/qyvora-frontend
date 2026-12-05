@@ -10,7 +10,6 @@ import {
   Settings,
   LogOut,
   X,
-  ChevronDown,
   Flame,
   Coins,
   Terminal,
@@ -23,7 +22,7 @@ import request from '@/core/services/request';
 import useStudentOverview from '@/features/student/hooks/useStudentOverview';
 import { Logo } from '@/shared/components/brand';
 import { AUTH_ROUTES, STUDENT_ROUTES } from '@/shared/config/routes';
-import { Avatar } from '@/shared/components/ui';
+import { Avatar, DropdownChevron } from '@/shared/components/ui';
 import { CompactStatCard } from '@/shared/components/ui/CompactStatCard';
 import { formatCompact } from '@/shared/utils/formatCompact';
 import { extractCpBalance } from '@/shared/utils/cpBalance';
@@ -305,13 +304,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
           {rankDisplay}
         </span>
       </span>
-      <ChevronDown
-        className={cn(
-          'h-6 w-6 shrink-0 text-text-muted transition-transform duration-150',
-          accountOpen && 'rotate-180',
-        )}
-        aria-hidden="true"
-      />
+      <DropdownChevron open={accountOpen} size="lg" />
     </button>
   );
 
@@ -352,13 +345,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
         >
           <Icon className="h-[26px] w-[26px] shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
           <span className={labelClass}>{row.label}</span>
-          <ChevronDown
-            className={cn(
-              'h-6 w-6 shrink-0 text-text-muted transition-transform duration-150',
-              expanded && 'rotate-180',
-            )}
-            aria-hidden="true"
-          />
+          <DropdownChevron open={expanded} size="lg" />
         </button>
 
         {expanded && row.children?.length ? (
