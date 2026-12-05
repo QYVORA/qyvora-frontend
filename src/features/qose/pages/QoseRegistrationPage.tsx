@@ -22,6 +22,7 @@ import {
   SectionHeader,
 } from '@/shared/components/ui';
 import { usePageDataReady } from '@/shared/components/PageLoader';
+import { PlanCard as SharedPlanCard } from '@/shared/components/ui/card';
 import { useToast } from '@/core/contexts/ToastContext';
 import { asArray } from '@/shared/utils/safeData';
 import useQoseRegistration from '../hooks/useQoseRegistration';
@@ -136,37 +137,28 @@ const PlanCard = ({
   loading: boolean;
   disabled: boolean;
 }) => (
-  <Card className="flex h-full flex-col gap-4 p-5 md:p-6">
-    <div className="flex items-start justify-between gap-3">
-      <div>
-        <p className="type-kicker uppercase tracking-[0.12em] text-accent">{plan.label}</p>
-        <p className="mt-2 text-3xl font-bold tracking-tight text-text-primary">
-          {planAmountLabel(plan)}
-        </p>
-      </div>
-      <Wallet className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-    </div>
-    <p className="type-body-sm text-text-secondary">{plan.description}</p>
-    <ul className="flex flex-col gap-2 border-t border-border-subtle pt-4">
-      {asArray<QosePlanStage>(plan.stages).map((stage) => (
-        <li key={stage.stage} className="flex items-center justify-between gap-3">
-          <span className="type-body-sm text-text-secondary">{stage.label}</span>
-          <span className="font-mono text-sm font-bold text-text-primary">
-            {formatGhs(stage.amountMinor, plan.currency)}
-          </span>
-        </li>
-      ))}
-    </ul>
-    <Button
-      onClick={() => onChoose(plan.id)}
-      loading={loading}
-      disabled={disabled}
-      className="mt-auto w-full"
-      trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-    >
-      {plan.id === 'full' ? 'Choose full payment' : 'Choose instalments'}
-    </Button>
-  </Card>
+  <SharedPlanCard
+    eyebrow={plan.label}
+    price={planAmountLabel(plan)}
+    description={plan.description}
+    icon={<Wallet aria-hidden="true" />}
+    features={asArray<QosePlanStage>(plan.stages).map((stage) => ({
+      label: stage.label,
+      value: formatGhs(stage.amountMinor, plan.currency),
+    }))}
+    action={
+      <Button
+        onClick={() => onChoose(plan.id)}
+        loading={loading}
+        disabled={disabled}
+        className="w-full"
+        trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+      >
+        {plan.id === 'full' ? 'Choose full payment' : 'Choose instalments'}
+      </Button>
+    }
+    className="h-full"
+  />
 );
 
 const StageLedger = ({ state }: { state: QoseRegistrationState }) => {

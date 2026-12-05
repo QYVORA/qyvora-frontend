@@ -9,90 +9,72 @@ Source of truth: the code. Mirror existing implementations — never invent new 
 
 ## 1. Card Surfaces
 
-### 1a. CardBase (React component)
+**Canonical implementation**: `src/shared/components/ui/card/`
 
-**Purpose**: Plain surface card for stats, steps, text content.
+Use the shared recipes. Do not hand-roll a card shell (`rounded-2xl` + `border` + `bg-surface`) in a page or feature component. `qyvora-local/no-local-card-shell` enforces this.
 
-**Implementation**: `src/shared/components/ui/Card.tsx`
+| Pattern | Component | Use |
+|---|---|---|
+| Media card | `MediaCard` | Photos, logos, artwork, products, services, beta products, blog posts. |
+| Content card | `ContentCard` | Text, feature, editorial, taxonomy, and generic content. |
+| Profile card | `ProfileCard` | Team members, leaders, operators, people. |
+| Plan card | `PlanCard` | Pricing, tuition, instalments, plan comparison. |
+| Resource card | `ResourceCard` | Cheat sheets, documents, downloads. |
+| CTA card | `CtaCard` | Inline CTA row inside page content. |
+| Metric card | `StatCard`, `StatGroupCard` | Single and grouped metrics. |
+| Learning item | `LearningCard` | Labs, courses, lessons, bootcamp phases, related items. |
+| Section module | `SectionCard` | Titled page section with actions. |
 
-```tsx
-<CardBase className="..." href="/optional" onClick={fn} active={bool} muted={bool}>
-  {children}
-</CardBase>
-```
+### 1a. Shared contract
 
-**Visual traits**:
-- `terminal-card group relative flex flex-col overflow-hidden rounded-2xl border bg-bg-card`
-- Border: `border-accent/30` (idle) → `border-accent/55` (hover/active)
-- Shimmer: `boxShadow: var(--card-shimmer)` via inline style
-- Transition: `transition-all duration-300`
-- Muted state: `opacity-60 cursor-default`, no hover effect
+- Surface: `rounded-2xl`, `border-border-subtle`, `bg-surface`, flat black.
+- Padding: `p-[var(--app-card-pad)]`.
+- Content order: eyebrow, title, description, meta, action.
+- Footer: `CardFooter` or `CardActions`; it wraps and stays at the bottom.
+- Selected state: accent border only. No glow, tinted wash, scale, or shadow.
+- Muted state: `opacity-55` and no hover accent.
+- Variable text: `line-clamp-*` or truncate. Do not let card height jump in a carousel.
+- Do not nest card shells. Use slots inside one card.
+- Legacy `CardBase`, `CardMedia`, `CardStat`, and `Metric` are compatibility only.
 
-**Variants**:
-- `href` (internal): renders `<Link>`
-- `href` + `external`: renders `<a>` with `target="_blank"`
-- `onClick`: renders `<div role="button" tabIndex={0}>` with Enter+Space key handlers
+### 1b. Media contract
 
-### 1b. CardMedia (React component)
+`MediaCard` owns the `CardMedia` slot.
 
-**Purpose**: Card with a top cover image. Used for bootcamps, products, services.
+- `aspect-[16/9]`, never `aspect-square`.
+- `kind="photo"` -> `object-cover`.
+- `kind="logo"` / `kind="artwork"` -> `object-contain` on the slanted layered `CardArtwork` backdrop.
+- Pass `image`, `images`, or `mediaContent` so the card has real identity artwork. A generic icon is fallback only.
+- `mediaBadge` for status; `mediaProgress` for progress.
+- Keep the media region fixed when text length changes.
 
-**Implementation**: `src/shared/components/ui/Card.tsx`
+### 1c. Layout slots
 
-```tsx
-<CardMedia image={src} imageAlt="..." imageAspect="aspect-[16/9]" imageBadges={<Badge />} imageProgress={75}>
-  {body}
-</CardMedia>
-```
-
-**Visual traits**:
-- Image area: `relative overflow-hidden ${imageAspect}` with `object-cover`
-- Image hover: `group-hover:scale-[1.03]` transition `duration-500`
-- Body: `flex flex-1 flex-col p-4`
-- Fallback on error: `hpbCoverImg` (static import)
-- Progress bar: absolute bottom, `h-[3px] bg-accent`
-
-**Rule**: Product cards use `aspect-[16/9]`. Never `aspect-square`.
-
-### 1c. CardStat (React component)
-
-**Purpose**: Compact horizontal stat card. Icon | value | optional label.
-
-**Implementation**: `src/shared/components/ui/Card.tsx`
+Import from `@/shared/components/ui/card`:
 
 ```tsx
-<CardStat icon={<SomeIcon />} value="42" label="XP" accent={false} href="/link" />
+import {
+  MediaCard,
+  CardEyebrow,
+  CardTitle,
+  CardBody,
+  CardHeader,
+  CardFooter,
+  CardMeta,
+  CardActions,
+} from '@/shared/components/ui/card';
 ```
 
-**Visual traits**:
-- `flex items-center gap-4 p-5 md:p-4`
-- Icon container: `h-12 w-12 md:h-10 md:w-10 rounded-xl border`
-- Accent icon: `border-accent/30 bg-accent-dim text-accent`
-- Default icon: `border-border bg-bg text-text-muted`
-- Value: `font-mono text-2xl md:text-xl font-black leading-none`
-- Label: `text-[11px] md:text-[10px] font-bold uppercase tracking-widest text-text-muted`
+- `CardEyebrow` for the kicker.
+- `CardTitle` for the heading.
+- `CardBody` for the main content block.
+- `CardHeader` for a title/row with icon or badge.
+- `CardMeta` for short metadata with an optional icon.
+- `CardActions` / `CardFooter` for the bottom action row.
 
-### 1d. CSS Card Classes
+### 1d. Legacy CSS card classes
 
-| Class | Look | Usage |
-|-------|------|-------|
-| `.card-qyvora` | `bg-transparent rounded-2xl` + dot-grid `::after`, `hover:scale(1.01)` | Dashboard cards, bento grids |
-| `.card-accent` | `rounded-2xl border-accent/30`, hover `rgba(6,182,111,0.55)` | Interactive/selectable cards |
-| `.terminal-card` | `rounded-2xl` + 1px top shimmer `::before` | All CardBase/CardMedia, modals, panels |
-
-**Border opacity by context**: default `border-border/30`, subtle/landing `border-border/20`, interactive `border-accent/30`, elevated `border-border/50`.
-
-### 1e. Card layout slots
-
-**Implementation**: `src/shared/components/ui/Card.tsx`
-
-Use `CardHeader`, `CardFooter`, and `CardMeta` as shared card slots. Import them from `ui/Card.tsx`. The barrel does not export them.
-
-- Use `CardHeader` for the card title row.
-- Use `CardFooter` for the action row. It wraps its children.
-- Use `CardMeta` for short metadata. It accepts `icon` and truncates the text.
-
----
+Existing `.card-qyvora`, `.card-accent`, and `.terminal-card` remain in `index.css` for older surfaces. Do not use them for new cards. Do not add another CSS card class.
 
 ## 2. Buttons
 
@@ -410,7 +392,7 @@ Shared title primitive for student/admin dashboards and excluded utility, legal,
 
 Both are thin wrappers over `LearningCard`. The public one takes `RelatedItem[]` (`to`, `title`, `subtitle`, `badge`, `image`, `icon`); it owns a `type-h2` heading (default "Keep Reading") and a responsive grid, and adds no horizontal or vertical padding because callers already provide a `PublicContainer` and a `space-y-*` stack.
 
-- Pass `image` whenever an asset exists (service `art`, simulation `logo`, programme logo, lab badge via `getLabBadgeImage`). `LearningCard` turns it into the slanted `LearningCardArtwork` layers automatically.
+- Pass `image` whenever an asset exists (service `art`, simulation `logo`, programme logo, lab badge via `getLabBadgeImage`). `LearningCard` turns it into the slanted `CardArtwork` layers automatically.
 - `icon` is the fallback only when no artwork exists.
 - The student `RelatedContent` passes `id` so `getLabBadgeAsset` resolves the official badge.
 - Order is fixed: related content, then `FinalCtaCard`.

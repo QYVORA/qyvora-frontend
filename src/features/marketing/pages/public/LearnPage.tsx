@@ -37,7 +37,7 @@ const TAB_CTA_LABELS: Record<TabId, string> = {
 
 const SUGGESTED_CTA: Record<TabId, string> = {
   labs: AUTH_ROUTES.register,
-  bootcamp: PUBLIC_ROUTES.bootcamp,
+  bootcamp: PUBLIC_ROUTES.learnBootcamps,
   simulations: PUBLIC_ROUTES.simulations,
   cp: PUBLIC_ROUTES.cyberPoints,
 };

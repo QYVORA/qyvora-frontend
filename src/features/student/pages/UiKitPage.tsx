@@ -12,10 +12,16 @@ import {
   TextLink, Toggle, Tooltip, UnderlineTabs,
 } from '@/shared/components/ui';
 import { Card } from '@/shared/components/ui/Card';
+import {
+  ContentCard, CtaCard, MediaCard, PlanCard, ProfileCard, ResourceCard,
+  StatCard, StatGroupCard,
+} from '@/shared/components/ui/card';
 import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
 import LearningHero from '@/shared/components/learning/LearningHero';
 import { getLabBadgeAsset } from '@/shared/learning/labBadges';
+import { teamData } from '@/features/marketing/content/teamData';
+import TeamPortrait from '@/features/marketing/components/team/TeamPortrait';
 
 const Page: React.FC = () => {
   const [tab, setTab] = useState('overview');
@@ -32,6 +38,8 @@ const Page: React.FC = () => {
   const [filter, setFilter] = useState('all');
   const [page, setPage] = useState(0);
   const heroBadge = getLabBadgeAsset('privesc');
+  const cardArtwork = heroBadge?.image ?? '';
+  const leader = teamData[0];
 
   return (
     <div className="mx-auto w-full space-y-6 px-[var(--app-gutter)] py-8">
@@ -177,6 +185,89 @@ const Page: React.FC = () => {
             ]}
           />
         </div>
+      </SectionCard>
+
+      <SectionCard
+        title="Card system"
+        icon={<Shield />}
+        description="Shared recipes for every surface. Use these instead of hand-rolling rounded-2xl + border + bg-surface."
+      >
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <MediaCard
+            eyebrow="Hands-on lab"
+            title="Privilege Escalation"
+            description="Enumerate, escalate, and document the path. Real artwork, stable 16:9 media, one action."
+            image={cardArtwork}
+            mediaKind="logo"
+            imageAlt="Privilege Escalation lab badge"
+            mediaBadge={<Badge variant="success" pill>Active</Badge>}
+            meta={<><span>12 steps</span><span>·</span><span>Intermediate</span></>}
+            actions={<Button size="sm" variant="ghost" to="/learn?tab=labs">Open lab</Button>}
+          />
+          <ContentCard
+            eyebrow="Guide"
+            title="Build a repeatable recon workflow"
+            description="A compact content card for editorial, feature, taxonomy, and grouped information."
+            icon={<Compass />}
+            meta={<><span>6 min read</span><span>·</span><span>Updated today</span></>}
+            actions={<Button size="sm" variant="ghost" to="/blog">Read guide</Button>}
+          />
+          <ProfileCard
+            media={<TeamPortrait name={leader.name} image={leader.image} width={leader.width} height={leader.height} />}
+            name={leader.name}
+            role={leader.role}
+            handle={leader.handle ? `@${leader.handle}` : undefined}
+            location={leader.location}
+            bio={leader.bio}
+            tags={leader.disciplines}
+            action={<Button size="sm" variant="ghost" to={leader.profile}>View profile</Button>}
+          />
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <PlanCard
+            eyebrow="Lab access"
+            price="GHS 149"
+            description="One plan card for pricing, tuition, instalments, and plan comparison."
+            icon={<Target />}
+            features={[
+              { label: 'Hands-on labs', value: '40+' },
+              { label: 'Bootcamp rooms', value: '12' },
+              { label: 'Mentor reviews', value: 'Monthly' },
+            ]}
+            action={<Button size="sm" to="/qose/register">Choose plan</Button>}
+          />
+          <ResourceCard
+            logoSrc={cardArtwork}
+            logoAlt="Privilege Escalation badge"
+            title="Linux privilege escalation cheat sheet"
+            description="Resource cards keep the logo slot, short metadata, and one action."
+            meta="PDF · 18 pages"
+            actions={<Button size="sm" variant="ghost" to="/resources">Download</Button>}
+          />
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <StatCard icon={<Flame />} label="Current streak" value="7 days" hint="Best: 14 days" accent />
+          <StatCard icon={<Target />} label="Labs complete" value="12" hint="3 in progress" />
+          <StatGroupCard
+            label="Learning summary"
+            stats={[
+              { icon: <BookOpen />, label: 'Courses', value: '4' },
+              { icon: <Award />, label: 'Badges', value: '8' },
+              { icon: <CheckCircle2 />, label: 'Tasks', value: '96' },
+            ]}
+          />
+        </div>
+
+        <CtaCard
+          className="mt-4"
+          eyebrow="Next step"
+          title="Start a lab from the shared card recipes"
+          description="CtaCard owns an inline call to action without creating another card shell."
+          action={<Button size="sm" to="/learn">Browse learning</Button>}
+          secondaryAction={<TextLink to="/resources">View resources</TextLink>}
+        />
       </SectionCard>
 
       <div className="grid gap-6 lg:grid-cols-2">

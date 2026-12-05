@@ -100,18 +100,27 @@ const TOOL_CHILDREN: NavChild[] = [
 
 const LEARN_CHILDREN: NavChild[] = [
   {
-    label: 'HPB Bootcamp',
-    to: PUBLIC_ROUTES.bootcamp,
-    image: BOOTCAMP_BRANDING.hpb.logo,
-    imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
-    description: 'Hacker Protocol Bootcamp',
-  },
-  {
-    label: 'QOSE Bootcamp',
-    to: PUBLIC_ROUTES.qose,
-    image: BOOTCAMP_BRANDING.qose.logo,
-    imageAlt: BOOTCAMP_BRANDING.qose.logoAlt,
-    description: 'QYVORA Offensive Security Engineer Bootcamp',
+    key: 'bootcamps',
+    label: 'Bootcamps',
+    to: PUBLIC_ROUTES.learnBootcamps,
+    icon: GraduationCap,
+    description: 'Compare HPB and QOSE.',
+    children: [
+      {
+        label: 'HPB Bootcamp',
+        to: PUBLIC_ROUTES.bootcamp,
+        image: BOOTCAMP_BRANDING.hpb.logo,
+        imageAlt: BOOTCAMP_BRANDING.hpb.logoAlt,
+        description: 'Hacker Protocol Bootcamp',
+      },
+      {
+        label: 'QOSE Bootcamp',
+        to: PUBLIC_ROUTES.qose,
+        image: BOOTCAMP_BRANDING.qose.logo,
+        imageAlt: BOOTCAMP_BRANDING.qose.logoAlt,
+        description: 'QYVORA Offensive Security Engineer Bootcamp',
+      },
+    ],
   },
   {
     label: 'Simulations',

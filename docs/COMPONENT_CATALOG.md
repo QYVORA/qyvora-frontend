@@ -7,9 +7,9 @@ Inventory source: `src/shared/components` and the tool documentation renderers u
 Rules:
 
 - Do not add a local copy of a listed component.
-- Use `Card`, `SectionCard`, and `LearningCard` for surfaces.
+- Use the card system (`MediaCard`, `ContentCard`, `ProfileCard`, `PlanCard`, `ResourceCard`, `CtaCard`, `StatCard`, `StatGroupCard`), `SectionCard`, and `LearningCard` for surfaces. Never hand-roll a card shell.
 - Use `Button` for calls to action.
-- Use `CardHeader`, `CardFooter`, `CardMeta`, and `ModalFooter` for shared layout slots.
+- Use `CardEyebrow`, `CardTitle`, `CardBody`, `CardHeader`, `CardFooter`, `CardMeta`, `CardActions`, and `ModalFooter` for shared layout slots.
 - Use `Input`, `Field`, `Select`, and `Textarea` for forms.
 - Use the PLANNED list only for planning. Do not import PLANNED components.
 
@@ -36,12 +36,19 @@ source file.
 | `ReadinessBadge` | `ui/ReadinessBadge.tsx` | Readiness status marker. |
 | `Avatar` | `ui/Avatar.tsx` | User image or identicon. |
 | `Breadcrumb` | `ui/Breadcrumb.tsx` | Location trail. |
-| `CardBase` | `ui/Card.tsx` | Plain card surface. |
-| `CardMedia` | `ui/Card.tsx` | Card with media on top. Use `aspect-[16/9]`. |
-| `CardStat` | `ui/Card.tsx` | Compact stat card. |
-| `Card` | `ui/Card.tsx` | Canonical full-width card surface. |
-| `Metric` | `ui/Card.tsx` | Compact metric without a card shell. |
-| `CardHeader`, `CardFooter`, `CardMeta` | `ui/Card.tsx` | Shared card layout slots. Import from the source file. |
+| `Card` | `ui/Card.tsx` | Shared card shell. Use directly only when composing a new shared recipe. |
+| `MediaCard` | `ui/card/cards.tsx` | Image, logo, or artwork card. Use `kind="photo"` for covers and `kind="logo"`/`kind="artwork"` for slanted layered marks. |
+| `ContentCard` | `ui/card/cards.tsx` | Text, feature, editorial, or taxonomy card. |
+| `ProfileCard` | `ui/card/cards.tsx` | Team, leader, or person card. |
+| `PlanCard` | `ui/card/cards.tsx` | Pricing, tuition, or instalment card. |
+| `ResourceCard` | `ui/card/cards.tsx` | Cheat sheet, document, or download card. |
+| `CtaCard` | `ui/card/cards.tsx` | Inline CTA row inside page content. |
+| `StatCard`, `StatGroupCard` | `ui/card/cards.tsx` | Metric tile and grouped metric card. |
+| `CardMedia` | `ui/card/CardMedia.tsx` | Shared media slot with 16:9, photo/logo/artwork modes, badge, and progress. |
+| `CardArtwork` | `ui/card/CardArtwork.tsx` | Slanted layered artwork used by media cards and `LearningCard`. |
+| `CardEyebrow`, `CardTitle`, `CardBody`, `CardActions` | `ui/card/CardSlots.tsx` | Card typography and layout slots. |
+| `CardHeader`, `CardFooter`, `CardMeta` | `ui/Card.tsx` | Shared card layout slots. |
+| `CardBase`, legacy `CardMedia`, `CardStat`, `Metric` | `ui/Card.tsx` | Compatibility only. Do not use for new UI. |
 | `SectionCard` | `ui/SectionCard.tsx` | Titled section surface. |
 | `StatStrip` | `ui/StatStrip.tsx` | Row of metrics. |
 | `CompactStatCard` | `ui/CompactStatCard.tsx` | Dense dashboard metric card. |

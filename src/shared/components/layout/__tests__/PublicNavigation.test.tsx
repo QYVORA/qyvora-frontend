@@ -59,6 +59,22 @@ describe('PublicNavigation', () => {
     expect(screen.getByRole('link', { name: 'Company' })).toHaveAttribute('href', '/about');
   });
 
+  it('groups HPB and QOSE under one Bootcamps submenu', async () => {
+    const user = userEvent.setup();
+    renderNav('/learn');
+
+    await user.click(screen.getByRole('button', { name: /Learn/i }));
+
+    const bootcamps = await screen.findByRole('menuitem', { name: /^Bootcamps/ });
+    expect(bootcamps).toHaveAttribute('aria-haspopup', 'menu');
+
+    await user.click(bootcamps);
+
+    expect(await screen.findByRole('menuitem', { name: 'All Bootcamps' })).toHaveAttribute('href', '/learn?tab=bootcamp');
+    expect(screen.getByRole('menuitem', { name: /HPB Bootcamp/ })).toHaveAttribute('href', '/learn/hpb');
+    expect(screen.getByRole('menuitem', { name: /QOSE Bootcamp/ })).toHaveAttribute('href', '/learn/qose');
+  });
+
   it('opens the tools domains in a separate flyout panel', async () => {
     const user = userEvent.setup();
     renderNav();

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
 import Badge from '@/shared/components/ui/Badge';
+import { CardArtwork } from '@/shared/components/ui/card/CardArtwork';
 import { CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import { CpAmount, DifficultyBadge } from '@/shared/components/domain';
 
@@ -62,29 +63,6 @@ export interface LearningCardProps {
     installmentBreakdown?: string;
   };
 }
-
-const ART_LAYERS = [
-  'right-[-8%] top-[-18%] h-[138%] -rotate-12 opacity-30',
-  'right-[22%] bottom-[-22%] h-[96%] rotate-[14deg] opacity-20',
-  'right-[-18%] bottom-[-30%] h-[78%] rotate-[28deg] opacity-[0.14]',
-  'right-[36%] top-[4%] h-[62%] -rotate-[24deg] opacity-[0.10]',
-];
-
-const LearningCardArtwork: React.FC<{ images: string[]; label: string }> = ({ images, label }) => (
-  <div className="absolute inset-0 overflow-hidden bg-canvas">
-    {images.slice(0, ART_LAYERS.length).map((src, index) => (
-      <img
-        key={`${src}-${index}`}
-        src={src}
-        alt={index === 0 ? label : ''}
-        loading="lazy"
-        decoding="async"
-        className={`pointer-events-none absolute w-auto max-w-none select-none object-contain ${ART_LAYERS[index]}`}
-      />
-    ))}
-    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-transparent" />
-  </div>
-);
 
 export const LearningCard: React.FC<LearningCardProps> = ({
   id,
@@ -376,7 +354,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
       {hasArtwork && (
         <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-canvas">
           {mediaArtwork.length > 0 ? (
-            <LearningCardArtwork images={mediaArtwork} label={artworkAlt} />
+            <CardArtwork images={mediaArtwork} alt={artworkAlt} />
           ) : (
             <div className="relative z-content-raised h-full w-full">
               {renderArtwork(false)}

@@ -295,6 +295,7 @@ export const AppRouter = () => {
           <Route path="/learn/qose" element={<Wrap scope="QOSE"><QosePage /></Wrap>} />
           <Route path="/learn/qose/payment/callback" element={<Wrap scope="QOSE Payment"><QosePaymentResultPage /></Wrap>} />
           <Route path="/qose/payment/callback" element={<Wrap scope="QOSE Payment"><QosePaymentResultPage /></Wrap>} />
+          <Route path="/learn/bootcamps" element={<Navigate to="/learn?tab=bootcamp" replace />} />
           <Route path="/learn" element={<Wrap scope="Learn"><LearnPage /></Wrap>} />
           <Route path="/courses" element={<Navigate to="/learn?tab=labs" replace />} />
           <Route path="/courses/:courseId" element={<Wrap scope="Lab"><CoursePage /></Wrap>} />

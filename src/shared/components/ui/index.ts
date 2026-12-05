@@ -2,6 +2,8 @@ export { Dialog, DialogContent, DialogTrigger, DialogClose, ConfirmDialog } from
 export { BottomSheet, BottomSheetContent, BottomSheetClose } from './BottomSheet';
 export { CardBase, CardMedia, CardStat, Card, Metric, LearningCard, DifficultyBadge } from './Card';
 export type { CardMediaAspect } from './Card';
+export { CardArtwork, ContentCard, CtaCard, MediaCard, PlanCard, ProfileCard, ResourceCard, StatCard, StatGroupCard } from './card';
+export type { ContentCardProps, CtaCardProps, MediaCardProps, PlanCardProps, ProfileCardProps, ResourceCardProps, StatCardProps, StatGroupCardProps } from './card';
 export { Tooltip, TooltipProvider } from './Tooltip';
 export { default as StatCounter } from './StatCounter';
 export { default as SimpleHeading } from './SimpleHeading';

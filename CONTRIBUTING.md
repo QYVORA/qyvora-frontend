@@ -40,7 +40,7 @@ All four must pass before submitting a PR.
 
 - **TypeScript** — no `any` types; use proper interfaces
 - **Component limit** — keep components under 250 lines; split into smaller files
-- **Shared components** — reuse from `src/shared/` before creating new
+- **Shared components** — reuse from `src/shared/` before creating new. Build cards from `src/shared/components/ui/card`; never hand-roll a card shell.
 - **Styling** — Tailwind CSS only; no inline styles except dynamic `style={}`
 - **Naming** — PascalCase for components, camelCase for functions/variables
 - **Files** — one component per file; match filename to export name
@@ -103,12 +103,16 @@ test: add ScenarioCard unit tests
 
 ## Design System
 
-Refer to `AGENTS.md` for the complete design system:
+Refer to `AGENTS.md` and `docs/APP-UI-SYSTEM.md` for the complete design system.
 
 - Accent color: `#06B66F`
-- Typography: JetBrains Mono
-- Border radius: cards `rounded-2xl`, buttons `rounded-xl`, badges `rounded-lg`
-- Button tiers: `btn-primary`, `btn-secondary`, `btn-danger`
+- Typography: Ubuntu 400/500/700 for UI; JetBrains Mono for code, paths, IPs, tokens, and terminal output
+- Border radius: cards `rounded-2xl`, controls `rounded-md`, pills/avatars full
+- Surfaces: black canvas/surface, 1px subtle borders, no glow, gradient wash, blur panel, or hover scale
+- Cards: use `MediaCard`, `ContentCard`, `ProfileCard`, `PlanCard`, `ResourceCard`, `CtaCard`, `StatCard`, `StatGroupCard`, `SectionCard`, or `LearningCard` from the shared system
+- Card media: `aspect-[16/9]`. Use `kind="photo"` with `object-cover`; use `kind="logo"`/`kind="artwork"` with `object-contain` and the slanted layered backdrop
+- Guardrail: `qyvora-local/no-local-card-shell` rejects new feature-local cards; add a card to the shared system instead
+- Buttons: use `<Button>` and its documented variants
 
 ## Reporting Issues
 

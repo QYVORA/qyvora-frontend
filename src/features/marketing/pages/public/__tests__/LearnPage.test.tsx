@@ -61,11 +61,21 @@ describe('LearnPage lab cards', () => {
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'learn-tab-cp');
   });
 
-  it('shows the current QOSE phases and links the bootcamp CTA to QOSE', () => {
+  it('shows the current QOSE phases and links programme CTAs to QOSE', () => {
     renderLearn('bootcamp');
 
     expect(screen.getByRole('heading', { name: /Entering the Profession/i })).toBeTruthy();
     expect(screen.getByRole('heading', { name: /Career Acceleration/i })).toBeTruthy();
     expect(screen.getAllByRole('link', { name: /Explore QOSE/i }).length).toBeGreaterThan(0);
+  });
+
+  it('points the bootcamp comparison CTA at the combined bootcamp view', () => {
+    renderLearn('bootcamp');
+
+    const compareLinks = screen.getAllByRole('link', { name: /Compare bootcamps/i });
+    expect(compareLinks.length).toBeGreaterThan(0);
+    for (const link of compareLinks) {
+      expect(link).toHaveAttribute('href', '/learn?tab=bootcamp');
+    }
   });
 });

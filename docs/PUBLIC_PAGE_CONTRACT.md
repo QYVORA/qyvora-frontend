@@ -39,7 +39,7 @@ Use these seven sections in this order. Keep the ids stable.
 |---|---|---|---|
 | 1 | Hero | `hero` | Use `PublicHeroBand` with id `hero`. One `h1`. One primary CTA. No second H1. All copy and actions stay in one left-aligned content stack; the CTA is never centered in the hero and the `h1` stays adjacent to its description. |
 | 2 | Credibility strip | `credibility` | Facts, stats, marks, or approvals. No empty banner. |
-| 3 | Primary content | `primary-content` | Main product or service detail. Use `Card` or `SectionCard`. |
+| 3 | Primary content | `primary-content` | Main product or service detail. Use a card recipe from `ui/card` (`MediaCard`, `ContentCard`, `PlanCard`, `ResourceCard`, `CtaCard`) or `SectionCard`. |
 | 4 | Supporting content | `supporting-content` | Use cases, process, specs, or deeper detail. |
 | 5 | FAQ | `faq` | Real questions and answers. Link to related pages where useful. |
 | 6 | Related products | `related-products` | Render through `RelatedContentSection` (a `LearningCard` grid). Give every item real artwork: service `art`, simulation `logo`, bootcamp logo, or lab badge via `getLabBadgeImage`. LearningCard's `image`/`backgroundArtworks` produce the slanted media treatment automatically. Always before the final CTA. |
@@ -56,8 +56,10 @@ Do not add another section between these sections. If content does not fit, add 
 - Section descriptions under a heading use `max-w-prose`, never `.wc-prose` (which is `margin-inline: auto` and would center them).
 - Related-content blocks own no padding of their own: they sit inside the page's `PublicContainer` and `space-y-*` stack.
 - Use `min-h-dvh` for content sections. Never use a fixed `h-dvh`.
-- Use `Card` and `SectionCard` for surfaces. Use `LearningCard` for learning items.
+- Use the shared card system from `@/shared/components/ui/card` for surfaces: `MediaCard`, `ContentCard`, `ProfileCard`, `PlanCard`, `ResourceCard`, `CtaCard`, `StatCard`, `StatGroupCard`, or `SectionCard`. Use `LearningCard` for learning items.
 - All cards are full width inside their grid cell. All cards use `rounded-2xl`.
+- Never hand-roll a card shell. `qyvora-local/no-local-card-shell` rejects `rounded-2xl` + `border` + `bg-surface` outside the shared card system.
+- Product, service, programme, simulation, and blog cards must show real artwork through `MediaCard`; use `kind="photo"` for photography and `kind="logo"`/`kind="artwork"` for the slanted layered mark treatment.
 - Keep section height stable when content changes.
 - Split-screen sections with sparse text use `items-center`.
 - Desktop content must not enter the navbar area or the next section.

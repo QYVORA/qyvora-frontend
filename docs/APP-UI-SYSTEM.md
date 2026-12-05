@@ -181,10 +181,13 @@ Respect reduced motion at three layers: CSS, `MotionConfig`, and `useReducedMoti
 Use shared primitives, not bespoke markup:
 
 - `Button` — primary, secondary, ghost, danger-outline, danger-solid. Plain labels stay on one line. Use `wrap` for long labels.
-- `Card` — `variant="default" | "nested" | "raised"`, `selected`, and `tone="feature" | "hero" | "strip" | "header"`.
-- `CardBase`, `CardMedia`, `CardStat`, `Metric` — card family.
-- `CardHeader`, `CardFooter`, `CardMeta` — card layout slots.
+- `Card` — shell only: `variant="default" | "nested" | "raised"`, `selected`, `to`/`href`/`onClick`, and `tone="feature" | "hero" | "strip" | "header"`.
+- `MediaCard`, `ContentCard`, `ProfileCard`, `PlanCard`, `ResourceCard`, `CtaCard` — generic card recipes from `src/shared/components/ui/card/`.
+- `StatCard`, `StatGroupCard` — metric cards from the same card system.
+- `CardMedia`, `CardEyebrow`, `CardTitle`, `CardBody`, `CardHeader`, `CardFooter`, `CardMeta`, `CardActions` — card slots from `ui/card/`.
+- `CardArtwork` — slanted layered artwork used by `CardMedia` and `LearningCard`.
 - `SectionCard`, `StatStrip`, `RuleHeading` — section composition.
+- `CardBase`, legacy `CardMedia`, `CardStat`, `Metric` — compatibility exports only. Do not use them for new UI.
 - `Input`, `Textarea`, `Select`, `Field`, `FieldGrid` — forms.
 - `Switch` and `Toggle` — boolean settings. `Switch` keeps a 44px hit area at all widths.
 - `Badge`, `Avatar`, `Menu`/`MenuItem` — identity and menus. `Badge` has a leading icon slot.
@@ -192,9 +195,11 @@ Use shared primitives, not bespoke markup:
 - `UnderlineTabs`, `SegmentedTabs`, `OptionTile`, `Breadcrumb`, `Progress`.
 - `EmptyState`, `ErrorState`, `InlineAlert`, `StatusIndicator`.
 
-All cards are full width inside their grid cell or section. All cards use `rounded-2xl`. All card media uses `aspect-[16/9]`. Never use `aspect-square` for lesson, course, bootcamp, or product cards. Use `object-cover` for media and `object-contain` for logos and marks.
+All cards are full width inside their grid cell or section. All cards use `rounded-2xl`. All card media uses `aspect-[16/9]`. Never use `aspect-square` for lesson, course, bootcamp, or product cards. Use `kind="photo"` with `object-cover` for photography; use `kind="logo"` or `kind="artwork"` with `object-contain` and the slanted `CardArtwork` backdrop for marks. Never put a programme, product, service, or learning identity on a flat generic icon when real artwork exists.
 
-Most exports live in `src/shared/components/ui/index.ts`. Import `CardHeader`, `CardFooter`, and `CardMeta` from `ui/Card.tsx`. Import `ModalFooter` from `ui/Dialog.tsx`. The DEV reference page is `/dashboard/ui-kit`.
+Every new card must import from `@/shared/components/ui/card` or use `LearningCard`, `SectionCard`, `StatStrip`, `InlineCard`, or `OptionTile`. Do not hand-roll (`rounded-2xl` + `border` + `bg-surface`) in a page or feature. `qyvora-local/no-local-card-shell` rejects local card shells; extend the shared system instead. `Card.tsx` and its legacy exports remain for compatibility only.
+
+Most exports live in `src/shared/components/ui/index.ts`. Import card recipes and slots from `ui/card/`. Import `ModalFooter` from `ui/Dialog.tsx`. The DEV reference page is `/dashboard/ui-kit`.
 
 ## Calls to action
 
@@ -302,7 +307,7 @@ Use this order: loader, skeleton, empty, error, partial.
 - Use `object-contain` for logos and image marks.
 - Use `object-cover` for media images.
 - Do not draw a new QYVORA mark.
-- Card artwork (slanted `LearningCardArtwork` layers) and hero art use `object-contain`; only photographic covers use `object-cover`.
+- Card artwork (slanted `CardArtwork` layers) and hero art use `object-contain`; only photographic covers use `object-cover`.
 
 ## Domain components and CP rule
 

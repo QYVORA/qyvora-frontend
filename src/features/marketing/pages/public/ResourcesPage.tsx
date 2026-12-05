@@ -6,7 +6,7 @@ import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
-import { Card } from '@/shared/components/ui/Card';
+import { ContentCard, CtaCard, ResourceCard } from '@/shared/components/ui/card';
 import {
   CHEATSHEET_REPO,
   POPULAR_CHEATSHEET_GROUPS,
@@ -20,48 +20,35 @@ const SheetCard: React.FC<{ sheet: CheatSheet; showDocs?: boolean }> = ({
   sheet,
   showDocs = false,
 }) => (
-  <Card className="flex h-full flex-col gap-3 p-5">
-    <div className="flex items-start gap-3">
-      {sheet.logo && (
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center">
-          <img
-            src={sheet.logo}
-            alt=""
-            width={32}
-            height={32}
-            loading="lazy"
-            className="h-full w-full object-contain"
-          />
-        </span>
-      )}
-      <div className="min-w-0">
-        <h3 className="text-sm font-bold tracking-tight text-text-primary">
-          {sheet.title}
-        </h3>
-        <p className="type-body-sm mt-1 text-text-secondary">{sheet.description}</p>
-      </div>
-    </div>
-    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-3">
-      <a
-        href={sheet.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <BookOpen className="h-4 w-4" aria-hidden="true" />
-        Open cheat sheet
-      </a>
-      {showDocs && sheet.docsPath && (
-        <Link
-          to={sheet.docsPath}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+  <ResourceCard
+    logoSrc={sheet.logo}
+    logoAlt={`${sheet.title} logo`}
+    title={sheet.title}
+    description={sheet.description}
+    className="h-full"
+    actions={
+      <>
+        <a
+          href={sheet.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-accent transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Tool docs
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-      )}
-    </div>
-  </Card>
+          <BookOpen className="h-4 w-4" aria-hidden="true" />
+          Open cheat sheet
+        </a>
+        {showDocs && sheet.docsPath && (
+          <Link
+            to={sheet.docsPath}
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Tool docs
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        )}
+      </>
+    }
+  />
 );
 
 const SectionHeading: React.FC<{ title: string; description: string }> = ({
@@ -99,22 +86,15 @@ const ResourcesPage: React.FC = () => (
     />
 
     <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-      <Card className="mt-8 flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:p-6">
-        <div>
-          <p className="type-label uppercase tracking-[0.12em] text-accent">
-            {"One source of truth"}
-          </p>
-          <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-            {"The repository is the source of truth. Sheets are written for authorized testing only: use them against systems you own or have written permission to test."}
-          </p>
-        </div>
-        <span className="type-meta shrink-0 text-text-muted">
-          {`${QYVORA_CHEATSHEETS.length} framework sheets · ${POPULAR_CHEATSHEET_GROUPS.reduce(
-            (total, group) => total + group.sheets.length,
-            0,
-          )} tool sheets`}
-        </span>
-      </Card>
+      <CtaCard
+        className="mt-8"
+        eyebrow="One source of truth"
+        title={`${QYVORA_CHEATSHEETS.length} framework sheets · ${POPULAR_CHEATSHEET_GROUPS.reduce(
+          (total, group) => total + group.sheets.length,
+          0,
+        )} tool sheets`}
+        description="The repository is the source of truth. Sheets are written for authorized testing only: use them against systems you own or have written permission to test."
+      />
 
       <section aria-labelledby="qyvora-sheets-title" className="mt-12">
         <div id="qyvora-sheets-title">
@@ -151,44 +131,38 @@ const ResourcesPage: React.FC = () => (
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Card className="p-5">
-            <h3 className="text-sm font-bold text-text-primary">Cheat sheet</h3>
-            <p className="type-body-sm mt-2 text-text-secondary">
-              A short reference for one command, framework, workflow, or tool.
-            </p>
-          </Card>
-          <Card className="p-5">
-            <h3 className="text-sm font-bold text-text-primary">Tool documentation</h3>
-            <p className="type-body-sm mt-2 text-text-secondary">
-              Setup, commands, examples, and limits for one QYVORA tool.
-            </p>
-          </Card>
-          <Card className="p-5">
-            <h3 className="text-sm font-bold text-text-primary">Blog article</h3>
-            <p className="type-body-sm mt-2 text-text-secondary">
-              An explanation of an idea, release, event, or field practice.
-            </p>
-          </Card>
+          <ContentCard
+            title="Cheat sheet"
+            description="A short reference for one command, framework, workflow, or tool."
+            titleClassName="text-sm"
+          />
+          <ContentCard
+            title="Tool documentation"
+            description="Setup, commands, examples, and limits for one QYVORA tool."
+            titleClassName="text-sm"
+          />
+          <ContentCard
+            title="Blog article"
+            description="An explanation of an idea, release, event, or field practice."
+            titleClassName="text-sm"
+          />
         </div>
       </section>
 
-      <Card className="mt-12 flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-        <div>
-          <h2 className="type-h3 font-bold tracking-tight text-text-primary">
-            {QYVORA_AI_BETA_COPY.resourceLabel}
-          </h2>
-          <p className="type-body-sm mt-1 max-w-xl text-text-secondary">
-            {QYVORA_AI_BETA_COPY.resourceDescription}
-          </p>
-        </div>
-        <Button
-          to={PUBLIC_ROUTES.qyvoraAi}
-          size="lg"
-          trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-        >
-          {QYVORA_AI_BETA_COPY.linkLabel}
-        </Button>
-      </Card>
+      <CtaCard
+        className="mt-12"
+        title={QYVORA_AI_BETA_COPY.resourceLabel}
+        description={QYVORA_AI_BETA_COPY.resourceDescription}
+        action={
+          <Button
+            to={PUBLIC_ROUTES.qyvoraAi}
+            size="lg"
+            trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+          >
+            {QYVORA_AI_BETA_COPY.linkLabel}
+          </Button>
+        }
+      />
 
       <div className="mt-12">
         <FinalCtaCard

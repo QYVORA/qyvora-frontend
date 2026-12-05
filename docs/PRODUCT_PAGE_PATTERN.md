@@ -8,7 +8,7 @@ Use this pattern for every public product page. It sits under `PUBLIC_PAGE_CONTR
 |---|---|---|
 | `ProductHero` | Hero | One `h1`, one short description, one primary CTA. |
 | `ProofStrip` | Credibility strip | Facts, stats, marks, or approvals. |
-| `BodySections` | Primary content + Supporting content | Main detail in `Card` and `SectionCard`. |
+| `BodySections` | Primary content + Supporting content | Main detail in `ContentCard`/`MediaCard` and `SectionCard`. |
 | `UseCases` | Supporting content | Real tasks and users. |
 | `Specs` | Supporting content | Version, platform, format, scope, and limits. |
 | `FAQ` | FAQ | Short questions. Link to related routes. |
@@ -17,7 +17,7 @@ Use this pattern for every public product page. It sits under `PUBLIC_PAGE_CONTR
 
 ## ProductHero
 
-- Use `SectionCard` or `Card` as the surface. Use full width.
+- Use `SectionCard` or `MediaCard` as the surface. Use full width. Pass real product artwork through `MediaCard`.
 - Show the kicker, `h1`, one-sentence description, and one primary CTA.
 - Use `AppLogo` for the QYVORA identity.
 - Use `ProductLogo` only when the product has an approved mark.
@@ -27,7 +27,7 @@ Use this pattern for every public product page. It sits under `PUBLIC_PAGE_CONTR
 
 ## ProofStrip
 
-Use `StatStrip` or a row of `Card` tiles. Show only facts that can be verified.
+Use `StatGroupCard`, `StatStrip`, or a row of `StatCard` tiles. Show only facts that can be verified.
 
 Good proof content:
 
@@ -42,7 +42,7 @@ Do not use marketing claims without evidence.
 
 ## BodySections
 
-Use `SectionCard` for each major section. Use `Card` for grouped items.
+Use `SectionCard` for each major section. Use `ContentCard` for grouped items.
 
 - Keep each section full width.
 - Use one `h2` per section.
@@ -54,7 +54,7 @@ Use `SectionCard` for each major section. Use `Card` for grouped items.
 
 ## UseCases
 
-Use a grid of `Card` items. Each item has:
+Use a grid of `ContentCard` items. Each item has:
 
 - a short title
 - one sentence of context
@@ -65,7 +65,7 @@ Do not add fake customer names. Do not add stock testimonials.
 
 ## Specs
 
-Use a definition list or `Card` rows. Use `DocParamTable` when it exists. Until then, use a simple table with a header row.
+Use a definition list, `ContentCard`, or `Card` rows. Use `DocParamTable` when it exists. Until then, use a simple table with a header row.
 
 Suggested fields:
 

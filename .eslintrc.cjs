@@ -69,6 +69,7 @@ module.exports = {
     ],
     'qyvora-local/no-status-palette': ['error', { allow: QYVORA_COLOR_EXCEPTIONS }],
     'qyvora-local/no-legacy-app-style': 'error',
+    'qyvora-local/no-local-card-shell': 'error',
     '@typescript-eslint/no-non-null-assertion': 'warn',
   },
   overrides: [

@@ -12,39 +12,56 @@ Use `Button` for calls to action.
 
 ## Cards
 
-Use `Card`, `CardBase`, `CardMedia`, `SectionCard`, `StatStrip`, or `LearningCard`. Do not hand-roll a card surface.
+Use the shared card system. Do not hand-roll a card surface.
+
+| Need | Component |
+|---|---|
+| Image/logo/artwork card | `MediaCard` |
+| Text, feature, or editorial card | `ContentCard` |
+| Person/team/leader card | `ProfileCard` |
+| Pricing or instalment card | `PlanCard` |
+| Cheat sheet/document/download card | `ResourceCard` |
+| Inline CTA row | `CtaCard` |
+| Metric tile | `StatCard` |
+| Grouped metrics | `StatGroupCard` |
+| Titled page module | `SectionCard` |
+| Learning item | `LearningCard` |
+
+Import recipes and slots from `@/shared/components/ui/card`:
+
+```tsx
+import { MediaCard, CardMeta } from '@/shared/components/ui/card';
+```
+
+Rules:
 
 - Every card is full width inside its grid cell or section.
-- Every card uses `rounded-2xl`.
-- Do not mix radius scales inside one card.
-- Use `p-[var(--app-card-pad)]` for card padding.
-- Cards use black surfaces and one 1px border. Do not add a fill color.
+- Every card uses `rounded-2xl` and one 1px border on a black surface.
+- Use `p-[var(--app-card-pad)]` for padding.
 - Do not add `shadow-lg`, `shadow-2xl`, glow, gradient washes, or hover scale.
-
-### CardStat
-
-- Use `CardStat` for compact metrics.
-- Do not add `border-t` to a default `CardStat`.
-- Add `border-t border-accent` only for the highlighted stat.
-- Set `accent` on that stat. Do not highlight more than one stat in a group.
-
-### Card layout slots
-
-Use `CardHeader`, `CardFooter`, and `CardMeta` from `ui/Card.tsx`.
-
-- Use `CardHeader` for the card title row.
-- Use `CardFooter` for the action row. It wraps its children.
-- Use `CardMeta` for short metadata. Pass `icon` for the leading icon.
-- Import each slot from `ui/Card.tsx`. The barrel does not export these slots.
+- Do not nest card shells to create hierarchy. Use `CardBody`, `CardHeader`, `CardActions`, and `CardFooter` inside one card.
+- Use `CardEyebrow` for the kicker, `CardTitle` for the heading, and `CardActions` for the footer action row.
+- Keep the body organised: eyebrow, title, description, meta, action. Truncate or clamp variable text.
+- Legacy `CardBase`, `CardMedia`, and `CardStat` are compatibility exports. Do not use them for new work.
+- `qyvora-local/no-local-card-shell` rejects new feature-local card shells.
 
 ### Card media
 
-- Use `aspect-[16/9]` for lesson, course, bootcamp, and product card media.
-- Never use `aspect-square` for those cards.
-- Use `object-cover` for media images.
-- Use `object-contain` only for logos and image marks.
+- Use the `CardMedia` slot through `MediaCard`, or directly from `ui/card`.
+- Use `aspect-[16/9]`. Never use `aspect-square` for lesson, course, bootcamp, product, service, or programme cards.
+- Photography: `kind="photo"` and `object-cover`.
+- Logos, marks, and official artwork: `kind="logo"` or `kind="artwork"` and `object-contain`.
+- Logos/artwork render on the slanted layered `CardArtwork` backdrop. Pass `image`, `images`, or `mediaContent` so the identity has a real visual.
 - Keep the media region stable when text length changes.
 - Use `line-clamp-*` for variable card text in carousels.
+- Pass `mediaBadge` for a status badge; pass `mediaProgress` for progress.
+
+### Stat cards
+
+- Use `StatCard` for a single metric and `StatGroupCard` for a divider group.
+- Dashboard admin/student surfaces may use the established `StatCard` from `@/shared/components/dashboard`.
+- Do not highlight more than one stat in a group.
+- Accent is for emphasis or progress/success semantics only.
 
 ## Loading, skeleton, and empty states
 
