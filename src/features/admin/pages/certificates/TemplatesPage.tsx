@@ -115,7 +115,7 @@ const TemplatesPage: React.FC = () => {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
-        <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-5">
+        <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5">
           <div>
             <span className="mb-1 block text-xs font-bold uppercase tracking-widest text-text-muted">
               Certificate
@@ -266,7 +266,7 @@ const TemplatesPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-8 overflow-auto rounded-2xl border border-border-subtle bg-bg-card p-6 md:p-8">
+        <div className="flex flex-col gap-8 overflow-auto rounded-2xl border border-border-subtle bg-bg-card p-[var(--app-card-pad)] md:p-8">
           {previewPane(active)}
           {showBoth && previewPane(active === 'QOSE' ? 'HPB' : 'QOSE')}
         </div>

@@ -76,7 +76,7 @@ const SimulationsPage = () => {
                   key={sim.id}
                   to={sim.slug}
                   interactive
-                  className="relative flex h-full min-h-[240px] flex-col gap-3 overflow-hidden p-6"
+                  className="relative flex h-full min-h-[240px] flex-col gap-3 overflow-hidden p-[var(--app-card-pad)]"
                 >
                   <img src={sim.logo} alt="" aria-hidden="true" className="learning-hero-art" />
                   <div className="relative z-content-raised flex h-full flex-col gap-3">

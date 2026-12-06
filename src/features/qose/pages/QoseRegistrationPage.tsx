@@ -167,7 +167,7 @@ const StageLedger = ({ state }: { state: QoseRegistrationState }) => {
   const locked = stages.some((stage) => stage.status === 'locked');
 
   return (
-    <Card className="p-5 md:p-6">
+    <Card className="p-4 sm:p-5 md:p-6">
       <SectionHeader title="Payment schedule" />
       {locked && (
         <div className="mt-4">
@@ -253,7 +253,7 @@ const PaymentHistory = ({ state }: { state: QoseRegistrationState }) => {
   if (payments.length === 0) return null;
 
   return (
-    <Card className="p-5 md:p-6">
+    <Card className="p-4 sm:p-5 md:p-6">
       <SectionHeader title="Payment history" />
       <ul className="mt-4 flex flex-col gap-2">
         {payments.map((payment) => (
@@ -502,7 +502,7 @@ const QoseRegistrationPage = () => {
                 ))}
               </div>
             </section>
-            <Card className="flex flex-col gap-3 p-5 md:flex-row md:items-start md:gap-4 md:p-6">
+            <Card className="flex flex-col gap-3 p-4 sm:p-5 md:flex-row md:items-start md:gap-4 md:p-6">
               <CreditCard className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
               <p className="type-body-sm text-text-secondary">
                 Payments are processed by Paystack. QYVORA never sees or stores your card or
@@ -513,7 +513,7 @@ const QoseRegistrationPage = () => {
           </>
         ) : (
           <>
-            <Card className="flex flex-col gap-5 p-5 md:p-6">
+            <Card className="flex flex-col gap-5 p-4 sm:p-5 md:p-6">
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -605,7 +605,7 @@ const QoseRegistrationPage = () => {
               {registration && <PaymentHistory state={registration} />}
             </div>
 
-            <Card className="flex flex-col gap-3 p-5 md:flex-row md:items-start md:gap-4 md:p-6">
+            <Card className="flex flex-col gap-3 p-4 sm:p-5 md:flex-row md:items-start md:gap-4 md:p-6">
               <ShieldCheck className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="text-sm font-bold text-text-primary">Payments are verified server-side</p>

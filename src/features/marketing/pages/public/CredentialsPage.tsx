@@ -88,7 +88,7 @@ const CredentialsPage: React.FC = () => {
 
       <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <Card className="flex flex-col gap-5 p-6 md:p-8">
+          <Card className="flex flex-col gap-5 p-[var(--app-card-pad)] md:p-8">
             <div>
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 What is recorded
@@ -113,7 +113,7 @@ const CredentialsPage: React.FC = () => {
             </dl>
           </Card>
 
-          <Card className="flex flex-col gap-4 p-6 md:p-8">
+          <Card className="flex flex-col gap-4 p-[var(--app-card-pad)] md:p-8">
             <div>
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 Why it matters
@@ -160,7 +160,7 @@ const CredentialsPage: React.FC = () => {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {VERIFICATION_STEPS.map((step, index) => (
-              <Card key={step.title} className="flex flex-col gap-3 p-5">
+              <Card key={step.title} className="flex flex-col gap-3 p-4 sm:p-5">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center">
                     <step.icon className="h-5 w-5 text-accent" aria-hidden="true" />
@@ -187,7 +187,7 @@ const CredentialsPage: React.FC = () => {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {STATUSES.map(({ icon: Icon, title, body, tone }) => (
-              <Card key={title} className="flex flex-col gap-3 p-5">
+              <Card key={title} className="flex flex-col gap-3 p-4 sm:p-5">
                 <Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />
                 <h3 className="text-sm font-bold tracking-tight text-text-primary">
                   {title}

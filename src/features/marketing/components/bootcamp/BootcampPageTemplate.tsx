@@ -99,20 +99,20 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
               title={copy.overview.title}
             />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
-              <Card className="flex flex-col gap-3 p-6 md:p-8">
+              <Card className="flex flex-col gap-3 p-[var(--app-card-pad)] md:p-8">
                 <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
                   {copy.overview.whatItIs}
                 </span>
                 <p className="type-body text-text-secondary">{bootcamp.overview}</p>
               </Card>
-              <Card className="flex flex-col gap-3 p-6 md:p-8">
+              <Card className="flex flex-col gap-3 p-[var(--app-card-pad)] md:p-8">
                 <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
                   {copy.overview.whoItIsFor}
                 </span>
                 <p className="type-body text-text-secondary">{bootcamp.audience}</p>
               </Card>
             </div>
-            <Card className="mt-4 flex flex-col gap-4 p-6 md:p-8">
+            <Card className="mt-4 flex flex-col gap-4 p-[var(--app-card-pad)] md:p-8">
               <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
                 {copy.overview.whatItCovers}
               </span>
@@ -229,7 +229,7 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
                 kicker="Ground rules"
                 title="Authorized work only"
               />
-              <Card className="p-6 md:p-8">
+              <Card className="p-[var(--app-card-pad)] md:p-8">
                 <ul className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
                   {bootcamp.ethics.map((item) => (
                     <li key={item} className="flex gap-3">

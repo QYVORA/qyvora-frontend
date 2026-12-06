@@ -273,19 +273,19 @@ const Page: React.FC = () => {
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionCard title="Cards" icon={<Shield />}>
           <div className="space-y-4">
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="type-h3 text-text-primary">Default card</p>
               <p className="type-body-sm mt-1 text-text-muted">bg-surface + 1px subtle border</p>
             </Card>
-            <Card variant="nested" className="p-5">
+            <Card variant="nested" className="p-4 sm:p-5">
               <p className="type-h3 text-text-primary">Nested panel</p>
               <p className="type-body-sm mt-1 text-text-muted">bg-canvas inside a card</p>
             </Card>
-            <Card variant="raised" className="p-5">
+            <Card variant="raised" className="p-4 sm:p-5">
               <p className="type-h3 text-text-primary">Raised surface</p>
               <p className="type-body-sm mt-1 text-text-muted">Menus and accordion rows</p>
             </Card>
-            <Card selected className="p-5">
+            <Card selected className="p-4 sm:p-5">
               <p className="type-h3 text-text-primary">Selected</p>
               <p className="type-body-sm mt-1 text-text-muted">Accent border + 6% tint</p>
             </Card>
@@ -332,7 +332,7 @@ const Page: React.FC = () => {
       <SectionCard title="Gradient tones" icon={<Flame />} description="The only sanctioned gradients: quiet accent mixes, no glow or animation.">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {(['feature', 'hero', 'strip', 'header'] as const).map((tone) => (
-            <Card key={tone} tone={tone} className="p-5">
+            <Card key={tone} tone={tone} className="p-4 sm:p-5">
               <p className="type-h3 capitalize text-text-primary">{tone}</p>
               <p className="type-body-sm mt-1 text-text-muted">{`Card tone="${tone}"`}</p>
             </Card>
@@ -342,11 +342,11 @@ const Page: React.FC = () => {
 
       <SectionCard title="TwoColumn" icon={<Compass />} description="The one page split: stacks below lg, literal grid templates from lg.">
         <TwoColumn split="profile">
-          <Card className="min-w-0 p-5">
+          <Card className="min-w-0 p-4 sm:p-5">
             <p className="type-h3 text-text-primary">Left rail</p>
             <p className="type-body-sm mt-1 text-text-muted">4fr: identity, rank, trophy.</p>
           </Card>
-          <Card className="min-w-0 p-5">
+          <Card className="min-w-0 p-4 sm:p-5">
             <p className="type-h3 text-text-primary">Main column</p>
             <p className="type-body-sm mt-1 text-text-muted">7fr: stats, activity, achievements.</p>
           </Card>
@@ -525,7 +525,7 @@ const Page: React.FC = () => {
         />
         <BottomSheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <BottomSheetContent ariaLabel="Example sheet">
-            <div className="space-y-4 p-5">
+            <div className="space-y-4 p-4 sm:p-5">
               <p className="type-h3 text-text-primary">Example sheet</p>
               <p className="type-body-sm text-text-secondary">Use this primitive for mobile overlays.</p>
               <BottomSheetClose asChild>

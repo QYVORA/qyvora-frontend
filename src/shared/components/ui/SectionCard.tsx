@@ -32,15 +32,15 @@ const SectionCard: React.FC<SectionCardProps> = ({
   as = 'section',
 }) => (
   <Card as={as} id={id} className={cn('p-[var(--app-card-pad)]', className)}>
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-2.5">
-        {icon && <span className="shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5">{icon}</span>}
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-3 sm:mb-5 sm:items-center">
+      <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
+        {icon && <span className="mt-0.5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5 sm:mt-0">{icon}</span>}
         <div className="min-w-0">
-          <h2 className="type-h2 text-text-primary">{title}</h2>
+          <h2 className="type-h2 break-words text-balance text-text-primary">{title}</h2>
           {description && <p className="mt-1 text-sm text-text-muted">{description}</p>}
         </div>
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex min-w-0 flex-wrap items-center gap-2 sm:shrink-0">{actions}</div>}
     </div>
     <div className={cn('min-w-0', bodyClassName)}>{children}</div>
   </Card>

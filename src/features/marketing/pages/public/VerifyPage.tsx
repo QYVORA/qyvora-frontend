@@ -116,7 +116,7 @@ const VerifyPage: React.FC = () => {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           {/* Lookup form */}
-          <Card className="flex h-fit flex-col gap-5 p-5 md:p-6">
+          <Card className="flex h-fit flex-col gap-5 p-4 sm:p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">Lookup</p>
               <h2 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
@@ -157,7 +157,7 @@ const VerifyPage: React.FC = () => {
           </Card>
 
           {/* How it works */}
-          <Card className="flex h-fit flex-col gap-5 p-5 md:p-6">
+          <Card className="flex h-fit flex-col gap-5 p-4 sm:p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">Process</p>
               <h2 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
@@ -190,7 +190,7 @@ const VerifyPage: React.FC = () => {
         {/* Result region */}
         <div className="mt-6" role="status" aria-live="polite">
           {checking && (
-            <Card className="p-5 md:p-6">
+            <Card className="p-4 sm:p-5 md:p-6">
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 Checking credential…
               </p>
@@ -204,7 +204,7 @@ const VerifyPage: React.FC = () => {
           )}
 
           {!checking && result && result.state === 'not-found' && (
-            <Card className="flex flex-col gap-3 p-5 md:p-6">
+            <Card className="flex flex-col gap-3 p-4 sm:p-5 md:p-6">
               <div className="flex items-center gap-3">
                 <ShieldAlert className="h-6 w-6 shrink-0 text-semantic-warning" aria-hidden="true" />
                 <h2 className="text-lg font-bold tracking-tight text-text-primary md:text-xl">
@@ -221,7 +221,7 @@ const VerifyPage: React.FC = () => {
           )}
 
           {!checking && result && result.state === 'revoked' && credential && (
-            <Card className="flex flex-col gap-4 p-5 md:p-6">
+            <Card className="flex flex-col gap-4 p-4 sm:p-5 md:p-6">
               <div className="flex items-center gap-3">
                 <ShieldX className="h-6 w-6 shrink-0 text-semantic-danger" aria-hidden="true" />
                 <h2 className="text-lg font-bold tracking-tight text-text-primary md:text-xl">
@@ -252,7 +252,7 @@ const VerifyPage: React.FC = () => {
 
           {!checking && result && result.state === 'valid' && credential && (
             <div className="flex flex-col gap-4">
-              <Card className="flex flex-col gap-5 p-5 md:p-6">
+              <Card className="flex flex-col gap-5 p-4 sm:p-5 md:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />

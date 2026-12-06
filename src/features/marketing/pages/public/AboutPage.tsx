@@ -28,7 +28,7 @@ const AboutPage: React.FC = () => {
 
       <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <section aria-labelledby="about-name-meaning-heading" className="mt-10">
-          <Card as="div" className="p-6 md:p-8">
+          <Card as="div" className="p-[var(--app-card-pad)] md:p-8">
             <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.12em] text-accent">
               {ABOUT_NAME_MEANING_COPY.kicker}
             </p>
@@ -46,7 +46,7 @@ const AboutPage: React.FC = () => {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {ABOUT_TILES.map((tile) => (
-            <Card key={tile.key} to={tile.to} interactive className="flex h-full min-h-[160px] flex-col gap-3 p-6">
+            <Card key={tile.key} to={tile.to} interactive className="flex h-full min-h-[160px] flex-col gap-3 p-[var(--app-card-pad)]">
               <span className="flex h-11 w-11 items-center justify-center text-accent">
                 {aboutTileIcons[tile.key]}
               </span>
@@ -97,7 +97,7 @@ const AboutPage: React.FC = () => {
               </div>
             </div>
 
-            <Card as="div" className="p-6">
+            <Card as="div" className="p-[var(--app-card-pad)]">
               <h3 className="text-lg font-bold text-text-primary">{ABOUT_TRUST_COPY.practiceTitle}</h3>
               <ul className="mt-4 space-y-3">
                 {ABOUT_TRUST_COPY.practices.map((practice) => (

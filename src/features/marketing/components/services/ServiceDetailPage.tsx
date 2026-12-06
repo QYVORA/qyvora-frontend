@@ -183,7 +183,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
                   {svc.methodology.steps?.map((step, idx) => (
                     <div
                       key={step.title}
-                      className="flex gap-4 rounded-2xl border border-border-subtle bg-surface p-5"
+                      className="flex gap-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5"
                     >
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-sm font-bold text-accent">
                         {idx + 1}

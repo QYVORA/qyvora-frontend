@@ -69,7 +69,7 @@ const ToolsResearchBlock: React.FC = () => {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {discoveryItems.map((item) => (
-            <Card key={item.title} to={item.to} interactive className="flex min-h-[200px] items-start gap-4 p-6">
+            <Card key={item.title} to={item.to} interactive className="flex min-h-[200px] items-start gap-4 p-[var(--app-card-pad)]">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center text-accent">
                 {item.visual}
               </span>

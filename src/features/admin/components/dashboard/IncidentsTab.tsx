@@ -174,7 +174,7 @@ const IncidentsTab = () => {
       </div>
 
       {showForm && (
-        <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4" aria-label={"New incident"}>
+        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 space-y-4" aria-label={"New incident"}>
           <div>
             <label htmlFor="incident-title" className="block text-xs font-black uppercase tracking-widest text-text-muted mb-1.5">
               {"Title"}

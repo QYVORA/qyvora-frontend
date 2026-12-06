@@ -146,7 +146,7 @@ const PathBlock: React.FC = () => {
                   <PathwayArtwork pathway={active} />
                 </div>
 
-                <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 md:p-10 lg:p-12">
+                <div className="flex flex-col justify-center gap-5 p-[var(--app-card-pad)] sm:p-8 md:p-10 lg:p-12">
                   <div className="flex items-center gap-3">
                     <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-accent tabular-nums">
                       {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}

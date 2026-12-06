@@ -40,7 +40,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({ securitySummary, securityEven
   ];
 
   const mobileCard = (item: SecurityEventItem) => (
-    <div className="bg-surface border border-border-subtle rounded-2xl p-5 space-y-3 text-xs">
+    <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-3 text-xs">
       <div className="flex justify-between items-center">
         <span className="font-black text-accent uppercase tracking-[0.2em] text-xs">{item.eventType}</span>
         <span className="text-xs text-text-muted/60 font-mono">{item.createdAt ? new Date(item.createdAt).toLocaleString() : '-'}</span>

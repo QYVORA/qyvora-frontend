@@ -209,7 +209,7 @@ const QosePaymentResultPage = () => {
       <SEO title="QOSE payment result | QYVORA" description="QOSE payment verification." noindex />
       <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
         <div className="w-full">
-          <Card className="flex flex-col items-start gap-5 p-6 md:p-8">
+          <Card className="flex flex-col items-start gap-5 p-[var(--app-card-pad)] md:p-8">
             {state === 'idle' && (
               <>
                 <Clock3 className="h-8 w-8 text-accent" aria-hidden="true" />

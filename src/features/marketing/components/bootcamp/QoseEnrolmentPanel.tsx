@@ -46,7 +46,7 @@ const QoseEnrolmentPanel: React.FC<QoseEnrolmentPanelProps> = ({ registration, p
 
       <div className="grid gap-4 md:grid-cols-3">
         {pricing.instalments.map((instalment) => (
-          <Card key={instalment.month} className="flex flex-col gap-3 p-6">
+          <Card key={instalment.month} className="flex flex-col gap-3 p-[var(--app-card-pad)]">
             <div className="flex items-center justify-between gap-3">
               <span className="type-label uppercase tracking-[0.12em] text-text-tertiary">
                 {instalment.month}
@@ -59,7 +59,7 @@ const QoseEnrolmentPanel: React.FC<QoseEnrolmentPanelProps> = ({ registration, p
         ))}
       </div>
 
-      <Card className="flex flex-col gap-5 p-6 md:flex-row md:items-start md:gap-8 md:p-8">
+      <Card className="flex flex-col gap-5 p-[var(--app-card-pad)] md:flex-row md:items-start md:gap-8 md:p-8">
         <div className="min-w-0 flex-1">
           <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
             Total tuition

@@ -51,7 +51,7 @@ const CompliancePosture: React.FC<CompliancePostureProps> = ({
         </p>
       </div>
 
-      <Card as="div" className="p-5 sm:p-6">
+      <Card as="div" className="p-4 sm:p-6">
         <h3 className="type-label uppercase tracking-[0.12em] text-accent">{COMPLIANCE_POSTURE_COPY.frameworkHeading}</h3>
         <ul className="mt-3 divide-y divide-border-subtle">
           {COMPLIANCE_FRAMEWORKS.map((framework) => (

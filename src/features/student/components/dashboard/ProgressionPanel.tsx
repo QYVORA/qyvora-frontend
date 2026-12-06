@@ -30,7 +30,7 @@ export const ProgressionPanel = ({ progression, fallbackLabel }: ProgressionPane
         type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="w-full p-5 md:p-6 text-left"
+        className="w-full p-4 sm:p-5 md:p-6 text-left"
       >
         <div className="flex items-center justify-between mb-3">
           <span className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-text-muted">

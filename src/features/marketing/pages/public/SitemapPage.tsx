@@ -25,7 +25,7 @@ const SitemapPage: React.FC = () => {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SITEMAP_GROUPS.map((group) => (
-            <Card key={group.title} as="section" className="flex flex-col gap-4 p-6">
+            <Card key={group.title} as="section" className="flex flex-col gap-4 p-[var(--app-card-pad)]">
               <h2 className="type-label uppercase tracking-[0.12em] text-accent">{group.title}</h2>
               <ul className="flex flex-col gap-2">
                 {group.links.map((link) => (
@@ -42,7 +42,7 @@ const SitemapPage: React.FC = () => {
             </Card>
           ))}
 
-          <Card as="section" className="flex flex-col gap-4 p-6">
+          <Card as="section" className="flex flex-col gap-4 p-[var(--app-card-pad)]">
             <h2 className="type-label uppercase tracking-[0.12em] text-accent">Research</h2>
             <ul className="flex flex-col gap-2">
               <li>
@@ -66,7 +66,7 @@ const SitemapPage: React.FC = () => {
             </ul>
           </Card>
 
-          <Card as="section" className="flex flex-col gap-4 p-6 sm:col-span-2 lg:col-span-3">
+          <Card as="section" className="flex flex-col gap-4 p-[var(--app-card-pad)] sm:col-span-2 lg:col-span-3">
             <h2 className="type-label uppercase tracking-[0.12em] text-accent">Tool documentation</h2>
             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {TOOLS.map((tool) => (

@@ -93,7 +93,7 @@ const ContactPage: React.FC = () => {
               const Icon = channel.icon;
               const external = channel.href.startsWith('http');
               return (
-                <Card key={channel.key} interactive className="flex flex-col gap-3 p-5 md:p-6">
+                <Card key={channel.key} interactive className="flex flex-col gap-3 p-4 sm:p-5 md:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex h-11 w-11 items-center justify-center text-accent">
                       <Icon className="h-5 w-5" aria-hidden="true" />
@@ -142,7 +142,7 @@ const ContactPage: React.FC = () => {
           </div>
 
           {/* Message form */}
-          <Card className="flex h-fit flex-col gap-5 p-5 md:p-6">
+          <Card className="flex h-fit flex-col gap-5 p-4 sm:p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">{"Secure message form"}</p>
               <h2 className="text-xl font-bold text-text-primary md:text-2xl">
@@ -231,7 +231,7 @@ const ContactPage: React.FC = () => {
         </div>
 
         <div id="book-a-call" className="mt-4 scroll-mt-24 md:mt-5">
-          <Card className="flex flex-col gap-5 p-5 md:p-8">
+          <Card className="flex flex-col gap-5 p-4 sm:p-5 md:p-8">
             <div className="flex flex-col gap-1">
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 {"Request a call"}

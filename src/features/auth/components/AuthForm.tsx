@@ -133,7 +133,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
             {...panelMotion}
             animate={{ opacity: 1, y: 0 }}
             transition={prefersReduced ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-md border border-border-subtle bg-surface p-5 sm:p-8"
+            className="w-full rounded-md border border-border-subtle bg-surface p-4 sm:p-8"
           >
             <div className="mb-5 md:mb-8">
               <h1 className="type-h2 mb-1 text-text-primary">
@@ -183,7 +183,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
             {...panelMotion}
             animate={{ opacity: 1, y: 0 }}
             transition={prefersReduced ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-md border border-border-subtle bg-surface p-5 sm:p-8"
+            className="w-full rounded-md border border-border-subtle bg-surface p-4 sm:p-8"
           >
             <div className="mb-5 md:mb-8">
               <h1 className="type-h2 mb-1 text-text-primary">

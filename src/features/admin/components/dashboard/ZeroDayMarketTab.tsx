@@ -124,7 +124,7 @@ const ZeroDayMarketTab: React.FC<ZeroDayMarketTabProps> = ({
   ];
 
   const mobileCard = (item: CPProduct) => (
-    <div className="bg-surface border border-border-subtle rounded-2xl p-5 space-y-4">
+    <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
       <div className="flex items-start gap-4">
         <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-border-subtle"><AuthImage src={item.coverUrl} alt={item.title} width={80} height={80} className="w-full h-full object-cover" loading="lazy" /></div>
         <div className="min-w-0 flex-1">
@@ -149,7 +149,7 @@ const ZeroDayMarketTab: React.FC<ZeroDayMarketTabProps> = ({
         <ErrorState message={"Market inventory could not be loaded."} title={"Data currently unavailable"} />
       )}
 
-      <div ref={productFormRef} className={`rounded-2xl p-6 md:p-8 space-y-6 transition-[background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] border border-border-subtle ${productForm.id ? 'bg-accent/5' : 'bg-surface'}`}>
+      <div ref={productFormRef} className={`rounded-2xl p-[var(--app-card-pad)] md:p-8 space-y-6 transition-[background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] border border-border-subtle ${productForm.id ? 'bg-accent/5' : 'bg-surface'}`}>
         <div className="flex items-center justify-between pb-4">
           <div className={`text-xs font-black uppercase tracking-[0.12em] flex items-center gap-2 ${productForm.id ? 'text-accent' : 'text-text-muted'}`}>{productForm.id ? <><RefreshCw className="w-4 h-4 animate-spin-slow" /> {"Editing Asset"}: {productForm.title}</> : "Initialize New Asset"}</div>
           {productForm.id && (

@@ -292,7 +292,7 @@ const LearnPage: React.FC = () => {
           >
             {SIMULATIONS.map((sim) => {
               return (
-                <Card key={sim.id} to={sim.slug} interactive className="relative flex min-h-[190px] flex-col gap-3 overflow-hidden p-6">
+                <Card key={sim.id} to={sim.slug} interactive className="relative flex min-h-[190px] flex-col gap-3 overflow-hidden p-[var(--app-card-pad)]">
                   <img src={sim.logo} alt="" aria-hidden="true" className="learning-hero-art" />
                   <div className="relative z-content-raised flex h-full flex-col gap-3">
                     <div className="flex items-center gap-3">
@@ -329,7 +329,7 @@ const LearnPage: React.FC = () => {
             aria-labelledby="learn-tab-cp"
           >
             <ScrollReveal>
-            <Card to={PUBLIC_ROUTES.cyberPoints} interactive className="flex min-h-[160px] flex-col gap-3 p-6">
+            <Card to={PUBLIC_ROUTES.cyberPoints} interactive className="flex min-h-[160px] flex-col gap-3 p-[var(--app-card-pad)]">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center">
                   <CpLogo className="h-9 w-9" alt="CyberPoints logo" />
                 </span>

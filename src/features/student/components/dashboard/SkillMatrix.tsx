@@ -53,14 +53,14 @@ const SkillMatrix = ({ modules = [] }: SkillMatrixProps) => {
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-2 lg:h-[480px]">
         {/* Radar Chart Card */}
-        <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6 flex flex-col min-h-[420px] lg:min-h-0">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6 flex flex-col min-h-[420px] lg:min-h-0">
           <div className="flex-1 min-h-0 flex items-center justify-center">
             <SkillRadarChart data={radarData} />
           </div>
         </div>
 
         {/* Skill Stats Card */}
-        <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6 flex flex-col min-h-[420px] lg:min-h-0">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6 flex flex-col min-h-[420px] lg:min-h-0">
           <SkillStats modules={modules} />
         </div>
       </div>

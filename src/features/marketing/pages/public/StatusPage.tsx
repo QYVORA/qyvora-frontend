@@ -155,7 +155,7 @@ const StatusPage: React.FC = () => {
       <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-8" role="status" aria-live="polite">
           {loading && !data ? (
-            <Card className="flex flex-col gap-3 p-6 md:p-8">
+            <Card className="flex flex-col gap-3 p-[var(--app-card-pad)] md:p-8">
               <p className="type-label uppercase tracking-[0.12em] text-accent">
                 {"Checking services"}
               </p>
@@ -164,7 +164,7 @@ const StatusPage: React.FC = () => {
               </p>
             </Card>
           ) : error ? (
-            <Card className="flex flex-col items-start gap-3 p-6 md:p-8">
+            <Card className="flex flex-col items-start gap-3 p-[var(--app-card-pad)] md:p-8">
               <AlertCircle className="h-6 w-6 text-semantic-danger" aria-hidden="true" />
               <h2 className="type-h3 font-bold tracking-tight text-text-primary">
                 {"Status unavailable"}
@@ -176,7 +176,7 @@ const StatusPage: React.FC = () => {
             </Card>
           ) : data ? (
             <>
-              <Card className="flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <Card className="flex flex-col gap-4 p-[var(--app-card-pad)] md:flex-row md:items-center md:justify-between md:p-8">
                 <div className="flex items-start gap-4">
                   <span className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${currentStatusTone}`}>
                     <CurrentStatusIcon className="h-5 w-5" aria-hidden="true" />
@@ -201,7 +201,7 @@ const StatusPage: React.FC = () => {
 
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 {(data.components).map((component) => (
-                  <Card key={component.id} className="flex flex-col gap-3 p-5">
+                  <Card key={component.id} className="flex flex-col gap-3 p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-3">
                       <h3 className="text-sm font-bold tracking-tight text-text-primary">
                         {component.name}
@@ -232,7 +232,7 @@ const StatusPage: React.FC = () => {
           </div>
 
           {activeIncidents.length === 0 ? (
-            <Card className="flex items-center gap-3 p-5">
+            <Card className="flex items-center gap-3 p-4 sm:p-5">
               <CheckCircle2 className="h-5 w-5 text-accent" aria-hidden="true" />
               <p className="type-body-sm text-text-secondary">
                 {"No active incidents. All published services are operating normally."}
@@ -241,7 +241,7 @@ const StatusPage: React.FC = () => {
           ) : (
             <div className="flex flex-col gap-3">
               {activeIncidents.map((incident) => (
-                <Card key={incident.id} className="flex flex-col gap-3 p-5">
+                <Card key={incident.id} className="flex flex-col gap-3 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={SEVERITY_VARIANT[incident.severity]} size="sm">
                       {incident.severity}
@@ -277,7 +277,7 @@ const StatusPage: React.FC = () => {
             </div>
             <div className="flex flex-col gap-3">
               {resolvedIncidents.map((incident) => (
-                <Card key={incident.id} className="flex flex-col gap-2 p-5">
+                <Card key={incident.id} className="flex flex-col gap-2 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={INCIDENT_VARIANT[incident.status]} size="sm">
                       {incident.status}

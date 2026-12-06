@@ -25,7 +25,7 @@ const WeeklyOperationCard = ({ engagement, loading }: WeeklyOperationCardProps) 
   const remainingCp = (steps).filter(s => !s.completed).reduce((sum, s) => sum + s.cpReward, 0);
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
+    <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <span className="text-xs font-black uppercase tracking-widest text-text-muted">
           {"Weekly Operation"}

@@ -47,7 +47,7 @@ const AuthCallbackPage: React.FC = () => {
       <div
         role="status"
         aria-live="polite"
-        className="w-full rounded-xl border border-border-subtle bg-surface p-5 text-center sm:p-8"
+        className="w-full rounded-xl border border-border-subtle bg-surface p-4 sm:p-5 text-center sm:p-8"
       >
         {failed ? (
           <>

@@ -153,7 +153,7 @@ const Notifications: React.FC = () => {
               const colorCls = notificationTypeStyle(n.type);
               return (
                 <ScrollReveal key={n.id}>
-                  <div className={`relative rounded-2xl border p-5 transition-[background-color,border-color,opacity] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
+                  <div className={`relative rounded-2xl border p-4 sm:p-5 transition-[background-color,border-color,opacity] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
                     n.read ? 'border-border-subtle bg-surface opacity-60' : `${colorCls} border`
                   }`}>
                     {!n.read && (

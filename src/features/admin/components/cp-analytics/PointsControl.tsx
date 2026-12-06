@@ -32,7 +32,7 @@ const PointsControl: React.FC<PointsControlProps> = ({
   saving,
 }) => {
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
+    <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
       <div className="mb-4 flex items-center gap-2">
         <Coins className="w-4 h-4 text-accent" />
         <h3 className="text-lg font-bold text-text-primary">{"Points Control"}</h3>

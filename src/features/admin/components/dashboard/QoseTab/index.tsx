@@ -158,7 +158,7 @@ const QoseTab = () => {
       </div>
 
       {(items).length === 0 ? (
-        <Card className="p-6 text-center">
+        <Card className="p-[var(--app-card-pad)] text-center">
           <p className="text-sm font-bold text-text-primary">No QOSE registrations yet</p>
           <p className="type-body-sm mt-1 text-text-secondary">
             Registrations appear here once a student selects a payment plan.

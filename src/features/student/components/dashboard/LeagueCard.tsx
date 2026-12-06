@@ -23,7 +23,7 @@ const LeagueCard = ({ rankName, cp, streakDays, progression }: LeagueCardProps) 
   const pointsToNext = Number(progression?.pointsToNext ?? 0);
 
   return (
-    <Card className="flex min-w-0 flex-col p-5 md:p-6">
+    <Card className="flex min-w-0 flex-col p-4 sm:p-5 md:p-6">
       <CardHeader className="mb-4 items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center text-accent">

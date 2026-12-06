@@ -21,7 +21,7 @@ export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement>
 export const CardTitle: React.FC<CardTitleProps> = ({ children, className, as = 'h3', ...props }) => {
   const Tag = as;
   return (
-    <Tag className={cn('text-lg font-bold leading-snug tracking-tight text-text-primary', className)} {...props}>
+    <Tag className={cn('min-w-0 break-words text-balance text-lg font-bold leading-snug tracking-tight text-text-primary', className)} {...props}>
       {children}
     </Tag>
   );

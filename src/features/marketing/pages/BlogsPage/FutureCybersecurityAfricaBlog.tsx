@@ -27,7 +27,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
+          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-center gap-3 mb-4">
               <IconWarning size={20} className="text-danger" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Attacker Advantage</h3>
@@ -39,7 +39,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
               <li className="flex items-start gap-2">• Adaptive malware that evades signature detection</li>
             </ul>
           </div>
-          <div className="p-6 rounded-2xl border border-border-subtle bg-surface">
+          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
             <div className="flex items-center gap-3 mb-4">
               <IconShield size={20} className="text-accent" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Defender Advantage</h3>

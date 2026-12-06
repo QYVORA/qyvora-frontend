@@ -48,7 +48,7 @@ const ChangelogPage: React.FC = () => (
     />
 
     <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-      <Card className="mt-8 flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:p-6">
+      <Card className="mt-8 flex flex-col gap-3 p-4 sm:p-5 md:flex-row md:items-center md:justify-between md:p-6">
         <div>
           <p className="type-label uppercase tracking-[0.12em] text-accent">
             {"Source of truth"}
@@ -148,7 +148,7 @@ const ChangelogPage: React.FC = () => (
 
         <div className="grid gap-4 md:grid-cols-2">
           {RELEASES.map((release) => (
-            <Card key={release.slug} className="flex h-full flex-col gap-3 p-5">
+            <Card key={release.slug} className="flex h-full flex-col gap-3 p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   {release.tool.logo && (

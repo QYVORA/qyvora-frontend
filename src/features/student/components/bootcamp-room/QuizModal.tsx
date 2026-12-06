@@ -244,7 +244,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
 
   if (inline) {
     return (
-      <section id="room-final-quiz" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5 md:scroll-mt-24 md:p-7">
+      <section id="room-final-quiz" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-4 sm:p-5 md:scroll-mt-24 md:p-7">
         <h2 className="mb-6 text-xl font-black tracking-tight text-text-primary">Room Checkpoint</h2>
         {content}
       </section>

@@ -28,7 +28,7 @@ const DashboardHero = ({
   secondaryLabel,
   secondaryTo,
 }: DashboardHeroProps) => (
-  <section className="relative min-h-[var(--app-hero-h,220px)] overflow-hidden rounded-2xl border border-border-subtle bg-gradient-hero p-6 sm:p-8">
+  <section className="relative min-h-[var(--app-hero-h,220px)] overflow-hidden rounded-2xl border border-border-subtle bg-gradient-hero p-[var(--app-card-pad)] sm:p-8">
     <DottedMapOverlay opacity={0.08} className="rounded-2xl" />
     <div
       aria-hidden="true"

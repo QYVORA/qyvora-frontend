@@ -48,11 +48,11 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
         className="pointer-events-none absolute inset-0 block h-full w-full select-none object-cover object-bottom lg:hidden"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-canvas/70" />
-      <div className="relative flex w-full flex-col justify-center px-3 pb-28 pt-32 md:px-4 md:pb-32 md:pt-36 lg:px-6">
-        <div className="flex max-w-2xl flex-col items-start gap-6 md:gap-8">
+      <div className="relative flex w-full flex-col justify-center px-3 pb-24 pt-24 md:px-4 md:pb-32 md:pt-36 lg:px-6">
+        <div className="flex min-w-0 max-w-2xl flex-col items-start gap-4 md:gap-8">
           <p className="text-[11px] font-medium tracking-[0.08em] text-text-tertiary">{LANDING_HERO_COPY.platformLabel}</p>
 
-          <h1 className="type-display text-4xl font-bold text-text-primary sm:text-5xl lg:text-6xl">
+          <h1 className="type-display break-words text-balance font-bold text-text-primary">
             <span className="block">{LANDING_HERO_COPY.tagline}</span>
             <span className="relative block text-accent">
               <span aria-hidden="true" className="invisible block select-none pr-1.5">

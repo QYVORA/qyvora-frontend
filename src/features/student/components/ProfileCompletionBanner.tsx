@@ -37,7 +37,7 @@ const ProfileCompletionBanner: React.FC<ProfileCompletionBannerProps> = ({ compl
   const isLowCompletion = percentage < 70;
   
   return (
-    <div className={`rounded-2xl border p-5 ${
+    <div className={`rounded-2xl border p-4 sm:p-5 ${
       isLowCompletion 
         ? 'border-danger/20 bg-danger/5' 
         : 'border-accent/20 bg-accent/5'

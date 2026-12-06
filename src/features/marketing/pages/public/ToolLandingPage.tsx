@@ -34,12 +34,12 @@ const ToolLandingPage: React.FC = () => {
       />
       <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="p-6 md:p-8">
+          <Card className="p-[var(--app-card-pad)] md:p-8">
             <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">What it does</p>
             <h2 className="type-h3 mt-3 font-bold text-text-primary">Built for real security workflows</h2>
             <p className="type-body-sm mt-4 text-text-secondary">{doc?.summary ?? tool.summary}</p>
           </Card>
-          <Card className="p-6 md:p-8">
+          <Card className="p-[var(--app-card-pad)] md:p-8">
             <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Key capabilities</p>
             <ul className="mt-4 space-y-3">
               {(capabilities.length ? capabilities : ['Documentation', 'Install guide', 'Usage examples']).map((item) => (

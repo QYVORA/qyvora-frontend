@@ -95,7 +95,7 @@ const ChainPage: React.FC = () => {
 
       <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <section aria-labelledby="chain-overview-title" className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <Card className="p-6 md:p-8">
+          <Card className="p-[var(--app-card-pad)] md:p-8">
             <p className="type-label uppercase tracking-[0.12em] text-accent">Ledger overview</p>
             <h2 id="chain-overview-title" className="type-h3 mt-2 font-bold tracking-tight text-text-primary">
               Learning records with integrity checks
@@ -105,7 +105,7 @@ const ChainPage: React.FC = () => {
             </p>
           </Card>
 
-          <Card className="flex flex-col gap-4 p-6 md:p-8" aria-live="polite">
+          <Card className="flex flex-col gap-4 p-[var(--app-card-pad)] md:p-8" aria-live="polite">
             <div className="flex items-center justify-between gap-3">
               <h2 className="type-h3 font-bold tracking-tight text-text-primary">Live health</h2>
               {chain && <Badge variant={statusVariant[chain.status]} size="md">{chain.status}</Badge>}
@@ -145,7 +145,7 @@ const ChainPage: React.FC = () => {
               ['Credentials', 'Credential-related events and verification references.'],
               ['Integrity', 'Hash-linked records checked for consistency.'],
             ].map(([title, description]) => (
-              <Card key={title} className="p-5">
+              <Card key={title} className="p-4 sm:p-5">
                 <h3 className="text-sm font-bold tracking-tight text-text-primary">{title}</h3>
                 <p className="type-body-sm mt-2 text-text-secondary">{description}</p>
               </Card>

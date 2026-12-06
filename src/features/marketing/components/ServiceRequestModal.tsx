@@ -80,7 +80,7 @@ const ServiceRequestModalHost: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="rounded-xl border border-border-subtle bg-surface p-5 sm:p-6 space-y-5">
+          <div className="rounded-xl border border-border-subtle bg-surface p-4 sm:p-6 space-y-5">
             <div className="rounded-lg border border-border-subtle bg-surface-raised px-4 py-3">
               <p className="text-xs font-mono leading-relaxed text-text-secondary">
                 {packageTier

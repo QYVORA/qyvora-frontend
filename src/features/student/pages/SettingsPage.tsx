@@ -325,7 +325,7 @@ const Settings: React.FC = () => {
 
           {/* Appearance Section */}
           {activeSection === 'appearance' && (
-            <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
+            <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
               <div>
                 {/* Light theme is an unbuilt experiment — the picker is hidden
                     while LIGHT_THEME_ENABLED is false, not deleted. Dark is the
@@ -370,7 +370,7 @@ const Settings: React.FC = () => {
 
           {/* Notifications Section */}
           {activeSection === 'notifications' && (
-            <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
+            <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
               <div>
                 <SettingsRow label={"Email notifications"} description={"Receive email notifications"}>
                   <Switch label={"Email notifications"} checked={preferences.notifications.email} onCheckedChange={(v) => updateNotification('email', v)} disabled={prefsSaving} />
@@ -396,7 +396,7 @@ const Settings: React.FC = () => {
 
           {/* Learning Section */}
           {activeSection === 'learning' && (
-            <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
+            <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
               <div>
                 <SettingsRow label={"Preferred Difficulty"}>
                   <SelectField id="settings-preferred-difficulty" ariaLabel={"Preferred Difficulty"} value={preferences.learning.preferredDifficulty} onChange={(v) => updateLearning('preferredDifficulty', v)}>
@@ -428,7 +428,7 @@ const Settings: React.FC = () => {
           {activeSection === 'security' && (
             <div className="space-y-6 md:space-y-8">
               {/* Password */}
-              <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
+              <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
                 <SectionHeader 
                   title={"Change Password"}
                 />
@@ -448,7 +448,7 @@ const Settings: React.FC = () => {
               </div>
 
               {/* Recovery Token */}
-              <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
+              <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
                 <SectionHeader 
                   title={"Recovery Token"}
                 />
@@ -525,7 +525,7 @@ const Settings: React.FC = () => {
               </div>
 
               {/* Sessions */}
-              <div className="bg-surface border border-border-subtle rounded-2xl p-5 md:p-6">
+              <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                   <div>
                     <h2 className="mb-2 text-xl font-medium text-text-primary">{"Active Sessions"}</h2>
@@ -567,8 +567,8 @@ const Settings: React.FC = () => {
 
           {/* Account / Danger Zone */}
           {activeSection === 'account' && (
-            <div className="bg-surface border border-danger/20 rounded-2xl p-5 md:p-6">
-              <div className="space-y-4 rounded-lg border border-danger/20 bg-danger/5 p-6 space-y-4">
+            <div className="bg-surface border border-danger/20 rounded-2xl p-4 sm:p-5 md:p-6">
+              <div className="space-y-4 rounded-lg border border-danger/20 bg-danger/5 p-[var(--app-card-pad)] space-y-4">
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-danger flex-none mt-0.5" />
                   <div>

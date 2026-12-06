@@ -22,7 +22,7 @@ const SubnetBadge = () => (
 );
 
 const InfoCard = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
-  <div className="flex items-center gap-3 p-5 rounded-2xl border border-border-subtle bg-surface">
+  <div className="flex items-center gap-3 p-4 sm:p-5 rounded-2xl border border-border-subtle bg-surface">
     <div className="flex h-10 w-10 shrink-0 items-center justify-center text-accent">
       {icon}
     </div>
@@ -117,7 +117,7 @@ const NetworksPage = () => {
         </div>
 
         {/* Your machine card */}
-        <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
           <div className="flex items-center gap-2 mb-4">
             <Monitor className="w-4 h-4 text-accent" />
             <span className="text-xs font-bold uppercase tracking-normal text-accent">Your Machine (Kali)</span>
@@ -185,7 +185,7 @@ const NetworksPage = () => {
         </div>
 
         {/* Tip box */}
-        <div className="rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
           <div className="flex items-start gap-3">
             <Terminal className="w-5 h-5 text-accent shrink-0 mt-0.5" />
             <div>

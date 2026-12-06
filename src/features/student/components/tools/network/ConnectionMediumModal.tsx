@@ -32,7 +32,7 @@ const ConnectionMediumModal: React.FC<ConnectionMediumModalProps> = ({
         aria-label="Select connection medium"
         headerClassName="py-3"
         titleClassName="text-xs font-bold uppercase tracking-normal text-accent"
-        bodyClassName="space-y-4 p-5 pt-2 sm:p-8 sm:pt-2"
+        bodyClassName="space-y-4 p-4 sm:p-5 pt-2 sm:p-8 sm:pt-2"
       >
         {filteredGroups.length === 0 ? (
           <div className="text-center py-6">

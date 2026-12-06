@@ -26,7 +26,7 @@ export const TerminalBlock = ({ code, title = 'terminal' }: { code: string; titl
 );
 
 export const PhaseCard = ({ icon: Icon, name, desc }: { icon: React.ElementType; name: string; desc: string }) => (
-  <Card className="flex items-start gap-4 p-5 md:p-6 hover:border-accent/50">
+  <Card className="flex items-start gap-4 p-4 sm:p-5 md:p-6 hover:border-accent/50">
     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-bg-elevated">
       <Icon size={20} className="text-accent" />
     </div>
@@ -38,7 +38,7 @@ export const PhaseCard = ({ icon: Icon, name, desc }: { icon: React.ElementType;
 );
 
 export const FeatureCard = ({ icon: Icon, title, desc }: { icon: React.ElementType; title: string; desc: string }) => (
-  <Card className="p-6 md:p-7">
+  <Card className="p-[var(--app-card-pad)] md:p-7">
     <div className="flex items-start gap-4">
       <Icon size={24} className="mt-1 shrink-0 text-accent" />
       <div className="min-w-0">

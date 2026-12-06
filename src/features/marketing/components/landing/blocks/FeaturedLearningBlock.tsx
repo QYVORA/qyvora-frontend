@@ -40,7 +40,7 @@ const ServicePromoStrip: React.FC<{ service: ServiceConfig }> = ({ service }) =>
       className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
     />
     <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
-    <div className="relative flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
+    <div className="relative flex flex-col gap-3 p-4 sm:p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
       <div className="min-w-0">
         <span className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
           {service.badge}

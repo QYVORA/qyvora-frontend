@@ -19,7 +19,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
   token,
 }) => {
   return (
-    <div className="w-full rounded-xl border border-border-subtle bg-surface p-5 sm:p-8">
+    <div className="w-full rounded-xl border border-border-subtle bg-surface p-4 sm:p-8">
       <div className="mb-8">
         <div className="mb-4 flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface-raised text-accent">

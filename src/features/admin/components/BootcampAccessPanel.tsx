@@ -100,7 +100,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
       </div>
 
       {/* Live toggle */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:p-6">
+      <div className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:p-6">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <span className="text-base font-black uppercase tracking-wide text-text-primary md:text-lg">{"Bootcamp live"}</span>
@@ -123,7 +123,7 @@ const BootcampAccessPanel: React.FC<Props> = ({ addToast }) => {
       </div>
 
       {/* Phase control */}
-      <div className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-5 md:p-6">
+      <div className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
         <div>
           <div className="mb-1 text-base font-black uppercase tracking-wide text-text-primary md:text-lg">{"Phase control"}</div>
           <div className="text-sm text-text-muted md:text-base">

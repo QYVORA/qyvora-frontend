@@ -40,7 +40,7 @@ const TopOperatorsCard = ({ currentUserId }: TopOperatorsCardProps) => {
   if (loading) return null;
 
   return (
-    <Card as="section" className="flex flex-col p-5 md:p-6">
+    <Card as="section" className="flex flex-col p-4 sm:p-5 md:p-6">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center text-accent">

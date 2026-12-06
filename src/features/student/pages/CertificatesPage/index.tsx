@@ -166,7 +166,7 @@ const CertificatesPage = () => {
                       const program = credentialProgram(credential.programName);
                       const revoked = credential.status !== 'ACTIVE';
                       return (
-                        <Card key={credential.credentialId} className="flex flex-col gap-4 p-5">
+                        <Card key={credential.credentialId} className="flex flex-col gap-4 p-4 sm:p-5">
                           <div className="flex items-start justify-between gap-3">
                             <img
                               src={PROGRAMME_LOGO[program]}
