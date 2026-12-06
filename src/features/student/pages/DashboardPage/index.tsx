@@ -259,7 +259,10 @@ const Dashboard = () => {
               {visitDates.length > 0 && (
                 <ScrollReveal>
                   <Card className="flex flex-col p-[var(--app-card-pad)]">
-                    <h2 className="type-h2 mb-4 text-text-primary">This Week</h2>
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <h2 className="type-h2 text-text-primary">Weekly activity</h2>
+                      <span className="type-meta text-text-muted">THIS WEEK</span>
+                    </div>
                     <WeekActivity visitDates={visitDates} visitDurations={visitDurations} />
                   </Card>
                 </ScrollReveal>
