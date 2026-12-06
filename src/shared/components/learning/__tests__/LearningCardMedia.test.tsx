@@ -33,4 +33,20 @@ describe('LearningCard media rules', () => {
     expect(region).toHaveClass('bg-canvas');
     expect(region).not.toHaveAttribute('style');
   });
+
+  it('repeats the bootcamp badge across its slanted artwork layers', () => {
+    const { container } = render(
+      <LearningCard
+        type="bootcamp"
+        title="Bootcamp"
+        image="/bootcamp-badge.webp"
+        heroArtSrc="/bootcamp-badge.webp"
+        backgroundArtworks={['/bootcamp-badge.webp', '/bootcamp-badge.webp']}
+      />,
+    );
+
+    const artwork = Array.from(container.querySelectorAll('img'))
+      .filter((image) => image.getAttribute('src') === '/bootcamp-badge.webp');
+    expect(artwork).toHaveLength(4);
+  });
 });

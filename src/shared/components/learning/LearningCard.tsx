@@ -108,11 +108,14 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   const isExpanded = view === 'expanded';
   const badgeAsset = id ? getLabBadgeAsset(id) : undefined;
   const artworkSrc = image || badgeAsset?.image;
-  const mediaArtwork = Array.from(new Set([
+  const mediaArtworkSources = [
     ...(artworkSrc ? [artworkSrc] : []),
     ...(heroArtSrc ? [heroArtSrc] : []),
     ...(backgroundArtworks ?? []),
-  ]));
+  ];
+  const mediaArtwork = type === 'bootcamp'
+    ? mediaArtworkSources
+    : Array.from(new Set(mediaArtworkSources));
   const artworkAlt = imageAlt || (mediaArtwork.length > 0 ? `${title} artwork` : '');
   const isInteractiveEventTarget = (target: EventTarget | null) =>
     target instanceof Element &&

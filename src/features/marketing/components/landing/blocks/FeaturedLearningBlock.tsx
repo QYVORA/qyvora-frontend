@@ -16,8 +16,6 @@ import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/content/lan
 import cpHeaderArt from '@/assets/backgrounds/cp-header.webp';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
-import hpbLogoArt from '@/assets/bootcamp/HPB-logo.webp';
-import qoseLogoArt from '@/assets/bootcamp/QOSE-Logo.webp';
 
 const FOUNDATIONS_ART = COURSES.slice(0, 4).map((course) => getLabBadgeImage(course.id)).filter((src): src is string => Boolean(src));
 const ATTACK_ART = LABS.slice(0, 4).map((lab) => getLabBadgeImage(lab.id)).filter((src): src is string => Boolean(src));
@@ -72,7 +70,7 @@ const LandingBootcampCard: React.FC<{
     heroArtSrc={bootcamp.logo}
     image={bootcamp.logo}
     imageAlt={bootcamp.logoAlt}
-    backgroundArtworks={[bootcamp.id === 'hpb' ? hpbLogoArt : qoseLogoArt]}
+    backgroundArtworks={[bootcamp.logo, bootcamp.logo]}
     badgeText={badgeLabel}
     duration={bootcampFact(bootcamp, 'Duration')}
     modulesCount={bootcamp.phases.length}
