@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useAuth } from '@/core/contexts/AuthContext';
 import request from '@/core/services/request';
 import { asRecord } from '@/shared/utils/safeData';
 import { safeParse } from '@/core/services/safeParse';
@@ -59,12 +60,21 @@ function mergePreferences(value: unknown): UserPreferences {
 }
 
 export function usePreferences() {
+  const { user } = useAuth();
+  const userId = user?.uid;
   const [preferences, setPreferences] = useState<UserPreferences>(DEFAULT_PREFS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     let mounted = true;
+    if (!userId) {
+      setPreferences(DEFAULT_PREFS);
+      setLoading(false);
+      return () => { mounted = false; };
+    }
+
+    setLoading(true);
     request.get<{ preferences?: unknown }>('/profile/preferences')
       .then((res) => {
         if (mounted && res.data.preferences) {
@@ -74,7 +84,7 @@ export function usePreferences() {
       .catch(() => {})
       .finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
-  }, []);
+  }, [userId]);
 
   const updatePreferences = useCallback(async (updates: Partial<UserPreferences>) => {
     setSaving(true);
