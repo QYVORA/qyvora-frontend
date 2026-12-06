@@ -98,7 +98,13 @@ const MobileNavChildren: React.FC<MobileNavChildrenProps> = ({
                 <DropdownChevron open={isExpanded} />
               </button>
               {isExpanded && (
-                <div id={mobileNodeId(key)}>
+                <div
+                  id={mobileNodeId(key)}
+                  className={cn(
+                    'mt-2 space-y-2',
+                    variant === 'drawer' && 'rounded-md border border-border-subtle bg-surface-raised p-2',
+                  )}
+                >
                   {child.to && (
                     <Link
                       to={child.to}
@@ -409,7 +415,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                   {isExpanded && (
                     <div
                       id={`mobile-nav-${item.key}`}
-                      className="ml-4 border-l border-border-subtle pl-2"
+                      className="ml-4 mt-2 space-y-2 rounded-md border border-border-subtle bg-surface-raised p-2"
                     >
                       {item.to && !hasChildLinkForItem(item) && (
                         <Link

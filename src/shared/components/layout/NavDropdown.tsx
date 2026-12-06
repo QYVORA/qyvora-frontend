@@ -6,7 +6,6 @@ import { cn } from '@/shared/utils/cn';
 import { DropdownChevron } from '@/shared/components/ui';
 import Menu, { MenuItem } from '@/shared/components/ui/Menu';
 import {
-  topbarDropdownTriggerClass,
   topbarNavIconClass,
   topbarSplitLinkClass,
   topbarSplitTriggerClass,
@@ -426,30 +425,10 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
       onMouseLeave={closeOnHover}
     >
       {item.to ? (
-        <>
-          <NavLink to={item.to} onClick={closeMenu} className={topbarSplitLinkClass(active)}>
-            <NavItemVisual item={item} className={topbarNavIconClass(active)} />
-            <span className="whitespace-nowrap">{item.label}</span>
-          </NavLink>
-          <button
-            ref={triggerRef}
-            id={`${id}-trigger`}
-            type="button"
-            data-menu-trigger
-            aria-haspopup="menu"
-            aria-expanded={open}
-            aria-controls={id}
-            aria-label={`${item.label} menu`}
-            onClick={() => {
-              openedByHover.current = false;
-              onOpenChange(!open);
-            }}
-            onKeyDown={triggerKeyDown}
-            className={topbarSplitTriggerClass(active, open)}
-          >
-            <DropdownChevron open={open} />
-          </button>
-        </>
+        <NavLink to={item.to} onClick={closeMenu} className={topbarSplitLinkClass(active)}>
+          <NavItemVisual item={item} className={topbarNavIconClass(active)} />
+          <span className="whitespace-nowrap">{item.label}</span>
+        </NavLink>
       ) : (
         <button
           ref={triggerRef}
@@ -459,20 +438,36 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
           aria-haspopup="menu"
           aria-expanded={open}
           aria-controls={id}
+          aria-label={`${item.label} menu`}
           onClick={() => {
             openedByHover.current = false;
             onOpenChange(!open);
           }}
           onKeyDown={triggerKeyDown}
-          className={topbarDropdownTriggerClass(active, open)}
+          className={topbarSplitLinkClass(active)}
         >
           <NavItemVisual item={item} className={topbarNavIconClass(active)} />
-          <span className="flex items-center gap-1.5 whitespace-nowrap">
-            {item.label}
-            <DropdownChevron open={open} />
-          </span>
+          <span className="whitespace-nowrap">{item.label}</span>
         </button>
       )}
+      <button
+        ref={item.to ? triggerRef : undefined}
+        id={item.to ? `${id}-trigger` : undefined}
+        type="button"
+        data-menu-trigger
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`${item.label} menu`}
+        onClick={() => {
+          openedByHover.current = false;
+          onOpenChange(!open);
+        }}
+        onKeyDown={triggerKeyDown}
+        className={topbarSplitTriggerClass(active, open)}
+      >
+        <DropdownChevron open={open} />
+      </button>
 
       <Menu
         id={id}
