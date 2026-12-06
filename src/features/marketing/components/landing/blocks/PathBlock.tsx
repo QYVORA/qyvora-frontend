@@ -124,7 +124,7 @@ const PathBlock: React.FC = () => {
           {...autoplay.containerProps}
         >
           <div
-            className="h-[580px] overflow-hidden rounded-2xl border border-border-subtle bg-canvas md:h-[440px]"
+            className="h-[580px] touch-pan-y overflow-hidden rounded-2xl border border-border-subtle bg-canvas md:h-[440px]"
             {...swipeHandlers}
           >
             <AnimatePresence mode="wait" custom={direction} initial={false}>

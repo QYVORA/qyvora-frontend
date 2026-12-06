@@ -354,7 +354,11 @@ export const LearningCard: React.FC<LearningCardProps> = ({
       {hasArtwork && (
         <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-canvas">
           {mediaArtwork.length > 0 ? (
-            <CardArtwork images={mediaArtwork} alt={artworkAlt} />
+            <CardArtwork
+              images={mediaArtwork}
+              alt={artworkAlt}
+              backgroundOnly={!(type === 'lab' && artworkSrc)}
+            />
           ) : (
             <div className="relative z-content-raised h-full w-full">
               {renderArtwork(false)}

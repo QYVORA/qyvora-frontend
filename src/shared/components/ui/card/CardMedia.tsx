@@ -43,7 +43,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
       )}
     >
       {layered ? (
-        <CardArtwork images={artworkImages} alt={alt} />
+        <CardArtwork images={artworkImages} alt={alt} backgroundOnly={!children} />
       ) : showCover ? (
         <img
           src={image}

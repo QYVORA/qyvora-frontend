@@ -9,10 +9,15 @@ import { SERVICES, type ServiceConfig } from '@/features/marketing/content/servi
 import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import { getLabBadgeImage } from '@/shared/learning/labBadges';
-import CpLogo from '@/shared/components/CpLogo';
 import Button from '@/shared/components/ui/Button';
+import { MediaCard } from '@/shared/components/ui/card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/content/landingContent';
+import cpHeaderArt from '@/assets/backgrounds/cp-header.webp';
+import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
+import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
+import hpbLogoArt from '@/assets/bootcamp/HPB-logo.webp';
+import qoseLogoArt from '@/assets/bootcamp/QOSE-Logo.webp';
 
 const FOUNDATIONS_ART = COURSES.slice(0, 4).map((course) => getLabBadgeImage(course.id)).filter((src): src is string => Boolean(src));
 const ATTACK_ART = LABS.slice(0, 4).map((lab) => getLabBadgeImage(lab.id)).filter((src): src is string => Boolean(src));
@@ -67,6 +72,7 @@ const LandingBootcampCard: React.FC<{
     heroArtSrc={bootcamp.logo}
     image={bootcamp.logo}
     imageAlt={bootcamp.logoAlt}
+    backgroundArtworks={[bootcamp.id === 'hpb' ? hpbLogoArt : qoseLogoArt]}
     badgeText={badgeLabel}
     duration={bootcampFact(bootcamp, 'Duration')}
     modulesCount={bootcamp.phases.length}
@@ -159,29 +165,23 @@ const FeaturedLearningBlock: React.FC = () => {
             actionLabel={LANDING_FEATURED_LEARNING_COPY.exploreSimulations}
           />
 
-          <Card
+          <MediaCard
             to="/cp"
-            interactive
-            className="flex h-full flex-col gap-4 p-[var(--app-card-pad)]"
-          >
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center">
-              <CpLogo className="h-14 w-auto object-contain" alt="" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">{LANDING_FEATURED_LEARNING_COPY.cyberPointsLabel}</p>
-              <h3 className="type-h3 font-bold text-text-primary">
-                {LANDING_FEATURED_LEARNING_COPY.cyberPointsTitle}
-              </h3>
-              <p className="type-body-sm mt-1">{LANDING_FEATURED_LEARNING_COPY.cyberPointsDescription}</p>
-            </div>
-            <div className="mt-auto flex flex-wrap items-center gap-4">
-              <span className="type-meta">{LANDING_FEATURED_LEARNING_COPY.cyberPointsAvailability}</span>
-              <span className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
+            eyebrow={LANDING_FEATURED_LEARNING_COPY.cyberPointsLabel}
+            title={LANDING_FEATURED_LEARNING_COPY.cyberPointsTitle}
+            description={LANDING_FEATURED_LEARNING_COPY.cyberPointsDescription}
+            images={[cpEmblem, chainLogo, cpHeaderArt]}
+            imageAlt="Cyber Points and QYVORA Chain artwork"
+            mediaKind="logo"
+            meta={<span className="type-meta">{LANDING_FEATURED_LEARNING_COPY.cyberPointsAvailability}</span>}
+            actions={(
+              <span className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
                 {LANDING_FEATURED_LEARNING_COPY.exploreCp}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
-            </div>
-          </Card>
+            )}
+            className="h-full"
+          />
 
           <ServicePromoStrip service={SERVICES[2]} />
         </div>

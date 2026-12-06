@@ -48,7 +48,7 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
         className="pointer-events-none absolute inset-0 block h-full w-full select-none object-cover object-bottom lg:hidden"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-canvas/70" />
-      <div className="relative flex w-full flex-col justify-center px-3 pb-44 pt-32 md:px-4 md:pb-48 md:pt-36 lg:px-6">
+      <div className="relative flex w-full flex-col justify-center px-3 pb-28 pt-32 md:px-4 md:pb-32 md:pt-36 lg:px-6">
         <div className="flex max-w-2xl flex-col items-start gap-6 md:gap-8">
           <p className="text-[11px] font-medium tracking-[0.08em] text-text-tertiary">{LANDING_HERO_COPY.platformLabel}</p>
 
@@ -94,9 +94,9 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
 
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 z-10 overflow-hidden border-t border-border-subtle bg-canvas [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+        className="absolute inset-x-0 bottom-0 z-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
       >
-        <div className="h-[116px] md:h-[136px]">
+        <div className="h-20 md:h-24">
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <div
@@ -106,16 +106,16 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
                 {MEANING_SEGMENTS.map((segment) => (
                   <div
                     key={`${copy}-${segment.index}`}
-                    className="flex min-w-[280px] items-center gap-4 border-r border-border-subtle px-5 md:min-w-[360px] md:px-8"
+                    className="flex min-w-[240px] items-center gap-3 border-r border-border-subtle px-4 md:min-w-[300px] md:gap-4 md:px-6"
                   >
-                    <span className="font-mono text-[10px] tabular-nums tracking-[0.2em] text-accent/80">
+                    <span className="text-[10px] font-medium tabular-nums tracking-[0.12em] text-accent/80">
                       {segment.index}
                     </span>
                     <span className="flex flex-col">
-                      <span className="text-3xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-5xl">
+                      <span className="text-2xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-4xl">
                         {segment.word}
                       </span>
-                      <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-text-muted md:text-xs">
+                      <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.12em] text-text-muted md:text-[10px]">
                         {segment.detail}
                       </span>
                     </span>
