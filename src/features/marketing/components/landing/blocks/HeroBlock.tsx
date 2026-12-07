@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '@/shared/components/ui/Button';
 import TypewriterText from '@/shared/components/TypewriterText';
+import MarqueeStrip from '@/shared/components/marketing/MarqueeStrip';
 import { BrandGithubIcon } from '@/shared/components/icons';
 import { goToGithubAuth } from '@/features/auth/oauth';
 import type { BackendStats } from '@/features/marketing/components/landing/types';
@@ -94,44 +95,31 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="marquee-fade-edges absolute inset-x-0 bottom-0 z-10 overflow-hidden"
-      >
-        <div className="min-h-20 md:min-h-24">
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <div
-                key={copy}
-                className={`flex shrink-0 items-stretch ${copy === 1 ? 'motion-reduce:hidden' : ''}`}
-              >
-                {Array.from({ length: MARQUEE_REPEAT_COUNT }, (_, repeatIndex) =>
-                  MEANING_SEGMENTS.map((segment) => (
-                    <div
-                      key={`${copy}-${repeatIndex}-${segment.index}`}
-                      className={`flex min-h-20 min-w-[240px] items-center gap-3 border-r border-border-subtle px-4 md:min-h-24 md:min-w-[300px] md:gap-4 md:px-6 ${
-                        repeatIndex > 0 ? 'motion-reduce:hidden' : ''
-                      }`}
-                    >
-                      <span className="text-[10px] font-medium tabular-nums tracking-[0.12em] text-accent/80">
-                        {segment.index}
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="text-2xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-4xl">
-                          {segment.word}
-                        </span>
-                        <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.12em] text-text-muted md:text-[10px]">
-                          {segment.detail}
-                        </span>
-                      </span>
-                    </div>
-                  )),
-                )}
-              </div>
-            ))}
+      <MarqueeStrip
+        items={MEANING_SEGMENTS}
+        repeatCount={MARQUEE_REPEAT_COUNT}
+        keyOf={(segment) => segment.index}
+        className="absolute inset-x-0 bottom-0 z-10"
+        renderItem={(segment, _index, isDuplicate) => (
+          <div
+            className={`flex min-h-20 min-w-[240px] items-center gap-3 border-r border-border-subtle px-4 md:min-h-24 md:min-w-[300px] md:gap-4 md:px-6 ${
+              isDuplicate ? 'motion-reduce:hidden' : ''
+            }`}
+          >
+            <span className="text-[10px] font-medium tabular-nums tracking-[0.12em] text-accent/80">
+              {segment.index}
+            </span>
+            <span className="flex flex-col">
+              <span className="text-2xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-4xl">
+                {segment.word}
+              </span>
+              <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.12em] text-text-muted md:text-[10px]">
+                {segment.detail}
+              </span>
+            </span>
           </div>
-        </div>
-      </div>
+        )}
+      />
     </section>
   );
 };

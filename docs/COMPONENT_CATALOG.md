@@ -42,8 +42,8 @@ source file.
 | `ProfileCard` | `ui/card/cards.tsx` | Team, leader, or person card. |
 | `PlanCard` | `ui/card/cards.tsx` | Pricing, tuition, or instalment card. |
 | `ResourceCard` | `ui/card/cards.tsx` | Cheat sheet, document, or download card. |
-| `CtaCard` | `ui/card/cards.tsx` | Inline CTA row inside page content. |
-| `StatCard`, `StatGroupCard` | `ui/card/cards.tsx` | Metric tile and grouped metric card. |
+| `CtaCard` | `ui/card/cards.tsx` | Inline CTA row inside page content. Supports `to` and `backgroundImage` (flat canvas scrim) for promo strips. |
+| `StatCard`, `StatGroupCard` | `ui/card/cards.tsx` | Metric tile and grouped metric card (`StatGroupCard` delegates to `StatStrip`). |
 | `CardMedia` | `ui/card/CardMedia.tsx` | Shared media slot with 16:9, photo/logo/artwork modes, badge, and progress. |
 | `CardArtwork` | `ui/card/CardArtwork.tsx` | Slanted layered artwork used by media cards and `LearningCard`. |
 | `CardEyebrow`, `CardTitle`, `CardBody`, `CardActions` | `ui/card/CardSlots.tsx` | Card typography and layout slots. |
@@ -56,7 +56,9 @@ source file.
 | `Progress` | `ui/Progress.tsx` | Known bounded progress. Use `size="strip"` for a 4px bar. |
 | `UnderlineTabs` | `ui/UnderlineTabs.tsx` | Underline tab navigation. |
 | `SegmentedTabs` | `ui/SegmentedTabs.tsx` | Segmented tab navigation. |
-| `FilterTabs` | `ui/FilterTabs.tsx` | Filter tab strip. |
+| `FilterTabs` | `ui/FilterTabs.tsx` | Filter tab strip with ARIA tablist and keyboard arrow navigation. |
+| `FilterBar` | `ui/FilterBar.tsx` | Unified collection filter bar combining `FilterTabs` (with optional overflow), `Input` search, right control slot, and live count. |
+| `Carousel` | `ui/Carousel.tsx` | Accessible swipeable/keyboard-navigable carousel (`showcase` 1-up feature slide and `cards` responsive paged grid). |
 | `Menu`, `MenuItem`, `MenuLabel`, `MenuSeparator` | `ui/Menu.tsx` | Account and action menus. |
 | `Dialog`, `DialogContent`, `DialogTrigger`, `DialogClose` | `ui/Dialog.tsx` | Desktop overlay. |
 | `ModalFooter` | `ui/Dialog.tsx` | Shared dialog action slot. Import from the source file. |
@@ -255,7 +257,9 @@ Shared marketing helpers are small. Most marketing pages use feature components 
 | `TypewriterText` | `TypewriterText.tsx` | Small typed text effect. Use only where approved. |
 | `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
 | `AthenaBoxes` | `AthenaBoxes.tsx` | Decorative loader boxes. Loader use only. |
-| `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Single final-CTA owner. One primary CTA. `background` shows the shared scene. |
+| `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Single final-CTA owner (supports primary/secondary actions or custom `children` enrolment panels). `background` shows the shared scene. |
+| `MarqueeStrip` | `marketing/MarqueeStrip.tsx` | Seamless infinite horizontal marquee with edge fade and `prefers-reduced-motion` duplicate suppression. |
+| `TeamMemberCard` | `src/features/marketing/components/team/TeamMemberCard.tsx` | Shared team/leadership `ProfileCard` wrapper used by `AboutPage`, `TeamPage`, and `LeadershipPage`. |
 | `PublicHeroBand` | `marketing/PublicHeroBand.tsx` | Full-bleed public hero for all public content pages. Left-aligned kicker, `h1`, description, metadata, stats, and actions. Defaults to the `QyvoraMark` lockup and decorative art; pass `mark`, `heroArt`, or `heroArtSrc` for programme/product identities. |
 | `BootcampPageTemplate` | `src/features/marketing/components/bootcamp/BootcampPageTemplate.tsx` | One seven-section public page shape for HPB and QOSE. Do not build bespoke bootcamp pages. |
 | `ServiceDetailPage` | `src/features/marketing/components/services/ServiceDetailPage.tsx` | Shared seven-section v2 template for all `/services/:slug` pages. |

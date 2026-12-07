@@ -10,6 +10,7 @@ import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
+import FilterTabs from '@/shared/components/ui/FilterTabs';
 import { Card } from '@/shared/components/ui/Card';
 import { ErrorState } from '@/shared/components/ui';
 import { usePageDataReady } from '@/shared/components/PageLoader';
@@ -98,53 +99,27 @@ const LeaderboardPage = () => {
 
       <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
         <div className="mt-10 space-y-8">
-          <div className="flex flex-wrap items-center gap-2">
-            {PERIODS.map((p) => (
-              <button
-                key={p.key}
-                onClick={() => handlePeriodChange(p.key)}
-                aria-pressed={period === p.key}
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
-                  period === p.key
-                    ? 'bg-accent text-on-accent'
-                    : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
+          <FilterTabs
+            ariaLabel="Leaderboard time period"
+            tabs={PERIODS.map((p) => ({ key: p.key, label: p.label }))}
+            activeKey={period}
+            onChange={(key) => handlePeriodChange(key as Period)}
+          />
 
           {myCohorts.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => handleCohortChange(null)}
-                aria-pressed={!cohortId}
-                className={`inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
-                  !cohortId
-                    ? 'bg-accent text-on-accent'
-                    : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
-                }`}
-              >
-                <Users className="inline-block h-3.5 w-3.5" />
-                {"Operators"}
-              </button>
-              {myCohorts.map((cohort) => (
-                <button
-                  key={cohort.id}
-                  onClick={() => handleCohortChange(cohort.id)}
-                  aria-pressed={cohortId === cohort.id}
-                  className={`inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold uppercase tracking-widest transition-colors ${
-                    cohortId === cohort.id
-                      ? 'bg-accent text-on-accent'
-                      : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'
-                  }`}
-                >
-                  <Users className="inline-block h-3.5 w-3.5" />
-                  <span className="min-w-0 truncate">{cohort.name}</span>
-                </button>
-              ))}
-            </div>
+            <FilterTabs
+              ariaLabel="Leaderboard cohort filter"
+              tabs={[
+                { key: '', label: 'Operators', icon: <Users className="h-3.5 w-3.5" aria-hidden="true" /> },
+                ...myCohorts.map((cohort) => ({
+                  key: cohort.id,
+                  label: cohort.name,
+                  icon: <Users className="h-3.5 w-3.5" aria-hidden="true" />,
+                })),
+              ]}
+              activeKey={cohortId ?? ''}
+              onChange={(key) => handleCohortChange(key || null)}
+            />
           )}
 
           {error ? (
@@ -223,7 +198,7 @@ const LeaderboardRestSection: React.FC<LeaderboardRestSectionProps> = ({
   onLoadMore,
 }) => (
   <Card className="overflow-hidden p-0">
-    <div className="hidden md:grid grid-cols-[48px_1fr_140px_100px_80px] gap-4 px-6 py-3 border-b border-border-subtle type-meta font-bold uppercase tracking-widest text-text-muted/50">
+    <div className="hidden md:grid grid-cols-[48px_1fr_140px_100px_80px] gap-4 px-6 py-3 border-b border-border-subtle type-meta font-bold uppercase tracking-[0.12em] text-text-muted/50">
       <span>{"#"}</span>
       <span>{"Operator"}</span>
       <span>{"Rank"}</span>
@@ -263,12 +238,12 @@ const LeaderboardRestSection: React.FC<LeaderboardRestSectionProps> = ({
         </Button>
       </div>
     ) : (
-      <p className="type-meta flex items-center justify-center gap-2 pb-4 pt-2 font-bold uppercase tracking-widest text-text-muted/40">
+      <p className="type-meta flex items-center justify-center gap-2 pb-4 pt-2 font-bold uppercase tracking-[0.12em] text-text-muted/40">
         {"End of board · all operators shown"}
       </p>
     )}
 
-    <div className="type-meta flex items-center justify-center gap-2 pb-4 font-bold uppercase tracking-widest text-text-muted/40">
+    <div className="type-meta flex items-center justify-center gap-2 pb-4 font-bold uppercase tracking-[0.12em] text-text-muted/40">
       <Shield className="h-3 w-3 text-accent" />
       {`CP balances verified on QYVORA Chain · ${Number(total).toLocaleString()} operators`}
     </div>

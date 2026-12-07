@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Users, Bug, ShieldCheck, ArrowUpRight, GraduationCap, Box, Zap } from 'lucide-react';
-import { Metric } from '@/shared/components/ui/Card';
+import { Users, Bug, ShieldCheck, ArrowUpRight, GraduationCap, Box } from 'lucide-react';
+import { Card, Metric } from '@/shared/components/ui/Card';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import CpLogo from '@/shared/components/CpLogo';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import type { BackendStats } from '@/features/marketing/components/landing/types';
@@ -43,55 +43,42 @@ const ProofBlock: React.FC<ProofBlockProps> = ({ stats }) => {
     { label: LANDING_PROOF_METRIC_LABELS.cpPoolSize, value: formatNumber(s?.cpPoolSize ?? 0), icon: <CpLogo className="h-6 w-6" aria-hidden="true" />, to: LANDING_PROOF_CP_PATH },
   ];
 
-  const cardClass = 'relative rounded-2xl border border-border-subtle bg-canvas p-[var(--app-card-pad)]';
-
   return (
     <section className="w-full bg-surface">
       <div className="w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
-          <div className="mb-10 max-w-2xl">
-            <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
-              {LANDING_PROOF_COPY.kicker}
-            </p>
-            <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
-              {LANDING_PROOF_COPY.title}
-            </h2>
-            <p className="type-body mt-2">{LANDING_PROOF_COPY.description}</p>
-          </div>
+          <SectionHeader
+            kicker={LANDING_PROOF_COPY.kicker}
+            title={LANDING_PROOF_COPY.title}
+            description={LANDING_PROOF_COPY.description}
+            className="mb-10"
+          />
         </ScrollReveal>
 
         <ScrollReveal delay={0.08}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {metrics.map((metric) =>
-              metric.to ? (
-                <Link
-                  key={metric.label}
-                  to={metric.to}
-                  aria-label={`View CyberPoints: ${metric.label}`}
-                  className={`group ${cardClass} transition-colors hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
-                >
-                  <Metric
-                    label={metric.label}
-                    value={metric.value}
-                    icon={metric.icon}
-                    accent={metric.accent}
-                  />
+            {metrics.map((metric) => (
+              <Card
+                key={metric.label}
+                to={metric.to}
+                interactive={Boolean(metric.to)}
+                ariaLabel={metric.to ? `View CyberPoints: ${metric.label}` : undefined}
+                className="group relative bg-canvas p-[var(--app-card-pad)]"
+              >
+                <Metric
+                  label={metric.label}
+                  value={metric.value}
+                  icon={metric.icon}
+                  accent={metric.accent}
+                />
+                {metric.to && (
                   <ArrowUpRight
                     className="pointer-events-none absolute right-4 top-4 h-4 w-4 text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                     aria-hidden="true"
                   />
-                </Link>
-              ) : (
-                <div key={metric.label} className={cardClass}>
-                  <Metric
-                    label={metric.label}
-                    value={metric.value}
-                    icon={metric.icon}
-                    accent={metric.accent}
-                  />
-                </div>
-              ),
-            )}
+                )}
+              </Card>
+            ))}
           </div>
         </ScrollReveal>
       </div>

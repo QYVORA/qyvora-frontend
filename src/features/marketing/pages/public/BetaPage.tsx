@@ -4,10 +4,10 @@ import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
-import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
-import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
+import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import Button from '@/shared/components/ui/Button';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { MediaCard } from '@/shared/components/ui/card';
 import { BETA_PAGE_COPY, BETA_PAGE_SEO } from '@/features/marketing/content/betaData';
 import {
@@ -15,7 +15,7 @@ import {
   type PublicProductEntry,
 } from '@/features/marketing/data/products/registry';
 
-const ProductCard: React.FC<{ product: PublicProductEntry }> = ({ product }) => {
+const BetaProductCard: React.FC<{ product: PublicProductEntry }> = ({ product }) => {
   const hasDestination = Boolean(product.route || product.externalUrl);
   const targetProps = product.externalUrl
     ? { href: product.externalUrl, external: true }
@@ -75,39 +75,31 @@ const BetaPage: React.FC = () => (
       }
     />
 
-    <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
+    <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
       {BETA_PRODUCT_GROUPS.map((group) => (
-        <section key={group.id} aria-labelledby={`beta-${group.id}`} className="mt-12">
-          <div className="mb-5">
-            <h2
-              id={`beta-${group.id}`}
-              className="text-2xl font-bold tracking-tight text-text-primary"
-            >
-              {group.title}
-            </h2>
-            <p className="type-body-sm mt-2 text-text-secondary">
-              {BETA_PAGE_COPY.groups[group.id as keyof typeof BETA_PAGE_COPY.groups]}
-            </p>
-          </div>
+        <section key={group.id} aria-labelledby={`beta-${group.id}`} className="space-y-6">
+          <SectionHeader
+            titleId={`beta-${group.id}`}
+            title={group.title}
+            description={BETA_PAGE_COPY.groups[group.id as keyof typeof BETA_PAGE_COPY.groups]}
+          />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group.products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <BetaProductCard key={product.id} product={product} />
             ))}
           </div>
         </section>
       ))}
 
-      <div className="mt-14">
-        <FinalCtaCard
-          title="Keep exploring QYVORA."
-          description="Browse the tool catalogue, or open the QYVORA AI beta."
-          primaryLabel={BETA_PAGE_COPY.actions.allTools}
-          primaryHref={PUBLIC_ROUTES.tools}
-          secondaryLabel={BETA_PAGE_COPY.actions.qyvoraAi}
-          secondaryHref={PUBLIC_ROUTES.qyvoraAi}
-          background={finalCtaDobia}
-        />
-      </div>
+      <FinalCtaCard
+        title="Keep exploring QYVORA."
+        description="Browse the tool catalogue, or open the QYVORA AI beta."
+        primaryLabel={BETA_PAGE_COPY.actions.allTools}
+        primaryHref={PUBLIC_ROUTES.tools}
+        secondaryLabel={BETA_PAGE_COPY.actions.qyvoraAi}
+        secondaryHref={PUBLIC_ROUTES.qyvoraAi}
+        background={finalCtaDobia}
+      />
     </PublicContainer>
   </div>
 );

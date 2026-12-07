@@ -6,6 +6,8 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
+import { ContentCard } from '@/shared/components/ui/card';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import request from '@/core/services/request';
 import { asArray, asRecord } from '@/shared/utils/safeData';
@@ -178,7 +180,7 @@ const StatusPage: React.FC = () => {
             <>
               <Card className="flex flex-col gap-4 p-[var(--app-card-pad)] md:flex-row md:items-center md:justify-between md:p-8">
                 <div className="flex items-start gap-4">
-                  <span className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${currentStatusTone}`}>
+                  <span className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md border ${currentStatusTone}`}>
                     <CurrentStatusIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -201,98 +203,86 @@ const StatusPage: React.FC = () => {
 
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 {(data.components).map((component) => (
-                  <Card key={component.id} className="flex flex-col gap-3 p-4 sm:p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-sm font-bold tracking-tight text-text-primary">
-                        {component.name}
-                      </h3>
+                  <ContentCard
+                    key={component.id}
+                    title={component.name}
+                    titleClassName="text-sm"
+                    description={component.detail}
+                    descriptionClassName="line-clamp-none"
+                    badge={
                       <Badge variant={LEVEL_VARIANT[component.status]} size="sm">
                         {component.status}
                       </Badge>
-                    </div>
-                    <p className="type-body-sm text-text-secondary">{component.detail}</p>
-                  </Card>
+                    }
+                  />
                 ))}
               </div>
             </>
           ) : null}
         </div>
 
-        <section aria-labelledby="active-incidents-title" className="mt-12">
-          <div className="mb-4">
-            <h2
-              id="active-incidents-title"
-              className="type-h3 font-bold tracking-tight text-text-primary"
-            >
-              {"Active incidents"}
-            </h2>
-            <p className="type-body-sm mt-1 text-text-muted">
-              {"Published by the operations desk. Internal incidents are not listed here."}
-            </p>
-          </div>
+        <section aria-labelledby="active-incidents-title" className="mt-12 space-y-4">
+          <SectionHeader
+            titleId="active-incidents-title"
+            title="Active incidents"
+            description="Published by the operations desk. Internal incidents are not listed here."
+          />
 
           {activeIncidents.length === 0 ? (
-            <Card className="flex items-center gap-3 p-4 sm:p-5">
-              <CheckCircle2 className="h-5 w-5 text-accent" aria-hidden="true" />
-              <p className="type-body-sm text-text-secondary">
-                {"No active incidents. All published services are operating normally."}
-              </p>
-            </Card>
+            <ContentCard
+              icon={<CheckCircle2 className="h-5 w-5" aria-hidden="true" />}
+              title="All published services operational"
+              description="No active incidents. All published services are operating normally."
+              titleClassName="text-sm"
+              descriptionClassName="line-clamp-none"
+            />
           ) : (
             <div className="flex flex-col gap-3">
               {activeIncidents.map((incident) => (
-                <Card key={incident.id} className="flex flex-col gap-3 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={SEVERITY_VARIANT[incident.severity]} size="sm">
-                      {incident.severity}
-                    </Badge>
-                    <Badge variant={INCIDENT_VARIANT[incident.status]} size="sm">
-                      {incident.status}
-                    </Badge>
-                    <h3 className="text-sm font-bold tracking-tight text-text-primary">
-                      {incident.title}
-                    </h3>
-                    <span className="type-meta ml-auto text-text-muted">
-                      {formatDateTime(incident.createdAt)}
-                    </span>
-                  </div>
-                  {incident.description && (
-                    <p className="type-body-sm text-text-secondary">{incident.description}</p>
-                  )}
-                </Card>
+                <ContentCard
+                  key={incident.id}
+                  title={incident.title}
+                  titleClassName="text-sm"
+                  description={incident.description}
+                  descriptionClassName="line-clamp-none"
+                  badge={
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant={SEVERITY_VARIANT[incident.severity]} size="sm">
+                        {incident.severity}
+                      </Badge>
+                      <Badge variant={INCIDENT_VARIANT[incident.status]} size="sm">
+                        {incident.status}
+                      </Badge>
+                    </div>
+                  }
+                  meta={formatDateTime(incident.createdAt)}
+                />
               ))}
             </div>
           )}
         </section>
 
         {resolvedIncidents.length > 0 && (
-          <section aria-labelledby="resolved-incidents-title" className="mt-10">
-            <div className="mb-4">
-              <h2
-                id="resolved-incidents-title"
-                className="type-h3 font-bold tracking-tight text-text-primary"
-              >
-                {"Recently resolved"}
-              </h2>
-            </div>
+          <section aria-labelledby="resolved-incidents-title" className="mt-10 space-y-4">
+            <SectionHeader
+              titleId="resolved-incidents-title"
+              title="Recently resolved"
+            />
             <div className="flex flex-col gap-3">
               {resolvedIncidents.map((incident) => (
-                <Card key={incident.id} className="flex flex-col gap-2 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center gap-2">
+                <ContentCard
+                  key={incident.id}
+                  title={incident.title}
+                  titleClassName="text-sm"
+                  description={incident.description}
+                  descriptionClassName="line-clamp-none"
+                  badge={
                     <Badge variant={INCIDENT_VARIANT[incident.status]} size="sm">
                       {incident.status}
                     </Badge>
-                    <h3 className="text-sm font-bold tracking-tight text-text-primary">
-                      {incident.title}
-                    </h3>
-                    <span className="type-meta ml-auto text-text-muted">
-                      {`Resolved ${formatDateTime(incident.resolvedAt)}`}
-                    </span>
-                  </div>
-                  {incident.description && (
-                    <p className="type-body-sm text-text-secondary">{incident.description}</p>
-                  )}
-                </Card>
+                  }
+                  meta={`Resolved ${formatDateTime(incident.resolvedAt)}`}
+                />
               ))}
             </div>
           </section>

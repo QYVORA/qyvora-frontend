@@ -2,10 +2,11 @@ import React from 'react';
 import { ArrowRight, BookOpen, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '@/shared/components/SEO';
-import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
+import Carousel from '@/shared/components/ui/Carousel';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { ContentCard, CtaCard, ResourceCard } from '@/shared/components/ui/card';
 import {
   CHEATSHEET_REPO,
@@ -51,16 +52,6 @@ const SheetCard: React.FC<{ sheet: CheatSheet; showDocs?: boolean }> = ({
   />
 );
 
-const SectionHeading: React.FC<{ title: string; description: string }> = ({
-  title,
-  description,
-}) => (
-  <div className="mb-4">
-    <h2 className="type-h3 font-bold tracking-tight text-text-primary">{title}</h2>
-    <p className="type-body-sm mt-1 text-text-muted">{description}</p>
-  </div>
-);
-
 const ResourcesPage: React.FC = () => (
   <div className="w-full bg-canvas">
     <SEO
@@ -85,9 +76,8 @@ const ResourcesPage: React.FC = () => (
       }
     />
 
-    <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
+    <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
       <CtaCard
-        className="mt-8"
         eyebrow="One source of truth"
         title={`${QYVORA_CHEATSHEETS.length} framework sheets · ${POPULAR_CHEATSHEET_GROUPS.reduce(
           (total, group) => total + group.sheets.length,
@@ -96,40 +86,48 @@ const ResourcesPage: React.FC = () => (
         description="The repository is the source of truth. Sheets are written for authorized testing only: use them against systems you own or have written permission to test."
       />
 
-      <section aria-labelledby="qyvora-sheets-title" className="mt-12">
-        <div id="qyvora-sheets-title">
-          <SectionHeading
-            title={"QYVORA frameworks"}
-            description={"The framework sheets, each paired with its full documentation page."}
-          />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {QYVORA_CHEATSHEETS.map((sheet) => (
-            <SheetCard key={sheet.slug} sheet={sheet} showDocs />
-          ))}
-        </div>
+      <section aria-labelledby="qyvora-sheets-title" className="space-y-6">
+        <SectionHeader
+          titleId="qyvora-sheets-title"
+          kicker="Frameworks"
+          title="QYVORA frameworks"
+          description="The framework sheets, each paired with its full documentation page."
+        />
+        <Carousel
+          items={QYVORA_CHEATSHEETS}
+          keyOf={(sheet) => sheet.slug}
+          ariaLabel="QYVORA framework cheat sheets"
+          columns={{ base: 1, sm: 2, lg: 3 }}
+          renderItem={(sheet) => <SheetCard sheet={sheet} showDocs />}
+        />
       </section>
 
-      <div className="mt-12 flex flex-col gap-12">
+      <div className="flex flex-col gap-12">
         {POPULAR_CHEATSHEET_GROUPS.map((group) => (
-          <section key={group.id} id={group.id} className="scroll-mt-24">
-            <SectionHeading title={group.title} description={group.description} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group.sheets.map((sheet) => (
-                <SheetCard key={sheet.slug} sheet={sheet} />
-              ))}
-            </div>
+          <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24 space-y-6">
+            <SectionHeader
+              titleId={`${group.id}-title`}
+              title={group.title}
+              description={group.description}
+            />
+            <Carousel
+              items={group.sheets}
+              keyOf={(sheet) => sheet.slug}
+              ariaLabel={`${group.title} cheat sheets`}
+              columns={{ base: 1, sm: 2, lg: 3 }}
+              renderItem={(sheet) => <SheetCard sheet={sheet} />}
+            />
           </section>
         ))}
       </div>
 
-      <section aria-labelledby="resource-taxonomy-title" className="mt-12">
-        <div id="resource-taxonomy-title">
-          <SectionHeading
-            title="How we classify content"
-            description="Use these types to understand where each item belongs."
-          />
-        </div>
+      <section aria-labelledby="resource-taxonomy-title" className="space-y-6">
+        <SectionHeader
+          titleId="resource-taxonomy-title"
+          kicker="Taxonomy"
+          title="How we classify content"
+          description="Use these types to understand where each item belongs."
+        />
         <div className="grid gap-4 sm:grid-cols-3">
           <ContentCard
             title="Cheat sheet"
@@ -150,7 +148,6 @@ const ResourcesPage: React.FC = () => (
       </section>
 
       <CtaCard
-        className="mt-12"
         title={QYVORA_AI_BETA_COPY.resourceLabel}
         description={QYVORA_AI_BETA_COPY.resourceDescription}
         action={
@@ -164,14 +161,12 @@ const ResourcesPage: React.FC = () => (
         }
       />
 
-      <div className="mt-12">
-        <FinalCtaCard
-          title="Looking for release notes?"
-          description="The tool changelog tracks current release versions and links every framework to its maintained changelog."
-          primaryLabel="Read the changelog"
-          primaryHref="/changelog"
-        />
-      </div>
+      <FinalCtaCard
+        title="Looking for release notes?"
+        description="The tool changelog tracks current release versions and links every framework to its maintained changelog."
+        primaryLabel="Read the changelog"
+        primaryHref="/changelog"
+      />
     </PublicContainer>
   </div>
 );

@@ -1,7 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Search, Wrench } from 'lucide-react';
+import { Wrench } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
-import Input from '@/shared/components/ui/Input';
+import FilterBar from '@/shared/components/ui/FilterBar';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
+import EmptyState from '@/shared/components/ui/EmptyState';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import SEO from '@/shared/components/SEO';
@@ -14,20 +16,44 @@ const ToolsIndexPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<ToolDomain | ''>('');
   const resultsRef = useRef<HTMLDivElement>(null);
-  const allCategories = useMemo(() => TOOL_DOMAIN_ORDER.filter((domain) => TOOLS.some((t) => t.domain === domain)), []);
+  const allCategories = useMemo(
+    () => TOOL_DOMAIN_ORDER.filter((domain) => TOOLS.some((t) => t.domain === domain)),
+    [],
+  );
+
+  const tabs = useMemo(
+    () => [
+      { key: '', label: 'All', count: TOOLS.length },
+      ...allCategories.map((category) => ({
+        key: category,
+        label: TOOL_DOMAIN_LABELS[category],
+        count: TOOLS.filter((t) => t.domain === category).length,
+      })),
+    ],
+    [allCategories],
+  );
+
   const filtered = useMemo(() => {
     let result = TOOLS;
     if (activeCategory) result = result.filter((t) => t.domain === activeCategory);
     if (query) {
       const q = query.toLowerCase();
-      result = result.filter((t) => t.displayName.toLowerCase().includes(q) || t.name.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q));
+      result = result.filter(
+        (t) =>
+          t.displayName.toLowerCase().includes(q) ||
+          t.name.toLowerCase().includes(q) ||
+          t.summary.toLowerCase().includes(q),
+      );
     }
     return result;
   }, [activeCategory, query]);
 
   return (
     <div className="w-full bg-canvas">
-      <SEO title="Open-Source Security Tools | QYVORA" description="Browse QYVORA open-source security tools and open each tool landing page for docs and details." />
+      <SEO
+        title="Open-Source Security Tools | QYVORA"
+        description="Browse QYVORA open-source security tools and open each tool landing page for docs and details."
+      />
       <PublicHeroBand
         id="hero"
         kicker="Open-source tools"
@@ -36,47 +62,71 @@ const ToolsIndexPage: React.FC = () => {
         actions={<Button to="/docs" variant="secondary" size="lg">Browse documentation</Button>}
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button onClick={() => setActiveCategory('')} aria-pressed={!activeCategory} className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-3 text-xs font-bold uppercase tracking-normal transition-colors ${!activeCategory ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'}`}>All</button>
-            {allCategories.map((category) => (
-              <button key={category} onClick={() => { setActiveCategory(category); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }} aria-pressed={activeCategory === category} className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-3 text-xs font-bold uppercase tracking-normal transition-colors ${activeCategory === category ? 'bg-accent text-on-accent' : 'border border-border bg-surface-raised text-text-muted hover:border-accent/50 hover:text-accent'}`}>
-                {TOOL_DOMAIN_LABELS[category]}
-              </button>
+      <PublicContainer className="space-y-10 pb-20 pt-10 md:space-y-12 md:pb-24 md:pt-12">
+        <SectionHeader
+          kicker="Catalogue"
+          title="Security tools"
+          description="Filter by security domain or search by tool name and capability."
+        />
+
+        <FilterBar
+          tabs={tabs}
+          activeTab={activeCategory}
+          onTabChange={(next) => {
+            setActiveCategory(next as ToolDomain | '');
+            if (next) {
+              requestAnimationFrame(() =>
+                resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+              );
+            }
+          }}
+          tabsAriaLabel="Tool domains"
+          searchValue={query}
+          onSearchChange={setQuery}
+          searchPlaceholder="Search tools"
+          searchAriaLabel="Search tools"
+          statusText={
+            filtered.length === TOOLS.length
+              ? `${TOOLS.length} tools`
+              : `${filtered.length} of ${TOOLS.length} tools`
+          }
+        />
+
+        {filtered.length === 0 ? (
+          <EmptyState
+            icon={<Wrench className="h-6 w-6" />}
+            title="No tools match your search."
+          />
+        ) : (
+          <div
+            ref={resultsRef}
+            className="scroll-mt-24 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            tabIndex={-1}
+          >
+            {filtered.map((tool) => (
+              <CatalogCard
+                key={tool.slug}
+                title={tool.displayName}
+                description={tool.summary}
+                href={`/tools/${tool.slug}`}
+                logoSrc={tool.logo}
+                logoAlt={`${tool.displayName} logo`}
+                icon={<Wrench aria-hidden="true" />}
+                tag={getToolReadiness(tool.slug) === 'AVAILABLE' ? TOOL_DOMAIN_LABELS[tool.domain] : getToolReadiness(tool.slug)}
+                ctaLabel="View tool"
+              />
             ))}
           </div>
-          <div className="w-full sm:w-72">
-            <Input type="text" icon={<Search className="h-4 w-4" aria-hidden="true" />} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search tools" aria-label="Search tools" />
-          </div>
-        </div>
+        )}
 
-        <div ref={resultsRef} className="mt-8 scroll-mt-24 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" tabIndex={-1}>
-          {filtered.map((tool) => (
-            <CatalogCard
-              key={tool.slug}
-              title={tool.displayName}
-              description={tool.summary}
-              href={`/tools/${tool.slug}`}
-              logoSrc={tool.logo}
-              logoAlt={`${tool.displayName} logo`}
-              icon={<Wrench aria-hidden="true" />}
-              tag={getToolReadiness(tool.slug) === 'AVAILABLE' ? TOOL_DOMAIN_LABELS[tool.domain] : getToolReadiness(tool.slug)}
-              ctaLabel="View tool"
-            />
-          ))}
-        </div>
-
-        <div className="mt-14">
-          <FinalCtaCard
-            title="Need the technical details?"
-            description="Open the documentation hub for setup guides, commands, and security notes."
-            primaryLabel="Open docs hub"
-            primaryHref="/docs"
-            secondaryLabel="See changelog"
-            secondaryHref="/changelog"
-          />
-        </div>
+        <FinalCtaCard
+          title="Need the technical details?"
+          description="Open the documentation hub for setup guides, commands, and security notes."
+          primaryLabel="Open docs hub"
+          primaryHref="/docs"
+          secondaryLabel="See changelog"
+          secondaryHref="/changelog"
+        />
       </PublicContainer>
     </div>
   );

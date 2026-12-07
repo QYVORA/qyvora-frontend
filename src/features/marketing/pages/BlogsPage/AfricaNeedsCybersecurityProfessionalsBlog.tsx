@@ -1,4 +1,4 @@
-import StatCard from '@/shared/components/dashboard/StatCard';
+import { StatCard } from '@/shared/components/ui/card';
 import React from 'react';
 import { Users, TrendingUp, GraduationCap, Globe, Zap, DollarSign, BookOpen } from 'lucide-react';
 import { IconShield, IconTarget, IconCheck } from '@/shared/components/icons';

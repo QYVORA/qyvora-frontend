@@ -2,7 +2,7 @@ import React from 'react';
 import { CalendarDays, CheckCircle2, Wallet } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
-import ProgrammeCtaCard from '@/features/marketing/components/programmes/ProgrammeCtaCard';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import QoseRegistrationForm from '@/features/marketing/components/bootcamp/QoseRegistrationForm';
 import { BOOTCAMPS, getQoseRegistrationState } from '@/features/marketing/content/bootcampData';
 import type { QosePricing } from '@/features/marketing/content/qosePricing';
@@ -90,7 +90,7 @@ const QoseEnrolmentPanel: React.FC<QoseEnrolmentPanelProps> = ({ registration, p
         </div>
       </Card>
 
-      <ProgrammeCtaCard
+      <FinalCtaCard
         kicker="Enrolment"
         title={
           registration.status === 'closed'
@@ -121,7 +121,7 @@ const QoseEnrolmentPanel: React.FC<QoseEnrolmentPanelProps> = ({ registration, p
         <Button to="/qose/payment/callback" variant="ghost" className="mt-2 text-sm">
           Already paid? Recover your receipt
         </Button>
-      </ProgrammeCtaCard>
+      </FinalCtaCard>
     </section>
   );
 };

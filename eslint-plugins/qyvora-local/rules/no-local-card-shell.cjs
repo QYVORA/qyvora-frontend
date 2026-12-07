@@ -27,8 +27,6 @@ const ALLOWED_PATHS = [
   'src/features/admin/components/dashboard/ZeroDayMarketTab.tsx',
   'src/features/admin/components/layout/AdminTopbar/NotificationsDropdown.tsx',
   'src/features/admin/pages/certificates/TemplatesPage.tsx',
-  'src/features/marketing/components/landing/blocks/PathBlock.tsx',
-  'src/features/marketing/components/landing/blocks/ProofBlock.tsx',
   'src/features/marketing/components/tools/DocFooterNav.tsx',
   'src/features/marketing/pages/BlogsPage/AnansiCliBlog.tsx',
   'src/features/marketing/pages/BlogsPage/FutureCybersecurityAfricaBlog.tsx',

@@ -8,6 +8,8 @@ import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
 import { Card } from '@/shared/components/ui/Card';
+import { CtaCard } from '@/shared/components/ui/card';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import CodeBlock from '@/shared/components/CodeBlock';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
@@ -238,27 +240,19 @@ const QyvoraAiBetaPage: React.FC = () => {
         }
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-        <Card className="mt-8 flex flex-col gap-4 p-[var(--app-card-pad)] md:flex-row md:items-center md:justify-between md:p-8">
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-warning/30 bg-warning/10 text-warning">
-              <TriangleAlert className="h-5 w-5" aria-hidden="true" />
+      <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
+        <CtaCard
+          eyebrow={
+            <span className="inline-flex items-center gap-2">
+              <TriangleAlert className="h-4 w-4 text-warning" aria-hidden="true" />
+              {QYVORA_AI_BETA_COPY.notice.kicker}
             </span>
-            <div>
-              <p className="type-label uppercase tracking-[0.12em] text-accent">
-                {QYVORA_AI_BETA_COPY.notice.kicker}
-              </p>
-              <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-                {QYVORA_AI_BETA_COPY.notice.body}
-              </p>
-            </div>
-          </div>
-          <span className="type-meta shrink-0 text-text-muted">
-            {QYVORA_AI_BETA_COPY.notice.label}
-          </span>
-        </Card>
+          }
+          title={QYVORA_AI_BETA_COPY.notice.label}
+          description={QYVORA_AI_BETA_COPY.notice.body}
+        />
 
-        <section aria-labelledby="beta-download-title" className="mt-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <section aria-labelledby="beta-download-title" className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <Card className="flex h-full flex-col justify-between gap-8 p-[var(--app-card-pad)] md:p-8">
             <div>
               <h2
@@ -360,16 +354,12 @@ const QyvoraAiBetaPage: React.FC = () => {
           </Card>
         </section>
 
-        <section aria-labelledby="beta-quickstart-title" className="mt-12">
-          <div className="mb-4 flex items-center gap-3">
-            <Terminal className="h-5 w-5 text-accent" aria-hidden="true" />
-            <h2
-              id="beta-quickstart-title"
-              className="type-h3 font-bold tracking-tight text-text-primary"
-            >
-              {QYVORA_AI_BETA_COPY.quickStart.title}
-            </h2>
-          </div>
+        <section aria-labelledby="beta-quickstart-title" className="space-y-4">
+          <SectionHeader
+            titleId="beta-quickstart-title"
+            kicker="CLI"
+            title={QYVORA_AI_BETA_COPY.quickStart.title}
+          />
           <Card className="overflow-hidden">
             <pre className="overflow-x-auto bg-code-bg p-4 sm:p-5 font-mono text-sm leading-7 text-text-primary md:p-6">
               <code>{QYVORA_AI_BETA_COPY.quickStart.commands}</code>
@@ -377,18 +367,13 @@ const QyvoraAiBetaPage: React.FC = () => {
           </Card>
         </section>
 
-        <section aria-labelledby="beta-bundle-title" className="mt-12">
-          <div className="mb-4">
-            <h2
-              id="beta-bundle-title"
-              className="type-h3 font-bold tracking-tight text-text-primary"
-            >
-              {QYVORA_AI_BETA_COPY.bundle.title}
-            </h2>
-            <p className="type-body-sm mt-1 text-text-muted">
-              {QYVORA_AI_BETA_COPY.bundle.description}
-            </p>
-          </div>
+        <section aria-labelledby="beta-bundle-title" className="space-y-4">
+          <SectionHeader
+            titleId="beta-bundle-title"
+            kicker="Bundle"
+            title={QYVORA_AI_BETA_COPY.bundle.title}
+            description={QYVORA_AI_BETA_COPY.bundle.description}
+          />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {embeddedFrameworkProducts.map((product) => (
               <Card

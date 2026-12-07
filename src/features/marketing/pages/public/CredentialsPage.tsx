@@ -9,11 +9,12 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { Card } from '@/shared/components/ui/Card';
+import { ContentCard } from '@/shared/components/ui/card';
 
 const RECORD_FIELDS = [
   { label: 'Recipient', value: 'The name printed on the certificate.' },
@@ -86,8 +87,8 @@ const CredentialsPage: React.FC = () => {
         }
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+      <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
+        <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
           <Card className="flex flex-col gap-5 p-[var(--app-card-pad)] md:p-8">
             <div>
               <p className="type-label uppercase tracking-[0.12em] text-accent">
@@ -103,7 +104,7 @@ const CredentialsPage: React.FC = () => {
             </div>
             <dl className="grid gap-3 sm:grid-cols-2">
               {RECORD_FIELDS.map((field) => (
-                <div key={field.label} className="rounded-xl border border-border-subtle bg-bg p-4">
+                <div key={field.label} className="rounded-md border border-border-subtle bg-bg p-4">
                   <dt className="type-label uppercase tracking-[0.12em] text-text-tertiary">
                     {field.label}
                   </dt>
@@ -113,21 +114,14 @@ const CredentialsPage: React.FC = () => {
             </dl>
           </Card>
 
-          <Card className="flex flex-col gap-4 p-[var(--app-card-pad)] md:p-8">
-            <div>
-              <p className="type-label uppercase tracking-[0.12em] text-accent">
-                Why it matters
-              </p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight text-text-primary md:text-2xl">
-                The file is not the proof
-              </h2>
-            </div>
-            <p className="type-body-sm text-text-secondary">
-              A certificate image can be copied or edited. The registry record cannot. QYVORA stores
-              the authoritative credential server-side and anchors a hash on QYVORA Chain, so a
-              verifier does not have to trust the document itself.
-            </p>
-            <ul className="flex flex-col gap-3">
+          <ContentCard
+            eyebrow="Why it matters"
+            title="The file is not the proof"
+            description="A certificate image can be copied or edited. The registry record cannot. QYVORA stores the authoritative credential server-side and anchors a hash on QYVORA Chain, so a verifier does not have to trust the document itself."
+            descriptionClassName="line-clamp-none"
+            className="md:p-8"
+          >
+            <ul className="mt-2 flex flex-col gap-3">
               {[
                 { icon: Link2, text: 'Registry record is the source of truth.' },
                 { icon: Fingerprint, text: 'Chain anchor detects tampering or substitution.' },
@@ -142,72 +136,59 @@ const CredentialsPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </Card>
+          </ContentCard>
         </div>
 
-        <section aria-labelledby="verification-title" className="mt-12">
-          <div className="mb-4">
-            <h2
-              id="verification-title"
-              className="type-h3 font-bold tracking-tight text-text-primary"
-            >
-              How verification works
-            </h2>
-            <p className="type-body-sm mt-1 max-w-2xl text-text-muted">
-              Public, instant, and independent of the certificate file. The same check is available
-              to employers, schools, and anyone else who needs it.
-            </p>
-          </div>
+        <section aria-labelledby="verification-title" className="space-y-6">
+          <SectionHeader
+            titleId="verification-title"
+            kicker="Process"
+            title="How verification works"
+            description="Public, instant, and independent of the certificate file. The same check is available to employers, schools, and anyone else who needs it."
+          />
           <div className="grid gap-4 md:grid-cols-3">
             {VERIFICATION_STEPS.map((step, index) => (
-              <Card key={step.title} className="flex flex-col gap-3 p-4 sm:p-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center">
-                    <step.icon className="h-5 w-5 text-accent" aria-hidden="true" />
-                  </span>
-                  <span className="type-meta font-mono text-text-muted">{`0${index + 1}`}</span>
-                </div>
-                <h3 className="text-sm font-bold tracking-tight text-text-primary">
-                  {step.title}
-                </h3>
-                <p className="type-body-sm text-text-secondary">{step.body}</p>
-              </Card>
+              <ContentCard
+                key={step.title}
+                icon={<step.icon className="h-5 w-5" aria-hidden="true" />}
+                eyebrow={`0${index + 1}`}
+                title={step.title}
+                description={step.body}
+                titleClassName="text-sm"
+                descriptionClassName="line-clamp-none"
+              />
             ))}
           </div>
         </section>
 
-        <section aria-labelledby="statuses-title" className="mt-12">
-          <div className="mb-4">
-            <h2
-              id="statuses-title"
-              className="type-h3 font-bold tracking-tight text-text-primary"
-            >
-              What a result means
-            </h2>
-          </div>
+        <section aria-labelledby="statuses-title" className="space-y-6">
+          <SectionHeader
+            titleId="statuses-title"
+            kicker="Verdicts"
+            title="What a result means"
+          />
           <div className="grid gap-4 md:grid-cols-3">
             {STATUSES.map(({ icon: Icon, title, body, tone }) => (
-              <Card key={title} className="flex flex-col gap-3 p-4 sm:p-5">
-                <Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />
-                <h3 className="text-sm font-bold tracking-tight text-text-primary">
-                  {title}
-                </h3>
-                <p className="type-body-sm text-text-secondary">{body}</p>
-              </Card>
+              <ContentCard
+                key={title}
+                icon={<Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />}
+                title={title}
+                description={body}
+                titleClassName="text-sm"
+                descriptionClassName="line-clamp-none"
+              />
             ))}
           </div>
         </section>
 
-        <div className="mt-12">
-          <FinalCtaCard
-            title="Ready to check one?"
-            description="Paste the credential ID from the certificate footer. Verification is public and requires no account."
-            primaryLabel="Verify a credential"
-            primaryHref="/verify"
-            secondaryLabel="Ask about a credential"
-            secondaryHref="/contact"
-          />
-        </div>
+        <FinalCtaCard
+          title="Ready to check one?"
+          description="Paste the credential ID from the certificate footer. Verification is public and requires no account."
+          primaryLabel="Verify a credential"
+          primaryHref="/verify"
+          secondaryLabel="Ask about a credential"
+          secondaryHref="/contact"
+        />
       </PublicContainer>
     </div>
   );

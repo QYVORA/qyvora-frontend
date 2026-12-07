@@ -1,4 +1,4 @@
-import StatCard from '@/shared/components/dashboard/StatCard';
+import { StatCard } from '@/shared/components/ui/card';
 import IdeBlock from '@/shared/components/blog/IdeBlock';
 import React from 'react';
 import { Server, Globe, FileCode, Zap, XCircle } from 'lucide-react';

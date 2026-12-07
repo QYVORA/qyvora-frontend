@@ -6,11 +6,11 @@ import { BOOTCAMPS } from '@/features/marketing/content/bootcampData';
 import type { Bootcamp } from '@/features/marketing/content/bootcampData';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import { SERVICES, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
-import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import { getLabBadgeImage } from '@/shared/learning/labBadges';
 import Button from '@/shared/components/ui/Button';
-import { MediaCard } from '@/shared/components/ui/card';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
+import { CtaCard, MediaCard } from '@/shared/components/ui/card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/content/landingContent';
 import cpHeaderArt from '@/assets/backgrounds/cp-header.webp';
@@ -28,32 +28,20 @@ const bootcampFact = (bootcamp: Bootcamp, label: string) =>
  * canvas scrim so the copy stays readable — same treatment as FinalCtaCard.
  */
 const ServicePromoStrip: React.FC<{ service: ServiceConfig }> = ({ service }) => (
-  <Card
+  <CtaCard
     to={service.path}
-    interactive
-    className="relative overflow-hidden md:col-span-2"
-  >
-    <img
-      src={service.art}
-      alt=""
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
-    />
-    <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
-    <div className="relative flex flex-col gap-3 p-4 sm:p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
-      <div className="min-w-0">
-        <span className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
-          {service.badge}
-        </span>
-        <h3 className="type-h3 mt-1.5 text-text-primary">{service.title}</h3>
-        <p className="type-body-sm mt-1 max-w-prose">{service.overview}</p>
-      </div>
+    backgroundImage={service.art}
+    eyebrow={service.badge}
+    title={service.title}
+    description={service.overview}
+    className="md:col-span-2 md:p-6"
+    action={
       <span className="flex min-h-[48px] shrink-0 items-center gap-2 text-sm font-bold text-accent">
         {LANDING_FEATURED_LEARNING_COPY.serviceStripAction}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </span>
-    </div>
-  </Card>
+    }
+  />
 );
 
 const LandingBootcampCard: React.FC<{
@@ -89,27 +77,22 @@ const FeaturedLearningBlock: React.FC = () => {
     <section className="relative w-full overflow-hidden bg-canvas" data-theme-persist="dark">
       <div className="relative w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
-                {LANDING_FEATURED_LEARNING_COPY.kicker}
-              </p>
-              <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
-                {LANDING_FEATURED_LEARNING_COPY.title}
-              </h2>
-              <p className="type-body mt-2 max-w-prose">
-                {LANDING_FEATURED_LEARNING_COPY.description}
-              </p>
-            </div>
-            <Button
-              to="/learn"
-              variant="ghost"
-              className="shrink-0"
-              trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              {LANDING_FEATURED_LEARNING_COPY.browseAll}
-            </Button>
-          </div>
+          <SectionHeader
+            kicker={LANDING_FEATURED_LEARNING_COPY.kicker}
+            title={LANDING_FEATURED_LEARNING_COPY.title}
+            description={LANDING_FEATURED_LEARNING_COPY.description}
+            className="mb-10"
+            actions={
+              <Button
+                to="/learn"
+                variant="ghost"
+                className="shrink-0"
+                trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                {LANDING_FEATURED_LEARNING_COPY.browseAll}
+              </Button>
+            }
+          />
         </ScrollReveal>
 
         <div className="grid gap-4 md:grid-cols-2">

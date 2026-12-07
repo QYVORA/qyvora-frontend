@@ -7,6 +7,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { Card } from '@/shared/components/ui/Card';
+import { CtaCard } from '@/shared/components/ui/card';
 import Badge from '@/shared/components/ui/Badge';
 import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { TOOLS, type ToolEntry } from '@/features/marketing/data/tools/registry';
@@ -49,22 +50,14 @@ const ChangelogPage: React.FC = () => (
       }
     />
 
-    <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-      <Card className="mt-8 flex flex-col gap-3 p-4 sm:p-5 md:flex-row md:items-center md:justify-between md:p-6">
-        <div>
-          <p className="type-label uppercase tracking-[0.12em] text-accent">
-            {"Source of truth"}
-          </p>
-          <p className="type-body-sm mt-1 max-w-2xl text-text-secondary">
-            {"Version tags identify the release; the repository changelog records the full entry. Highlights here summarise the latest changes and may include work already merged ahead of the next tag."}
-          </p>
-        </div>
-        <span className="type-meta shrink-0 text-text-muted">
-          {`${RELEASES.length} frameworks tracked`}
-        </span>
-      </Card>
+    <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
+      <CtaCard
+        eyebrow="Source of truth"
+        title={`${RELEASES.length} frameworks tracked`}
+        description="Version tags identify the release; the repository changelog records the full entry. Highlights here summarise the latest changes and may include work already merged ahead of the next tag."
+      />
 
-      <section aria-labelledby="release-tracker-title" className="mt-12 space-y-4">
+      <section aria-labelledby="release-tracker-title" className="space-y-4">
         <SectionHeader
           titleId="release-tracker-title"
           title="Release tracker"
@@ -129,18 +122,13 @@ const ChangelogPage: React.FC = () => (
         </Card>
       </section>
 
-      <section aria-labelledby="recent-changes-title" className="mt-12">
-        <div className="mb-4">
-          <h2
-            id="recent-changes-title"
-            className="type-h3 font-bold tracking-tight text-text-primary"
-          >
-            {"Recent changes"}
-          </h2>
-          <p className="type-body-sm mt-1 text-text-muted">
-            {"The top highlights from each framework’s current changelog entry."}
-          </p>
-        </div>
+      <section aria-labelledby="recent-changes-title" className="space-y-6">
+        <SectionHeader
+          titleId="recent-changes-title"
+          kicker="Highlights"
+          title="Recent changes"
+          description="The top highlights from each framework’s current changelog entry."
+        />
 
         <div className="grid gap-4 md:grid-cols-2">
           {RELEASES.map((release) => (
@@ -163,9 +151,9 @@ const ChangelogPage: React.FC = () => (
                     {release.tool.displayName}
                   </h3>
                 </div>
-                <span className="shrink-0 rounded-lg border border-border-subtle bg-surface-raised px-2 py-1 font-mono text-[11px] font-bold text-text-secondary">
+                <Badge size="sm" className="shrink-0 font-mono">
                   {release.version}
-                </span>
+                </Badge>
               </div>
 
               <ul className="flex flex-col gap-2">

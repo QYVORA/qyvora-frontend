@@ -3,7 +3,9 @@ import { ArrowRight, BookOpen } from 'lucide-react';
 import anansiLogo from '@/assets/anansi/anansi-main-logo.webp';
 import CpLogo from '@/shared/components/CpLogo';
 import { QyvoraMark } from '@/shared/components/brand/QyvoraMark';
-import { Card } from '@/shared/components/ui/Card';
+import Carousel from '@/shared/components/ui/Carousel';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
+import { ResourceCard } from '@/shared/components/ui/card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { useTranslation, type DashboardTranslationKey } from '@/shared/components/dashboard/useTranslation';
 
@@ -46,7 +48,7 @@ const discoveryItems = [
 ] satisfies { title: DashboardTranslationKey; description: DashboardTranslationKey; label: DashboardTranslationKey; to: string; visual: React.ReactNode }[];
 
 /**
- * ToolsResearchBlock — a compact discovery directory for products and services
+ * ToolsResearchBlock — a discovery carousel for products and services
  * that are not already covered by the learning and pathway sections.
  */
 const ToolsResearchBlock: React.FC = () => {
@@ -56,34 +58,39 @@ const ToolsResearchBlock: React.FC = () => {
     <section className="w-full bg-canvas">
       <div className="w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
-          <div className="mb-10 max-w-2xl">
-            <p className="type-label mb-1.5 uppercase tracking-[0.12em] text-accent">
-              {t('marketing.discovery.kicker')}
-            </p>
-            <h2 className="type-h2 text-3xl font-bold text-text-primary md:text-5xl">
-              {t('marketing.discovery.title')}
-            </h2>
-            <p className="type-body mt-2">{t('marketing.discovery.description')}</p>
-          </div>
+          <SectionHeader
+            kicker={t('marketing.discovery.kicker')}
+            title={t('marketing.discovery.title')}
+            description={t('marketing.discovery.description')}
+            className="mb-10"
+          />
         </ScrollReveal>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {discoveryItems.map((item) => (
-            <Card key={item.title} to={item.to} interactive className="flex min-h-[200px] items-start gap-4 p-[var(--app-card-pad)]">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center text-accent">
-                {item.visual}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-2">
-                <span className="text-base font-bold text-text-primary">{t(item.title)}</span>
-                <span className="type-body text-sm">{t(item.description)}</span>
-                <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">
+        <Carousel
+          items={discoveryItems}
+          keyOf={(item) => item.title}
+          ariaLabel="Platform discovery directory"
+          columns={{ base: 1, sm: 2, lg: 3 }}
+          showCounter
+          previousLabel="Previous discovery items"
+          nextLabel="Next discovery items"
+          renderItem={(item) => (
+            <ResourceCard
+              to={item.to}
+              interactive
+              icon={item.visual}
+              title={t(item.title)}
+              description={t(item.description)}
+              className="min-h-[190px]"
+              actions={
+                <span className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
                   {t(item.label)}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
-              </span>
-            </Card>
-          ))}
-        </div>
+              }
+            />
+          )}
+        />
       </div>
     </section>
   );

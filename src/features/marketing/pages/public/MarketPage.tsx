@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, ArrowRight, ShoppingBag } from 'lucide-react';
+import { ArrowRight, ShoppingBag } from 'lucide-react';
 import { IconLock, IconMarketplace } from '@/shared/components/icons';
 import request from '@/core/services/request';
 import { ErrorState, BatchPagination } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
-import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import EmptyState from '@/shared/components/ui/EmptyState';
+import FilterBar from '@/shared/components/ui/FilterBar';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { CardCollection, ViewToggle, type ViewMode } from '@/shared/components/card-collection';
 import { usePageDataReady } from '@/shared/components/PageLoader';
@@ -85,45 +86,56 @@ const MarketPage = () => {
         }
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-        <div className="mt-10 space-y-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => handleQueryChange(e.target.value)}
-                placeholder="Search products..."
-                aria-label="Search products"
-                className="w-full rounded-xl border border-border-subtle bg-surface py-3 pl-10 pr-3 text-sm text-text-primary transition-colors outline-none focus:border-accent"
-              />
-            </div>
-            <ViewToggle value={view} onChange={setView} label="Market view mode" />
-          </div>
+      <PublicContainer className="space-y-10 pb-20 pt-10 md:space-y-12 md:pb-24 md:pt-12">
+        <SectionHeader
+          kicker="Catalogue"
+          title="Available assets"
+          description="Search intelligence papers, tools, and guides redeemable with earned CyberPoints."
+        />
 
-          {error ? (
-            <ErrorState message={error} title="Marketplace Unavailable" bare />
-          ) : filtered.length === 0 ? (
-            <EmptyState
-              icon={<IconLock className="h-6 w-6" />}
-              title={query ? 'No products match your search.' : 'No products available yet.'}
+        <FilterBar
+          searchValue={query}
+          onSearchChange={handleQueryChange}
+          searchPlaceholder="Search products..."
+          searchAriaLabel="Search products"
+          rightSlot={<ViewToggle value={view} onChange={setView} label="Market view mode" />}
+          statusText={
+            filtered.length === products.length
+              ? `${products.length} products`
+              : `${filtered.length} of ${products.length} products`
+          }
+        />
+
+        {error ? (
+          <ErrorState message={error} title="Marketplace Unavailable" bare />
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            icon={<IconLock className="h-6 w-6" />}
+            title={query ? 'No products match your search.' : 'No products available yet.'}
+          />
+        ) : (
+          <div className="flex flex-col justify-between gap-6">
+            <CardCollection
+              view={view}
+              items={currentBatch}
+              keyOf={(prod, idx) => prod.id || idx}
+              gridClassName="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-stretch"
+              renderItem={(prod) => (
+                <ProductCard product={prod} isLoggedIn={!!user} view={view} />
+              )}
             />
-          ) : (
-            <div className="flex flex-col justify-between gap-6">
-              <CardCollection
-                view={view}
-                items={currentBatch}
-                keyOf={(prod, idx) => prod.id || idx}
-                gridClassName="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-stretch"
-                renderItem={(prod) => (
-                  <ProductCard product={prod} isLoggedIn={!!user} view={view} />
-                )}
-              />
-              <BatchPagination page={page} totalPages={totalPages} onPageChange={setPage} />
-            </div>
-          )}
-        </div>
+            <BatchPagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          </div>
+        )}
+
+        <FinalCtaCard
+          title="Earn CP through practical labs."
+          description="Every verified challenge builds your CyberPoints balance for unlocking market assets."
+          primaryLabel={user ? 'Open the CP marketplace' : 'Start earning CP'}
+          primaryHref={user ? '/dashboard/marketplace' : '/register'}
+          secondaryLabel="How CyberPoints work"
+          secondaryHref="/cp"
+        />
       </PublicContainer>
     </div>
   );

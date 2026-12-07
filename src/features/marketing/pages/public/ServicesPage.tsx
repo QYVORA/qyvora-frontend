@@ -6,7 +6,10 @@ import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
+import Badge from '@/shared/components/ui/Badge';
 import Button from '@/shared/components/ui/Button';
+import Carousel from '@/shared/components/ui/Carousel';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { MediaCard } from '@/shared/components/ui/card';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
 import { SERVICES, REQUEST_ASSESSMENT_LABEL, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
@@ -30,24 +33,35 @@ const ServicesPage = () => {
         }
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((svc) => (
-            <ServiceCard key={svc.id} svc={svc} />
-          ))}
-        </div>
-
-        <div className="mt-14">
-          <FinalCtaCard
-            title="Need a security assessment?"
-            description="Reach the operations desk with your requirements."
-            primaryLabel="Contact us"
-            primaryHref={PUBLIC_ROUTES.contact}
-            secondaryLabel="Explore learning"
-            secondaryHref={PUBLIC_ROUTES.learn}
-            background={finalCtaDobia}
+      <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-16 md:pb-24 md:pt-12">
+        <section aria-labelledby="services-packages-heading" className="space-y-6">
+          <SectionHeader
+            titleId="services-packages-heading"
+            kicker="Services"
+            title="Engagement packages"
+            description="Practical penetration testing and team training with upfront scope and transparent pricing."
           />
-        </div>
+          <Carousel
+            items={SERVICES}
+            keyOf={(svc) => svc.id}
+            ariaLabel="Security service packages"
+            columns={{ base: 1, sm: 2, lg: 3 }}
+            showCounter
+            previousLabel="Previous service package"
+            nextLabel="Next service package"
+            renderItem={(svc) => <ServiceCard svc={svc} />}
+          />
+        </section>
+
+        <FinalCtaCard
+          title="Need a security assessment?"
+          description="Reach the operations desk with your requirements."
+          primaryLabel="Contact us"
+          primaryHref={PUBLIC_ROUTES.contact}
+          secondaryLabel="Explore learning"
+          secondaryHref={PUBLIC_ROUTES.learn}
+          background={finalCtaDobia}
+        />
       </PublicContainer>
     </div>
   );
@@ -66,9 +80,9 @@ const ServiceCard: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
       titleClassName="type-h3"
       badge={
         svc.featured ? (
-          <span className="rounded-md border border-border-subtle bg-surface-raised px-2.5 py-1 text-tiny uppercase text-accent">
+          <Badge variant="accent" size="sm" className="uppercase">
             {svc.badge}
-          </span>
+          </Badge>
         ) : undefined
       }
       mediaContent={

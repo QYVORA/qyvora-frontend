@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CheckCircle2, Link2, Search, ShieldAlert, ShieldX } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PageHeader from '@/shared/components/ui/PageHeader';
+import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
@@ -107,14 +107,14 @@ const VerifyPage: React.FC = () => {
         description="Verify a QYVORA bootcamp credential by pasting its credential ID. Public, instant, and independent of the certificate file."
         noindex
       />
-      <PublicContainer className="pb-20 pt-24 md:pb-24 md:pt-28 lg:pt-32">
-        <PageHeader
-          kicker="QYVORA · Credentials"
-          title="Verify a Credential"
-          description="Paste the credential ID printed on any QYVORA certificate to check it against the issuing registry and its chain anchor."
-        />
-
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+      <PublicHeroBand
+        id="hero"
+        kicker="QYVORA · Credentials"
+        title="Verify a Credential"
+        description="Paste the credential ID printed on any QYVORA certificate to check it against the issuing registry and its chain anchor."
+      />
+      <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
+        <div className="grid gap-4 lg:grid-cols-2">
           {/* Lookup form */}
           <Card className="flex h-fit flex-col gap-5 p-4 sm:p-5 md:p-6">
             <div className="flex flex-col gap-1">
@@ -168,7 +168,7 @@ const VerifyPage: React.FC = () => {
               {STEPS.map((step, index) => (
                 <li key={step.title} className="flex gap-3">
                   <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 font-mono text-sm font-bold text-accent"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-accent/30 bg-accent/10 font-mono text-sm font-bold text-accent"
                     aria-hidden="true"
                   >
                     {index + 1}
@@ -235,7 +235,7 @@ const VerifyPage: React.FC = () => {
               <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
                 {fieldRows(credential).map((row) => (
                   <div key={row.label} className="min-w-0">
-                    <dt className="type-label uppercase tracking-widest text-text-muted">
+                    <dt className="type-label uppercase tracking-[0.12em] text-text-muted">
                       {row.label}
                     </dt>
                     <dd className="mt-1 break-words font-mono text-sm text-text-primary">
@@ -282,7 +282,7 @@ const VerifyPage: React.FC = () => {
                 <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
                   {fieldRows(credential).map((row) => (
                     <div key={row.label} className="min-w-0">
-                      <dt className="type-label uppercase tracking-widest text-text-muted">
+                      <dt className="type-label uppercase tracking-[0.12em] text-text-muted">
                         {row.label}
                       </dt>
                       <dd className="mt-1 break-words font-mono text-sm text-text-primary">
@@ -291,7 +291,7 @@ const VerifyPage: React.FC = () => {
                     </div>
                   ))}
                   <div className="min-w-0 sm:col-span-2 lg:col-span-3">
-                    <dt className="type-label uppercase tracking-widest text-text-muted">
+                    <dt className="type-label uppercase tracking-[0.12em] text-text-muted">
                       Credential ID
                     </dt>
                     <dd className="mt-1 break-all font-mono text-sm text-text-primary">
@@ -329,6 +329,15 @@ const VerifyPage: React.FC = () => {
             </div>
           )}
         </div>
+
+        <FinalCtaCard
+          title="Want to learn how QYVORA credentials work?"
+          description="Read how registry records and QYVORA Chain hash anchors keep certificates tamper-evident."
+          primaryLabel="How credentials work"
+          primaryHref="/credentials"
+          secondaryLabel="Ask about a credential"
+          secondaryHref="/contact"
+        />
       </PublicContainer>
     </div>
   );

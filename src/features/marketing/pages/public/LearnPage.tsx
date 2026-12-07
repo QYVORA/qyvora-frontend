@@ -4,11 +4,13 @@ import { ArrowRight, Bug, ShieldCheck } from 'lucide-react';
 import { UNIFIED_LABS, PRACTICAL_LABS, LAB_FORMAT_SHORT_LABELS, QOSE_BOOTCAMP_ID, type UnifiedLab } from '@/features/student/data/labs';
 import { shortDescription } from '@/shared/learning/utils/shortDescription';
 import { BOOTCAMP_LIST } from '@/features/marketing/content/bootcampData';
-import { Card } from '@/shared/components/ui/Card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import { SIMULATIONS } from '@/features/marketing/pages/public/SimulationsPage';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import UnderlineTabs from '@/shared/components/ui/UnderlineTabs';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
+import { CtaCard, MediaCard } from '@/shared/components/ui/card';
+import Badge from '@/shared/components/ui/Badge';
 import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import ScrollReveal from '@/shared/components/ScrollReveal';
@@ -156,33 +158,29 @@ const LearnPage: React.FC = () => {
             aria-labelledby="learn-tab-labs"
             className="space-y-10"
           >
-            <section aria-labelledby="learn-qose-labs-heading">
-              <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                <div className="min-w-0">
-                  <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">QOSE and premium labs</p>
-                  <h2 id="learn-qose-labs-heading" className="type-h2 mt-2 text-text-primary">
-                    Advanced labs that require QOSE or CP
-                  </h2>
-                  <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
-                    These labs sit in the QOSE track or unlock with CyberPoints. QOSE registration is required for the full programme path; premium scenarios show their CP unlock price.
-                  </p>
-                </div>
-                <Button to={PUBLIC_ROUTES.qose} variant="secondary" className="shrink-0">
-                  Explore QOSE
-                </Button>
-              </div>
-              <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <section aria-labelledby="learn-qose-labs-heading" className="space-y-6">
+              <SectionHeader
+                titleId="learn-qose-labs-heading"
+                kicker="QOSE and premium labs"
+                title="Advanced labs that require QOSE or CP"
+                description="These labs sit in the QOSE track or unlock with CyberPoints. QOSE registration is required for the full programme path; premium scenarios show their CP unlock price."
+                actions={
+                  <Button to={PUBLIC_ROUTES.qose} variant="secondary" className="shrink-0">
+                    Explore QOSE
+                  </Button>
+                }
+              />
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                 {QOSE_HIGHLIGHT_LABS.map((lab) => renderLabCard(lab))}
               </div>
             </section>
 
-            <section aria-labelledby="learn-all-labs-heading">
-              <div className="mb-6">
-                <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">All labs</p>
-                <h2 id="learn-all-labs-heading" className="type-h2 mt-2 text-text-primary">
-                  Browse the full lab catalogue
-                </h2>
-              </div>
+            <section aria-labelledby="learn-all-labs-heading" className="space-y-6">
+              <SectionHeader
+                titleId="learn-all-labs-heading"
+                kicker="All labs"
+                title="Browse the full lab catalogue"
+              />
               <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                 {renderLabItems()}
               </div>
@@ -208,35 +206,25 @@ const LearnPage: React.FC = () => {
             aria-labelledby="learn-tab-simulations"
             className="grid gap-6 md:grid-cols-2 xl:grid-cols-4"
           >
-            {SIMULATIONS.map((sim) => {
-              return (
-                <Card key={sim.id} to={sim.slug} interactive className="relative flex min-h-[190px] flex-col gap-3 overflow-hidden p-[var(--app-card-pad)]">
-                  <img src={sim.logo} alt="" aria-hidden="true" className="learning-hero-art" />
-                  <div className="relative z-content-raised flex h-full flex-col gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <img
-                          src={sim.logo}
-                          alt={`${sim.title} ${sim.titleAccent} logo`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-11 w-11 object-contain"
-                        />
-                      </span>
-                      <span className="type-meta">Live demo</span>
-                    </div>
-                    <h3 className="text-base font-bold text-text-primary">
-                      {sim.title}
-                    </h3>
-                    <p className="type-body-sm flex-1 line-clamp-3">{sim.description}</p>
-                    <div className="flex items-center gap-2 pt-3 text-sm font-bold text-accent">
-                      {"Open simulation"}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                  </div>
-                </Card>
-              );
-            })}
+            {SIMULATIONS.map((sim) => (
+              <MediaCard
+                key={sim.id}
+                to={sim.slug}
+                image={sim.logo}
+                imageAlt={`${sim.title} ${sim.titleAccent} logo`}
+                mediaKind="logo"
+                badge={<Badge variant="accent" size="sm">Live demo</Badge>}
+                title={sim.title}
+                description={sim.description}
+                actions={
+                  <span className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">
+                    Open simulation
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                }
+                className="h-full"
+              />
+            ))}
           </div>
         )}
 
@@ -247,19 +235,23 @@ const LearnPage: React.FC = () => {
             aria-labelledby="learn-tab-cp"
           >
             <ScrollReveal>
-            <Card to={PUBLIC_ROUTES.cyberPoints} interactive className="flex min-h-[160px] flex-col gap-3 p-[var(--app-card-pad)]">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center">
-                  <CpLogo className="h-9 w-9" alt="CyberPoints logo" />
-                </span>
-                <h3 className="text-base font-bold text-text-primary">
-                  {"Earn CyberPoints on-chain."}
-                </h3>
-                <p className="type-body-sm flex-1">{"Every verified achievement across labs and bootcamp rooms earns CP: a verifiable record of your skill."}</p>
-                <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">
-                  {"About CyberPoints"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Card>
+              <CtaCard
+                to={PUBLIC_ROUTES.cyberPoints}
+                eyebrow={
+                  <span className="inline-flex items-center gap-2">
+                    <CpLogo className="h-6 w-6" alt="CyberPoints logo" />
+                    CyberPoints
+                  </span>
+                }
+                title="Earn CyberPoints on-chain."
+                description="Every verified achievement across labs and bootcamp rooms earns CP: a verifiable record of your skill."
+                action={
+                  <span className="flex min-h-[48px] items-center gap-2 text-sm font-bold text-accent">
+                    About CyberPoints
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                }
+              />
             </ScrollReveal>
           </div>
         )}

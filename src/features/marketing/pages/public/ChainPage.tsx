@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
-import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { Card } from '@/shared/components/ui/Card';
-import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
+import { ContentCard } from '@/shared/components/ui/card';
 import request from '@/core/services/request';
 import { asArray, asRecord } from '@/shared/utils/safeData';
 import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
@@ -93,17 +94,15 @@ const ChainPage: React.FC = () => {
         )}
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
+      <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-14 md:pb-24 md:pt-12">
         <section aria-labelledby="chain-overview-title" className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <Card className="p-[var(--app-card-pad)] md:p-8">
-            <p className="type-label uppercase tracking-[0.12em] text-accent">Ledger overview</p>
-            <h2 id="chain-overview-title" className="type-h3 mt-2 font-bold tracking-tight text-text-primary">
-              Learning records with integrity checks
-            </h2>
-            <p className="type-body-sm mt-4 max-w-2xl text-text-secondary">
-              QYVORA Chain is a private Proof-of-Authority ledger, not a cryptocurrency. The platform uses it to record events such as completed learning rooms, module milestones, and CyberPoints rewards. Blocks are linked with cryptographic hashes so integrity checks can detect changes to recorded history.
-            </p>
-          </Card>
+          <ContentCard
+            eyebrow="Ledger overview"
+            title={<span id="chain-overview-title">Learning records with integrity checks</span>}
+            description="QYVORA Chain is a private Proof-of-Authority ledger, not a cryptocurrency. The platform uses it to record events such as completed learning rooms, module milestones, and CyberPoints rewards. Blocks are linked with cryptographic hashes so integrity checks can detect changes to recorded history."
+            descriptionClassName="line-clamp-none"
+            className="md:p-8"
+          />
 
           <Card className="flex flex-col gap-4 p-[var(--app-card-pad)] md:p-8" aria-live="polite">
             <div className="flex items-center justify-between gap-3">
@@ -130,42 +129,50 @@ const ChainPage: React.FC = () => {
                 </div>
               </div>
             ) : null}
-            <a href="/status" className="mt-auto inline-flex min-h-11 items-center text-sm font-bold text-accent hover:text-text-primary">
-              View full QYVORA system status
-            </a>
+            <div className="mt-auto pt-2">
+              <Button to="/status" variant="ghost" size="sm">
+                View full QYVORA system status
+              </Button>
+            </div>
           </Card>
         </section>
 
-        <section aria-labelledby="chain-records-title" className="mt-10">
-          <h2 id="chain-records-title" className="type-h3 font-bold tracking-tight text-text-primary">What the chain records</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <section aria-labelledby="chain-records-title" className="space-y-6">
+          <SectionHeader
+            titleId="chain-records-title"
+            kicker="Ledger scope"
+            title="What the chain records"
+          />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {[
               ['Learning milestones', 'Room and module completion events.'],
               ['CyberPoints', 'Rewards, minting, spending, and transfers.'],
               ['Credentials', 'Credential-related events and verification references.'],
               ['Integrity', 'Hash-linked records checked for consistency.'],
             ].map(([title, description]) => (
-              <Card key={title} className="p-4 sm:p-5">
-                <h3 className="text-sm font-bold tracking-tight text-text-primary">{title}</h3>
-                <p className="type-body-sm mt-2 text-text-secondary">{description}</p>
-              </Card>
+              <ContentCard
+                key={title}
+                title={title}
+                description={description}
+                titleClassName="text-sm"
+                descriptionClassName="line-clamp-none"
+              />
             ))}
           </div>
         </section>
 
-        <p className="type-label mt-8 max-w-3xl text-text-muted">
+        <p className="type-label max-w-3xl text-text-muted">
           This page provides a high-level overview and service health. It does not expose personal account histories, balances, validator credentials, or the chain write interface.
         </p>
-        <div className="mt-14">
-          <FinalCtaCard
-            title="Need the full platform picture?"
-            description="Check system status or explore the QYVORA platform."
-            primaryLabel="View system status"
-            primaryHref="/status"
-            secondaryLabel="Explore tools"
-            secondaryHref="/tools"
-          />
-        </div>
+
+        <FinalCtaCard
+          title="Need the full platform picture?"
+          description="Check system status or explore the QYVORA platform."
+          primaryLabel="View system status"
+          primaryHref="/status"
+          secondaryLabel="Explore tools"
+          secondaryHref="/tools"
+        />
       </PublicContainer>
     </div>
   );

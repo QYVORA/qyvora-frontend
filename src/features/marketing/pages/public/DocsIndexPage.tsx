@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, BookOpen } from 'lucide-react';
 import SEO from '@/shared/components/SEO';
 import Input from '@/shared/components/ui/Input';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import CatalogCard from '@/shared/components/catalog/CatalogCard';
@@ -32,11 +33,12 @@ const DocsIndexPage: React.FC = () => {
         </div>
         <div className="mt-12 space-y-12">
           {groups.map(({ domain, tools }) => (
-            <section key={domain as ToolDomain} aria-labelledby={`docs-${domain}`}>
-              <div className="mb-4">
-                <p className="type-label uppercase tracking-[0.12em] text-text-tertiary">Documentation collection</p>
-                <h2 id={`docs-${domain}`} className="type-h3 mt-1 font-bold tracking-tight text-text-primary">{TOOL_DOMAIN_LABELS[domain as ToolDomain]}</h2>
-              </div>
+            <section key={domain as ToolDomain} aria-labelledby={`docs-${domain}`} className="space-y-4">
+              <SectionHeader
+                titleId={`docs-${domain}`}
+                kicker="Documentation collection"
+                title={TOOL_DOMAIN_LABELS[domain as ToolDomain]}
+              />
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {tools.map((tool) => {
                   const doc = TOOL_DOCS[tool.slug] as { summary?: string } | undefined;

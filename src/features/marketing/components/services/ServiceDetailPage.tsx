@@ -11,8 +11,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import SectionHeader from '@/shared/components/ui/SectionHeader';
 import Notice from '@/shared/components/ui/Notice';
-import { Card } from '@/shared/components/ui/Card';
-import { ContentCard } from '@/shared/components/ui/card';
+import { ContentCard, PlanCard } from '@/shared/components/ui/card';
 import { REQUEST_ASSESSMENT_LABEL, SERVICES, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
 import { buildService } from '@/shared/seo/schema';
 import ScrollReveal from '@/shared/components/ScrollReveal';
@@ -67,40 +66,39 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
           <section aria-labelledby={`${svc.id}-scope-title`} className="space-y-6">
             <SectionHeader
               titleId={`${svc.id}-scope-title`}
-              kicker="Scope"
+              kicker="Scope & Pricing"
               title="What this engagement covers"
             />
-            <Card className="p-[var(--app-card-pad)] md:p-8">
-              <div className="flex items-start gap-3">
-                <Target className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                <p className="type-body text-text-secondary">{svc.scope}</p>
-              </div>
-
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <ContentCard
+                icon={<Target className="h-5 w-5" aria-hidden="true" />}
+                eyebrow={svc.badge}
+                title="Engagement scope"
+                description={svc.scope}
+                descriptionClassName="line-clamp-none"
+              />
               {svc.price && (
-                <div className="mt-6 border-t border-border-subtle pt-6">
-                  <p className="text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">
-                    Pricing
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                    <span
-                      className={`font-bold leading-none ${
-                        svc.featured ? 'text-3xl text-accent md:text-4xl' : 'text-2xl text-text-primary md:text-3xl'
-                      }`}
+                <PlanCard
+                  eyebrow="Pricing"
+                  price={svc.price}
+                  selected={svc.featured}
+                  description={svc.priceNote}
+                  features={[
+                    { label: 'Local pricing', value: svc.priceLocal },
+                    { label: 'Coverage', value: `${svc.included.length} areas` },
+                  ]}
+                  action={
+                    <Button
+                      onClick={() => openServiceRequestModal(svc.title)}
+                      size="md"
+                      trailingIcon={<IconArrowRight className="h-4 w-4" />}
                     >
-                      {svc.price}
-                    </span>
-                    <span className="font-mono text-sm text-text-muted md:text-base">
-                      {svc.priceLocal}
-                    </span>
-                  </div>
-                  {svc.priceNote && (
-                    <p className="type-body-sm mt-3 max-w-prose text-text-secondary">
-                      {svc.priceNote}
-                    </p>
-                  )}
-                </div>
+                      {REQUEST_ASSESSMENT_LABEL}
+                    </Button>
+                  }
+                />
               )}
-            </Card>
+            </div>
           </section>
         </ScrollReveal>
 
