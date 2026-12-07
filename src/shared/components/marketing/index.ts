@@ -5,3 +5,5 @@ export { default as RelatedContentSection } from './RelatedContentSection';
 export type { RelatedItem } from './RelatedContentSection';
 export { default as FaqAccordion } from './FaqAccordion';
 export type { FaqAccordionItem, FaqAccordionLink } from './FaqAccordion';
+export { default as MarqueeStrip } from './MarqueeStrip';
+export type { MarqueeStripProps } from './MarqueeStrip';

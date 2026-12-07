@@ -8,7 +8,7 @@ interface FinalCtaCardProps {
   title: React.ReactNode;
   kicker?: React.ReactNode;
   description?: React.ReactNode;
-  primaryLabel: React.ReactNode;
+  primaryLabel?: React.ReactNode;
   /** Live internal route, http(s) URL, mailto, or tel destination. */
   primaryHref?: string;
   onPrimaryClick?: () => void;
@@ -18,6 +18,8 @@ interface FinalCtaCardProps {
   secondaryHref?: string;
   secondaryIcon?: React.ReactNode;
   secondaryTrailingIcon?: React.ReactNode;
+  /** Custom action/enrolment content rendered when standard primary/secondary buttons aren't enough. */
+  children?: React.ReactNode;
   /** Shared mapped scene; defaults to the landing-page artwork and treatment. */
   background?: string;
 }
@@ -50,6 +52,7 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   secondaryHref,
   secondaryIcon,
   secondaryTrailingIcon,
+  children,
   background = finalCtaDobia,
 }) => {
   const primary = onPrimaryClick
@@ -58,7 +61,7 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
   const secondary =
     secondaryLabel && secondaryHref ? destinationFor(secondaryHref) : null;
 
-  if (!primary) return null;
+  if (!primary && !children) return null;
 
   const card = (
     <Card
@@ -96,34 +99,38 @@ export const FinalCtaCard: React.FC<FinalCtaCardProps> = ({
         <h2 className={cn('type-h2 text-text-primary', background && 'text-3xl md:text-5xl')}>
           {title}
         </h2>
-        {description && <p className="type-body text-text-secondary">{description}</p>}
-        <div
-          className={cn(
-            'flex flex-wrap items-center gap-3',
-            background && 'md:justify-center',
-          )}
-        >
-          <Button
-            {...primary}
-            variant="primary"
-            size={background ? 'lg' : 'md'}
-            icon={primaryIcon}
-            trailingIcon={primaryTrailingIcon}
+        {description && <p className="type-body max-w-xl text-text-secondary">{description}</p>}
+        {children ?? (
+          <div
+            className={cn(
+              'flex flex-wrap items-center gap-3',
+              background && 'md:justify-center',
+            )}
           >
-            {primaryLabel}
-          </Button>
-          {secondary && secondaryLabel && (
-            <Button
-              {...secondary}
-              variant="secondary"
-              size={background ? 'lg' : 'md'}
-              icon={secondaryIcon}
-              trailingIcon={secondaryTrailingIcon}
-            >
-              {secondaryLabel}
-            </Button>
-          )}
-        </div>
+            {primary && primaryLabel && (
+              <Button
+                {...primary}
+                variant="primary"
+                size={background ? 'lg' : 'md'}
+                icon={primaryIcon}
+                trailingIcon={primaryTrailingIcon}
+              >
+                {primaryLabel}
+              </Button>
+            )}
+            {secondary && secondaryLabel && (
+              <Button
+                {...secondary}
+                variant="secondary"
+                size={background ? 'lg' : 'md'}
+                icon={secondaryIcon}
+                trailingIcon={secondaryTrailingIcon}
+              >
+                {secondaryLabel}
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </Card>
   );

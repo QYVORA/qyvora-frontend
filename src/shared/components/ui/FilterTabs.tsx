@@ -31,8 +31,8 @@ const FilterTabs: React.FC<FilterTabsProps> = ({
   ariaLabel,
 }) => {
   const sizeClasses = size === 'sm'
-    ? 'px-4 min-h-[44px] rounded-xl text-xs'
-    : 'px-5 min-h-[44px] rounded-xl text-xs';
+    ? 'px-4 min-h-[44px] rounded-md text-xs'
+    : 'px-5 min-h-[44px] rounded-md text-xs';
   const underline = variant === 'underline';
 
   return (
@@ -76,7 +76,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({
               ? 'relative -mb-px min-h-[44px] whitespace-nowrap border-b-2 px-1 pb-2 pt-1 text-sm transition-colors duration-[var(--dur-fast)] ease-[var(--ease-smooth)] disabled:opacity-50 disabled:pointer-events-none'
               : cn(
                   sizeClasses,
-                   'whitespace-nowrap font-bold uppercase tracking-wider transition-[background-color,color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+                   'whitespace-nowrap font-bold uppercase tracking-[0.12em] transition-[background-color,color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
 
                 ),
             activeKey === tab.key

@@ -1,5 +1,7 @@
 import React from 'react';
 import { Card, type CardProps } from '../Card';
+import Badge from '../Badge';
+import StatStrip from '../StatStrip';
 import { cn } from '@/shared/utils/cn';
 import { CardMedia } from './CardMedia';
 import {
@@ -242,12 +244,9 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
       {tags && tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
           {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md border border-border-subtle bg-surface-raised px-2 py-0.5 text-tiny text-text-muted"
-            >
+            <Badge key={tag} size="sm">
               {tag}
-            </span>
+            </Badge>
           ))}
         </div>
       )}
@@ -374,6 +373,10 @@ export interface CtaCardProps {
   description?: React.ReactNode;
   action?: React.ReactNode;
   secondaryAction?: React.ReactNode;
+  /** Optional interactive link destination for promo strips. */
+  to?: string;
+  /** Optional scene artwork rendered behind a flat canvas scrim. */
+  backgroundImage?: string;
   layout?: 'row' | 'stack';
   className?: string;
 }
@@ -384,18 +387,33 @@ export const CtaCard: React.FC<CtaCardProps> = ({
   description,
   action,
   secondaryAction,
+  to,
+  backgroundImage,
   layout = 'row',
   className,
 }) => (
   <Card
     as="section"
+    to={to}
+    interactive={Boolean(to)}
     className={cn(
-      'flex flex-col gap-4 p-[var(--app-card-pad)]',
+      'relative overflow-hidden flex flex-col gap-4 p-[var(--app-card-pad)]',
       layout === 'row' ? 'md:flex-row md:items-center md:justify-between' : '',
       className,
     )}
   >
-    <div className="min-w-0">
+    {backgroundImage && (
+      <>
+        <img
+          src={backgroundImage}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-canvas/70" aria-hidden="true" />
+      </>
+    )}
+    <div className="relative min-w-0">
       {eyebrow && <CardEyebrow>{eyebrow}</CardEyebrow>}
       <CardTitle as="h2" className="type-h3">{title}</CardTitle>
       {description && (
@@ -403,7 +421,7 @@ export const CtaCard: React.FC<CtaCardProps> = ({
       )}
     </div>
     {(action || secondaryAction) && (
-      <div className="flex shrink-0 flex-wrap items-center gap-2">
+      <div className="relative flex shrink-0 flex-wrap items-center gap-2">
         {secondaryAction}
         {action}
       </div>
@@ -472,25 +490,5 @@ export interface StatGroupCardProps {
 }
 
 export const StatGroupCard: React.FC<StatGroupCardProps> = ({ stats, label, className }) => (
-  <Card className={cn('overflow-hidden', className)}>
-    <dl className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]" aria-label={label}>
-      {stats.map((stat, index) => (
-        <div
-          key={stat.key ?? index}
-          className={cn(
-            'flex min-w-0 flex-col items-center justify-center gap-1 border-border-subtle px-4 py-[var(--app-card-pad)] text-center',
-            index > 0 && 'border-t sm:border-t-0',
-            index % 2 === 1 && 'border-l',
-            index > 0 && 'sm:border-l',
-          )}
-        >
-          {stat.icon && <span className="text-accent [&_svg]:h-4 [&_svg]:w-4">{stat.icon}</span>}
-          <dd className={cn('w-full truncate type-h2 leading-none tabular-nums', stat.accent ? 'text-accent' : 'text-text-primary')}>
-            {stat.value}
-          </dd>
-          <dt className="w-full truncate text-sm text-text-muted">{stat.label}</dt>
-        </div>
-      ))}
-    </dl>
-  </Card>
+  <StatStrip cells={stats} label={label} className={className} />
 );

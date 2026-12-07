@@ -1,5 +1,6 @@
 import React from 'react';
 import { IconArrowRight } from '@/shared/components/icons';
+import Badge from '@/shared/components/ui/Badge';
 import { MediaCard } from '@/shared/components/ui/card';
 import { cn } from '@/shared/utils/cn';
 
@@ -35,9 +36,9 @@ const CatalogCard: React.FC<CatalogCardProps> = ({
     mediaKind="logo"
     mediaBadge={
       tag ? (
-        <span className="rounded-md border border-border-subtle bg-surface-raised px-2.5 py-1 text-tiny uppercase text-text-secondary">
+        <Badge size="sm" className="uppercase">
           {tag}
-        </span>
+        </Badge>
       ) : undefined
     }
     mediaContent={
