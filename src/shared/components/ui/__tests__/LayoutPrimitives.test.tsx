@@ -61,7 +61,7 @@ describe('shared layout primitives', () => {
       </Dialog>,
     );
 
-    expect(screen.getByRole('heading', { name: 'A long dialog title' })).toHaveClass('min-w-0', 'flex-1', 'truncate');
+    expect(screen.getByRole('heading', { name: 'A long dialog title' })).toHaveClass('min-w-0', 'flex-1', 'break-words');
     expect(screen.getByText('Dialog body')).toHaveClass('custom-body');
     expect(screen.getByText('Dialog body')).not.toHaveClass('p-5');
   });

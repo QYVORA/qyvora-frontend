@@ -87,9 +87,9 @@ describe('QuizModal submission guard', () => {
     await user.click(screen.getByRole('button', { name: 'A.Third' }));
     await user.click(screen.getByRole('button', { name: 'Submit Quiz' }));
 
-    expect(await screen.findByText('Correct')).toBeInTheDocument();
+    expect(await screen.findByText('Quiz Passed')).toBeInTheDocument();
     expect(
-      screen.getByText(/Passed · \+0 CP earned|Passed · Complete the room to earn CP/).closest(
+      screen.getByText(/Complete the room to earn CP|Well done/).closest(
         '[data-message-type="success"]',
       ),
     ).not.toBeNull();
@@ -110,9 +110,9 @@ describe('QuizModal submission guard', () => {
     await user.click(screen.getByRole('button', { name: 'A.Third' }));
     await user.click(screen.getByRole('button', { name: 'Submit Quiz' }));
 
-    expect(await screen.findByText('Retry')).toBeInTheDocument();
+    expect(await screen.findByText('Try Again')).toBeInTheDocument();
     expect(
-      screen.getByText(/Try Again · Review the content/).closest('[data-message-type="warning"]'),
+      screen.getByText(/Review the content and retry/).closest('[data-message-type="warning"]'),
     ).not.toBeNull();
     await waitFor(() =>
       expect(mockAddToast).toHaveBeenCalledWith('Score: 40% · need 70% to pass', 'info'),

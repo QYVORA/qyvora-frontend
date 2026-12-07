@@ -131,36 +131,39 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
   );
 
   const content = (
-    <div>
+    <div className="space-y-6">
           {loading && (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-text-muted">
-              <Loader2 className="h-4 w-4 animate-spin text-accent" />
+            <div className="flex items-center justify-center gap-2 py-12 text-sm text-text-muted">
+              <Loader2 className="h-5 w-5 animate-spin text-accent" />
               {"Loading quiz…"}
             </div>
           )}
 
           {!loading && !quiz && !result && (
-            <p className={`py-8 text-center text-sm ${error ? 'text-danger' : 'text-text-muted'}`}>
-              {error || "Quiz not available for this room yet."}
-            </p>
+            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+              <XCircle className="h-12 w-12 text-text-tertiary" />
+              <p className={`text-sm ${error ? 'text-danger' : 'text-text-muted'}`}>
+                {error || "Quiz not available for this room yet."}
+              </p>
+            </div>
           )}
 
           {!loading && result && (
             <div className="space-y-6">
-              <div aria-live="polite" aria-atomic="true" className="text-center py-6">
-                <div className={`text-6xl font-black mb-3 ${result.passed ? 'text-accent' : 'text-danger'}`}>
+              <div aria-live="polite" aria-atomic="true" className="text-center py-8">
+                <div className={`text-7xl font-black mb-4 ${result.passed ? 'text-accent' : 'text-danger'}`}>
                   {result.score}%
                 </div>
                 <Notice
                   type={result.passed ? 'success' : 'warning'}
-                  title={result.passed ? 'Correct' : 'Retry'}
-                  className="mt-2 text-left"
+                  title={result.passed ? 'Quiz Passed' : 'Try Again'}
+                  className="text-left"
                 >
                   {result.passed && (result.reward ?? 0) > 0
-                    ? `Passed · +${result.reward} CP earned`
+                    ? `Excellent work! +${result.reward} CP earned`
                     : result.passed
-                      ? 'Passed · Complete the room to earn CP.'
-                      : 'Try Again · Review the content and retry when ready.'}
+                      ? 'Well done! Complete the room to earn CP.'
+                      : 'Review the content and retry when ready.'}
                 </Notice>
               </div>
 
@@ -176,18 +179,23 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
 
           {!loading && quiz && !result && (
             <>
-              <div className="mb-6 h-1 overflow-hidden rounded-full bg-border">
+              <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-border">
                 <div
                   className="h-full rounded-full bg-accent transition-[width] duration-[var(--dur-base)] ease-[var(--ease-smooth)]"
                   style={{ width: `${(Object.keys(answers).length / quiz.questions.length) * 100}%` }}
+                  role="progressbar"
+                  aria-valuenow={Object.keys(answers).length}
+                  aria-valuemin={0}
+                  aria-valuemax={quiz.questions.length}
+                  aria-label={`${Object.keys(answers).length} of ${quiz.questions.length} questions answered`}
                 />
               </div>
 
               <div className="space-y-6">
                 {quiz.questions.map((q, idx) => (
                   <div key={q.id || idx} className="space-y-3">
-                    <p className="text-sm font-bold text-text-primary">
-                      <span className="text-accent font-mono mr-2">Q{idx + 1}.</span>
+                    <p className="text-sm font-bold leading-relaxed text-text-primary">
+                      <span className="text-accent font-mono mr-2 text-base">Q{idx + 1}.</span>
                       {q.text}
                     </p>
                     <div className="space-y-2">
@@ -198,13 +206,13 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                             key={`${q.id}-${optIdx}`}
                             onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))}
                             aria-pressed={selected}
-                            className={`min-h-[48px] w-full text-left text-sm border-l-2 px-3 py-2.5 transition-colors ${
+                            className={`min-h-[48px] w-full text-left text-sm rounded-lg border px-4 py-3 transition-all ${
                               selected
-                                ? 'border-accent bg-accent/5 text-text-primary'
-                                : 'border-transparent hover:border-accent/30 text-text-secondary hover:text-text-primary'
+                                ? 'border-accent bg-accent/10 text-text-primary shadow-sm'
+                                : 'border-border hover:border-accent/50 text-text-secondary hover:text-text-primary hover:bg-bg-card'
                             }`}
                           >
-                            <span className="font-mono text-accent mr-2">
+                            <span className="font-mono text-accent font-medium mr-2">
                               {String.fromCharCode(65 + optIdx)}.
                             </span>
                             {opt}
@@ -216,21 +224,17 @@ const QuizModal: React.FC<QuizModalProps> = ({ moduleId, roomId, courseId, onClo
                 ))}
               </div>
 
-              <div className="mt-8 space-y-2">
-                <button
+              <div className="mt-8 space-y-3">
+                <Button
                   onClick={submit}
                   disabled={submitting || Object.keys(answers).length < quiz.questions.length}
-                  className="btn-primary inline-flex w-full items-center justify-center gap-2 py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  loading={submitting}
+                  size="lg"
+                  className="w-full"
+                  icon={submitting ? undefined : <ClipboardList className="h-4 w-4" />}
                 >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      {"Scoring…"}
-                    </>
-                  ) : (
-                    "Submit Quiz"
-                  )}
-                </button>
+                  {submitting ? "Scoring…" : "Submit Quiz"}
+                </Button>
                 {Object.keys(answers).length < quiz.questions.length && (
                   <p className="text-center text-xs text-text-muted">
                     {`${quiz.questions.length - Object.keys(answers).length} question(s) remaining`}

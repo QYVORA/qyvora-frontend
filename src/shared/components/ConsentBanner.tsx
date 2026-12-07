@@ -101,26 +101,26 @@ const ConsentBanner: React.FC = React.memo(() => {
   return (
     <div
       data-consent-floating="true"
-      className="pointer-events-none fixed inset-x-3 bottom-4 z-consent pb-[env(safe-area-inset-bottom,0px)] md:inset-x-auto md:bottom-6 md:left-6 md:w-[26rem]"
+      className="pointer-events-none fixed inset-x-3 bottom-4 z-consent pb-[env(safe-area-inset-bottom,0px)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[min(28rem,calc(100vw-3rem))]"
     >
       <div className="pointer-events-auto">
         <Notice type="info" title={t('consent.title')}>
-          <div className="flex flex-col gap-4">
-            <div>
-              <p>{t('consent.description')}</p>
-              <p className="mt-1">
-                <Link to="/cookies" className="font-bold text-accent hover:underline">
+          <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
+            <div className="min-w-0">
+              <p className="break-words text-sm leading-relaxed">{t('consent.description')}</p>
+              <p className="mt-2 flex min-w-0 flex-wrap gap-x-2 text-sm">
+                <Link to="/cookies" className="font-medium text-accent hover:underline">
                   {t('consent.cookiePolicy')}
                 </Link>
-                {" · "}
-                <Link to="/privacy" className="font-bold text-accent hover:underline">
+                <span aria-hidden="true" className="text-text-tertiary">·</span>
+                <Link to="/privacy" className="font-medium text-accent hover:underline">
                   {t('consent.privacyPolicy')}
                 </Link>
               </p>
             </div>
 
             {showDetails && (
-              <div className="space-y-1 border-t border-border-subtle pt-3">
+              <div className="min-w-0 space-y-1 border-t border-border-subtle pt-3">
                 <Toggle
                   label={t('consent.necessaryLabel')}
                   description={t('consent.necessaryDescription')}
@@ -143,30 +143,30 @@ const ConsentBanner: React.FC = React.memo(() => {
               </div>
             )}
 
-            <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
               {showDetails ? (
                 <>
-                  <Button className="sm:flex-1" variant="secondary" onClick={handleNecessaryOnly}>
+                  <Button className="min-w-0 flex-1 sm:min-w-[8rem]" variant="secondary" onClick={handleNecessaryOnly}>
                     {t('consent.necessaryOnly')}
                   </Button>
-                  <Button className="sm:flex-1" onClick={handleSavePreferences}>
+                  <Button className="min-w-0 flex-1 sm:min-w-[8rem]" onClick={handleSavePreferences}>
                     {t('consent.save')}
                   </Button>
                 </>
               ) : (
                 <>
-                  <Button className="sm:flex-1" onClick={handleAcceptAll}>
+                  <Button className="min-w-0 flex-1 sm:min-w-[8rem]" onClick={handleAcceptAll}>
                     {t('consent.acceptAll')}
                   </Button>
                   <Button
-                    className="sm:flex-1"
+                    className="min-w-0 flex-1 sm:min-w-[8rem]"
                     variant="secondary"
                     icon={<Info size={14} aria-hidden="true" />}
                     onClick={() => setShowDetails(true)}
                   >
                     {t('consent.customize')}
                   </Button>
-                  <Button className="sm:flex-1" variant="secondary" onClick={handleNecessaryOnly}>
+                  <Button className="min-w-0 flex-1 sm:min-w-[8rem]" variant="secondary" onClick={handleNecessaryOnly}>
                     {t('consent.necessaryOnly')}
                   </Button>
                 </>
@@ -176,6 +176,7 @@ const ConsentBanner: React.FC = React.memo(() => {
                 ariaLabel={t('consent.dismiss')}
                 icon={<X size={14} aria-hidden="true" />}
                 onClick={handleDismiss}
+                className="sm:ml-auto sm:flex-none"
               />
             </div>
           </div>

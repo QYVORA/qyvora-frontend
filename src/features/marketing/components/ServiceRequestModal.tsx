@@ -63,34 +63,36 @@ const ServiceRequestModalHost: React.FC = () => {
         maxWidth="max-w-2xl"
       >
         {status === 'sent' ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface py-10 px-6 gap-4 text-center">
-            <div className="flex h-14 w-14 items-center justify-center">
-              <IconCheck size={28} className="text-accent" />
+          <div className="flex flex-col items-center justify-center py-12 px-6 gap-4 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
+              <IconCheck size={32} className="text-accent" />
             </div>
-            <h3 className="text-lg font-bold text-text-primary">{"Request received"}</h3>
-            <p className="text-sm text-text-muted">
+            <h3 className="text-xl font-bold text-text-primary">{"Request received"}</h3>
+            <p className="max-w-sm text-sm leading-relaxed text-text-muted">
               {"Your request has been received. We'll contact you shortly."}
             </p>
-            <button
-              type="button"
+            <Button
+              variant="primary"
               onClick={() => setOpen(false)}
-              className="btn-secondary text-xs !py-2 !px-5 mt-2"
+              className="mt-4"
             >
               {"Close"}
-            </button>
+            </Button>
           </div>
         ) : (
-          <div className="rounded-xl border border-border-subtle bg-surface p-4 sm:p-6 space-y-5">
-            <div className="rounded-lg border border-border-subtle bg-surface-raised px-4 py-3">
-              <p className="text-xs font-mono leading-relaxed text-text-secondary">
-                {packageTier
-                  ? <>{"Assessment requested for "}<span className="font-bold text-accent">{packageTier}</span>{"."}</>
-                  : "Describe your needs and we'll get back to you."}
-              </p>
-            </div>
+          <div className="space-y-6">
+            {packageTier && (
+              <div className="rounded-xl border border-accent/20 bg-accent/5 px-4 py-3">
+                <p className="text-sm font-mono leading-relaxed text-text-secondary">
+                  {"Assessment requested for "}
+                  <span className="font-bold text-accent">{packageTier}</span>
+                  {"."}
+                </p>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 {/* Full Name */}
                 <div className="space-y-2">
                   <label htmlFor="sr-name" className="type-label block uppercase tracking-[0.12em] text-text-tertiary">

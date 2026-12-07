@@ -50,8 +50,8 @@ describe('ConsentBanner', () => {
     expect(host?.className).toContain('z-consent');
     expect(host?.className).toContain('bottom-4');
     expect(host?.className).toContain('inset-x-3');
-    expect(host?.className).toContain('md:left-6');
-    expect(host?.className).toContain('md:bottom-6');
+    expect(host?.className).toContain('sm:left-6');
+    expect(host?.className).toContain('sm:bottom-6');
     expect(popupManager.usePopupManager).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
