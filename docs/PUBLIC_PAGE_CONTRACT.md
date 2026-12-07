@@ -41,8 +41,8 @@ Use these seven sections in this order. Keep the ids stable.
 | 2 | Credibility strip | `credibility` | Facts, stats, marks, or approvals. No empty banner. |
 | 3 | Primary content | `primary-content` | Main product or service detail. Use a card recipe from `ui/card` (`MediaCard`, `ContentCard`, `PlanCard`, `ResourceCard`, `CtaCard`) or `SectionCard`. |
 | 4 | Supporting content | `supporting-content` | Use cases, process, specs, or deeper detail. |
-| 5 | FAQ | `faq` | Real questions and answers. Link to related pages where useful. |
-| 6 | Related products | `related-products` | Render through `RelatedContentSection` (a `LearningCard` grid). Give every item real artwork: service `art`, simulation `logo`, bootcamp logo, or lab badge via `getLabBadgeImage`. LearningCard's `image`/`backgroundArtworks` produce the slanted media treatment automatically. Always before the final CTA. |
+| 5 | FAQ | `faq` | Real questions and answers via shared `FaqAccordion` (`@/shared/components/marketing`). Link to related pages where useful. |
+| 6 | Related products | `related-products` | Render through `RelatedContentSection` (`@/shared/components/marketing`, a `LearningCard` grid). Give every item real artwork: service `art`, simulation `logo`, bootcamp logo, or lab badge via `getLabBadgeImage`. LearningCard's `image`/`backgroundArtworks` produce the slanted media treatment automatically. Always before the final CTA. |
 | 7 | Final CTA | `final-cta` | One primary action via `FinalCtaCard`. Place it directly before the footer. |
 
 Do not add another section between these sections. If content does not fit, add it inside a supporting section.

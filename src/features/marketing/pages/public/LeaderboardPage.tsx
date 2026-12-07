@@ -10,6 +10,7 @@ import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import EmptyState from '@/shared/components/ui/EmptyState';
 import Button from '@/shared/components/ui/Button';
+import { Card } from '@/shared/components/ui/Card';
 import { ErrorState } from '@/shared/components/ui';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import type { Period, LeaderboardEntry } from '@/shared/components/leaderboard';
@@ -221,7 +222,7 @@ const LeaderboardRestSection: React.FC<LeaderboardRestSectionProps> = ({
   remainingCount,
   onLoadMore,
 }) => (
-  <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
+  <Card className="overflow-hidden p-0">
     <div className="hidden md:grid grid-cols-[48px_1fr_140px_100px_80px] gap-4 px-6 py-3 border-b border-border-subtle type-meta font-bold uppercase tracking-widest text-text-muted/50">
       <span>{"#"}</span>
       <span>{"Operator"}</span>
@@ -271,7 +272,7 @@ const LeaderboardRestSection: React.FC<LeaderboardRestSectionProps> = ({
       <Shield className="h-3 w-3 text-accent" />
       {`CP balances verified on QYVORA Chain · ${Number(total).toLocaleString()} operators`}
     </div>
-  </div>
+  </Card>
 );
 
 export default LeaderboardPage;

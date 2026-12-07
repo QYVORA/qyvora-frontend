@@ -61,12 +61,18 @@ describe('LearnPage lab cards', () => {
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'learn-tab-cp');
   });
 
-  it('shows the current QOSE phases and links programme CTAs to QOSE', () => {
+  it('renders only the two bootcamp cards without comparison or curriculum preview', () => {
     renderLearn('bootcamp');
 
-    expect(screen.getByRole('heading', { name: /Entering the Profession/i })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /Career Acceleration/i })).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: /Explore QOSE/i }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: 'Hacker Protocol Bootcamp' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Offensive Security Engineer Bootcamp' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /View HPB/i })).toHaveAttribute('href', '/learn/hpb');
+    expect(screen.getByRole('link', { name: /Explore QOSE/i })).toHaveAttribute('href', '/learn/qose');
+
+    expect(screen.queryByRole('heading', { name: /Two programmes, one progression/i })).toBeNull();
+    expect(screen.queryByRole('heading', { name: /See how each programme is sequenced/i })).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Entering the Profession/i })).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Career Acceleration/i })).toBeNull();
   });
 
   it('points the bootcamp comparison CTA at the combined bootcamp view', () => {

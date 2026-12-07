@@ -7,7 +7,7 @@
  * the blog detail pattern.
  */
 
-import type { RelatedItem } from '@/shared/components/RelatedContentSection';
+import type { RelatedItem } from '@/shared/components/marketing';
 import anansiLogo from '@/assets/anansi/anansi-main-logo.webp';
 import toha3eeLogo from '@/assets/toha3ee/toha3ee-main-logo.webp';
 import jabariLogo from '@/assets/jabari/jabari-main-logo.webp';

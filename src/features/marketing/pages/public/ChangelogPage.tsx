@@ -7,6 +7,8 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { FinalCtaCard } from '@/shared/components/marketing/FinalCtaCard';
 import { Card } from '@/shared/components/ui/Card';
+import Badge from '@/shared/components/ui/Badge';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { TOOLS, type ToolEntry } from '@/features/marketing/data/tools/registry';
 import { TOOL_RELEASE_NOTES } from '@/features/marketing/content/toolChangelogData';
 
@@ -62,20 +64,14 @@ const ChangelogPage: React.FC = () => (
         </span>
       </Card>
 
-      <section aria-labelledby="release-tracker-title" className="mt-12">
-        <div className="mb-4">
-          <h2
-            id="release-tracker-title"
-            className="type-h3 font-bold tracking-tight text-text-primary"
-          >
-            {"Release tracker"}
-          </h2>
-          <p className="type-body-sm mt-1 text-text-muted">
-            {"Latest tagged release per framework. All repositories publish from their main branch."}
-          </p>
-        </div>
+      <section aria-labelledby="release-tracker-title" className="mt-12 space-y-4">
+        <SectionHeader
+          titleId="release-tracker-title"
+          title="Release tracker"
+          description="Latest tagged release per framework. All repositories publish from their main branch."
+        />
 
-        <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-card">
+        <Card className="overflow-hidden p-0">
           {RELEASES.map((release, index) => (
             <div
               key={release.slug}
@@ -105,9 +101,9 @@ const ChangelogPage: React.FC = () => (
               </div>
 
               <div className="flex flex-wrap items-center gap-3 md:justify-end">
-                <span className="inline-flex items-center rounded-lg border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-xs font-bold text-accent">
+                <Badge variant="accent" size="sm" className="font-mono">
                   {release.version}
-                </span>
+                </Badge>
                 <span className="type-meta text-text-muted">
                   {`Released ${release.releasedAt}`}
                 </span>
@@ -130,7 +126,7 @@ const ChangelogPage: React.FC = () => (
               </div>
             </div>
           ))}
-        </div>
+        </Card>
       </section>
 
       <section aria-labelledby="recent-changes-title" className="mt-12">

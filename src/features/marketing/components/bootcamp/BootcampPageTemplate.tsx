@@ -1,11 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import BootcampFacts, { BootcampLogo } from '@/features/marketing/components/bootcamp/BootcampFacts';
-import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
-import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
+import {
+  PublicHeroBand,
+  FinalCtaCard,
+  RelatedContentSection,
+  FaqAccordion,
+} from '@/shared/components/marketing';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { Card } from '@/shared/components/ui/Card';
+import { ContentCard } from '@/shared/components/ui/card';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import type { Bootcamp } from '@/features/marketing/content/bootcampData';
 import type { BootcampPageCopy } from '@/features/marketing/content/bootcampPageContent';
@@ -30,29 +36,6 @@ interface BootcampPageTemplateProps {
   className?: string;
 }
 
-interface SectionHeadingProps {
-  id: string;
-  kicker: React.ReactNode;
-  title: React.ReactNode;
-  description?: React.ReactNode;
-}
-
-const SectionHeading: React.FC<SectionHeadingProps> = ({ id, kicker, title, description }) => (
-  <div className="mb-6 md:mb-8">
-    <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
-      {kicker}
-    </span>
-    <h2 id={id} className="type-h2 mt-2 font-bold tracking-tight text-text-primary">
-      {title}
-    </h2>
-    {description && (
-      <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
-        {description}
-      </p>
-    )}
-  </div>
-);
-
 const roomLabel = (id: string) => (/^room\d+$/i.test(id) ? id.replace('room', 'Room ') : id);
 
 const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
@@ -67,8 +50,16 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
   enrolmentId,
   className,
 }) => {
-  const scrollToRooms = (anchorId: string) => () => {
-    document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const [openPhaseId, setOpenPhaseId] = useState<string | null>(learningPhases[0]?.id ?? null);
+
+  const jumpToPhaseRooms = (phaseId: string) => () => {
+    setOpenPhaseId(phaseId);
+    requestAnimationFrame(() => {
+      document.getElementById(`${bootcamp.id}-rooms-${phaseId}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
   };
 
   return (
@@ -92,30 +83,30 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
         </section>
 
         <ScrollReveal>
-          <section id="primary-content" aria-labelledby={`${bootcamp.id}-overview-title`}>
-            <SectionHeading
-              id={`${bootcamp.id}-overview-title`}
+          <section id="primary-content" aria-labelledby={`${bootcamp.id}-overview-title`} className="space-y-6">
+            <SectionHeader
+              titleId={`${bootcamp.id}-overview-title`}
               kicker={copy.overview.kicker}
               title={copy.overview.title}
             />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
-              <Card className="flex flex-col gap-3 p-[var(--app-card-pad)] md:p-8">
-                <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
-                  {copy.overview.whatItIs}
-                </span>
-                <p className="type-body text-text-secondary">{bootcamp.overview}</p>
-              </Card>
-              <Card className="flex flex-col gap-3 p-[var(--app-card-pad)] md:p-8">
-                <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
-                  {copy.overview.whoItIsFor}
-                </span>
-                <p className="type-body text-text-secondary">{bootcamp.audience}</p>
-              </Card>
+              <ContentCard
+                eyebrow={copy.overview.whatItIs}
+                title={bootcamp.name}
+                description={bootcamp.overview}
+                descriptionClassName="line-clamp-none"
+              />
+              <ContentCard
+                eyebrow={copy.overview.whoItIsFor}
+                title="Target learners"
+                description={bootcamp.audience}
+                descriptionClassName="line-clamp-none"
+              />
             </div>
-            <Card className="mt-4 flex flex-col gap-4 p-[var(--app-card-pad)] md:p-8">
-              <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
-                {copy.overview.whatItCovers}
-              </span>
+            <ContentCard
+              eyebrow={copy.overview.whatItCovers}
+              title="Core competencies"
+            >
               <ul className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
                 {bootcamp.covers.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -127,15 +118,15 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
                   </li>
                 ))}
               </ul>
-            </Card>
+            </ContentCard>
           </section>
         </ScrollReveal>
 
         <ScrollReveal>
           <section id="supporting-content" className="space-y-12 md:space-y-16">
-            <div aria-labelledby={`${bootcamp.id}-curriculum-title`}>
-              <SectionHeading
-                id={`${bootcamp.id}-curriculum-title`}
+            <div aria-labelledby={`${bootcamp.id}-curriculum-title`} className="space-y-6">
+              <SectionHeader
+                titleId={`${bootcamp.id}-curriculum-title`}
                 kicker={copy.curriculum.kicker}
                 title={copy.curriculum.title}
                 description={copy.curriculum.description}
@@ -156,10 +147,10 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
                       image={bootcamp.logo}
                       imageAlt={`${bootcamp.name} artwork`}
                       heroArtSrc={bootcamp.logo}
-                      onClick={scrollToRooms(`${bootcamp.id}-rooms-${phase.id}`)}
+                      onClick={jumpToPhaseRooms(phase.id)}
                       badgeText={`Phase ${index + 1}`}
                       duration={`${hours}h`}
-                      lessonsCount={phase.rooms.length}
+                      roomsCount={phase.rooms.length}
                       actionLabel={copy.curriculum.action}
                       className="min-h-[240px]"
                     />
@@ -168,64 +159,86 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
               </div>
             </div>
 
-            <div aria-labelledby={`${bootcamp.id}-rooms-title`}>
-              <SectionHeading id={`${bootcamp.id}-rooms-title`} kicker={copy.rooms.kicker} title={copy.rooms.title} />
-              <div className="flex flex-col gap-4">
-                {learningPhases.map((phase, index) => (
-                  <Card
-                    key={phase.id}
-                    id={`${bootcamp.id}-rooms-${phase.id}`}
-                    className="scroll-mt-24 overflow-hidden p-0"
-                  >
-                    <div className="flex min-h-[56px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 md:px-7">
-                      <span className="flex min-w-0 items-center gap-3">
-                        <span className="type-label shrink-0 uppercase tracking-[0.12em] text-text-tertiary">
-                          {`Phase ${index + 1}`}
+            <div aria-labelledby={`${bootcamp.id}-rooms-title`} className="space-y-6">
+              <SectionHeader
+                titleId={`${bootcamp.id}-rooms-title`}
+                kicker={copy.rooms.kicker}
+                title={copy.rooms.title}
+              />
+              <Card className="divide-y divide-border-subtle overflow-hidden p-0">
+                {learningPhases.map((phase, index) => {
+                  const isOpen = openPhaseId === phase.id;
+                  return (
+                    <div
+                      key={phase.id}
+                      id={`${bootcamp.id}-rooms-${phase.id}`}
+                      className="scroll-mt-24"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenPhaseId(isOpen ? null : phase.id)}
+                        className="flex min-h-[56px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 text-left transition-colors hover:bg-surface-raised md:px-7"
+                      >
+                        <span className="flex min-w-0 items-center gap-3">
+                          <span className="type-label shrink-0 uppercase tracking-[0.12em] text-accent">
+                            {`Phase ${index + 1}`}
+                          </span>
+                          <span className="text-sm font-bold tracking-tight text-text-primary md:text-base">
+                            {phase.title}
+                          </span>
                         </span>
-                        <span className="text-sm font-bold tracking-tight text-text-primary md:text-base">
-                          {phase.title}
+                        <span className="flex shrink-0 items-center gap-3">
+                          <span className="type-meta">{`${phase.rooms.length} rooms`}</span>
+                          <ChevronDown
+                            className={`h-4 w-4 text-accent transition-transform duration-[var(--dur-base)] ${
+                              isOpen ? 'rotate-180' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
                         </span>
-                      </span>
-                      <span className="type-meta shrink-0">{`${phase.rooms.length} rooms`}</span>
+                      </button>
+                      {isOpen && (
+                        <ul className="border-t border-border-subtle">
+                          {phase.rooms.map((room) => (
+                            <li
+                              key={room.id}
+                              className="flex flex-col gap-1 border-b border-border-subtle px-5 py-4 last:border-b-0 md:flex-row md:items-baseline md:gap-6 md:px-7"
+                            >
+                              <span className="type-label shrink-0 text-accent md:w-28">
+                                {roomLabel(room.id)}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-sm font-bold text-text-primary">{room.title}</span>
+                                {room.moduleTitle && (
+                                  <span className="type-meta mt-1 block text-text-tertiary">
+                                    {room.moduleTitle}
+                                  </span>
+                                )}
+                                {room.overview && (
+                                  <span className="type-body-sm mt-1 block text-text-muted">
+                                    {room.overview}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="type-meta shrink-0 md:w-24 md:text-right">
+                                {room.estimatedMinutes ? `${room.estimatedMinutes}m` : null}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                    <ul className="border-t border-border-subtle">
-                      {phase.rooms.map((room) => (
-                        <li
-                          key={room.id}
-                          className="flex flex-col gap-1 border-b border-border-subtle px-5 py-4 last:border-b-0 md:flex-row md:items-baseline md:gap-6 md:px-7"
-                        >
-                          <span className="type-label shrink-0 text-accent md:w-28">
-                            {roomLabel(room.id)}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-bold text-text-primary">{room.title}</span>
-                            {room.moduleTitle && (
-                              <span className="type-meta mt-1 block text-text-tertiary">
-                                {room.moduleTitle}
-                              </span>
-                            )}
-                            {room.overview && (
-                              <span className="type-body-sm mt-1 block text-text-muted">
-                                {room.overview}
-                              </span>
-                            )}
-                          </span>
-                          <span className="type-meta shrink-0 md:w-24 md:text-right">
-                            {room.estimatedMinutes ? `${room.estimatedMinutes}m` : null}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
-                ))}
-              </div>
+                  );
+                })}
+              </Card>
             </div>
 
             {enrolment && <div id={enrolmentId}>{enrolment}</div>}
 
-            <div aria-labelledby={`${bootcamp.id}-ethics-title`}>
-              <SectionHeading
-                id={`${bootcamp.id}-ethics-title`}
+            <div aria-labelledby={`${bootcamp.id}-ethics-title`} className="space-y-6">
+              <SectionHeader
+                titleId={`${bootcamp.id}-ethics-title`}
                 kicker="Ground rules"
                 title="Authorized work only"
               />
@@ -247,57 +260,32 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
         </ScrollReveal>
 
         <ScrollReveal>
-          <section id="faq" aria-labelledby={`${bootcamp.id}-faq-title`}>
-            <SectionHeading
-              id={`${bootcamp.id}-faq-title`}
+          <section id="faq" aria-labelledby={`${bootcamp.id}-faq-title`} className="space-y-6">
+            <SectionHeader
+              titleId={`${bootcamp.id}-faq-title`}
               kicker={copy.faq.kicker}
               title={copy.faq.title}
             />
-            <Card className="overflow-hidden p-0">
-              {copy.faq.items.map((item, index) => (
-                <details
-                  key={item.question}
-                  className="group border-b border-border-subtle px-5 py-4 last:border-b-0 md:px-6"
-                  open={index === 0}
-                >
-                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-text-primary marker:content-none">
-                    {item.question}
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="type-body-sm mt-3 max-w-3xl text-text-secondary">{item.answer}</p>
-                </details>
-              ))}
-            </Card>
+            <FaqAccordion items={copy.faq.items} defaultOpenFirst />
           </section>
         </ScrollReveal>
 
         <ScrollReveal>
-          <section id="related-products" aria-labelledby={`${bootcamp.id}-related-title`}>
-            <SectionHeading
-              id={`${bootcamp.id}-related-title`}
-              kicker={copy.related.kicker}
-              title={copy.related.title}
-              description={copy.related.description}
-            />
-            <div className="grid gap-4 md:grid-cols-3">
-              {copy.related.items.map((item) => (
-                <LearningCard
-                  key={item.to}
-                  type={item.image || item.artworks?.length ? 'bootcamp' : 'resource'}
-                  title={item.title}
-                  description={item.description}
-                  to={item.to}
-                  image={item.image}
-                  backgroundArtworks={item.artworks}
-                  badgeText={item.badgeText}
-                  actionLabel="View"
-                />
-              ))}
-            </div>
-          </section>
+          <RelatedContentSection
+            id="related-products"
+            kicker={copy.related.kicker}
+            title={copy.related.title}
+            description={copy.related.description}
+            columns={3}
+            items={copy.related.items.map((item) => ({
+              to: item.to,
+              title: item.title,
+              subtitle: item.description,
+              badge: item.badgeText,
+              image: item.image,
+              artworks: item.artworks,
+            }))}
+          />
         </ScrollReveal>
 
         <section id="final-cta" aria-label="Programme call to action">

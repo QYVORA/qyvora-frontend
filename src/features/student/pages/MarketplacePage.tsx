@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ShoppingBag, Search, Loader2, Download, BookOpen, Zap, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { ShoppingBag, Search, Download, BookOpen, Zap, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import CpLogo from '@/shared/components/CpLogo';
-import { AuthImage, Input } from '@/shared/components/ui';
+import { AuthImage, Badge, Input } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
+import { Card } from '@/shared/components/ui/Card';
+import { MediaCard } from '@/shared/components/ui/card';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import EmptyState from '@/shared/components/ui/EmptyState';
@@ -409,30 +411,30 @@ const Marketplace: React.FC = () => {
                   const hasPurchased = purchased.has(id);
                   return (
                     <motion.div key={id || idx} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}>
-                      <div className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)] hover:border-accent/40">
-                        <div className="relative aspect-[16/9] overflow-hidden bg-accent/5">
-                          <AuthImage
-                            src={prod.coverUrl}
-                            alt={prod.title}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        </div>
-                        <div className="flex flex-1 flex-col gap-3 p-4">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="type-meta inline-flex items-center gap-1 rounded-md border border-accent/20 bg-accent/10 px-2 py-1 text-accent">
-                              <ShoppingBag className="h-3 w-3" /> {"Intelligence Asset"}
-                            </span>
-                            {hasPurchased && <span className="type-meta rounded-md bg-accent px-2 py-1 font-bold uppercase tracking-normal text-on-accent">{"Owned"}</span>}
-                            {prod.isFree && !hasPurchased && <span className="type-meta rounded-md bg-accent px-2 py-1 font-bold uppercase tracking-normal text-on-accent">{"Public"}</span>}
+                      <MediaCard
+                        media={
+                          <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-canvas">
+                            <AuthImage
+                              src={prod.coverUrl}
+                              alt={prod.title}
+                              className="h-full w-full object-cover"
+                              loading="lazy"
+                            />
                           </div>
-                          <h3 className="text-sm font-bold leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent sm:text-base lg:text-lg">
-                            {prod.title}
-                          </h3>
-                          <p className="flex-1 text-xs leading-relaxed text-text-muted line-clamp-3 sm:text-sm">
-                            {prod.description || "Secure intelligence report for offensive security operatives."}
-                          </p>
-                          <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+                        }
+                        badge={
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="accent" size="sm" icon={<ShoppingBag className="h-3 w-3" />}>
+                              Intelligence Asset
+                            </Badge>
+                            {hasPurchased && <Badge variant="success" size="sm">Owned</Badge>}
+                            {prod.isFree && !hasPurchased && <Badge variant="accent" size="sm">Public</Badge>}
+                          </div>
+                        }
+                        title={prod.title}
+                        description={prod.description || "Secure intelligence report for offensive security operatives."}
+                        actions={
+                          <>
                             <div className="flex items-center gap-1.5">
                               {prod.isFree ? (
                                 <span className="type-meta font-bold uppercase tracking-normal text-accent">{"Free Access"}</span>
@@ -444,27 +446,30 @@ const Marketplace: React.FC = () => {
                               )}
                             </div>
                             {(hasPurchased || prod.isFree) ? (
-                              <button
+                              <Button
+                                size="sm"
                                 onClick={() => handleDownload(prod)}
                                 disabled={downloading === id}
-                                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-bold uppercase tracking-normal text-on-accent transition-transform disabled:opacity-50 active:scale-95"
+                                loading={downloading === id}
+                                icon={downloading === id ? undefined : <Download className="h-3.5 w-3.5" />}
                               >
-                                {downloading === id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
                                 {"Download"}
-                              </button>
+                              </Button>
                             ) : (
-                              <button
+                              <Button
+                                size="sm"
                                 onClick={() => handlePurchase(prod)}
                                 disabled={purchasing === id}
-                                onAnimationEnd={() => setShakePurchase(null)}
-                                className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-bold uppercase tracking-normal text-on-accent transition-transform disabled:opacity-50 active:scale-95 ${shakePurchase === id ? 'animate-shake-x' : ''}`}
+                                loading={purchasing === id}
+                                icon={purchasing === id ? undefined : <ShoppingBag className="h-3.5 w-3.5" />}
+                                className={shakePurchase === id ? 'animate-shake-x' : ''}
                               >
-                                {purchasing === id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <><ShoppingBag className="h-3.5 w-3.5" /> {"Unlock"}</>}
-                              </button>
+                                {"Unlock"}
+                              </Button>
                             )}
-                          </div>
-                        </div>
-                      </div>
+                          </>
+                        }
+                      />
                     </motion.div>
                   );
                 })}
@@ -472,7 +477,7 @@ const Marketplace: React.FC = () => {
             </MarketplaceRegionState>
           ) : (
             <div>
-              <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
+              <Card className="overflow-hidden p-0">
                 <div className="flex items-center gap-2 border-b border-border-subtle px-5 py-4">
                   <Zap className="h-5 w-5 shrink-0 text-accent" />
                   <h3 className="type-h3 font-bold uppercase tracking-tight text-text-primary">{"Market"}</h3>
@@ -528,7 +533,7 @@ const Marketplace: React.FC = () => {
                     </div>
                   </MarketplaceRegionState>
                 </div>
-              </div>
+              </Card>
             </div>
           )}
         </div>

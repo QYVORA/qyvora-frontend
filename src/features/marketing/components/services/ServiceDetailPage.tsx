@@ -1,21 +1,23 @@
 import React from 'react';
-import { Target, FileText, Shield } from 'lucide-react';
+import { Target, FileText } from 'lucide-react';
 import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
 import { IconArrowRight, IconArrowLeft, IconCheck } from '@/shared/components/icons';
 import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
-import { SimpleHeading } from '@/shared/components/ui';
 import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
+import RelatedContentSection, { type RelatedItem } from '@/shared/components/marketing/RelatedContentSection';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
-import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
+import SectionHeader from '@/shared/components/ui/SectionHeader';
+import Notice from '@/shared/components/ui/Notice';
+import { Card } from '@/shared/components/ui/Card';
+import { ContentCard } from '@/shared/components/ui/card';
 import { REQUEST_ASSESSMENT_LABEL, SERVICES, type ServiceConfig } from '@/features/marketing/content/servicesConfig';
 import { buildService } from '@/shared/seo/schema';
 import ScrollReveal from '@/shared/components/ScrollReveal';
-import RelatedContentSection, { type RelatedItem } from '@/shared/components/RelatedContentSection';
 
 const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
-  // Sibling services for the related-content listing.
   const otherServices: RelatedItem[] = SERVICES.filter((s) => s.id !== svc.id).map((s) => ({
     to: s.path,
     title: s.title,
@@ -27,7 +29,7 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
   return (
     <div className="min-h-dvh w-full bg-canvas">
       <SEO
-        title={`${svc.title} - QYVORA`}
+        title={`${svc.title} | QYVORA`}
         description={svc.overview}
         breadcrumbName={svc.title}
         schemaData={buildService(svc)}
@@ -54,249 +56,161 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
               size="lg"
               icon={<IconArrowLeft className="h-4 w-4" />}
             >
-              All Services
+              All services
             </Button>
           </>
         }
       />
 
-      <PublicContainer className="pb-20 pt-10 md:pb-24 md:pt-12">
-        <div className="mt-12 space-y-16 md:mt-16 md:space-y-20">
-          {/* ── SECTION 1: Scope + Pricing ──────────────────────────────
-              Clean split-screen: heading left, content right
-          ──────────────────────────────────────────────────────────────── */}
-          <ScrollReveal>
-            <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-5">
-                <SimpleHeading
-                  compact
-                  text="What This Engagement Covers"
-                  accentWords={1}
-                  accentPlacement="end"
-                  kicker="Scope"
-                  align="left"
-                  className="max-w-none"
-                />
+      <PublicContainer className="space-y-12 pb-20 pt-10 md:space-y-16 md:pb-24 md:pt-12">
+        <ScrollReveal>
+          <section aria-labelledby={`${svc.id}-scope-title`} className="space-y-6">
+            <SectionHeader
+              titleId={`${svc.id}-scope-title`}
+              kicker="Scope"
+              title="What this engagement covers"
+            />
+            <Card className="p-[var(--app-card-pad)] md:p-8">
+              <div className="flex items-start gap-3">
+                <Target className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                <p className="type-body text-text-secondary">{svc.scope}</p>
               </div>
 
-              <div className="lg:col-span-7">
-                <div className="space-y-6">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center">
-                      <Target className="h-5 w-5 text-accent" />
-                    </div>
-                    <p className="flex-1 text-base leading-relaxed text-text-secondary md:text-lg">
-                      {svc.scope}
-                    </p>
-                  </div>
-
-                  {svc.price && (
-                    <div className="border-t border-border-subtle pt-6">
-                      <div className="mb-2 flex items-center gap-2">
-                        <span className="text-tiny font-bold uppercase tracking-[0.12em] text-text-muted">
-                          Pricing
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                        <span className={`font-bold leading-none ${
-                          svc.featured ? 'text-3xl text-accent md:text-4xl' : 'text-2xl text-text-primary md:text-3xl'
-                        }`}>
-                          {svc.price}
-                        </span>
-                        <span className="font-mono text-sm text-text-muted md:text-base">
-                          {svc.priceLocal}
-                        </span>
-                      </div>
-                      {svc.priceNote && (
-                        <p className="mt-3 font-mono text-sm leading-relaxed text-text-secondary">
-                          {svc.priceNote}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* ── SECTION 2: What's Included ──────────────────────────────
-              Two-column grid on desktop, single column on mobile
-          ──────────────────────────────────────────────────────────────── */}
-          <ScrollReveal>
-            <div className="space-y-6">
-              <SimpleHeading
-                compact
-                text="What's Included"
-                accentWords={1}
-                accentPlacement="end"
-                align="left"
-                className="max-w-2xl"
-              />
-
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                {svc.included.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3"
-                  >
-                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
-                      <IconCheck className="h-4 w-4 text-accent" />
-                    </div>
-                    <span className="flex-1 text-sm leading-relaxed text-text-secondary">
-                      {item}
+              {svc.price && (
+                <div className="mt-6 border-t border-border-subtle pt-6">
+                  <p className="text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">
+                    Pricing
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                    <span
+                      className={`font-bold leading-none ${
+                        svc.featured ? 'text-3xl text-accent md:text-4xl' : 'text-2xl text-text-primary md:text-3xl'
+                      }`}
+                    >
+                      {svc.price}
+                    </span>
+                    <span className="font-mono text-sm text-text-muted md:text-base">
+                      {svc.priceLocal}
                     </span>
                   </div>
-                ))}
-              </div>
-
-              {svc.highlight && (
-                <div className="rounded-2xl border border-accent/30 bg-accent/5 px-5 py-4">
-                  <div className="flex items-start gap-3">
-                    <Shield className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                    <p className="flex-1 font-mono text-sm leading-relaxed text-accent md:text-base">
-                      {svc.highlight}
+                  {svc.priceNote && (
+                    <p className="type-body-sm mt-3 max-w-prose text-text-secondary">
+                      {svc.priceNote}
                     </p>
-                  </div>
+                  )}
                 </div>
               )}
-            </div>
-          </ScrollReveal>
+            </Card>
+          </section>
+        </ScrollReveal>
 
-          {/* ── SECTION 3: Methodology ──────────────────────────────────
-              Heading + grid of methodology steps (no card wrapper)
-          ──────────────────────────────────────────────────────────────── */}
-          {svc.methodology && (
-            <ScrollReveal>
-              <div className="space-y-6">
-                <SimpleHeading
-                  compact
-                  text={svc.methodology.title || 'How We Do It'}
-                  accentWords={1}
-                  accentPlacement="end"
-                  kicker="Methodology"
-                  align="left"
-                  description={svc.methodology.description || 'Practical, manual-first approach focused on real impact.'}
-                  className="max-w-2xl"
+        <ScrollReveal>
+          <section aria-labelledby={`${svc.id}-included-title`} className="space-y-6">
+            <SectionHeader
+              titleId={`${svc.id}-included-title`}
+              kicker="Coverage"
+              title="What's included"
+            />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {svc.included.map((item) => (
+                <ContentCard
+                  key={item}
+                  icon={<IconCheck className="h-4 w-4" />}
+                  title={item}
+                  titleClassName="text-sm font-medium leading-relaxed text-text-secondary"
                 />
+              ))}
+            </div>
+            {svc.highlight && (
+              <Notice type="info">{svc.highlight}</Notice>
+            )}
+          </section>
+        </ScrollReveal>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {svc.methodology.steps?.map((step, idx) => (
-                    <div
-                      key={step.title}
-                      className="flex gap-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5"
-                    >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-sm font-bold text-accent">
-                        {idx + 1}
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="mb-2 text-sm font-bold tracking-tight text-text-primary">
-                          {step.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-text-secondary">
-                          {step.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-          )}
-
-          {/* ── SECTION 4: Benefits ─────────────────────────────────────
-              Heading + simple list (no card wrapper)
-          ──────────────────────────────────────────────────────────────── */}
+        {svc.methodology && (
           <ScrollReveal>
-            <div className="space-y-6">
-              <SimpleHeading
-                compact
-                text="What You Gain"
-                accentWords={1}
-                accentPlacement="end"
-                kicker="Benefits"
-                align="left"
-                description="Every engagement delivers actionable results, not just a report that sits on a shelf."
-                className="max-w-2xl"
+            <section aria-labelledby={`${svc.id}-methodology-title`} className="space-y-6">
+              <SectionHeader
+                titleId={`${svc.id}-methodology-title`}
+                kicker="Methodology"
+                title={svc.methodology.title || 'How we do it'}
+                description={svc.methodology.description || 'Practical, manual-first approach focused on real impact.'}
               />
-
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                {svc.benefits.map((benefit) => (
-                  <div
-                    key={benefit}
-                    className="flex items-start gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3"
-                  >
-                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
-                      <Target className="h-4 w-4 text-accent" />
-                    </div>
-                    <p className="flex-1 font-mono text-sm leading-relaxed text-text-secondary">
-                      {benefit}
-                    </p>
-                  </div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {svc.methodology.steps?.map((step, idx) => (
+                  <ContentCard
+                    key={step.title}
+                    eyebrow={`Step ${String(idx + 1).padStart(2, '0')}`}
+                    title={step.title}
+                    description={step.desc}
+                  />
                 ))}
               </div>
-            </div>
+            </section>
           </ScrollReveal>
+        )}
 
-          {/* ── SECTION 5: Deliverables ─────────────────────────────────
-              Split-screen: heading left, deliverables right
-          ──────────────────────────────────────────────────────────────── */}
-          <ScrollReveal>
-            <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-5">
-                <SimpleHeading
-                  compact
-                  text="The Security Report"
-                  accentWords={1}
-                  accentPlacement="end"
-                  kicker="Deliverables"
-                  align="left"
-                  description="You receive a professional security report that covers everything from executive summaries to detailed remediation steps."
-                  className="max-w-none"
-                />
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {svc.deliverables.map((deliverable) => (
-                    <div
-                      key={deliverable.label}
-                      className="flex gap-3 rounded-2xl border border-border-subtle bg-surface p-4"
-                    >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-                        <FileText className="h-4 w-4 text-accent" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="mb-1.5 type-label text-text-primary">
-                          {deliverable.label}
-                        </p>
-                        <p className="text-sm leading-relaxed text-text-secondary">
-                          {deliverable.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* ── Related services ─────────────────────────────────────────── */}
-          <RelatedContentSection items={otherServices} />
-
-          <ScrollReveal>
-            <FinalCtaCard
-              title="Ready to get started?"
-              description="Request an assessment or explore the full range of services."
-              primaryLabel={REQUEST_ASSESSMENT_LABEL}
-              onPrimaryClick={() => openServiceRequestModal(svc.title)}
-              primaryTrailingIcon={<IconArrowRight className="h-4 w-4" />}
-              secondaryLabel="All Services"
-              secondaryHref="/services"
-              secondaryIcon={<IconArrowLeft className="h-4 w-4" />}
-              background={finalCtaDobia}
+        <ScrollReveal>
+          <section aria-labelledby={`${svc.id}-benefits-title`} className="space-y-6">
+            <SectionHeader
+              titleId={`${svc.id}-benefits-title`}
+              kicker="Benefits"
+              title="What you gain"
+              description="Every engagement delivers actionable results, not just a report that sits on a shelf."
             />
-          </ScrollReveal>
-        </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {svc.benefits.map((benefit) => (
+                <ContentCard
+                  key={benefit}
+                  icon={<Target className="h-4 w-4" />}
+                  title={benefit}
+                  titleClassName="text-sm font-medium leading-relaxed text-text-secondary"
+                />
+              ))}
+            </div>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section aria-labelledby={`${svc.id}-deliverables-title`} className="space-y-6">
+            <SectionHeader
+              titleId={`${svc.id}-deliverables-title`}
+              kicker="Deliverables"
+              title="The security report"
+              description="You receive a professional security report that covers everything from executive summaries to detailed remediation steps."
+            />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {svc.deliverables.map((deliverable) => (
+                <ContentCard
+                  key={deliverable.label}
+                  icon={<FileText className="h-4 w-4" />}
+                  title={deliverable.label}
+                  description={deliverable.desc}
+                />
+              ))}
+            </div>
+          </section>
+        </ScrollReveal>
+
+        <RelatedContentSection
+          kicker="More services"
+          title="Explore other services"
+          items={otherServices}
+        />
+
+        <ScrollReveal>
+          <FinalCtaCard
+            title="Ready to get started?"
+            description="Request an assessment or explore the full range of services."
+            primaryLabel={REQUEST_ASSESSMENT_LABEL}
+            onPrimaryClick={() => openServiceRequestModal(svc.title)}
+            primaryTrailingIcon={<IconArrowRight className="h-4 w-4" />}
+            secondaryLabel="All services"
+            secondaryHref="/services"
+            secondaryIcon={<IconArrowLeft className="h-4 w-4" />}
+            background={finalCtaDobia}
+          />
+        </ScrollReveal>
       </PublicContainer>
     </div>
   );

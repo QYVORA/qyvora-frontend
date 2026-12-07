@@ -53,16 +53,13 @@ const QosePage = () => {
         copy={BOOTCAMP_PAGE_COPY.qose}
         learningPhases={QOSE_BOOTCAMP_CONFIG.phases}
         heroStatus={
-          <>
-            <Badge
-              variant={isFullyOpen ? 'success' : 'warning'}
-              size="md"
-              icon={isFullyOpen ? <CheckCircle2 /> : <Clock />}
-            >
-              {registration.statusLabel}
-            </Badge>
-            <span className="type-meta text-text-muted">{`${QOSE.acronym} · ${QOSE.name}`}</span>
-          </>
+          <Badge
+            variant={isFullyOpen ? 'success' : 'warning'}
+            size="md"
+            icon={isFullyOpen ? <CheckCircle2 /> : <Clock />}
+          >
+            {registration.statusLabel}
+          </Badge>
         }
         heroMeta={<p className="type-body-sm text-text-secondary">{registration.statusNote}</p>}
         heroActions={

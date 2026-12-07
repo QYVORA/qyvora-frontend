@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Clock, MessageCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import { BrandWhatsAppIcon } from '@/shared/components/icons';
 import { Dialog, DialogContent } from '@/shared/components/ui/Dialog';
 import Button from '@/shared/components/ui/Button';
 import Badge from '@/shared/components/ui/Badge';
+import { Card } from '@/shared/components/ui/Card';
 import {
   BOOTCAMPS,
   BOOTCAMP_WHATSAPP_URLS,
@@ -13,10 +14,7 @@ import {
 const BOOTCAMP_ACCESS_MODAL_EVENT = 'qyvora:open-bootcamp-access-modal';
 
 /**
- * Opens the bootcamp access dialog for a given programme. Bootcamps that are
- * not open for website enrollment (see `Bootcamp.status`) route here instead of
- * to a registration form, so the public site never implies enrollment that is
- * not taking place.
+ * Opens the bootcamp access dialog for a given programme.
  */
 export function openBootcampAccessModal(bootcampId: Bootcamp['id'] = 'qose') {
   window.dispatchEvent(
@@ -59,7 +57,7 @@ const BootcampAccessModalHost: React.FC = () => {
         maxWidth="max-w-lg"
       >
         <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-4 rounded-2xl border border-border-subtle bg-surface-raised p-4">
+          <Card variant="raised" className="flex items-center gap-4 p-4">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center">
               <img
                 src={bootcamp.logo}
@@ -82,22 +80,22 @@ const BootcampAccessModalHost: React.FC = () => {
                 {bootcamp.statusLabel}
               </Badge>
             </div>
-          </div>
+          </Card>
 
           {isOpenForEnrollment ? (
-            <p className="text-sm font-mono leading-[2] text-text-secondary">
+            <p className="type-body-sm text-text-secondary">
               Enrollment for {bootcamp.name} is open. Register on the website to secure your
               place, and join the community group for the schedule, session links and
               announcements.
             </p>
           ) : (
             <>
-              <p className="text-sm font-mono leading-[2] text-text-secondary">
+              <p className="type-body-sm text-text-secondary">
                 {bootcamp.name} is not open for website enrollment right now. Join the
                 community group for the current schedule, intake window and launch
                 announcements.
               </p>
-              <p className="text-sm font-mono leading-[2] text-text-secondary">
+              <p className="type-body-sm text-text-secondary">
                 The {bootcamp.acronym} group is the fastest way to hear when the next intake
                 opens or when an existing cohort changes status.
               </p>
@@ -110,6 +108,7 @@ const BootcampAccessModalHost: React.FC = () => {
                 to={bootcamp.id === 'qose' ? '/learn/qose' : '/register'}
                 size="lg"
                 className="w-full"
+                onClick={() => setOpen(false)}
                 trailingIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
                 Register for {bootcamp.acronym}
@@ -138,17 +137,6 @@ const BootcampAccessModalHost: React.FC = () => {
                 : `Start with ${alternateBootcamp.acronym} instead`}
             </Button>
           </div>
-
-          <p className="type-meta text-text-muted">
-            <MessageCircle className="mr-1.5 inline h-3 w-3 align-text-bottom" aria-hidden="true" />
-            Group invite links are configured in{' '}
-            <code className="type-code text-text-secondary">bootcampData.ts</code> and can be
-            overridden with the{' '}
-            <code className="type-code text-text-secondary">
-              VITE_{bootcamp.acronym}_WHATSAPP_URL
-            </code>{' '}
-            build variable.
-          </p>
         </div>
       </DialogContent>
     </Dialog>

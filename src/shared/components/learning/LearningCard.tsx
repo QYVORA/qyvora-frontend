@@ -29,6 +29,7 @@ export interface LearningCardProps {
   cpReward?: string | number;
   duration?: string;
   lessonsCount?: number | string;
+  roomsCount?: number | string;
   modulesCount?: number | string;
   progress?: number;
   image?: string;
@@ -79,6 +80,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   cpReward,
   duration,
   lessonsCount,
+  roomsCount,
   modulesCount,
   progress,
   image,
@@ -125,6 +127,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
     cpReward !== undefined ||
     Boolean(duration) ||
     Boolean(lessonsCount) ||
+    Boolean(roomsCount) ||
     Boolean(modulesCount) ||
     (price !== undefined && !isFree) ||
     Boolean(bootcampPricing?.installmentBreakdown);
@@ -312,6 +315,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
               )}
               {duration && <CardMeta>{duration}</CardMeta>}
               {lessonsCount && <CardMeta>{lessonsCount} lessons</CardMeta>}
+              {roomsCount && <CardMeta>{roomsCount} rooms</CardMeta>}
               {modulesCount && <CardMeta>{modulesCount} modules</CardMeta>}
               {price !== undefined && !isFree && (
                 <CardMeta className="font-medium text-text-primary">{price}</CardMeta>
@@ -455,6 +459,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
               )}
               {duration && <CardMeta>{duration}</CardMeta>}
               {lessonsCount && <CardMeta>{lessonsCount} lessons</CardMeta>}
+              {roomsCount && <CardMeta>{roomsCount} rooms</CardMeta>}
               {modulesCount && <CardMeta>{modulesCount} modules</CardMeta>}
               {price !== undefined && !isFree && (
                 <CardMeta className="font-medium text-text-primary">{price}</CardMeta>

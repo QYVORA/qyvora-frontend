@@ -13,6 +13,8 @@ import { useSimulation } from '@/features/student/components/simulations';
 import PageHeader from '@/shared/components/ui/PageHeader';
 import PageBody from '@/shared/components/layout/PageBody';
 import Button from '@/shared/components/ui/Button';
+import { Card } from '@/shared/components/ui/Card';
+import Notice from '@/shared/components/ui/Notice';
 
 const SubnetBadge = () => (
   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent/30 bg-accent-dim/20 text-accent text-xs font-mono font-bold">
@@ -22,7 +24,7 @@ const SubnetBadge = () => (
 );
 
 const InfoCard = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
-  <div className="flex items-center gap-3 p-4 sm:p-5 rounded-2xl border border-border-subtle bg-surface">
+  <Card className="flex items-center gap-3 p-[var(--app-card-pad)]">
     <div className="flex h-10 w-10 shrink-0 items-center justify-center text-accent">
       {icon}
     </div>
@@ -30,7 +32,7 @@ const InfoCard = ({ icon, label, value }: { icon: React.ReactNode; label: string
       <p className="text-xs font-bold uppercase tracking-normal text-text-muted">{label}</p>
       <p className="text-sm font-mono font-bold text-text-primary truncate">{value}</p>
     </div>
-  </div>
+  </Card>
 );
 
 const OSIcon = ({ os }: { os: string }) => {
@@ -42,8 +44,8 @@ const OSIcon = ({ os }: { os: string }) => {
 };
 
 const DeviceRow = ({ device, index, discovered }: { device: typeof DEVICES[0]; index: number; discovered: boolean }) => (
-  <div className={`grid grid-cols-[24px_1fr_auto] md:grid-cols-[24px_1fr_140px] gap-2 md:gap-4 px-4 py-3 rounded-2xl border transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] items-center ${
-    discovered ? 'border-border-subtle bg-surface hover:border-accent/40' : 'border-border/10 bg-surface/50 opacity-50'
+  <Card className={`grid grid-cols-[24px_1fr_auto] md:grid-cols-[24px_1fr_140px] gap-2 md:gap-4 px-4 py-3 items-center ${
+    discovered ? 'hover:border-accent/40' : 'border-border/10 opacity-50'
   }`}>
     <span className="text-xs font-mono font-bold text-text-muted/40">{index + 1}</span>
     <div className="flex items-center gap-2 min-w-0">
@@ -56,7 +58,7 @@ const DeviceRow = ({ device, index, discovered }: { device: typeof DEVICES[0]; i
     <p className="text-xs font-mono font-bold text-text-primary text-right md:text-left">
       {discovered ? device.ip : '?.?.?.?'}
     </p>
-  </div>
+  </Card>
 );
 
 const NetworksPage = () => {
@@ -96,17 +98,11 @@ const NetworksPage = () => {
         <div className="w-full space-y-10">
 
         {/* Simulation notice */}
-        <div className="flex items-start gap-3 px-5 py-4 rounded-2xl border border-border-subtle bg-surface">
-          <Shield className="w-5 h-5 text-warning shrink-0 mt-0.5" />
-          <div>
-            <p className="text-sm font-bold text-warning">Simulated Environment</p>
-            <p className="text-xs text-text-muted mt-0.5">
-              This is a fully simulated network. All devices, IPs, ports, and services are fictional.
-              The environment is designed for learning network scanning, enumeration, and basic penetration testing techniques.
-              No actual network traffic is generated.
-            </p>
-          </div>
-        </div>
+        <Notice type="warning" title="Simulated Environment">
+          This is a fully simulated network. All devices, IPs, ports, and services are fictional.
+          The environment is designed for learning network scanning, enumeration, and basic penetration testing techniques.
+          No actual network traffic is generated.
+        </Notice>
 
         {/* Network info cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 lg:gap-4">
@@ -117,7 +113,7 @@ const NetworksPage = () => {
         </div>
 
         {/* Your machine card */}
-        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
+        <Card className="p-4 sm:p-5 md:p-6">
           <div className="flex items-center gap-2 mb-4">
             <Monitor className="w-4 h-4 text-accent" />
             <span className="text-xs font-bold uppercase tracking-normal text-accent">Your Machine (Kali)</span>
@@ -136,7 +132,7 @@ const NetworksPage = () => {
               <span className="font-mono font-bold text-text-primary">{STUDENT_HOSTNAME}</span>
             </div>
           </div>
-        </div>
+        </Card>
 
         {/* Legend */}
         <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
@@ -166,9 +162,9 @@ const NetworksPage = () => {
         {/* Device rows — only show discovered devices */}
         <div className="space-y-2">
           {discoveredCount === 0 ? (
-            <div className="px-4 py-6 text-center text-xs text-text-muted font-mono border border-dashed border-border-subtle rounded-2xl">
+            <Card className="border-dashed px-4 py-6 text-center text-xs text-text-muted font-mono">
               No hosts discovered yet. Open the terminal and run <span className="text-accent">nmap -sn 10.0.0.0/24</span> to start scanning.
-            </div>
+            </Card>
           ) : (
             knownDevices
               .filter(d => discovery.discoveredIps.includes(d.ip))
@@ -185,7 +181,7 @@ const NetworksPage = () => {
         </div>
 
         {/* Tip box */}
-        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
+        <Card className="p-4 sm:p-5 md:p-6">
           <div className="flex items-start gap-3">
             <Terminal className="w-5 h-5 text-accent shrink-0 mt-0.5" />
             <div>
@@ -203,7 +199,7 @@ const NetworksPage = () => {
               </ul>
             </div>
           </div>
-        </div>
+        </Card>
       </div>
       </PageBody>
 

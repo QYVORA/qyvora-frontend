@@ -54,4 +54,17 @@ describe('HeroBlock', () => {
 
     expect(goToGithubAuth).toHaveBeenCalledWith('/dashboard');
   });
+
+  it('fills the marquee track across wide desktop screens with edge fade styling', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <HeroBlock stats={null} />
+      </MemoryRouter>,
+    );
+
+    const marqueeRegion = container.querySelector('.marquee-fade-edges');
+    expect(marqueeRegion).not.toBeNull();
+    const cards = container.querySelectorAll('.marquee-track [class*="min-w-"]');
+    expect(cards.length).toBeGreaterThanOrEqual(18);
+  });
 });

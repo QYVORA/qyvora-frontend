@@ -87,7 +87,7 @@ const WalletPage = () => {
     <div className="min-h-full bg-canvas">
       <SEO 
         title="CP Wallet" 
-        description="Your QYVORA CyberPoints wallet — balance, transactions and earning opportunities." 
+        description="Your QYVORA CyberPoints wallet: balance, transactions and earning opportunities." 
         noindex 
       />
       

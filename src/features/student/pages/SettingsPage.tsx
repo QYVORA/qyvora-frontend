@@ -6,6 +6,7 @@ import { useToast } from '../../../core/contexts/ToastContext';
 import { getDataSaverEnabled, setDataSaverEnabled } from '../utils/studentExperience';
 import SEO from '../../../shared/components/SEO';
 import Button from '../../../shared/components/ui/Button';
+import { Card } from '../../../shared/components/ui/Card';
 import Switch from '../../../shared/components/ui/Switch';
 import FadeIn from '../../../shared/components/ui/FadeIn';
 import PageHeader from '../../../shared/components/ui/PageHeader';
@@ -325,7 +326,7 @@ const Settings: React.FC = () => {
 
           {/* Appearance Section */}
           {activeSection === 'appearance' && (
-            <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
+            <Card className="p-4 sm:p-5 md:p-6">
               <div>
                 {/* Light theme is an unbuilt experiment — the picker is hidden
                     while LIGHT_THEME_ENABLED is false, not deleted. Dark is the
@@ -365,12 +366,12 @@ const Settings: React.FC = () => {
                   <Switch label={"Data Saver"} checked={dataSaver} onCheckedChange={handleDataSaverToggle} />
                 </SettingsRow>
               </div>
-            </div>
+            </Card>
           )}
 
           {/* Notifications Section */}
           {activeSection === 'notifications' && (
-            <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
+            <Card className="p-4 sm:p-5 md:p-6">
               <div>
                 <SettingsRow label={"Email notifications"} description={"Receive email notifications"}>
                   <Switch label={"Email notifications"} checked={preferences.notifications.email} onCheckedChange={(v) => updateNotification('email', v)} disabled={prefsSaving} />
@@ -391,12 +392,12 @@ const Settings: React.FC = () => {
                   <Switch label={"System updates"} checked={preferences.notifications.systemUpdates} onCheckedChange={(v) => updateNotification('systemUpdates', v)} disabled={prefsSaving} />
                 </SettingsRow>
               </div>
-            </div>
+            </Card>
           )}
 
           {/* Learning Section */}
           {activeSection === 'learning' && (
-            <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
+            <Card className="p-4 sm:p-5 md:p-6">
               <div>
                 <SettingsRow label={"Preferred Difficulty"}>
                   <SelectField id="settings-preferred-difficulty" ariaLabel={"Preferred Difficulty"} value={preferences.learning.preferredDifficulty} onChange={(v) => updateLearning('preferredDifficulty', v)}>
@@ -421,14 +422,14 @@ const Settings: React.FC = () => {
                   <Switch label={"Show Code Examples"} checked={preferences.learning.showCodeExamples} onCheckedChange={(v) => updateLearning('showCodeExamples', v)} disabled={prefsSaving} />
                 </SettingsRow>
               </div>
-            </div>
+            </Card>
           )}
 
           {/* Security Section */}
           {activeSection === 'security' && (
             <div className="space-y-6 md:space-y-8">
               {/* Password */}
-              <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
+              <Card className="p-4 sm:p-5 md:p-6">
                 <SectionHeader 
                   title={"Change Password"}
                 />
@@ -445,10 +446,10 @@ const Settings: React.FC = () => {
                     {changingPwd ? "Updating..." : "Update Password"}
                   </Button>
                 </form>
-              </div>
+              </Card>
 
               {/* Recovery Token */}
-              <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
+              <Card className="p-4 sm:p-5 md:p-6">
                 <SectionHeader 
                   title={"Recovery Token"}
                 />
@@ -522,10 +523,10 @@ const Settings: React.FC = () => {
                     </div>
                   )}
                 </div>
-              </div>
+              </Card>
 
               {/* Sessions */}
-              <div className="bg-surface border border-border-subtle rounded-2xl p-4 sm:p-5 md:p-6">
+              <Card className="p-4 sm:p-5 md:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                   <div>
                     <h2 className="mb-2 text-xl font-medium text-text-primary">{"Active Sessions"}</h2>
@@ -561,13 +562,13 @@ const Settings: React.FC = () => {
                     ))}
                   </div>
                 )}
-              </div>
+              </Card>
             </div>
           )}
 
           {/* Account / Danger Zone */}
           {activeSection === 'account' && (
-            <div className="bg-surface border border-danger/20 rounded-2xl p-4 sm:p-5 md:p-6">
+            <Card className="border-danger/20 p-4 sm:p-5 md:p-6">
               <div className="space-y-4 rounded-lg border border-danger/20 bg-danger/5 p-[var(--app-card-pad)] space-y-4">
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-danger flex-none mt-0.5" />
@@ -592,7 +593,7 @@ const Settings: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </Card>
           )}
 
           </div>

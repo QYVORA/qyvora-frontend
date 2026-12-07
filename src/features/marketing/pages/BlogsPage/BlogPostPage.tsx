@@ -7,9 +7,11 @@ import SEO from '@/shared/components/SEO';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
+import RelatedContentSection from '@/shared/components/marketing/RelatedContentSection';
+import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';
+import Badge from '@/shared/components/ui/Badge';
 import { BLOG_POSTS } from './blogContent';
 import { buildBlogPosting } from '@/shared/seo/schema';
-import LearningCard from '@/shared/components/learning/LearningCard';
 
 const HackerProtocolBootcampBlog = lazy(() => import('./HackerProtocolBootcampBlog').then(m => ({ default: m.HackerProtocolBootcampBlog })));
 const AnansiCliBlog = lazy(() => import('./AnansiCliBlog').then(m => ({ default: m.AnansiCliBlog })));
@@ -83,12 +85,9 @@ const BlogPostPage: React.FC = () => {
         kicker={
           <span className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent"
-              >
-                <Tag className="h-3 w-3" aria-hidden="true" /> {tag}
-              </span>
+              <Badge key={tag} variant="accent" size="sm" icon={<Tag className="h-3 w-3" aria-hidden="true" />}>
+                {tag}
+              </Badge>
             ))}
           </span>
         }
@@ -137,44 +136,42 @@ const BlogPostPage: React.FC = () => {
         </article>
 
         {/* ── Footer Nav ── */}
-        <div className="mt-24 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-24 flex flex-col items-start justify-between gap-6 border-t border-border-subtle pt-10 sm:flex-row sm:items-center">
           <Link
             to="/blog"
-            className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-text-muted hover:text-accent transition-colors"
+            className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-text-muted transition-colors hover:text-accent"
           >
             <IconArrowLeft size={16} /> Back to all blogs
           </Link>
           <span className="text-xs font-sans text-text-muted">
-            QYVORA // {post.date}
+            QYVORA · {post.date}
           </span>
         </div>
       </PublicContainer>
 
-      {/* ── Read Next ── */}
-      {otherPosts.length > 0 && (
-        <section>
-          <PublicContainer className="py-16 md:py-24">
-            <h2 className="type-h2 mb-6 text-text-primary md:mb-10">
-              Keep Reading
-            </h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {otherPosts.map((other) => (
-                <LearningCard
-                  key={other.id}
-                  type="resource"
-                  title={other.title}
-                  description={other.subtitle}
-                  to={`/blog/${other.slug}`}
-                  image={other.image}
-                  imageAlt={other.title}
-                  tags={other.tags.slice(0, 2)}
-                  actionLabel="Read"
-                />
-              ))}
-            </div>
-          </PublicContainer>
-        </section>
-      )}
+      <PublicContainer className="space-y-12 pb-20 md:space-y-16 md:pb-24">
+        <RelatedContentSection
+          kicker="More articles"
+          title="Keep reading"
+          items={otherPosts.map((other) => ({
+            to: `/blog/${other.slug}`,
+            title: other.title,
+            subtitle: other.subtitle,
+            image: other.image,
+            tags: other.tags.slice(0, 2),
+            actionLabel: 'Read',
+          }))}
+        />
+
+        <FinalCtaCard
+          title="Put the concepts into practice."
+          description="Explore labs, bootcamps, and browser simulations on QYVORA."
+          primaryLabel="Explore learning"
+          primaryHref="/learn"
+          secondaryLabel="All articles"
+          secondaryHref="/blog"
+        />
+      </PublicContainer>
     </div>
   );
 };

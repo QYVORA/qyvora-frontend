@@ -33,12 +33,12 @@ const QoseEnrolmentPanel: React.FC<QoseEnrolmentPanelProps> = ({ registration, p
         <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-accent">
           Tuition and dates
         </span>
-        <h3
+        <h2
           id="qose-enrolment-title"
           className="type-h2 mt-2 font-bold tracking-tight text-text-primary"
         >
           Full payment or three instalments
-        </h3>
+        </h2>
         <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
           {`The published registration deadline was 14 December 2026 at 23:59 GMT; a grace period is open. Classes began 1 December. Pay the full ${pricing.totalLabel} or start with ${firstInstalmentAmount}, then ${secondInstalmentAmount} in month 2 and ${thirdInstalmentAmount} in month 3. A seat is confirmed only after the payment is verified on our server.`}
         </p>

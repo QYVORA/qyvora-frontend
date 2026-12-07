@@ -388,7 +388,7 @@ Shared title primitive for student/admin dashboards and excluded utility, legal,
 
 ### 8e. Related content section
 
-**Implementation**: `src/shared/components/RelatedContentSection.tsx` (public), `src/shared/components/RelatedContent.tsx` (student)
+**Implementation**: `src/shared/components/marketing/RelatedContentSection.tsx` (public), `src/shared/components/RelatedContent.tsx` (student)
 
 Both are thin wrappers over `LearningCard`. The public one takes `RelatedItem[]` (`to`, `title`, `subtitle`, `badge`, `image`, `icon`); it owns a `type-h2` heading (default "Keep Reading") and a responsive grid, and adds no horizontal or vertical padding because callers already provide a `PublicContainer` and a `space-y-*` stack.
 

@@ -146,7 +146,7 @@ Omitting `purpose` keeps the existing `size`, `variant`, and `className` behavio
 
 | Component | Path | Intended use |
 |---|---|---|
-| `LearningCard` | `learning/LearningCard.tsx` | Canonical lab, course, lesson, and related-item card. Premium Labs pass `isPremium`, `price`, and `accessLabel` so discovery shows the starting CP unlock price. |
+| `LearningCard` | `learning/LearningCard.tsx` | Canonical lab, course, lesson, room, and related-item card. Use `lessonsCount` for courses or `roomsCount` for bootcamp phases. Premium Labs pass `isPremium`, `price`, and `accessLabel` so discovery shows the starting CP unlock price. |
 | `LearningTaskAccordion` | `learning/LearningTaskAccordion.tsx` | Expandable learning steps. |
 | `LearningAccordion` | `learning/LearningAccordion.tsx` | Legacy accordion. Use `LearningTaskAccordion` in new work. |
 | `LearningCatalogue` | `learning/LearningCatalogue.tsx` | Learning catalogue grid. |
@@ -250,13 +250,16 @@ Shared marketing helpers are small. Most marketing pages use feature components 
 |---|---|---|
 | `ScenarioCard` | `ScenarioCard.tsx` | Scenario or use-case card. |
 | `RelatedContent` | `RelatedContent.tsx` | Student-side related courses, labs, and HPB rooms. Renders `LearningCard` with `id` so official badge art fills the slanted media. |
-| `RelatedContentSection` | `RelatedContentSection.tsx` | Public related/suggestion block (simulation details, service tiers). Heading + `LearningCard` grid, no padding of its own. Pass `image` for the slanted artwork. |
+| `RelatedContentSection` | `marketing/RelatedContentSection.tsx` | Public related/suggestion block (simulation details, service tiers, bootcamps, blog posts). Owns `SectionHeader` + `LearningCard` grid, no padding of its own. Pass `image` or `artworks` for slanted artwork. |
+| `FaqAccordion` | `marketing/FaqAccordion.tsx` | Shared accessible `<details>` FAQ accordion built on `Card`. Used by `FaqPage` and `BootcampPageTemplate`. |
 | `TypewriterText` | `TypewriterText.tsx` | Small typed text effect. Use only where approved. |
 | `CourseIconBackground` | `CourseIconBackground.tsx` | Course visual background. |
 | `AthenaBoxes` | `AthenaBoxes.tsx` | Decorative loader boxes. Loader use only. |
 | `FinalCtaCard` | `marketing/FinalCtaCard.tsx` | Single final-CTA owner. One primary CTA. `background` shows the shared scene. |
 | `PublicHeroBand` | `marketing/PublicHeroBand.tsx` | Full-bleed public hero for all public content pages. Left-aligned kicker, `h1`, description, metadata, stats, and actions. Defaults to the `QyvoraMark` lockup and decorative art; pass `mark`, `heroArt`, or `heroArtSrc` for programme/product identities. |
 | `BootcampPageTemplate` | `src/features/marketing/components/bootcamp/BootcampPageTemplate.tsx` | One seven-section public page shape for HPB and QOSE. Do not build bespoke bootcamp pages. |
+| `ServiceDetailPage` | `src/features/marketing/components/services/ServiceDetailPage.tsx` | Shared seven-section v2 template for all `/services/:slug` pages. |
+| `LegalDocumentPage` | `src/features/marketing/pages/legal/LegalDocumentPage.tsx` | Shared reading layout for all public legal/policy pages (`/terms`, `/privacy`, `/cookies`, `/security`, `/refund-policy`, `/accessibility`, `/acceptable-use`). |
 | `QoseEnrolmentPanel` | `src/features/marketing/components/bootcamp/QoseEnrolmentPanel.tsx` | QOSE tuition, dates, and registration block. Use only inside `BootcampPageTemplate`. |
 
 ## Messaging and feedback

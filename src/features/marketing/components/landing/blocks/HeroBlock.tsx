@@ -17,6 +17,8 @@ const MEANING_SEGMENTS = [
   { index: '03', word: 'Adapt', detail: 'to the threat' },
 ] as const;
 
+const MARQUEE_REPEAT_COUNT = 3;
+
 interface HeroBlockProps {
   stats: BackendStats | null;
 }
@@ -94,33 +96,37 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
 
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 z-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+        className="marquee-fade-edges absolute inset-x-0 bottom-0 z-10 overflow-hidden"
       >
-        <div className="h-20 md:h-24">
+        <div className="min-h-20 md:min-h-24">
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <div
                 key={copy}
                 className={`flex shrink-0 items-stretch ${copy === 1 ? 'motion-reduce:hidden' : ''}`}
               >
-                {MEANING_SEGMENTS.map((segment) => (
-                  <div
-                    key={`${copy}-${segment.index}`}
-                    className="flex min-w-[240px] items-center gap-3 border-r border-border-subtle px-4 md:min-w-[300px] md:gap-4 md:px-6"
-                  >
-                    <span className="text-[10px] font-medium tabular-nums tracking-[0.12em] text-accent/80">
-                      {segment.index}
-                    </span>
-                    <span className="flex flex-col">
-                      <span className="text-2xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-4xl">
-                        {segment.word}
+                {Array.from({ length: MARQUEE_REPEAT_COUNT }, (_, repeatIndex) =>
+                  MEANING_SEGMENTS.map((segment) => (
+                    <div
+                      key={`${copy}-${repeatIndex}-${segment.index}`}
+                      className={`flex min-h-20 min-w-[240px] items-center gap-3 border-r border-border-subtle px-4 md:min-h-24 md:min-w-[300px] md:gap-4 md:px-6 ${
+                        repeatIndex > 0 ? 'motion-reduce:hidden' : ''
+                      }`}
+                    >
+                      <span className="text-[10px] font-medium tabular-nums tracking-[0.12em] text-accent/80">
+                        {segment.index}
                       </span>
-                      <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.12em] text-text-muted md:text-[10px]">
-                        {segment.detail}
+                      <span className="flex flex-col">
+                        <span className="text-2xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-4xl">
+                          {segment.word}
+                        </span>
+                        <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.12em] text-text-muted md:text-[10px]">
+                          {segment.detail}
+                        </span>
                       </span>
-                    </span>
-                  </div>
-                ))}
+                    </div>
+                  )),
+                )}
               </div>
             ))}
           </div>

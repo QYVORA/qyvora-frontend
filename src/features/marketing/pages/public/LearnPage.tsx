@@ -16,7 +16,6 @@ import SEO from '@/shared/components/SEO';
 import Button from '@/shared/components/ui/Button';
 import CpLogo from '@/shared/components/CpLogo';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
-import { cn } from '@/shared/utils/cn';
 import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/shared/config/routes';
 
 type TabId = 'labs' | 'bootcamp' | 'simulations' | 'cp';
@@ -45,19 +44,11 @@ const SUGGESTED_CTA: Record<TabId, string> = {
 const QOSE_HIGHLIGHT_IDS = new Set(['killchain', 'api-security', 'web-access-control', 'attack-paths']);
 const QOSE_HIGHLIGHT_LABS = PRACTICAL_LABS.filter((lab) => QOSE_HIGHLIGHT_IDS.has(lab.id));
 
-const COMPARISON_ROWS = [
-  { label: 'Level', hpb: 'Beginner', qose: 'Advanced' },
-  { label: 'Timeline', hpb: '6 weeks', qose: '3 months' },
-  { label: 'Entry', hpb: 'No prior security background', qose: 'HPB or equivalent grounding' },
-  { label: 'Outcome', hpb: 'Security foundations', qose: 'Entry-level practitioner' },
-];
-
 const TAB_IDS = TABS.map((tab) => tab.id);
 
 /**
  * LearnPage — the public learning discovery hub. Tabs surface each content
- * type with real items. Bootcamps are presented as two peer programmes with a
- * shared comparison and curriculum preview.
+ * type with real items. Bootcamps are presented as the two peer programme cards.
  */
 const LearnPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -93,98 +84,25 @@ const LearnPage: React.FC = () => {
   const renderLabItems = () => UNIFIED_LABS.map((lab) => renderLabCard(lab));
 
   const renderBootcampPanel = () => (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div className="min-w-0">
-          <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Bootcamps</p>
-          <h2 className="type-h2 mt-2 text-text-primary">Two programmes, one progression</h2>
-          <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
-            HPB builds the foundations. QOSE turns those foundations into structured offensive security practice. Choose the stage that matches where you are now.
-          </p>
-        </div>
-        <Button to={PUBLIC_ROUTES.qose} variant="secondary">
-          Explore QOSE
-        </Button>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        {BOOTCAMP_LIST.map((bootcamp) => (
-          <LearningCard
-            key={bootcamp.id}
-            id={bootcamp.id}
-            type="bootcamp"
-            title={bootcamp.name}
-            description={bootcamp.tagline}
-            to={bootcamp.path}
-            heroArtSrc={bootcamp.logo}
-            badgeText={bootcamp.acronym === 'HPB' ? 'Foundation' : 'Advanced'}
-            duration={bootcamp.facts.find((fact) => fact.label === 'Duration')?.value}
-            modulesCount={bootcamp.phases.length}
-            image={bootcamp.logo}
-            imageAlt={bootcamp.logoAlt}
-            actionLabel={bootcamp.acronym === 'HPB' ? 'View HPB' : 'Explore QOSE'}
-            bootcampPricing={bootcamp.pricing}
-          />
-        ))}
-      </div>
-
-      <Card className="overflow-hidden">
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {COMPARISON_ROWS.map((row, index) => (
-            <div
-              key={row.label}
-              className={cn(
-                'min-w-0 px-4 py-4',
-                index > 0 && 'border-t border-border-subtle sm:border-t-0',
-                index > 0 && 'sm:border-l',
-                index === 2 && 'sm:border-t sm:border-l-0 lg:border-t-0',
-                index === 3 && 'sm:border-l',
-              )}
-            >
-              <dt className="text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">{row.label}</dt>
-              <dd className="mt-2 space-y-1 text-sm leading-6">
-                <span className="block text-text-primary">HPB · {row.hpb}</span>
-                <span className="block text-text-secondary">QOSE · {row.qose}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Card>
-
-      <div className="space-y-4">
-        <div>
-          <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">Curriculum preview</p>
-          <h2 className="type-h2 mt-2 text-text-primary">See how each programme is sequenced</h2>
-          <p className="mt-2 max-w-prose text-sm leading-7 text-text-secondary md:text-base">
-            Phase titles and focus areas only. Full room detail lives on each programme page.
-          </p>
-        </div>
-        <div className="grid gap-4 lg:grid-cols-2">
-          {BOOTCAMP_LIST.map((bootcamp) => (
-            <Card key={bootcamp.id} className="p-4 md:p-5">
-              <div className="mb-4 flex items-center gap-3">
-                <img src={bootcamp.logo} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain" />
-                <div className="min-w-0">
-                  <h3 className="text-base font-medium text-text-primary">{bootcamp.acronym} curriculum</h3>
-                  <p className="text-sm text-text-muted">{bootcamp.phases.length} phases</p>
-                </div>
-              </div>
-              <div className="space-y-2">
-                {bootcamp.phases.map((phase, index) => (
-                  <LearningCard
-                    key={`${bootcamp.id}-${phase.title}`}
-                    view="expanded"
-                    title={phase.title}
-                    description={phase.summary}
-                    badgeText={`Phase ${index + 1}`}
-                    showAction={false}
-                  />
-                ))}
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
+    <div className="grid gap-6 md:grid-cols-2">
+      {BOOTCAMP_LIST.map((bootcamp) => (
+        <LearningCard
+          key={bootcamp.id}
+          id={bootcamp.id}
+          type="bootcamp"
+          title={bootcamp.name}
+          description={bootcamp.tagline}
+          to={bootcamp.path}
+          heroArtSrc={bootcamp.logo}
+          badgeText={bootcamp.acronym === 'HPB' ? 'Foundation' : 'Advanced'}
+          duration={bootcamp.facts.find((fact) => fact.label === 'Duration')?.value}
+          modulesCount={bootcamp.phases.length}
+          image={bootcamp.logo}
+          imageAlt={bootcamp.logoAlt}
+          actionLabel={bootcamp.acronym === 'HPB' ? 'View HPB' : 'Explore QOSE'}
+          bootcampPricing={bootcamp.pricing}
+        />
+      ))}
     </div>
   );
 

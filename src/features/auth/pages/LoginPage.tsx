@@ -11,6 +11,7 @@ import request from '../../../core/services/request';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { sanitizeReturnPath } from '../oauth';
 import Input from '@/shared/components/ui/Input';
+import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 import AuthForm, { type AuthMode } from '../components/AuthForm';
 
@@ -179,7 +180,7 @@ const LoginPage: React.FC = () => {
               </Link>
             </div>
             <p className="sr-only" aria-live="polite">{formMessage}</p>
-            <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-8">
+            <Card className="p-4 sm:p-8">
               <div className="mb-8">
                 <h1 className="text-3xl md:text-4xl mb-1 font-black uppercase tracking-tight text-text-primary">
                   {"Workspace"} <span className="text-accent">{"Access"}</span>
@@ -217,7 +218,7 @@ const LoginPage: React.FC = () => {
                   {"Sign In"}
                 </Button>
               </form>
-            </div>
+            </Card>
           </div>
         </div>
       </>

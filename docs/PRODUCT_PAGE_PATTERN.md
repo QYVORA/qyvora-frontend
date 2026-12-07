@@ -90,7 +90,7 @@ Do not show price, tier, or subscription fields.
 
 ## RelatedProducts
 
-- Render the block with `RelatedContentSection` (`src/shared/components/RelatedContentSection.tsx`). It owns the heading and the `LearningCard` grid, and no padding of its own.
+- Render the block with `RelatedContentSection` (`src/shared/components/marketing/RelatedContentSection.tsx`). It owns `SectionHeader` and the `LearningCard` grid, and no padding of its own.
 - Give every item real artwork: `image` for logos, art, and photos; `backgroundArtworks` for layered slanted media; `icon` only when no asset exists.
 - Use `LearningCard` for courses, labs, and HPB rooms.
 - Use `Badge` for status labels.

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const walletState = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
@@ -8,9 +8,6 @@ const toast = vi.hoisted(() => ({ addToast: vi.fn() }));
 vi.mock('@/core/services/request', () => ({ default: { get: vi.fn(), post: vi.fn() } }));
 vi.mock('@/core/contexts/ToastContext', () => ({ useToast: () => ({ addToast: toast.addToast }) }));
 vi.mock('@/shared/components/SEO', () => ({ default: () => null }));
-vi.mock('@/shared/components/cp/CpCatalogItemCard', () => ({
-  default: ({ item }: { item: { title: string } }) => <div>{item.title}</div>,
-}));
 vi.mock('@/features/student/hooks/useCpWallet', () => ({ default: () => walletState.value }));
 
 import request from '@/core/services/request';
@@ -37,13 +34,11 @@ const entitlement: CpEntitlement = {
   expiresAt: null,
 };
 
-const receipt = {
+const transactionRow = {
   type: 'purchase',
   points: -25,
   eventId: 'receipt-1',
-  transactionId: null,
   sku: 'hint:level2',
-  resourceId: null,
   at: '2026-01-01T00:00:00Z',
 };
 
@@ -76,7 +71,6 @@ const renderPage = () =>
     </MemoryRouter>,
   );
 
-
 const mockGetResponse = <T,>(data: T) =>
   ({ data, status: 200, statusText: 'OK', headers: {}, config: {} }) as unknown as Awaited<
     ReturnType<typeof request.get>
@@ -85,32 +79,33 @@ const mockGetResponse = <T,>(data: T) =>
 beforeEach(() => {
   vi.clearAllMocks();
   walletState.value = makeWallet();
-  vi.mocked(request.get).mockResolvedValue(mockGetResponse({
-    items: [],
-    transfers: [],
-    data: [],
-  }));
+  vi.mocked(request.get).mockResolvedValue(mockGetResponse({ items: [] }));
 });
 
 describe('WalletPage data states', () => {
-  it('renders CP amounts with the official CP logo', async () => {
-    walletState.value = makeWallet({ receipts: [receipt] });
-
-    const { container } = renderPage();
-
-    expect(await screen.findByRole('img', { name: '120 CP' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: '-25 CP' })).toBeInTheDocument();
-    expect(container.querySelectorAll('img[alt=""]')).toHaveLength(2);
-  });
-
-  it('shows empty states when every region succeeds with no records', async () => {
-    walletState.value = makeWallet({ catalog: [], entitlements: [], receipts: [], balance: { ...EMPTY_CP_BALANCE, success: true, balance: 0, confirmed: 0 } });
+  it('renders CP balance with the official CP logo and transaction amounts', async () => {
+    vi.mocked(request.get).mockResolvedValue(mockGetResponse({ items: [transactionRow] }));
 
     renderPage();
 
-    expect(await screen.findByText('No standalone catalog items are available right now.')).toBeInTheDocument();
-    expect(screen.getByText('You have not unlocked anything yet.')).toBeInTheDocument();
-    expect(screen.getByText('No CP activity recorded yet.')).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: '-25 CP' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Cyber Points' })).toHaveAttribute('src', expect.stringContaining('cp-emblem'));
+    expect(screen.getByText('120')).toBeInTheDocument();
+  });
+
+  it('shows empty states when every region succeeds with no records', async () => {
+    walletState.value = makeWallet({
+      catalog: [],
+      entitlements: [],
+      receipts: [],
+      balance: { ...EMPTY_CP_BALANCE, success: true, balance: 0, confirmed: 0 },
+    });
+
+    renderPage();
+
+    expect(await screen.findByText('No transactions yet')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show owned entitlements' }));
+    expect(screen.getByText('No entitlements yet')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
   });
 
@@ -128,32 +123,33 @@ describe('WalletPage data states', () => {
 
     renderPage();
 
-    expect(await screen.findByText('Shop could not be loaded')).toBeInTheDocument();
-    expect(screen.getByText('Entitlements could not be loaded')).toBeInTheDocument();
-    expect(screen.getByText('CP history could not be loaded')).toBeInTheDocument();
+    expect(await screen.findByText('Transactions could not be loaded')).toBeInTheDocument();
+    expect(screen.getByText('Balance Unavailable')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show owned entitlements' }));
+    expect(screen.getByText('Entitlements could not be loaded.')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Retry' }).length).toBeGreaterThan(0);
-    expect(screen.queryByText('No CP activity recorded yet.')).not.toBeInTheDocument();
+    expect(screen.queryByText('No transactions yet')).not.toBeInTheDocument();
   });
 
-  it('keeps loaded data visible with a compact notice for partial failures', async () => {
+  it('keeps loaded data visible when another region fails', async () => {
     walletState.value = makeWallet({
-      receipts: [receipt],
-      errors: { balance: false, catalog: false, entitlements: true, receipts: false },
+      entitlements: [entitlement],
+      errors: { balance: false, catalog: false, entitlements: false, receipts: true },
       status: 'partial',
-      failedRegions: ['entitlements'],
+      failedRegions: ['receipts'],
     });
     vi.mocked(request.get).mockRejectedValue(new Error('offline'));
 
     renderPage();
 
-    expect(await screen.findByText('Level 2 hint')).toBeInTheDocument();
-    expect(screen.getByText('Entitlements could not be loaded')).toBeInTheDocument();
-    expect(screen.getByText('Recent CP activity could not be loaded. Try again.')).toBeInTheDocument();
-    expect(screen.getByText('purchase')).toBeInTheDocument();
-    expect(screen.queryByText('You have not unlocked anything yet.')).not.toBeInTheDocument();
+    expect(await screen.findByText('Transactions could not be loaded')).toBeInTheDocument();
+    expect(screen.getByText('120')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show owned entitlements' }));
+    expect(screen.getByText('hint:level2')).toBeInTheDocument();
+    expect(screen.queryByText('No entitlements yet')).not.toBeInTheDocument();
   });
 
-  it('does not render page skeletons while loading', () => {
+  it('does not render page skeletons while loading', async () => {
     walletState.value = makeWallet({
       loading: true,
       status: 'loading',
@@ -165,6 +161,7 @@ describe('WalletPage data states', () => {
     renderPage();
 
     expect(document.querySelectorAll('[aria-hidden="true"].motion-safe\\:animate-pulse').length).toBe(0);
-    expect(screen.queryByText('No standalone catalog items are available right now.')).not.toBeInTheDocument();
+    expect(screen.queryByText('No transactions yet')).not.toBeInTheDocument();
+    expect(await screen.findByText('No transactions yet')).toBeInTheDocument();
   });
 });
