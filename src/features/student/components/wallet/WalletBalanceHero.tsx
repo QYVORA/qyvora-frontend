@@ -1,7 +1,7 @@
 import { ArrowDownLeft, ArrowUpRight, TrendingUp } from 'lucide-react';
 import CpLogo from '@/shared/components/CpLogo';
 import Button from '@/shared/components/ui/Button';
-import { cn } from '@/shared/utils/cn';
+import { Card } from '@/shared/components/ui/Card';
 
 interface WalletBalanceHeroProps {
   balance: number;
@@ -21,7 +21,7 @@ export const WalletBalanceHero = ({
   onRetry,
 }: WalletBalanceHeroProps) => {
   return (
-    <div className="rounded-2xl border border-accent/20 bg-surface p-6 sm:p-8">
+    <Card className="border-accent/20 p-6 sm:p-8">
       <div className="flex flex-col gap-6">
         {/* Balance Display */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -105,6 +105,6 @@ export const WalletBalanceHero = ({
           )}
         </div>
       </div>
-    </div>
+    </Card>
   );
 };

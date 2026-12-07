@@ -39,12 +39,13 @@ export const TransactionHistoryList = ({
       );
     }
     
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (filter === 'transfers') {
       return transactions.filter(tx => 
         tx.type === 'transfer_in' || tx.type === 'transfer_out'
       );
     }
-    
+
     return transactions;
   }, [transactions, filter]);
 
@@ -96,8 +97,9 @@ export const TransactionHistoryList = ({
         {filters.map(({ value, label }) => (
           <Card
             key={value}
-            as="button"
             onClick={() => setFilter(value)}
+            ariaLabel={`Filter by ${label.toLowerCase()} transactions`}
+            interactive
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               filter === value
                 ? 'border-accent bg-accent/10 text-accent'

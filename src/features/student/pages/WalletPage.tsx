@@ -127,9 +127,10 @@ const WalletPage = () => {
         {/* Entitlements (Collapsible) */}
         <div className="space-y-3">
           <Card
-            as="button"
             onClick={() => setShowEntitlements(!showEntitlements)}
-            className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-bg-card"
+            ariaLabel={`${showEntitlements ? 'Hide' : 'Show'} owned entitlements`}
+            interactive
+            className="flex w-full items-center justify-between p-4 transition-colors hover:bg-bg-card"
           >
             <div className="flex items-center gap-3">
               <KeyRound className="h-5 w-5 text-accent" />

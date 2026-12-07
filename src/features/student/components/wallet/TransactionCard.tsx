@@ -66,10 +66,11 @@ export const TransactionCard = ({ transaction, onClick }: TransactionCardProps) 
   
   return (
     <Card
-      as="button"
       onClick={onClick}
+      ariaLabel={onClick ? `View ${transaction.label} transaction details` : undefined}
+      interactive={!!onClick}
       className={cn(
-        'flex w-full items-center justify-between gap-4 p-3 text-left transition-colors hover:bg-bg-card sm:p-4',
+        'flex w-full items-center justify-between gap-4 p-3 transition-colors hover:bg-bg-card sm:p-4',
         onClick && 'cursor-pointer',
         !onClick && 'cursor-default'
       )}
