@@ -17,6 +17,8 @@ describe('StatCard', () => {
     expect(screen.getByText('Active users')).toBeInTheDocument();
     expect(screen.getByText('128')).toHaveClass('text-accent');
     expect(screen.getByText('+12%')).toBeInTheDocument();
+    expect(screen.getByText('128')).not.toHaveClass('font-mono');
+    expect(screen.getByText('+12%')).not.toHaveClass('font-mono');
     const root = container.firstElementChild;
     expect(root).toHaveClass('rounded-2xl', 'border-border-subtle', 'bg-surface');
     expect(root?.className ?? '').not.toMatch(/font-black|tracking-widest|shadow-|active:scale/);

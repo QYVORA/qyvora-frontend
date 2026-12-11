@@ -350,7 +350,7 @@ Inline error display within pages/cards.
 
 ### 8a. Landing Hero
 
-**Implementation**: `src/features/marketing/components/landing/blocks/HeroBlock.tsx`
+**Implementation**: `src/features/marketing/landing/components/blocks/HeroBlock.tsx`
 
 ```tsx
 <HeroBlock stats={stats} />

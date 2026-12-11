@@ -12,9 +12,9 @@ import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-do
 import { AnimatePresence, motion } from 'motion/react';
 import { useAuth } from '../core/contexts/AuthContext';
 import ErrorBoundary from '../shared/components/ErrorBoundary';
-import ContactModalHost from '@/features/marketing/components/ContactModal';
-import ServiceRequestModalHost from '@/features/marketing/components/ServiceRequestModal';
-import ToolInstallModalHost from '@/features/marketing/components/ToolInstallModal';
+import ContactModalHost from '@/features/marketing/components/contact/ContactModal';
+import ServiceRequestModalHost from '@/features/marketing/components/services/ServiceRequestModal';
+import ToolInstallModalHost from '@/features/marketing/components/tools/ToolInstallModal';
 import BootcampAccessModalHost from '@/features/marketing/components/bootcamp/BootcampAccessModal';
 
 // ─── Layouts (lazy-loaded) ─────────────────────────────────────────────────────
@@ -47,7 +47,7 @@ const toolDoc = (slug: string) => {
 };
 
 // ─── Lazy page imports ────────────────────────────────────────────────────────
-const LandingPage       = lazy(() => import('../features/marketing/pages/LandingPage'));
+const LandingPage       = lazy(() => import('../features/marketing/landing/pages/LandingPage'));
 const TermsPage         = lazy(() => import('../features/marketing/pages/TermsPage'));
 const PrivacyPage       = lazy(() => import('../features/marketing/pages/legal/PrivacyPage'));
 const CookiePolicyPage  = lazy(() => import('../features/marketing/pages/legal/CookiePolicyPage'));
@@ -98,18 +98,18 @@ const ChangePasswordPage = lazy(() => import('../features/auth/pages/ChangePassw
 const AuthCallbackPage  = lazy(() => import('../features/auth/pages/AuthCallbackPage'));
 
 // Student pages
-const DashboardPage     = lazy(() => import('../features/student/pages/DashboardPage'));
+const DashboardPage     = lazy(() => import('../features/student/dashboard/pages/DashboardPage'));
 const QoseRegistrationPage = lazy(() => import('../features/qose/pages/QoseRegistrationPage'));
-const MarketplacePage   = lazy(() => import('../features/student/pages/MarketplacePage'));
-const WalletPage        = lazy(() => import('../features/student/pages/WalletPage'));
-const EarnPage          = lazy(() => import('../features/student/pages/EarnPage'));
-const ShopPage          = lazy(() => import('../features/student/pages/ShopPage'));
+const MarketplacePage   = lazy(() => import('../features/student/economy/pages/MarketplacePage'));
+const WalletPage        = lazy(() => import('../features/student/economy/wallet/pages/WalletPage'));
+const EarnPage          = lazy(() => import('../features/student/economy/pages/EarnPage'));
+const ShopPage          = lazy(() => import('../features/student/economy/pages/ShopPage'));
 
-const ProfilePage       = lazy(() => import('../features/student/pages/ProfilePage'));
+const ProfilePage       = lazy(() => import('../features/student/profile/pages/ProfilePage'));
 const CertificatesPage  = lazy(() => import('../features/student/pages/CertificatesPage'));
 const PublicProfilePage = lazy(() => import('../features/marketing/pages/PublicProfilePage'));
 const NotificationsPage = lazy(() => import('../features/student/pages/NotificationsPage'));
-const SettingsPage      = lazy(() => import('../features/student/pages/SettingsPage'));
+const SettingsPage      = lazy(() => import('../features/student/settings/pages/SettingsPage'));
 const BootcampCoursePage= lazy(() => import('../features/student/pages/BootcampCoursePage'));
 const QoseCoursePage     = lazy(() => import('../features/student/pages/QoseCoursePage'));
 const BootcampRoomPage  = lazy(() => import('../features/student/pages/BootcampRoomPage'));

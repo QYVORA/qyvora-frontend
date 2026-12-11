@@ -109,7 +109,7 @@ Vite splits vendor code into separate chunks for optimal caching:
 All route pages are lazy-loaded:
 
 ```tsx
-const DashboardPage = lazy(() => import('../features/student/pages/DashboardPage'));
+const DashboardPage = lazy(() => import('../features/student/dashboard/pages/DashboardPage'));
 ```
 
 Wrapped in `<Suspense>` with `<PageLoader />` fallback.

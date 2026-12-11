@@ -1,8 +1,8 @@
 import { Activity, Ban, Database, Link2, Server, ShieldAlert, UserPlus, Users } from 'lucide-react';
 import { Badge, Button, EmptyState, ErrorState, Progress, RuleHeading, SectionCard, StatStrip } from '@/shared/components/ui';
 import type { StatStripCell } from '@/shared/components/ui';
-import { DataTable } from '@/shared/components/dashboard';
-import type { Column } from '@/shared/components/dashboard';
+import { DataTable } from '@/shared/components/dashboard/admin';
+import type { Column } from '@/shared/components/dashboard/admin';
 import TwoColumn from '@/shared/components/layout/TwoColumn';
 import type { AdminSecuritySummary } from '@/core/services/responseSchemas';
 import type { AdminTab, SecurityEventItem } from '../../types/admin.types';

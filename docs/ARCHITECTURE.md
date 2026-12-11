@@ -198,72 +198,28 @@ See `DATA_FLOW.md` for the complete flow diagram.
 
 ## 5. Frontend Architecture
 
-### 5.1 Directory Layout
+### 5.1 Directory Layout and Ownership
 
-```
-src/
-  app/                  # Application entry, router, provider tree
-  assets/               # Static images (organized by domain)
-  core/                 # Cross-cutting: api.ts, contexts, hooks
-  features/             # Domain modules (marketing, auth, student, admin)
-  shared/               # Reusable UI, layouts, utils
-  styles/               # Tailwind CSS v4 with @theme tokens
-  test/                 # Test utilities and setup
-  prerender.tsx         # SSR/prerender entry for SEO
-```
+The current code organization, feature boundaries, naming rules, and examples are maintained in [Frontend Structure](FRONTEND_STRUCTURE.md). Use that guide as the source of truth rather than copying a tree into this architecture overview. At the top level, `app` composes routes, `features` owns product capabilities, `shared` owns cross-domain UI/utilities, and `core` owns cross-cutting infrastructure.
 
 ### 5.2 Routing
 
-**Rules:**
-- **All pages must use `React.lazy()` for code splitting.** No synchronous imports of page components in the router.
-- **Route guards are UX controls only.** The `StudentOnly` and `AdminOnly` components control what the user sees, but backend authorization is always authoritative.
-- **The admin route prefix `/mr-robot` is obfuscation, not security.** It is decoded via `atob()` and used for URL clarity only. Real authorization is enforced by the backend `requireAdmin` middleware.
-- **All routes should be wrapped with `ErrorBoundary` + `Suspense` + `<PageLoader />`.** The `Wrap` component provides this consistently.
+- Route pages are lazy-loaded in `src/app/router.tsx`.
+- `StudentOnly` and `AdminOnly` are presentation guards; backend authorization remains authoritative.
+- The admin route prefix is not a security boundary. Backend authorization enforces admin access.
+- `Wrap` consistently provides route error/loading boundaries.
 
-**Route table:** See `src/app/router.tsx` for the complete route map. There are 30+ lazy-loaded pages across 6 layouts.
+See `src/app/router.tsx` for the current route map and `docs/DASHBOARD_TREE.md` for private dashboard routes and shells.
 
 ### 5.3 Feature Organization
 
-**Rule: Features must not import from other features.** Cross-feature code must be lifted to `src/shared/`.
+Features are grouped by product domain and capability. Keep capability-owned pages, UI, hooks, data, services, types, and tests together. The student dashboard, CP economy/wallet, profile, settings, admin dashboard, and marketing landing now demonstrate this organization. See [Frontend Structure](FRONTEND_STRUCTURE.md) for placement rules and the current migration note.
 
-```
-features/
-  admin/        # Admin dashboard, CP analytics, certificates management
-  auth/         # Login, register, password flow
-  marketing/    # Landing page, blogs, courses, team, services, simulations, hpb
-  student/      # Dashboard, bootcamps (Learning V2), marketplace, wallet, profile, settings
-```
-
-**Recent feature additions:**
-- `admin/components/certificates/` - Certificate template system and management
-- `student/` now uses Learning System V2 semantic block architecture (13 component types)
-- `marketing/components/services/` - Services methodology and booking system
-
-**Known violations (technical debt):**
-- `PublicProfilePage` (marketing) imports from `features/student/utils/walkthroughImages`. Fixed by moving walkthrough helpers to `src/shared/utils/`.
-- Other boundary leaks may exist. See §9.2.
+Dependency direction: `app` composes features; features may use `shared` and `core`; `shared` and `core` must not import features. Existing cross-feature dependencies must be evaluated by ownership and migrated deliberately rather than blindly moved into `shared`.
 
 ### 5.4 Shared Module
 
-`src/shared/` contains:
-
-| Subdirectory | Contents | Importable by |
-|---|---|---|
-| `components/` | ErrorBoundary, PageLoader (`PageLoadingProvider`, `PageRouteReady`, `usePageDataReady`), SEO, ScrollReveal, ScrollToTop, Identicon, ConsentBanner, CommunityPopup | All features |
-| `components/ui/` | Dialog, BottomSheet, Tooltip, Card, SimpleHeading, StatCounter | All features |
-| `components/layout/` | PublicNavigation, PublicFooter, AuthFormLayout | Layouts |
-| `components/brand/` | Logo, QyvoraLogotype, QyvoraMark | All features |
-| `components/backgrounds/` | GridBoxedBackground, AdinkraBackground | All features |
-| `layouts/` | PublicShell | Router only |
-| `pages/` | NotFoundPage | Router only |
-| `utils/` | cn, cpBalance, formatNumber, resolveImg, etc. | All features |
-
-**Recent additions to `shared/`:**
-- `components/badges/` - Badge primitives for trophies and achievements
-- `components/certificates/` - Certificate template components
-- Enhanced PWA support components (install prompt, offline indicator)
-
-**Anti-pattern:** Do not put domain-specific components in `shared/`. If a component is only used by one feature, keep it in that feature. If it is used by two or more features, put it in `shared/`.
+`src/shared/` owns approved domain-neutral primitives, layouts, brand assets, hooks, and utilities. The component contracts and reuse guidance are documented in [Component Catalog](COMPONENT_CATALOG.md) and [Private Dashboard UI System](PRIVATE_DASHBOARD_UI_SYSTEM.md). A shared primitive can provide a consistent card surface while a feature-owned component retains its specific content and behavior. Similar appearance alone does not justify a shared component.
 
 ### 5.5 Core Services
 
@@ -286,8 +242,8 @@ Each layout has different chrome:
 | Layout | Navigation | Footer | Bottom Nav | Used For |
 |--------|--------|--------|------------|----------|
 | `PublicShell` | `PublicNavigation` (fixed top) | `PublicFooter` | None | Public marketing pages |
-| `AppShell` | `StudentTopbar` (fixed) + desktop rail | None | Student mobile nav | Authenticated student pages |
-| `AdminLayout` | `AdminTopbar` (fixed) | None | Admin mobile nav | Admin dashboard |
+| `AppShell` | Shared `SiteTopbar` student wrapper + full-screen mobile sidebar | None | None | Authenticated student pages |
+| `AdminLayout` | Admin navigation within forced-dark shell | None | None | Admin dashboard |
 | `AuthFormLayout` | None | None | None | Auth pages (standalone) |
 
 Tool documentation pages render inside `PublicShell` (public navigation + footer + mobile bottom nav); `ToolDocPage` is the reading-material doc shell and clears the navbar itself (`pt-24 md:pt-28 lg:pt-32`).

@@ -3,8 +3,8 @@ import { Download, Github, Library } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
 import DocFacts, { type DocFact } from '@/shared/components/docs/DocFacts';
-import { openToolInstall, type ToolInstallKey } from '@/features/marketing/components/ToolInstallModal';
-import { TOOL_INSTALL_CONFIG } from '@/features/marketing/data/toolInstallConfig';
+import { openToolInstall, type ToolInstallKey } from '@/features/marketing/components/tools/ToolInstallModal';
+import { TOOL_INSTALL_CONFIG } from '@/features/marketing/components/tools/data/toolInstallConfig';
 import { TOOL_DOMAIN_LABELS, type ToolEntry } from '@/features/marketing/data/tools/registry';
 import { getToolReadiness } from '@/features/marketing/data/products/registry';
 

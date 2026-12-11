@@ -13,7 +13,7 @@ const overviewState = vi.hoisted(() => ({
 
 vi.mock('@/core/services/api', () => ({ default: api }));
 
-vi.mock('@/features/student/hooks/useStudentOverview', () => ({
+vi.mock('@/features/student/overview/hooks/useStudentOverview', () => ({
   default: () => ({ data: overviewState.value, loading: false }),
 }));
 

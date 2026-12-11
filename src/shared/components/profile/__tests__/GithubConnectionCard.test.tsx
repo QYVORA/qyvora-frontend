@@ -12,7 +12,7 @@ vi.mock('@/core/services/api', () => ({
   default: { put: (...a: unknown[]) => put(...a), post: (...a: unknown[]) => post(...a) },
 }));
 
-vi.mock('@/features/auth/oauth', () => ({
+vi.mock('@/core/services/oauth', () => ({
   goToGithubLink: (...a: unknown[]) => goToGithubLink(...a),
 }));
 

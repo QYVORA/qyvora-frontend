@@ -13,8 +13,9 @@ Use this checklist before adding a feature to the frontend.
 
 ## Architecture
 
+- Follow [Frontend Structure](FRONTEND_STRUCTURE.md) for feature ownership, directory placement, naming, and shared-component boundaries.
 - Import with `@/`.
-- Keep dependency direction `core -> shared -> features`.
+- Application composition may import features; feature modules may import `shared` and `core`. Keep `shared` and `core` independent of feature modules.
 - Use `request` for API reads and writes.
 - Add a response schema for every endpoint.
 - Keep the frontend out of the learning content API.

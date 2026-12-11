@@ -55,7 +55,7 @@ vi.mock('@/features/admin/components/dashboard/UsersTab', () => ({
   ),
 }));
 
-vi.mock('@/features/admin/components/BootcampAccessPanel', () => ({ default: () => <div>Bootcamps tab</div> }));
+vi.mock('@/features/admin/components/dashboard/BootcampAccessPanel', () => ({ default: () => <div>Bootcamps tab</div> }));
 vi.mock('@/features/admin/components/cp-analytics/CpAnalytics', () => ({ default: () => <div>Points tab</div> }));
 vi.mock('@/features/admin/components/dashboard/InstructorTab', () => ({ default: () => <div>Instructor tab</div> }));
 vi.mock('@/features/admin/components/dashboard/ZeroDayMarketTab', () => ({ default: () => <div>Market tab</div> }));

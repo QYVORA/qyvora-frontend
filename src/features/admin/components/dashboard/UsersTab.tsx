@@ -7,8 +7,8 @@ import type { SectionStatus, OverviewData } from '../../pages/AdminDashboardPage
 import type { ToastType } from '@/core/contexts/ToastContext';
 import CpLogo from '@/shared/components/CpLogo';
 import { Tooltip } from '@/shared/components/ui/Tooltip';
-import { StatCard, DataTable } from '@/shared/components/dashboard';
-import type { Column } from '@/shared/components/dashboard';
+import { StatCard, DataTable } from '@/shared/components/dashboard/admin';
+import type { Column } from '@/shared/components/dashboard/admin';
 import { ErrorState } from '@/shared/components/ui';
 
 interface UsersTabProps {

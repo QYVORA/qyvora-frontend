@@ -45,7 +45,8 @@ never clipped at the section edge on any breakpoint.
 
 - Student dashboard: horizontal topbar at `lg+`; full-screen overlay sidebar below
   `lg`. There is no student bottom navigation.
-- Admin dashboard: sidebar rail at `lg+`; `AdminBottomNav` below `lg`.
+- Admin dashboard: collapsible sidebar rail at `lg+`; the admin topbar hamburger
+  opens the mobile drawer below `lg`. There is no admin bottom navigation.
 - Dialogs: `Dialog` (Radix) on desktop, `BottomSheet` on mobile.
 
 ## Touch targets

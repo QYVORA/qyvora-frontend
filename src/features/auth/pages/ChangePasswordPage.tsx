@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
-import { AuthFormLayout } from '@/shared/components/layout';
+import AuthFormLayout from '@/features/auth/layouts/AuthFormLayout';
 import { sanitizeError } from '../../../shared/utils/sanitizeError';
 import request from '../../../core/services/request';
 import ChangePasswordForm from '../components/ChangePasswordForm';

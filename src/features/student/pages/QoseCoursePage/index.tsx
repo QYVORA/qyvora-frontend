@@ -7,7 +7,7 @@ import EmptyState from '@/shared/components/ui/EmptyState';
 import LearningWorkspaceShell from '@/shared/components/learning/LearningWorkspaceShell';
 import { LearningCard } from '@/shared/components/learning/LearningCard';
 import request from '@/core/services/request';
-import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import useStudentOverview from '@/features/student/overview/hooks/useStudentOverview';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 import {
   LAB_MODULE_MATRIX,

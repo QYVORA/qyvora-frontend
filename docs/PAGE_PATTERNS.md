@@ -8,14 +8,12 @@ new shell, header, or grid.
 
 | Shell | Route domain | Clearance provided | Notes |
 |---|---|---|---|
-| `PublicShell` | marketing, tool docs, public profile | none (hero clears own space) | Owns `PublicNavigation` + `PublicFooter` + `PublicBottomNav`. Tool docs clear the navbar themselves (`pt-24 md:pt-28 lg:pt-32`). |
-| `AppShell` (`StudentTopbar` + rail) | `/dashboard/*` non-walkthrough | `pt-20 md:pt-24` on `#main-content` | Rail: `lg:pl-[76px]` collapsed / `lg:pl-[264px]` expanded. Root `bg-canvas min-h-dvh`. |
-| `AdminLayout` | `/admin/*` | `pt-20 md:pt-24` | Root `bg-bg`, forced dark `data-theme-persist="dark"`. Secondary nav `z-rail`. |
+| `PublicShell` | marketing, tool docs, public profile | none (hero clears own space) | Owns shared `SiteTopbar` navigation and `PublicFooter`; mobile navigation is the hamburger drawer. No bottom navigation. Tool docs clear the navbar themselves. |
+| `AppShell` | student dashboard and learning routes | `pt-[calc(var(--app-topbar-h)+env(safe-area-inset-top))]` | Shared `SiteTopbar` student wrapper plus full-screen mobile sidebar; no desktop rail or bottom navigation. |
+| `AdminLayout` | `/mr-robot/*` | `pt-20 md:pt-24` | Forced dark `data-theme-persist="dark"`; admin topbar and secondary desktop navigation. |
 | `AuthFormLayout` | auth | n/a (2-col grid) | Form column `max-w-lg`. Never opaque over the globe backdrop. |
 
-Since `AppShell`/`AdminLayout` already add top clearance, **student/admin pages must
-not add their own `pt-*`** — add only horizontal (`px-3 md:px-4 lg:px-6`) and
-bottom (`pb-16 md:pb-20 lg:pb-24`) padding.
+Since shells own top clearance, **student/admin pages must not add their own `pt-*`**. Use the shared `PageBody` and its app layout tokens rather than repeating page gutters and clearance.
 
 ## Page container recipe
 

@@ -62,14 +62,14 @@ const StatCard = ({
       </div>
       <div className="flex flex-wrap items-end gap-2">
         <span className={cn(
-          'min-w-0 truncate font-mono text-lg font-bold leading-none tabular-nums',
+          'min-w-0 truncate text-lg font-bold leading-none tabular-nums',
           accent ? 'text-accent' : 'text-text-primary',
         )}
         >
           {value}
         </span>
         {trend && (
-          <span className={cn('flex items-center gap-1 font-mono text-xs font-medium', trendColor)}>
+          <span className={cn('flex items-center gap-1 text-xs font-medium', trendColor)}>
             <TrendIcon direction={trend.direction} />
             <span className="truncate">{trend.value}</span>
             {trend.label && <span className="text-text-muted">{`(${trend.label})`}</span>}

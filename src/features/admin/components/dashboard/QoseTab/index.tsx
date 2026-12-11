@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CreditCard, RefreshCw, Users, Wallet } from 'lucide-react';
 import { Badge, Button, Card, ErrorState, Select } from '@/shared/components/ui';
-import { StatCard } from '@/shared/components/dashboard';
+import { StatCard } from '@/shared/components/dashboard/admin';
 import request from '@/core/services/request';
 import { asArray } from '@/shared/utils/safeData';
 import type { QoseAdminPayment, QoseAdminRegistration } from '../../../types/admin.types';

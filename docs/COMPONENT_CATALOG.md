@@ -196,6 +196,10 @@ Omitting `purpose` keeps the existing `size`, `variant`, and `className` behavio
 
 ## Dashboard and profile
 
+For private route ownership, dashboard-specific contracts, responsive behavior,
+and the audit disposition of similarly named metric components, see
+[PRIVATE_DASHBOARD_UI_SYSTEM.md](PRIVATE_DASHBOARD_UI_SYSTEM.md).
+
 | Component | Path | Intended use |
 |---|---|---|
 | `dashboard/root` | `dashboard/root/index.ts` | Canonical shared dashboard surface: `StatCard`, `DataTable`, `SyncIndicator`. |

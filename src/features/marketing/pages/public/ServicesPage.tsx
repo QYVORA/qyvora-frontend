@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import finalCtaDobia from '@/assets/backgrounds/final-cta-dobia.webp';
-import { openServiceRequestModal } from '@/features/marketing/components/ServiceRequestModal';
+import { openServiceRequestModal } from '@/features/marketing/components/services/ServiceRequestModal';
 import SEO from '@/shared/components/SEO';
 import PublicHeroBand from '@/shared/components/marketing/PublicHeroBand';
 import FinalCtaCard from '@/shared/components/marketing/FinalCtaCard';

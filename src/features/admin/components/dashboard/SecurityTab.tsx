@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { SecurityEventItem } from '../../types/admin.types';
 import type { SectionStatus } from '../../pages/AdminDashboardPage';
-import { StatCard, DataTable } from '@/shared/components/dashboard';
-import type { Column } from '@/shared/components/dashboard';
+import { StatCard, DataTable } from '@/shared/components/dashboard/admin';
+import type { Column } from '@/shared/components/dashboard/admin';
 import { ErrorState } from '@/shared/components/ui';
 import type { AdminSecuritySummary } from '@/core/services/responseSchemas';
 

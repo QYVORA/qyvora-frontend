@@ -4,8 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { useAuth } from '../../../core/contexts/AuthContext';
 import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
-import { AuthFormLayout } from '@/shared/components/layout';
-import { sanitizeReturnPath } from '../oauth';
+import AuthFormLayout from '@/features/auth/layouts/AuthFormLayout';
+import { sanitizeReturnPath } from '@/core/services/oauth';
 
 /**
  * AuthCallbackPage — the landing point after the backend GitHub OAuth callback

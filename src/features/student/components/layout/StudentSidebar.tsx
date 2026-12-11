@@ -19,7 +19,7 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import { useScrollLock } from '@/core/hooks/useScrollLock';
 import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
-import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import useStudentOverview from '@/features/student/overview/hooks/useStudentOverview';
 import { Logo } from '@/shared/components/brand';
 import { AUTH_ROUTES, STUDENT_ROUTES } from '@/shared/config/routes';
 import { Avatar, DropdownChevron } from '@/shared/components/ui';

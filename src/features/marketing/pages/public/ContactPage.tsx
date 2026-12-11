@@ -7,7 +7,7 @@ import PublicContainer from '@/shared/components/layout/PublicContainer';
 import Button from '@/shared/components/ui/Button';
 import { InlineAlert, Input, Textarea } from '@/shared/components/ui';
 import { Card } from '@/shared/components/ui/Card';
-import CallRequestForm from '@/features/marketing/components/CallRequestForm';
+import CallRequestForm from '@/features/marketing/components/contact/CallRequestForm';
 import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
 import request from '@/core/services/request';
 

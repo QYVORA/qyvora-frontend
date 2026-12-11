@@ -38,7 +38,7 @@ Spec alignment: the credential model, wording and verification endpoint contract
 - `src/features/marketing/pages/public/VerifyPage.tsx` — public verification page at `/verify` and `/verify/:credentialId`.
 - `src/features/student/pages/CertificatesPage/index.tsx` — student credential gallery at `/dashboard/certificates` (list, view, verify, download, legacy claim).
 - `src/shared/components/certificates/CertificateClaimCard.tsx` — shared "claim your certificate" card (dashboard banner link mode + page inline claim mode).
-- `src/features/student/components/dashboard/CertificateClaimBanner.tsx` — dashboard notice for legacy HPB completers with no HPB credential.
+- `src/features/student/dashboard/components/CertificateClaimBanner.tsx` — dashboard notice for legacy HPB completers with no HPB credential.
 - `src/core/services/credentials.ts` — learner credential records: `getUserCredentials` + idempotent `claimCredentials`.
 - `src/core/services/credentialVerification.ts` — verification logic (normalisation, API call, local fallback registry).
 
@@ -307,7 +307,7 @@ rendering (the same pipeline as the admin **Download PDF** action).
 Learners who completed the Hacker Protocol Bootcamp **before** the credential service issued
 certificates had no credential record. The backfill flow lets them claim it:
 
-- **Dashboard notice** — `src/features/student/components/dashboard/CertificateClaimBanner.tsx`
+- **Dashboard notice** — `src/features/student/dashboard/components/CertificateClaimBanner.tsx`
   renders `CertificateClaimCard` (`to="/dashboard/certificates"`) only when the learner's
   `bootcampStatus === 'completed'` **and** they do not yet hold an HPB credential. It renders
   nothing while loading or on failure, so a learner who already has a certificate never sees a
@@ -459,7 +459,7 @@ src/features/marketing/pages/public/
 src/features/student/pages/CertificatesPage/
 └── index.tsx                      # ✅ /dashboard/certificates (gallery, view, download, claim)
 
-src/features/student/components/dashboard/
+src/features/student/dashboard/components/
 └── CertificateClaimBanner.tsx     # ✅ Dashboard notice for legacy HPB completers
 
 src/core/services/

@@ -19,7 +19,7 @@ vi.mock('@/core/contexts/ToastContext', () => ({
 }));
 vi.mock('@/core/hooks/useScrollLock', () => ({ useScrollLock: vi.fn() }));
 vi.mock('@/core/services/request', () => ({ default: api }));
-vi.mock('@/features/student/hooks/useStudentOverview', () => ({
+vi.mock('@/features/student/overview/hooks/useStudentOverview', () => ({
   default: () => ({ data: { xpSummary: { streakDays: 12, progression: { rank: 'Operator' } } } }),
 }));
 

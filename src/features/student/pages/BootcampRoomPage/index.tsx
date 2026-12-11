@@ -19,7 +19,7 @@ import type { LearningTask } from '@/shared/components/learning/LearningTaskAcco
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { scrollToStepId } from '@/shared/utils/scrollToStep';
 import { useRoomSession } from '@/features/student/hooks/useRoomSession';
-import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import useStudentOverview from '@/features/student/overview/hooks/useStudentOverview';
 import type { ApiCourse, ApiModule, ApiRoom } from '@/features/student/components/bootcamp-room/types';
 import { asArray } from '@/shared/utils/safeData';
 import SEO from '@/shared/components/SEO';

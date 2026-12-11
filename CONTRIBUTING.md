@@ -57,19 +57,7 @@ API responses are untrusted input. Follow these rules for every service or hook:
 
 ### File Structure Rules
 
-```
-src/
-├── features/           # Feature-specific code
-│   └── <feature>/
-│       ├── components/ # Feature components
-│       ├── pages/      # Route pages
-│       ├── hooks/      # Feature hooks
-│       └── services/   # API calls
-├── shared/             # Cross-feature code
-│   ├── components/     # Reusable components
-│   ├── hooks/          # Reusable hooks
-│   └── utils/          # Utility functions
-```
+Follow [Frontend Structure](docs/FRONTEND_STRUCTURE.md) for feature ownership, component placement, naming, dependency direction, and the current module map. Follow the [Component Catalog](docs/COMPONENT_CATALOG.md) before adding a shared UI primitive.
 
 ### Commit Convention
 

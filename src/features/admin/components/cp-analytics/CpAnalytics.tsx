@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { TrendingUp, RefreshCw, BarChart2, ArrowDownLeft, ArrowUpRight, Activity, Users, Award } from 'lucide-react';
 import request from '@/core/services/request';
-import { StatCard } from '@/shared/components/dashboard';
+import { StatCard } from '@/shared/components/dashboard/admin';
 import { Button, IconButton } from '@/shared/components/ui';
 import { CpTx, Range } from './types';
 import { buildKpis } from './utils';

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import request from '@/core/services/request';
 import { useAuth } from '@/core/contexts/AuthContext';
-import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import useStudentOverview from '@/features/student/overview/hooks/useStudentOverview';
 import { extractCpBalance } from '@/shared/utils/cpBalance';
 import SiteTopbar from '@/shared/components/layout/SiteTopbar';
 import type { NavItem } from '@/shared/components/layout/SiteTopbar';

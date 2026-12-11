@@ -7,7 +7,7 @@ import PageBody from '@/shared/components/layout/PageBody';
 import { usePageDataReady } from '@/shared/components/PageLoader';
 
 import CpAnalytics from '../components/cp-analytics/CpAnalytics';
-import BootcampAccessPanel from '../components/BootcampAccessPanel';
+import BootcampAccessPanel from '../components/dashboard/BootcampAccessPanel';
 import InstructorTab from '../components/dashboard/InstructorTab';
 import UsersTab from '../components/dashboard/UsersTab';
 import ZeroDayMarketTab from '../components/dashboard/ZeroDayMarketTab';
@@ -23,7 +23,7 @@ import ADMIN_PATH from '@/shared/utils/adminPath';
 import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
-import { SyncIndicator } from '@/shared/components/dashboard';
+import { SyncIndicator } from '@/shared/components/dashboard/admin';
 import {
   type AdminOverviewResponse,
   type AdminSecurityEventsResponse,

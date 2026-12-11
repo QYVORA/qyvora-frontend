@@ -1,27 +1,29 @@
 # QYVORA Frontend Documentation
 
-> Last updated: 2026-12-04
+> Last updated: 2026-12-11
 
 Start here. Read the documents in this order before you change UI.
 
 ## Reading order
 
 1. **[AGENTS.md](../AGENTS.md)** - Operational rules for agents and the do-not-reintroduce list.
-2. **[APP-UI-SYSTEM.md](APP-UI-SYSTEM.md)** - Site-wide v2 visual system. This is the UI source of truth.
-3. **[COMPONENT_CATALOG.md](COMPONENT_CATALOG.md)** - Shared components and their intended use.
-4. **[COMPONENT_IMPLEMENTATION_GUIDE.md](COMPONENT_IMPLEMENTATION_GUIDE.md)** - Exact rules for cards, interaction states, loaders, CP, and CTAs.
-5. **[PUBLIC_PAGE_CONTRACT.md](PUBLIC_PAGE_CONTRACT.md)** - Required shape and metadata for every public page.
-6. **[PRODUCT_PAGE_PATTERN.md](PRODUCT_PAGE_PATTERN.md)** - Reusable pattern for product pages and beta downloads.
-7. **[MESSAGING_SYSTEM.md](MESSAGING_SYSTEM.md)** - Contact, service request, inbox, and broadcast rules.
-8. **[DASHBOARD_TREE.md](DASHBOARD_TREE.md)** - Signed-in dashboard surfaces and page rules.
-9. **[MARKETING_MAP.md](MARKETING_MAP.md)** - Public route groups and product message rules.
-10. **[NEW_FEATURE_RULE.md](NEW_FEATURE_RULE.md)** - Pre-write checklist for new features.
-11. **[TYPOGRAPHY.md](TYPOGRAPHY.md)** - Canonical type sizes and reading-text rules.
-12. **[UI-PRINCIPLES.md](UI-PRINCIPLES.md)** - Supporting summary of enforced UI rules.
-13. **[UI-PATTERN-INVENTORY.md](UI-PATTERN-INVENTORY.md)** - Existing pattern implementations in code.
-14. **[BUTTON_SYSTEM.md](BUTTON_SYSTEM.md)** - Button size, spacing, state, and exception rules.
-15. **[SYSTEM_STATUS_PAGES.md](SYSTEM_STATUS_PAGES.md)** - Config-driven error and utility page rules.
-16. **[PUBLIC_CONTENT_TAXONOMY.md](PUBLIC_CONTENT_TAXONOMY.md)** - Resource, tool, blog, and beta classification rules.
+2. **[FRONTEND_STRUCTURE.md](FRONTEND_STRUCTURE.md)** - Website-wide code ownership, folder placement, and dependency rules.
+3. **[APP-UI-SYSTEM.md](APP-UI-SYSTEM.md)** - Site-wide v2 visual system. This is the UI source of truth.
+4. **[COMPONENT_CATALOG.md](COMPONENT_CATALOG.md)** - Shared components and their intended use.
+5. **[COMPONENT_IMPLEMENTATION_GUIDE.md](COMPONENT_IMPLEMENTATION_GUIDE.md)** - Exact rules for cards, interaction states, loaders, CP, and CTAs.
+6. **[PUBLIC_PAGE_CONTRACT.md](PUBLIC_PAGE_CONTRACT.md)** - Required shape and metadata for every public page.
+7. **[PRODUCT_PAGE_PATTERN.md](PRODUCT_PAGE_PATTERN.md)** - Reusable pattern for product pages and beta downloads.
+8. **[MESSAGING_SYSTEM.md](MESSAGING_SYSTEM.md)** - Contact, service request, inbox, and broadcast rules.
+9. **[DASHBOARD_TREE.md](DASHBOARD_TREE.md)** - Private route inventory, shells, and ownership.
+10. **[PRIVATE_DASHBOARD_UI_SYSTEM.md](PRIVATE_DASHBOARD_UI_SYSTEM.md)** - Dashboard component audit, catalogue, and reuse rules.
+11. **[MARKETING_MAP.md](MARKETING_MAP.md)** - Public route groups and product message rules.
+12. **[NEW_FEATURE_RULE.md](NEW_FEATURE_RULE.md)** - Pre-write checklist for new features.
+13. **[TYPOGRAPHY.md](TYPOGRAPHY.md)** - Canonical type sizes and reading-text rules.
+14. **[UI-PRINCIPLES.md](UI-PRINCIPLES.md)** - Supporting summary of enforced UI rules.
+15. **[UI-PATTERN-INVENTORY.md](UI-PATTERN-INVENTORY.md)** - Existing pattern implementations in code.
+16. **[BUTTON_SYSTEM.md](BUTTON_SYSTEM.md)** - Button size, spacing, state, and exception rules.
+17. **[SYSTEM_STATUS_PAGES.md](SYSTEM_STATUS_PAGES.md)** - Config-driven error and utility page rules.
+18. **[PUBLIC_CONTENT_TAXONOMY.md](PUBLIC_CONTENT_TAXONOMY.md)** - Resource, tool, blog, and beta classification rules.
 
 ## Project status
 
@@ -42,5 +44,7 @@ Two subfolders hold work that is no longer part of the live documentation set:
 
 - [`archive/`](archive/) - superseded design, component, learning, session, and one-off fix/audit reports. Each archived file starts with an `ARCHIVED. See ...` line naming its current keeper docs.
 - [`audits/`](audits/) - point-in-time audit and remediation reports that were reconciled against the code and then retired. Each starts with an `ARCHIVED. See ...` line naming its current keeper docs.
+- [`plans/`](plans/) - active or historical implementation plans that are not the current architecture/UI standard.
+- [`archive/work-prompts/`](archive/work-prompts/) - retained one-off prompts from completed work; these are not implementation requirements.
 
 Landing pathway artwork prompts live in `LANDING_PATHWAY_LEARN_IMAGE_PROMPT.md`, `LANDING_PATHWAY_PRACTICE_IMAGE_PROMPT.md`, and `LANDING_PATHWAY_WORK_IMAGE_PROMPT.md`.

@@ -14,7 +14,7 @@ const ALLOWED_PATHS = [
   // Legacy local shells awaiting migration. Keep this list file-specific so new
   // feature cards are caught even inside these areas.
   'src/core/contexts/ToastContext.tsx',
-  'src/features/admin/components/BootcampAccessPanel.tsx',
+  'src/features/admin/components/dashboard/BootcampAccessPanel.tsx',
   'src/features/admin/components/cp-analytics/CpAnalytics.tsx',
   'src/features/admin/components/cp-analytics/PointsControl.tsx',
   'src/features/admin/components/cp-analytics/TransactionLedger.tsx',
@@ -33,9 +33,9 @@ const ALLOWED_PATHS = [
   'src/features/marketing/pages/BlogsPage/HackerProtocolBootcampBlog.tsx',
   'src/features/marketing/pages/BlogsPage/Hpb2026CaseStudy.tsx',
   'src/features/student/components/bootcamp-room/QuizModal.tsx',
-  'src/features/student/components/dashboard/ProgressionPanel.tsx',
-  'src/features/student/components/dashboard/SkillMatrix.tsx',
-  'src/features/student/components/dashboard/WeeklyOperationCard.tsx',
+  'src/features/student/dashboard/components/ProgressionPanel.tsx',
+  'src/features/student/dashboard/components/SkillMatrix.tsx',
+  'src/features/student/dashboard/components/WeeklyOperationCard.tsx',
   'src/features/student/components/tools/network/DeviceHoverCard.tsx',
   'src/features/student/pages/labs/KillChainLab/index.tsx',
   'src/features/student/pages/labs/OsintLab/index.tsx',

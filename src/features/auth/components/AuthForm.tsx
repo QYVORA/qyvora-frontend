@@ -12,7 +12,7 @@ import Input from '@/shared/components/ui/Input';
 import Button from '@/shared/components/ui/Button';
 import IconButton from '@/shared/components/ui/IconButton';
 import Select from '@/shared/components/ui/Select';
-import { goToGithubAuth } from '../oauth';
+import { goToGithubAuth } from '@/core/services/oauth';
 
 export type AuthMode = 'login' | 'register';
 

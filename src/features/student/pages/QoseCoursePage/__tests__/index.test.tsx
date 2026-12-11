@@ -13,7 +13,7 @@ let overview: Record<string, unknown> = {
   bootcampId: 'qose',
 };
 
-vi.mock('@/features/student/hooks/useStudentOverview', () => ({
+vi.mock('@/features/student/overview/hooks/useStudentOverview', () => ({
   default: () => ({ data: overview, loading: false }),
 }));
 

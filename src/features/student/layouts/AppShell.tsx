@@ -2,7 +2,7 @@ import { useCallback, useState, useEffect, type FC, type ReactNode } from 'react
 import { Outlet, useLocation, useMatch } from 'react-router-dom';
 import StudentDesktopTopbar from '@/features/student/components/layout/StudentDesktopTopbar';
 import StudentSidebar from '@/features/student/components/layout/StudentSidebar';
-import UsernameChangeModal from '@/features/student/components/UsernameChangeModal';
+import UsernameChangeModal from '@/features/student/profile/components/UsernameChangeModal';
 import ConsentBanner from '@/shared/components/ConsentBanner';
 import TopStrip from '@/shared/components/layout/TopStrip';
 import { TerminalWrapper } from '@/shared/components/learning/TerminalWrapper';

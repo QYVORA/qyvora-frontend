@@ -6,7 +6,7 @@ import Toggle from '@/shared/components/ui/Toggle';
 import { ConfirmDialog } from '@/shared/components/ui/Dialog';
 import { useToast } from '@/core/contexts/ToastContext';
 import request from '@/core/services/request';
-import { goToGithubLink } from '@/features/auth/oauth';
+import { goToGithubLink } from '@/core/services/oauth';
 
 interface SocialAccountConnectionProps {
   githubConnected: boolean;

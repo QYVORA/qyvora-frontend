@@ -26,9 +26,9 @@ vi.mock('@/shared/layouts/DocsShell', () => ({ default: () => null }));
 vi.mock('@/features/student/layouts/AppShell', () => ({ default: () => null }));
 vi.mock('@/features/admin/layouts/AdminLayout', () => ({ default: () => null }));
 
-vi.mock('@/features/marketing/components/ContactModal', () => ({ default: () => null }));
-vi.mock('@/features/marketing/components/ServiceRequestModal', () => ({ default: () => null }));
-vi.mock('@/features/marketing/components/ToolInstallModal', () => ({ default: () => null }));
+vi.mock('@/features/marketing/components/contact/ContactModal', () => ({ default: () => null }));
+vi.mock('@/features/marketing/components/services/ServiceRequestModal', () => ({ default: () => null }));
+vi.mock('@/features/marketing/components/tools/ToolInstallModal', () => ({ default: () => null }));
 vi.mock('@/features/marketing/components/bootcamp/BootcampAccessModal', () => ({ default: () => null }));
 
 vi.mock('@/features/marketing/pages/PublicProfilePage', async () => {

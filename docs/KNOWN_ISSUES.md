@@ -38,13 +38,13 @@ The connection (connectionId/targetIp/expiresAt/commandsRun/chaptersCompleted) i
 
 ---
 
-## 4. Canonical content ownership moved out of the frontend, integration pending
+## 4. Learning content API ownership and proxy status
 
 **Location:** `qyvora-learning-content-api` (independent repo) vs `src/features/student/constants/` and `src/features/student/data/` in this repo.
 
-**Status:** OPEN — integration planned / not yet wired.
+**Status:** Backend proxy implemented for lesson/lab/metadata reads; verify current endpoint coverage in [API Integration](API_INTEGRATION.md).
 
-Canonical lab and curriculum definitions now live in `qyvora-learning-content-api`; frontend simulations and local content files remain the current rendering source. The core backend has no content API client/config yet, so no content is delivered through the content API today. The frontend must not call the content API directly or hold service credentials.
+Canonical lab and curriculum definitions live in `qyvora-learning-content-api`. The frontend reads content blocks through the core backend proxy and must not call the content API directly or hold service credentials. Some local frontend constants remain transitional; production learning routes should use the backend-proxied API blocks as defined by current route/service code.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Existing implementation
 
-- The home page is `src/features/marketing/pages/LandingPage/index.tsx`: Hero, pathways carousel, featured learning, proof, tools/research discovery, and final CTA. The page is composed of existing blocks; this work keeps that composition and its routes.
+- The home page is `src/features/marketing/landing/pages/index.tsx`: Hero, pathways carousel, featured learning, proof, tools/research discovery, and final CTA. The page is composed of existing blocks; this work keeps that composition and its routes.
 - `landingContent.ts`, `bootcampData.ts`, `servicesConfig.ts`, the tool registry, product registry, learning catalogues, and public routes are existing content sources. Product details should be linked from those sources rather than copied into campaign-specific data.
 - The visual system is App UI System v2 in `docs/APP-UI-SYSTEM.md` and `src/styles/index.css`. Shared `Card`, `Button`, and `ScrollReveal` are already used on the landing page.
 - `usePopupManager` serializes dialogs; messaging policy expressly excludes advertisements and beta notices from popups. Toasts are for action feedback. No new interruptive promotion is justified.

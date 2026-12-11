@@ -20,7 +20,7 @@ vi.mock('@/features/student/components/layout/StudentDesktopTopbar', () => ({
 vi.mock('@/features/student/components/layout/StudentSidebar', () => ({
   default: () => <div>Student sidebar</div>,
 }));
-vi.mock('@/features/student/components/UsernameChangeModal', () => ({
+vi.mock('@/features/student/profile/components/UsernameChangeModal', () => ({
   default: () => null,
 }));
 vi.mock('@/shared/components/ConsentBanner', () => ({ default: () => <div>Consent</div> }));

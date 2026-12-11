@@ -5,7 +5,7 @@ import { BOOTCAMP_CONFIG } from '@/features/student/constants/learningStructure'
 import request from '@/core/services/request';
 import { useToast } from '@/core/contexts/ToastContext';
 import { resolveNextRoomPath, setLastSyncNow } from '@/features/student/utils/studentExperience';
-import useStudentOverview from '@/features/student/hooks/useStudentOverview';
+import useStudentOverview from '@/features/student/overview/hooks/useStudentOverview';
 import SEO from '@/shared/components/SEO';
 import FadeIn from '@/shared/components/ui/FadeIn';
 import Button from '@/shared/components/ui/Button';

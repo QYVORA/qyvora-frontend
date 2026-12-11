@@ -341,7 +341,7 @@ Copy link shows a checkmark icon + "Copied" text for 2 seconds after clicking.
 
 ## Component 6: EditModal (Own Profile Only)
 
-**File:** `src/features/student/components/profile/EditModal.tsx`
+**File:** `src/features/student/profile/components/EditModal.tsx`
 
 Modal dialog for editing profile fields.
 
@@ -386,7 +386,7 @@ flex gap-3 pt-2
 
 ## Component 7: Profile loading state
 
-**File:** `src/features/student/pages/ProfilePage.tsx` with `src/shared/components/PageLoader.tsx`
+**File:** `src/features/student/profile/pages/ProfilePage.tsx` with `src/shared/components/PageLoader.tsx`
 
 Profile pages call `usePageDataReady(loading || !profile)` and render nothing until the centralized `PageLoader` releases. There is no `ProfileSkeleton` or other profile-specific placeholder. Independent actions such as profile edits use their own button spinner/status feedback.
 

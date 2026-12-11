@@ -54,8 +54,8 @@ All QYVORA backend data reads go through `request`. Two browser-only call sites 
 
 | File | Purpose | Required guard |
 |---|---|---|
-| `src/features/marketing/hooks/useToolRelease.ts` | Public GitHub release lookup for install buttons | Zod `githubReleaseSchema` through `safeParse`, with a safe unavailable fallback |
-| `src/features/marketing/utils/landingCache.ts` | Cache Storage prefetch of landing-page images | Cache Storage API only; binary responses are not parsed as data |
+| `src/features/marketing/components/tools/hooks/useToolRelease.ts` | Public GitHub release lookup for install buttons | Zod `githubReleaseSchema` through `safeParse`, with a safe unavailable fallback |
+| `src/features/marketing/landing/utils/landingCache.ts` | Cache Storage prefetch of landing-page images | Cache Storage API only; binary responses are not parsed as data |
 
 `src/core/services/__tests__/apiDataSafety.test.ts` enforces these exceptions and checks that every static `request.*` URL has an explicit schema in `src/core/services/responseSchemas.ts`. A new raw `fetch` or `authApi` call, a missing schema, or removal of an exception's guard marker fails the test.
 

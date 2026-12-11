@@ -32,7 +32,7 @@ vi.mock('@/shared/hooks/useFullscreen', () => ({
   useFullscreen: () => ({ isFullscreen: false, toggleFullscreen: vi.fn() }),
 }));
 
-vi.mock('@/features/student/hooks/useStudentOverview', () => ({
+vi.mock('@/features/student/overview/hooks/useStudentOverview', () => ({
   default: () => ({ data: { xpSummary: { streakDays: 12, progression: { rank: 'Operator' } } } }),
 }));
 

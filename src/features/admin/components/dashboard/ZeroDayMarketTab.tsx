@@ -6,8 +6,8 @@ import { INPUT_CLS } from '../../types/admin.types';
 import type { SectionStatus } from '../../pages/AdminDashboardPage';
 import { AuthImage, Button, ErrorState, Input, Textarea } from '@/shared/components/ui';
 import CpLogo from '@/shared/components/CpLogo';
-import { DataTable } from '@/shared/components/dashboard';
-import type { Column } from '@/shared/components/dashboard';
+import { DataTable } from '@/shared/components/dashboard/admin';
+import type { Column } from '@/shared/components/dashboard/admin';
 
 interface ProductFormInput {
   id: string;
