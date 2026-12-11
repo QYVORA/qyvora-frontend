@@ -64,7 +64,7 @@
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.8.2",
-    "vite": "^6.4.6",
+    "vite": "^8.4.1",
     "vite-prerender-plugin": "^0.5.13",
     "vitest": "^4.1.10"
   },
