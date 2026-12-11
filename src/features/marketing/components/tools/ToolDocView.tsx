@@ -4,10 +4,13 @@ import SEO from '@/shared/components/SEO';
 import DocBlocks from './DocBlocks';
 import DocHeader from './DocHeader';
 import DocPager, { DocColophon } from './DocPager';
+import DocsPageNavigation from '@/features/marketing/components/tools/docs/DocsPageNavigation';
+import DocTocNav from '@/shared/components/tools/DocTocNav';
 import type { DocFact } from '@/features/marketing/components/tools/docs/DocFacts';
 import { getToolOrThrow, type ToolEntry } from '@/features/marketing/data/tools/registry';
 import type { ToolDoc } from '@/features/marketing/data/tools/types';
 import { getToolSeo } from '@/shared/seo/toolSeo';
+import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
 /** Facts derived from the registry, so no page repeats tool metadata by hand. */
 const factsFor = (tool: ToolEntry): DocFact[] => {
@@ -38,7 +41,7 @@ interface ToolDocViewProps {
  * A page is its data plus this layout: heading, facts, then one section per
  * topic separated by rules. Because every tool goes through the same renderer,
  * a page can never drift into a different visual language, and the sections
- * stay in the order the sidebar lists them.
+ * stay in the order shown in the in-document table of contents.
  */
 const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
   const tool = getToolOrThrow(doc.slug);
@@ -56,13 +59,20 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
       />
 
       <article className="wc-prose mx-auto w-full px-[var(--app-gutter,12px)] py-10 md:py-14">
+        <DocsPageNavigation tool={tool} />
         <DocHeader tool={tool} summary={doc.summary} facts={factsFor(tool)} />
+        <section aria-labelledby="docs-toc-title" className="my-8 border-y border-border-subtle py-5">
+          <h2 id="docs-toc-title" className="text-lg font-bold text-text-primary">
+            On this page
+          </h2>
+          <DocTocNav sections={doc.sections.map(({ id, label }) => ({ id, label }))} />
+        </section>
 
         {doc.sections.map((section) => (
           <section
             key={section.id}
             id={section.id}
-            className="scroll-mt-20 py-10 md:scroll-mt-8"
+            className="scroll-mt-28 py-10"
           >
             <header className="mb-6">
               {section.kicker && (
@@ -90,7 +100,7 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
           title="Browse the documentation library."
           description="Find technical guides and references across the QYVORA toolkit, or return to the product catalogue."
           primaryLabel="Open documentation library"
-          primaryHref="/docs"
+          primaryHref={PUBLIC_ROUTES.docs}
           secondaryLabel="Tool catalogue"
           secondaryHref="/tools"
         />

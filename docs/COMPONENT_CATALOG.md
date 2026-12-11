@@ -323,6 +323,7 @@ Popups are not message surfaces. Use `DialogContent` or `BottomSheet` for decisi
 | `DocTocNav` | `tools/DocTocNav.tsx` | Tool documentation table of contents. |
 | `ImmersiveToolShell` | `tools/ImmersiveToolShell.tsx` | Immersive tool shell. |
 | `DocHeader` | `features/marketing/components/tools/DocHeader.tsx` | Tool documentation heading, actions and registry facts. |
+| `DocsPageNavigation` | `features/marketing/components/tools/docs/DocsPageNavigation.tsx` | In-document tool selector and link to the searchable docs catalogue; composes shared `Select`, `Button`, and `DocTocNav`. |
 | `DocPager` | `features/marketing/components/tools/DocPager.tsx` | Previous/next tool navigation. |
 | `DocColophon` | `features/marketing/components/tools/DocPager.tsx` | Documentation footer with toolkit links. |
 | `ToolDocView` | `features/marketing/components/tools/ToolDocView.tsx` | Single renderer for every tool documentation page. |

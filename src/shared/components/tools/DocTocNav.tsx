@@ -43,7 +43,10 @@ const DocTocNav: React.FC<DocTocNavProps> = ({ sections }) => {
   const jumpTo = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     setActiveId(id);
-    document.getElementById(id)?.scrollIntoView({
+    const target = document.getElementById(id);
+    if (!target) return;
+    window.history.replaceState(null, '', `#${id}`);
+    target.scrollIntoView({
       behavior: prefersReduced ? 'auto' : 'smooth',
       block: 'start',
     });

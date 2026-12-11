@@ -806,11 +806,13 @@ Admin dialogs use shared `Dialog`, `DialogContent`, and `ConfirmDialog`:
 
 ### 21a. Tool documentation pages
 
-The current tool reference pages use `ToolDocView` plus the feature-owned
-documentation shell, navigation, header, and typed block renderers under
-`src/features/marketing/components/tools/`. Shared `CodeBlock`, `Button`, card
-recipes, and the global `PublicShell` provide the site-wide UI contracts. The
-route inventory and detailed component boundaries are in
+The current tool reference pages use `ToolDocView`, `DocsPageNavigation`, the
+document header, and typed block renderers under
+`src/features/marketing/components/tools/`. Tool and section navigation stays
+in document flow and uses shared `Select`, `Button`, and `DocTocNav`; there is
+no docs-only fixed rail or second global menu. Shared `CodeBlock`, card recipes,
+and `PublicShell` provide the site-wide UI contracts. The route inventory and
+detailed component boundaries are in
 [`PUBLIC_UI_SYSTEM_AUDIT.md`](PUBLIC_UI_SYSTEM_AUDIT.md).
 
 ### 21b. PageLoader boot lifecycle (Phase G)

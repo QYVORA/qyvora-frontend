@@ -70,7 +70,7 @@ Use plain labels and short descriptions. A route label should tell users what op
 | `/market` | Page | MarketPage | Public marketplace |
 | `/tools`, `/tools/:slug` | Page | ToolsIndexPage, ToolLandingPage | Tool catalogue and product pages |
 | `/docs` | Page | DocsIndexPage | Documentation catalogue under PublicShell |
-| `/docs/tools/:slug` | Page | ToolDocView | Tool reference under PublicShell plus feature-owned docs navigation |
+| `/docs/tools/:slug` | Page | ToolDocView | Tool reference under PublicShell with in-document tool and section navigation |
 | `/about`, `/about/team` | Page | AboutPage, TeamPage | Company pages |
 | `/blog` | Page | BlogsPage | Blog listing |
 | `/blog/:slug` | Page | BlogPostPage | Individual blog post |
@@ -86,7 +86,7 @@ Use plain labels and short descriptions. A route label should tell users what op
 
 ### Tool Documentation Routes (PublicShell + docs navigation)
 
-Tool documentation routes under `/docs/tools/:slug` render `ToolDocView` inside `PublicShell` and the marketing-owned docs navigation layout. Their identity comes from `src/features/marketing/data/tools/registry.ts`; public documentation routes are indexable. Old root-level tool paths redirect into the docs path.
+Tool documentation routes under `/docs/tools/:slug` render `ToolDocView` inside `PublicShell`. The page navigation is part of the document flow and uses the tool registry plus shared `DocTocNav`; public documentation routes are indexable. Old root-level tool paths redirect into the docs path.
 
 ### Auth Routes (Standalone)
 

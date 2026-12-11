@@ -38,7 +38,7 @@ export const cookiePolicy: LegalDocument = {
       shortTitle: 'Functional',
       body: 'These remember choices that make the platform easier to use. They are off until you opt in, and turning them off may reset preferences or lose local progress.',
       bullets: [
-        'Appearance and layout: `qyvora_theme` (light or dark mode), `qyvora:docs-rail-collapsed`, and `qyvora:admin-sidebar-collapsed`.',
+        'Appearance and layout: `qyvora_theme` (light or dark mode) and `qyvora:admin-sidebar-collapsed`.',
         'Product preferences: `qyvora_install_dismissed` (the prompt to install the site as an app) and `qyvora_tour_acknowledged` (the onboarding tour).',
         'Learning progress stored in your browser: `qyvora_course_progress_*`, `qyvora_lab_progress`, bootcamp "viewed steps" markers, simulated-terminal state, and card-deck progress. Account-linked progress is stored on our servers instead.',
       ],

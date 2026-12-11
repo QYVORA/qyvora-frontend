@@ -1,7 +1,7 @@
 /**
  * Canonical registry for the QYVORA open-source toolkit.
  *
- * This is the single source of truth for tool identity. The docs sidebar, the
+ * This is the single source of truth for tool identity. The docs navigation, the
  * docs index page, the prev/next pager, the footer tool list and the site
  * navigation all read from here — nothing keeps its own copy of the tool list.
  *
@@ -40,7 +40,7 @@ export const TOOL_DOMAIN_LABELS: Record<ToolDomain, string> = {
   shared: 'Shared',
 };
 
-/** Domain display order for the sidebar. */
+/** Domain display order for tool catalogues and selectors. */
 export const TOOL_DOMAIN_ORDER: ToolDomain[] = [
   'web-osint',
   'network-directory',
@@ -59,7 +59,7 @@ export interface ToolEntry {
   displayName: string;
   /** Public docs route. */
   path: string;
-  /** One-line description, used in the index and in sidebar search. */
+  /** One-line description, used in tool catalogues. */
   summary: string;
   domain: ToolDomain;
   github: string;

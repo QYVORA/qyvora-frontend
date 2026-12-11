@@ -116,7 +116,7 @@ export type DocBlock = {
 }[DocBlockKind];
 
 export interface ToolDocSection {
-  /** Anchor id — also the sidebar entry for this section. */
+  /** Anchor id — also the table-of-contents target for this section. */
   id: string;
   label: string;
   kicker?: string;
