@@ -27,7 +27,7 @@ const Landing: React.FC = () => {
         schemaData={buildOrganization()}
       />
 
-      <HeroBlock stats={stats} />
+      <HeroBlock />
       <PathBlock />
       <FeaturedLearningBlock />
       <ProofBlock stats={stats} />

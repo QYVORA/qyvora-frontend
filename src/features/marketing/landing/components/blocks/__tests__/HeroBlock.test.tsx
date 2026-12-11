@@ -20,7 +20,7 @@ describe('HeroBlock', () => {
   it('renders the two CTA controls in the required order', () => {
     render(
       <MemoryRouter>
-        <HeroBlock stats={null} />
+        <HeroBlock />
       </MemoryRouter>,
     );
 
@@ -35,7 +35,7 @@ describe('HeroBlock', () => {
   it('does not repeat the brand lockup or name meaning in the hero', () => {
     const { container } = render(
       <MemoryRouter>
-        <HeroBlock stats={null} />
+        <HeroBlock />
       </MemoryRouter>,
     );
 
@@ -46,7 +46,7 @@ describe('HeroBlock', () => {
   it('starts GitHub OAuth from the secondary CTA', () => {
     render(
       <MemoryRouter>
-        <HeroBlock stats={null} />
+        <HeroBlock />
       </MemoryRouter>,
     );
 
@@ -58,7 +58,7 @@ describe('HeroBlock', () => {
   it('fills the marquee track across wide desktop screens with edge fade styling', () => {
     const { container } = render(
       <MemoryRouter>
-        <HeroBlock stats={null} />
+        <HeroBlock />
       </MemoryRouter>,
     );
 

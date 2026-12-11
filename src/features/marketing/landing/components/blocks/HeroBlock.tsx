@@ -4,7 +4,6 @@ import TypewriterText from '@/shared/components/TypewriterText';
 import MarqueeStrip from '@/shared/components/marketing/MarqueeStrip';
 import { BrandGithubIcon } from '@/shared/components/icons';
 import { goToGithubAuth } from '@/core/services/oauth';
-import type { BackendStats } from '@/features/marketing/landing/components/types';
 import {
   LANDING_HERO_COPY,
   LANDING_HERO_LONGEST_PHRASE,
@@ -20,19 +19,12 @@ const MEANING_SEGMENTS = [
 
 const MARQUEE_REPEAT_COUNT = 3;
 
-interface HeroBlockProps {
-  stats: BackendStats | null;
-}
-
 /**
  * HeroBlock — retargeted around the QYVORA tagline ("Train like a hacker,
- * become a hacker") with a typewriter rotation, plus the mission and the
- * 100,000-professionals goal. One statement, one real proof point, one
- * primary CTA and one secondary link.
+ * become a hacker") with a typewriter rotation, the mission, and the
+ * 100,000-professionals goal. One statement and two clear CTAs.
  */
-const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
-  const trained = stats?.stats?.learnersTrained ?? 0;
-
+const HeroBlock: React.FC = () => {
   return (
     <section
       className="relative flex min-h-dvh w-full overflow-hidden bg-canvas"
@@ -86,12 +78,6 @@ const HeroBlock: React.FC<HeroBlockProps> = ({ stats }) => {
             </Button>
           </div>
 
-          {trained > 0 && (
-            <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.12em] text-text-muted" role="text">
-              <span className="font-bold text-text-primary">{`${trained.toLocaleString()}`}</span>
-              {' '}{LANDING_HERO_COPY.trainedLabel}
-            </p>
-          )}
         </div>
       </div>
 
