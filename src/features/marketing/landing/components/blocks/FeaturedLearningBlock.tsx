@@ -14,6 +14,7 @@ import { CtaCard, MediaCard } from '@/shared/components/ui/card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/landing/data/landingContent';
 import cpHeaderArt from '@/assets/backgrounds/cp-header.webp';
+import featuredLearningBand from '@/assets/backgrounds/featured-learning-band.webp';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
 
@@ -75,6 +76,12 @@ const LandingBootcampCard: React.FC<{
 const FeaturedLearningBlock: React.FC = () => {
   return (
     <section className="relative w-full overflow-hidden bg-canvas" data-theme-persist="dark">
+      <img
+        src={featuredLearningBand}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
+      />
       <div className="relative w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
           <SectionHeader

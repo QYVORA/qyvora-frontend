@@ -1,10 +1,10 @@
 # QYVORA Background & Texture
 
-How surfaces, bands, and textures are composed. The system is flat
-terminal-born: page backgrounds come from the token surface ladder and calm
-gradient fades. A small set of **purpose-generated dark background images** backs
-the key marketing regions (landing hero, featured-learning band, page header
-bands, final CTA, auth, 404) — the only place raster art is used.
+How surfaces, bands, and textures are composed. Default cards use the flat
+token surface ladder; the four semantic card tones use restrained accent
+gradients from `src/styles/index.css` to mark visual priority. A curated set of
+**purpose-generated dark background images** backs named regions such as the
+landing hero, featured-learning band, final CTA, auth, and 404.
 
 ## Surface ladder (tokens)
 
@@ -21,6 +21,12 @@ hex blacks:
 - Separator bands: alternate a flat section on `bg-surface` for rhythm
   (landing Path/Proof blocks)
 
+Card priority tones are applied only through shared `Card` variants: `hero`
+for the primary objective or balance, `feature` for a notable feature, `strip`
+for a supporting horizontal panel, and `header` for a section lead. Ordinary
+cards remain flat. Their four gradients are tokenized in `index.css` and use
+only the QYVORA accent blended into the active canvas.
+
 ## Generated background art
 
 A curated set of generated dark scenes lives in `src/assets/backgrounds/` and
@@ -29,12 +35,13 @@ backs high-emphasis marketing regions:
 | Region | Component | Files in `src/assets/backgrounds` |
 |---|---|---|
 | Landing hero (desktop + mobile scene) | `HeroBlock` | `hero-desktop` (left-aligned scene, `hidden lg:block`), `hero-mobile` (portrait, `object-bottom`) |
-| Featured-learning band | `FeaturedLearningBlock` | `featured-learning-band` (subtle squad patrol) |
+| Featured-learning band | `FeaturedLearningBlock` | `featured-learning-band` (subtle squad patrol behind the section heading and card grid) |
 | HPB page header band | `PublicHeroBand` in `BootcampPageTemplate` | official HPB badge, not a generated scene |
 | QOSE page header band | `PublicHeroBand` in `BootcampPageTemplate` | official QOSE badge, not a generated scene |
 | CP page header band | `PublicHeroBand` in `CyberCoinPage` | `cp-header` |
 | Final CTA card (Dobia signs off) | `FinalCtaCard` with `background` | `final-cta-dobia` |
 | Auth hero panel | `AuthHero` | `auth-dobia` (Dobia keeps watch) |
+| Not found | `NotFoundPage` / `SystemStatusPage` | `notfound-dobia` |
 
 **Delivery**: one `.webp` (quality 80) per image is committed; the large `.png`
 sources are gitignored (`src/assets/backgrounds/*.png`) and kept outside the
@@ -68,7 +75,7 @@ actions in one left-aligned stack. The action row is always at the start of the
 content column, never centered in the page. Desktop pages keep the mark and
 description at the left gutter; decorative art never carries content.
 
-Pass `heroArtSrc` for image marks (bootcamp badges, product logos) or `heroArt`
+Pass `heroArtSrc` for image marks (bootcamp logos, product logos) or `heroArt`
 for inline SVG overrides. Do not add generated background art to a public hero.
 
 ## Accent dotted map overlay

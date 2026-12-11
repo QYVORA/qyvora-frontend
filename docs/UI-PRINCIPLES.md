@@ -19,7 +19,7 @@ Source of truth: the code. Before writing UI, read `src/styles/index.css` and ex
 | Text | Near-white `#EEF0EE` primary, 70% secondary, 40% muted. **Never invent new greys.** |
 | Accent | `#06B66F` everywhere. **Never** `#66B870`, never another green. On accent surfaces: `on-accent` (`#000000`) |
 | Typography | Ubuntu 400/500/700 for UI text and headings. JetBrains Mono only for code, paths, IPs, tokens and terminal output. **Never add `font-display` class.** |
-| No AI slop | **Do not add**: purple/indigo gradients, emoji as icons, drop-shadow-on-everything, `shadow-lg`-heavy cards, `max-w-*` page containers, arbitrary `@keyframes`, `backdrop-blur` panels (navbar/menu only), rounded-full gradient buttons, stock section copy |
+| No AI slop | **Do not add**: purple/indigo or page-local gradients (use only the four semantic shared card tones), emoji as icons, drop-shadow-on-everything, `shadow-lg`-heavy cards, `max-w-*` page containers, arbitrary `@keyframes`, `backdrop-blur` panels (navbar/menu only), rounded-full gradient buttons, stock section copy |
 | If not in codebase | If an effect isn't already in `index.css` or an existing component, **do not introduce it** |
 
 ---

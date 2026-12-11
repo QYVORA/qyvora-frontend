@@ -15,9 +15,10 @@ interface SystemStatusPageProps {
   state: SystemStatusKey;
   onRetry?: () => void;
   seo?: boolean;
+  illustration?: string;
 }
 
-const SystemStatusPage: React.FC<SystemStatusPageProps> = ({ state, onRetry, seo = true }) => {
+const SystemStatusPage: React.FC<SystemStatusPageProps> = ({ state, onRetry, seo = true, illustration }) => {
   const titleId = useId();
   const config = SYSTEM_STATUS_CONFIG[state];
   const StatusIcon = config.icon;
@@ -66,7 +67,11 @@ const SystemStatusPage: React.FC<SystemStatusPageProps> = ({ state, onRetry, seo
         />
       )}
       <PublicContainer className="flex min-h-dvh items-center py-24 md:py-28 lg:py-32">
-        <div className="my-auto grid w-full items-center gap-6 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-10 lg:gap-16">
+        <div className={`my-auto grid w-full items-center gap-6 ${
+          illustration
+            ? 'md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,4fr)]'
+            : 'md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]'
+        } md:gap-10 lg:gap-16`}>
           <div className="min-w-0 border-b border-border-subtle pb-6 md:border-b-0 md:border-r md:pb-0 md:pr-8 lg:pr-12">
             <p className={isHttpStatus
               ? 'font-mono text-[clamp(5rem,18vw,15rem)] font-bold leading-[0.82] tracking-[-0.08em] tabular-nums text-text-primary'
@@ -88,6 +93,15 @@ const SystemStatusPage: React.FC<SystemStatusPageProps> = ({ state, onRetry, seo
               {config.secondary && renderAction(config.secondary, false)}
             </div>
           </div>
+          {illustration && (
+            <img
+              src={illustration}
+              alt=""
+              aria-hidden="true"
+              className="mx-auto w-full max-w-xs object-contain md:max-w-none"
+              loading="eager"
+            />
+          )}
         </div>
       </PublicContainer>
     </div>

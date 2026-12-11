@@ -217,7 +217,7 @@ const QoseCoursePage = () => {
                 title={phase.title}
                 description={phase.codename}
                 image={BOOTCAMP_BRANDING.qose.logo}
-                imageAlt={BOOTCAMP_BRANDING.qose.badgeAlt}
+                imageAlt={BOOTCAMP_BRANDING.qose.logoAlt}
                 view="expanded"
                 progress={phase.progress}
                 badgeText={phase.completed ? 'Complete' : 'In progress'}

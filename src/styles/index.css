@@ -1248,7 +1248,7 @@ html[data-animations="off"] * {
    Legacy tokens above remain intact for unmigrated routes; new UI uses the
    tokens in this section only. Rules enforced here:
      - Three surface steps: canvas -> surface -> surface-raised (canvas and surface are pure black).
-     - Green is an action/active/progress/success colour, never decoration.
+     - Green marks actions, active/progress/success states, and the four restrained priority card tones.
      - Visible text never falls below 12px; body copy is readable sans.
      - One standard radius (12px) and one compact-control radius (8px).
      - One subtle raised-overlay elevation; no default card glow/beam.
@@ -1269,12 +1269,28 @@ html[data-animations="off"] * {
   --color-semantic-info:      #38bdf8;
   --color-semantic-success:   #06b66f;
 
-  /* Surfaces are pure black. Gradients resolve to black; use borders and
-     spacing to separate cards instead of accent washes. */
-  --gradient-feature: linear-gradient(#000000, #000000);
-  --gradient-hero: linear-gradient(#000000, #000000);
-  --gradient-strip: linear-gradient(#000000, #000000);
-  --gradient-header: linear-gradient(#000000, #000000);
+  /* Semantic accent gradients distinguish a small number of priority card
+     tones. Default surfaces remain flat; these use only the brand accent. */
+  --gradient-feature: linear-gradient(
+    135deg,
+    var(--color-canvas) 42%,
+    color-mix(in srgb, var(--color-accent) 6%, var(--color-canvas)) 100%
+  );
+  --gradient-hero: radial-gradient(
+    ellipse at 92% 8%,
+    color-mix(in srgb, var(--color-accent) 13%, var(--color-canvas)) 0%,
+    var(--color-canvas) 72%
+  );
+  --gradient-strip: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent) 8%, var(--color-canvas)) 0%,
+    var(--color-canvas) 58%
+  );
+  --gradient-header: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-accent) 9%, var(--color-canvas)) 0%,
+    var(--color-canvas) 100%
+  );
 
   --background-image-gradient-feature: var(--gradient-feature);
   --background-image-gradient-hero: var(--gradient-hero);

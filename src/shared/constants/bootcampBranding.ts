@@ -1,5 +1,8 @@
+import hpbLogo from '@/assets/bootcamp/hpb-logo.webp';
+import qoseLogo from '@/assets/bootcamp/qose-logo.webp';
 import hpbBadge from '@/assets/bootcamp/HPB-badge.webp';
 import qoseBadge from '@/assets/bootcamp/QOSE-badge.webp';
+import hpbCompletionBadge from '@/assets/bootcamp/hpb-completion-badge.webp';
 
 export type BootcampBrandId = 'hpb' | 'qose';
 
@@ -9,15 +12,15 @@ export interface BootcampBrand {
   name: string;
   /** Short expansion used in headings and metadata. */
   acronym: 'HPB' | 'QOSE';
-  /**
-   * The supplied certification badge also serves as the programme identity
-   * mark. Every logo and badge placement resolves through this single asset so
-   * branding never drifts between surfaces.
-   */
+  /** Programme identity mark; use in navigation, cards, and admin context. */
   logo: string;
+  /** Official certification artwork; use for certificates and credential marks. */
   badge: string;
+  /** Completion-specific achievement artwork, when the programme has one. */
+  completionBadge?: string;
   logoAlt: string;
   badgeAlt: string;
+  completionBadgeAlt?: string;
 }
 
 export const BOOTCAMP_BRANDING: Record<BootcampBrandId, BootcampBrand> = {
@@ -25,16 +28,18 @@ export const BOOTCAMP_BRANDING: Record<BootcampBrandId, BootcampBrand> = {
     id: 'hpb',
     name: 'Hacker Protocol Bootcamp',
     acronym: 'HPB',
-    logo: hpbBadge,
+    logo: hpbLogo,
     badge: hpbBadge,
+    completionBadge: hpbCompletionBadge,
     logoAlt: 'Hacker Protocol Bootcamp logo',
     badgeAlt: 'Hacker Protocol Bootcamp certification badge',
+    completionBadgeAlt: 'Hacker Protocol Bootcamp 2026 completion badge',
   },
   qose: {
     id: 'qose',
     name: 'QYVORA Offensive Security Engineer Bootcamp',
     acronym: 'QOSE',
-    logo: qoseBadge,
+    logo: qoseLogo,
     badge: qoseBadge,
     logoAlt: 'QYVORA Offensive Security Engineer Bootcamp logo',
     badgeAlt: 'QOSE Cybersecurity Certified badge',

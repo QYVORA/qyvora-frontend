@@ -11,7 +11,6 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import hpbCoverImg from '@/assets/bootcamp/hpb-cover.webp';
 import { cn } from '@/shared/utils/cn';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -134,11 +133,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
           loading="lazy"
           className={`h-full w-full object-cover ${muted ? 'grayscale brightness-50' : ''} ${imageClassName}`}
           onError={(e) => {
-            const el = e.currentTarget;
-            if (!el.dataset.fallbackApplied) {
-              el.dataset.fallbackApplied = '1';
-              el.src = hpbCoverImg;
-            }
+            e.currentTarget.hidden = true;
           }}
         />
         {imageBadges}

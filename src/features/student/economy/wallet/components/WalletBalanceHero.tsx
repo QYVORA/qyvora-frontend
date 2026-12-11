@@ -21,7 +21,7 @@ export const WalletBalanceHero = ({
   onRetry,
 }: WalletBalanceHeroProps) => {
   return (
-    <Card className="border-accent/20 p-6 sm:p-8">
+    <Card tone="hero" className="p-6 sm:p-8">
       <div className="flex flex-col gap-6">
         {/* Balance Display */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

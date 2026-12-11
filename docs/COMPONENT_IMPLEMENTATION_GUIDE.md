@@ -38,7 +38,7 @@ Rules:
 - Every card is full width inside its grid cell or section.
 - Every card uses `rounded-2xl` and one 1px border on a black surface.
 - Use `p-[var(--app-card-pad)]` for padding.
-- Do not add `shadow-lg`, `shadow-2xl`, glow, gradient washes, or hover scale.
+- Keep ordinary cards flat. Use the shared `Card` tone variants only when their feature/hero/strip/header priority meaning fits; do not hand-roll gradients. Do not add `shadow-lg`, `shadow-2xl`, glow, or hover scale.
 - Do not nest card shells to create hierarchy. Use `CardBody`, `CardHeader`, `CardActions`, and `CardFooter` inside one card.
 - Use `CardEyebrow` for the kicker, `CardTitle` for the heading, and `CardActions` for the footer action row.
 - Keep the body organised: eyebrow, title, description, meta, action. Truncate or clamp variable text.

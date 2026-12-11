@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CreditCard, RefreshCw, Users, Wallet } from 'lucide-react';
+import { CreditCard, RefreshCw, Wallet } from 'lucide-react';
 import { Badge, Button, Card, ErrorState, Select } from '@/shared/components/ui';
 import { StatCard } from '@/shared/components/dashboard/admin';
 import request from '@/core/services/request';
 import { asArray } from '@/shared/utils/safeData';
 import type { QoseAdminPayment, QoseAdminRegistration } from '../../../types/admin.types';
+import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 
 const formatGhs = (amountMinor: number): string =>
   new Intl.NumberFormat('en-GH', {
@@ -133,7 +134,11 @@ const QoseTab = () => {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={<Users className="h-5 w-5 text-text-muted" />} label="Registrations" value={summary.total} />
+        <StatCard
+          icon={<img src={BOOTCAMP_BRANDING.qose.logo} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />}
+          label="Registrations"
+          value={summary.total}
+        />
         <StatCard icon={<CreditCard className="h-5 w-5 text-accent" />} label="Fully paid" value={summary.paid} accent />
         <StatCard icon={<Wallet className="h-5 w-5 text-text-muted" />} label="Collected" value={formatGhs(summary.collected)} />
         <StatCard icon={<Wallet className="h-5 w-5 text-semantic-warning" />} label="Outstanding" value={formatGhs(summary.outstanding)} />

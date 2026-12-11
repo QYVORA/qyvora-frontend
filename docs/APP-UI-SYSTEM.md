@@ -32,8 +32,9 @@ Use only `#000000` backgrounds on v2 surfaces.
 - Separate layers with one 1px border.
 - Use spacing and borders to show hierarchy.
 - Do not use another background color.
-- Do not use tinted fills such as `bg-accent/10` in new UI.
-- Do not use gradient washes, glow, blur panels, or dot-grid backgrounds in new UI.
+- Do not use arbitrary tinted fills such as `bg-accent/10` in new UI.
+- Default cards stay flat. Four semantic card tones are the only gradient exception: `feature` marks an important feature, `hero` marks the primary objective or balance, `strip` marks a supporting horizontal panel, and `header` marks a section's lead panel. Each resolves through the shared gradient tokens below.
+- Do not use page-local gradients, glow, blur panels, or dot-grid backgrounds in new UI.
 - `DottedMapOverlay` is the one approved texture exception. Use it only on the regions listed in `BACKGROUNDS.md`.
 
 Legacy light theme blocks remain in `index.css` for older surfaces. Do not use them for new v2 UI.
@@ -248,7 +249,7 @@ Children must carry `min-w-0` and stack in DOM order. Do not add page-level `xl:
 
 ## Gradient surfaces
 
-Four gradient tokens exist: `--gradient-feature`, `--gradient-hero`, `--gradient-strip`, and `--gradient-header`. They resolve to black in v2. They do not add color. Use them only through existing approved surfaces. Do not hand-roll a gradient or add a new effect.
+Four gradient tokens exist: `--gradient-feature`, `--gradient-hero`, `--gradient-strip`, and `--gradient-header`. They use `--color-accent` blended with the active canvas and are intentionally restrained. Apply them through `Card tone="feature|hero|strip|header"` or an existing approved hero region. Keep ordinary cards flat. Never define a gradient in a page or add another gradient token without updating this system.
 
 ## Learning hero
 
@@ -378,7 +379,7 @@ Give instant feedback for every user action.
 
 ## Motion and effects
 
-Flat by default. No glow, gradient beams, dot-grid washes, hover scale, heavy `shadow-lg`/`shadow-2xl`, or `backdrop-blur` panels. State changes use 1px border and color transitions. Accent text and borders mark the selected item. Respect `prefers-reduced-motion`.
+Flat by default. Semantic card gradients are reserved for the four priority tones. No glow, gradient beams, dot-grid washes, hover scale, heavy `shadow-lg`/`shadow-2xl`, or `backdrop-blur` panels. State changes use 1px border and color transitions. Accent text and borders mark the selected item. Respect `prefers-reduced-motion`.
 
 ## Accessibility
 

@@ -20,8 +20,8 @@ const BootcampBadge: React.FC<BootcampBadgeProps> = ({
 
   return (
     <img
-      src={brand.badge}
-      alt={decorative ? '' : brand.badgeAlt}
+      src={brand.completionBadge ?? brand.badge}
+      alt={decorative ? '' : brand.completionBadgeAlt ?? brand.badgeAlt}
       aria-hidden={decorative || undefined}
       title={brand.name}
       width={96}

@@ -36,7 +36,7 @@ source file.
 | `ReadinessBadge` | `ui/ReadinessBadge.tsx` | Readiness status marker. |
 | `Avatar` | `ui/Avatar.tsx` | User image or identicon. |
 | `Breadcrumb` | `ui/Breadcrumb.tsx` | Location trail. |
-| `Card` | `ui/Card.tsx` | Shared card shell. Use directly only when composing a new shared recipe. |
+| `Card` | `ui/Card.tsx` | Shared card shell. Use directly only when composing a new shared recipe. Optional `tone` variants express priority: `hero` for the primary objective/balance, `feature` for a notable feature, `strip` for supporting horizontal panels, and `header` for a section lead. Default cards stay flat. |
 | `MediaCard` | `ui/card/cards.tsx` | Image, logo, or artwork card. Use `kind="photo"` for covers and `kind="logo"`/`kind="artwork"` for slanted layered marks. |
 | `ContentCard` | `ui/card/cards.tsx` | Text, feature, editorial, or taxonomy card. |
 | `ProfileCard` | `ui/card/cards.tsx` | Team, leader, or person card. |
@@ -111,7 +111,8 @@ source file.
 | `CourseBadge` | `CourseBadge.tsx` | Course SVG badge. |
 | `LabBadge` | `LabBadge.tsx` | Lab SVG badge. |
 | `HpbAvatar` | `HpbAvatar.tsx` | HPB phase avatar. |
-| `BootcampBadge` | `BootcampBadge.tsx` | Bootcamp achievement SVG. |
+| `BootcampBadge` | `BootcampBadge.tsx` | Bootcamp achievement artwork. Uses the HPB completion badge when available, otherwise the certification badge. |
+| `BOOTCAMP_BRANDING` | `src/shared/constants/bootcampBranding.ts` | Programme logo for navigation, cards, and headers; certification badge for certificates; completion badge for earned achievements. Keep these asset roles distinct. |
 | `StreakIcon` | `StreakIcon.tsx` | Streak glyph. |
 | `ChainLogo` | `ChainLogo.tsx` | Chain brand mark. |
 | `Identicon` | `Identicon.tsx` | User identicon fallback. |
