@@ -1,0 +1,309 @@
+{
+  "name": "QYVORA Frontend",
+  "baseUrl": "http://localhost:5173",
+  "generatedAt": "2026-12-11T02:08:51+00:00",
+  "config": ".fdmap/fdmap.config.json",
+  "summary": {
+    "totalCaptures": 14,
+    "ok": 6,
+    "failed": 8,
+    "routes": 7,
+    "viewports": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "captures": [
+    {
+      "route_id": "home",
+      "route_name": "Home",
+      "path": "/",
+      "url": "http://localhost:5173/",
+      "viewport": "desktop",
+      "status": "ok",
+      "screenshot": null,
+      "error": null,
+      "title": ""
+    },
+    {
+      "route_id": "about",
+      "route_name": "About",
+      "path": "/about",
+      "url": "http://localhost:5173/about",
+      "viewport": "desktop",
+      "status": "ok",
+      "screenshot": null,
+      "error": null,
+      "title": "About | QYVORA"
+    },
+    {
+      "route_id": "services",
+      "route_name": "Services",
+      "path": "/services",
+      "url": "http://localhost:5173/services",
+      "viewport": "desktop",
+      "status": "ok",
+      "screenshot": null,
+      "error": null,
+      "title": "Services | QYVORA"
+    },
+    {
+      "route_id": "tools",
+      "route_name": "Tools",
+      "path": "/tools",
+      "url": "http://localhost:5173/tools",
+      "viewport": "desktop",
+      "status": "ok",
+      "screenshot": null,
+      "error": null,
+      "title": "Open-Source Security Tools | QYVORA"
+    },
+    {
+      "route_id": "learn",
+      "route_name": "Learn",
+      "path": "/learn",
+      "url": "http://localhost:5173/learn",
+      "viewport": "desktop",
+      "status": "ok",
+      "screenshot": null,
+      "error": null,
+      "title": "Learn | QYVORA"
+    },
+    {
+      "route_id": "blog",
+      "route_name": "Blog",
+      "path": "/blog",
+      "url": "http://localhost:5173/blog",
+      "viewport": "desktop",
+      "status": "ok",
+      "screenshot": null,
+      "error": null,
+      "title": ""
+    },
+    {
+      "route_id": "contact",
+      "route_name": "Contact",
+      "path": "/contact",
+      "url": "http://localhost:5173/contact",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/contact\nCall log:\n  - navigating to \"http://localhost:5173/contact\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "home",
+      "route_name": "Home",
+      "path": "/",
+      "url": "http://localhost:5173/",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/\nCall log:\n  - navigating to \"http://localhost:5173/\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "about",
+      "route_name": "About",
+      "path": "/about",
+      "url": "http://localhost:5173/about",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/about\nCall log:\n  - navigating to \"http://localhost:5173/about\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "services",
+      "route_name": "Services",
+      "path": "/services",
+      "url": "http://localhost:5173/services",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services\nCall log:\n  - navigating to \"http://localhost:5173/services\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "tools",
+      "route_name": "Tools",
+      "path": "/tools",
+      "url": "http://localhost:5173/tools",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/tools\nCall log:\n  - navigating to \"http://localhost:5173/tools\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "learn",
+      "route_name": "Learn",
+      "path": "/learn",
+      "url": "http://localhost:5173/learn",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn\nCall log:\n  - navigating to \"http://localhost:5173/learn\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "blog",
+      "route_name": "Blog",
+      "path": "/blog",
+      "url": "http://localhost:5173/blog",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/blog\nCall log:\n  - navigating to \"http://localhost:5173/blog\", waiting until \"networkidle\"\n",
+      "title": null
+    },
+    {
+      "route_id": "contact",
+      "route_name": "Contact",
+      "path": "/contact",
+      "url": "http://localhost:5173/contact",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/contact\nCall log:\n  - navigating to \"http://localhost:5173/contact\", waiting until \"networkidle\"\n",
+      "title": null
+    }
+  ],
+  "connections": [
+    {
+      "from": "home",
+      "to": "services",
+      "label": "Services"
+    },
+    {
+      "from": "home",
+      "to": "tools",
+      "label": "Tools"
+    },
+    {
+      "from": "home",
+      "to": "contact",
+      "label": "Contact"
+    },
+    {
+      "from": "about",
+      "to": "home",
+      "label": "/"
+    },
+    {
+      "from": "about",
+      "to": "learn",
+      "label": "/learn"
+    },
+    {
+      "from": "about",
+      "to": "services",
+      "label": "/services"
+    },
+    {
+      "from": "about",
+      "to": "tools",
+      "label": "/tools"
+    },
+    {
+      "from": "about",
+      "to": "blog",
+      "label": "/blog"
+    },
+    {
+      "from": "about",
+      "to": "contact",
+      "label": "/contact"
+    },
+    {
+      "from": "services",
+      "to": "home",
+      "label": "/"
+    },
+    {
+      "from": "services",
+      "to": "learn",
+      "label": "/learn"
+    },
+    {
+      "from": "services",
+      "to": "tools",
+      "label": "/tools"
+    },
+    {
+      "from": "services",
+      "to": "about",
+      "label": "/about"
+    },
+    {
+      "from": "services",
+      "to": "blog",
+      "label": "/blog"
+    },
+    {
+      "from": "services",
+      "to": "contact",
+      "label": "/contact"
+    },
+    {
+      "from": "tools",
+      "to": "home",
+      "label": "/"
+    },
+    {
+      "from": "tools",
+      "to": "learn",
+      "label": "/learn"
+    },
+    {
+      "from": "tools",
+      "to": "services",
+      "label": "/services"
+    },
+    {
+      "from": "tools",
+      "to": "about",
+      "label": "/about"
+    },
+    {
+      "from": "tools",
+      "to": "blog",
+      "label": "/blog"
+    },
+    {
+      "from": "tools",
+      "to": "contact",
+      "label": "/contact"
+    },
+    {
+      "from": "learn",
+      "to": "home",
+      "label": "/"
+    },
+    {
+      "from": "learn",
+      "to": "services",
+      "label": "/services"
+    },
+    {
+      "from": "learn",
+      "to": "tools",
+      "label": "/tools"
+    },
+    {
+      "from": "learn",
+      "to": "about",
+      "label": "/about"
+    },
+    {
+      "from": "learn",
+      "to": "blog",
+      "label": "/blog"
+    },
+    {
+      "from": "learn",
+      "to": "contact",
+      "label": "/contact"
+    }
+  ]
+}

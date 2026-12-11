@@ -1,0 +1,18 @@
+{
+  "name": "QYVORA Frontend",
+  "baseUrl": "http://localhost:5173",
+  "routes": [
+    { "id": "home", "path": "/", "name": "Home" },
+    { "id": "about", "path": "/about", "name": "About" },
+    { "id": "services", "path": "/services", "name": "Services" },
+    { "id": "tools", "path": "/tools", "name": "Tools" },
+    { "id": "learn", "path": "/learn", "name": "Learn" },
+    { "id": "blog", "path": "/blog", "name": "Blog" },
+    { "id": "contact", "path": "/contact", "name": "Contact" }
+  ],
+  "connections": [
+    { "from": "home", "to": "services", "label": "Services" },
+    { "from": "home", "to": "tools", "label": "Tools" },
+    { "from": "home", "to": "contact", "label": "Contact" }
+  ]
+}
