@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { BookOpen, Github, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
-import { Logo, QyvoraMark } from '@/shared/components/brand';
 import { ToolMark } from '@/shared/components/domain';
 import Input from '@/shared/components/ui/Input';
 import { Tooltip } from '@/shared/components/ui/Tooltip';
@@ -20,9 +19,9 @@ import { getToolDoc } from '@/features/marketing/data/tools';
 import { PUBLIC_ROUTES } from '@/shared/config/routes';
 
 const rowBase =
-  'relative flex min-h-[48px] items-center rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+  'relative flex min-h-[48px] items-center rounded-md border border-transparent transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
 const rowIdle = 'text-text-secondary hover:bg-surface-raised hover:text-text-primary';
-const rowActive = 'bg-accent/10 text-accent';
+const rowActive = 'border-border-subtle bg-surface-raised text-text-primary';
 
 const ActiveBar: React.FC = () => (
   <span
@@ -39,10 +38,9 @@ interface DocsSidebarProps {
 /**
  * DocsSidebar — the documentation rail.
  *
- * Mirrors the dashboard sidebar so the two read as the same product: a fixed
- * left rail, a brand header, grouped navigation, a collapsed 76px state, and
- * the same active-row treatment. It replaces the public navbar on documentation
- * routes, so the article column owns the full viewport height.
+ * Documentation-specific tool and section navigation under the shared public
+ * topbar. It keeps a compact fixed desktop rail, but uses the same surface,
+ * typography, borders, radii, and active-state tokens as the public UI.
  *
  * The tool list is the primary navigation. The active tool expands in place to
  * reveal its own sections, which doubles as the "on this page" index — one
@@ -107,30 +105,14 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
     <aside
       aria-label="Documentation"
       className={cn(
-        'chrome-fixed fixed inset-y-0 left-0 z-rail hidden flex-col border-r border-border-subtle bg-canvas',
+        'chrome-fixed fixed bottom-0 left-0 top-[calc(var(--app-topbar-h,80px)+var(--app-safe-top,0px))] z-rail hidden flex-col border-r border-border-subtle bg-canvas',
         'transition-[width] duration-[var(--dur-base)] ease-[var(--ease-smooth)] lg:flex',
         collapsed ? 'w-[76px]' : 'w-[264px]',
       )}
     >
-      {/* Brand */}
-      <div
-        className={cn(
-          'flex h-20 shrink-0 items-center border-b border-border-subtle',
-          collapsed ? 'justify-center px-0' : 'px-5',
-        )}
-      >
-        <Link
-          to="/"
-          aria-label="QYVORA home"
-          className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-          {collapsed ? <QyvoraMark className="h-7 w-7" /> : <Logo size="sm" />}
-        </Link>
-      </div>
-
-      <div className="px-3 pt-3">
+      <div className="px-3 pt-4">
         <NavLink
-          to='/docs'
+          to={PUBLIC_ROUTES.docs}
           end
           aria-label="Documentation home"
           className={({ isActive }) => cn(
@@ -154,7 +136,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Filter tools"
             aria-label="Filter tools"
-            className="min-h-[40px] py-2 text-xs"
+            className="min-h-[48px] py-2 text-sm"
           />
           <p role="status" aria-live="polite" className="sr-only">
             {total} tools shown
@@ -176,9 +158,9 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
         {groups.map(({ domain, tools }) => (
           <section key={domain} className="mb-5 last:mb-0">
             {!collapsed && (
-              <h3 className="type-label mb-1 px-3 uppercase tracking-[0.12em] text-text-tertiary">
+              <p className="text-kicker mb-1 px-3 font-bold uppercase tracking-[0.12em] text-text-tertiary">
                 {TOOL_DOMAIN_LABELS[domain as ToolDomain]}
-              </h3>
+              </p>
             )}
             <ul className="space-y-0.5">
               {tools.map((tool) => {
@@ -215,7 +197,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                       >
                         {isActive && <ActiveBar />}
                         <ToolMark logo={tool.logo} label={tool.displayName} />
-                        <span className="min-w-0 flex-1 truncate text-sm font-black">
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium">
                           {tool.displayName}
                         </span>
                       </NavLink>
@@ -232,10 +214,10 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                                 onClick={jumpTo(section.id)}
                                 aria-current={isCurrent ? 'true' : undefined}
                                 className={cn(
-                                  'flex min-h-[36px] items-center rounded-lg px-2.5 text-xs transition-colors',
+                                  'flex min-h-[44px] items-center rounded-md px-2.5 text-sm transition-colors',
                                   'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
                                   isCurrent
-                                    ? 'font-black text-accent'
+                                    ? 'font-bold text-accent'
                                     : 'text-text-muted hover:bg-surface-raised hover:text-text-primary',
                                 )}
                               >
@@ -266,7 +248,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                   rel="noopener noreferrer"
                   aria-label={`${activeTool.displayName} repository on GitHub`}
                   className={cn(
-                    'flex min-h-[48px] items-center rounded-xl text-text-secondary transition-colors',
+                    'flex min-h-[48px] items-center rounded-md text-text-secondary transition-colors',
                     'hover:bg-surface-raised hover:text-text-primary',
                     'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
                     'h-12 w-12 justify-center',
@@ -281,7 +263,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  'flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-text-secondary transition-colors',
+                  'flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 text-text-secondary transition-colors',
                   'hover:bg-surface-raised hover:text-text-primary',
                   'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
                 )}
@@ -301,7 +283,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ collapsed, onToggleCollapsed 
           aria-expanded={!collapsed}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className={cn(
-            'flex min-h-[48px] w-full items-center rounded-xl text-sm text-text-secondary transition-colors',
+            'flex min-h-[48px] w-full items-center rounded-md text-sm text-text-secondary transition-colors',
             'hover:bg-surface-raised hover:text-text-primary',
             'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
             collapsed ? 'justify-center' : 'gap-3 px-3',

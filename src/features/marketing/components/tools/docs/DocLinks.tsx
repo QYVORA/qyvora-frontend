@@ -36,7 +36,7 @@ const DocLinks: React.FC<DocLinksProps> = ({ items, className }) => {
             className="group flex min-h-[56px] items-center gap-3 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
           >
             <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5 text-sm font-black text-text-primary transition-colors group-hover:text-accent">
+              <span className="flex items-center gap-1.5 text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
                 {item.label}
                 <ArrowUpRight
                   className="h-3.5 w-3.5 shrink-0 text-text-muted transition-colors group-hover:text-accent"

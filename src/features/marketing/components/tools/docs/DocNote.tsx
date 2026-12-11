@@ -43,7 +43,7 @@ const DocNote: React.FC<DocNoteProps> = ({
         />
         <div className="min-w-0 flex-1">
           {title && (
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-text-primary">
+            <p className="text-sm font-bold text-text-primary">
               {title}
             </p>
           )}

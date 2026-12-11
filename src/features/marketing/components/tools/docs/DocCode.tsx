@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import CodeBlock from '@/shared/components/CodeBlock';
+import Button from '@/shared/components/ui/Button';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 import { cn } from '@/shared/utils/cn';
 import type { DocCodeLang } from '@/features/marketing/data/tools/types';
@@ -42,26 +43,29 @@ const DocCode: React.FC<DocCodeProps> = ({
   return (
     <figure className={cn('m-0 min-w-0', className)}>
       {(filename || sourceUrl || copyable) && (
-        <div className="flex min-w-0 items-center justify-between gap-3 rounded-t-xl border border-b-0 border-border/50 bg-bg-elevated px-3 py-1.5">
+        <div className="flex min-w-0 items-center justify-between gap-3 rounded-t-2xl border border-b-0 border-border-subtle bg-canvas px-3 py-1.5">
           <span className="min-w-0 truncate font-mono text-xs text-text-muted">{filename}</span>
           <div className="flex shrink-0 items-center gap-1">
             {sourceUrl && (
-              <a
+              <Button
                 href={sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-md px-2 font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                external
+                variant="ghost"
+                size="sm"
+                icon={<ExternalLink className="h-3 w-3" aria-hidden="true" />}
+                className="min-h-[48px] px-2 text-text-muted"
               >
                 Source
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
+              </Button>
             )}
             {copyable && (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => void copy(code)}
-                aria-label={copied ? 'Copied' : `Copy ${filename ?? 'code'}`}
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-md px-2 font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                ariaLabel={copied ? 'Copied' : `Copy ${filename ?? 'code'}`}
+                className="min-h-[48px] px-2 text-text-muted"
               >
                 {copied ? (
                   <Check className="h-3 w-3" aria-hidden="true" />
@@ -69,7 +73,7 @@ const DocCode: React.FC<DocCodeProps> = ({
                   <Copy className="h-3 w-3" aria-hidden="true" />
                 )}
                 <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>

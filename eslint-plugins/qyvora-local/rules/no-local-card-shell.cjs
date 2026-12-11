@@ -7,6 +7,7 @@ const ALLOWED_PATHS = [
   'src/shared/components/ui/',
 
   // Non-card visual primitives: diagrams, simulation chrome, learning blocks.
+  'src/shared/components/CodeBlock.tsx',
   'src/shared/components/diagrams/',
   'src/features/student/components/simulations/',
   'src/shared/learning/blocks/',

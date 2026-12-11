@@ -2,7 +2,7 @@ import React from 'react';
 import { Download, Github, Library } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import ReadinessBadge from '@/shared/components/ui/ReadinessBadge';
-import DocFacts, { type DocFact } from '@/shared/components/docs/DocFacts';
+import DocFacts, { type DocFact } from '@/features/marketing/components/tools/docs/DocFacts';
 import { openToolInstall, type ToolInstallKey } from '@/features/marketing/components/tools/ToolInstallModal';
 import { TOOL_INSTALL_CONFIG } from '@/features/marketing/components/tools/data/toolInstallConfig';
 import { TOOL_DOMAIN_LABELS, type ToolEntry } from '@/features/marketing/data/tools/registry';
@@ -32,7 +32,7 @@ const DocHeader: React.FC<DocHeaderProps> = ({ tool, summary, facts }) => {
 
   return (
     <header className="pb-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+      <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
         Reference
         <span className="mx-2 text-text-muted" aria-hidden="true">
           /
@@ -57,7 +57,7 @@ const DocHeader: React.FC<DocHeaderProps> = ({ tool, summary, facts }) => {
           </span>
         )}
 
-        <h1 className="min-w-0 text-3xl font-semibold tracking-tight text-text-primary md:text-4xl">
+        <h1 className="type-h1 min-w-0 font-bold tracking-tight text-text-primary">
           {tool.displayName}
         </h1>
       </div>
@@ -66,7 +66,7 @@ const DocHeader: React.FC<DocHeaderProps> = ({ tool, summary, facts }) => {
         <ReadinessBadge status={getToolReadiness(tool.slug)} />
       </div>
 
-      <p className="mt-4 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
+      <p className="mt-4 max-w-prose text-sm leading-7 text-text-secondary md:text-base md:leading-8">
         {summary}
       </p>
 

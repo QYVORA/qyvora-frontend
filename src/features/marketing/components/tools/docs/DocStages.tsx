@@ -30,11 +30,11 @@ const DocStages: React.FC<DocStagesProps> = ({ items, className }) => {
           key={stage.name}
           className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 border-b border-border-subtle py-3.5"
         >
-          <span className="font-mono text-xs font-black tabular-nums text-accent" aria-hidden="true">
+          <span className="text-sm font-bold tabular-nums text-accent" aria-hidden="true">
             {String(index + 1).padStart(2, '0')}
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-black uppercase tracking-wide text-text-primary">
+            <p className="text-sm font-bold text-text-primary">
               {stage.name}
             </p>
             <p className="mt-1 text-sm leading-[1.9] text-text-secondary">{stage.detail}</p>

@@ -61,7 +61,7 @@ const DocPager: React.FC<DocPagerProps> = ({ slug }) => {
           />
           <PagerMark tool={previous} />
           <span className="min-w-0">
-            <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-text-muted">
+            <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">
               Previous
             </span>
             <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
@@ -80,7 +80,7 @@ const DocPager: React.FC<DocPagerProps> = ({ slug }) => {
           className="group flex min-h-[64px] items-center justify-end gap-3 rounded-2xl border border-border/40 px-4 py-3 text-right transition-colors hover:border-accent/50 hover:bg-bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="min-w-0">
-            <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-text-muted">
+            <span className="block text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">
               Next
             </span>
             <span className="block truncate text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
@@ -105,7 +105,7 @@ export default DocPager;
 /** Slim docs footer: a way back to the toolkit and documentation indexes. */
 export const DocColophon: React.FC = () => (
   <footer className="mt-10 flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
-    <p className="font-mono text-xs text-text-muted">
+    <p className="text-sm text-text-muted">
       Part of the{' '}
       <Link
         to="/tools"
@@ -117,7 +117,7 @@ export const DocColophon: React.FC = () => (
     </p>
     <Link
       to={PUBLIC_ROUTES.docs}
-      className="font-mono text-xs text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="text-sm text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       Documentation library
     </Link>

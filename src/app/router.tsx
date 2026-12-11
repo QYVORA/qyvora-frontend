@@ -21,7 +21,7 @@ import BootcampAccessModalHost from '@/features/marketing/components/bootcamp/Bo
 
 
 const PublicShell = lazy(() => import('../shared/layouts/PublicShell'));
-const DocsShell = lazy(() => import('../shared/layouts/DocsShell'));
+const DocsShell = lazy(() => import('../features/marketing/components/tools/docs/DocsShell'));
 const AppShell = lazy(() => import('../features/student/layouts/AppShell'));
 const AdminLayout = lazy(() => import('../features/admin/layouts/AdminLayout'));
 
@@ -309,6 +309,11 @@ export const AppRouter = () => {
           <Route path="/tools/:slug" element={<Wrap scope="Tool"><ToolLandingPage /></Wrap>} />
           <Route path="/about" element={<Wrap scope="About"><AboutPage /></Wrap>} />
           <Route path="/docs" element={<Wrap scope="Documentation Index"><DocsIndexPage /></Wrap>} />
+          <Route element={<DocsShell />}>
+            {TOOLS.map((tool) => (
+              <Route key={tool.slug} path={`/docs/tools/${tool.slug}`} element={<Wrap scope={tool.displayName}>{toolDoc(tool.slug)}</Wrap>} />
+            ))}
+          </Route>
           <Route path="/market" element={<Wrap scope="Market"><MarketPage /></Wrap>} />
           <Route path="/blog" element={<Wrap scope="Blogs"><BlogsPage /></Wrap>} />
           <Route path="/about/team" element={<Wrap scope="Team"><TeamPage /></Wrap>} />
@@ -340,13 +345,6 @@ export const AppRouter = () => {
 
           {/* Public profile route — captures /@handle and legacy /handle */}
           <Route path="/:handle" element={<Wrap scope="Profile"><PublicProfilePage /></Wrap>} />
-        </Route>
-
-        {/* ── Tool documentation routes (docs shell, not the public shell) ─ */}
-        <Route element={<DocsShell />}>
-          {TOOLS.map((tool) => (
-            <Route key={tool.slug} path={`/docs/tools/${tool.slug}`} element={<Wrap scope={tool.displayName}>{toolDoc(tool.slug)}</Wrap>} />
-          ))}
         </Route>
 
         {/* ── Auth routes ───────── */}

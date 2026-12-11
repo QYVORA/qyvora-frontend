@@ -1,3 +1,5 @@
+ARCHIVED. This wireframe describes superseded navigation. Current shell and navigation rules live in `docs/APP-UI-SYSTEM.md` and `docs/ROUTING.md`.
+
 # QYVORA — Full UI Wireframe
 
 **Status:** Current implementation reference  

@@ -22,7 +22,13 @@ vi.mock('@/shared/layouts/PublicShell', async () => {
   return { default: () => <div data-testid="public-shell"><Outlet /></div> };
 });
 
-vi.mock('@/shared/layouts/DocsShell', () => ({ default: () => null }));
+vi.mock('@/features/marketing/components/tools/docs/DocsShell', async () => {
+  const { Outlet } = await import('react-router-dom');
+  return { default: () => <Outlet /> };
+});
+vi.mock('@/features/marketing/components/tools/ToolDocView', () => ({
+  default: ({ doc }: { doc: { slug: string } }) => <div data-testid="tool-doc">{doc.slug}</div>,
+}));
 vi.mock('@/features/student/layouts/AppShell', () => ({ default: () => null }));
 vi.mock('@/features/admin/layouts/AdminLayout', () => ({ default: () => null }));
 
@@ -71,5 +77,14 @@ describe('public profile routes', () => {
     const profile = await screen.findByTestId('public-profile');
     expect(profile).toHaveTextContent(/^handle:alice$/);
     expect(profile).toHaveAttribute('data-needs-redirect', 'true');
+  });
+});
+
+describe('public documentation routes', () => {
+  it('keeps tool docs inside the standard public shell', async () => {
+    renderRoute('/docs/tools/anansi');
+
+    expect(await screen.findByTestId('tool-doc')).toHaveTextContent('anansi');
+    expect(screen.getByTestId('public-shell')).toBeInTheDocument();
   });
 });

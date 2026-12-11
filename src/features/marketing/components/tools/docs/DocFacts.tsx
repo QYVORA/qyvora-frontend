@@ -34,7 +34,7 @@ const DocFacts: React.FC<DocFactsProps> = ({ items, className }) => {
           key={item.label}
           className="flex min-w-0 flex-col gap-0.5 py-3"
         >
-          <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
+          <dt className="text-kicker font-bold uppercase tracking-[0.12em] text-text-muted">
             {item.label}
           </dt>
           <dd

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Copy } from 'lucide-react';
 import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
+import Button from '@/shared/components/ui/Button';
 
 /**
  * CodeBlock — dependency-free syntax highlighting for Go and shell snippets.
@@ -222,26 +223,28 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   const hasHeader = Boolean(filename || badge || copyable);
 
   return (
-    <div data-theme-persist="dark" className={`wc-code min-w-0 max-w-full overflow-hidden rounded-xl border border-border/50 bg-bg ${className ?? ''}`}>
+    <div data-theme-persist="dark" className={`wc-code min-w-0 max-w-full overflow-hidden rounded-2xl border border-border-subtle bg-canvas ${className ?? ''}`}>
       {hasHeader && (
-        <div className="flex items-center justify-between gap-2 border-b border-border/20 bg-bg-elevated px-3 py-2">
+        <div className="flex items-center justify-between gap-2 border-b border-border-subtle bg-canvas px-3 py-2">
           {filename ? (
             <span className="min-w-0 truncate font-mono text-xs text-text-muted">{filename}</span>
           ) : (
             <span />
           )}
           <div className="flex shrink-0 items-center gap-2">
-            {badge && <span className="text-xs font-black uppercase tracking-widest text-accent">{badge}</span>}
+            {badge && <span className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">{badge}</span>}
             {copyable && (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => void copy(code)}
-                aria-label={copied ? 'Copied' : 'Copy command'}
-                className="inline-flex min-h-[48px] items-center gap-1 rounded-md border border-border/20 bg-bg px-3 text-xs font-bold uppercase tracking-normal text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
+                ariaLabel={copied ? 'Copied' : 'Copy command'}
+                className="min-h-[48px] border border-border-subtle px-3 text-sm font-medium text-text-muted"
               >
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                 <span role="status" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>

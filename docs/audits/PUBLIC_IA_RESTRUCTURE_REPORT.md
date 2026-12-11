@@ -1,3 +1,5 @@
+ARCHIVED. This is a point-in-time route restructuring report. Current route and UI ownership live in `docs/ROUTING.md`, `docs/PUBLIC_UI_SYSTEM_AUDIT.md`, and `docs/FRONTEND_STRUCTURE.md`.
+
 # Public IA Restructure Report
 
 Branch: `public-ia-restructure` (from `master`)

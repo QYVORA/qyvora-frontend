@@ -4,7 +4,7 @@ import SEO from '@/shared/components/SEO';
 import DocBlocks from './DocBlocks';
 import DocHeader from './DocHeader';
 import DocPager, { DocColophon } from './DocPager';
-import type { DocFact } from '@/shared/components/docs/DocFacts';
+import type { DocFact } from '@/features/marketing/components/tools/docs/DocFacts';
 import { getToolOrThrow, type ToolEntry } from '@/features/marketing/data/tools/registry';
 import type { ToolDoc } from '@/features/marketing/data/tools/types';
 import { getToolSeo } from '@/shared/seo/toolSeo';
@@ -55,7 +55,7 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
         breadcrumbName={tool.displayName}
       />
 
-      <article className="wc-prose mx-auto w-full px-4 py-10 md:px-6 md:py-14 lg:px-10">
+      <article className="wc-prose mx-auto w-full px-[var(--app-gutter,12px)] py-10 md:py-14">
         <DocHeader tool={tool} summary={doc.summary} facts={factsFor(tool)} />
 
         {doc.sections.map((section) => (
@@ -66,15 +66,15 @@ const ToolDocView: React.FC<ToolDocViewProps> = ({ doc }) => {
           >
             <header className="mb-6">
               {section.kicker && (
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+              <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
                   {section.kicker}
                 </p>
               )}
-              <h2 className="mt-2 text-xl font-semibold tracking-tight text-text-primary md:text-2xl">
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-text-primary md:text-3xl">
                 {section.title}
               </h2>
               {section.description && (
-                <p className="mt-3 max-w-[72ch] text-sm leading-7 text-text-secondary md:text-base md:leading-8">
+                <p className="mt-3 max-w-prose text-sm leading-7 text-text-secondary md:text-base md:leading-8">
                   {section.description}
                 </p>
               )}

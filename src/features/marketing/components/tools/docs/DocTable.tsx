@@ -34,7 +34,7 @@ const DocTable: React.FC<DocTableProps> = ({ columns, rows, caption, className }
                 <th
                   key={column.key}
                   scope="col"
-                  className="whitespace-nowrap px-3 py-2.5 text-left font-mono text-[11px] font-black uppercase tracking-[0.16em] text-text-muted"
+                  className="whitespace-nowrap px-3 py-2.5 text-left text-kicker font-bold uppercase tracking-[0.12em] text-text-muted"
                 >
                   {column.label}
                 </th>
@@ -48,10 +48,10 @@ const DocTable: React.FC<DocTableProps> = ({ columns, rows, caption, className }
                   <td
                     key={column.key}
                     className={cn(
-                      'px-3 py-2.5 text-xs leading-relaxed',
+                      'px-3 py-2.5 text-sm leading-7',
                       column.mono
                         ? 'font-mono text-text-primary'
-                        : 'font-mono text-text-secondary',
+                        : 'text-text-secondary',
                       // First column carries the row identity — keep it tight.
                       columnIndex === 0 && 'whitespace-nowrap text-accent',
                     )}
@@ -65,7 +65,7 @@ const DocTable: React.FC<DocTableProps> = ({ columns, rows, caption, className }
         </table>
       </div>
       {caption && (
-        <p className="mt-2 text-xs font-mono leading-relaxed text-text-muted">{caption}</p>
+        <p className="mt-2 text-sm leading-6 text-text-muted">{caption}</p>
       )}
     </div>
   );

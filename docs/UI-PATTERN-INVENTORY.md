@@ -804,28 +804,14 @@ Admin dialogs use shared `Dialog`, `DialogContent`, and `ConfirmDialog`:
 
 ## 21. Reconciliation additions
 
-### 21a. ToolQuickStart (tool docs, Phase D)
+### 21a. Tool documentation pages
 
-**Implementation**: `src/shared/components/tools/ToolQuickStart.tsx`
-
-The reader-first quickstart used on every `/anansi /toha3ee /sekhmet ...` tool
-page (replaced the fake-terminal + usage-card pairs):
-
-```tsx
-<ToolQuickStart
-  command="sekhmet fuzz --target sim --runs 100000"
-  commandNote="Simulated, deterministic, offline."
-  output={[{ label: 'baseline', text: 'simulation target profiled' }, /* … */]}
-  session={['shaka> assess', 'shaka> exit']}
-  usage={['sekhmet install', 'sekhmet docs']}
-  footer="Fuzz only software you own or have explicit written permission to test."
-/>
-```
-
-- `command` is required; `commandNote` sits under it when the run is simulated.
-- Either `output` (flat `[label] text` lines) or `session` (REPL lines shown
-  verbatim), not both.
-- Built on `CodeBlock` — so it is dark-persisted in light mode.
+The current tool reference pages use `ToolDocView` plus the feature-owned
+documentation shell, navigation, header, and typed block renderers under
+`src/features/marketing/components/tools/`. Shared `CodeBlock`, `Button`, card
+recipes, and the global `PublicShell` provide the site-wide UI contracts. The
+route inventory and detailed component boundaries are in
+[`PUBLIC_UI_SYSTEM_AUDIT.md`](PUBLIC_UI_SYSTEM_AUDIT.md).
 
 ### 21b. PageLoader boot lifecycle (Phase G)
 

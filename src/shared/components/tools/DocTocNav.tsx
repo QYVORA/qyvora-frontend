@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { cn } from '@/shared/utils/cn';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
-import type { ToolDocSectionItem } from './ToolDocPage';
+export interface DocTocSectionItem {
+  id: string;
+  label: string;
+}
 
 interface DocTocNavProps {
-  sections: ToolDocSectionItem[];
+  sections: DocTocSectionItem[];
 }
 
 const DocTocNav: React.FC<DocTocNavProps> = ({ sections }) => {
@@ -58,10 +61,10 @@ const DocTocNav: React.FC<DocTocNavProps> = ({ sections }) => {
               onClick={jumpTo(section.id)}
               aria-current={activeId === section.id ? 'true' : undefined}
               className={cn(
-                'inline-flex min-h-[44px] max-w-full items-center rounded-full border px-4 py-2 text-left text-xs font-medium leading-snug transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                'inline-flex min-h-[48px] max-w-full items-center rounded-md border px-4 py-2 text-left text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 activeId === section.id
-                  ? 'border-accent/40 bg-accent/10 text-accent'
-                  : 'border-border-subtle bg-surface-raised text-text-secondary hover:border-accent/40 hover:text-accent',
+                  ? 'border-accent text-accent'
+                  : 'border-border-subtle bg-canvas text-text-secondary hover:border-accent hover:text-text-primary',
               )}
             >
               {section.label}

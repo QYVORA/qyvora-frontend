@@ -246,7 +246,7 @@ Each layout has different chrome:
 | `AdminLayout` | Admin navigation within forced-dark shell | None | None | Admin dashboard |
 | `AuthFormLayout` | None | None | None | Auth pages (standalone) |
 
-Tool documentation pages render inside `PublicShell` (public navigation + footer + mobile bottom nav); `ToolDocPage` is the reading-material doc shell and clears the navbar itself (`pt-24 md:pt-28 lg:pt-32`).
+Tool documentation routes render inside `PublicShell`, so they use the same `SiteTopbar`, mobile menu, footer, and global overlays as other public pages. The marketing-owned docs shell adds only the tool/section navigation; it does not replace the site navigation.
 
 **Layout padding rules:**
 - Layouts must provide top padding to clear the fixed navbar (`pt-20 md:pt-24`)

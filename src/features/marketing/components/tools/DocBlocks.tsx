@@ -1,15 +1,15 @@
 import React from 'react';
 import { repoFileUrl, type ToolEntry } from '@/features/marketing/data/tools/registry';
 import type { DocBlock } from '@/features/marketing/data/tools/types';
-import DocCode from '@/shared/components/docs/DocCode';
-import DocCommand from '@/shared/components/docs/DocCommand';
-import DocDefinitions from '@/shared/components/docs/DocDefinitions';
-import DocFacts from '@/shared/components/docs/DocFacts';
-import DocLinks from '@/shared/components/docs/DocLinks';
-import DocList from '@/shared/components/docs/DocList';
-import DocNote from '@/shared/components/docs/DocNote';
-import DocStages from '@/shared/components/docs/DocStages';
-import DocTable from '@/shared/components/docs/DocTable';
+import DocCode from '@/features/marketing/components/tools/docs/DocCode';
+import DocCommand from '@/features/marketing/components/tools/docs/DocCommand';
+import DocDefinitions from '@/features/marketing/components/tools/docs/DocDefinitions';
+import DocFacts from '@/features/marketing/components/tools/docs/DocFacts';
+import DocLinks from '@/features/marketing/components/tools/docs/DocLinks';
+import DocList from '@/features/marketing/components/tools/docs/DocList';
+import DocNote from '@/features/marketing/components/tools/docs/DocNote';
+import DocStages from '@/features/marketing/components/tools/docs/DocStages';
+import DocTable from '@/features/marketing/components/tools/docs/DocTable';
 import { cn } from '@/shared/utils/cn';
 
 interface DocBlocksProps {

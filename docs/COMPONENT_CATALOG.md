@@ -320,28 +320,14 @@ Popups are not message surfaces. Use `DialogContent` or `BottomSheet` for decisi
 
 | Component | Path | Intended use |
 |---|---|---|
-| `ToolDocPage` | `tools/ToolDocPage.tsx` | Tool documentation page shell. |
-| `ToolDocHero` | `tools/ToolDocHero.tsx` | Tool documentation hero. |
-| `ToolDocSection` | `tools/ToolDocSection.tsx` | Tool documentation section. |
 | `DocTocNav` | `tools/DocTocNav.tsx` | Tool documentation table of contents. |
-| `ToolQuickStart` | `tools/ToolQuickStart.tsx` | Reader-first tool quickstart. |
 | `ImmersiveToolShell` | `tools/ImmersiveToolShell.tsx` | Immersive tool shell. |
-| `DocsSidebar` | `docs/DocsSidebar.tsx` | Desktop documentation sidebar. |
-| `DocsMobileNav` | `docs/DocsMobileNav.tsx` | Mobile documentation navigation. |
-| `DocList` | `docs/DocList.tsx` | Documentation list. |
-| `DocStages` | `docs/DocStages.tsx` | Stage sequence. |
-| `DocLinks` | `docs/DocLinks.tsx` | Related documentation links. |
-| `DocFacts` | `docs/DocFacts.tsx` | Fact grid. |
-| `DocCode` | `docs/DocCode.tsx` | Documentation code block. |
-| `DocTable` | `docs/DocTable.tsx` | Documentation table. |
-| `DocCommand` | `docs/DocCommand.tsx` | Documentation command block. |
-| `DocDefinitions` | `docs/DocDefinitions.tsx` | Term definitions. |
-| `DocNote` | `docs/DocNote.tsx` | Documentation note. |
-| `DocBlocks` | `src/features/marketing/components/tools/DocBlocks.tsx` | Exhaustive renderer for a section's typed documentation blocks. |
-| `DocHeader` | `src/features/marketing/components/tools/DocHeader.tsx` | Tool documentation heading, actions and registry facts. |
-| `DocPager` | `src/features/marketing/components/tools/DocPager.tsx` | Previous/next tool navigation. |
-| `DocColophon` | `src/features/marketing/components/tools/DocPager.tsx` | Documentation footer with toolkit links. |
-| `ToolDocView` | `src/features/marketing/components/tools/ToolDocView.tsx` | Single renderer for every tool documentation page. |
+| `DocHeader` | `features/marketing/components/tools/DocHeader.tsx` | Tool documentation heading, actions and registry facts. |
+| `DocPager` | `features/marketing/components/tools/DocPager.tsx` | Previous/next tool navigation. |
+| `DocColophon` | `features/marketing/components/tools/DocPager.tsx` | Documentation footer with toolkit links. |
+| `ToolDocView` | `features/marketing/components/tools/ToolDocView.tsx` | Single renderer for every tool documentation page. |
+
+Tool documentation composition is feature-owned, not global shared UI. Its shell, navigation, page renderer, and typed content renderers are reused by the tool documentation routes under `src/features/marketing/components/tools/`; see [Public UI System Audit](PUBLIC_UI_SYSTEM_AUDIT.md) for their responsibility boundaries. `DocTocNav` remains globally shared because legal-document pages use the same generic section-navigation contract.
 
 ## PLANNED components
 
