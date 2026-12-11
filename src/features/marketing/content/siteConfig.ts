@@ -1,20 +1,9 @@
+import { SITE_IDENTITY } from '@/shared/config/siteIdentity';
+
 export const SITE_CONFIG = {
-  brand: {
-    name: 'QYVORA',
-    nameMeaning: 'QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.',
-    description:
-      'Africa’s offensive security platform: bootcamps, labs and enterprise penetration testing, with open-source security tooling built for operators.',
-    /**
-     * Canonical public origin. Single source of truth for every absolute
-     * production URL (canonicals, Open Graph, Twitter, JSON-LD, sitemap).
-     * Never hard-code this string anywhere else — read it from here so a
-     * domain change is a one-line edit.
-     */
-    siteUrl: 'https://qyvora.org',
-  },
+  brand: SITE_IDENTITY.brand,
   contact: {
-    opsEmail: 'qyvorasec@gmail.com',
-    securityDeskEmail: 'qyvorasec@gmail.com',
+    ...SITE_IDENTITY.contact,
     whatsappUrl: 'https://whatsapp.com/channel/0029Vb8Aw6L5EjxzLY6L2m1V',
     whatsappLabel: 'https://whatsapp.com/channel/0029Vb8Aw6L5EjxzLY6L2m1V',
     headquarters: 'Remote',

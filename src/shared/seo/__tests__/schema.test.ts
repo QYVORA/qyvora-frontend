@@ -131,7 +131,7 @@ describe('buildService', () => {
   });
 
   it('omits offers for custom-quotation services', () => {
-    const schema = buildService({ ...svc, price: 'Custom quotation', id: 'bootcamp', badge: 'Training' });
+    const schema = buildService({ ...svc, price: 'Custom quotation', id: 'bootcamp' });
     expect(schema.offers).toBeUndefined();
     expect(schema.serviceType).toBe('Security Training');
   });

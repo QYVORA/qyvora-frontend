@@ -33,7 +33,7 @@ import { SystemStatusRoutePage } from '@/shared/components/system/SystemStatusPa
 import ToolDocView from '@/features/marketing/components/tools/ToolDocView';
 import { getToolDoc } from '@/features/marketing/data/tools';
 import { TOOLS } from '@/features/marketing/data/tools/registry';
-import { resolvePublicRedirect } from '@/shared/config/publicRedirects';
+import { resolvePublicRedirect } from '@/app/publicRedirects';
 
 /**
  * Renders one tool's documentation document. Paths are written out per route

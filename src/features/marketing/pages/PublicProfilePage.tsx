@@ -243,7 +243,7 @@ const PublicProfile: React.FC = () => {
           </div>
         </aside>
 
-        <main className="w-full min-w-0 space-y-6">
+        <div className="w-full min-w-0 space-y-6">
           <section id="profile-section-stats">
             <ProfileMetricsStrip metrics={[
               { icon: <CpLogo className="h-4 w-4" />, value: profile.cp.toLocaleString(), accent: true, label: 'CP' },
@@ -283,7 +283,7 @@ const PublicProfile: React.FC = () => {
               />
             </section>
           )}
-        </main>
+        </div>
       </ProfileLayout>
     </div>
   );

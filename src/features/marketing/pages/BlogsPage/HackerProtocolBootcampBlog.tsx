@@ -4,6 +4,7 @@ import React from 'react';
 import { Globe, Users, Lightbulb, TrendingUp } from 'lucide-react';
 import { IconShield, IconTerminal, IconNetwork, IconTarget } from '@/shared/components/icons';
 import HpbAvatar, { type HpbVariant } from '@/shared/components/HpbAvatar';
+import { Card } from '@/shared/components/ui/Card';
 import { Section, Heading, Body, Highlight } from './shared';
 
 const StatRow = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
@@ -163,9 +164,9 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
 
         <div className="space-y-4 md:space-y-6 my-8 md:my-10">
           {FIVE_PHASES.map((p) => (
-            <div
+            <Card
               key={p.variant}
-              className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border-subtle bg-bg-card flex flex-col sm:flex-row gap-5 md:gap-6 items-start hover:border-accent/50 transition-colors"
+              className="p-4 sm:p-5 md:p-6 flex flex-col sm:flex-row gap-5 md:gap-6 items-start"
             >
               <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden md:h-36 md:w-36">
                 <HpbAvatar variant={p.variant} className="h-full w-auto max-h-full max-w-full" />
@@ -187,7 +188,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
                   {p.desc}
                 </p>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       </Section>
@@ -251,7 +252,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
           Three principles drive everything about the HPB:
         </Body>
         <div className="space-y-6 my-8">
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          <Card className="p-[var(--app-card-pad)]">
             <div className="flex items-start gap-4">
               <IconTarget size={24} className="text-accent mt-1 shrink-0" />
               <div className="min-w-0">
@@ -261,8 +262,8 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
                 </p>
               </div>
             </div>
-          </div>
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          </Card>
+          <Card className="p-[var(--app-card-pad)]">
             <div className="flex items-start gap-4">
               <TrendingUp className="w-6 h-6 text-accent mt-1 shrink-0" />
               <div className="min-w-0">
@@ -272,8 +273,8 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
                 </p>
               </div>
             </div>
-          </div>
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          </Card>
+          <Card className="p-[var(--app-card-pad)]">
             <div className="flex items-start gap-4">
               <Lightbulb className="w-6 h-6 text-accent mt-1 shrink-0" />
               <div className="min-w-0">
@@ -283,7 +284,7 @@ export const HackerProtocolBootcampBlog: React.FC = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </Card>
         </div>
       </Section>
 

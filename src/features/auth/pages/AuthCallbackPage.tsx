@@ -6,6 +6,8 @@ import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import AuthFormLayout from '@/features/auth/layouts/AuthFormLayout';
 import { sanitizeReturnPath } from '@/core/services/oauth';
+import { Card } from '@/shared/components/ui/Card';
+import Button from '@/shared/components/ui/Button';
 
 /**
  * AuthCallbackPage — the landing point after the backend GitHub OAuth callback
@@ -44,36 +46,35 @@ const AuthCallbackPage: React.FC = () => {
   return (
     <AuthFormLayout>
       <SEO title="Signing in" description="Completing GitHub sign-in." noindex />
-      <div
-        role="status"
-        aria-live="polite"
-        className="w-full rounded-xl border border-border-subtle bg-surface p-4 sm:p-5 text-center sm:p-8"
-      >
+      <div role="status" aria-live="polite" className="w-full">
+        <Card className="p-4 text-center sm:p-8">
         {failed ? (
           <>
-            <h1 className="type-h2 mb-2 font-black uppercase tracking-tight text-text-primary">
+            <h1 className="type-h1 mb-2 font-bold text-text-primary">
               Sign-in <span className="text-accent">failed</span>
             </h1>
             <p className="type-body-sm mb-6">
               We could not complete GitHub sign-in. Head back to the login page and try again.
             </p>
-            <button
+            <Button
               type="button"
+              variant="secondary"
               onClick={() => navigate('/login', { replace: true })}
-              className="min-h-[48px] w-full rounded-xl border border-border-subtle px-4 text-sm font-bold text-text-primary transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="w-full"
             >
               Back to login
-            </button>
+            </Button>
           </>
         ) : (
           <>
             <Loader2 className="mx-auto mb-4 h-6 w-6 animate-spin text-accent" aria-hidden="true" />
-            <h1 className="type-h2 mb-2 font-black uppercase tracking-tight text-text-primary">
+            <h1 className="type-h1 mb-2 font-bold text-text-primary">
               Completing <span className="text-accent">sign-in</span>
             </h1>
             <p className="type-body-sm">Hang tight while we finish setting up your session.</p>
           </>
         )}
+        </Card>
       </div>
     </AuthFormLayout>
   );

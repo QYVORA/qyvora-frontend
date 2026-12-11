@@ -4,6 +4,7 @@ import { ShieldCheck } from 'lucide-react';
 import PasswordInput from './PasswordInput';
 import Input from '@/shared/components/ui/Input';
 import Button from '@/shared/components/ui/Button';
+import { Card } from '@/shared/components/ui/Card';
 
 interface ChangePasswordFormProps {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
@@ -19,14 +20,14 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
   token,
 }) => {
   return (
-    <div className="w-full rounded-xl border border-border-subtle bg-surface p-4 sm:p-8">
+    <Card className="w-full p-4 sm:p-8">
       <div className="mb-8">
         <div className="mb-4 flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface-raised text-accent">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </span>
-          <h1 className="type-h2 font-black uppercase tracking-tight text-text-primary">
-            {"Password Change"} <span className="text-accent">{"Required"}</span>
+          <h1 className="type-h1 font-bold text-text-primary">
+            {"Password change required"}
           </h1>
         </div>
         <p className="type-body-sm">{"Your account requires a password change before continuing."}</p>
@@ -51,7 +52,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
           {"Set New Password"}
         </Button>
       </form>
-    </div>
+    </Card>
   );
 };
 

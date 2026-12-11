@@ -12,6 +12,7 @@ import Input from '@/shared/components/ui/Input';
 import Button from '@/shared/components/ui/Button';
 import IconButton from '@/shared/components/ui/IconButton';
 import Select from '@/shared/components/ui/Select';
+import { Card } from '@/shared/components/ui/Card';
 import { goToGithubAuth } from '@/core/services/oauth';
 
 export type AuthMode = 'login' | 'register';
@@ -105,7 +106,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
       <p className="sr-only" aria-live="polite">{formMessage}</p>
 
       {/* Quiet mode toggle */}
-      <div role="group" aria-label={"Choose sign in or register"} className="flex w-full rounded-lg bg-surface-raised p-1">
+      <div role="group" aria-label={"Choose sign in or register"} className="flex w-full rounded-md border border-border-subtle bg-surface p-1">
         {modes.map((m) => {
           const selected = mode === m;
           return (
@@ -115,7 +116,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
               aria-pressed={selected}
               onClick={() => onModeChange(m)}
               className={cn(
-                'inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-bold transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
+                'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-bold transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 selected ? 'bg-accent text-on-accent' : 'text-text-tertiary hover:text-text-primary',
               )}
@@ -133,8 +134,9 @@ const AuthForm: React.FC<AuthFormProps> = ({
             {...panelMotion}
             animate={{ opacity: 1, y: 0 }}
             transition={prefersReduced ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-md border border-border-subtle bg-surface p-4 sm:p-8"
+            className="w-full"
           >
+            <Card className="p-4 sm:p-8">
             <div className="mb-5 md:mb-8">
               <h1 className="type-h2 mb-1 text-text-primary">
                 {"Welcome back,"} <span className="text-accent">{"Operator"}</span>
@@ -176,6 +178,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
                 <OAuthIcons onOAuthClick={handleOAuthClick} />
               </div>
             </form>
+            </Card>
           </motion.div>
         ) : (
           <motion.div
@@ -183,8 +186,9 @@ const AuthForm: React.FC<AuthFormProps> = ({
             {...panelMotion}
             animate={{ opacity: 1, y: 0 }}
             transition={prefersReduced ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-md border border-border-subtle bg-surface p-4 sm:p-8"
+            className="w-full"
           >
+            <Card className="p-4 sm:p-8">
             <div className="mb-5 md:mb-8">
               <h1 className="type-h2 mb-1 text-text-primary">
                 {"Join"} <span className="text-accent">QYVORA</span>
@@ -324,6 +328,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
                 <OAuthIcons onOAuthClick={handleOAuthClick} />
               </div>
             </form>
+            </Card>
           </motion.div>
         )}
       </AnimatePresence>

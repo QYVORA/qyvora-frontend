@@ -22,7 +22,7 @@ describe('QYVORA name meaning', () => {
 
   it('keeps the canonical phrase in public text sources', () => {
     const sources = [
-      'src/features/marketing/content/siteConfig.ts',
+      'src/shared/config/siteIdentity.ts',
       'docs/PUBLIC_PAGE_CONTRACT.md',
       'docs/MARKETING_MAP.md',
       'docs/SEO.md',
@@ -57,7 +57,7 @@ describe('QYVORA name meaning', () => {
 
     for (const source of sources) {
       expect(readFileSync(resolve(process.cwd(), source), 'utf8'), source).toContain(
-        'SITE_CONFIG.brand.nameMeaning',
+        'SITE_IDENTITY.brand.nameMeaning',
       );
     }
   });

@@ -10,13 +10,10 @@ export { default as ModuleHeader } from './ModuleHeader';
 export { default as PortfolioLink, sanitizePortfolioUrl, formatUrlHost } from './PortfolioLink';
 export { default as ProfileAvatar } from './ProfileAvatar';
 export { default as ProfileCPBalance } from './ProfileCPBalance';
-export { default as ProfileEditForm } from './ProfileEditForm';
 export { default as ProfileEmptyState } from './ProfileEmptyState';
-export { default as ProfileHeader } from './ProfileHeader';
 export { default as ProfileIdentityBlock } from './ProfileIdentityBlock';
 export { default as ProfileMetricsStrip } from './ProfileMetricsStrip';
 export { default as ProfileRank } from './ProfileRank';
-export { default as ProfileVisibilityControls } from './ProfileVisibilityControls';
 export {
   default as RankInsignia,
   RANK_TIERS,

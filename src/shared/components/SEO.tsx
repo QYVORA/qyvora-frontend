@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { SITE_CONFIG } from '../../features/marketing/content/siteConfig';
+import { SITE_IDENTITY } from '@/shared/config/siteIdentity';
 import {
   buildOrganization,
   buildWebSite,
@@ -46,10 +46,10 @@ const SEO: React.FC<SEOProps> = ({
   noindex,
 }) => {
   const location = useLocation();
-  const siteUrl = SITE_CONFIG.brand.siteUrl; 
-  const defaultTitle = SITE_CONFIG.brand.name;
+  const siteUrl = SITE_IDENTITY.brand.siteUrl;
+  const defaultTitle = SITE_IDENTITY.brand.name;
   const seoTitle = pageTitle(title);
-  const seoDescription = description || SITE_CONFIG.brand.description;
+  const seoDescription = description || SITE_IDENTITY.brand.description;
   
   const imagePath = image || ogImageSrc;
   const seoImage = imagePath.startsWith('http') 
@@ -68,7 +68,7 @@ const SEO: React.FC<SEOProps> = ({
   const breadcrumbSchema = crumbs ? buildBreadcrumbList(crumbs) : null;
 
   // Enhanced WebPage schema with social media links and tool information
-  const allSocialProfiles = SITE_CONFIG.social.map(s => s.href);
+  const allSocialProfiles = SITE_IDENTITY.social.map(s => s.href);
   
   // Check if this is a tool page and build enhanced schema
   const isToolPage = location.pathname.startsWith('/') && 
@@ -174,11 +174,11 @@ const SEO: React.FC<SEOProps> = ({
 
       <meta name="author" content="QYVORA" />
       <meta name="application-name" content="QYVORA" />
-      <meta name="qyvora:name-meaning" content={SITE_CONFIG.brand.nameMeaning} />
+      <meta name="qyvora:name-meaning" content={SITE_IDENTITY.brand.nameMeaning} />
       <meta name="apple-mobile-web-app-title" content="QYVORA" />
 
       {/* Additional social media meta tags for enhanced discovery */}
-      {SITE_CONFIG.social.map((social) => (
+      {SITE_IDENTITY.social.map((social) => (
         <link key={social.key} rel="me" href={social.href} />
       ))}
 
@@ -188,7 +188,7 @@ const SEO: React.FC<SEOProps> = ({
           <meta property="og:type" content="website" />
           <meta name="keywords" content={`${currentTool.name}, cybersecurity tool, penetration testing, security assessment, ${currentTool.domain}, offensive security, QYVORA`} />
           <link rel="alternate" type="application/json+oembed" href={`${siteUrl}/oembed?url=${encodeURIComponent(seoCanonical)}`} />
-          <meta property="article:author" content={SITE_CONFIG.contact.opsEmail} />
+          <meta property="article:author" content={SITE_IDENTITY.contact.opsEmail} />
           <meta name="github:repo" content={currentTool.repo} />
           <meta name="github:url" content={currentTool.github} />
         </>

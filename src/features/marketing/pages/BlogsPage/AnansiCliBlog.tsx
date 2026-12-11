@@ -3,6 +3,7 @@ import OutputBlock from '@/shared/components/blog/OutputBlock';
 import React from 'react';
 import { Globe, FileCode } from 'lucide-react';
 import { IconSearch, IconLock, IconShield, IconWarning, IconCheck } from '@/shared/components/icons';
+import { Card } from '@/shared/components/ui/Card';
 import { Section, Body, TerminalBlock, Heading, Highlight, PhaseCard } from './shared';
 
 export const AnansiCliBlog: React.FC = () => {
@@ -29,24 +30,24 @@ export const AnansiCliBlog: React.FC = () => {
         </Body>
 
         <div className="space-y-6 my-8">
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          <Card className="p-[var(--app-card-pad)]">
             <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">1. Single Binary, Zero Friction</h3>
             <p className="text-sm font-sans text-text-secondary leading-[2]">
               You should not need a package manager, a runtime, or a cloud account to run recon. Download one binary, chmod it, and run it. That's it. Go makes this possible. Anansi is compiled to a static binary with <Highlight>zero runtime dependencies</Highlight>.
             </p>
-          </div>
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          </Card>
+          <Card className="p-[var(--app-card-pad)]">
             <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">2. Signal Over Noise</h3>
             <p className="text-sm font-sans text-text-secondary leading-[2]">
               Most recon tools dump everything at you and let you figure out what matters. Anansi flips that: by default, it <Highlight>only shows what it finds</Highlight>. If a subdomain is dead, it's hidden. If a path returns 404, it's suppressed. You get a clean terminal with <Highlight>actionable intelligence</Highlight> and nothing else.
             </p>
-          </div>
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          </Card>
+          <Card className="p-[var(--app-card-pad)]">
             <h3 className="text-base md:text-lg font-bold uppercase tracking-wider mb-2 text-text-primary break-words">3. Pipeline, Not Point Tool</h3>
             <p className="text-sm font-sans text-text-secondary leading-[2]">
               Recon is not a single step, it's a <Highlight>pipeline</Highlight>. You discover subdomains, probe for live hosts, check TLS configs, audit headers, find exposed paths, and check for takeovers. Anansi runs this entire pipeline in one command, passing data between phases automatically.
             </p>
-          </div>
+          </Card>
         </div>
       </Section>
 

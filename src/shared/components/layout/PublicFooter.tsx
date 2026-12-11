@@ -4,7 +4,7 @@ import { Logo } from '@/shared/components/brand';
 import { IconArrowRight, IconMail } from '@/shared/components/icons';
 import PwaInstallButton from '@/shared/components/ui/PwaInstallButton';
 import Button from '@/shared/components/ui/Button';
-import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
+import { SITE_IDENTITY } from '@/shared/config/siteIdentity';
 import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/shared/config/routes';
 import { SOCIAL_LINKS } from './socialLinks';
 import { PUBLIC_FOOTER_COLUMNS, PUBLIC_LEGAL_LINKS } from './publicNav';
@@ -82,11 +82,11 @@ const PublicFooter: React.FC = React.memo(() => {
                 className="justify-start"
               />
               <a
-                href={`mailto:${SITE_CONFIG.contact.opsEmail}`}
+                href={`mailto:${SITE_IDENTITY.contact.opsEmail}`}
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-type-body text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <IconMail size={14} aria-hidden="true" />
-                {SITE_CONFIG.contact.opsEmail}
+                {SITE_IDENTITY.contact.opsEmail}
               </a>
             </div>
           </div>
@@ -94,13 +94,13 @@ const PublicFooter: React.FC = React.memo(() => {
           <div className="order-1 flex flex-col items-start lg:order-2">
             <Link
               to={PUBLIC_ROUTES.home}
-              aria-label={SITE_CONFIG.brand.name}
+              aria-label={SITE_IDENTITY.brand.name}
               className="inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Logo size="md" />
             </Link>
             <p className="mt-4 max-w-[234px] text-body-sm">
-              {SITE_CONFIG.brand.nameMeaning}
+              {SITE_IDENTITY.brand.nameMeaning}
             </p>
           </div>
         </div>

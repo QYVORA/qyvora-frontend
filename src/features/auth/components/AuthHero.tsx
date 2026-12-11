@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Terminal, Shield, Trophy } from 'lucide-react';
 import authDobiaBg from '@/assets/backgrounds/auth-dobia.webp';
-import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
+import { SITE_IDENTITY } from '@/shared/config/siteIdentity';
 
 const authBullets = [
   { icon: Terminal, text: 'Hands-on penetration testing labs' },
@@ -35,10 +35,10 @@ const AuthHero: React.FC = () => {
 
       <div className="relative flex w-full flex-1 flex-col justify-center px-3 py-16 md:px-4 lg:px-6">
         <div className="w-full max-w-xl">
-          <p className="type-display mb-6 font-black uppercase tracking-tight text-text-primary">
+          <h1 className="type-h1 mb-6 font-bold text-text-primary">
             {"Welcome to"} <span className="text-accent">QYVORA</span>
-          </p>
-          <p className="type-body mt-2 max-w-xl">{SITE_CONFIG.brand.nameMeaning}</p>
+          </h1>
+          <p className="type-body mt-2 max-w-xl">{SITE_IDENTITY.brand.nameMeaning}</p>
           <p className="type-body mt-1 max-w-xl text-text-secondary">{"Building a strong cybersecurity ecosystem in Africa."}</p>
 
           <ul className="mt-10 grid gap-4">

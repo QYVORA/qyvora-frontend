@@ -1,6 +1,7 @@
 import React from 'react';
 import { Cpu, Brain, Globe, Users, TrendingUp, Zap, Lightbulb, Rocket, Cloud } from 'lucide-react';
 import { IconShield, IconWarning } from '@/shared/components/icons';
+import { Card } from '@/shared/components/ui/Card';
 import { Section, Heading, SubHeading, Body, Highlight, FeatureCard, PhaseCard, BulletList, CTA, InlineDiagram, Divider } from './shared';
 
 export const FutureCybersecurityAfricaBlog: React.FC = () => {
@@ -27,7 +28,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
         </Body>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          <Card className="p-[var(--app-card-pad)]">
             <div className="flex items-center gap-3 mb-4">
               <IconWarning size={20} className="text-danger" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Attacker Advantage</h3>
@@ -38,8 +39,8 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
               <li className="flex items-start gap-2">• Deepfake audio and video for social engineering</li>
               <li className="flex items-start gap-2">• Adaptive malware that evades signature detection</li>
             </ul>
-          </div>
-          <div className="p-[var(--app-card-pad)] rounded-2xl border border-border-subtle bg-surface">
+          </Card>
+          <Card className="p-[var(--app-card-pad)]">
             <div className="flex items-center gap-3 mb-4">
               <IconShield size={20} className="text-accent" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">Defender Advantage</h3>
@@ -50,7 +51,7 @@ export const FutureCybersecurityAfricaBlog: React.FC = () => {
               <li className="flex items-start gap-2">• Automated incident response at machine speed</li>
               <li className="flex items-start gap-2">• Predictive threat modelling from global telemetry</li>
             </ul>
-          </div>
+          </Card>
         </div>
 
         <Body>

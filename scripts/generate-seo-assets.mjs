@@ -6,58 +6,67 @@ import ts from 'typescript';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const fromRoot = (relativePath) => resolve(root, relativePath);
 
-const configPath = fromRoot('src/features/marketing/content/siteConfig.ts');
-const configSource = ts.createSourceFile(
-  configPath,
-  readFileSync(configPath, 'utf8'),
-  ts.ScriptTarget.Latest,
-  true,
-);
+const readSource = (relativePath) => {
+  const sourcePath = fromRoot(relativePath);
+  return ts.createSourceFile(
+    sourcePath,
+    readFileSync(sourcePath, 'utf8'),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+};
 
-const configObject = () => {
-  const declaration = configSource.statements
+const configSource = readSource('src/features/marketing/content/siteConfig.ts');
+const identitySource = readSource('src/shared/config/siteIdentity.ts');
+
+const exportedObject = (source, name) => {
+  const declaration = source.statements
     .filter(ts.isVariableStatement)
     .flatMap((statement) => Array.from(statement.declarationList.declarations))
-    .find((item) => item.name.getText(configSource) === 'SITE_CONFIG');
+    .find((item) => item.name.getText(source) === name);
 
   let initializer = declaration?.initializer;
-  if (initializer && ts.isAsExpression(initializer)) initializer = initializer.expression;
+  while (initializer && (ts.isAsExpression(initializer) || ts.isSatisfiesExpression(initializer))) {
+    initializer = initializer.expression;
+  }
   if (!initializer || !ts.isObjectLiteralExpression(initializer)) {
-    throw new Error('SITE_CONFIG object literal not found in siteConfig.ts');
+    throw new Error(`${name} object literal not found`);
   }
   return initializer;
 };
 
-const propertyOf = (object, name) => {
+const propertyOf = (source, object, name) => {
   const property = object.properties.find(
-    (item) => ts.isPropertyAssignment(item) && item.name.getText(configSource) === name,
+    (item) => ts.isPropertyAssignment(item) && item.name.getText(source) === name,
   );
-  if (!property) throw new Error(`SITE_CONFIG.${name} not found`);
+  if (!property) throw new Error(`${name} not found`);
   return property.initializer;
 };
 
-const textOf = (object, name) => {
-  const value = propertyOf(object, name);
-  if (!ts.isStringLiteral(value)) throw new Error(`SITE_CONFIG.${name} is not a string literal`);
+const textOf = (source, object, name) => {
+  const value = propertyOf(source, object, name);
+  if (!ts.isStringLiteral(value)) throw new Error(`${name} is not a string literal`);
   return value.text;
 };
 
-const objectOf = (object, name) => {
-  const value = propertyOf(object, name);
-  if (!ts.isObjectLiteralExpression(value)) throw new Error(`SITE_CONFIG.${name} is not an object`);
+const objectOf = (source, object, name) => {
+  const value = propertyOf(source, object, name);
+  if (!ts.isObjectLiteralExpression(value)) throw new Error(`${name} is not an object`);
   return value;
 };
 
-const config = configObject();
-const brand = objectOf(config, 'brand');
-const contact = objectOf(config, 'contact');
+const config = exportedObject(configSource, 'SITE_CONFIG');
+const identity = exportedObject(identitySource, 'SITE_IDENTITY');
+const brand = objectOf(identitySource, identity, 'brand');
+const identityContact = objectOf(identitySource, identity, 'contact');
+const contact = objectOf(configSource, config, 'contact');
 
-const brandName = textOf(brand, 'name');
-const nameMeaning = textOf(brand, 'nameMeaning');
-const description = textOf(brand, 'description');
-const siteUrl = textOf(brand, 'siteUrl').replace(/\/$/, '');
-const opsEmail = textOf(contact, 'opsEmail');
-const headquarters = textOf(contact, 'headquarters');
+const brandName = textOf(identitySource, brand, 'name');
+const nameMeaning = textOf(identitySource, brand, 'nameMeaning');
+const description = textOf(identitySource, brand, 'description');
+const siteUrl = textOf(identitySource, brand, 'siteUrl').replace(/\/$/, '');
+const opsEmail = textOf(identitySource, identityContact, 'opsEmail');
+const headquarters = textOf(configSource, contact, 'headquarters');
 
 const manifestPath = fromRoot('src/shared/config/indexableRoutes.json');
 const routes = JSON.parse(readFileSync(manifestPath, 'utf8'));

@@ -87,6 +87,12 @@ Other shared ownership:
 - API reads/writes go through `request` and have response schemas, as described in [API Integration](API_INTEGRATION.md) and `AGENTS.md`.
 - Do not create compatibility re-export files unless existing external imports require a migration bridge; update callers and remove dead bridges only after reference checks.
 
+### Enforced ownership boundary
+
+`qyvora-local/no-feature-imports-from-shared` runs as an error in the root ESLint configuration. It prevents `src/shared` and `src/core` production modules from importing feature modules, including static imports, re-exports, and literal dynamic imports. Test files are exempt so tests can exercise integration contracts. Legacy dependencies are recorded as exact source-file/import pairs in the rule; do not add an exception to silence a finding until the owning domain and runtime behavior have been inspected. Prefer moving neutral identity/config/types to `shared` or `core`, or moving feature behavior to an explicit feature-owned adapter. Remove each exception when its dependency is migrated.
+
+The current exact exception list is temporary debt, not an approved target architecture. Its remaining clusters are tool-specific SEO enrichment, public navigation/product catalogs, student learning metadata consumed by shared renderers/utilities, and terminal/lab composition consumed by shared learning layouts. Keep a narrow list and review it when changing any listed file. The rule has focused regression tests in `eslint-plugins/qyvora-local/tests/` and is run by `npm test`.
+
 ## Documentation ownership
 
 - `docs/README.md` is the current documentation index and reading order.
@@ -99,11 +105,10 @@ Other shared ownership:
 
 ## Current migration note
 
-Some older files still use broad `features/<domain>/components` or `pages` groupings. A source scan before the final boundary fixes found 48 imports from `src/shared`/`src/core` into feature modules (including test imports); main remaining clusters are:
+Feature folders still have some broad `components` and `pages` groupings. New capability work should follow the feature-placement rules above, and existing groups should be reorganized when a concrete ownership or discoverability issue is found rather than mechanically moving files.
 
-- `shared/seo`, public navigation/footer, and redirect config consume marketing route/product catalogs.
-- `shared/learning`, achievement constants, and breadcrumb/curriculum utilities consume student learning data and types.
-- Auth-only `AuthFormLayout` has been moved to `features/auth/layouts`.
-- Session-wide terminal cleanup has been moved behind `core/services/terminalStorage`; terminal-specific read/write helpers stay in the student terminal module.
+The source boundary is now enforced by ESLint with exact legacy exceptions. Redirect configuration was moved into `src/app/publicRedirects.ts`, where route composition belongs. Brand identity used by shared metadata and global chrome lives in `src/shared/config/siteIdentity.ts`; marketing-only contact-page copy remains in marketing configuration. Schema builders use shared structural input contracts, so their core helpers no longer depend on feature types.
 
-Before moving the remaining clusters, settle ownership: public site catalogs may need a dedicated content/config owner; learning data shared by student routes and generic renderers needs an explicit learning-domain API. These decisions are recorded rather than guessed because they change who owns domain data. Re-run the import scan after each migration. The recent dashboard, economy/wallet, profile, settings, landing, admin dashboard, auth layout, terminal storage boundary, and OAuth service placements are examples of completed structure work, not evidence that the entire tree has been migrated.
+Remaining exceptions are intentionally not bulk-migrated: tool SEO enrichment reads the marketing tool registry; public navigation reads marketing product/tool registries; shared learning renderers and helpers consume student-owned learning data; and walkthrough layout composes student terminal/lab behavior. These are behavior-bearing dependencies. Before removing an exception, define a feature-owned adapter or a stable domain-neutral contract, update all consumers, and validate route output. The rule’s exact allowlist is the authoritative live inventory; this paragraph records the groups and rationale, not a second list that can drift.
+
+Session-wide terminal cleanup is behind `core/services/terminalStorage`; terminal-specific read/write helpers remain in the student terminal module. Dashboard, economy/wallet, profile, settings, landing, admin dashboard, auth layout, and OAuth placements are ongoing structure examples, not evidence that every legacy folder has been migrated.

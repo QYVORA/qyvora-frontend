@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Mail, ArrowLeft } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { Mail } from 'lucide-react';
 import { useAuth, MustChangePasswordError } from '../../../core/contexts/AuthContext';
 import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
@@ -163,65 +163,50 @@ const LoginPage: React.FC = () => {
     }
   };
 
-  // Admin login gets the old simplified layout
+  // Admin login keeps its dedicated form and redirect rules inside the shared auth layout.
   if (isAdminLoginRoute) {
     return (
-      <>
+      <AuthFormLayout>
         <SEO title="Admin Login" description="Sign in to QYVORA admin workspace." noindex />
-        <div className="min-h-dvh flex items-center justify-center bg-canvas px-3 py-8 md:px-4 lg:px-6" data-theme-persist="dark">
-          <div className="w-full max-w-lg">
-            <div className="mb-3 flex justify-center">
-              <Link
-                to="/"
-                className="inline-flex min-h-[44px] items-center gap-2 px-4 text-sm font-bold text-text-secondary transition-colors hover:text-text-primary"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                {"Back to Home"}
-              </Link>
-            </div>
-            <p className="sr-only" aria-live="polite">{formMessage}</p>
-            <Card className="p-4 sm:p-8">
-              <div className="mb-8">
-                <h1 className="text-3xl md:text-4xl mb-1 font-black uppercase tracking-tight text-text-primary">
-                  {"Workspace"} <span className="text-accent">{"Access"}</span>
-                </h1>
-                <p className="type-body-sm">{"Enter your credentials to continue."}</p>
-              </div>
-
-            <form className="space-y-5" onSubmit={handleLoginSubmit} noValidate>
-                <div className="space-y-2">
-                  <label htmlFor="login-email" className="type-label mb-2 block uppercase tracking-[0.12em] text-text-tertiary">{"Email"}</label>
-                  <Input
-                      id="login-email"
-                      type="email"
-                      name="email"
-                      required
-                      autoComplete="email"
-                      inputMode="email"
-                      placeholder={"operator@qyvora.africa"}
-                      icon={<Mail className="h-4 w-4 lg:h-5 lg:w-5" />}
-                    />
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="login-password" className="type-label mb-2 block uppercase tracking-[0.12em] text-text-tertiary">{"Password"}</label>
-                  <PasswordInput
-                    id="login-password"
-                    name="password"
-                    autoComplete="current-password"
-                    shake={shakePassword}
-                    onAnimationEnd={() => setShakePassword(false)}
-                  />
-                </div>
-
-                <Button type="submit" size="lg" className="w-full" disabled={isLoading} loading={isLoading}>
-                  {"Sign In"}
-                </Button>
-              </form>
-            </Card>
+        <p className="sr-only" aria-live="polite">{formMessage}</p>
+        <Card className="p-4 sm:p-8">
+          <div className="mb-8">
+            <h1 className="type-h1 mb-1 font-bold text-text-primary">Admin sign in</h1>
+            <p className="type-body-sm">{"Enter your credentials to continue."}</p>
           </div>
-        </div>
-      </>
+
+          <form className="space-y-5" onSubmit={handleLoginSubmit} noValidate>
+            <div className="space-y-2">
+              <label htmlFor="login-email" className="type-label mb-2 block uppercase tracking-[0.12em] text-text-tertiary">{"Email"}</label>
+              <Input
+                id="login-email"
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                inputMode="email"
+                placeholder={"operator@qyvora.africa"}
+                icon={<Mail className="h-4 w-4 lg:h-5 lg:w-5" />}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="login-password" className="type-label mb-2 block uppercase tracking-[0.12em] text-text-tertiary">{"Password"}</label>
+              <PasswordInput
+                id="login-password"
+                name="password"
+                autoComplete="current-password"
+                shake={shakePassword}
+                onAnimationEnd={() => setShakePassword(false)}
+              />
+            </div>
+
+            <Button type="submit" size="lg" className="w-full" disabled={isLoading} loading={isLoading}>
+              {"Sign In"}
+            </Button>
+          </form>
+        </Card>
+      </AuthFormLayout>
     );
   }
 

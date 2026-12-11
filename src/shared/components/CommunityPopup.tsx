@@ -3,7 +3,7 @@ import Button from '@/shared/components/ui/Button';
 import InlineCard from '@/shared/components/ui/InlineCard';
 import { QyvoraMark } from '@/shared/components/brand/QyvoraMark';
 import BrandWhatsAppIcon from './icons/BrandWhatsAppIcon';
-import { SITE_CONFIG } from '../../features/marketing/content/siteConfig';
+import { SITE_IDENTITY } from '@/shared/config/siteIdentity';
 import { useAuth } from '../../core/contexts/AuthContext';
 
 const COMMUNITY_CLOSE_KEY = 'qyvora_community_dismissed';
@@ -73,7 +73,7 @@ const CommunityPopup: React.FC = () => {
   if (authed || closed || joined || !engaged) return null;
 
   const whatsappHref =
-    SITE_CONFIG.social.find((s) => s.key === 'whatsapp')?.href ||
+    SITE_IDENTITY.social.find((s) => s.key === 'whatsapp')?.href ||
     'https://whatsapp.com/channel/0029Vb8Aw6L5EjxzLY6L2m1V';
 
   return (

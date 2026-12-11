@@ -1,21 +1,19 @@
-import { SITE_CONFIG } from '@/features/marketing/content/siteConfig';
-import type { ServiceConfig } from '@/features/marketing/content/servicesConfig';
-import type { Course } from '@/features/student/data/courses/courseStructure';
+import { SITE_IDENTITY } from '@/shared/config/siteIdentity';
 
 /**
  * Centralized JSON-LD structured data builders for QYVORA.
  *
  * Every builder is a pure function — no DOM access, no side effects — so the
  * output is safe to serialize both at build time (prerender) and at runtime.
- * SITE_CONFIG is the single source of truth for brand, URL, and social profiles.
+ * SITE_IDENTITY is the single source of truth for brand, URL, and social profiles.
  */
 
-export const SITE_URL = SITE_CONFIG.brand.siteUrl;
+export const SITE_URL = SITE_IDENTITY.brand.siteUrl;
 
-export const SITE_NAME = SITE_CONFIG.brand.name;
+export const SITE_NAME = SITE_IDENTITY.brand.name;
 
 /** All social profiles including community channels for comprehensive SEO coverage */
-const ALL_SOCIAL_PROFILES = SITE_CONFIG.social.map(s => s.href);
+const ALL_SOCIAL_PROFILES = SITE_IDENTITY.social.map(s => s.href);
 
 /** Public QYVORA properties for primary structured data (excludes WhatsApp community invite) */
 const REAL_SOCIAL_PROFILES = new Set(['x', 'linkedin', 'github', 'youtube', 'medium', 'devto', 'tiktok']);
@@ -33,23 +31,23 @@ function organizationNode() {
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.png`,
-    description: SITE_CONFIG.brand.description,
-    email: SITE_CONFIG.contact.opsEmail,
+    description: SITE_IDENTITY.brand.description,
+    email: SITE_IDENTITY.contact.opsEmail,
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        email: SITE_CONFIG.contact.opsEmail,
+        email: SITE_IDENTITY.contact.opsEmail,
         contactType: 'customer support',
         availableLanguage: ['en'],
       },
       {
         '@type': 'ContactPoint',
-        email: SITE_CONFIG.contact.securityDeskEmail,
+        email: SITE_IDENTITY.contact.securityDeskEmail,
         contactType: 'security',
         availableLanguage: ['en'],
       }
     ],
-    sameAs: SITE_CONFIG.social
+    sameAs: SITE_IDENTITY.social
       .filter((s) => REAL_SOCIAL_PROFILES.has(s.key))
       .map((s) => s.href),
     // Additional rich organization data
@@ -78,7 +76,7 @@ function organizationNode() {
       'Ethical Hacking'
     ],
     // Canonical expansion of the name; market positioning stays in `description`.
-    slogan: SITE_CONFIG.brand.nameMeaning
+    slogan: SITE_IDENTITY.brand.nameMeaning
   };
 }
 
@@ -96,7 +94,7 @@ export function buildWebSite() {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    description: SITE_CONFIG.brand.description,
+    description: SITE_IDENTITY.brand.description,
     inLanguage: 'en',
     copyrightYear: new Date().getFullYear(),
     publisher: {
@@ -250,7 +248,19 @@ export function buildBlogPosting(post: BlogPostingMeta) {
  * Only public-facing fields are emitted; lesson bodies, quizzes and answer
  * keys are never included.
  */
-export function buildCourse(course: Course) {
+export interface CourseSchemaInput {
+  id: string;
+  title: string;
+  description: string;
+  overview: string;
+  skillLevel: string;
+  estimatedMinutes: number;
+  lessons: readonly unknown[];
+  learningObjectives: readonly string[];
+  prerequisites?: readonly string[];
+}
+
+export function buildCourse(course: CourseSchemaInput) {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Course',
@@ -289,7 +299,15 @@ const SERVICE_TYPE_BY_ID: Record<string, string> = {
   bootcamp: 'Security Training',
 };
 
-export function buildService(svc: ServiceConfig) {
+export interface ServiceSchemaInput {
+  id: string;
+  title: string;
+  overview: string;
+  path: string;
+  price: string;
+}
+
+export function buildService(svc: ServiceSchemaInput) {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',

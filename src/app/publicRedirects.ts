@@ -1,5 +1,6 @@
 import { TOOLS } from '@/features/marketing/data/tools/registry';
 
+/** Route aliases belong to app composition because they depend on feature routes. */
 export const PUBLIC_REDIRECTS: Record<string, string> = {
   '/hpb': '/learn/hpb',
   '/qose': '/learn/qose',
