@@ -175,7 +175,6 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
             </div>
 
             <h2 className="type-h2 break-words text-text-primary">{operation.title}</h2>
-            <p className="mt-1.5 type-body-sm text-text-secondary">{operation.brief}</p>
 
             <div className="mb-2 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <span className="type-meta">
@@ -270,9 +269,6 @@ const WeeklyMissionCard = ({ engagement, loading, error, onRetry }: WeeklyMissio
               </Badge>
             </div>
             <h3 className="break-words text-base font-medium leading-snug text-text-primary">{mission.title}</h3>
-            <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-text-secondary">
-              {mission.brief}
-            </p>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="type-meta">{mission.estimatedTime}</span>
               <span className="inline-flex items-center gap-1">

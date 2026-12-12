@@ -1,4 +1,4 @@
-import { cleanup, renderHook } from '@testing-library/react';
+import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { usePreferences } from '../usePreferences';
 
@@ -28,12 +28,13 @@ describe('usePreferences', () => {
     expect(result.current.loading).toBe(false);
   });
 
-  it('loads preferences after an authenticated user is available', () => {
+  it('loads preferences after an authenticated user is available', async () => {
     authState.user = { uid: 'user-1' };
     requestMock.get.mockResolvedValue({ data: { preferences: { display: { fontSize: 'large' } } } });
 
-    renderHook(() => usePreferences());
+    const { result } = renderHook(() => usePreferences());
 
     expect(requestMock.get).toHaveBeenCalledWith('/profile/preferences');
+    await waitFor(() => expect(result.current.loading).toBe(false));
   });
 });

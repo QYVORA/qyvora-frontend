@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
+import * as jdenticon from 'jdenticon';
+import DOMPurify from 'dompurify';
 import { cn } from '../utils/cn';
 
 interface IdenticonProps {
@@ -8,23 +10,13 @@ interface IdenticonProps {
 }
 
 const Identicon = ({ value, size = 40, className }: IdenticonProps) => {
-  const [svg, setSvg] = useState('');
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([
-      import('jdenticon'),
-      import('dompurify'),
-    ]).then(([jdenticon, DOMPurify]) => {
-      if (cancelled) return;
-      const raw = jdenticon.toSvg(value, size);
-      const cleaned = raw
-        .replace(/width="\d+"/g, 'width="100%"')
-        .replace(/height="\d+"/g, 'height="100%"')
-        .replace('<svg', '<svg preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;aspect-ratio:1"');
-      setSvg(DOMPurify.default.sanitize(cleaned, { USE_PROFILES: { svg: true } }));
-    });
-    return () => { cancelled = true; };
+  const svg = useMemo(() => {
+    const raw = jdenticon.toSvg(value, size);
+    const cleaned = raw
+      .replace(/width="\d+"/g, 'width="100%"')
+      .replace(/height="\d+"/g, 'height="100%"')
+      .replace('<svg', '<svg preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;aspect-ratio:1"');
+    return DOMPurify.sanitize(cleaned, { USE_PROFILES: { svg: true } });
   }, [value, size]);
 
   if (!svg) return null;

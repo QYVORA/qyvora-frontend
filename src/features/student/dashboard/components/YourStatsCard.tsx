@@ -51,20 +51,20 @@ const YourStatsCard = ({
   const metrics = [
     ...(typeof streakDays === 'number' ? [{
       key: 'streak',
-      icon: <Flame className="h-4 w-4 text-accent" aria-hidden="true" />,
-      label: 'Learning streak',
-      value: `${streakDays} ${streakDays === 1 ? 'day' : 'days'}`,
+      icon: <Flame className="h-5 w-5 text-accent" aria-hidden="true" />,
+      label: 'Streak',
+      value: `${streakDays}d`,
     }] : []),
     ...(typeof cp === 'number' ? [{
       key: 'cp',
-      icon: <Zap className="h-4 w-4 text-accent" aria-hidden="true" />,
-      label: 'CP balance',
+      icon: <Zap className="h-5 w-5 text-accent" aria-hidden="true" />,
+      label: 'CP',
       value: formatCompact(cp),
     }] : []),
     ...(typeof roomsCompleted === 'number' ? [{
       key: 'rooms',
-      icon: <CheckCircle2 className="h-4 w-4 text-accent" aria-hidden="true" />,
-      label: 'Bootcamp rooms complete',
+      icon: <CheckCircle2 className="h-5 w-5 text-accent" aria-hidden="true" />,
+      label: 'Rooms',
       value: typeof roomsTotal === 'number' && roomsTotal > 0
         ? `${roomsCompleted}/${roomsTotal}`
         : String(roomsCompleted),
@@ -107,21 +107,19 @@ const YourStatsCard = ({
 
       <div className="p-[var(--app-card-pad)] pt-4">
       {metrics.length > 0 ? (
-        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+        <dl className="grid grid-cols-3 gap-2">
           {metrics.map((metric) => (
             <div
               key={metric.key}
-              className="flex min-w-0 items-center gap-2.5 rounded-md px-3 py-2.5"
+              className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md px-2 py-3 text-center"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center">
+              <span className="flex h-9 w-9 items-center justify-center" aria-hidden="true">
                 {metric.icon}
               </span>
-              <span className="flex min-w-0 flex-col">
-                <dd className="truncate text-base font-medium leading-tight tabular-nums text-text-primary">
-                  {metric.value}
-                </dd>
-                <dt className="truncate text-sm text-text-muted">{metric.label}</dt>
-              </span>
+              <dd className="text-base font-medium leading-tight tabular-nums text-text-primary">
+                {metric.value}
+              </dd>
+              <dt className="sr-only">{metric.label}</dt>
             </div>
           ))}
         </dl>

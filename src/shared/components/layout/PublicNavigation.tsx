@@ -50,6 +50,7 @@ import { PUBLIC_AI_LINK } from './publicNav';
 import { isNavItemActive } from './NavDropdown';
 import terminalEmblem from '@/assets/simulations/terminal-emblem.png';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
+import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
 import { BOOTCAMP_BRANDING } from '@/shared/constants/bootcampBranding';
 
 const TOOL_DOMAIN_ICONS: Record<ToolDomain, LucideIcon> = {
@@ -153,7 +154,8 @@ const PLATFORM_CHILDREN: NavChild[] = [
   {
     label: 'QYVORA Chain',
     to: PUBLIC_ROUTES.chain,
-    icon: Network,
+    image: chainLogo,
+    imageAlt: 'QYVORA Chain logo',
     description: 'Tamper-evident learning and CyberPoints records.',
   },
   {

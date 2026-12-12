@@ -141,8 +141,7 @@ export const PRACTICAL_LABS: UnifiedLab[] = LABS.map((lab: LabDef) => {
   const unlockPrice = getPremiumLabStartingPrice(lab.id);
   const associations = isQoseLab ? [QOSE_ASSOCIATION] : [INDEPENDENT_ASSOCIATION];
   const accessRequirements = [
-    isQoseLab ? 'QOSE registration required' : '',
-    premium && unlockPrice !== null ? `Premium · ${unlockPrice} CP to unlock` : '',
+    isQoseLab ? 'QOSE registration' : '',
   ].filter(Boolean);
 
   return {
@@ -183,8 +182,8 @@ export const buildBootcampRoomLabs = (
     ? QOSE_ASSOCIATION
     : { bootcampId, label: 'HPB', access: 'enrolled' };
   const accessLabel = isQose
-    ? 'QOSE registration required'
-    : 'Bootcamp enrollment required';
+    ? 'QOSE registration'
+    : 'Enrollment required';
 
   return (config.phases).flatMap((phase, phaseIndex) => {
     const modules = Array.isArray(course?.modules) ? course.modules : [];

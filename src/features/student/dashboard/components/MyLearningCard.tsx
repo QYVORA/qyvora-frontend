@@ -119,15 +119,15 @@ const LearningIdentity = ({ item }: { item: LearningItem }) => {
 
   return (
     <span
-      className="flex h-16 w-16 shrink-0 items-center justify-center"
+      className="flex h-16 w-16 shrink-0 items-center justify-center sm:h-20 sm:w-20"
       aria-hidden="true"
     >
       {item.kind === 'course' ? (
-        <CourseBadge courseId={item.id} className="h-12 w-12" />
+        <CourseBadge courseId={item.id} className="h-16 w-16 sm:h-20 sm:w-20" />
       ) : item.kind === 'lab' ? (
-        <LabBadge labId={item.id} className="h-12 w-12" />
+        <LabBadge labId={item.id} className="h-16 w-16 sm:h-20 sm:w-20" />
       ) : (
-        <img src={brand.logo} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+        <img src={brand.logo} alt="" width={80} height={80} className="h-16 w-16 object-contain sm:h-20 sm:w-20" />
       )}
     </span>
   );

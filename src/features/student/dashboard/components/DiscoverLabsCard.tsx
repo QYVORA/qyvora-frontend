@@ -6,8 +6,7 @@ import Button from '@/shared/components/ui/Button';
 import FilterTabs from '@/shared/components/ui/FilterTabs';
 import LabBadge from '@/shared/components/LabBadge';
 import { DifficultyBadge } from '@/shared/components/learning/LearningCard';
-import { LAB_FORMAT_LABELS, type UnifiedLab } from '@/features/student/data/labs';
-import { shortDescription } from '@/shared/learning/utils/shortDescription';
+import type { UnifiedLab } from '@/features/student/data/labs';
 import {
   RECENT_LABS_EVENT,
   getRecentLabIds,
@@ -88,27 +87,19 @@ const DiscoverLabsCard = ({ labs = [], excludeLabIds = [] }: DiscoverLabsCardPro
                     className="h-16 w-16 shrink-0 sm:h-20 sm:w-20"
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-text-tertiary">
-                        {LAB_FORMAT_LABELS[lab.format]}
-                      </span>
-                      {lab.isNew && (
-                        <span className="rounded-md bg-accent px-1.5 py-0.5 text-[12px] font-medium text-on-accent">
-                          New
-                        </span>
-                      )}
-                    </span>
-                    <span className="mt-1 flex min-w-0 items-start gap-2">
+                    <span className="flex min-w-0 items-start gap-2">
                       <span className="min-w-0 text-base font-bold leading-snug text-text-primary transition-colors group-hover:text-accent sm:text-lg">
                         {lab.title}
                       </span>
+                      {lab.isNew && (
+                        <span className="mt-0.5 rounded-md bg-accent px-1.5 py-0.5 text-[12px] font-medium text-on-accent">
+                          New
+                        </span>
+                      )}
                       <ArrowRight
-                        className="mt-1 h-4 w-4 shrink-0 text-text-tertiary transition-colors group-hover:text-accent"
+                        className="mt-1 ml-auto h-4 w-4 shrink-0 text-text-tertiary transition-colors group-hover:text-accent"
                         aria-hidden="true"
                       />
-                    </span>
-                    <span className="mt-1.5 line-clamp-2 text-sm leading-6 text-text-secondary">
-                      {shortDescription(lab.description)}
                     </span>
                     <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                       {lab.difficulty && <DifficultyBadge difficulty={lab.difficulty} />}
@@ -120,11 +111,6 @@ const DiscoverLabsCard = ({ labs = [], excludeLabIds = [] }: DiscoverLabsCardPro
                       {lab.lessonsCount !== undefined && (
                         <span className="text-[12px] text-text-muted">
                           {lab.lessonsCount} lessons
-                        </span>
-                      )}
-                      {lab.estimatedMinutes !== undefined && (
-                        <span className="text-[12px] text-text-muted">
-                          {lab.estimatedMinutes} min
                         </span>
                       )}
                     </span>

@@ -35,7 +35,7 @@ const CpAmount = ({ value, variant = 'full', ariaLabel, className }: CpAmountPro
         <span aria-hidden="true">{formatted} CP</span>
       ) : (
         <>
-          <CpLogo className="h-3.5 w-3.5 shrink-0" alt="" />
+          <CpLogo className="h-4 w-4 shrink-0" alt="" />
           <span aria-hidden="true">{formatted}</span>
         </>
       )}

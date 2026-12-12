@@ -29,6 +29,10 @@ export const CardArtwork: React.FC<CardArtworkProps> = ({
   backgroundOnly = false,
 }) => (
   <div className={cn('absolute inset-0 overflow-hidden bg-canvas', className)} aria-hidden={!alt}>
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-gradient-to-br from-accent/20 via-accent/8 to-canvas"
+    />
     {images.slice(0, CARD_ART_LAYERS.length).map((src, index) => (
       <img
         key={`${src}-${index}`}
@@ -44,7 +48,7 @@ export const CardArtwork: React.FC<CardArtworkProps> = ({
     ))}
     <div
       aria-hidden="true"
-      className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-transparent"
+      className="absolute inset-0 bg-gradient-to-r from-canvas/80 via-canvas/30 to-transparent"
     />
   </div>
 );

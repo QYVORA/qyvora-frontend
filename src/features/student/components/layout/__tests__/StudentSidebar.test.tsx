@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import StudentSidebar from '../StudentSidebar';
@@ -75,13 +75,14 @@ describe('StudentSidebar navigation', () => {
     expect(screen.getAllByRole('link', { name: 'Marketplace' })).toHaveLength(1);
   });
 
-  it('auto-expands CP and marks a nested child active', () => {
+  it('auto-expands CP and marks a nested child active', async () => {
     renderSidebar('/dashboard/marketplace/item/42');
 
     expect(screen.getByRole('button', { name: /^CP$/i })).toHaveAttribute('aria-expanded', 'true');
     const marketplace = screen.getByRole('link', { name: 'Marketplace' });
     expect(marketplace).toHaveAttribute('href', '/dashboard/marketplace');
     expect(marketplace).toHaveAttribute('aria-current', 'page');
+    await waitFor(() => expect(api.get).toHaveBeenCalled());
   });
 
   it('closes the sidebar when a CP destination is selected', async () => {

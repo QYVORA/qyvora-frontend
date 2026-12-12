@@ -6,6 +6,7 @@ import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import { BrandWhatsAppIcon } from '@/shared/components/icons';
 import { SOCIAL_LINKS } from '@/shared/components/layout/socialLinks';
+import { ProfileAvatar } from '@/shared/components/profile';
 import { asArray } from '@/shared/utils/safeData';
 
 interface CommunityStudent {
@@ -14,6 +15,7 @@ interface CommunityStudent {
   handle: string;
   avatarUrl: string;
   cpPoints: number;
+  rank?: string;
 }
 
 interface CommunityPayload {
@@ -167,18 +169,25 @@ const CommunityCard = () => {
       )}
       {relationship && (
         <div className="mb-4 space-y-2 border-t border-border-subtle pt-3">
-          {relationshipItems.map((student) => (
-            <div key={student.id} className="flex items-center justify-between gap-3">
-              <p className="truncate type-body-sm font-bold text-text-primary">
-                {student.handle ? `@${student.handle}` : student.name}
-              </p>
-              {relationship === 'following' && (
-                <Button size="sm" variant="ghost" onClick={() => void unfollow(student)}>
-                  Unfollow
-                </Button>
-              )}
-            </div>
-          ))}
+          {relationshipItems.map((student) => {
+            const handle = student.handle ? `@${student.handle}` : student.name;
+            return (
+              <div key={student.id} className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <ProfileAvatar handle={student.handle || student.name || 'operator'} avatarUrl={student.avatarUrl} size="sm" />
+                  <div className="min-w-0">
+                    <p className="truncate type-body-sm font-bold text-text-primary">{handle}</p>
+                    <p className="type-meta truncate">{student.rank || 'Operator'}</p>
+                  </div>
+                </div>
+                {relationship === 'following' && (
+                  <Button size="sm" variant="ghost" onClick={() => void unfollow(student)}>
+                    Unfollow
+                  </Button>
+                )}
+              </div>
+            );
+          })}
           {relationshipItems.length === 0 && (
             <p className="type-body-sm text-text-muted">
               {relationship === 'following' ? 'You are not following anyone yet.' : 'No followers yet.'}
@@ -225,13 +234,15 @@ const CommunityCard = () => {
               <div className="space-y-2">
                 {(data.suggestions).slice(0, 3).map((student) => {
                   const followed = followedIds.has(student.id);
+                  const handle = student.handle ? `@${student.handle}` : student.name;
                   return (
                     <div key={student.id} className="flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate type-body-sm font-bold text-text-primary">
-                          {student.handle ? `@${student.handle}` : student.name}
-                        </p>
-                        <p className="type-meta">{Number(student.cpPoints || 0).toLocaleString()} CP</p>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <ProfileAvatar handle={student.handle || student.name || 'operator'} avatarUrl={student.avatarUrl} size="sm" />
+                        <div className="min-w-0">
+                          <p className="truncate type-body-sm font-bold text-text-primary">{handle}</p>
+                          <p className="type-meta truncate">{student.rank || 'Operator'} · {Number(student.cpPoints || 0).toLocaleString()} CP</p>
+                        </div>
                       </div>
                       <Button
                         size="sm"

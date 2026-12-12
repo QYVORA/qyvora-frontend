@@ -6,13 +6,12 @@ interface CpLogoProps {
   alt?: string;
 }
 
-const CpLogo: React.FC<CpLogoProps> = ({ className = 'w-4 h-4', alt = 'Cyber Points' }) => (
+const CpLogo: React.FC<CpLogoProps> = ({ className = 'w-5 h-5', alt = 'Cyber Points' }) => (
   <img
     src={cpEmblem}
     alt={alt}
-    width={16}
-    height={16}
-    className={`${className} object-contain inline-block align-middle`}
+    aria-hidden={alt === '' ? true : undefined}
+    className={`${className} shrink-0 object-contain inline-block align-middle`}
   />
 );
 

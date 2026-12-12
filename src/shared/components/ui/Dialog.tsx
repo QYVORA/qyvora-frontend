@@ -90,6 +90,7 @@ export const DialogContent = React.forwardRef<
     <DialogOverlay />
     <RadixDialog.Content
       ref={ref}
+      {...props}
       className={cn(
         // Position
         'fixed left-1/2 top-1/2 z-dialog-content -translate-x-1/2 -translate-y-1/2',
@@ -120,7 +121,6 @@ export const DialogContent = React.forwardRef<
         'duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
         className,
       )}
-      {...props}
     >
       {/* Header — Fixed at top */}
       <div className={cn(
@@ -145,11 +145,12 @@ export const DialogContent = React.forwardRef<
 
       {/* Scrollable Area */}
       <div className="flex-1 overflow-y-auto min-h-0 overscroll-contain scroll-hover">
-        {/* Description — always render for aria-describedby; visually hidden when empty */}
-        {description && (
+        {description ? (
           <RadixDialog.Description className="px-4 sm:px-6 pt-4 sm:pt-5 text-sm leading-relaxed text-text-muted">
             {description}
           </RadixDialog.Description>
+        ) : (
+          <RadixDialog.Description className="sr-only">{title}</RadixDialog.Description>
         )}
 
         {/* Body */}

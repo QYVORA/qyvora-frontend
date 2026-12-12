@@ -24,7 +24,9 @@ export function onApiValidationFailure(listener: ApiValidationListener): () => v
 }
 
 function reportValidationFailure(failure: ApiValidationFailure): void {
-  console.warn(`[api] Invalid response from ${failure.endpoint}`, failure.issues);
+  if (import.meta.env.MODE !== 'test') {
+    console.warn(`[api] Invalid response from ${failure.endpoint}`, failure.issues);
+  }
   for (const listener of listeners) {
     try {
       listener(failure);
