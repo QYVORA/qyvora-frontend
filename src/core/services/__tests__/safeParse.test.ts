@@ -16,17 +16,22 @@ describe('safeParse', () => {
 
   it('returns the fallback for missing data', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const listener = vi.fn();
+    const unsubscribe = onApiValidationFailure(listener);
     const parsed = safeParse(schema, {}, '/items', { items: [] });
 
     expect(parsed).toEqual({ items: [] });
-    expect(warn).toHaveBeenCalledOnce();
+    expect(listener).toHaveBeenCalledWith(expect.objectContaining({ endpoint: '/items' }));
+    expect(warn).not.toHaveBeenCalled();
+    unsubscribe();
   });
 
   it('returns the fallback for invalid data', () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const parsed = safeParse(schema, { items: 'nope' }, '/items', { items: [] });
 
     expect(parsed).toEqual({ items: [] });
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it('notifies validation listeners and supports unsubscribe', () => {
