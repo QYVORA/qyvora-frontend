@@ -214,3 +214,5 @@ h2 compact bento sections: **title only, no description**.
 ## Validation
 
 After changes, run: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. App-UI changes must also pass `qyvora-local/no-legacy-app-style` (lint) and, when a new file joins the v2 system, be added to that rule's target list.
+Never create, switch to, or modify Git branches without explicit permission from the user.
+Always work on the current Git branch unless the user explicitly authorizes a branch change.
