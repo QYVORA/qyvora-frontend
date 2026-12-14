@@ -1,7 +1,7 @@
 {
   "name": "QYVORA Frontend",
   "baseUrl": "http://localhost:5173",
-  "generatedAt": "2026-12-11T02:08:51+00:00",
+  "generatedAt": "2026-12-14T00:38:56+00:00",
   "viewports": {
     "desktop": {
       "width": 1440,
@@ -20,10 +20,10 @@
       "path": "/",
       "url": "http://localhost:5173/",
       "viewport": "desktop",
-      "status": "ok",
+      "status": "failed",
       "screenshot": null,
-      "error": null,
-      "title": ""
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/\nCall log:\n  - navigating to \"http://localhost:5173/\", waiting until \"domcontentloaded\"\n",
+      "title": null
     },
     {
       "id": "about__desktop",
@@ -32,10 +32,10 @@
       "path": "/about",
       "url": "http://localhost:5173/about",
       "viewport": "desktop",
-      "status": "ok",
+      "status": "failed",
       "screenshot": null,
-      "error": null,
-      "title": "About | QYVORA"
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/about\nCall log:\n  - navigating to \"http://localhost:5173/about\", waiting until \"domcontentloaded\"\n",
+      "title": null
     },
     {
       "id": "services__desktop",
@@ -44,10 +44,10 @@
       "path": "/services",
       "url": "http://localhost:5173/services",
       "viewport": "desktop",
-      "status": "ok",
+      "status": "failed",
       "screenshot": null,
-      "error": null,
-      "title": "Services | QYVORA"
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services\nCall log:\n  - navigating to \"http://localhost:5173/services\", waiting until \"domcontentloaded\"\n",
+      "title": null
     },
     {
       "id": "tools__desktop",
@@ -56,10 +56,10 @@
       "path": "/tools",
       "url": "http://localhost:5173/tools",
       "viewport": "desktop",
-      "status": "ok",
+      "status": "failed",
       "screenshot": null,
-      "error": null,
-      "title": "Open-Source Security Tools | QYVORA"
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/tools\nCall log:\n  - navigating to \"http://localhost:5173/tools\", waiting until \"domcontentloaded\"\n",
+      "title": null
     },
     {
       "id": "learn__desktop",
@@ -68,10 +68,10 @@
       "path": "/learn",
       "url": "http://localhost:5173/learn",
       "viewport": "desktop",
-      "status": "ok",
+      "status": "failed",
       "screenshot": null,
-      "error": null,
-      "title": "Learn | QYVORA"
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn\nCall log:\n  - navigating to \"http://localhost:5173/learn\", waiting until \"domcontentloaded\"\n",
+      "title": null
     },
     {
       "id": "blog__desktop",
@@ -80,10 +80,10 @@
       "path": "/blog",
       "url": "http://localhost:5173/blog",
       "viewport": "desktop",
-      "status": "ok",
+      "status": "failed",
       "screenshot": null,
-      "error": null,
-      "title": ""
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/blog\nCall log:\n  - navigating to \"http://localhost:5173/blog\", waiting until \"domcontentloaded\"\n",
+      "title": null
     },
     {
       "id": "contact__desktop",
@@ -94,7 +94,355 @@
       "viewport": "desktop",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/contact\nCall log:\n  - navigating to \"http://localhost:5173/contact\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/contact\nCall log:\n  - navigating to \"http://localhost:5173/contact\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "docs__desktop",
+      "routeId": "docs",
+      "name": "Docs",
+      "path": "/docs",
+      "url": "http://localhost:5173/docs",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/docs\nCall log:\n  - navigating to \"http://localhost:5173/docs\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "login__desktop",
+      "routeId": "login",
+      "name": "Login",
+      "path": "/login",
+      "url": "http://localhost:5173/login",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n  - navigating to \"http://localhost:5173/login\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "register__desktop",
+      "routeId": "register",
+      "name": "Register",
+      "path": "/register",
+      "url": "http://localhost:5173/register",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/register\nCall log:\n  - navigating to \"http://localhost:5173/register\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "services-basic-web-application-pentest__desktop",
+      "routeId": "services-basic-web-application-pentest",
+      "name": "Basic Web Application Pentest",
+      "path": "/services/basic-web-application-pentest",
+      "url": "http://localhost:5173/services/basic-web-application-pentest",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services/basic-web-application-pentest\nCall log:\n  - navigating to \"http://localhost:5173/services/basic-web-application-pentest\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "services-standard-web-application-pentest__desktop",
+      "routeId": "services-standard-web-application-pentest",
+      "name": "Standard Web Application Pentest",
+      "path": "/services/standard-web-application-pentest",
+      "url": "http://localhost:5173/services/standard-web-application-pentest",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services/standard-web-application-pentest\nCall log:\n  - navigating to \"http://localhost:5173/services/standard-web-application-pentest\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "services-employee-cybersecurity-bootcamp__desktop",
+      "routeId": "services-employee-cybersecurity-bootcamp",
+      "name": "Employee Cybersecurity Bootcamp",
+      "path": "/services/employee-cybersecurity-bootcamp",
+      "url": "http://localhost:5173/services/employee-cybersecurity-bootcamp",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services/employee-cybersecurity-bootcamp\nCall log:\n  - navigating to \"http://localhost:5173/services/employee-cybersecurity-bootcamp\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "learn-hpb__desktop",
+      "routeId": "learn-hpb",
+      "name": "Hpb",
+      "path": "/learn/hpb",
+      "url": "http://localhost:5173/learn/hpb",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn/hpb\nCall log:\n  - navigating to \"http://localhost:5173/learn/hpb\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "learn-qose__desktop",
+      "routeId": "learn-qose",
+      "name": "Qose",
+      "path": "/learn/qose",
+      "url": "http://localhost:5173/learn/qose",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn/qose\nCall log:\n  - navigating to \"http://localhost:5173/learn/qose\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "learn-simulations__desktop",
+      "routeId": "learn-simulations",
+      "name": "Simulations",
+      "path": "/learn/simulations",
+      "url": "http://localhost:5173/learn/simulations",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn/simulations\nCall log:\n  - navigating to \"http://localhost:5173/learn/simulations\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "resources__desktop",
+      "routeId": "resources",
+      "name": "Resources",
+      "path": "/resources",
+      "url": "http://localhost:5173/resources",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/resources\nCall log:\n  - navigating to \"http://localhost:5173/resources\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "changelog__desktop",
+      "routeId": "changelog",
+      "name": "Changelog",
+      "path": "/changelog",
+      "url": "http://localhost:5173/changelog",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/changelog\nCall log:\n  - navigating to \"http://localhost:5173/changelog\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "ai__desktop",
+      "routeId": "ai",
+      "name": "Ai",
+      "path": "/ai",
+      "url": "http://localhost:5173/ai",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/ai\nCall log:\n  - navigating to \"http://localhost:5173/ai\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "chain__desktop",
+      "routeId": "chain",
+      "name": "Chain",
+      "path": "/chain",
+      "url": "http://localhost:5173/chain",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/chain\nCall log:\n  - navigating to \"http://localhost:5173/chain\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "cp__desktop",
+      "routeId": "cp",
+      "name": "Cp",
+      "path": "/cp",
+      "url": "http://localhost:5173/cp",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/cp\nCall log:\n  - navigating to \"http://localhost:5173/cp\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "market__desktop",
+      "routeId": "market",
+      "name": "Market",
+      "path": "/market",
+      "url": "http://localhost:5173/market",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/market\nCall log:\n  - navigating to \"http://localhost:5173/market\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "leaderboard__desktop",
+      "routeId": "leaderboard",
+      "name": "Leaderboard",
+      "path": "/leaderboard",
+      "url": "http://localhost:5173/leaderboard",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/leaderboard\nCall log:\n  - navigating to \"http://localhost:5173/leaderboard\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "about-team__desktop",
+      "routeId": "about-team",
+      "name": "Team",
+      "path": "/about/team",
+      "url": "http://localhost:5173/about/team",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/about/team\nCall log:\n  - navigating to \"http://localhost:5173/about/team\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "faq__desktop",
+      "routeId": "faq",
+      "name": "Faq",
+      "path": "/faq",
+      "url": "http://localhost:5173/faq",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/faq\nCall log:\n  - navigating to \"http://localhost:5173/faq\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "status__desktop",
+      "routeId": "status",
+      "name": "Status",
+      "path": "/status",
+      "url": "http://localhost:5173/status",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/status\nCall log:\n  - navigating to \"http://localhost:5173/status\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "credentials__desktop",
+      "routeId": "credentials",
+      "name": "Credentials",
+      "path": "/credentials",
+      "url": "http://localhost:5173/credentials",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/credentials\nCall log:\n  - navigating to \"http://localhost:5173/credentials\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "verify__desktop",
+      "routeId": "verify",
+      "name": "Verify",
+      "path": "/verify",
+      "url": "http://localhost:5173/verify",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/verify\nCall log:\n  - navigating to \"http://localhost:5173/verify\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "security__desktop",
+      "routeId": "security",
+      "name": "Security",
+      "path": "/security",
+      "url": "http://localhost:5173/security",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/security\nCall log:\n  - navigating to \"http://localhost:5173/security\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "privacy__desktop",
+      "routeId": "privacy",
+      "name": "Privacy",
+      "path": "/privacy",
+      "url": "http://localhost:5173/privacy",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/privacy\nCall log:\n  - navigating to \"http://localhost:5173/privacy\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "terms__desktop",
+      "routeId": "terms",
+      "name": "Terms",
+      "path": "/terms",
+      "url": "http://localhost:5173/terms",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/terms\nCall log:\n  - navigating to \"http://localhost:5173/terms\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "cookies__desktop",
+      "routeId": "cookies",
+      "name": "Cookies",
+      "path": "/cookies",
+      "url": "http://localhost:5173/cookies",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/cookies\nCall log:\n  - navigating to \"http://localhost:5173/cookies\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "refund-policy__desktop",
+      "routeId": "refund-policy",
+      "name": "Refund Policy",
+      "path": "/refund-policy",
+      "url": "http://localhost:5173/refund-policy",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/refund-policy\nCall log:\n  - navigating to \"http://localhost:5173/refund-policy\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "acceptable-use__desktop",
+      "routeId": "acceptable-use",
+      "name": "Acceptable Use",
+      "path": "/acceptable-use",
+      "url": "http://localhost:5173/acceptable-use",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/acceptable-use\nCall log:\n  - navigating to \"http://localhost:5173/acceptable-use\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "accessibility__desktop",
+      "routeId": "accessibility",
+      "name": "Accessibility",
+      "path": "/accessibility",
+      "url": "http://localhost:5173/accessibility",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/accessibility\nCall log:\n  - navigating to \"http://localhost:5173/accessibility\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "sitemap__desktop",
+      "routeId": "sitemap",
+      "name": "Sitemap",
+      "path": "/sitemap",
+      "url": "http://localhost:5173/sitemap",
+      "viewport": "desktop",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/sitemap\nCall log:\n  - navigating to \"http://localhost:5173/sitemap\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -106,7 +454,7 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/\nCall log:\n  - navigating to \"http://localhost:5173/\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/\nCall log:\n  - navigating to \"http://localhost:5173/\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -118,7 +466,7 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/about\nCall log:\n  - navigating to \"http://localhost:5173/about\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/about\nCall log:\n  - navigating to \"http://localhost:5173/about\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -130,7 +478,7 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services\nCall log:\n  - navigating to \"http://localhost:5173/services\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services\nCall log:\n  - navigating to \"http://localhost:5173/services\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -142,7 +490,7 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/tools\nCall log:\n  - navigating to \"http://localhost:5173/tools\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/tools\nCall log:\n  - navigating to \"http://localhost:5173/tools\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -154,7 +502,7 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn\nCall log:\n  - navigating to \"http://localhost:5173/learn\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn\nCall log:\n  - navigating to \"http://localhost:5173/learn\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -166,7 +514,7 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/blog\nCall log:\n  - navigating to \"http://localhost:5173/blog\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/blog\nCall log:\n  - navigating to \"http://localhost:5173/blog\", waiting until \"domcontentloaded\"\n",
       "title": null
     },
     {
@@ -178,7 +526,355 @@
       "viewport": "mobile",
       "status": "failed",
       "screenshot": null,
-      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/contact\nCall log:\n  - navigating to \"http://localhost:5173/contact\", waiting until \"networkidle\"\n",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/contact\nCall log:\n  - navigating to \"http://localhost:5173/contact\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "docs__mobile",
+      "routeId": "docs",
+      "name": "Docs",
+      "path": "/docs",
+      "url": "http://localhost:5173/docs",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/docs\nCall log:\n  - navigating to \"http://localhost:5173/docs\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "login__mobile",
+      "routeId": "login",
+      "name": "Login",
+      "path": "/login",
+      "url": "http://localhost:5173/login",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n  - navigating to \"http://localhost:5173/login\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "register__mobile",
+      "routeId": "register",
+      "name": "Register",
+      "path": "/register",
+      "url": "http://localhost:5173/register",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/register\nCall log:\n  - navigating to \"http://localhost:5173/register\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "services-basic-web-application-pentest__mobile",
+      "routeId": "services-basic-web-application-pentest",
+      "name": "Basic Web Application Pentest",
+      "path": "/services/basic-web-application-pentest",
+      "url": "http://localhost:5173/services/basic-web-application-pentest",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services/basic-web-application-pentest\nCall log:\n  - navigating to \"http://localhost:5173/services/basic-web-application-pentest\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "services-standard-web-application-pentest__mobile",
+      "routeId": "services-standard-web-application-pentest",
+      "name": "Standard Web Application Pentest",
+      "path": "/services/standard-web-application-pentest",
+      "url": "http://localhost:5173/services/standard-web-application-pentest",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services/standard-web-application-pentest\nCall log:\n  - navigating to \"http://localhost:5173/services/standard-web-application-pentest\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "services-employee-cybersecurity-bootcamp__mobile",
+      "routeId": "services-employee-cybersecurity-bootcamp",
+      "name": "Employee Cybersecurity Bootcamp",
+      "path": "/services/employee-cybersecurity-bootcamp",
+      "url": "http://localhost:5173/services/employee-cybersecurity-bootcamp",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/services/employee-cybersecurity-bootcamp\nCall log:\n  - navigating to \"http://localhost:5173/services/employee-cybersecurity-bootcamp\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "learn-hpb__mobile",
+      "routeId": "learn-hpb",
+      "name": "Hpb",
+      "path": "/learn/hpb",
+      "url": "http://localhost:5173/learn/hpb",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn/hpb\nCall log:\n  - navigating to \"http://localhost:5173/learn/hpb\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "learn-qose__mobile",
+      "routeId": "learn-qose",
+      "name": "Qose",
+      "path": "/learn/qose",
+      "url": "http://localhost:5173/learn/qose",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn/qose\nCall log:\n  - navigating to \"http://localhost:5173/learn/qose\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "learn-simulations__mobile",
+      "routeId": "learn-simulations",
+      "name": "Simulations",
+      "path": "/learn/simulations",
+      "url": "http://localhost:5173/learn/simulations",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/learn/simulations\nCall log:\n  - navigating to \"http://localhost:5173/learn/simulations\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "resources__mobile",
+      "routeId": "resources",
+      "name": "Resources",
+      "path": "/resources",
+      "url": "http://localhost:5173/resources",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/resources\nCall log:\n  - navigating to \"http://localhost:5173/resources\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "changelog__mobile",
+      "routeId": "changelog",
+      "name": "Changelog",
+      "path": "/changelog",
+      "url": "http://localhost:5173/changelog",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/changelog\nCall log:\n  - navigating to \"http://localhost:5173/changelog\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "ai__mobile",
+      "routeId": "ai",
+      "name": "Ai",
+      "path": "/ai",
+      "url": "http://localhost:5173/ai",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/ai\nCall log:\n  - navigating to \"http://localhost:5173/ai\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "chain__mobile",
+      "routeId": "chain",
+      "name": "Chain",
+      "path": "/chain",
+      "url": "http://localhost:5173/chain",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/chain\nCall log:\n  - navigating to \"http://localhost:5173/chain\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "cp__mobile",
+      "routeId": "cp",
+      "name": "Cp",
+      "path": "/cp",
+      "url": "http://localhost:5173/cp",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/cp\nCall log:\n  - navigating to \"http://localhost:5173/cp\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "market__mobile",
+      "routeId": "market",
+      "name": "Market",
+      "path": "/market",
+      "url": "http://localhost:5173/market",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/market\nCall log:\n  - navigating to \"http://localhost:5173/market\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "leaderboard__mobile",
+      "routeId": "leaderboard",
+      "name": "Leaderboard",
+      "path": "/leaderboard",
+      "url": "http://localhost:5173/leaderboard",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/leaderboard\nCall log:\n  - navigating to \"http://localhost:5173/leaderboard\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "about-team__mobile",
+      "routeId": "about-team",
+      "name": "Team",
+      "path": "/about/team",
+      "url": "http://localhost:5173/about/team",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/about/team\nCall log:\n  - navigating to \"http://localhost:5173/about/team\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "faq__mobile",
+      "routeId": "faq",
+      "name": "Faq",
+      "path": "/faq",
+      "url": "http://localhost:5173/faq",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/faq\nCall log:\n  - navigating to \"http://localhost:5173/faq\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "status__mobile",
+      "routeId": "status",
+      "name": "Status",
+      "path": "/status",
+      "url": "http://localhost:5173/status",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/status\nCall log:\n  - navigating to \"http://localhost:5173/status\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "credentials__mobile",
+      "routeId": "credentials",
+      "name": "Credentials",
+      "path": "/credentials",
+      "url": "http://localhost:5173/credentials",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/credentials\nCall log:\n  - navigating to \"http://localhost:5173/credentials\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "verify__mobile",
+      "routeId": "verify",
+      "name": "Verify",
+      "path": "/verify",
+      "url": "http://localhost:5173/verify",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/verify\nCall log:\n  - navigating to \"http://localhost:5173/verify\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "security__mobile",
+      "routeId": "security",
+      "name": "Security",
+      "path": "/security",
+      "url": "http://localhost:5173/security",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/security\nCall log:\n  - navigating to \"http://localhost:5173/security\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "privacy__mobile",
+      "routeId": "privacy",
+      "name": "Privacy",
+      "path": "/privacy",
+      "url": "http://localhost:5173/privacy",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/privacy\nCall log:\n  - navigating to \"http://localhost:5173/privacy\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "terms__mobile",
+      "routeId": "terms",
+      "name": "Terms",
+      "path": "/terms",
+      "url": "http://localhost:5173/terms",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/terms\nCall log:\n  - navigating to \"http://localhost:5173/terms\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "cookies__mobile",
+      "routeId": "cookies",
+      "name": "Cookies",
+      "path": "/cookies",
+      "url": "http://localhost:5173/cookies",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/cookies\nCall log:\n  - navigating to \"http://localhost:5173/cookies\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "refund-policy__mobile",
+      "routeId": "refund-policy",
+      "name": "Refund Policy",
+      "path": "/refund-policy",
+      "url": "http://localhost:5173/refund-policy",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/refund-policy\nCall log:\n  - navigating to \"http://localhost:5173/refund-policy\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "acceptable-use__mobile",
+      "routeId": "acceptable-use",
+      "name": "Acceptable Use",
+      "path": "/acceptable-use",
+      "url": "http://localhost:5173/acceptable-use",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/acceptable-use\nCall log:\n  - navigating to \"http://localhost:5173/acceptable-use\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "accessibility__mobile",
+      "routeId": "accessibility",
+      "name": "Accessibility",
+      "path": "/accessibility",
+      "url": "http://localhost:5173/accessibility",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/accessibility\nCall log:\n  - navigating to \"http://localhost:5173/accessibility\", waiting until \"domcontentloaded\"\n",
+      "title": null
+    },
+    {
+      "id": "sitemap__mobile",
+      "routeId": "sitemap",
+      "name": "Sitemap",
+      "path": "/sitemap",
+      "url": "http://localhost:5173/sitemap",
+      "viewport": "mobile",
+      "status": "failed",
+      "screenshot": null,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/sitemap\nCall log:\n  - navigating to \"http://localhost:5173/sitemap\", waiting until \"domcontentloaded\"\n",
       "title": null
     }
   ],
@@ -199,36 +895,6 @@
       "label": "Contact"
     },
     {
-      "from": "about",
-      "to": "home",
-      "label": "/"
-    },
-    {
-      "from": "about",
-      "to": "learn",
-      "label": "/learn"
-    },
-    {
-      "from": "about",
-      "to": "services",
-      "label": "/services"
-    },
-    {
-      "from": "about",
-      "to": "tools",
-      "label": "/tools"
-    },
-    {
-      "from": "about",
-      "to": "blog",
-      "label": "/blog"
-    },
-    {
-      "from": "about",
-      "to": "contact",
-      "label": "/contact"
-    },
-    {
       "from": "services",
       "to": "home",
       "label": "/"
@@ -245,6 +911,11 @@
     },
     {
       "from": "services",
+      "to": "docs",
+      "label": "/docs"
+    },
+    {
+      "from": "services",
       "to": "about",
       "label": "/about"
     },
@@ -255,8 +926,148 @@
     },
     {
       "from": "services",
+      "to": "login",
+      "label": "/login"
+    },
+    {
+      "from": "services",
+      "to": "register",
+      "label": "/register"
+    },
+    {
+      "from": "services",
+      "to": "services-basic-web-application-pentest",
+      "label": "/services/basic-web-application-pentest"
+    },
+    {
+      "from": "services",
+      "to": "services-standard-web-application-pentest",
+      "label": "/services/standard-web-application-pentest"
+    },
+    {
+      "from": "services",
+      "to": "services-employee-cybersecurity-bootcamp",
+      "label": "/services/employee-cybersecurity-bootcamp"
+    },
+    {
+      "from": "services",
       "to": "contact",
       "label": "/contact"
+    },
+    {
+      "from": "services",
+      "to": "learn-hpb",
+      "label": "/learn/hpb"
+    },
+    {
+      "from": "services",
+      "to": "learn-qose",
+      "label": "/learn/qose"
+    },
+    {
+      "from": "services",
+      "to": "learn-simulations",
+      "label": "/learn/simulations"
+    },
+    {
+      "from": "services",
+      "to": "resources",
+      "label": "/resources"
+    },
+    {
+      "from": "services",
+      "to": "changelog",
+      "label": "/changelog"
+    },
+    {
+      "from": "services",
+      "to": "ai",
+      "label": "/ai"
+    },
+    {
+      "from": "services",
+      "to": "chain",
+      "label": "/chain"
+    },
+    {
+      "from": "services",
+      "to": "cp",
+      "label": "/cp"
+    },
+    {
+      "from": "services",
+      "to": "market",
+      "label": "/market"
+    },
+    {
+      "from": "services",
+      "to": "leaderboard",
+      "label": "/leaderboard"
+    },
+    {
+      "from": "services",
+      "to": "about-team",
+      "label": "/about/team"
+    },
+    {
+      "from": "services",
+      "to": "faq",
+      "label": "/faq"
+    },
+    {
+      "from": "services",
+      "to": "status",
+      "label": "/status"
+    },
+    {
+      "from": "services",
+      "to": "credentials",
+      "label": "/credentials"
+    },
+    {
+      "from": "services",
+      "to": "verify",
+      "label": "/verify"
+    },
+    {
+      "from": "services",
+      "to": "security",
+      "label": "/security"
+    },
+    {
+      "from": "services",
+      "to": "privacy",
+      "label": "/privacy"
+    },
+    {
+      "from": "services",
+      "to": "terms",
+      "label": "/terms"
+    },
+    {
+      "from": "services",
+      "to": "cookies",
+      "label": "/cookies"
+    },
+    {
+      "from": "services",
+      "to": "refund-policy",
+      "label": "/refund-policy"
+    },
+    {
+      "from": "services",
+      "to": "acceptable-use",
+      "label": "/acceptable-use"
+    },
+    {
+      "from": "services",
+      "to": "accessibility",
+      "label": "/accessibility"
+    },
+    {
+      "from": "services",
+      "to": "sitemap",
+      "label": "/sitemap"
     },
     {
       "from": "tools",
@@ -275,6 +1086,11 @@
     },
     {
       "from": "tools",
+      "to": "docs",
+      "label": "/docs"
+    },
+    {
+      "from": "tools",
       "to": "about",
       "label": "/about"
     },
@@ -285,38 +1101,138 @@
     },
     {
       "from": "tools",
+      "to": "login",
+      "label": "/login"
+    },
+    {
+      "from": "tools",
+      "to": "register",
+      "label": "/register"
+    },
+    {
+      "from": "tools",
+      "to": "learn-hpb",
+      "label": "/learn/hpb"
+    },
+    {
+      "from": "tools",
+      "to": "learn-qose",
+      "label": "/learn/qose"
+    },
+    {
+      "from": "tools",
+      "to": "learn-simulations",
+      "label": "/learn/simulations"
+    },
+    {
+      "from": "tools",
+      "to": "resources",
+      "label": "/resources"
+    },
+    {
+      "from": "tools",
+      "to": "changelog",
+      "label": "/changelog"
+    },
+    {
+      "from": "tools",
+      "to": "ai",
+      "label": "/ai"
+    },
+    {
+      "from": "tools",
+      "to": "chain",
+      "label": "/chain"
+    },
+    {
+      "from": "tools",
+      "to": "cp",
+      "label": "/cp"
+    },
+    {
+      "from": "tools",
+      "to": "market",
+      "label": "/market"
+    },
+    {
+      "from": "tools",
+      "to": "leaderboard",
+      "label": "/leaderboard"
+    },
+    {
+      "from": "tools",
+      "to": "about-team",
+      "label": "/about/team"
+    },
+    {
+      "from": "tools",
       "to": "contact",
       "label": "/contact"
+    },
+    {
+      "from": "tools",
+      "to": "faq",
+      "label": "/faq"
+    },
+    {
+      "from": "tools",
+      "to": "status",
+      "label": "/status"
+    },
+    {
+      "from": "tools",
+      "to": "credentials",
+      "label": "/credentials"
+    },
+    {
+      "from": "tools",
+      "to": "verify",
+      "label": "/verify"
+    },
+    {
+      "from": "tools",
+      "to": "security",
+      "label": "/security"
+    },
+    {
+      "from": "tools",
+      "to": "privacy",
+      "label": "/privacy"
+    },
+    {
+      "from": "tools",
+      "to": "terms",
+      "label": "/terms"
+    },
+    {
+      "from": "tools",
+      "to": "cookies",
+      "label": "/cookies"
+    },
+    {
+      "from": "tools",
+      "to": "refund-policy",
+      "label": "/refund-policy"
+    },
+    {
+      "from": "tools",
+      "to": "acceptable-use",
+      "label": "/acceptable-use"
+    },
+    {
+      "from": "tools",
+      "to": "accessibility",
+      "label": "/accessibility"
+    },
+    {
+      "from": "tools",
+      "to": "sitemap",
+      "label": "/sitemap"
     },
     {
       "from": "learn",
       "to": "home",
       "label": "/"
-    },
-    {
-      "from": "learn",
-      "to": "services",
-      "label": "/services"
-    },
-    {
-      "from": "learn",
-      "to": "tools",
-      "label": "/tools"
-    },
-    {
-      "from": "learn",
-      "to": "about",
-      "label": "/about"
-    },
-    {
-      "from": "learn",
-      "to": "blog",
-      "label": "/blog"
-    },
-    {
-      "from": "learn",
-      "to": "contact",
-      "label": "/contact"
     }
   ]
 }
