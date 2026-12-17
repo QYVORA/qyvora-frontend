@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { IconArrowRight } from '@/shared/components/icons';
 import Badge from '@/shared/components/ui/Badge';
-import { CardArtwork } from '@/shared/components/ui/card/CardArtwork';
+import { CardArtwork, type CardArtworkLayout } from '@/shared/components/ui/card/CardArtwork';
 import { CardFooter, CardHeader, CardMeta } from '@/shared/components/ui/Card';
 import { CpAmount, DifficultyBadge } from '@/shared/components/domain';
 
@@ -38,6 +38,7 @@ export interface LearningCardProps {
   heroArtSrc?: string;
   /** Additional official artwork rendered as layered, slanted card media. */
   backgroundArtworks?: string[];
+  artworkLayout?: CardArtworkLayout;
   icon?: React.ReactNode;
   tags?: string[];
   accessLabel?: string;
@@ -87,6 +88,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
   imageAlt = '',
   heroArtSrc,
   backgroundArtworks,
+  artworkLayout,
   icon,
   tags,
   accessLabel,
@@ -365,6 +367,7 @@ export const LearningCard: React.FC<LearningCardProps> = ({
               images={mediaArtwork}
               alt={artworkAlt}
               backgroundOnly={!(type === 'lab' && artworkSrc)}
+              layout={artworkLayout}
             />
           ) : (
             <div className="relative z-content-raised h-full w-full">

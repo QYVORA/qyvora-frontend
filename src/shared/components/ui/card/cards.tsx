@@ -4,6 +4,7 @@ import Badge from '../Badge';
 import StatStrip from '../StatStrip';
 import { cn } from '@/shared/utils/cn';
 import { CardMedia } from './CardMedia';
+import type { CardArtworkLayout } from './CardArtwork';
 import {
   CardActions,
   CardBody,
@@ -129,6 +130,7 @@ export interface MediaCardProps extends CardLinkProps {
   mediaContent?: React.ReactNode;
   mediaClassName?: string;
   imageClassName?: string;
+  artworkLayout?: CardArtworkLayout;
   meta?: React.ReactNode;
   actions?: React.ReactNode;
   footer?: React.ReactNode;
@@ -154,6 +156,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   mediaContent,
   mediaClassName,
   imageClassName,
+  artworkLayout,
   meta,
   actions,
   footer,
@@ -181,6 +184,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
         badge={mediaBadge}
         className={mediaClassName}
         imageClassName={imageClassName}
+        artworkLayout={artworkLayout}
       >
         {mediaContent}
       </CardMedia>

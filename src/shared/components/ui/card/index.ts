@@ -1,5 +1,5 @@
-export { CardArtwork, CARD_ART_LAYERS } from './CardArtwork';
-export type { CardArtworkProps } from './CardArtwork';
+export { CardArtwork, CARD_ART_LAYERS, SHOWCASE_ART_LAYERS } from './CardArtwork';
+export type { CardArtworkLayout, CardArtworkProps } from './CardArtwork';
 export { CardMedia } from './CardMedia';
 export type { CardMediaProps } from './CardMedia';
 export {

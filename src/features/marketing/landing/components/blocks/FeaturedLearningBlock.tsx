@@ -13,7 +13,6 @@ import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { CtaCard, MediaCard } from '@/shared/components/ui/card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/landing/data/landingContent';
-import cpHeaderArt from '@/assets/backgrounds/cp-header.webp';
 import featuredLearningBand from '@/assets/backgrounds/featured-learning-band.webp';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
@@ -60,6 +59,7 @@ const LandingBootcampCard: React.FC<{
     image={bootcamp.logo}
     imageAlt={bootcamp.logoAlt}
     backgroundArtworks={[bootcamp.logo, bootcamp.logo]}
+    artworkLayout="showcase"
     badgeText={badgeLabel}
     duration={bootcampFact(bootcamp, 'Duration')}
     modulesCount={bootcamp.phases.length}
@@ -147,6 +147,7 @@ const FeaturedLearningBlock: React.FC = () => {
             description={LANDING_FEATURED_LEARNING_COPY.simulationsDescription}
             to="/learn/simulations"
             backgroundArtworks={SIMULATIONS.map((sim) => sim.logo)}
+            artworkLayout="showcase"
             tags={[LANDING_FEATURED_LEARNING_COPY.simulationsLabel]}
             lessonsCount={`${SIMULATIONS.length} ${LANDING_FEATURED_LEARNING_COPY.simulationsCountLabel}`}
             duration={LANDING_FEATURED_LEARNING_COPY.simulationsAvailability}
@@ -158,9 +159,10 @@ const FeaturedLearningBlock: React.FC = () => {
             eyebrow={LANDING_FEATURED_LEARNING_COPY.cyberPointsLabel}
             title={LANDING_FEATURED_LEARNING_COPY.cyberPointsTitle}
             description={LANDING_FEATURED_LEARNING_COPY.cyberPointsDescription}
-            images={[cpEmblem, chainLogo, cpHeaderArt]}
-            imageAlt="Cyber Points and QYVORA Chain artwork"
+            images={[cpEmblem, chainLogo]}
+            imageAlt="Cyber Points and QYVORA Chain logos"
             mediaKind="logo"
+            artworkLayout="showcase"
             meta={<span className="type-meta">{LANDING_FEATURED_LEARNING_COPY.cyberPointsAvailability}</span>}
             actions={(
               <span className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-accent">

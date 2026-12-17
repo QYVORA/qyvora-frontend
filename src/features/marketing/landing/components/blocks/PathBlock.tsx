@@ -4,48 +4,16 @@ import ScrollReveal from '@/shared/components/ScrollReveal';
 import Button from '@/shared/components/ui/Button';
 import Carousel from '@/shared/components/ui/Carousel';
 import SectionHeader from '@/shared/components/ui/SectionHeader';
+import { CardArtwork } from '@/shared/components/ui/card/CardArtwork';
 import {
   LANDING_PATHS_COPY,
   LANDING_PATHWAYS,
   type LandingPathway,
 } from '@/features/marketing/landing/data/landingContent';
 
-const ART_LAYERS = [
-  'left-[-10%] top-[-14%] h-[84%] -rotate-12 opacity-50',
-  'right-[-12%] top-[-6%] h-[74%] rotate-[14deg] opacity-40',
-  'left-[0%] bottom-[-22%] h-[66%] rotate-[20deg] opacity-30',
-  'right-[2%] bottom-[-24%] h-[70%] -rotate-[18deg] opacity-25',
-  'left-[30%] top-[18%] h-[48%] -rotate-[6deg] opacity-20',
-  'right-[32%] top-[24%] h-[44%] rotate-[8deg] opacity-[0.16]',
-] as const;
-
 /** Layered, slanted, faded site artwork behind the pathway card. */
 const PathwayArtwork: React.FC<{ pathway: LandingPathway }> = ({ pathway }) => {
-  const layers = pathway.artworks.slice(0, ART_LAYERS.length);
-
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-canvas">
-      {layers.map((src, index) => (
-        <img
-          key={`${pathway.key}-${index}`}
-          src={src}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className={`pointer-events-none absolute w-auto max-w-none select-none object-contain ${ART_LAYERS[index]}`}
-        />
-      ))}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/70 via-transparent to-canvas/60"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-canvas/80 to-transparent"
-      />
-    </div>
-  );
+  return <CardArtwork images={pathway.artworks} layout="showcase" />;
 };
 
 const PathBlock: React.FC = () => {

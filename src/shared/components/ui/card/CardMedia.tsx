@@ -1,6 +1,6 @@
 import React from 'react';
 import { cn } from '@/shared/utils/cn';
-import { CardArtwork } from './CardArtwork';
+import { CardArtwork, type CardArtworkLayout } from './CardArtwork';
 
 export interface CardMediaProps {
   image?: string;
@@ -13,6 +13,7 @@ export interface CardMediaProps {
   children?: React.ReactNode;
   className?: string;
   imageClassName?: string;
+  artworkLayout?: CardArtworkLayout;
 }
 
 export const CardMedia: React.FC<CardMediaProps> = ({
@@ -26,6 +27,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
   children,
   className,
   imageClassName,
+  artworkLayout,
 }) => {
   const artworkImages = React.useMemo(
     () => Array.from(new Set([...(images ?? []), ...(image && kind !== 'photo' ? [image] : [])])),
@@ -43,7 +45,12 @@ export const CardMedia: React.FC<CardMediaProps> = ({
       )}
     >
       {layered ? (
-        <CardArtwork images={artworkImages} alt={alt} backgroundOnly={!children} />
+        <CardArtwork
+          images={artworkImages}
+          alt={alt}
+          backgroundOnly={!children}
+          layout={artworkLayout}
+        />
       ) : showCover ? (
         <img
           src={image}
