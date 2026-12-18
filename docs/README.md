@@ -1,51 +1,52 @@
 # QYVORA Frontend Documentation
 
-> Last updated: 2026-12-11
+> Last updated: 2026-12-14
 
-Start here. Read the documents in this order before you change UI.
+This is the active entry point for frontend work. Start with the short reading order below; use topic
+files only when your task needs them. Code and tests are implementation truth.
+
+## Authority order
+
+1. Verified code and tests.
+2. [QYVORA-FE-STD-001](../../../knowledge/qyvora-docs/09-technical/cross-project/standards/QYVORA-FRONTEND-ARCHITECTURE-AND-DESIGN-SYSTEM.md) — cross-product architecture, capability map, UI vocabulary, and AI context.
+3. [`AGENTS.md`](../AGENTS.md) — repo-local operational rules.
+4. Active keepers below — repo-local implementation detail.
+5. Archive — historical evidence, never current guidance.
 
 ## Reading order
 
-1. **[AGENTS.md](../AGENTS.md)** - Operational rules for agents and the do-not-reintroduce list.
-2. **[FRONTEND_STRUCTURE.md](FRONTEND_STRUCTURE.md)** - Website-wide code ownership, folder placement, and dependency rules.
-3. **[APP-UI-SYSTEM.md](APP-UI-SYSTEM.md)** - Site-wide v2 visual system. This is the UI source of truth.
-4. **[COMPONENT_CATALOG.md](COMPONENT_CATALOG.md)** - Shared components and their intended use.
-5. **[PUBLIC_UI_SYSTEM_AUDIT.md](PUBLIC_UI_SYSTEM_AUDIT.md)** - Verified public route and component ownership audit, including tool documentation.
-6. **[COMPONENT_IMPLEMENTATION_GUIDE.md](COMPONENT_IMPLEMENTATION_GUIDE.md)** - Exact rules for cards, interaction states, loaders, CP, and CTAs.
-7. **[PUBLIC_PAGE_CONTRACT.md](PUBLIC_PAGE_CONTRACT.md)** - Required shape and metadata for every public page.
-8. **[PRODUCT_PAGE_PATTERN.md](PRODUCT_PAGE_PATTERN.md)** - Reusable pattern for product pages and beta downloads.
-9. **[MESSAGING_SYSTEM.md](MESSAGING_SYSTEM.md)** - Contact, service request, inbox, and broadcast rules.
-10. **[DASHBOARD_TREE.md](DASHBOARD_TREE.md)** - Private route inventory, shells, and ownership.
-11. **[PRIVATE_DASHBOARD_UI_SYSTEM.md](PRIVATE_DASHBOARD_UI_SYSTEM.md)** - Dashboard component audit, catalogue, and reuse rules.
-12. **[MARKETING_MAP.md](MARKETING_MAP.md)** - Public route groups and product message rules.
-13. **[NEW_FEATURE_RULE.md](NEW_FEATURE_RULE.md)** - Pre-write checklist for new features.
-14. **[TYPOGRAPHY.md](TYPOGRAPHY.md)** - Canonical type sizes and reading-text rules.
-15. **[UI-PRINCIPLES.md](UI-PRINCIPLES.md)** - Supporting summary of enforced UI rules.
-16. **[UI-PATTERN-INVENTORY.md](UI-PATTERN-INVENTORY.md)** - Existing pattern implementations in code.
-17. **[BUTTON_SYSTEM.md](BUTTON_SYSTEM.md)** - Button size, spacing, state, and exception rules.
-18. **[SYSTEM_STATUS_PAGES.md](SYSTEM_STATUS_PAGES.md)** - Config-driven error and utility page rules.
-19. **[PUBLIC_CONTENT_TAXONOMY.md](PUBLIC_CONTENT_TAXONOMY.md)** - Resource, tool, blog, and beta classification rules.
+1. [`AGENTS.md`](../AGENTS.md) — mandatory operational rules.
+2. [`FRONTEND_STRUCTURE.md`](FRONTEND_STRUCTURE.md) — folder placement, ownership, dependency direction.
+3. [`APP-UI-SYSTEM.md`](APP-UI-SYSTEM.md) — site-wide v2 visual system and UI source of truth.
+4. [`COMPONENT_CATALOG.md`](COMPONENT_CATALOG.md) — shared components and intended use.
+5. [`COMPONENT_IMPLEMENTATION_GUIDE.md`](COMPONENT_IMPLEMENTATION_GUIDE.md) — cards, states, loaders, CP, CTAs.
+6. [`PUBLIC_PAGE_CONTRACT.md`](PUBLIC_PAGE_CONTRACT.md) — public page shape and metadata.
+7. [`DASHBOARD_TREE.md`](DASHBOARD_TREE.md) — private routes, shells, and ownership.
+8. [`MESSAGING_SYSTEM.md`](MESSAGING_SYSTEM.md) — contact, service request, inbox, broadcast rules.
+9. [`TYPOGRAPHY.md`](TYPOGRAPHY.md) — canonical type scale and reading-text rules.
+10. [`UI-PATTERN-INVENTORY.md`](UI-PATTERN-INVENTORY.md) — existing implementations to reuse.
 
-## Project status
+## Task-specific keepers
 
-- **[ROADMAP.md](ROADMAP.md)** - Live product roadmap and current priorities.
-- **[KNOWN_ISSUES.md](KNOWN_ISSUES.md)** - Open issues a developer should know before touching related code.
+| Work area | Start here |
+|---|---|
+| Public route and component ownership | [`PUBLIC_UI_SYSTEM_AUDIT.md`](PUBLIC_UI_SYSTEM_AUDIT.md) |
+| Product pages and beta downloads | [`PRODUCT_PAGE_PATTERN.md`](PRODUCT_PAGE_PATTERN.md) |
+| Dashboard components | [`PRIVATE_DASHBOARD_UI_SYSTEM.md`](PRIVATE_DASHBOARD_UI_SYSTEM.md) |
+| Marketing map and content taxonomy | [`MARKETING_MAP.md`](MARKETING_MAP.md), [`PUBLIC_CONTENT_TAXONOMY.md`](PUBLIC_CONTENT_TAXONOMY.md) |
+| New feature checklist | [`NEW_FEATURE_RULE.md`](NEW_FEATURE_RULE.md) |
+| Buttons and utility pages | [`BUTTON_SYSTEM.md`](BUTTON_SYSTEM.md), [`SYSTEM_STATUS_PAGES.md`](SYSTEM_STATUS_PAGES.md) |
+| Learning content and status | [`LEARNING_CONTENT_ARCHITECTURE.md`](LEARNING_CONTENT_ARCHITECTURE.md), [`LEARNING_V2_STATUS.md`](LEARNING_V2_STATUS.md) |
+| API boundaries | [`API_INTEGRATION.md`](API_INTEGRATION.md), [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| PWA, SEO, testing, deployment | `PWA.md`, `SEO.md`, `TESTING.md`, `DEPLOYMENT.md` in this folder |
+| Current priorities and known issues | [`ROADMAP.md`](ROADMAP.md), [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) |
 
-## Precedence
+## Historical material
 
-`APP-UI-SYSTEM.md` wins for visual rules. `AGENTS.md` wins for operational rules. Code wins when a document is stale. Update the document after the code change.
+Superseded frontend reports, audits, and work prompts were moved to
+[`knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/`](../../../knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/README.md)
+on 2026-12-14. Their preserved relative links reflect their original location. Do not use them as
+implementation instructions.
 
-## Other documentation
-
-Use the topic files in this folder for architecture, API, auth, routing, learning systems, PWA, SEO, testing, and deployment. Start with the reading order above for UI work.
-
-- **[SUBDOMAIN-HANDOFF.md](SUBDOMAIN-HANDOFF.md)** - Current Cloudflare/Netlify state, frontend host routing, pushed commit, live route verification, and deferred staging steps.
-
-Two subfolders hold work that is no longer part of the live documentation set:
-
-- [`archive/`](archive/) - superseded design, component, learning, session, and one-off fix/audit reports. Each archived file starts with an `ARCHIVED. See ...` line naming its current keeper docs.
-- [`audits/`](audits/) - point-in-time audit and remediation reports that were reconciled against the code and then retired. Each starts with an `ARCHIVED. See ...` line naming its current keeper docs.
-- [`plans/`](plans/) - active or historical implementation plans that are not the current architecture/UI standard.
-- [`archive/work-prompts/`](archive/work-prompts/) - retained one-off prompts from completed work; these are not implementation requirements.
-
-Landing pathway artwork prompts live in `LANDING_PATHWAY_LEARN_IMAGE_PROMPT.md`, `LANDING_PATHWAY_PRACTICE_IMAGE_PROMPT.md`, and `LANDING_PATHWAY_WORK_IMAGE_PROMPT.md`.
+`docs/plans/` remains in the repository for implementation plans that are not current standards.
+The landing pathway artwork prompt files remain at the repository documentation root.

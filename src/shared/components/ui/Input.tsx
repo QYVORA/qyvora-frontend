@@ -21,7 +21,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         aria-invalid={Boolean(error)}
         className={cn(
-          'qy-input w-full min-h-[44px] bg-surface border rounded-lg py-2.5 text-body-sm text-text-primary',
+          'qy-input w-full min-h-[44px] bg-surface border rounded-md py-2.5 text-body-sm text-text-primary',
           error ? 'border-semantic-danger' : 'border-border-subtle focus:border-accent',
           'placeholder:text-text-tertiary outline-none transition-[border-color,box-shadow]',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',

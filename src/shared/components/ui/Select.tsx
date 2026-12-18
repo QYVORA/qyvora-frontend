@@ -26,7 +26,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       <select
         ref={ref}
         className={cn(
-          'qy-input w-full appearance-none bg-surface border rounded-lg py-2.5 pr-10 text-body-sm text-text-primary',
+          'qy-input w-full appearance-none bg-surface border rounded-md py-2.5 pr-10 text-body-sm text-text-primary',
           'min-h-[44px] cursor-pointer',
           leading ? 'pl-11' : 'pl-4',
           error ? 'border-semantic-danger' : 'border-border-subtle focus:border-accent',

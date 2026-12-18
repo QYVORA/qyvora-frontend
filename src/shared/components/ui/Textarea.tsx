@@ -12,7 +12,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         aria-invalid={Boolean(error)}
         className={cn(
-          'qy-input w-full min-h-[120px] resize-y bg-surface border rounded-lg px-4 py-3 text-body-sm text-text-primary',
+          'qy-input w-full min-h-[120px] resize-y bg-surface border rounded-md px-4 py-3 text-body-sm text-text-primary',
           error ? 'border-semantic-danger' : 'border-border-subtle focus:border-accent',
           'placeholder:text-text-tertiary outline-none transition-[border-color,box-shadow]',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',

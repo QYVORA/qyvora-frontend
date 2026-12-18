@@ -28,7 +28,7 @@ Separation of concerns:
 
 ### ✅ Phase 1: Audit (Complete)
 
-**Deliverable:** `docs/audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`
+**Deliverable (historical evidence):** `knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`
 
 **Key findings:**
 - Current system: 3 surfaces (HPB, Courses, Labs), all Markdown-driven
@@ -445,7 +445,7 @@ These are deferred to Phase 5 based on actual content needs.
 
 ### Documentation
 
-1. **`audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`** — Phase 1 audit findings
+1. **`knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`** — Phase 1 audit findings (historical evidence)
 2. **`LEARNING_CONTENT_ARCHITECTURE.md`** — Phase 2 architecture design
 3. **`LEARNING_BLOCKS_UI_REFERENCE.md`** — Phase 3 component reference
 4. **`LEARNING_V2_PHASE4_PILOT_PLAN.md`** — Phase 4 implementation plan

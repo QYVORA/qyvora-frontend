@@ -5,7 +5,10 @@ import BatchPagination from '../BatchPagination';
 import { CardFooter, CardHeader, CardMeta } from '../Card';
 import { Dialog, DialogContent } from '../Dialog';
 import FilterTabs from '../FilterTabs';
+import Input from '../Input';
 import SegmentedTabs from '../SegmentedTabs';
+import Select from '../Select';
+import Textarea from '../Textarea';
 import Switch from '../Switch';
 import Toggle from '../Toggle';
 
@@ -29,6 +32,20 @@ describe('shared layout primitives', () => {
     );
 
     expect(screen.getByRole('tab')).toHaveClass('min-h-[44px]', 'whitespace-nowrap');
+  });
+
+  it('uses the v2 control radius on form fields', () => {
+    render(
+      <>
+        <Input aria-label="Name" />
+        <Select aria-label="Role" options={[{ value: 'admin', label: 'Admin' }]} />
+        <Textarea aria-label="Notes" />
+      </>,
+    );
+
+    expect(screen.getByLabelText('Name')).toHaveClass('rounded-md');
+    expect(screen.getByLabelText('Role')).toHaveClass('rounded-md');
+    expect(screen.getByLabelText('Notes')).toHaveClass('rounded-md');
   });
 
   it('keeps filter tab content aligned', () => {

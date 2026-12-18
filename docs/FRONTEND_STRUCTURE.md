@@ -100,8 +100,8 @@ The current exact exception list is temporary debt, not an approved target archi
 - `docs/FRONTEND_STRUCTURE.md` owns website-wide directory and code-ownership rules.
 - `docs/DASHBOARD_TREE.md` and `docs/PRIVATE_DASHBOARD_UI_SYSTEM.md` cover private route/layout inventory and dashboard-specific component usage.
 - Topic-specific documents own their domain details. Update the owning guide when an implementation changes.
-- `docs/archive/` and `docs/audits/` hold historical records; they are not active standards unless linked from a current keeper document.
-- Keep the repository root for project entry points and active contributor instructions. Put point-in-time reviews in `docs/audits/`, plans in `docs/plans/`, and superseded material in `docs/archive/`, preserving any useful context and updating links.
+- Historical frontend records are preserved in [`knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/`](../../../knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/README.md); they are evidence only, not active standards.
+- Keep the repository root for project entry points and active contributor instructions. Put implementation plans in `docs/plans/`; put point-in-time reviews and superseded material in the knowledge archive, preserving context and updating links.
 
 ## Current migration note
 

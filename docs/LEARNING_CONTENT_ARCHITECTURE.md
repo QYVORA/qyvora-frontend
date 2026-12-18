@@ -1,7 +1,7 @@
 # Learning Content Architecture V2
 
 > **Status:** Phase 2 ✅ ARCHITECTURE COMPLETE  
-> **See Also:** [`audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`](audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md) (Phase 1 audit)
+> **See Also:** [`LEARNING_CONTENT_ARCHITECTURE_AUDIT.md`](../../../knowledge/qyvora-docs/archive/frontend-docs-2026-12-14/audits/LEARNING_CONTENT_ARCHITECTURE_AUDIT.md) (Phase 1 audit, historical evidence)
 
 ## Overview
 
