@@ -122,7 +122,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'One workflow, two surfaces. The interactive console commands (via the shared `qyvora-tui` console) are the CLI commands, so anything you learn in the REPL works verbatim in a script.',
+          text: 'One-shot CLI workflow: every command runs from the terminal and exits, making it directly scriptable and callable by QYVORA AI.',
         },
         {
           kind: 'commands',
@@ -130,7 +130,7 @@ const doc: ToolDoc = {
           items: [
             { command: 'amina --simulate', note: 'Run the identical rule set against the built-in synthetic dataset, offline. 5 findings, max risk 83 (high).' },
             { command: 'amina assess', note: 'Run a live assessment of the local host (default command).' },
-            { command: 'amina', note: 'Interactive console on a real terminal; the same run with stdout redirected performs the assessment.' },
+            { command: 'amina --help', note: 'Show available one-shot CLI commands and flags.' },
             { command: 'amina capabilities -o json', note: 'The machine-readable capability contract.' },
             { command: 'amina update --check', note: 'Verify the self-update path without installing.' },
           ],
@@ -149,7 +149,6 @@ const doc: ToolDoc = {
           kind: 'definitions',
           items: [
             { term: 'assess', detail: 'Run the full assessment pipeline against the local host (default).' },
-            { term: 'tui', detail: 'Open the interactive console over the same command set.' },
             { term: 'capabilities', detail: 'Print the capability registry; `-o json` emits it machine-readably.' },
             { term: 'update', detail: 'Checksum-verified self-update. `--check` verifies without installing; `--dry-run` does the same offline.' },
             { term: 'version', detail: 'Version and build metadata; `-o json` is the contract\'s identity block.' },

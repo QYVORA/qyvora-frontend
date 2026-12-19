@@ -35,7 +35,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Three surfaces, one tool. The interactive REPL gives you a prompt and a live module set. The guided wizard walks an engagement step by step for people who do not yet know which module to reach for. One-shot commands let you script an exact sequence. All three drive the same module registry, so nothing is available in one surface and missing from another.',
+          text: 'One-shot CLI with a guided wizard. The guided wizard walks an engagement step by step, and one-shot commands let you script an exact sequence. Both drive the same module registry.',
         },
         {
           kind: 'subheading',
@@ -130,7 +130,7 @@ const doc: ToolDoc = {
           kind: 'commands',
           title: 'The surfaces',
           items: [
-            { command: 'toha3ee', note: 'Interactive REPL. The default when run with no arguments.' },
+            { command: 'toha3ee --help', note: 'Show available one-shot CLI commands and flags.' },
             { command: 'toha3ee wizard', note: 'Guided wizard: walks an engagement step by step.' },
             { command: 'toha3ee run <module> --target <host>', note: 'Run one module, one-shot.' },
             { command: 'toha3ee modules', note: 'List every registered module, by category.' },
@@ -168,7 +168,7 @@ const doc: ToolDoc = {
         {
           kind: 'note',
           variant: 'warning',
-          title: 'The REPL is a real terminal surface',
+          title: 'One-shot CLI built for terminals and scripts',
           text: 'TOHA3EE\'s interactive mode drives live network state. Know what you have typed before you hit enter: a module that starts poisoning will keep running until you stop it, and a mistyped interface is a live change to someone else\'s network.',
         },
       ],
@@ -182,7 +182,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'The module system is the architecture. `internal/attacks/registry.go` owns registration and lookup; each category package registers its own modules from `init()`; `internal/attacks/common.go` and `context.go` provide the shared execution context every module receives. The command layer never imports a module directly: it asks the registry, so a new module is a new file plus a declaration, and the REPL, the wizard, one-shot commands and scripts all pick it up for free.',
+          text: 'The module system is the architecture. `internal/attacks/registry.go` owns registration and lookup; each category package registers its own modules from `init()`; `internal/attacks/common.go` and `context.go` provide the shared execution context every module receives. The command layer never imports a module directly: it asks the registry, so a new module is a new file plus a declaration, and the wizard, one-shot commands and scripts all pick it up for free.',
         },
         {
           kind: 'prose',
@@ -253,7 +253,7 @@ const doc: ToolDoc = {
           ],
           rows: [
             { doc: 'docs/Getting-Started.md', audience: 'Your first engagement.' },
-            { doc: 'docs/User-Guide.md', audience: 'Working through the REPL and the wizard.' },
+            { doc: 'docs/User-Guide.md', audience: 'Working through one-shot commands and the wizard.' },
             { doc: 'docs/Scripting.md', audience: 'Repeatable engagements with build and script.' },
             { doc: 'docs/Configuration.md', audience: 'Config keys and precedence.' },
             { doc: 'docs/Cheat-Sheet.md', audience: 'A dense command reference to keep open.' },

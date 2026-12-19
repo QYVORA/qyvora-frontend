@@ -158,7 +158,7 @@ const doc: ToolDoc = {
           kind: 'commands',
           title: 'The four ways to start',
           items: [
-            { command: 'shaka', note: 'Metasploit-style interactive console. Requires a real terminal; piped stdin falls back to a plain line reader.' },
+            { command: 'shaka --help', note: 'Show available one-shot CLI commands and flags.' },
             { command: 'shaka assess --sim', note: 'Offline demo assessment. No live directory, auto-authorized. This is the fastest way to see the whole pipeline.' },
             { command: 'shaka assess --endpoint dc01:389', note: 'Live assessment with an interactive authorization confirmation.' },
             {
@@ -256,7 +256,7 @@ const doc: ToolDoc = {
           ],
           rows: [
             { path: 'cmd/shaka', role: 'Entry point; calls cli.Execute().' },
-            { path: 'internal/cli', role: 'Cobra command tree, appState, authorization gate, console REPL, rendering, version and updates.' },
+            { path: 'internal/cli', role: 'Cobra command tree, appState, authorization gate, rendering, version and updates.' },
             { path: 'internal/core', role: 'Pipeline stage contracts (Stage, Env).' },
             { path: 'internal/orchestration', role: 'The pipeline and its profiles.' },
             { path: 'internal/config', role: 'viper-based config, QYVORA_SHAKA_* environment namespace.' },

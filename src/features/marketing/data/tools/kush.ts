@@ -166,7 +166,7 @@ const doc: ToolDoc = {
       blocks: [
         {
           kind: 'prose',
-          text: 'One workflow, two surfaces. The interactive console commands are the CLI commands, so anything you learn in the REPL works verbatim in a script.',
+          text: 'One-shot CLI workflow: every command runs from the terminal and exits, making it directly scriptable and callable by QYVORA AI.',
         },
         {
           kind: 'commands',
@@ -204,7 +204,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'The console is the same thing without the process boundary. `kush` with no arguments opens a REPL on a real terminal; piped stdin falls back to a plain line reader.',
+          text: 'Kush is a one-shot CLI with no interactive REPL. Run `kush --help` to inspect available commands.',
         },
         {
           kind: 'commands',
@@ -252,7 +252,6 @@ const doc: ToolDoc = {
             { term: 'capabilities', detail: 'Machine-readable capability manifest: commands, inputs, outputs, determinism.' },
             { term: 'sources', detail: 'List supported sample sources and their status.' },
             { term: 'rules', detail: 'List the registered analysis rules and their default severities.' },
-            { term: 'console', detail: 'Interactive console over the same command set.' },
             { term: 'completion', detail: 'Shell completion scripts.' },
             { term: 'updates check | install', detail: 'Check for, and install, a verified release.' },
             { term: 'version', detail: 'Version and build metadata. Also the contract\'s machine-readable identity.' },

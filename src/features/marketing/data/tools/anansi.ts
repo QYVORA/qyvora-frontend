@@ -251,7 +251,7 @@ var defaultModules = []string{
           kind: 'note',
           variant: 'info',
           title: 'The console is a shell, not a mode',
-          text: 'Running `anansi` with no target opens an interactive console whose commands map onto the same modules and flags. RHOSTS, DEEP, MODULES, TIMEOUT and OUT are settable from the prompt, which is why the module list lives in that file rather than in the root command.',
+          text: 'Anansi is a one-shot CLI: running `anansi` with no target prints help and exits. Scan options are passed as CLI flags (for example `--modules`, `--deep`, `--timeout`, `-o`).',
         },
       ],
     },

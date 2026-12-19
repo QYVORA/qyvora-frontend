@@ -122,7 +122,7 @@ const doc: ToolDoc = {
           kind: 'commands',
           title: 'The three ways to start',
           items: [
-            { command: 'jabari', note: 'Metasploit-style interactive console with tab completion, history and a live target/profile status strip. Real terminal only; piped stdin falls back to a plain line reader.' },
+            { command: 'jabari --help', note: 'Show available one-shot CLI commands and flags.' },
             { command: 'jabari assess usb', note: 'Assess a connected device, with an interactive authorization confirmation.' },
             { command: 'jabari assess ip 192.168.1.50', note: 'Assess a specific authorized device by address.' },
             { command: 'jabari assess ip 192.168.1.50 -y --profile deep --json', note: 'Non-interactive, deep profile, JSON report. For automation and CI.' },
@@ -195,7 +195,7 @@ const doc: ToolDoc = {
             { key: 'role', label: 'Responsibility' },
           ],
           rows: [
-            { path: 'internal/cli', role: 'Command tree, console REPL, app state.' },
+            { path: 'internal/cli', role: 'Command tree and app state.' },
             { path: 'internal/core', role: 'Pipeline stage contracts.' },
             { path: 'internal/orchestration', role: 'The pipeline and its profiles.' },
             { path: 'internal/transport', role: 'USB (ADB) and network target transports behind one interface.' },

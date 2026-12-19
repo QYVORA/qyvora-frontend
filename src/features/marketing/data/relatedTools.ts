@@ -31,7 +31,7 @@ interface ToolRef {
 
 const TOOLS: ToolRef[] = [
   { path: '/docs/tools/anansi', title: 'Anansi', desc: 'Terminal-first web application security testing framework. Automate discovery, probing, and takeover detection.', logo: anansiLogo },
-  { path: '/docs/tools/toha3ee', title: 'Toha3ee', desc: 'Local & network security assessment framework in Go: host and service discovery, enumeration, wireless and MITM capabilities from an interactive REPL.', logo: toha3eeLogo },
+  { path: '/docs/tools/toha3ee', title: 'Toha3ee', desc: 'Local & network security assessment framework in Go: host and service discovery, enumeration, wireless and MITM capabilities as a one-shot CLI.', logo: toha3eeLogo },
   { path: '/docs/tools/shaka', title: 'Shaka', desc: 'Windows & Active Directory security assessment framework in Go: domain discovery, object enumeration, graph-modeled privilege escalation, and evidence-driven reporting.', logo: shakaLogo },
   { path: '/docs/tools/nzinga', title: 'Nzinga', desc: 'Authorized open-source intelligence (OSINT) collection, cross-source correlation, and evidence-driven reporting in Go.', logo: nzingaLogo },
   { path: '/docs/tools/jabari', title: 'Jabari', desc: 'Android security assessment framework: authorized USB and network (ADB) targets, non-destructive rule engine and evidence-driven reporting.', logo: jabariLogo },

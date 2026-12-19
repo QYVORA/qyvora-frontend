@@ -11,9 +11,9 @@ const doc: ToolDoc = {
   slug: 'mansa',
   seoTitle: 'MANSA: Wireless security assessment framework',
   seoDescription:
-    'Mansa is QYVORA\'s open-source framework for authorized wireless security assessment. It discovers and enumerates wireless access points and stations, analyzes WLAN security configurations, and produces evidence-backed findings with transparent risk scoring. Mansa runs as both a one-shot CLI and a shared interactive console with identical commands.',
+    'Mansa is QYVORA\'s open-source framework for authorized wireless security assessment. It discovers and enumerates wireless access points and stations, analyzes WLAN security configurations, and produces evidence-backed findings with transparent risk scoring. Mansa runs as a one-shot CLI.',
   summary:
-    'Mansa assesses wireless networks through an eight-stage pipeline with 21 deterministic WLAN rules, evidence-backed findings and transparent risk scoring. Simulation mode (`mansa assess --sim`) produces a reproducible 23-AP, 7-station, 57-finding result set (risk 31/100, low) verified on 2026-10-04. The tool runs as both a one-shot CLI and an interactive console with identical commands, gates live scope behind authorization, and produces findings that carry the observations that produced them.',
+    'Mansa assesses wireless networks through an eight-stage pipeline with 21 deterministic WLAN rules, evidence-backed findings and transparent risk scoring. Simulation mode (`mansa assess --sim`) produces a reproducible 23-AP, 7-station, 57-finding result set (risk 31/100, low) verified on 2026-10-04. The tool runs as a one-shot CLI, gates live scope behind authorization, and produces findings that carry the observations that produced them.',
 
   sections: [
     {
@@ -28,7 +28,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: 'Two design commitments shape everything else. First, one workflow with two surfaces: the console commands and the CLI commands are the same commands, so nothing you learn in the REPL is console-only. Second, determinism: `--sim` uses a fixed dataset built to exercise every rule, so the same run produces identical findings every time, on a laptop with no radio, in CI.',
+          text: 'Two design commitments shape everything else. First, one-shot CLI design: every command runs in a single invocation and exits cleanly, making it directly scriptable and callable by QYVORA AI. Second, determinism: `--sim` uses a fixed dataset built to exercise every rule, so the same run produces identical findings every time, on a laptop with no radio, in CI.',
         },
         {
           kind: 'subheading',
@@ -133,7 +133,7 @@ const doc: ToolDoc = {
             { command: 'mansa capabilities -o json', note: 'The machine-readable capability contract.' },
             { command: 'mansa analyze -o json', note: 'Re-analyze the latest session as JSON.' },
             { command: 'mansa report -f json', note: 'Render the report as JSON.' },
-            { command: 'mansa', note: 'Interactive console. A REPL on a real terminal; piped stdin uses a plain line reader.' },
+            { command: 'mansa --help', note: 'Show available one-shot CLI commands and flags.' },
           ],
         },
         {

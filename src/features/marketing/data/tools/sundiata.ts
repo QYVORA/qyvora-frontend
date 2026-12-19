@@ -175,7 +175,6 @@ const doc: ToolDoc = {
             { term: 'capabilities', detail: 'Machine-readable capability manifest.' },
             { term: 'sources', detail: 'List supported directory sources and their status.' },
             { term: 'rules', detail: 'List the registered rules and default severities.' },
-            { term: 'console', detail: 'Interactive console over the same command set.' },
             { term: 'updates check | install', detail: 'Check for, and install, a verified release.' },
           ],
         },

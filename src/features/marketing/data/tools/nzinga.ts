@@ -134,7 +134,7 @@ const doc: ToolDoc = {
             { command: 'nzinga sources list', note: 'List the enabled public sources.' },
             { command: 'nzinga capabilities', note: 'Print the advertised tool contract, for agents.' },
             { command: 'nzinga report session --format json', note: 'A JSON report from the saved session.' },
-            { command: 'nzinga', note: 'Interactive console. A REPL on a real terminal; a plain line reader when piped.' },
+            { command: 'nzinga --help', note: 'Show available one-shot CLI commands and flags.' },
           ],
         },
         {

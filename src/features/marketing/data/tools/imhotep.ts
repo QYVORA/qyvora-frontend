@@ -170,7 +170,6 @@ const doc: ToolDoc = {
             { term: 'providers', detail: 'List the snapshot providers the tool understands.' },
             { term: 'capabilities', detail: 'Machine-readable capability manifest.' },
             { term: 'rules', detail: 'List the registered rules and default severities.' },
-            { term: 'console', detail: 'Interactive console over the same command set.' },
             { term: 'updates check | install', detail: 'Check for, and install, a verified release.' },
           ],
         },

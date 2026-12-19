@@ -156,7 +156,7 @@ const doc: ToolDoc = {
         },
         {
           kind: 'prose',
-          text: '`amanirenas` with no arguments opens the interactive console, whose commands are the CLI commands. On a real terminal it is a REPL; piped stdin falls back to a plain line reader.',
+          text: '`amanirenas` is a one-shot CLI. Running it with no arguments prints help and exits; the interactive TUI belongs exclusively to QYVORA AI.',
         },
         {
           kind: 'definitions',
@@ -170,7 +170,6 @@ const doc: ToolDoc = {
             { term: 'capabilities', detail: 'Machine-readable capability manifest.' },
             { term: 'sources', detail: 'List supported profile sources and their status.' },
             { term: 'rules', detail: 'List the registered rules and default severities.' },
-            { term: 'console', detail: 'Interactive console over the same command set.' },
             { term: 'updates check | install', detail: 'Check for, and install, a verified release.' },
           ],
         },
