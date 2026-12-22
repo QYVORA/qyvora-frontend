@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import AuthHero from '@/features/auth/components/AuthHero';
+import Logo from '@/shared/components/brand/Logo';
 
 interface AuthFormLayoutProps {
   children: React.ReactNode;
@@ -35,7 +36,12 @@ const AuthFormLayout: React.FC<AuthFormLayoutProps> = ({ children }) => {
               {"Back to Home"}
             </Link>
           </div>
-          <div className="my-auto w-full py-8 md:max-w-[440px] md:py-10">{children}</div>
+          <div className="my-auto w-full py-8 md:max-w-[440px] md:py-10">
+            <div className="mb-6">
+              <Logo size="sm" />
+            </div>
+            {children}
+          </div>
         </div>
       </div>
     </div>
