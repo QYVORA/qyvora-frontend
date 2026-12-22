@@ -17,6 +17,7 @@ import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
 import { useFullscreen } from '@/shared/hooks/useFullscreen';
 import { LIGHT_THEME_ENABLED, useThemeContext } from '@/core/contexts/ThemeContext';
+import request from '@/core/services/request';
 import { cn } from '@/shared/utils/cn';
 import {
   Avatar,
@@ -52,7 +53,17 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const { isFullscreen, toggleFullscreen } = useFullscreen();
-  const { mode, toggleTheme } = useThemeContext();
+  const { theme, setMode } = useThemeContext();
+
+  const handleThemeToggle = () => {
+    const next: 'dark' | 'light' = theme === 'dark' ? 'light' : 'dark';
+    setMode(next);
+    // Persist the quick toggle so it survives a reload instead of being
+    // overwritten by the saved preference on next boot.
+    void request
+      .put('/profile/preferences', { display: { theme: next } })
+      .catch(() => {});
+  };
 
   if (!user) return null;
 
@@ -157,8 +168,8 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
           {isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
         </MenuItem>
         {LIGHT_THEME_ENABLED && (
-          <MenuItem icon={mode === 'dark' ? <Sun /> : <Moon />} onClick={toggleTheme}>
-            {mode === 'dark' ? 'Light mode' : 'Dark mode'}
+          <MenuItem icon={theme === 'dark' ? <Sun /> : <Moon />} onClick={handleThemeToggle}>
+            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </MenuItem>
         )}
         <MenuSeparator />

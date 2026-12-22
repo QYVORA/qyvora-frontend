@@ -17,18 +17,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = 'qyvora_theme';
 
 /**
- * EXPERIMENTAL — light theme is not shipped.
+ * Light theme ships alongside dark. The light ramp lives in styles/index.css
+ * ([data-theme="light"]) and the resolved mode is persisted to localStorage
+ * for first paint and to the user's preferences in the database, which
+ * PreferencesApplier re-applies on load.
  *
- * The light ramp in styles/index.css is still built and still works, but it is
- * currently unreachable: the resolved theme is pinned to dark, a stored 'light'
- * or 'system' preference is normalised to 'dark' on load, and the Appearance
- * settings row is hidden. Every piece of the light implementation is retained —
- * flip this back to true to re-enable the experiment end to end.
- *
- * NOTE: mirrored by value in the first-paint bootstrap script in index.html
- * (search LIGHT_THEME_ENABLED), which cannot import this module.
+ * NOTE: mirrored by value in public/theme-init.js (search LIGHT_THEME_ENABLED),
+ * which cannot import this module. Keep both in sync.
  */
-export const LIGHT_THEME_ENABLED = Boolean(false);
+export const LIGHT_THEME_ENABLED = Boolean(true);
 
 function getSystemTheme(): Theme {
   if (typeof window !== 'undefined' && 'matchMedia' in window) {
@@ -46,9 +43,10 @@ function readStoredMode(): ThemeMode | null {
 }
 
 function getInitialMode(): ThemeMode {
-  // No stored choice → follow the device. A stored 'system' re-enters tracking.
+  // No stored choice → dark, the product default and the database default.
+  // A stored 'system' re-enters device tracking; 'light'/'dark' are pinned.
   if (!LIGHT_THEME_ENABLED) return 'dark';
-  return readStoredMode() ?? 'system';
+  return readStoredMode() ?? 'dark';
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

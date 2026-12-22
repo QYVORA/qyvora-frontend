@@ -28,7 +28,7 @@ export interface UserPreferences {
     showCodeExamples: boolean;
   };
   display: {
-    theme: 'dark' | 'light';
+    theme: 'dark' | 'light' | 'system';
     language: string;
     compactMode: boolean;
     showAnimations: boolean;

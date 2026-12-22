@@ -18,8 +18,11 @@ vi.mock('@/core/contexts/ToastContext', () => ({
 }));
 
 vi.mock('@/core/contexts/ThemeContext', () => ({
-  LIGHT_THEME_ENABLED: false,
-  useThemeContext: () => ({ mode: 'dark', toggleTheme: vi.fn() }),
+  LIGHT_THEME_ENABLED: true,
+  useThemeContext: () => ({ theme: 'dark', mode: 'dark', setMode: vi.fn(), toggleTheme: vi.fn() }),
+}));
+vi.mock('@/core/services/request', () => ({
+  default: { put: vi.fn().mockResolvedValue({ data: {} }), get: vi.fn().mockResolvedValue({ data: [] }) },
 }));
 
 const api = vi.hoisted(() => ({

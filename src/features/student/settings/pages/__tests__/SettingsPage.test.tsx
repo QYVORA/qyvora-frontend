@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import SettingsPage from '../SettingsPage';
@@ -49,7 +49,10 @@ const preferencesMock = vi.hoisted(() => ({
     },
   },
   updateNotification: vi.fn().mockResolvedValue(true),
+  updateDisplay: vi.fn().mockResolvedValue(true),
 }));
+
+const routeParams = vi.hoisted(() => ({ section: 'notifications' }));
 
 const toast = vi.hoisted(() => ({ addToast: vi.fn() }));
 const api = vi.hoisted(() => ({ get: vi.fn() }));
@@ -71,15 +74,16 @@ vi.mock('@/shared/hooks/usePreferences', () => ({
     updatePreferences: vi.fn(),
     updateNotification: preferencesMock.updateNotification,
     updateLearning: vi.fn(),
-    updateDisplay: vi.fn(),
+    updateDisplay: preferencesMock.updateDisplay,
   }),
 }));
 vi.mock('@/shared/hooks/useCopyToClipboard', () => ({
   useCopyToClipboard: () => ({ copied: false, copy: vi.fn() }),
 }));
+const themeContext = vi.hoisted(() => ({ setMode: vi.fn() }));
 vi.mock('@/core/contexts/ThemeContext', () => ({
-  useThemeContext: () => ({ mode: 'dark', setMode: vi.fn() }),
-  LIGHT_THEME_ENABLED: false,
+  useThemeContext: () => ({ mode: 'dark', setMode: themeContext.setMode }),
+  LIGHT_THEME_ENABLED: true,
 }));
 vi.mock('@/shared/components/PageLoader', () => ({
   usePageDataReady: vi.fn(),
@@ -98,7 +102,7 @@ vi.mock('@/shared/components/layout/TwoColumn', () => ({
 vi.mock('@/shared/components/ui/SectionHeader', () => ({ default: () => null }));
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
-  return { ...actual, useParams: () => ({ section: 'notifications' }) };
+  return { ...actual, useParams: () => ({ section: routeParams.section }) };
 });
 
 const renderPage = () => render(<MemoryRouter><SettingsPage /></MemoryRouter>);
@@ -175,6 +179,45 @@ describe('SettingsPage push toggle', () => {
     expect(toast.addToast).toHaveBeenCalledWith(
       'Could not turn off push notifications. Please try again.',
       'error',
+    );
+  });
+});
+
+describe('SettingsPage theme preference', () => {
+  beforeEach(() => {
+    cleanup();
+    routeParams.section = 'appearance';
+    preferencesMock.updateDisplay.mockReset().mockResolvedValue(true);
+    themeContext.setMode.mockReset();
+    toast.addToast.mockReset();
+    api.get.mockReset().mockResolvedValue({ data: {} });
+  });
+
+  afterEach(() => {
+    routeParams.section = 'notifications';
+  });
+
+  it('applies and persists a light theme choice', async () => {
+    renderPage();
+
+    const light = await screen.findByRole('button', { name: 'Light' });
+    fireEvent.click(light);
+
+    expect(themeContext.setMode).toHaveBeenCalledWith('light');
+    await waitFor(() =>
+      expect(preferencesMock.updateDisplay).toHaveBeenCalledWith('theme', 'light'),
+    );
+  });
+
+  it('persists the system theme choice instead of dropping it', async () => {
+    renderPage();
+
+    const system = await screen.findByRole('button', { name: 'System' });
+    fireEvent.click(system);
+
+    expect(themeContext.setMode).toHaveBeenCalledWith('system');
+    await waitFor(() =>
+      expect(preferencesMock.updateDisplay).toHaveBeenCalledWith('theme', 'system'),
     );
   });
 });

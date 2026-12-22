@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import AvatarMenu from '../AvatarMenu';
@@ -16,9 +16,14 @@ vi.mock('@/core/contexts/ToastContext', () => ({
 vi.mock('@/shared/hooks/useFullscreen', () => ({
   useFullscreen: () => ({ isFullscreen: false, toggleFullscreen: vi.fn() }),
 }));
+const themeState = vi.hoisted(() => ({ setMode: vi.fn(), toggleTheme: vi.fn() }));
 vi.mock('@/core/contexts/ThemeContext', () => ({
-  LIGHT_THEME_ENABLED: false,
-  useThemeContext: () => ({ mode: 'dark', toggleTheme: vi.fn() }),
+  LIGHT_THEME_ENABLED: true,
+  useThemeContext: () => ({ theme: 'dark', mode: 'dark', setMode: themeState.setMode, toggleTheme: themeState.toggleTheme }),
+}));
+const requestMock = vi.hoisted(() => ({ put: vi.fn() }));
+vi.mock('@/core/services/request', () => ({
+  default: { put: requestMock.put },
 }));
 
 const rect = (x: number, y: number, right: number, bottom: number): DOMRect =>
@@ -36,6 +41,8 @@ const renderMenu = () =>
 describe('AvatarMenu', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    themeState.setMode.mockReset();
+    requestMock.put.mockReset().mockResolvedValue({ data: {} });
   });
 
   it('renders the account avatar with an accent border', () => {
@@ -43,6 +50,21 @@ describe('AvatarMenu', () => {
 
     const avatar = screen.getByRole('img', { name: 'Avatar for operator' });
     expect(avatar).toHaveClass('border', 'border-accent');
+  });
+
+  it('persists the light-mode quick toggle to preferences', async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await user.click(screen.getByRole('button', { name: /Account menu/i }));
+
+    await user.click(await screen.findByRole('menuitem', { name: /Light mode/i }));
+
+    expect(themeState.setMode).toHaveBeenCalledWith('light');
+    await waitFor(() =>
+      expect(requestMock.put).toHaveBeenCalledWith('/profile/preferences', {
+        display: { theme: 'light' },
+      }),
+    );
   });
 
   it('floats the menu below the trigger and repositions when the viewport changes', async () => {

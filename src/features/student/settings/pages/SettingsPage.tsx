@@ -230,9 +230,7 @@ const Settings: React.FC = () => {
 
   const handleThemeChange = async (newMode: 'dark' | 'light' | 'system') => {
     setMode(newMode);
-    if (newMode !== 'system') {
-      await updateDisplay('theme', newMode);
-    }
+    await updateDisplay('theme', newMode);
   };
 
   const handleDataSaverToggle = (enabled: boolean) => {
@@ -328,9 +326,6 @@ const Settings: React.FC = () => {
           {activeSection === 'appearance' && (
             <Card className="p-4 sm:p-5 md:p-6">
               <div>
-                {/* Light theme is an unbuilt experiment — the picker is hidden
-                    while LIGHT_THEME_ENABLED is false, not deleted. Dark is the
-                    only shipped theme, so there is nothing to choose between. */}
                 {LIGHT_THEME_ENABLED && (
                   <SettingsRow label={"Theme"} description={"Follow your device or choose dark and light mode"}>
                     <div className="flex gap-1 rounded-md border border-border-subtle bg-canvas p-1">

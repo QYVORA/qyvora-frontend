@@ -13,20 +13,20 @@
  * It must stay synchronous and render-blocking: a module or `defer` would run
  * after the first paint and defeat the whole point.
  *
- * LIGHT_THEME_ENABLED: light theme is an unbuilt experiment, every branch
- * below is retained, but the flag pins the document to dark and normalises any
- * stale stored 'light'/'system' preference. Mirrors the identically named
- * export in src/core/contexts/ThemeContext.tsx.
+ * LIGHT_THEME_ENABLED: mirrors the identically named export in
+ * src/core/contexts/ThemeContext.tsx. When false the document is pinned to
+ * dark and any stale stored 'light'/'system' preference is normalised. Keep
+ * both values in sync.
  */
 (function () {
-  var LIGHT_THEME_ENABLED = false;
+  var LIGHT_THEME_ENABLED = true;
   var theme = 'dark';
   if (LIGHT_THEME_ENABLED) {
     try {
       var stored = localStorage.getItem('qyvora_theme');
       if (stored === 'dark') theme = 'dark';
       else if (stored === 'light') theme = 'light';
-      else if (stored === 'system' || !stored) {
+      else if (stored === 'system') {
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
       }
     } catch (e) {}
