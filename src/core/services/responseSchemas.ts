@@ -330,6 +330,18 @@ const authResponseSchema = z.object({
   user: record.nullish(),
   mustChangePassword: z.boolean().optional(),
   passwordChangeToken: z.string().optional(),
+  twoFactorRequired: z.boolean().optional(),
+  twoFactorToken: z.string().optional(),
+}).passthrough();
+
+const twoFactorStatusSchema = z.object({
+  enabled: z.boolean().default(false),
+}).passthrough();
+
+const twoFactorSetupSchema = z.object({
+  secret: z.string().default(''),
+  otpauthUri: z.string().default(''),
+  qrDataUrl: z.string().default(''),
 }).passthrough();
 
 const safeCountSchema = z.number().finite().nonnegative().default(0);
@@ -984,6 +996,10 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/qose\/status$/, schema: passthroughObjectSchema },
   { method: 'POST', pattern: /^\/auth\/(login|register|change-password|update-handle)$/, schema: authResponseSchema },
   { method: 'GET', pattern: /^\/auth\/me$/, schema: authResponseSchema },
+  { method: 'GET', pattern: /^\/auth\/2fa$/, schema: twoFactorStatusSchema },
+  { method: 'POST', pattern: /^\/auth\/2fa\/setup$/, schema: twoFactorSetupSchema },
+  { method: 'POST', pattern: /^\/auth\/2fa\/(enable|disable)$/, schema: twoFactorStatusSchema },
+  { method: 'POST', pattern: /^\/auth\/2fa\/verify$/, schema: authResponseSchema },
   { method: 'POST', pattern: /^\/auth\/suggest-handles$/, schema: z.object({ suggestions: unknownArray.default([]) }).passthrough() },
   { method: 'POST', pattern: /^\/auth\/github\/disconnect$/, schema: ackSchema },
   { method: 'GET', pattern: /^\/admin\/overview$/, schema: adminOverviewSchema },

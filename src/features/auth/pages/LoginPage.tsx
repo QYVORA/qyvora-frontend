@@ -1,12 +1,13 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Mail } from 'lucide-react';
-import { useAuth, MustChangePasswordError } from '../../../core/contexts/AuthContext';
+import { useAuth, MustChangePasswordError, TwoFactorRequiredError } from '../../../core/contexts/AuthContext';
 import { useToast } from '../../../core/contexts/ToastContext';
 import SEO from '@/shared/components/SEO';
 import AuthFormLayout from '@/features/auth/layouts/AuthFormLayout';
 import { sanitizeError } from '../../../shared/utils/sanitizeError';
 import PasswordInput from '../components/PasswordInput';
+import TwoFactorPrompt from '../components/TwoFactorPrompt';
 import request from '../../../core/services/request';
 import ADMIN_PATH from '@/shared/utils/adminPath';
 import { sanitizeReturnPath } from '@/core/services/oauth';
@@ -16,7 +17,7 @@ import Button from '@/shared/components/ui/Button';
 import AuthForm, { type AuthMode } from '../components/AuthForm';
 
 const LoginPage: React.FC = () => {
-  const { login, user: sessionUser, loading: sessionLoading } = useAuth();
+  const { login, verifyTwoFactor, user: sessionUser, loading: sessionLoading } = useAuth();
   const { addToast, clearToasts } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -36,6 +37,8 @@ const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [formMessage, setFormMessage] = useState('');
   const [shakePassword, setShakePassword] = useState(false);
+  const [twoFactorToken, setTwoFactorToken] = useState<string | null>(null);
+  const [twoFactorError, setTwoFactorError] = useState('');
   const [fullName, setFullName] = useState('');
   const [selectedHandle, setSelectedHandle] = useState('');
   const handleRef = useRef<HTMLInputElement>(null);
@@ -118,6 +121,13 @@ const LoginPage: React.FC = () => {
       if (err instanceof MustChangePasswordError) {
         setIsLoading(false);
       }
+      if (err instanceof TwoFactorRequiredError) {
+        setTwoFactorToken(err.twoFactorToken);
+        setTwoFactorError('');
+        setFormMessage('');
+        setIsLoading(false);
+        return;
+      }
       const msg = sanitizeError(err, 'login');
       setFormMessage(msg);
       setShakePassword(true);
@@ -125,6 +135,43 @@ const LoginPage: React.FC = () => {
       addToast(msg, 'error');
       setIsLoading(false);
     }
+  };
+
+  const handleTwoFactorSubmit = async (code: string) => {
+    if (isLoading || !twoFactorToken) return;
+    setIsLoading(true);
+    setTwoFactorError('');
+    try {
+      await verifyTwoFactor(twoFactorToken, code);
+
+      clearToasts();
+      addToast('Signed in successfully.', 'success');
+      setFormMessage('Login successful.');
+      navigate(postLoginRedirect);
+    } catch (err: unknown) {
+      const responseCode =
+        typeof err === 'object' && err !== null
+          ? (err as { response?: { data?: { code?: string } } }).response?.data?.code
+          : undefined;
+      if (responseCode === 'invalid_code') {
+        setTwoFactorError(sanitizeError(err, 'login'));
+      } else {
+        // The challenge token expired or was rejected: start over at the password step.
+        setTwoFactorToken(null);
+        setTwoFactorError('');
+        const msg = sanitizeError(err, 'login');
+        setFormMessage(msg);
+        clearToasts();
+        addToast(msg, 'error');
+      }
+      setIsLoading(false);
+    }
+  };
+
+  const handleTwoFactorBack = () => {
+    setTwoFactorToken(null);
+    setTwoFactorError('');
+    setFormMessage('');
   };
 
   const handleRegisterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -173,6 +220,14 @@ const LoginPage: React.FC = () => {
       <AuthFormLayout>
         <SEO title="Admin Login" description="Sign in to QYVORA admin workspace." noindex />
         <p className="sr-only" aria-live="polite">{formMessage}</p>
+        {twoFactorToken ? (
+          <TwoFactorPrompt
+            onSubmit={handleTwoFactorSubmit}
+            onBack={handleTwoFactorBack}
+            error={twoFactorError}
+            busy={isLoading}
+          />
+        ) : (
         <Card className="p-4 sm:p-8">
           <div className="mb-8">
             <h1 className="type-h1 mb-1 font-bold text-text-primary">Admin sign in</h1>
@@ -210,6 +265,7 @@ const LoginPage: React.FC = () => {
             </Button>
           </form>
         </Card>
+        )}
       </AuthFormLayout>
     );
   }
@@ -243,7 +299,16 @@ const LoginPage: React.FC = () => {
         } 
         noindex 
       />
-      <AuthForm {...authFormProps} />
+      {twoFactorToken ? (
+        <TwoFactorPrompt
+          onSubmit={handleTwoFactorSubmit}
+          onBack={handleTwoFactorBack}
+          error={twoFactorError}
+          busy={isLoading}
+        />
+      ) : (
+        <AuthForm {...authFormProps} />
+      )}
     </AuthFormLayout>
   );
 };

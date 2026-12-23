@@ -19,6 +19,7 @@ import { useCopyToClipboard } from '@/shared/hooks/useCopyToClipboard';
 import { useTranslation } from '@/shared/components/dashboard/useTranslation';
 import { usePushNotifications } from '@/core/hooks/usePWA';
 import { useThemeContext, LIGHT_THEME_ENABLED } from '@/core/contexts/ThemeContext';
+import TwoFactorCard from '../components/TwoFactorCard';
 import { SETTINGS_SECTIONS, type SettingsSectionId } from '../data/settingsSections';
 
 interface UserSession {
@@ -519,6 +520,9 @@ const Settings: React.FC = () => {
                   )}
                 </div>
               </Card>
+
+              {/* Two-factor authentication */}
+              <TwoFactorCard />
 
               {/* Sessions */}
               <Card className="p-4 sm:p-5 md:p-6">

@@ -75,11 +75,28 @@ export class MustChangePasswordError extends Error {
   }
 }
 
+/**
+ * Thrown by `login()` when the backend accepts the password but the account
+ * has TOTP 2FA enabled. The caller (LoginPage) catches this and switches to
+ * the authenticator-code step instead of showing a login error. The short-lived
+ * `twoFactorToken` proves the password check already passed — it is not a
+ * session and must only be held for the immediate verify request.
+ */
+export class TwoFactorRequiredError extends Error {
+  twoFactorToken: string;
+  constructor(token: string) {
+    super('Two-factor authentication required');
+    this.name = 'TwoFactorRequiredError';
+    this.twoFactorToken = token;
+  }
+}
+
 /** Public API that consumers of AuthContext receive via useAuth(). */
 interface AuthContextType {
   user: User | null;          // null = not authenticated
   loading: boolean;           // true while the initial session check is in flight
   login: (credentials: { email?: string; password?: string; isAdminRoute?: boolean }) => Promise<void>;
+  verifyTwoFactor: (twoFactorToken: string, code: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshMe: () => Promise<void>; // Re-fetches the current user from /auth/me
 }
@@ -245,6 +262,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const res = await request.post<{
       mustChangePassword?: boolean;
       passwordChangeToken?: string;
+      twoFactorRequired?: boolean;
+      twoFactorToken?: string;
       token?: string;
       user?: BackendUser;
     }>('/auth/login', { email, password, isAdminRoute });
@@ -252,6 +271,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const data = res.data as {
       mustChangePassword?: boolean;
       passwordChangeToken?: string;
+      twoFactorRequired?: boolean;
+      twoFactorToken?: string;
       token?: string;
       user?: BackendUser;
     } | undefined;
@@ -263,6 +284,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       throw new MustChangePasswordError(String(data.passwordChangeToken));
     }
 
+    // Password accepted but the account has TOTP 2FA on: no session yet —
+    // LoginPage switches to the authenticator-code step with this challenge.
+    if (data?.twoFactorRequired && data.twoFactorToken) {
+      throw new TwoFactorRequiredError(String(data.twoFactorToken));
+    }
+
+    establishSession(data);
+  };
+
+  /** Shared tail of every successful sign-in (password, 2FA, or OTP). */
+  const establishSession = async (data: {
+    token?: string;
+    user?: BackendUser;
+  } | null | undefined) => {
     // Persist the short-lived access token for subsequent API calls.
     // setAccessToken handles the storage details internally.
     if (data?.token) setAccessToken(String(data.token));
@@ -281,6 +316,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Fallback: fetch the user separately. This handles backends that return
     // only the token on login and expect a follow-up /auth/me call.
     await refreshMe();
+  };
+
+  /**
+   * Second step of a TOTP login: redeem the challenge token together with the
+   * 6-digit authenticator code, then open the session like a password login.
+   */
+  const verifyTwoFactor = async (twoFactorToken: string, code: string) => {
+    const res = await request.post<{
+      mustChangePassword?: boolean;
+      passwordChangeToken?: string;
+      token?: string;
+      user?: BackendUser;
+    }>('/auth/2fa/verify', { twoFactorToken, code });
+
+    const data = res.data as {
+      mustChangePassword?: boolean;
+      passwordChangeToken?: string;
+      token?: string;
+      user?: BackendUser;
+    } | null | undefined;
+
+    if (data?.mustChangePassword && data.passwordChangeToken) {
+      throw new MustChangePasswordError(String(data.passwordChangeToken));
+    }
+
+    await establishSession(data);
   };
 
   /**
@@ -310,7 +371,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
    * of AuthProvider itself.
    */
   const value = useMemo(
-    () => ({ user, loading, login, logout, refreshMe }),
+    () => ({ user, loading, login, verifyTwoFactor, logout, refreshMe }),
     [user, loading]
   );
 
