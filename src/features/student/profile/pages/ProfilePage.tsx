@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { Edit3, User, TrendingUp, Calendar, Bug } from 'lucide-react';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
+import request from '@/core/services/request';
 import { useProfile } from '@/shared/hooks/useProfile';
 import { useSkillAchievements } from '@/shared/hooks/useSkillAchievements';
 import EditModal from '../components/EditModal';
@@ -24,6 +25,18 @@ import { useUserCredentials } from '@/shared/hooks/useUserCredentials';
 import TrophyCabinet from '@/shared/components/profile/TrophyCabinet';
 import type { ProfileSectionId } from '@/shared/types/profile';
 import { publicProfileHref } from '@/shared/config/publicProfile';
+
+const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (typeof error !== 'object' || error === null || !('response' in error)) return undefined;
+  const response = error.response;
+  if (typeof response !== 'object' || response === null || !('data' in response)) return undefined;
+  const data = response.data;
+  if (typeof data !== 'object' || data === null || !('error' in data)) return undefined;
+  return typeof data.error === 'string' ? data.error : undefined;
+};
+
+const AVATAR_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif'];
+const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 
 const Profile: React.FC = () => {
   const { username: paramUsername } = useParams<{ username?: string }>();
@@ -96,6 +109,39 @@ const Profile: React.FC = () => {
     country: '',
   };
 
+  const handleAvatarChange = async (file: File) => {
+    if (!AVATAR_MIME_TYPES.includes(file.type)) {
+      addToast('Use a JPG, PNG, WEBP, GIF, or AVIF image.', 'error');
+      return;
+    }
+    if (file.size > MAX_AVATAR_BYTES) {
+      addToast('Photo must be 2 MB or smaller.', 'error');
+      return;
+    }
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await request.post<{ avatarUrl?: string }>('/profile/avatar', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      const avatarUrl = String(res.data.avatarUrl || '');
+      if (rawProfile) setRawProfile({ ...rawProfile, avatarUrl });
+      addToast('Profile photo updated.', 'success');
+    } catch (err) {
+      addToast(getApiErrorMessage(err) || 'Could not upload the photo. Please try again.', 'error');
+    }
+  };
+
+  const handlePublicProfileChange = async (next: boolean) => {
+    try {
+      await request.put('/profile', { publicProfile: next });
+      if (rawProfile) setRawProfile({ ...rawProfile, publicProfile: next });
+      addToast(next ? 'Your profile is now public.' : 'Your profile is now hidden.', 'success');
+    } catch (err) {
+      addToast(getApiErrorMessage(err) || 'Could not update profile visibility.', 'error');
+    }
+  };
+
   const visibleSections: ProfileSectionId[] = useMemo(() => {
     if (!profile) return [];
     const sections: ProfileSectionId[] = ['identity', 'stats', 'achievements'];
@@ -125,7 +171,12 @@ const Profile: React.FC = () => {
         noindex
       />
 
-      <ProfileLayout handle={profile.username} showCredentials={isOwnProfile}>
+      <ProfileLayout
+        handle={profile.username}
+        avatarUrl={profile.avatarUrl}
+        showCredentials={isOwnProfile}
+        onAvatarChange={isOwnProfile ? handleAvatarChange : undefined}
+      >
         <aside className="w-full min-w-0 lg:self-stretch">
           <div className="w-full space-y-6 lg:sticky lg:top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]">
             <section id="profile-section-identity">
@@ -140,8 +191,10 @@ const Profile: React.FC = () => {
                   { label: 'Edit profile', onClick: () => setEditOpen(true), icon: <Edit3 className="h-4 w-4" /> },
                 ] : []}
                 showShare
-                showPublicView={isOwnProfile && Boolean(publicPath)}
+                showPublicView={isOwnProfile && profile.publicProfile && Boolean(publicPath)}
                 publicViewPath={publicPath ?? undefined}
+                publicProfile={profile.publicProfile}
+                onPublicProfileChange={isOwnProfile ? handlePublicProfileChange : undefined}
                 joinDate={profile.joinDate || undefined}
                 country={profile.country || undefined}
                 website={profile.website || undefined}

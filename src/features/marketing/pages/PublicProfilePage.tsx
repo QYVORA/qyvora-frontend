@@ -142,6 +142,8 @@ const PublicProfile: React.FC = () => {
       githubProfileUrl: String(profileApi.githubProfileUrl || ''),
       githubPublic: profileApi.githubPublic === true,
       passwordSet: profileApi.passwordSet !== false,
+      avatarUrl: String(profileApi.avatarUrl || ''),
+      publicProfile: profileApi.publicProfile !== false,
     };
   }, [profileApi, handle]);
 
@@ -200,7 +202,7 @@ const PublicProfile: React.FC = () => {
         })}
       />
 
-      <ProfileLayout handle={profile.username} clearTopbar>
+      <ProfileLayout handle={profile.username} avatarUrl={profile.avatarUrl} clearTopbar>
         <aside className="w-full min-w-0 lg:self-stretch">
           <div className="w-full space-y-6 lg:sticky lg:top-[calc(var(--app-topbar-offset,var(--app-topbar-h,80px))+24px)]">
             <section id="profile-section-identity">

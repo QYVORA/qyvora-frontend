@@ -66,6 +66,8 @@ export interface ProfileApiResponse {
   country?: string;
   organization?: string;
   email?: string;
+  avatarUrl?: string;
+  publicProfile?: boolean;
   // GitHub OAuth connection (private profile returns all; public profile only
   // returns the profile URL when the owner has made it public).
   githubConnected?: boolean;
@@ -125,6 +127,8 @@ export interface ProfileData {
   githubProfileUrl: string;
   githubPublic: boolean;
   passwordSet: boolean;
+  avatarUrl: string;
+  publicProfile: boolean;
 }
 
 // ── Profile sections ───────────────────────────────────────────────────────────

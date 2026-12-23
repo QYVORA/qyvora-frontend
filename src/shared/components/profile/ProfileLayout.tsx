@@ -9,6 +9,7 @@ interface ProfileLayoutProps {
   showCredentials?: boolean;
   /** Public pages sit under the fixed topbar and must clear it themselves. */
   clearTopbar?: boolean;
+  onAvatarChange?: (file: File) => void;
   children: React.ReactNode;
 }
 
@@ -21,6 +22,7 @@ const ProfileLayout: React.FC<ProfileLayoutProps> = ({
   avatarUrl,
   showCredentials,
   clearTopbar = false,
+  onAvatarChange,
   children,
 }) => (
   <div
@@ -30,7 +32,7 @@ const ProfileLayout: React.FC<ProfileLayoutProps> = ({
         : 'min-h-full bg-canvas'
     }
   >
-    <ProfileBanner handle={handle} avatarUrl={avatarUrl} showCredentials={showCredentials} />
+    <ProfileBanner handle={handle} avatarUrl={avatarUrl} showCredentials={showCredentials} onAvatarChange={onAvatarChange} />
     <PageBody className="!pt-0">
       <TwoColumn split="profile">{children}</TwoColumn>
     </PageBody>

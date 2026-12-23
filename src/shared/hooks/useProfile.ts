@@ -133,6 +133,8 @@ export function useProfile({ paramUsername, authUser }: UseProfileOptions): UseP
       githubProfileUrl: String(api.githubProfileUrl || ''),
       githubPublic: api.githubPublic === true,
       passwordSet: api.passwordSet !== false,
+      avatarUrl: String(api.avatarUrl || ''),
+      publicProfile: api.publicProfile !== false,
     };
   }, [rawProfile, authUser, isOwnProfile, displayHandle]);
 

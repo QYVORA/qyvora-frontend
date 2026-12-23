@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ProfileBanner from '../ProfileBanner';
 import ProfileIdentityBlock from '../ProfileIdentityBlock';
@@ -14,9 +14,28 @@ describe('profile composition (Phase J)', () => {
     expect(map).not.toBeNull();
     const avatar = container.querySelector('[role="img"]');
     expect(avatar).toBeInTheDocument();
-    expect(avatar?.parentElement).toHaveClass('translate-y-1/2');
+    expect(avatar?.parentElement).toHaveClass('relative');
+    expect(avatar?.parentElement?.parentElement).toHaveClass('translate-y-1/2');
     expect(avatar).toHaveClass('rounded-full');
     expect(avatar).toHaveClass('border', 'border-accent');
+    expect(screen.queryByRole('button', { name: 'Change profile photo' })).not.toBeInTheDocument();
+  });
+
+  it('offers a photo picker only when the owner passes an avatar handler', () => {
+    const onAvatarChange = vi.fn();
+    render(<ProfileBanner handle="neo" avatarUrl="/uploads/avatars/a.png" onAvatarChange={onAvatarChange} />);
+
+    const button = screen.getByRole('button', { name: 'Change profile photo' });
+    expect(button).toBeInTheDocument();
+
+    const input = document.getElementById('profile-avatar-input') as HTMLInputElement;
+    expect(input).not.toBeNull();
+    expect(input.accept).toBe('image/png,image/jpeg,image/webp,image/gif,image/avif');
+
+    const file = new File(['x'], 'me.png', { type: 'image/png' });
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(onAvatarChange).toHaveBeenCalledWith(file);
+    expect(input.value).toBe('');
   });
 
   it('keeps the identity block borderless and avatar-free', () => {

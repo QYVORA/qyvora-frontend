@@ -174,10 +174,16 @@ const profileSchema = z.object({
   completedPhaseIds: stringList,
   completedCourseIds: stringList,
   completedLabIds: stringList,
+  avatarUrl: z.string().optional(),
+  publicProfile: z.boolean().optional(),
   learn: z.object({
     completedRooms: z.array(record).default([]),
   }).passthrough().nullish(),
   xpSummary: xpSummarySchema,
+}).passthrough();
+
+const avatarUploadSchema = z.object({
+  avatarUrl: z.string().default(''),
 }).passthrough();
 
 const missionStepSchema = z.object({
@@ -701,6 +707,8 @@ export const publicProfileResponseSchema = z.object({
   twitter: z.string().default(''),
   githubConnected: z.boolean().default(false),
   githubPublic: z.boolean().default(false),
+  avatarUrl: z.string().default(''),
+  publicProfile: z.boolean().default(true),
   passwordSet: z.boolean().default(true),
   completedPhaseIds: z.array(z.string()).default([]),
   completedCourseIds: z.array(z.string()).default([]),
@@ -918,6 +926,7 @@ const entries: SchemaEntry[] = [
   { method: 'PUT', pattern: /^\/profile\/preferences$/, schema: preferencesResponseSchema },
   { method: 'GET', pattern: /^\/profile$/, schema: profileSchema },
   { method: 'PUT', pattern: /^\/profile$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/profile\/avatar$/, schema: avatarUploadSchema },
   { method: 'GET', pattern: /^\/public\/users\/[^/]+$/, schema: profileSchema },
   { method: 'GET', pattern: /^\/profile\/activity-calendar$/, schema: z.object({ activityDates: record.default({}) }).passthrough() },
   { method: 'GET', pattern: /^\/public\/users\/[^/]+\/activity-calendar$/, schema: z.object({ activityDates: record.default({}) }).passthrough() },

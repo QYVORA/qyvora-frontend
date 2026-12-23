@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { Calendar, MapPin, Building2, Mail, ExternalLink } from 'lucide-react';
 import ShareProfile from '@/shared/components/ShareProfile';
-import { Button } from '@/shared/components/ui';
+import { Button, Switch } from '@/shared/components/ui';
 import SocialLinks from './SocialLinks';
 
 interface IdentityAction {
@@ -41,6 +41,8 @@ export interface ProfileIdentityBlockProps {
   githubUsername?: string;
   linkedin?: string;
   twitter?: string;
+  publicProfile?: boolean;
+  onPublicProfileChange?: (next: boolean) => void;
 }
 
 interface FactRow {
@@ -74,6 +76,8 @@ export const ProfileIdentityBlock: React.FC<ProfileIdentityBlockProps> = ({
   githubUsername,
   linkedin,
   twitter,
+  publicProfile,
+  onPublicProfileChange,
 }) => {
   const prefersReduced = useReducedMotion();
 
@@ -153,6 +157,20 @@ export const ProfileIdentityBlock: React.FC<ProfileIdentityBlockProps> = ({
         >
           Public view
         </Button>
+      )}
+
+      {onPublicProfileChange && (
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-surface-raised px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-text-primary">{"Public profile"}</p>
+            <p className="text-xs text-text-muted">{"Anyone with your link can view your profile"}</p>
+          </div>
+          <Switch
+            checked={publicProfile !== false}
+            onCheckedChange={onPublicProfileChange}
+            label="Public profile"
+          />
+        </div>
       )}
     </motion.section>
   );
