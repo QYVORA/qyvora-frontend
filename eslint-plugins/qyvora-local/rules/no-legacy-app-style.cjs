@@ -23,6 +23,7 @@ const TARGET_FILES = [
   'src/features/marketing/landing/components/blocks/FeaturedLearningBlock.tsx',
   'src/features/marketing/landing/components/blocks/HeroBlock.tsx',
   'src/features/marketing/landing/components/blocks/PathBlock.tsx',
+  'src/features/marketing/landing/components/blocks/NewsletterBlock.tsx',
   'src/features/marketing/landing/components/blocks/ProofBlock.tsx',
   'src/features/marketing/landing/components/blocks/ToolsResearchBlock.tsx',
   'src/features/marketing/landing/pages/LandingPage.tsx',

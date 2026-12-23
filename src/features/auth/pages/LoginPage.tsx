@@ -15,6 +15,7 @@ import Input from '@/shared/components/ui/Input';
 import { Card } from '@/shared/components/ui/Card';
 import Button from '@/shared/components/ui/Button';
 import AuthForm, { type AuthMode } from '../components/AuthForm';
+import { readReferralCode } from '../utils/referralCode';
 
 const LoginPage: React.FC = () => {
   const { login, verifyTwoFactor, user: sessionUser, loading: sessionLoading } = useAuth();
@@ -192,11 +193,14 @@ const LoginPage: React.FC = () => {
         return;
       }
 
+      const referralCode = readReferralCode(location.search);
+
       const res = await request.post('/auth/register', {
         role: 'student',
         inviteCode: '',
         profile: { fullName, organization: '', handle, country },
         credentials: { email, password },
+        ...(referralCode ? { referralCode } : {}),
       });
 
       await login({ email, password });

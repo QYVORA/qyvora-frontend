@@ -6,6 +6,7 @@ import PathBlock from '@/features/marketing/landing/components/blocks/PathBlock'
 import FeaturedLearningBlock from '@/features/marketing/landing/components/blocks/FeaturedLearningBlock';
 import ProofBlock from '@/features/marketing/landing/components/blocks/ProofBlock';
 import ToolsResearchBlock from '@/features/marketing/landing/components/blocks/ToolsResearchBlock';
+import NewsletterBlock from '@/features/marketing/landing/components/blocks/NewsletterBlock';
 import FinalCtaBlock from '@/features/marketing/landing/components/blocks/FinalCtaBlock';
 
 import SEO from '@/shared/components/SEO';
@@ -32,6 +33,7 @@ const Landing: React.FC = () => {
       <FeaturedLearningBlock />
       <ProofBlock stats={stats} />
       <ToolsResearchBlock />
+      <NewsletterBlock />
       <FinalCtaBlock />
     </div>
   );

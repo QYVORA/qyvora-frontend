@@ -743,6 +743,11 @@ export const publicProfileResponseSchema = z.object({
   }).passthrough().nullish(),
 }).passthrough();
 
+export const newsletterResponseSchema = z.object({
+  success: z.boolean(),
+  alreadySubscribed: z.boolean().optional(),
+}).passthrough();
+
 export const roomQuizQuestionSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
@@ -1019,6 +1024,7 @@ const entries: SchemaEntry[] = [
   { method: 'POST', pattern: /^\/auth\/logout$/, schema: ackSchema },
   { method: 'GET', pattern: /^\/public\/status$/, schema: publicStatusSchema },
   { method: 'POST', pattern: /^\/public\/(contact|service-request)$/, schema: ackSchema },
+  { method: 'POST', pattern: /^\/public\/newsletter$/, schema: newsletterResponseSchema },
   { method: 'GET', pattern: /^\/push\/vapid-public-key$/, schema: vapidKeySchema },
   { method: 'POST', pattern: /^\/push\/subscribe$/, schema: ackSchema },
   { method: 'POST', pattern: /^\/qose\/registration$/, schema: qoseRegistrationStateSchema },
