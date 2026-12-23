@@ -1,9 +1,10 @@
 /**
- * GitHub OAuth URL builders.
+ * GitHub / Google OAuth URL builders.
  *
  * Both flows are browser top-level navigations: the backend answers with a
- * 302 to GitHub, then GitHub redirects back to the backend callback, which
- * establishes the session and redirects to `/auth/callback` on the frontend.
+ * 302 to the provider, then the provider redirects back to the backend
+ * callback, which establishes the session and redirects to
+ * `/auth/callback` on the frontend.
  *
  * `API_BASE_URL` is `/api` in development (proxied by Vite) and the absolute
  * backend base in production, so these URLs work in both environments.
@@ -24,6 +25,14 @@ export const goToGithubAuth = (redirect = '/dashboard'): void => {
 /** Start the account-linking flow (authenticated users). */
 export const goToGithubLink = (redirect = '/dashboard/profile'): void => {
   window.location.assign(buildGithubLinkUrl(redirect));
+};
+
+export const buildGoogleAuthUrl = (redirect = '/dashboard'): string =>
+  `${API_BASE_URL}/auth/google?redirect=${encodeURIComponent(redirect)}`;
+
+/** Start the sign-in / registration flow (guest users). */
+export const goToGoogleAuth = (redirect = '/dashboard'): void => {
+  window.location.assign(buildGoogleAuthUrl(redirect));
 };
 
 /**

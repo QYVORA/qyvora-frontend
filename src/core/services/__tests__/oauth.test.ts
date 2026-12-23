@@ -2,8 +2,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   buildGithubAuthUrl,
   buildGithubLinkUrl,
+  buildGoogleAuthUrl,
   goToGithubAuth,
   goToGithubLink,
+  goToGoogleAuth,
   sanitizeReturnPath,
 } from '@/core/services/oauth';
 
@@ -25,6 +27,25 @@ describe('github oauth url builders', () => {
     expect(assign).toHaveBeenCalledWith('/api/auth/github?redirect=%2Fdashboard');
     goToGithubLink('/dashboard/profile');
     expect(assign).toHaveBeenCalledWith('/api/auth/github/link?redirect=%2Fdashboard%2Fprofile');
+  });
+});
+
+describe('google oauth url builders', () => {
+  it('builds the sign-in URL with an encoded redirect', () => {
+    expect(buildGoogleAuthUrl('/dashboard/labs?x=1')).toBe(
+      '/api/auth/google?redirect=%2Fdashboard%2Flabs%3Fx%3D1',
+    );
+  });
+
+  it('defaults the redirect to the dashboard', () => {
+    expect(buildGoogleAuthUrl()).toBe('/api/auth/google?redirect=%2Fdashboard');
+  });
+
+  it('navigates via window.location.assign', () => {
+    const assign = vi.fn();
+    vi.stubGlobal('location', { assign });
+    goToGoogleAuth('/dashboard/labs');
+    expect(assign).toHaveBeenCalledWith('/api/auth/google?redirect=%2Fdashboard%2Flabs');
   });
 });
 

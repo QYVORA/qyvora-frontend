@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { User, Mail } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
-import { useToast } from '@/core/contexts/ToastContext';
 import { BrandGithubIcon, BrandGoogleIcon } from '@/shared/components/icons';
 import PasswordInput from './PasswordInput';
 import HandleSuggestions from '@/shared/components/HandleSuggestions';
@@ -13,14 +12,13 @@ import Button from '@/shared/components/ui/Button';
 import IconButton from '@/shared/components/ui/IconButton';
 import Select from '@/shared/components/ui/Select';
 import { Card } from '@/shared/components/ui/Card';
-import { goToGithubAuth } from '@/core/services/oauth';
+import { goToGithubAuth, goToGoogleAuth } from '@/core/services/oauth';
 
 export type AuthMode = 'login' | 'register';
 
 /**
  * OAuthIcons — GitHub + Google sign-in, icon-only row rendered below the main
- * credentials form. Providers are not wired up yet, so clicking one surfaces a
- * "coming soon" toast instead of starting a flow.
+ * credentials form. Each icon starts that provider's OAuth redirect flow.
  */
 const OAuthIcons = ({ onOAuthClick }: { onOAuthClick: (provider: 'GitHub' | 'Google') => void }) => (
   <div className="flex items-center justify-center gap-3">
@@ -81,14 +79,13 @@ const AuthForm: React.FC<AuthFormProps> = ({
   redirectTo = '/dashboard',
 }) => {
   const prefersReduced = useReducedMotion();
-  const { addToast } = useToast();
 
   const handleOAuthClick = (provider: 'GitHub' | 'Google') => {
     if (provider === 'GitHub') {
       goToGithubAuth(redirectTo);
       return;
     }
-    addToast(`${provider} sign-in is coming soon.`, 'info');
+    goToGoogleAuth(redirectTo);
   };
 
   const modes: AuthMode[] = ['login', 'register'];

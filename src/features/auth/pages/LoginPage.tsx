@@ -47,22 +47,26 @@ const LoginPage: React.FC = () => {
     }
   }, [sessionLoading, sessionUser, isAdminLoginRoute, navigate]);
 
-  // Surface errors returned by the GitHub OAuth callback as a readable message.
+  // Surface errors returned by the OAuth callback as a readable message.
   useEffect(() => {
-    const errorCode = new URLSearchParams(location.search).get('oauth_error');
+    const params = new URLSearchParams(location.search);
+    const errorCode = params.get('oauth_error');
     if (!errorCode) return;
+    const provider = params.get('provider') === 'google' ? 'Google' : 'GitHub';
     const messages: Record<string, string> = {
-      access_denied: 'GitHub sign-in was cancelled.',
+      access_denied: `${provider} sign-in was cancelled.`,
       invalid_state: 'That sign-in link expired. Please try again.',
-      provider_not_configured: 'GitHub sign-in is not available right now.',
-      token_exchange_failed: 'GitHub could not complete sign-in. Please try again.',
-      provider_error: 'Something went wrong during GitHub sign-in. Please try again.',
-      account_exists: 'An account with this email already exists. Sign in, then connect GitHub from your profile.',
-      email_required: 'Your GitHub account needs a verified email before you can sign in with it.',
+      provider_not_configured: `${provider} sign-in is not available right now.`,
+      token_exchange_failed: `${provider} could not complete sign-in. Please try again.`,
+      provider_error: `Something went wrong during ${provider} sign-in. Please try again.`,
+      account_exists: `An account with this email already exists. Sign in, then connect ${provider} from your profile.`,
+      email_required: `Your ${provider} account needs a verified email before you can sign in with it.`,
       github_already_linked: 'That GitHub account is already linked to another QYVORA account.',
       github_already_connected: 'This account already has a different GitHub account connected. Disconnect it first.',
+      google_already_linked: 'That Google account is already linked to another QYVORA account.',
+      google_already_connected: 'This account already has a different Google account connected. Disconnect it first.',
     };
-    const message = messages[errorCode] || 'GitHub sign-in could not be completed. Please try again.';
+    const message = messages[errorCode] || `${provider} sign-in could not be completed. Please try again.`;
     setFormMessage(message);
     clearToasts();
     addToast(message, 'error');
