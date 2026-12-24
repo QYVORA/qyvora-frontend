@@ -452,6 +452,7 @@ const BootcampRoomPage: React.FC = () => {
 
       <RoomCompletionCelebration
         show={showCompleteOverlay} roomTitle={room.title} cpEarned={completionCpEarned}
+        logoSrc={bootcampLogo}
         onClose={() => {
           setShowCompleteOverlay(false);
           navigate(backTo);

@@ -13,6 +13,7 @@ import ProfileIdentityBlock from '@/shared/components/profile/ProfileIdentityBlo
 import ProfileLayout from '@/shared/components/profile/ProfileLayout';
 import RankLevelCard from '@/shared/components/profile/RankLevelCard';
 import SocialAccountConnection from '@/shared/components/profile/SocialAccountConnection';
+import ReferralCard from '@/shared/components/profile/ReferralCard';
 import CpLogo from '@/shared/components/CpLogo';
 import ProfileMetricsStrip from '@/shared/components/profile/ProfileMetricsStrip';
 import AchievementsSection from '@/shared/components/profile/AchievementsSection';
@@ -63,29 +64,38 @@ const Profile: React.FC = () => {
     error: credentialsError,
   } = useUserCredentials(isOwnProfile ? profile?.id : undefined);
 
-  // Notify the outcome of the GitHub linking flow (backend redirects back here).
+  // Notify the outcome of the GitHub/Google linking flow (backend redirects here).
   const githubResult = searchParams.get('github');
   const githubError = searchParams.get('github_error');
+  const googleResult = searchParams.get('google');
+  const googleError = searchParams.get('google_error');
+  const linkedProvider = googleResult || googleError ? 'Google' : 'GitHub';
+  const linkedResult = googleResult || githubResult;
+  const linkedError = googleError || githubError;
   useEffect(() => {
-    if (!isOwnProfile || (!githubResult && !githubError)) return;
-    if (githubResult === 'connected') {
-      addToast('GitHub connected.', 'success');
+    if (!isOwnProfile || (!linkedResult && !linkedError)) return;
+    if (linkedResult === 'connected') {
+      addToast(`${linkedProvider} connected.`, 'success');
       refetch();
-    } else if (githubError) {
+    } else if (linkedError) {
       const messages: Record<string, string> = {
-        no_alternative_login: 'Set a password before disconnecting GitHub.',
+        no_alternative_login: `Set a password before disconnecting ${linkedProvider}.`,
         github_already_linked: 'That GitHub account is already linked to another QYVORA account.',
         github_already_connected: 'This account already has a different GitHub account connected.',
-        provider_not_configured: 'GitHub is not available right now.',
+        google_already_linked: 'That Google account is already linked to another QYVORA account.',
+        google_already_connected: 'This account already has a different Google account connected.',
+        provider_not_configured: `${linkedProvider} is not available right now.`,
       };
-      addToast(messages[githubError] || 'Could not connect GitHub.', 'error');
+      addToast(messages[linkedError] || `Could not connect ${linkedProvider}.`, 'error');
     }
     // Strip the result params so a refresh does not replay the toast.
     const next = new URLSearchParams(searchParams);
     next.delete('github');
     next.delete('github_error');
+    next.delete('google');
+    next.delete('google_error');
     setSearchParams(next, { replace: true });
-  }, [isOwnProfile, githubResult, githubError]);
+  }, [isOwnProfile, linkedResult, linkedError, linkedProvider]);
 
   const editInitial = profile ? {
     name: profile.displayName,
@@ -231,6 +241,8 @@ const Profile: React.FC = () => {
                 onChanged={refetch}
               />
             )}
+
+            {isOwnProfile && <ReferralCard />}
 
             <section id="profile-section-trophy">
               <TrophyCabinet profile={profile} />

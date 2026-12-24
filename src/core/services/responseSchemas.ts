@@ -748,6 +748,29 @@ export const newsletterResponseSchema = z.object({
   alreadySubscribed: z.boolean().optional(),
 }).passthrough();
 
+export const referralStatsSchema = z.object({
+  code: z.string().default(''),
+  link: z.string().default(''),
+  invited: z.number().int().min(0).default(0),
+  cpEarned: z.number().int().min(0).default(0),
+  rewardPerFriend: z.number().int().min(0).default(0),
+}).passthrough();
+
+export const referralLeaderboardSchema = z.object({
+  items: z
+    .array(
+      z
+        .object({
+          handle: z.string().default(''),
+          name: z.string().default(''),
+          avatarUrl: z.string().default(''),
+          invited: z.number().int().min(0).default(0),
+        })
+        .passthrough(),
+    )
+    .default([]),
+}).passthrough();
+
 export const roomQuizQuestionSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
@@ -939,6 +962,7 @@ type SchemaEntry = {
 
 const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/student\/skill-achievements$/, schema: skillAchievementsResponseSchema },
+  { method: 'GET', pattern: /^\/student\/referral$/, schema: referralStatsSchema },
   { method: 'GET', pattern: /^\/profile\/preferences$/, schema: preferencesResponseSchema },
   { method: 'PUT', pattern: /^\/profile\/preferences$/, schema: preferencesResponseSchema },
   { method: 'GET', pattern: /^\/profile$/, schema: profileSchema },
@@ -1025,6 +1049,7 @@ const entries: SchemaEntry[] = [
   { method: 'GET', pattern: /^\/public\/status$/, schema: publicStatusSchema },
   { method: 'POST', pattern: /^\/public\/(contact|service-request)$/, schema: ackSchema },
   { method: 'POST', pattern: /^\/public\/newsletter$/, schema: newsletterResponseSchema },
+  { method: 'GET', pattern: /^\/public\/referral-leaderboard$/, schema: referralLeaderboardSchema },
   { method: 'GET', pattern: /^\/push\/vapid-public-key$/, schema: vapidKeySchema },
   { method: 'POST', pattern: /^\/push\/subscribe$/, schema: ackSchema },
   { method: 'POST', pattern: /^\/qose\/registration$/, schema: qoseRegistrationStateSchema },
