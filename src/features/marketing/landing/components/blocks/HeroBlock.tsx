@@ -4,6 +4,7 @@ import TypewriterText from '@/shared/components/TypewriterText';
 import MarqueeStrip from '@/shared/components/marketing/MarqueeStrip';
 import { BrandGithubIcon } from '@/shared/components/icons';
 import { goToGithubAuth } from '@/core/services/oauth';
+import { cn } from '@/shared/utils/cn';
 import {
   LANDING_HERO_COPY,
   LANDING_HERO_LONGEST_PHRASE,
@@ -12,9 +13,9 @@ import heroDesktopBg from '@/assets/backgrounds/hero-desktop.webp';
 import heroMobileBg from '@/assets/backgrounds/hero-mobile.webp';
 
 const MEANING_SEGMENTS = [
-  { index: '01', word: 'Question', detail: 'your vulnerabilities' },
-  { index: '02', word: 'Own', detail: 'risk' },
-  { index: '03', word: 'Adapt', detail: '' },
+  { word: 'Question', detail: 'your vulnerabilities' },
+  { word: 'Own', detail: 'risk' },
+  { word: 'Adapt', detail: '' },
 ] as const;
 
 const MARQUEE_REPEAT_COUNT = 3;
@@ -84,23 +85,21 @@ const HeroBlock: React.FC = () => {
       <MarqueeStrip
         items={MEANING_SEGMENTS}
         repeatCount={MARQUEE_REPEAT_COUNT}
-        keyOf={(segment) => segment.index}
+        keyOf={(segment) => segment.word}
         className="absolute inset-x-0 bottom-0 z-10"
         renderItem={(segment, _index, isDuplicate) => (
           <div
-            className={`flex min-h-20 min-w-[260px] items-center gap-4 px-5 md:min-h-24 md:min-w-[340px] md:gap-5 md:px-8 ${
-              isDuplicate ? 'motion-reduce:hidden' : ''
-            }`}
+            className={cn(
+              'flex min-h-20 items-center md:min-h-24',
+              isDuplicate ? 'motion-reduce:hidden' : '',
+            )}
           >
-            <span className="text-xs font-medium tabular-nums text-accent md:text-sm">
-              {segment.index}
-            </span>
-            <span className="flex flex-col gap-1">
-              <span className="text-2xl font-bold leading-none tracking-tight text-accent md:text-3xl">
+            <span className="mr-3 inline-flex min-w-[260px] flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border-2 border-accent/60 bg-bg-elevated px-4 py-3.5 md:mr-4 md:min-w-[340px] md:px-5 md:py-5">
+              <span className="text-base font-bold leading-tight tracking-tight text-accent md:text-lg">
                 {segment.word}
               </span>
               {segment.detail && (
-                <span className="text-xs font-medium text-text-secondary md:text-sm">
+                <span className="text-sm font-medium leading-tight text-accent/80 md:text-base">
                   {segment.detail}
                 </span>
               )}
