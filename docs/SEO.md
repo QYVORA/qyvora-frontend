@@ -61,7 +61,7 @@ The component always emits: canonical, robots, the QYVORA name-meaning meta tag,
 
 ### Name meaning metadata
 
-The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning" content="QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.">` in both static and client-side heads. The same value is used as `Organization.slogan` in JSON-LD. Both read `SITE_CONFIG.brand.nameMeaning`; do not hard-code the phrase in additional head tags.
+The canonical expansion of QYVORA is emitted as `<meta name="qyvora:name-meaning" content="Question your vulnerabilities. Own risk. Adapt.">` in both static and client-side heads. The same value is used as `Organization.slogan` in JSON-LD. Both read `SITE_CONFIG.brand.nameMeaning`; do not hard-code the phrase in additional head tags.
 
 ## Structured data
 

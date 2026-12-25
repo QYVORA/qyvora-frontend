@@ -14,7 +14,7 @@ import heroMobileBg from '@/assets/backgrounds/hero-mobile.webp';
 const MEANING_SEGMENTS = [
   { index: '01', word: 'Question', detail: 'your vulnerabilities' },
   { index: '02', word: 'Own', detail: 'risk' },
-  { index: '03', word: 'Adapt', detail: 'to the threat' },
+  { index: '03', word: 'Adapt', detail: '' },
 ] as const;
 
 const MARQUEE_REPEAT_COUNT = 3;
@@ -88,20 +88,22 @@ const HeroBlock: React.FC = () => {
         className="absolute inset-x-0 bottom-0 z-10"
         renderItem={(segment, _index, isDuplicate) => (
           <div
-            className={`flex min-h-20 min-w-[240px] items-center gap-3 border-r border-border-subtle px-4 md:min-h-24 md:min-w-[300px] md:gap-4 md:px-6 ${
+            className={`flex min-h-20 min-w-[260px] items-center gap-4 px-5 md:min-h-24 md:min-w-[340px] md:gap-5 md:px-8 ${
               isDuplicate ? 'motion-reduce:hidden' : ''
             }`}
           >
-            <span className="text-[10px] font-medium tabular-nums tracking-[0.12em] text-accent/80">
+            <span className="text-xs font-medium tabular-nums text-accent md:text-sm">
               {segment.index}
             </span>
-            <span className="flex flex-col">
-              <span className="text-2xl font-bold uppercase leading-none tracking-tight text-text-primary/85 md:text-4xl">
+            <span className="flex flex-col gap-1">
+              <span className="text-2xl font-bold leading-none tracking-tight text-accent md:text-3xl">
                 {segment.word}
               </span>
-              <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.12em] text-text-muted md:text-[10px]">
-                {segment.detail}
-              </span>
+              {segment.detail && (
+                <span className="text-xs font-medium text-text-secondary md:text-sm">
+                  {segment.detail}
+                </span>
+              )}
             </span>
           </div>
         )}

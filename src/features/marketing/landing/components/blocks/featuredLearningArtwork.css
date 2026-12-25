@@ -1,0 +1,67 @@
+.landing-featured-learning img {
+  animation: landing-card-artwork-breathe var(--landing-artwork-duration, 8s)
+    cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    var(--landing-artwork-delay, -1.5s) infinite;
+}
+
+.landing-featured-learning .grid > :nth-child(1) {
+  --landing-artwork-duration: 7.2s;
+  --landing-artwork-delay: -2.1s;
+}
+
+.landing-featured-learning .grid > :nth-child(2) {
+  --landing-artwork-duration: 8.6s;
+  --landing-artwork-delay: -4s;
+}
+
+.landing-featured-learning .grid > :nth-child(4) {
+  --landing-artwork-duration: 6.8s;
+  --landing-artwork-delay: -3.2s;
+}
+
+.landing-featured-learning .grid > :nth-child(5) {
+  --landing-artwork-duration: 9s;
+  --landing-artwork-delay: -5.3s;
+}
+
+.landing-featured-learning .grid > :nth-child(7) {
+  --landing-artwork-duration: 7.8s;
+  --landing-artwork-delay: -1.2s;
+}
+
+.landing-featured-learning .grid > :nth-child(8) {
+  --landing-artwork-duration: 6.5s;
+  --landing-artwork-delay: -3.8s;
+}
+
+.landing-featured-learning img:nth-of-type(2) {
+  animation-duration: calc(var(--landing-artwork-duration, 8s) + 1.2s);
+  animation-delay: calc(var(--landing-artwork-delay, -1.5s) - 1.7s);
+}
+
+.landing-featured-learning img:nth-of-type(3) {
+  animation-duration: calc(var(--landing-artwork-duration, 8s) - 0.8s);
+  animation-delay: calc(var(--landing-artwork-delay, -1.5s) - 3.1s);
+}
+
+.landing-featured-learning img:nth-of-type(4) {
+  animation-duration: calc(var(--landing-artwork-duration, 8s) + 0.6s);
+  animation-delay: calc(var(--landing-artwork-delay, -1.5s) - 4.4s);
+}
+
+@keyframes landing-card-artwork-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.03;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-featured-learning img {
+    animation: none;
+  }
+}

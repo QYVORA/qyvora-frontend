@@ -1,6 +1,6 @@
 # QYVORA
 
-> QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.
+> Question your vulnerabilities. Own risk. Adapt.
 
 Africa’s offensive security platform: bootcamps, labs and enterprise penetration testing, with open-source security tooling built for operators.
 

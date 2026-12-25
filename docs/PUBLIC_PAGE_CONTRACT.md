@@ -91,7 +91,7 @@ Do not add another section between these sections. If content does not fit, add 
 - Never show prices, plans, subscriptions, checkout, or enterprise offers.
 - Link QYVORA AI from public navigation, the human sitemap, and Related products.
 - Use one primary CTA: download.
-- QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.
+- Question your vulnerabilities. Own risk. Adapt.
 - Use only the single accent green.
 
 ## Route and SEO parity

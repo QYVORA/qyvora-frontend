@@ -13,12 +13,12 @@ import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { CtaCard, MediaCard } from '@/shared/components/ui/card';
 import ScrollReveal from '@/shared/components/ScrollReveal';
 import { LANDING_FEATURED_LEARNING_COPY } from '@/features/marketing/landing/data/landingContent';
-import featuredLearningBand from '@/assets/backgrounds/featured-learning-band.webp';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 import chainLogo from '@/assets/branding/logos/qyvora-chain-logo.webp';
+import './featuredLearningArtwork.css';
 
 const FOUNDATIONS_ART = COURSES.slice(0, 4).map((course) => getLabBadgeImage(course.id)).filter((src): src is string => Boolean(src));
-const ATTACK_ART = LABS.slice(0, 4).map((lab) => getLabBadgeImage(lab.id)).filter((src): src is string => Boolean(src));
+const ATTACK_ART = LABS.slice(0, 3).map((lab) => getLabBadgeImage(lab.id)).filter((src): src is string => Boolean(src));
 
 const bootcampFact = (bootcamp: Bootcamp, label: string) =>
   bootcamp.facts.find((fact) => fact.label === label)?.value;
@@ -34,7 +34,7 @@ const ServicePromoStrip: React.FC<{ service: ServiceConfig }> = ({ service }) =>
     eyebrow={service.badge}
     title={service.title}
     description={service.overview}
-    className="md:col-span-2 md:p-6"
+    className="md:col-span-2 md:p-6 lg:col-span-1 lg:flex-col lg:items-start lg:justify-between"
     action={
       <span className="flex min-h-[48px] shrink-0 items-center gap-2 text-sm font-bold text-accent">
         {LANDING_FEATURED_LEARNING_COPY.serviceStripAction}
@@ -75,13 +75,8 @@ const LandingBootcampCard: React.FC<{
  */
 const FeaturedLearningBlock: React.FC = () => {
   return (
-    <section className="relative w-full overflow-hidden bg-canvas" data-theme-persist="dark">
-      <img
-        src={featuredLearningBand}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
-      />
+    // Keep this section on the solid canvas; the stretched background artwork reduced clarity.
+    <section className="landing-featured-learning relative w-full overflow-hidden bg-canvas" data-theme-persist="dark">
       <div className="relative w-full px-3 py-20 md:px-4 md:py-24 lg:px-6">
         <ScrollReveal>
           <SectionHeader
@@ -102,7 +97,7 @@ const FeaturedLearningBlock: React.FC = () => {
           />
         </ScrollReveal>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <LandingBootcampCard
             bootcamp={BOOTCAMPS.qose}
             badgeLabel={LANDING_FEATURED_LEARNING_COPY.qoseBadge}

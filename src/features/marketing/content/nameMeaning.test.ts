@@ -7,7 +7,7 @@ import { ABOUT_PAGE_HEADER, ABOUT_PAGE_SEO } from './seoContent';
 import { SITE_CONFIG } from './siteConfig';
 import { PATHS } from '../../../shared/config/indexableRoutes';
 
-const CANONICAL_MEANING = 'QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.';
+const CANONICAL_MEANING = 'Question your vulnerabilities. Own risk. Adapt.';
 
 describe('QYVORA name meaning', () => {
   it('uses the canonical phrase as the brand source', () => {

@@ -33,7 +33,7 @@ This document maps public marketing surfaces to the shared UI contract.
 - The `/beta/qyvora-ai` download target comes from `VITE_QYVORA_AI_BETA_DOWNLOAD_URL`; the page, details, and prerender copy share that source.
 - Details and prerender copy keep the phrase `14 embedded QYVORA framework binaries`.
 - Related framework cards on the QYVORA AI page come from `QYVORA_AI_BETA_RELATED_PRODUCTS` and are BETA-only.
-- QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.
+- Question your vulnerabilities. Own risk. Adapt.
 - Do not use another green accent or add promotional gradients.
 
 ## Validation

@@ -66,5 +66,8 @@ describe('HeroBlock', () => {
     expect(marqueeRegion).not.toBeNull();
     const cards = container.querySelectorAll('.marquee-track [class*="min-w-"]');
     expect(cards.length).toBeGreaterThanOrEqual(18);
+    expect(container.querySelector('.marquee-track [class*="border-r"]')).toBeNull();
+    expect(screen.getAllByText('Question').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('your vulnerabilities').length).toBeGreaterThan(0);
   });
 });

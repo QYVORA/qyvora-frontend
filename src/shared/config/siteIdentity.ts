@@ -5,7 +5,7 @@
 export const SITE_IDENTITY = {
   brand: {
     name: 'QYVORA',
-    nameMeaning: 'QYVORA means Question Your Vulnerabilities, Own Risk, Adapt.',
+    nameMeaning: 'Question your vulnerabilities. Own risk. Adapt.',
     description:
       'Africa’s offensive security platform: bootcamps, labs and enterprise penetration testing, with open-source security tooling built for operators.',
     /** Canonical public origin for metadata, canonical URLs and structured data. */
