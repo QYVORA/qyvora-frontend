@@ -74,6 +74,11 @@ describe('HeroBlock', () => {
       expect(block.textContent?.trim().split(/\s+/)).toHaveLength(1);
     }
 
+    const inversionFlags = blocks.map((block) => block.getAttribute('data-inverted'));
+    expect(new Set(inversionFlags).size).toBe(2);
+    expect(inversionFlags[0]).toBe('false');
+    expect(inversionFlags[1]).toBe('true');
+
     expect(screen.getAllByText('Question').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Vulnerabilities').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Adapt').length).toBeGreaterThan(0);

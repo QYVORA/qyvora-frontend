@@ -90,20 +90,31 @@ const HeroBlock: React.FC = () => {
         repeatCount={MARQUEE_REPEAT_COUNT}
         keyOf={(word) => word}
         className="absolute inset-x-0 bottom-0 z-10"
-        renderItem={(word, _index, isDuplicate) => (
-          <div
-            className={cn(
-              'flex min-h-20 items-center md:min-h-24',
-              isDuplicate ? 'motion-reduce:hidden' : '',
-            )}
-          >
-            <span className="mr-3 inline-flex min-w-[160px] items-center justify-center rounded-md border-2 border-accent/60 bg-bg-elevated px-5 py-3.5 md:mr-4 md:min-w-[200px] md:px-6 md:py-4">
-              <span className="text-base font-bold leading-tight tracking-tight text-accent md:text-lg">
-                {word}
+        renderItem={(word, index, isDuplicate) => {
+          const inverted = index % 2 === 1;
+          return (
+            <div
+              className={cn(
+                'flex min-h-20 items-center md:min-h-24',
+                isDuplicate ? 'motion-reduce:hidden' : '',
+              )}
+            >
+              <span
+                data-inverted={inverted}
+                className={cn(
+                  'mr-3 inline-flex min-w-[160px] items-center justify-center rounded-md border-2 px-5 py-3.5 md:mr-4 md:min-w-[200px] md:px-6 md:py-4',
+                  inverted
+                    ? 'border-accent bg-accent text-on-accent'
+                    : 'border-accent/60 bg-bg-elevated text-accent',
+                )}
+              >
+                <span className="text-base font-bold leading-tight tracking-tight md:text-lg">
+                  {word}
+                </span>
               </span>
-            </span>
-          </div>
-        )}
+            </div>
+          );
+        }}
       />
     </section>
   );
