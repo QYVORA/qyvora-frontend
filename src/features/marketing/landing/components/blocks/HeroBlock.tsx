@@ -12,10 +12,13 @@ import {
 import heroDesktopBg from '@/assets/backgrounds/hero-desktop.webp';
 import heroMobileBg from '@/assets/backgrounds/hero-mobile.webp';
 
-const MEANING_SEGMENTS = [
-  { word: 'Question', detail: 'your vulnerabilities' },
-  { word: 'Own', detail: 'risk' },
-  { word: 'Adapt', detail: '' },
+const MEANING_WORDS = [
+  'Question',
+  'Your',
+  'Vulnerabilities',
+  'Own',
+  'Risk',
+  'Adapt',
 ] as const;
 
 const MARQUEE_REPEAT_COUNT = 3;
@@ -83,26 +86,21 @@ const HeroBlock: React.FC = () => {
       </div>
 
       <MarqueeStrip
-        items={MEANING_SEGMENTS}
+        items={MEANING_WORDS}
         repeatCount={MARQUEE_REPEAT_COUNT}
-        keyOf={(segment) => segment.word}
+        keyOf={(word) => word}
         className="absolute inset-x-0 bottom-0 z-10"
-        renderItem={(segment, _index, isDuplicate) => (
+        renderItem={(word, _index, isDuplicate) => (
           <div
             className={cn(
               'flex min-h-20 items-center md:min-h-24',
               isDuplicate ? 'motion-reduce:hidden' : '',
             )}
           >
-            <span className="mr-3 inline-flex min-w-[260px] flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border-2 border-accent/60 bg-bg-elevated px-4 py-3.5 md:mr-4 md:min-w-[340px] md:px-5 md:py-5">
+            <span className="mr-3 inline-flex min-w-[160px] items-center justify-center rounded-md border-2 border-accent/60 bg-bg-elevated px-5 py-3.5 md:mr-4 md:min-w-[200px] md:px-6 md:py-4">
               <span className="text-base font-bold leading-tight tracking-tight text-accent md:text-lg">
-                {segment.word}
+                {word}
               </span>
-              {segment.detail && (
-                <span className="text-sm font-medium leading-tight text-accent/80 md:text-base">
-                  {segment.detail}
-                </span>
-              )}
             </span>
           </div>
         )}

@@ -67,7 +67,15 @@ describe('HeroBlock', () => {
     const cards = container.querySelectorAll('.marquee-track [class*="min-w-"]');
     expect(cards.length).toBeGreaterThanOrEqual(18);
     expect(container.querySelector('.marquee-track [class*="border-r"]')).toBeNull();
+
+    const blocks = Array.from(container.querySelectorAll('.marquee-track span.inline-flex'));
+    expect(blocks.length).toBeGreaterThanOrEqual(18);
+    for (const block of blocks) {
+      expect(block.textContent?.trim().split(/\s+/)).toHaveLength(1);
+    }
+
     expect(screen.getAllByText('Question').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('your vulnerabilities').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Vulnerabilities').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Adapt').length).toBeGreaterThan(0);
   });
 });
