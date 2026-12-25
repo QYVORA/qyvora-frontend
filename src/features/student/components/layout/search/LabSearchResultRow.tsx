@@ -41,7 +41,7 @@ const LabVisual = ({ lab, size = 'sm' }: { lab: UnifiedLab; size?: 'sm' | 'md' }
   }
 
   return (
-    <span className={cn('flex items-center justify-center rounded-lg bg-surface-raised text-accent', boxClass)}>
+    <span className={cn('flex items-center justify-center rounded-md bg-surface-raised text-accent', boxClass)}>
       <FlaskConical className={iconClass} aria-hidden="true" />
     </span>
   );
@@ -74,16 +74,10 @@ const LabSearchResultRow = ({
       onMouseEnter={onActive}
       className={cn(
         'group flex w-full items-center text-left',
-        'transition-colors duration-[var(--dur-fast)]',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-        isDialog
-          ? 'gap-4 rounded-xl px-3 py-3.5 sm:px-4'
-          : 'gap-3 rounded-lg border border-transparent px-2.5 py-2',
-        active
-          ? isDialog
-            ? 'bg-accent/10'
-            : 'border-accent/40 bg-accent/10'
-          : 'hover:bg-surface-raised',
+        'border border-transparent transition-colors duration-[var(--dur-fast)]',
+        'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+        isDialog ? 'gap-4 rounded-md px-3 py-3.5 sm:px-4' : 'gap-3 rounded-md px-3 py-2',
+        active ? 'border-accent/40 bg-accent/10' : 'hover:border-border',
       )}
     >
       <span className="shrink-0" aria-hidden="true">

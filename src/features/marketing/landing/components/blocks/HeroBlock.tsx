@@ -89,7 +89,7 @@ const HeroBlock: React.FC = () => {
         items={MEANING_WORDS}
         repeatCount={MARQUEE_REPEAT_COUNT}
         keyOf={(word) => word}
-        className="absolute inset-x-0 bottom-0 z-10"
+        className="absolute inset-x-0 bottom-0 z-10 border-t border-border-subtle"
         renderItem={(word, index, isDuplicate) => {
           const inverted = index % 2 === 1;
           return (
@@ -102,10 +102,10 @@ const HeroBlock: React.FC = () => {
               <span
                 data-inverted={inverted}
                 className={cn(
-                  'mr-3 inline-flex min-w-[160px] items-center justify-center rounded-md border-2 px-5 py-3.5 md:mr-4 md:min-w-[200px] md:px-6 md:py-4',
+                  'mr-3 inline-flex min-w-[160px] items-center justify-center rounded-md border px-5 py-3.5 md:mr-4 md:min-w-[200px] md:px-6 md:py-4',
                   inverted
                     ? 'border-accent bg-accent text-on-accent'
-                    : 'border-accent/60 bg-bg-elevated text-accent',
+                    : 'border-accent bg-canvas text-accent',
                 )}
               >
                 <span className="text-base font-bold leading-tight tracking-tight md:text-lg">

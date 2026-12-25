@@ -89,8 +89,8 @@ const AvatarMenu: React.FC<AvatarMenuProps> = ({ unread = 0, stats }) => {
         aria-expanded={open}
         aria-label="Account menu"
         className={cn(
-          'relative flex h-14 items-center gap-1.5 rounded-md pl-1.5 pr-2 transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-          open && 'bg-surface-raised text-text-primary',
+          'relative flex h-12 items-center gap-1.5 rounded-md border border-transparent pl-1.5 pr-2 transition-colors hover:border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+          open && 'border-border text-text-primary',
         )}
       >
         <span className="relative shrink-0">

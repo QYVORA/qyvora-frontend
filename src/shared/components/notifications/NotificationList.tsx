@@ -95,7 +95,7 @@ export const NotificationRow: React.FC<NotificationRowProps> = ({
   const actionable = Boolean(onMarkRead) && !read;
 
   const surface = read
-    ? 'border-border-subtle bg-surface/40'
+    ? 'border-border-subtle'
     : negative
       ? 'border-danger/20 bg-danger/[0.04]'
       : 'border-accent/20 bg-accent/[0.04]';
@@ -117,7 +117,7 @@ export const NotificationRow: React.FC<NotificationRowProps> = ({
           : undefined
       }
       className={cn(
-        'group relative flex w-full items-start gap-3 rounded-xl border text-left transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)]',
+        'group relative flex w-full items-start gap-3 rounded-md border text-left transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)]',
         dense ? 'p-3' : 'p-3.5',
         surface,
         actionable && 'cursor-pointer hover:border-accent/40',
@@ -127,7 +127,7 @@ export const NotificationRow: React.FC<NotificationRowProps> = ({
     >
       <span
         className={cn(
-          'flex shrink-0 items-center justify-center rounded-lg border',
+          'flex shrink-0 items-center justify-center rounded-md border',
           dense ? 'h-8 w-8' : 'h-9 w-9',
           read ? DEFAULT_TYPE_STYLE : notificationTypeStyle(type),
         )}
@@ -140,7 +140,7 @@ export const NotificationRow: React.FC<NotificationRowProps> = ({
         <div className="flex items-start justify-between gap-3">
           <span
             className={cn(
-              'min-w-0 flex-1 truncate font-bold text-text-primary',
+              'min-w-0 flex-1 truncate font-medium text-text-primary',
               dense ? 'text-xs' : 'text-sm',
             )}
           >

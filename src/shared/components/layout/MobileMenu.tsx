@@ -31,11 +31,11 @@ interface MobileMenuProps {
 }
 
 const FULLSCREEN_ROW_CLASS =
-  'flex min-h-[64px] w-full items-center gap-5 rounded-md px-3 text-left text-[20px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+  'flex min-h-[56px] w-full items-center gap-4 rounded-md border-l-2 border-transparent px-3 text-left text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
 const FULLSCREEN_CHILD_CLASS =
-  'flex min-h-[56px] w-full items-center gap-3 rounded-md pl-[46px] pr-3 text-left text-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+  'flex min-h-[48px] w-full items-center gap-3 rounded-md border-l-2 border-transparent pl-[48px] pr-3 text-left text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
 const DRAWER_CHILD_CLASS =
-  'flex min-h-[44px] w-full items-center gap-2 rounded-md px-3 text-left text-[15px] text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+  'flex min-h-[44px] w-full items-center gap-2 rounded-md border-l-2 border-transparent px-3 text-left text-[15px] text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
 
 const mobileNodeId = (key: string): string =>
   `mobile-nav-${key.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
@@ -68,8 +68,8 @@ const MobileNavChildren: React.FC<MobileNavChildrenProps> = ({
   variant,
 }) => {
   const rowClass = variant === 'fullscreen' ? FULLSCREEN_CHILD_CLASS : DRAWER_CHILD_CLASS;
-  const iconClass = variant === 'fullscreen' ? 'h-7 w-7' : 'h-6 w-6';
-  const activeClass = 'bg-accent/10 font-medium text-accent';
+  const iconClass = 'h-5 w-5';
+  const activeClass = 'border-accent text-accent';
   const inactiveClass = 'text-text-secondary hover:bg-surface-raised hover:text-text-primary';
 
   return (
@@ -288,13 +288,13 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                         className={cn(
                           FULLSCREEN_ROW_CLASS,
                           active
-                            ? 'bg-accent/10 text-accent'
+                            ? 'border-accent text-accent'
                             : 'text-text-primary hover:bg-surface-raised',
                         )}
                       >
                         <NavItemVisual
                           item={item}
-                          className="h-[26px] w-[26px] shrink-0 text-accent"
+                          className="h-5 w-5 shrink-0"
                         />
                         <span className="flex-1 truncate">{item.label}</span>
                         <DropdownChevron open={isExpanded} />
@@ -308,7 +308,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                               className={cn(
                                 FULLSCREEN_CHILD_CLASS,
                                 isNavPathActive(pathname, item.to)
-                                  ? 'bg-accent/10 font-medium text-accent'
+                                  ? 'border-accent font-medium text-accent'
                                   : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary',
                               )}
                             >
@@ -339,7 +339,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                       cn(
                         FULLSCREEN_ROW_CLASS,
                         isActive
-                          ? 'bg-accent/10 text-accent'
+                          ? 'border-accent text-accent'
                           : 'text-text-primary hover:bg-surface-raised',
                       )
                     }
@@ -348,7 +348,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                       <>
                         <NavItemVisual
                           item={item}
-                          className="h-[26px] w-[26px] shrink-0 text-accent"
+                          className="h-5 w-5 shrink-0"
                         />
                         <span className="flex-1 truncate">{item.label}</span>
                       </>
@@ -408,7 +408,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                     onClick={() => toggleExpanded(item.key)}
                     className="flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 text-base text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                   >
-                    <NavItemVisual item={item} className="h-5 w-5 text-accent" />
+                    <NavItemVisual item={item} className="h-5 w-5 text-text-muted" />
                     <span className="flex-1 text-left">{item.label}</span>
                     <DropdownChevron open={isExpanded} />
                   </button>
@@ -424,7 +424,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                           className={cn(
                             DRAWER_CHILD_CLASS,
                             isNavPathActive(pathname, item.to)
-                              ? 'bg-accent/10 font-medium text-accent'
+                              ? 'border-accent font-medium text-accent'
                               : '',
                           )}
                         >
@@ -465,10 +465,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                   <>
                     <NavItemVisual
                       item={item}
-                      className={cn(
-                        'h-5 w-5 text-accent transition-transform duration-200',
-                        isActive && 'scale-110',
-                      )}
+                      className={cn('h-5 w-5', isActive ? 'text-accent' : 'text-text-muted')}
                     />
                     {item.label}
                   </>

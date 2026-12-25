@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Bootcamp, BootcampFact } from '@/features/marketing/content/bootcampData';
+import type { BootcampFact } from '@/features/marketing/content/bootcampData';
 
 /**
  * Documented programme facts (level, duration, delivery, prerequisite …).
@@ -21,39 +21,4 @@ const BootcampFacts = ({ facts }: { facts: BootcampFact[] }) => {
   );
 };
 
-/**
- * Official programme logo on a transparent surface. The supplied artwork is used
- * unmodified — no recolouring, filters, shadows or gradients.
- *
- * Sizes are deliberately small: the logo is an identity mark inside a
- * composition, never a showcase tile. `sm` is the inline hero lockup, `md` sits
- * in a CTA card and `lg` is the largest standalone placement.
- */
-const BootcampLogo = ({
-  bootcamp,
-  size = 'md',
-  className = '',
-}: {
-  bootcamp: Pick<Bootcamp, 'logo' | 'logoAlt' | 'logoWidth' | 'logoHeight' | 'acronym'>;
-  size?: 'sm' | 'md' | 'lg';
-  className?: string;
-}) => {
-  const frame = {
-    sm: 'h-11 w-11',
-    md: 'h-[52px] w-[52px]',
-    lg: 'h-16 w-16',
-  }[size];
-
-  return (
-    <img
-      src={bootcamp.logo}
-      alt={`${bootcamp.acronym} logo`}
-      width={bootcamp.logoWidth}
-      height={bootcamp.logoHeight}
-      className={`shrink-0 object-contain ${frame} ${className}`}
-    />
-  );
-};
-
 export default BootcampFacts;
-export { BootcampLogo };

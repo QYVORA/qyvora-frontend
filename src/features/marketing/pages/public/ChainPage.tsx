@@ -76,7 +76,6 @@ const ChainPage: React.FC = () => {
       <PublicHeroBand
         id="hero"
         kicker="QYVORA platform"
-        mark={<img src={chainLogo} alt="QYVORA Chain logo" className="h-14 w-14 object-contain sm:h-16 sm:w-16" />}
         heroArtSrc={chainLogo}
         title="QYVORA Chain"
         description="A tamper-evident ledger that records important learning milestones and CyberPoints activity across QYVORA."

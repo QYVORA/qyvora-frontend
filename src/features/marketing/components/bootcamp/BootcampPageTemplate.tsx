@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import BootcampFacts, { BootcampLogo } from '@/features/marketing/components/bootcamp/BootcampFacts';
+import BootcampFacts from '@/features/marketing/components/bootcamp/BootcampFacts';
 import {
   PublicHeroBand,
   FinalCtaCard,
@@ -66,7 +66,6 @@ const BootcampPageTemplate: React.FC<BootcampPageTemplateProps> = ({
     <div className={className ?? 'w-full bg-canvas'}>
       <PublicHeroBand
         kicker={bootcamp.acronym}
-        mark={<BootcampLogo bootcamp={bootcamp} size="sm" />}
         heroArtSrc={bootcamp.logo}
         status={heroStatus}
         title={bootcamp.name}

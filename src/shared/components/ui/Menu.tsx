@@ -156,7 +156,7 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
             transition={{ duration: prefersReducedMotion ? 0 : MOTION_DURATION.fast, ease: MOTION_EASE.smooth }}
             style={anchoredPosition ?? undefined}
             className={cn(
-              'z-menu max-h-[min(70svh,24rem)] min-w-[240px] overflow-y-auto overscroll-contain rounded-2xl border border-border-subtle bg-surface-raised p-1.5 shadow-none',
+              'z-menu max-h-[min(70svh,24rem)] min-w-[240px] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface-raised p-1.5 shadow-[var(--elevation-raised)]',
               portal ? 'fixed max-w-[calc(100vw-1rem)]' : 'absolute left-0 top-full mt-2',
               className,
             )}
@@ -195,11 +195,12 @@ interface MenuItemProps {
 
 const itemClass = (danger?: boolean) =>
   cn(
-    'flex w-full min-h-[48px] items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-fast ease-smooth',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+    'group flex w-full min-h-[48px] items-center gap-3 rounded-md border border-transparent px-3 py-2 text-left text-[15px]',
+    'transition-colors duration-fast ease-smooth',
+    'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
     danger
-      ? 'text-danger hover:bg-danger/10 focus:bg-danger/10'
-      : 'text-text-primary hover:bg-surface focus:bg-surface',
+      ? 'text-danger hover:border-danger/40 focus:border-danger/40'
+      : 'text-text-primary hover:border-border focus:border-border',
   );
 
 export const MenuItem: React.FC<MenuItemProps> = ({
@@ -222,7 +223,16 @@ export const MenuItem: React.FC<MenuItemProps> = ({
 }) => {
   const content = (
     <>
-      {icon && <span className={cn('shrink-0 [&_svg]:h-4 [&_svg]:w-4', danger ? 'text-danger' : 'text-text-muted')}>{icon}</span>}
+      {icon && (
+        <span
+          className={cn(
+            'shrink-0 transition-colors [&_svg]:h-4 [&_svg]:w-4',
+            danger ? 'text-danger' : 'text-text-muted group-hover:text-text-secondary',
+          )}
+        >
+          {icon}
+        </span>
+      )}
       <span className="flex-1 truncate">{children}</span>
       {trailing && <span className="shrink-0 text-sm text-text-muted">{trailing}</span>}
     </>

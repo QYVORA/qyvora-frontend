@@ -1,5 +1,5 @@
 import React from 'react';
-import { Logo, QyvoraMark } from '@/shared/components/brand';
+import { QyvoraMark } from '@/shared/components/brand';
 import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
 import { cn } from '@/shared/utils/cn';
 
@@ -12,15 +12,16 @@ export interface PublicHeroStat {
 interface PublicHeroBandProps {
   id?: string;
   kicker?: React.ReactNode;
-  mark?: React.ReactNode;
   status?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   meta?: React.ReactNode;
   stats?: PublicHeroStat[];
   actions?: React.ReactNode;
-  heroArtSrc?: string;
+  /** Page artwork (a single logo or a group of logos) rendered in the slanted hero-art layer. */
   heroArt?: React.ReactNode;
+  /** Convenience for a single artwork image rendered in the slanted hero-art layer. */
+  heroArtSrc?: string;
   titleId?: string;
   className?: string;
   children?: React.ReactNode;
@@ -29,15 +30,14 @@ interface PublicHeroBandProps {
 const PublicHeroBand: React.FC<PublicHeroBandProps> = ({
   id,
   kicker,
-  mark,
   status,
   title,
   description,
   meta,
   stats,
   actions,
-  heroArtSrc,
   heroArt,
+  heroArtSrc,
   titleId,
   className,
   children,
@@ -45,10 +45,7 @@ const PublicHeroBand: React.FC<PublicHeroBandProps> = ({
   const generatedId = React.useId();
   const headingId = titleId ?? generatedId;
   const descriptionId = `${headingId}-description`;
-  const usesDefaultLogo = mark === undefined;
-  const resolvedMark = usesDefaultLogo ? <Logo size="md" /> : mark;
-  const resolvedHeroArt = heroArt === undefined && !heroArtSrc ? <QyvoraMark /> : heroArt;
-  const hasLockup = Boolean(resolvedMark || kicker || status);
+  const hasHeadlineRow = Boolean(kicker || status);
 
   return (
     <header
@@ -58,46 +55,32 @@ const PublicHeroBand: React.FC<PublicHeroBandProps> = ({
       className={cn('hero-band public-hero-band', className)}
     >
       <DottedMapOverlay opacity={0.1} />
-      {heroArtSrc && (
+      {heroArt === undefined && heroArtSrc ? (
         <img src={heroArtSrc} alt="" aria-hidden="true" className="hero-art" />
-      )}
-      {resolvedHeroArt && (
+      ) : (
         <div
           aria-hidden="true"
           className="hero-art flex items-center justify-center [&_svg]:h-full [&_svg]:w-full"
         >
-          {resolvedHeroArt}
+          {heroArt ?? <QyvoraMark />}
         </div>
       )}
       <div aria-hidden="true" className="hero-shade" />
 
       <div className="relative z-10 flex min-h-[inherit] w-full flex-col justify-center px-[var(--app-gutter,12px)] pb-10 pt-[calc(var(--app-topbar-h,64px)+env(safe-area-inset-top)+32px)] md:pb-12 md:pt-[calc(var(--app-topbar-h,80px)+env(safe-area-inset-top)+48px)] lg:pb-14">
         <div className="flex w-full min-w-0 flex-col items-start gap-5 text-left">
-          {hasLockup && (
-            <div className="flex w-full min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-              {resolvedMark && (
-                usesDefaultLogo ? (
-                  <span className="flex shrink-0 items-center">
-                    {resolvedMark}
-                  </span>
-                ) : (
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center sm:h-16 sm:w-16 [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full">
-                    {resolvedMark}
-                  </span>
-                )
+          {hasHeadlineRow && (
+            <div className="flex w-full min-w-0 flex-col items-start gap-2">
+              {kicker && (
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+                  {kicker}
+                </p>
               )}
-              <div className="flex min-w-0 flex-col items-start gap-2">
-                {kicker && (
-                  <p className="text-kicker font-bold uppercase tracking-[0.12em] text-accent">
-                    {kicker}
-                  </p>
-                )}
-                {status && (
-                  <div className="flex w-full flex-wrap items-center justify-start gap-2">
-                    {status}
-                  </div>
-                )}
-              </div>
+              {status && (
+                <div className="flex w-full flex-wrap items-center justify-start gap-2">
+                  {status}
+                </div>
+              )}
             </div>
           )}
 

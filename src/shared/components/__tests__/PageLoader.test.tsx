@@ -83,9 +83,10 @@ describe('PageLoadingProvider', () => {
 
     const loader = screen.getByRole('status');
     expect(within(loader).getByText('Loading QYVORA', { selector: '.sr-only' })).toBeInTheDocument();
-    expect(loader.querySelector('svg')).not.toBeNull();
-    expect(loader.querySelector('.h-8.w-8')).toHaveClass('motion-reduce:animate-none');
-    expect(loader.querySelector('.animate-spin')).toBeNull();
+    expect(loader.querySelector('svg[viewBox="0 0 699 510"]')).not.toBeNull();
+    expect(loader.querySelector('.qyvora-loader-orbit')).toBeNull();
+    expect(loader.querySelector('.qyvora-loader-mark')).toBeNull();
+    expect(loader.querySelector('.qyvora-loader-bar')).toBeNull();
   });
 
   it('keeps the centralized loader visible until critical data is ready', () => {
@@ -99,10 +100,9 @@ describe('PageLoadingProvider', () => {
     expect(within(loader).getByText('Loading QYVORA', { selector: '.sr-only' })).toBeInTheDocument();
     expect(loader.querySelector('svg[viewBox="0 0 699 510"]')).not.toBeNull();
     expect(loader.querySelector('svg[viewBox="0 0 1536 1024"]')).toBeNull();
-
-    const spinner = loader.querySelector('.h-8.w-8');
-    expect(spinner).toHaveClass('rounded-full', 'border-2', 'border-t-accent', 'animate-spin');
-    expect(loader.querySelectorAll('.animate-spin')).toHaveLength(1);
+    expect(loader.querySelector('.qyvora-loader-orbit')).not.toBeNull();
+    expect(loader.querySelector('.qyvora-loader-mark')).not.toBeNull();
+    expect(loader.querySelector('.qyvora-loader-bar')).not.toBeNull();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
 
     rerender(renderGated(true));

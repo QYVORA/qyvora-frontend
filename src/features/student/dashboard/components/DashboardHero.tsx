@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import DottedMapOverlay from '@/shared/components/ui/DottedMapOverlay';
-import Logo from '@/shared/components/brand/Logo';
+import { BrandLogo } from '@/shared/components/brand/Logo';
 
 interface DashboardHeroProps {
   title: string;
@@ -44,7 +44,7 @@ const DashboardHero = ({
         <p className="mt-2 type-body text-text-secondary">{body}</p>
       </div>
       <span className="hidden shrink-0 sm:block" aria-hidden="true">
-        <Logo variant="mark" size="md" />
+        <BrandLogo markSize="md" fullSize="sm" />
       </span>
     </div>
 

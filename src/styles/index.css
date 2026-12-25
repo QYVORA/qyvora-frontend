@@ -683,14 +683,14 @@
 }
 
 .marquee-fade-edges {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 
 @media (min-width: 768px) {
   .marquee-fade-edges {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
   }
 }
 
@@ -699,6 +699,44 @@
     animation: none;
     width: 100%;
     flex-wrap: wrap;
+  }
+}
+
+/* ── Page loader ───────────────────────────────────────────────────────── */
+@keyframes qyvora-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes qyvora-loader-breathe {
+  0%, 100% { opacity: 0.72; transform: scale(0.94); }
+  50%      { opacity: 1;    transform: scale(1.05); }
+}
+
+@keyframes qyvora-loader-sweep {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+.qyvora-loader-orbit {
+  animation: qyvora-loader-spin 1.8s linear infinite;
+}
+
+.qyvora-loader-mark {
+  animation: qyvora-loader-breathe 2.2s var(--ease-smooth) infinite;
+  transform-origin: center;
+}
+
+.qyvora-loader-bar {
+  animation: qyvora-loader-sweep 1.3s var(--ease-smooth) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qyvora-loader-orbit,
+  .qyvora-loader-mark,
+  .qyvora-loader-bar {
+    animation: none;
+    transform: none;
+    opacity: 1;
   }
 }
 

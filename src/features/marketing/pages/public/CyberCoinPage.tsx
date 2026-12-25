@@ -13,7 +13,6 @@ import InlineAlert from '@/shared/components/ui/InlineAlert';
 import SectionHeader from '@/shared/components/ui/SectionHeader';
 import { PublicHeroBand, FinalCtaCard } from '@/shared/components/marketing';
 import PublicContainer from '@/shared/components/layout/PublicContainer';
-import cpHeaderBg from '@/assets/backgrounds/cp-header.webp';
 import cpEmblem from '@/assets/branding/logos/cp-emblem.webp';
 
 /**
@@ -39,8 +38,7 @@ const CyberCoinPage: React.FC = () => {
       <PublicHeroBand
         id="hero"
         kicker="Economy"
-        mark={<img src={cpEmblem} alt="CyberPoints (CP) emblem" />}
-        heroArtSrc={cpHeaderBg}
+        heroArtSrc={cpEmblem}
         title="CyberPoints (CP)"
         description="QYVORA's learning verification system and spendable currency. Every point represents verifiable proof of completed labs and challenges, and can unlock private labs, deeper hints and cosmetics."
         actions={

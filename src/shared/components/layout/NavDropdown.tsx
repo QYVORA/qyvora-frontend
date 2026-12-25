@@ -9,6 +9,7 @@ import {
   topbarNavIconClass,
   topbarSplitLinkClass,
   topbarSplitTriggerClass,
+  topbarSplitWrapClass,
 } from './topbarStyles';
 
 export interface NavChild {
@@ -307,11 +308,15 @@ const NavSubmenu: React.FC<NavSubmenuProps> = ({
         ariaHasPopup="menu"
         ariaExpanded={open}
         ariaControls={menuId}
-        trailing={(
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent/10 text-accent">
-            <ChevronRight className={cn('h-3.5 w-3.5 transition-transform duration-fast ease-smooth', open && 'rotate-90')} aria-hidden="true" />
-          </span>
-        )}
+        trailing={
+          <ChevronRight
+            className={cn(
+              'h-4 w-4 text-text-muted transition-transform duration-fast ease-smooth group-hover:text-text-secondary',
+              open && 'rotate-90',
+            )}
+            aria-hidden="true"
+          />
+        }
       >
         <NavChildLabel child={child} emphasis />
       </MenuItem>
@@ -420,7 +425,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
   return (
     <div
       ref={wrapperRef}
-      className="relative flex items-stretch"
+      className={topbarSplitWrapClass(active)}
       onMouseEnter={openOnHover}
       onMouseLeave={closeOnHover}
     >
@@ -444,7 +449,7 @@ const NavDropdown: React.FC<NavDropdownProps> = ({ item, active, open, onOpenCha
           }}
           onKeyDown={triggerKeyDown}
           className={cn(
-            'flex h-14 min-w-[100px] items-stretch rounded-md text-base font-medium transition-colors',
+            'group relative flex h-full min-w-0 items-stretch rounded-md transition-colors',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
             active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
           )}

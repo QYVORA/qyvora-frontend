@@ -39,7 +39,6 @@ const ServiceDetailPage: React.FC<{ svc: ServiceConfig }> = ({ svc }) => {
         kicker={svc.badge}
         title={svc.title}
         description={svc.overview}
-        heroArtSrc={svc.art}
         actions={
           <>
             <Button

@@ -1,17 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu as MenuIcon } from 'lucide-react';
-import { Logo, type LogoSize } from '@/shared/components/brand';
+import { BrandLogo, type LogoSize } from '@/shared/components/brand';
 import { useScrollDirection } from '@/shared/hooks/useScrollDirection';
 import NavDropdown, { NavItemVisual } from './NavDropdown';
 import type { NavItem } from './NavDropdown';
 import { topbarNavIconClass, topbarNavItemClass, topbarTileClass } from './topbarStyles';
 
 export type { NavItem, NavChild } from './NavDropdown';
-
-const desktopTileOverrides: Partial<Record<LogoSize, string>> = {
-  sm: 'lg:h-14 lg:w-14 lg:p-1',
-};
 
 interface SiteTopbarProps {
   items: NavItem[];
@@ -29,7 +25,7 @@ interface SiteTopbarProps {
 /**
  * SiteTopbar — the one navigation bar for public and signed-in surfaces.
  *
- * Same height (`--app-topbar-h`), logo, icon-above-label items, dropdown
+ * Same height (`--app-topbar-h`), logo, horizontal icon + label items, dropdown
  * surface, right cluster slot and hide-on-scroll behaviour everywhere; only
  * the items and right cluster differ per shell.
  */
@@ -91,24 +87,20 @@ const SiteTopbar: React.FC<SiteTopbarProps> = ({
           }
         }}
         style={{ transform: hidden ? 'translateY(-100%)' : 'translateY(0)' }}
-        className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-nav border-b border-border-subtle bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0"
+        className="chrome-fixed chrome-fixed-overflow fixed inset-x-0 top-0 z-nav border-b border-border bg-surface-raised pt-[var(--app-safe-top,0px)] transition-transform duration-200 ease-out motion-reduce:duration-0"
       >
-        <div className="flex h-[var(--app-topbar-h,4rem)] min-w-0 items-center gap-2 px-[var(--app-gutter,12px)] md:gap-3">
+        <div className="flex h-[var(--app-topbar-h,4rem)] min-w-0 items-stretch gap-2 px-[var(--app-gutter,12px)] md:gap-3">
           <Link
             to={logoTo}
             aria-label={logoLabel}
             className="flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <Logo
-              variant="tile"
-              size={logoSize}
-              className={desktopTileOverrides[logoSize] ?? ''}
-            />
+            <BrandLogo markSize={logoSize} fullSize="sm" />
           </Link>
 
           {mobileMenuButtonPosition === 'after-logo' && mobileMenuButton}
 
-          <nav className="hidden min-w-0 flex-1 items-center justify-start gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
+          <nav className="hidden min-w-0 flex-1 items-stretch justify-start gap-1 lg:flex xl:gap-1.5" aria-label="Primary">
             {(items).map((item) => {
               const active = activeMatcher(item, pathname);
               if (item.children?.length) {

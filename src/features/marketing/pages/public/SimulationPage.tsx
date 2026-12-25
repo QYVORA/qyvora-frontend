@@ -50,14 +50,6 @@ const SimulationPage = () => {
         <PublicHeroBand
           id="hero"
           kicker={`Simulations · ${sim.tag}`}
-          mark={
-            <img
-              src={sim.logo}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-contain"
-            />
-          }
           heroArtSrc={sim.logo}
           title={`${sim.title} ${sim.titleAccent}`}
           description={sim.description}

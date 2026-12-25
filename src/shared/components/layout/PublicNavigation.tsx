@@ -260,14 +260,14 @@ const PublicNavigation: React.FC = () => {
         onClick={() => setAccountOpen((current) => !current)}
         aria-expanded={accountOpen}
         aria-controls="public-mobile-account-panel"
-        className="flex min-h-[60px] w-full items-center gap-[14px] rounded-md px-2 text-left transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+        className="flex min-h-[56px] w-full items-center gap-3 rounded-md px-2 text-left transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
       >
-        <Avatar name={userDisplayName} size={60} shape="square" />
+        <Avatar name={userDisplayName} size={48} shape="square" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[24px] font-bold leading-tight text-text-primary">
+          <span className="block truncate text-lg font-medium leading-tight text-text-primary">
             {userDisplayName}
           </span>
-          <span className="mt-0.5 block truncate text-[16px] leading-tight text-text-muted">
+          <span className="mt-0.5 block truncate text-sm leading-tight text-text-muted">
             {user.rank || 'Member'}
           </span>
         </span>
@@ -283,9 +283,9 @@ const PublicNavigation: React.FC = () => {
                 key={item.key}
                 to={item.to}
                 onClick={closeMenu}
-                className="flex min-h-[56px] items-center gap-5 rounded-md px-2 text-[18px] font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                className="flex min-h-[48px] items-center gap-3 rounded-md px-2 text-base font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
               >
-                <Icon className="h-[24px] w-[24px] shrink-0 text-text-muted" strokeWidth={1.8} aria-hidden="true" />
+                <Icon className="h-5 w-5 shrink-0 text-text-muted" strokeWidth={1.8} aria-hidden="true" />
                 <span className="flex-1 truncate">{item.label}</span>
               </Link>
             );
@@ -308,7 +308,7 @@ const PublicNavigation: React.FC = () => {
     <AvatarMenu />
   ) : (
     <>
-      <Button to={AUTH_ROUTES.login} variant="secondary" size="sm" className="hidden sm:inline-flex">
+      <Button to={AUTH_ROUTES.login} variant="ghost" size="sm" className="hidden sm:inline-flex">
         Log in
       </Button>
       <Button to={AUTH_ROUTES.register} size="sm">

@@ -424,7 +424,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
           aria-label="QYVORA dashboard"
           className="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <Logo variant="mark" size="lg" color="var(--color-text-primary)" />
+          <Logo variant="tile" size="sm" />
         </Link>
 
         <button

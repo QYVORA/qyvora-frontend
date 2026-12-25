@@ -31,7 +31,6 @@ const ToolLandingPage: React.FC = () => {
         kicker={TOOL_DOMAIN_LABELS[tool.domain]}
         title={tool.displayName}
         description={tool.summary}
-        mark={tool.logo ? <img src={tool.logo} alt="" className="h-full w-full object-contain" /> : undefined}
         heroArtSrc={tool.logo}
         actions={
           <>

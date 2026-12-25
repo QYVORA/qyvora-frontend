@@ -131,7 +131,7 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
         <div className="px-3 md:px-4 lg:px-6 h-20 md:h-24 flex items-center gap-2 md:gap-3">
           {/* Logo + ADMIN badge — lg:hidden; the sidebar rail owns branding at lg+ */}
           <Link to={overviewPath} className="lg:hidden flex items-center gap-3 flex-none shrink-0" aria-label={"Admin Console"}>
-            <Logo size="sm" variant="tile" className="lg:h-14 lg:w-14 lg:p-1" />
+            <Logo variant="tile" size="sm" />
             <Badge
               variant="accent"
               size="sm"

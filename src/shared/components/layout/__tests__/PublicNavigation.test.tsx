@@ -41,7 +41,7 @@ describe('PublicNavigation', () => {
     renderNav();
 
     const logo = screen.getByRole('link', { name: 'QYVORA home' });
-    expect(logo.firstElementChild).toHaveClass('h-10', 'w-10', 'lg:h-14', 'lg:w-14');
+    expect(logo.firstElementChild?.firstElementChild).toHaveClass('h-10', 'w-10', 'bg-accent', 'lg:hidden');
     const cta = screen.getByRole('link', { name: 'Get started' });
     const hamburger = screen.getByRole('button', { name: /Open menu/i });
 
@@ -154,7 +154,7 @@ describe('PublicNavigation', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Menu' });
     expect(within(dialog).getByRole('link', { name: /QYVORA home/i })).toHaveAttribute('href', '/');
-    expect(within(dialog).getByRole('button', { name: /Learn/i })).toHaveClass('min-h-[64px]');
+    expect(within(dialog).getByRole('button', { name: /Learn/i })).toHaveClass('min-h-[56px]');
     expect(within(dialog).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog');
 
     await user.click(within(dialog).getByRole('button', { name: /operator/i }));

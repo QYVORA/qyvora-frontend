@@ -27,16 +27,16 @@ const renderTopbar = () =>
   );
 
 describe('SiteTopbar', () => {
-  it('renders the brand as an accent home tile', () => {
+  it('renders the brand as an accent mark tile on compact screens', () => {
     renderTopbar();
 
     const brand = screen.getByRole('link', { name: 'QYVORA home' });
-    expect(brand.firstElementChild).toHaveClass('h-14', 'w-14', 'bg-accent');
-    const mark = within(brand).getByRole('img', { name: 'QYVORA' });
+    const mark = brand.firstElementChild?.firstElementChild as HTMLElement;
+    expect(mark).toHaveClass('h-14', 'w-14', 'bg-accent', 'lg:hidden');
     expect(mark.querySelector('g')).toHaveAttribute('fill', 'var(--color-on-accent)');
   });
 
-  it('uses a small mobile brand tile that matches desktop nav controls', () => {
+  it('swaps the compact mark for the accented wordmark plate on desktop', () => {
     render(
       <MemoryRouter>
         <SiteTopbar
@@ -48,13 +48,12 @@ describe('SiteTopbar', () => {
     );
 
     const brand = screen.getByRole('link', { name: 'QYVORA home' });
-    expect(brand.firstElementChild).toHaveClass(
-      'h-10',
-      'w-10',
-      'lg:h-14',
-      'lg:w-14',
-      'lg:p-1',
-    );
+    const wrapper = brand.firstElementChild as HTMLElement;
+    const [mark, full] = Array.from(wrapper.children) as HTMLElement[];
+
+    expect(mark).toHaveClass('h-10', 'w-10', 'bg-accent', 'lg:hidden');
+    expect(full).toHaveClass('bg-accent', 'max-lg:hidden');
+    expect(full.querySelector('svg[viewBox="350 415 880 140"]')).not.toBeNull();
   });
 
   it('puts the logo before the hamburger at the far left on every breakpoint', () => {
@@ -99,7 +98,8 @@ describe('SiteTopbar', () => {
 
     const active = screen.getByRole('link', { name: 'Home' });
     expect(active).toHaveClass('text-text-primary');
-    expect(active.className).not.toMatch(/bg-(?:surface|accent|canvas)/);
+    expect(active.className).not.toMatch(/(?:^|\s)bg-(?:surface|accent|canvas)/);
+    expect(active.className).toContain('after:bg-accent');
   });
 
   it('renders plain items and dropdown items', () => {

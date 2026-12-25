@@ -12,15 +12,30 @@ User-facing wording across all surfaces follows [QYVORA Content Style](CONTENT_S
 
 ## Navigation
 
-`SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h` height, black surface, 1px bottom border, logo left, icon-above-label items, shared `NavDropdown` groups, and hide-on-scroll. `PublicNavigation` and `StudentDesktopTopbar` only supply items and the right cluster. `AvatarMenu` owns signed-in account actions. Public mobile uses `MobileMenu`; the student dashboard mobile uses the full-screen `StudentSidebar`. There is no bottom navigation.
+`SiteTopbar` is the single bar for public and app surfaces: `--app-topbar-h` height, black surface, 1px bottom border, logo left, horizontal icon + label items, shared `NavDropdown` groups, and hide-on-scroll. `PublicNavigation` and `StudentDesktopTopbar` only supply items and the right cluster. `AvatarMenu` owns signed-in account actions. Public mobile uses `MobileMenu`; the student dashboard mobile uses the full-screen `StudentSidebar`. There is no bottom navigation.
+
+Nav items sit on one horizontal row (leading icon, then label) and stretch to the full bar height. The active item is marked by an accent underline along the bar's bottom edge, not a filled or bordered button; icons stay muted until the item is active. Every class comes from `topbarStyles.ts` so public, dashboard, and admin bars stay identical.
 
 `NavChild` is recursive: nested levels open as separate portal flyout panels beside their parent, flip left when viewport space runs out, and close one level at a time via ArrowLeft/Escape. Mobile renders the same hierarchy as nested expandable sections inside `MobileMenu`.
 
 The bar hides on scroll down and returns on scroll up. It stays visible while a menu, dialog, or focused control is inside the bar. Reset the bar on route change. Never reintroduce navbar scroll-invert behavior.
 
+### Brand lockup
+
+`BrandLogo` is the one brand anchor in navigation chrome. It is a single component with two mutually exclusive halves that never render at the same time:
+
+- Below `lg` (phones, iPads) it renders the **mark tile** — the single `Q` in `--color-on-accent` on the inverted `bg-accent` plate (`Logo variant="tile"`).
+- At `lg` and up (desktop) it renders the **wordmark plate** — the full `QYVORA` wordmark in `--color-on-accent` on the same inverted `bg-accent` plate (`Logo variant="fullTile"`, cropped to the glyphs with `viewBox="350 415 880 140"`).
+
+Never combine the mark and the wordmark in one line: a `Q` beside `QYVORA` reads as `QQYVORA`. Show one logo or the other. Keep the inverted accent plate on both halves — never ship a bare green mark or a bare green wordmark in the bar. Desktop topbars, the dashboard hero, and expanded rails show the wordmark plate; mobile topbars, the mobile drawer (`PublicNavigation`, `StudentSidebar`) and collapsed rails stay tile-only.
+
+### Dropdowns and menus
+
+Every navigation dropdown shares one panel language: `Menu` (used by `AvatarMenu` and the `NavDropdown` flyouts) plus the `TopbarSearch` and notifications panels all use `rounded-2xl border border-border bg-surface-raised shadow-[var(--elevation-raised)]`. Rows are `rounded-md`, at least 48px tall, and never use a background fill for state: on black surfaces `bg-surface`/`bg-surface-raised` hover fills are invisible. Hover and focus draw a 1px `border-border` outline (danger rows `border-danger/40`); the selected row is marked by accent text and an accent border, and row icons stay muted until hover. Trigger buttons (account, search, nav split) use the 48px control rhythm and reveal the same 1px border on hover instead of relying on a fill.
+
 ### Nav item artwork
 
-- Nav items render icon-above-label. When an entity has a square logo asset (bootcamp, CP), pass `NavItem.image` / `NavChild.image` so `NavItemVisual` renders it with `object-contain`. Never stretch a wide service illustration into the 28px slot.
+- Nav items render as a single horizontal row. When an entity has a square logo asset (bootcamp, CP), pass `NavItem.image` / `NavChild.image` so `NavItemVisual` renders it with `object-contain`. Never stretch a wide service illustration into the 28px slot.
 - Child items keep their `imageAlt` (accessibility test asserts it); parent triggers and decorative lockups use `alt=""` plus `aria-hidden`.
 - Prefer the dedicated asset (`cp-emblem.webp`, `BOOTCAMP_BRANDING.*.logo`) over a `lucide-react` glyph when one exists.
 
@@ -267,6 +282,17 @@ Four gradient tokens exist: `--gradient-feature`, `--gradient-hero`, `--gradient
 
 CSS classes live in `src/styles/index.css` (`learning-hero-band`, `learning-hero-art`, `learning-hero-shade`).
 
+## Public hero band
+
+`PublicHeroBand` (`src/shared/components/marketing/PublicHeroBand.tsx`) is the shared public-page header (`.hero-band.public-hero-band`).
+
+- Lead with the kicker and the `h1`. Do not render a brand logo inside the copy stack — no hero logo, no lockup, no in-hero mark.
+- The `kicker` is `text-xs font-bold uppercase tracking-[0.14em] text-accent`; status tags and meta sit under it, left-aligned with the title.
+- One slanted artwork layer (`.hero-art`) sits behind the copy: `right: -4%`, `rotate(-12deg) scale(1.25)`, opacity `0.26` (mobile `0.18`), masked and `aria-hidden`. Every hero has this layer.
+- The slanted layer renders **the page's own logo or group of logos** — a brand mark, an entity emblem (`cp-emblem.webp`, `chainLogo`, tool/simulation logos), or a group. It defaults to `QyvoraMark` when a page has none.
+- Never place a plain photograph or illustration in the slanted layer. If a page's art is a photo (service artwork, header photos), do not pass it to the hero — the default `QyvoraMark` takes its place.
+- Scale logos to fill the layer: pass them via `heroArt` / `heroArtSrc` only, never as a small fixed-size element in the copy stack.
+
 ## Loader rule
 
 Use `PageLoadingProvider`, `PageRouteReady`, `usePageDataReady`, `PageReadySignal`, `DelayedPageLoader`, and `PageLoader` from `PageLoader.tsx`.
@@ -274,10 +300,10 @@ Use `PageLoadingProvider`, `PageRouteReady`, `usePageDataReady`, `PageReadySigna
 - Mount one loader at app level. Use `z-loader`.
 - Use `role="status"` and `aria-live="polite"`.
 - Delay first paint by `140ms`.
-- Show the `QyvoraMark` on its own. Do not add a ring around the mark.
-- Place one small circular spinner below the mark.
+- Centre the accent `QyvoraMark` inside a single 1px `border-border-subtle` orbit ring; one accent dot rides the ring (`qyvora-loader-orbit`).
+- The mark breathes (`qyvora-loader-mark`) while a thin accent bar sweeps below it (`qyvora-loader-bar`). No gradients, glow, or blur.
 - Keep `Loading QYVORA` as screen-reader text only. Do not show loader text.
-- Reduced motion: show the mark immediately. Keep the small spinner static. Do not fade the loader.
+- Reduced motion: freeze the orbit, breathe, and sweep — static mark, dot, and bar. Do not fade the loader.
 - Do not add a second progress bar.
 - Do not add a route-level loader or a loading card over the page.
 
@@ -303,7 +329,9 @@ Use this order: loader, skeleton, empty, error, partial.
 
 ## Logo usage
 
-- Use `Logo`, `QyvoraMark`, or `QyvoraLogotype` for QYVORA identity.
+- Brand identity components: `Logo` (`variant="full" | "mark" | "tile" | "fullTile"`), `BrandLogo`, `QyvoraMark`, and `QyvoraLogotype`.
+- **Choose the mark or the full wordmark — never both.** Navigation chrome uses `BrandLogo`, which swaps the mark tile (below `lg`) for the accented wordmark plate (at `lg+`). Standalone brand moments (footer, auth, certificates) use the plain `Logo` wordmark. Purpose-driven marks (`PageLoader`, `CommunityPopup`, `ChainLogo`, metric icons) stay `QyvoraMark`.
+- The full wordmark always resolves through the tight glyph crop (`viewBox="350 415 880 140"`); never render the raw logotype viewBox.
 - Brand components resolve accent from `var(--color-accent)`. Do not pass raw `#06B66F`.
 - Use `object-contain` for logos and image marks.
 - Use `object-cover` for media images.

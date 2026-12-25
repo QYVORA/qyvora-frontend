@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import { Logo, QyvoraMark } from '@/shared/components/brand';
+import { Logo } from '@/shared/components/brand';
 import { NAV_GROUPS } from '@/features/admin/components/layout/AdminTopbar/navGroups';
 import { useAuth } from '@/core/contexts/AuthContext';
 import { useToast } from '@/core/contexts/ToastContext';
@@ -41,7 +41,7 @@ const AdminSidebar = ({ collapsed = false, onToggleCollapse }: AdminSidebarProps
       }`}
     >
       <div className={`flex h-20 items-center border-b border-border-subtle md:h-24 ${collapsed ? 'justify-center px-0' : 'px-5'}`}>
-        {collapsed ? <QyvoraMark className="h-7 w-7" /> : <Logo size="md" />}
+        {collapsed ? <Logo variant="tile" size="sm" /> : <Logo variant="fullTile" size="sm" />}
       </div>
 
       <nav aria-label={"Admin"} className="custom-scrollbar sidebar-scroll flex-1 overflow-y-auto px-3 py-4">

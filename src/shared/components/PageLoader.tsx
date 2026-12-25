@@ -83,27 +83,42 @@ export const PageReadySignal = () => {
 
 const PageLoader: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const animate = (className: string) => (prefersReducedMotion ? '' : className);
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-loader flex flex-col items-center justify-center gap-6 bg-bg px-4"
+      className="fixed inset-0 z-loader flex flex-col items-center justify-center gap-8 bg-bg px-4"
     >
       <span className="sr-only">Loading QYVORA</span>
-      <div className="flex h-24 w-24 items-center justify-center md:h-28 md:w-28">
+
+      <div className="relative flex h-24 w-24 items-center justify-center md:h-28 md:w-28">
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full border border-border-subtle"
+        />
+        <span
+          aria-hidden="true"
+          className={`absolute inset-0 ${animate('qyvora-loader-orbit')}`}
+        >
+          <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" />
+        </span>
         <QyvoraMark
           aria-hidden="true"
           color="var(--color-accent)"
-          className="h-full w-full"
+          className={`h-12 w-12 md:h-14 md:w-14 ${animate('qyvora-loader-mark')}`}
         />
       </div>
-      <div
+
+      <span
         aria-hidden="true"
-        className={`h-8 w-8 rounded-full border-2 border-accent/20 border-t-accent motion-reduce:animate-none ${
-          prefersReducedMotion ? '' : 'animate-spin'
-        }`}
-      />
+        className="relative block h-0.5 w-40 overflow-hidden rounded-full bg-border-subtle md:w-48"
+      >
+        <span
+          className={`absolute inset-y-0 left-0 w-1/3 rounded-full bg-accent ${animate('qyvora-loader-bar')}`}
+        />
+      </span>
     </div>
   );
 };

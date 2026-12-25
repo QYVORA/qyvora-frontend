@@ -27,6 +27,7 @@ const ALLOWED_PATHS = [
   'src/features/admin/components/dashboard/SecurityTab.tsx',
   'src/features/admin/components/dashboard/ZeroDayMarketTab.tsx',
   'src/features/admin/components/layout/AdminTopbar/NotificationsDropdown.tsx',
+  'src/features/student/components/layout/TopbarSearch.tsx',
   'src/features/admin/pages/certificates/TemplatesPage.tsx',
   'src/features/marketing/components/tools/DocFooterNav.tsx',
   'src/features/student/components/bootcamp-room/QuizModal.tsx',

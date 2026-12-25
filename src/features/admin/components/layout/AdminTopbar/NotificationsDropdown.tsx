@@ -51,11 +51,11 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
           style={position ?? undefined}
           role="dialog"
           aria-label="Notifications"
-          className="fixed z-menu hidden w-96 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--elevation-raised)] md:block"
+          className="fixed z-menu hidden w-96 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-[var(--elevation-raised)] md:block"
         >
           <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-3">
             <div className="min-w-0">
-              <h3 className="text-xs font-bold uppercase tracking-normal text-text-primary">
+              <h3 className="text-sm font-medium text-text-primary">
                 Notifications
               </h3>
               <p className="text-xs text-text-muted">

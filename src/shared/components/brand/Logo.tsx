@@ -3,7 +3,7 @@ import { QyvoraLogotype } from './QyvoraLogotype';
 import { QyvoraMark } from './QyvoraMark';
 
 export type LogoSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
-export type LogoVariant = 'full' | 'mark' | 'tile';
+export type LogoVariant = 'full' | 'mark' | 'tile' | 'fullTile';
 export type LogoPurpose = 'navigation' | 'loader';
 
 type LogoAppearanceProps =
@@ -42,6 +42,16 @@ const tileSizes: Record<LogoSize, string> = {
   '3xl': 'h-28 w-28 p-3',
 };
 
+/** Accent plate for the wordmark — height + padding; width follows the glyphs. */
+const fullTileSizes: Record<LogoSize, string> = {
+  sm: 'h-10 py-2 px-3',
+  md: 'h-12 py-2.5 px-4',
+  lg: 'h-14 py-3 px-5',
+  xl: 'h-16 py-3.5 px-6',
+  '2xl': 'h-20 py-4 px-7',
+  '3xl': 'h-24 py-5 px-8',
+};
+
 const purposeAppearance: Record<LogoPurpose, { size: LogoSize; variant: LogoVariant }> = {
   navigation: { size: 'md', variant: 'tile' },
   loader: { size: 'lg', variant: 'mark' },
@@ -56,6 +66,18 @@ const Logo: React.FC<LogoProps> = ({ className = '', purpose, size, variant, col
     return (
       <div className={`logo-wrap flex flex-none items-center justify-center rounded-md bg-accent ${tileSizes[resolvedSize]} max-w-full ${className}`}>
         <QyvoraMark className="h-auto w-full block" color="var(--color-on-accent)" />
+      </div>
+    );
+  }
+
+  if (resolvedVariant === 'fullTile') {
+    return (
+      <div className={`logo-wrap flex flex-none items-center justify-center rounded-md bg-accent ${fullTileSizes[resolvedSize]} max-w-full ${className}`}>
+        <QyvoraLogotype
+          viewBox="350 415 880 140"
+          className="h-full w-auto block"
+          color="var(--color-on-accent)"
+        />
       </div>
     );
   }
@@ -76,6 +98,30 @@ const Logo: React.FC<LogoProps> = ({ className = '', purpose, size, variant, col
     </div>
   );
 };
+
+export interface BrandLogoProps {
+  /** Mark-tile size shown below the `lg` breakpoint. */
+  markSize?: LogoSize;
+  /** Wordmark-plate size shown at `lg` and up. */
+  fullSize?: LogoSize;
+  className?: string;
+}
+
+/**
+ * Navigation brand logo. Below `lg` it renders the compact accent mark tile
+ * (the inverted plate); at `lg` and up it swaps to the accented wordmark plate.
+ * Both halves are decorative — the surrounding link owns the accessible name.
+ */
+export const BrandLogo: React.FC<BrandLogoProps> = ({
+  markSize = 'sm',
+  fullSize = 'md',
+  className = '',
+}) => (
+  <span className={`flex flex-none items-center ${className}`}>
+    <Logo variant="tile" size={markSize} className="lg:hidden" />
+    <Logo variant="fullTile" size={fullSize} className="max-lg:hidden" />
+  </span>
+);
 
 export const QyvoraLogo: React.FC<{ className?: string; color?: string }> = ({ className = '', color = 'var(--color-accent)' }) => {
   return (

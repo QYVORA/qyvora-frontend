@@ -50,12 +50,21 @@ describe('PublicHeroBand', () => {
     expect(art).toHaveClass('hero-art');
   });
 
-  it('defaults to the QYVORA mark for the lockup and decorative art', () => {
+  it('leads with the kicker and renders a single decorative brand mark by default', () => {
     const { container } = renderHero();
-    const marks = container.querySelectorAll('svg[aria-label="QYVORA"]');
+    const kicker = screen.getByText('Programmes');
     const decorativeArt = container.querySelector('div.hero-art[aria-hidden="true"]');
 
-    expect(marks).toHaveLength(2);
+    expect(kicker).toHaveClass('text-accent');
     expect(decorativeArt?.querySelector('svg[aria-label="QYVORA"]')).toBeTruthy();
+    expect(container.querySelectorAll('svg[aria-label="QYVORA"]')).toHaveLength(1);
+  });
+
+  it('uses the supplied artwork in the slanted layer instead of the default mark', () => {
+    const { container } = renderHero({ heroArt: <span data-testid="art" /> });
+    const decorativeArt = container.querySelector('div.hero-art[aria-hidden="true"]');
+
+    expect(decorativeArt).toContainElement(screen.getByTestId('art'));
+    expect(container.querySelector('svg[aria-label="QYVORA"]')).toBeNull();
   });
 });

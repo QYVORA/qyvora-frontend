@@ -134,7 +134,7 @@ const TopbarSearch = () => {
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
           icon={<Search className="h-4 w-4" aria-hidden="true" />}
-          className="h-14 min-h-14 rounded-md bg-canvas"
+          className="h-12 min-h-12 rounded-md bg-canvas"
         />
       ) : (
         <button
@@ -154,7 +154,7 @@ const TopbarSearch = () => {
         <div
           ref={panelRef}
           style={panelPosition ?? undefined}
-          className="fixed z-menu w-[min(34rem,calc(100vw-1rem))] animate-slide-down overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-[var(--elevation-raised)] motion-reduce:animate-none"
+          className="fixed z-menu w-[min(34rem,calc(100vw-1rem))] animate-slide-down overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-[var(--elevation-raised)] motion-reduce:animate-none"
         >
           <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-3 py-2">
             <p className="type-meta text-text-muted" aria-live="polite">
