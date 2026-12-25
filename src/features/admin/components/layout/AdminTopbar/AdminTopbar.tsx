@@ -12,6 +12,7 @@ import NotificationsDropdown from './NotificationsDropdown';
 import { NAV_GROUPS } from './navGroups';
 import MobileMenu from '@/shared/components/layout/MobileMenu';
 import { topbarTileClass } from '@/shared/components/layout/topbarStyles';
+import { Badge } from '@/shared/components/ui';
 import type { NavItem } from '@/shared/components/layout/NavDropdown';
 import MobileNotificationsSheet from './MobileNotificationsSheet';
 import type { NotificationItem } from './types';
@@ -131,10 +132,13 @@ const AdminTopbar = ({ railCollapsed = false }: { railCollapsed?: boolean }) => 
           {/* Logo + ADMIN badge — lg:hidden; the sidebar rail owns branding at lg+ */}
           <Link to={overviewPath} className="lg:hidden flex items-center gap-3 flex-none shrink-0" aria-label={"Admin Console"}>
             <Logo size="sm" variant="tile" className="lg:h-14 lg:w-14 lg:p-1" />
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent-dim/40 px-2 py-0.5">
-              <IconShield size={12} className="text-accent" />
-              <span className="text-xs font-black text-accent font-mono tracking-[0.2em]">{"ADMIN"}</span>
-            </span>
+            <Badge
+              variant="accent"
+              size="sm"
+              icon={<IconShield size={12} className="text-accent" aria-hidden="true" />}
+            >
+              {"ADMIN"}
+            </Badge>
           </Link>
 
           {/* Right actions */}

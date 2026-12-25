@@ -31,7 +31,7 @@ const MobileNotificationsSheet: React.FC<MobileNotificationsSheetProps> = ({
 
         <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-3 flex-none">
           <div className="min-w-0">
-            <h2 className="text-sm font-black uppercase tracking-widest text-text-primary">
+            <h2 className="text-sm font-bold uppercase tracking-normal text-text-primary">
               Notifications
             </h2>
             <p className="text-xs text-text-muted">

@@ -106,32 +106,34 @@ const YourStatsCard = ({
       </div>
 
       <div className="p-[var(--app-card-pad)] pt-4">
-      {metrics.length > 0 ? (
-        <dl className="grid grid-cols-3 gap-2">
-          {metrics.map((metric) => (
-            <div
-              key={metric.key}
-              className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md px-2 py-3 text-center"
-            >
-              <span className="flex h-9 w-9 items-center justify-center" aria-hidden="true">
-                {metric.icon}
-              </span>
-              <dd className="text-base font-medium leading-tight tabular-nums text-text-primary">
-                {metric.value}
-              </dd>
-              <dt className="sr-only">{metric.label}</dt>
-            </div>
-          ))}
-        </dl>
-      ) : overviewError ? (
-        <p role="status" className="type-body-sm text-text-secondary">
-          Statistics are unavailable until your progress data can be loaded.
-        </p>
-      ) : (
-        <p className="type-body-sm text-text-secondary">
-          Statistics will appear as progress data becomes available.
-        </p>
-      )}
+        {metrics.length > 0 ? (
+          <dl className="grid grid-cols-3 gap-2">
+            {metrics.map((metric) => (
+              <div
+                key={metric.key}
+                className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md px-2 py-3 text-center"
+              >
+                <span className="flex h-9 w-9 items-center justify-center" aria-hidden="true">
+                  {metric.icon}
+                </span>
+                <dt className="text-[11px] font-medium uppercase tracking-normal text-text-muted">
+                  {metric.label}
+                </dt>
+                <dd className="text-base font-bold leading-tight tabular-nums text-text-primary">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : overviewError ? (
+          <p role="status" className="type-body-sm text-text-secondary">
+            Statistics are unavailable until your progress data can be loaded.
+          </p>
+        ) : (
+          <p className="type-body-sm text-text-secondary">
+            Statistics will appear as progress data becomes available.
+          </p>
+        )}
 
       {nextName && progress !== undefined && !overviewError && (
         <div className="mt-3 border-t border-border-subtle pt-3">

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Card } from '@/shared/components/ui';
 import Button from '@/shared/components/ui/Button';
 import FilterTabs from '@/shared/components/ui/FilterTabs';
@@ -130,11 +130,6 @@ const DiscoverLabsCard = ({ labs = [], excludeLabIds = [] }: DiscoverLabsCardPro
               : 'No Content Labs are available right now.'}
         </p>
       )}
-
-      <div className="mt-3 flex items-center gap-2 border-t border-border-subtle pt-3 text-sm font-medium text-text-muted">
-        <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-        {tab === 'recommended' ? 'Content Labs' : 'Recently published Labs'}
-      </div>
     </Card>
   );
 };

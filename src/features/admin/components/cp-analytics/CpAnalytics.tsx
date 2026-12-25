@@ -119,7 +119,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-black uppercase tracking-tight text-text-primary flex items-center gap-2">
+          <h2 className="text-lg font-bold uppercase tracking-normal text-text-primary flex items-center gap-2">
                  <TrendingUp className="h-4 w-4 text-accent" />
                  {"CP Economy"}
                </h2>
@@ -186,7 +186,7 @@ const CpAnalytics: React.FC<CpAnalyticsProps> = ({ users, addToast }) => {
         <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 md:p-6">
           <div className="mb-4 flex items-center gap-2">
             <BarChart2 className="w-4 h-4 text-accent" />
-            <span className="text-sm font-black uppercase tracking-wide text-text-primary">{"By Type"}</span>
+            <span className="text-sm font-medium uppercase tracking-normal text-text-primary">{"By Type"}</span>
           </div>
           {typeBreakdown.length === 0 ? (
             <div className="text-sm text-text-muted py-4 text-center">{"No data"}</div>

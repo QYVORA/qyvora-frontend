@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { Copy, Ban, Unlock, Trash2, Globe } from 'lucide-react';
+import { Copy, Ban, Unlock, Trash2, Globe, Shield } from 'lucide-react';
 import { IconShield } from '@/shared/components/icons';
 import type { AdminUser } from '../../types/admin.types';
 import { isUserBlocked } from '../../types/admin.types';
@@ -7,9 +6,11 @@ import type { SectionStatus, OverviewData } from '../../pages/AdminDashboardPage
 import type { ToastType } from '@/core/contexts/ToastContext';
 import CpLogo from '@/shared/components/CpLogo';
 import { Tooltip } from '@/shared/components/ui/Tooltip';
-import { StatCard, DataTable } from '@/shared/components/dashboard/admin';
+import { Badge, Button, IconButton, StatCard } from '@/shared/components/ui';
+import { DataTable } from '@/shared/components/dashboard/admin';
 import type { Column } from '@/shared/components/dashboard/admin';
 import { ErrorState } from '@/shared/components/ui';
+import { useTranslation } from './useTranslation';
 
 interface UsersTabProps {
   users: AdminUser[];
@@ -22,104 +23,129 @@ interface UsersTabProps {
   handleDeleteUser: (target: AdminUser) => Promise<void>;
 }
 
+const isMaskedToken = (token?: string): boolean => {
+  const value = String(token ?? '').trim();
+  return !value || /^•+$/.test(value);
+};
+
 const UsersTab: React.FC<UsersTabProps> = ({
-  users, overview, status = 'loaded', onRetry, addToast, patchUser, handleUserBlockToggle, handleDeleteUser,
+  users,
+  overview,
+  status = 'loaded',
+  onRetry,
+  addToast,
+  patchUser,
+  handleUserBlockToggle,
+  handleDeleteUser,
 }) => {
-  const adminsCount = users.filter(u => u.role === 'admin').length;
+  const { t } = useTranslation();
 
   if (status === 'error') {
-    return <ErrorState message={"User list could not be loaded."} title={"Data currently unavailable"} />;
+    return (
+      <ErrorState
+        title={t('admin.users.loadErrorTitle')}
+        message={t('admin.users.loadError')}
+        severity="error"
+      />
+    );
   }
+
+  const adminsCount = users.filter((user) => user.role === 'admin').length;
 
   const columns: Column<AdminUser>[] = [
     {
       key: 'name',
-      header: "User",
+      header: t('admin.table.user'),
       sortable: true,
       render: (item) => (
-        <div>
-          <div className="font-black text-base text-text-primary group-hover:text-accent transition-colors">
+        <div className="min-w-0">
+          <div className="truncate text-sm font-bold text-text-primary group-hover:text-accent transition-colors">
             {item.hackerHandle || item.name || item.email}
           </div>
-          <div className="text-xs text-text-muted/60 font-mono mt-0.5">{item.email}</div>
+          <div className="mt-0.5 truncate font-mono text-xs text-text-muted">{item.email}</div>
         </div>
       ),
     },
     {
       key: 'role',
-      header: "Role",
+      header: t('admin.table.role'),
       render: (item) => (
-        <span className="px-2.5 py-1 rounded-lg bg-accent-dim text-xs font-black uppercase tracking-widest text-accent">
-          {item.role}
-        </span>
+        <Badge variant="default" size="sm">
+          {item.role === 'admin' ? 'Admin' : 'Student'}
+        </Badge>
       ),
     },
     {
       key: 'lastLoginIp',
-      header: "Last Login",
+      header: t('admin.table.lastLogin'),
       sortable: true,
-      render: (item) => (
+      render: (item) =>
         item.lastLoginAt ? (
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-text-primary">
-              <Globe className="w-3 h-3 text-accent/60" />
-              {item.lastLoginIp || '-'}
+            <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-text-primary">
+              <Globe className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+              {item.lastLoginIp || 'Not available'}
             </div>
-            <div className="text-xs text-text-muted/50 font-mono">
+            <div className="font-mono text-xs text-text-muted">
               {new Date(item.lastLoginAt).toLocaleString()}
             </div>
             {item.lastLoginUserAgent && (
               <Tooltip content={item.lastLoginUserAgent}>
-                <div className="text-xs text-text-muted/40 font-mono max-w-[140px] truncate cursor-help">
+                <div className="max-w-[140px] truncate font-mono text-xs text-text-muted">
                   {item.lastLoginUserAgent}
                 </div>
               </Tooltip>
             )}
           </div>
         ) : (
-          <span className="text-xs font-black uppercase text-text-muted/40 tracking-widest">{"Never"}</span>
-        )
-      ),
+          <span className="font-mono text-xs text-text-muted">{t('admin.users.notAvailable')}</span>
+        ),
     },
     {
       key: 'cpPoints',
-      header: "Points",
+      header: t('admin.table.points'),
       sortable: true,
       render: (item) => (
-        <div className="flex items-center gap-2 text-sm font-mono font-bold text-text-primary">
-          <CpLogo className="w-4 h-4 opacity-70" />
+        <div className="flex items-center gap-2 font-mono text-sm font-bold text-text-primary">
+          <CpLogo className="h-4 w-4 opacity-80" />
           {Number(item.cpPoints || 0).toLocaleString()}
         </div>
       ),
     },
     {
       key: 'bootcampAccessRevoked',
-      header: "Bootcamp Access",
+      header: t('admin.table.bootcampAccess'),
       render: (item) => (
-        <button
-          onClick={() => void patchUser(item.id, { bootcampAccessRevoked: !item.bootcampAccessRevoked }, item.bootcampAccessRevoked ? "Access restored" : "Access revoked")}
-          className={`text-xs font-black uppercase tracking-widest px-4 py-2.5 rounded-xl transition-[background-color,color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${
-            item.bootcampAccessRevoked
-              ? 'text-danger bg-danger/10'
-              : 'btn-primary'
-          }`}
+        <Button
+          type="button"
+          variant={item.bootcampAccessRevoked ? 'ghost' : 'secondary'}
+          size="sm"
+          onClick={() =>
+            void patchUser(
+              item.id,
+              { bootcampAccessRevoked: !item.bootcampAccessRevoked },
+              item.bootcampAccessRevoked
+                ? t('admin.users.accessRestored')
+                : t('admin.users.accessRevoked'),
+            )
+          }
         >
-          {item.bootcampAccessRevoked ? "Revoked" : "Allowed"}
-        </button>
+          {item.bootcampAccessRevoked ? t('admin.users.revoked') : t('admin.users.allowed')}
+        </Button>
       ),
     },
     {
       key: 'recoveryToken',
-      header: "Recovery",
+      header: t('admin.table.recovery'),
       render: (item) => {
-        const token = String(item.recoveryToken || '').trim();
-        const isMasked = !token || /^•+$/.test(token);
+        const token = String(item.recoveryToken ?? '').trim();
+        const masked = isMaskedToken(token);
 
-        if (isMasked) {
+        if (masked) {
           return (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase text-text-muted/40 tracking-widest">
-                {token ? 'Protected' : 'N/A'}
+              <span className="font-mono text-xs text-text-muted">
+                {token ? t('admin.users.protected') : t('admin.users.notAvailable')}
               </span>
               {item.recoveryTokenAcknowledgedAt && (
                 <Tooltip content="Token acknowledged">
@@ -131,23 +157,20 @@ const UsersTab: React.FC<UsersTabProps> = ({
         }
 
         return (
-          <div className="flex items-center gap-3 group/token">
-            <div className="max-w-[120px] truncate font-mono text-xs text-accent/70 bg-surface-raised px-3 py-1.5 rounded-lg shadow-sm">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="max-w-[120px] truncate rounded-md bg-surface-raised px-2.5 py-1.5 font-mono text-xs text-accent">
               {token}
             </div>
-            <button
-              type="button"
+            <IconButton
+              label={t('admin.users.copyToken')}
+              icon={<Copy className="h-4 w-4" aria-hidden="true" />}
               onClick={() => {
                 void Promise.resolve()
                   .then(() => navigator.clipboard.writeText(token))
-                  .then(() => addToast('Token copied to clipboard', 'success'))
-                  .catch(() => addToast('Could not copy token.', 'error'));
+                  .then(() => addToast(t('admin.users.tokenCopied'), 'success'))
+                  .catch(() => addToast(t('admin.users.copyFailed'), 'error'));
               }}
-              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-md p-2 text-text-muted transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] hover:bg-surface-raised hover:text-accent"
-              aria-label="Copy recovery token"
-            >
-              <Copy className="w-4 h-4" />
-            </button>
+            />
             {item.recoveryTokenAcknowledgedAt && (
               <Tooltip content="Token acknowledged">
                 <IconShield size={16} className="text-accent" />
@@ -159,41 +182,40 @@ const UsersTab: React.FC<UsersTabProps> = ({
     },
     {
       key: 'status',
-      header: "Status",
-      render: (item) => (
+      header: t('admin.table.status'),
+      render: (item) =>
         isUserBlocked(item) ? (
-          <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-danger bg-danger/10 px-3 py-1.5 rounded-lg">
-            <Ban className="w-3.5 h-3.5" /> {"Blocked"}
-          </span>
+          <Badge variant="danger" size="sm" icon={<Ban className="h-3.5 w-3.5" aria-hidden="true" />}>
+            {t('admin.users.blocked')}
+          </Badge>
         ) : (
-          <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-accent bg-accent/10 px-3 py-1.5 rounded-lg">
-            <Unlock className="w-3.5 h-3.5" /> {"Active"}
-          </span>
-        )
-      ),
+          <Badge variant="success" size="sm" icon={<Unlock className="h-3.5 w-3.5" aria-hidden="true" />}>
+            {t('admin.users.active')}
+          </Badge>
+        ),
     },
     {
       key: 'actions',
-      header: "Actions",
+      header: t('admin.table.actions'),
       className: 'text-right',
       headerClassName: 'text-right',
       render: (item) => (
-        <div className="flex items-center justify-end gap-3">
-          <Tooltip content={isUserBlocked(item) ? "Unblock User" : "Block User"} side="left">
-            <button
+        <div className="flex items-center justify-end gap-2">
+          <Tooltip content={isUserBlocked(item) ? t('admin.users.unblock') : t('admin.users.block')} side="left">
+            <IconButton
+              label={isUserBlocked(item) ? t('admin.users.unblock') : t('admin.users.block')}
+              icon={isUserBlocked(item) ? <Unlock className="h-4 w-4" /> : <Ban className="h-4 w-4" />}
               onClick={() => void handleUserBlockToggle(item)}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-raised text-text-muted hover:text-accent transition-[color,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] active:scale-90 shadow-sm"
-            >
-              {isUserBlocked(item) ? <Unlock className="w-4.5 h-4.5" /> : <Ban className="w-4.5 h-4.5" />}
-            </button>
+              variant="raised"
+            />
           </Tooltip>
-          <Tooltip content={"Permanently delete user"} side="left">
-            <button
+          <Tooltip content={t('admin.users.delete')} side="left">
+            <IconButton
+              label={t('admin.users.delete')}
+              icon={<Trash2 className="h-4 w-4" />}
               onClick={() => void handleDeleteUser(item)}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-danger/5 text-danger/60 hover:bg-danger/10 hover:text-danger transition-[background-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] active:scale-90 shadow-sm"
-            >
-              <Trash2 className="w-4.5 h-4.5" />
-            </button>
+              variant="raised"
+            />
           </Tooltip>
         </div>
       ),
@@ -201,99 +223,139 @@ const UsersTab: React.FC<UsersTabProps> = ({
   ];
 
   const searchFilter = (item: AdminUser, query: string) =>
-    `${item.name} ${item.hackerHandle} ${item.email} ${item.role} ${item.lastLoginIp || ''}`.toLowerCase().includes(query);
+    `${item.name} ${item.hackerHandle} ${item.email} ${item.role} ${item.lastLoginIp ?? ''}`
+      .toLowerCase()
+      .includes(query);
 
-  const mobileCard = (item: AdminUser) => (
-    <div className="bg-transparent space-y-4">
-      <div>
-        <div className="font-black text-lg text-text-primary">{item.hackerHandle || item.name || item.email}</div>
-        <div className="text-xs text-text-muted/60 mt-0.5 break-all font-mono tracking-tight">{item.email}</div>
-        <div className="flex flex-wrap items-center gap-3 mt-4">
-          <span className="px-2.5 py-1 rounded-lg bg-accent-dim text-xs font-black uppercase tracking-widest text-accent">{item.role}</span>
-          <span className="font-mono text-sm text-text-secondary inline-flex items-center gap-1.5 font-bold">
-            <CpLogo className="w-4 h-4" /> {Number(item.cpPoints || 0).toLocaleString()}
-          </span>
-          {isUserBlocked(item) && (
-              <span className="text-danger font-black text-xs uppercase tracking-widest bg-danger/10 px-2.5 py-1 rounded-lg flex items-center gap-1">
-              <Ban className="w-3 h-3" /> {"Blocked"}
-            </span>
-          )}
-        </div>
-        {item.lastLoginAt ? (
-          <div className="flex items-center gap-2 mt-3 text-xs font-mono text-text-muted/60">
-            <Globe className="w-3 h-3 text-accent/60" />
-            <span className="font-bold text-text-primary">{item.lastLoginIp || '-'}</span>
-            <span>·</span>
-            <span>{new Date(item.lastLoginAt).toLocaleString()}</span>
+  const mobileCard = (item: AdminUser) => {
+    const blocked = isUserBlocked(item);
+    const token = String(item.recoveryToken ?? '').trim();
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <div className="text-lg font-bold text-text-primary">
+            {item.hackerHandle || item.name || item.email}
           </div>
-        ) : (
-          <div className="mt-3 text-xs font-black uppercase text-text-muted/40 tracking-widest">{"Never"}</div>
-        )}
-        {item.recoveryToken && !/^•+$/.test(String(item.recoveryToken).trim()) ? (
-          <div className="flex items-center gap-3 mt-4 p-3 bg-surface-raised rounded-xl shadow-sm">
-            <IconShield size={16} className="text-accent" />
-            <span className="font-mono text-xs text-accent/70 truncate flex-1">{String(item.recoveryToken).trim()}</span>
-            <button
-              type="button"
+          <div className="mt-0.5 break-all font-mono text-xs text-text-muted">{item.email}</div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Badge variant="default" size="sm">
+              {item.role === 'admin' ? 'Admin' : 'Student'}
+            </Badge>
+            <span className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-text-secondary">
+              <CpLogo className="h-4 w-4" />
+              {Number(item.cpPoints || 0).toLocaleString()}
+            </span>
+            {blocked && (
+              <Badge variant="danger" size="sm" icon={<Ban className="h-3.5 w-3.5" aria-hidden="true" />}>
+                {t('admin.users.blocked')}
+              </Badge>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2 font-mono text-xs text-text-muted">
+          <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+          <span>
+            {item.lastLoginAt
+              ? `${item.lastLoginIp || 'Not available'} · ${new Date(item.lastLoginAt).toLocaleString()}`
+              : t('admin.users.notAvailable')}
+          </span>
+        </div>
+
+        {!isMaskedToken(token) ? (
+          <div className="flex items-center gap-2 rounded-md bg-surface-raised px-3 py-2">
+            <Shield size={16} className="shrink-0 text-accent" aria-hidden="true" />
+            <span className="min-w-0 flex-1 truncate font-mono text-xs text-accent">{token}</span>
+            <IconButton
+              label={t('admin.users.copyToken')}
+              icon={<Copy className="h-4 w-4" aria-hidden="true" />}
               onClick={() => {
                 void Promise.resolve()
-                  .then(() => navigator.clipboard.writeText(String(item.recoveryToken).trim()))
-                  .then(() => addToast('Token copied to clipboard', 'success'))
-                  .catch(() => addToast('Could not copy token.', 'error'));
+                  .then(() => navigator.clipboard.writeText(token))
+                  .then(() => addToast(t('admin.users.tokenCopied'), 'success'))
+                  .catch(() => addToast(t('admin.users.copyFailed'), 'error'));
               }}
-              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center p-1.5 transition-colors hover:text-accent"
-              aria-label="Copy recovery token"
-            >
-              <Copy className="w-4 h-4" />
-            </button>
+            />
           </div>
         ) : item.recoveryToken ? (
-          <div className="flex items-center gap-2 mt-4 text-xs font-black uppercase text-text-muted/40 tracking-widest">
-            <IconShield size={16} className="text-accent/60" />
-            <span>Protected</span>
+          <div className="flex items-center gap-2 font-mono text-xs text-text-muted">
+            <IconShield size={16} className="shrink-0 text-accent" aria-hidden="true" />
+            <span>{t('admin.users.protected')}</span>
           </div>
         ) : null}
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <Button
+            type="button"
+            variant={item.bootcampAccessRevoked ? 'ghost' : 'secondary'}
+            size="sm"
+            className="w-full"
+            onClick={() =>
+              void patchUser(
+                item.id,
+                { bootcampAccessRevoked: !item.bootcampAccessRevoked },
+                item.bootcampAccessRevoked
+                  ? t('admin.users.accessRestored')
+                  : t('admin.users.accessRevoked'),
+              )
+            }
+          >
+            {item.bootcampAccessRevoked ? t('admin.users.revoked') : t('admin.users.allowed')}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="w-full"
+            onClick={() => void handleUserBlockToggle(item)}
+          >
+            {blocked ? t('admin.users.unblock') : t('admin.users.block')}
+          </Button>
+          <Button
+            type="button"
+            variant="danger-outline"
+            size="sm"
+            className="w-full sm:col-span-3"
+            onClick={() => void handleDeleteUser(item)}
+          >
+            {t('admin.users.delete')}
+          </Button>
+        </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 pt-2">
-        <button
-          onClick={() => void patchUser(item.id, { bootcampAccessRevoked: !item.bootcampAccessRevoked }, item.bootcampAccessRevoked ? "Access restored" : "Access revoked")}
-          className={`py-3 transition-[background-color,color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${item.bootcampAccessRevoked ? 'bg-danger/10 text-danger rounded-xl text-xs font-black uppercase tracking-widest' : 'btn-primary'}`}
-        >
-          {item.bootcampAccessRevoked ? "Revoked" : "Allowed"}
-        </button>
-        <button
-          onClick={() => void handleUserBlockToggle(item)}
-          className="btn-secondary py-3 transition-[background-color,border-color,color,transform] duration-[var(--dur-base)] ease-[var(--ease-smooth)] active:scale-95"
-        >
-          {isUserBlocked(item) ? "Unblock" : "Block"}
-        </button>
-        <button
-          onClick={() => void handleDeleteUser(item)}
-          className="col-span-2 py-3 rounded-xl text-xs font-black uppercase tracking-widest bg-danger/5 text-danger/60 hover:bg-danger/10 hover:text-danger transition-[background-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-smooth)] active:scale-95"
-        >
-          {"Delete User"}
-        </button>
-      </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
-        <StatCard icon={<IconShield size={20} className="text-text-muted" />} label={"Total Users"} value={Number(overview?.users.total || 0)} />
-        <StatCard icon={<IconShield size={20} className="text-accent" />} label={"Active 24h"} value={Number(overview?.users.active24h || 0)} accent />
-        <StatCard icon={<IconShield size={20} className="text-text-muted" />} label={"Admins"} value={adminsCount} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          icon={<IconShield size={20} aria-hidden="true" />}
+          label={t('admin.users.totalUsers')}
+          value={Number(overview?.users.total || 0)}
+        />
+        <StatCard
+          icon={<IconShield size={20} className="text-accent" aria-hidden="true" />}
+          label={t('admin.users.active24h')}
+          value={Number(overview?.users.active24h || 0)}
+          accent
+        />
+        <StatCard
+          icon={<IconShield size={20} aria-hidden="true" />}
+          label={t('admin.users.admins')}
+          value={adminsCount}
+        />
       </div>
 
       <DataTable
         data={users}
         columns={columns}
-        keyExtractor={(u) => u.id}
+        keyExtractor={(user) => user.id}
         searchable
-        searchPlaceholder={"Search by name, handle, email…"}
+        searchPlaceholder={t('admin.users.searchPlaceholder')}
         searchFilter={searchFilter}
         mobileCard={mobileCard}
-        emptyTitle={"No users found"}
+        emptyTitle={t('admin.users.empty')}
       />
     </div>
   );

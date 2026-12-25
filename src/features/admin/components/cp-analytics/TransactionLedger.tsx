@@ -37,7 +37,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
         <div className="flex items-center gap-2">
           <Activity className="w-4 h-4 text-accent" />
-          <span className="type-h2 font-black uppercase tracking-tight text-text-primary text-lg">{"Transaction Ledger"}</span>
+          <span className="type-h2 font-bold uppercase tracking-normal text-text-primary text-lg">{"Transaction Ledger"}</span>
           <span className="text-xs font-mono text-text-muted">{`${txTotal} total`}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -99,7 +99,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
               <thead className="bg-surface-raised/50">
                 <tr>
                   {["User", "Type", "Points", "Balance After", "Note", "Date"].map(h => (
-                    <th key={h} className="px-4 py-3 text-xs font-black uppercase tracking-[0.25em] text-text-muted/60">{h}</th>
+                    <th key={h} className="px-4 py-3 text-xs font-bold uppercase tracking-normal text-text-muted">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -108,7 +108,7 @@ const TransactionLedger: React.FC<TransactionLedgerProps> = ({
                   const pts = Number(tx.points || 0);
                   const isCredit = pts >= 0;
                   return (
-                    <tr key={tx._id} className="hover:bg-accent-dim/5 transition-colors">
+                    <tr key={tx._id} className="hover:bg-surface-raised/50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="text-xs font-bold text-text-primary">
                           {tx.user?.hackerHandle || tx.user?.name || '-'}

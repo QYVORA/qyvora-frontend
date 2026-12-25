@@ -55,7 +55,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
         >
           <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-3">
             <div className="min-w-0">
-              <h3 className="text-xs font-black uppercase tracking-widest text-text-primary">
+              <h3 className="text-xs font-bold uppercase tracking-normal text-text-primary">
                 Notifications
               </h3>
               <p className="text-xs text-text-muted">
